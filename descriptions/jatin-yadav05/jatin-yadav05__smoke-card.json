@@ -1,0 +1,86 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/smoke-card",
+ "name": "SmokeCard",
+ "slug": "smoke-card",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__smoke-card.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/smoke-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a 384x384 black card with a canvas overlay that emits grey smoke particles at the cursor position as the user moves the mouse. Each particle has random size (2-7px), upward drift (negative speedY), random horizontal drift, and shrinks as its life (100 frames) decrements. Two new particles spawn per frame near the cursor while it's moving.",
+ "design_language": "Minimalist canvas particle smoke effect — pure black background, grey (rgba(128,128,128,alpha)) particles, and cursor:none on the canvas. The Particle class manages physics (position, velocity, life, size decay) and the RAF loop filters dead particles and draws survivors.",
+ "aesthetic": "Minimalist smoke trail canvas following the cursor.",
+ "components_breakdown": [
+  "Particle class: x/y/size/speedX/speedY/life/initialSize with update() method",
+  "SmokeCard (named export): main card with canvasRef, particlesRef, mousePosRef, animationFrameRef",
+  "RAF loop: clears canvas, updates particles (filter life>0 + size>0, decrement life, shrink size), draws each as grey circle",
+  "Particle spawner: 2 new particles per frame near mouse position (±5px jitter)",
+  "Canvas resize handler: matches canvas size to bounding rect on resize"
+ ],
+ "key_features": [
+  "Particle class with random size (2-7px), upward drift (speedY -1 to -4), and horizontal drift (-1 to 1)",
+  "Life-based opacity (life/100) and size decay (initialSize * life/100)",
+  "2 particles spawned per frame near cursor while moving",
+  "RAF loop filters dead particles (life <= 0 or size <= 0)",
+  "Canvas resizes to bounding rect on window resize",
+  "cursor:none on canvas for clean particle-only visual",
+  "Card size fixed at 96x96 (w-96 h-96 = 384x384px)"
+ ],
+ "interactions": [
+  "Move mouse over canvas: spawns smoke particles that drift upward and fade",
+  "Mouse leave: stops spawning (mousePos resets to 0,0)"
+ ],
+ "when_to_use": [
+  "Ambient interactive backgrounds or hero accents",
+  "Demo of canvas particle physics",
+  "Portfolio pieces showcasing cursor-follow effects"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts (cursor:none + mouse tracking doesn't work on touch)",
+  "Performance-sensitive pages (continuous RAF + particle creation)",
+  "Apps where smoke visual doesn't fit the brand"
+ ],
+ "accessibility_notes": "The canvas is purely decorative with no aria-label or role. The cursor:none may disorient users. No reduced-motion opt-out. Pair with a visually-hidden text alternative describing the content.",
+ "customization_guide": "The card size (w-96 h-96), particle count per frame (2), and particle colors (grey rgba(128,128,128,alpha)) are inline. The Particle class properties (size range, speed ranges, life=100) are easy to tune. Background and border (bg-black, border-white/10) can be swapped.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 126,
+ "tags": [
+  "canvas",
+  "particles",
+  "smoke",
+  "cursor",
+  "interactive",
+  "background-effect",
+  "raf",
+  "minimal",
+  "dark-mode",
+  "physics"
+ ],
+ "similar_components": [
+  "jatin-yadav05/pixel-trail",
+  "jatin-yadav05/fluid-canvas",
+  "jatin-yadav05/click-trigger-particles"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

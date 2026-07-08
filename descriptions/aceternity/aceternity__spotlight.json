@@ -1,0 +1,80 @@
+{
+ "uid": "aceternity/aceternity/spotlight",
+ "name": "Spotlight",
+ "slug": "spotlight",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__spotlight.tsx",
+ "url": "https://21st.dev/@aceternity/components/spotlight",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/spotlight.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/spotlight.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 776,
+ "likes": 7,
+ "bookmarks": 365,
+ "created_at": "2024-12-03T19:03:16.739809",
+ "original_prompt": "A spotlight effect with Tailwind CSS, good for drawing attention to a particular element on the page.",
+ "what_it_does": "Renders a single SVG ellipse with a 151-stdDeviation gaussian blur filter, positioned absolutely with the animate-spotlight keyframes (defined in the user's Tailwind config). The fill defaults to white but can be overridden via the `fill` prop. The SVG is pointer-events-none and z-[1], sized to 169% × 138% (lg: 84% width).",
+ "design_language": "Single-spotlight SVG glow with heavy gaussian blur (stdDeviation=151) — the ellipse is rotated via matrix transform and masked into a conical light cone. The aesthetic is a 'god ray' or 'stage spotlight' for dark hero sections; the animate-spotlight keyframes (user-defined) typically slide the ellipse across the canvas.",
+ "aesthetic": "Stage spotlight glow, dark hero accent.",
+ "components_breakdown": [
+  "Spotlight — single SVG component receiving className and fill",
+  "Filter — feFlood + feBlend + feGaussianBlur(151) for the soft glow",
+  "Ellipse — large rotated ellipse (matrix -0.822/-0.569) with fillOpacity 0.21"
+ ],
+ "key_features": [
+  "Single SVG ellipse with 151-stdDeviation gaussian blur",
+  "Rotated via matrix transform for a diagonal light cone",
+  "Default fill=white, override via prop",
+  "animate-spotlight keyframes (user-defined in Tailwind config)",
+  "pointer-events-none and z-[1] for non-blocking overlay"
+ ],
+ "interactions": [
+  "Purely ambient — animate-spotlight keyframes drive motion",
+  "No user interaction"
+ ],
+ "when_to_use": [
+  "Dark hero sections needing a single dramatic spotlight",
+  "Wrapper for hero text where the spotlight frames the headline",
+  "Backgrounds for product showcases that should feel 'on stage'"
+ ],
+ "when_not_to_use": [
+  "Light-mode pages — the white fill assumes dark canvas",
+  "Sections needing multiple spotlights (use spotlight-new instead)",
+  "Apps without the animate-spotlight keyframes defined in Tailwind config"
+ ],
+ "accessibility_notes": "Purely decorative SVG with no ARIA. pointer-events-none. No prefers-reduced-motion guard — animation runs regardless. The huge stdDeviation(151) is GPU-heavy.",
+ "customization_guide": "Pass a `fill` prop to recolor the spotlight. Override className to reposition. The animate-spotlight keyframes must be defined in your tailwind.config.js — control opacity/translate there. The viewBox (3787×2842) and ellipse dimensions are tuned for full-bleed heroes.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 56,
+ "tags": [
+  "spotlight",
+  "svg",
+  "background-effect",
+  "dark-mode",
+  "glow",
+  "hero",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/spotlight-new",
+  "aceternity/lamp",
+  "aceternity/aurora-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

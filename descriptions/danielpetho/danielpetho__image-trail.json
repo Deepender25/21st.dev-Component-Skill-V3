@@ -1,0 +1,83 @@
+{
+ "uid": "danielpetho/components/danielpetho/image-trail",
+ "name": "ImageTrail",
+ "slug": "image-trail",
+ "author": "danielpetho",
+ "source_path": "components/danielpetho/danielpetho__image-trail.tsx",
+ "url": "https://21st.dev/@danielpetho/components/image-trail",
+ "preview_url": "https://cdn.21st.dev/user_danielpetho/image-trail/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-29T14:50:23.925651",
+ "original_prompt": null,
+ "what_it_does": "Spawns a sequence of small image (or any React node) clones along the mouse path as the cursor moves, each running a configurable animation sequence (default: scale up briefly, then shrink to 0) before removing itself from the trail. New items can stack on top or below via the newOnTop prop, and a rotationRange adds a touch of randomness per item.",
+ "design_language": "Decorative cursor trail with no chrome of its own — the children you pass become the trail elements. Items are absolutely positioned with a random rotation and live for the duration of their animation sequence before self-removing.",
+ "aesthetic": "Editorial portfolio or fashion-style hero where images bloom behind the cursor as it moves.",
+ "components_breakdown": [
+  "ImageTrail — container that listens to mouse position via useMouseVector, spawns new TrailItem on an interval while the cursor is moving, and removes them on animation complete",
+  "TrailItem — single clone that runs an AnimationSequence (default scale 1.2→0) via useAnimate, then calls onComplete to remove itself"
+ ],
+ "key_features": [
+  "Configurable spawn interval (default 100ms) and rotation range (default ±15°)",
+  "newOnTop prop stacks new items above or below existing ones",
+  "Customizable animation sequence per item",
+  "Skips spawning when the cursor hasn't moved (uses useAnimationFrame)",
+  "Children are cycled in order so multiple images can rotate through"
+ ],
+ "interactions": [
+  "Mouse move spawns new trail items at the cursor position",
+  "Each item animates and self-removes on completion"
+ ],
+ "when_to_use": [
+  "Fashion or portfolio hero sections with image trails",
+  "Playful landing pages that emphasize tactility",
+  "Anywhere a cursor-following image sequence adds delight"
+ ],
+ "when_not_to_use": [
+  "Mobile-first pages (no cursor) — fall back to a passive carousel",
+  "Accessibility-critical interfaces where motion would distract",
+  "Performance-sensitive pages with large image children"
+ ],
+ "accessibility_notes": "Purely decorative; the container is pointer-events-none so it won't intercept clicks, but the trail elements themselves are aria-irrelevant. Pair with prefers-reduced-motion to disable on sensitive pages.",
+ "customization_guide": "Pass children (one or more images/elements to cycle through), rotationRange, interval, newOnTop, and an optional animationSequence. Use a containerRef to scope mouse tracking to a specific element.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "uuid"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 158,
+ "tags": [
+  "mouse-tracking",
+  "cursor-trail",
+  "framer-motion",
+  "interactive",
+  "hero",
+  "image-trail",
+  "useAnimationFrame",
+  "animation-sequence",
+  "playful",
+  "editorial"
+ ],
+ "similar_components": [
+  "danielpetho/pixel-trail",
+  "danielpetho/text-cursor-proximity"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

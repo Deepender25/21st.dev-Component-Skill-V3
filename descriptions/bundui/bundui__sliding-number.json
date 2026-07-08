@@ -1,0 +1,86 @@
+{
+ "uid": "bundui/components/bundui/sliding-number",
+ "name": "sliding-number",
+ "slug": "sliding-number",
+ "author": "bundui",
+ "source_path": "components/bundui/bundui__sliding-number.tsx",
+ "url": "https://21st.dev/@bundui/components/sliding-number",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a number whose individual digits slide vertically with spring physics when the value changes. It handles arbitrary integer and decimal precision by computing digit places automatically, supports negative numbers and optional zero-padding, and uses react-use-measure to size each digit reel only after layout is known.",
+ "design_language": "Mechanical odometer / slot-reel aesthetic — each digit place is a vertical stack of 0-9 numerals that translates to the active one via a spring. The tabular-nums and 1ch width keep alignment stable across value changes.",
+ "aesthetic": "Spring-driven digit reels for any numeric value",
+ "components_breakdown": [
+  "SlidingNumber (named export): top-level component that splits the value into integer and decimal parts and renders Digit components per place",
+  "Digit: per-place reel that creates a useSpring from the rounded place value and renders all 10 Number components",
+  "Number: individual numeral that uses useTransform to translate vertically based on spring value and shortest-path math, measured via react-use-measure",
+  "TRANSITION constant: spring config (stiffness 280, damping 18, mass 0.3)"
+ ],
+ "key_features": [
+  "Handles arbitrary integer and decimal precision (auto-computes digit places)",
+  "Supports negative numbers (renders leading minus)",
+  "Optional zero-padding for single-digit values (padStart)",
+  "Custom decimal separator (default '.')",
+  "Spring-smoothed digit reels with shortest-path rotation logic",
+  "Uses react-use-measure to defer rendering until digit height is known"
+ ],
+ "interactions": [
+  "Update value prop: each place's spring animates to the new digit",
+  "No direct user interaction — display only"
+ ],
+ "when_to_use": [
+  "Live KPI dashboards where numbers tick continuously",
+  "Stock tickers, crypto prices, or countdown timers",
+  "Game scoreboards or live leaderboard widgets"
+ ],
+ "when_not_to_use": [
+  "Static numeric values where animation adds friction",
+  "Tiny inline counters where the spring reel is overkill",
+  "Apps without framer-motion / react-use-measure installed"
+ ],
+ "accessibility_notes": "The component renders visible digits with no aria-live region, so screen readers won't announce updates. Consider wrapping with an aria-live='polite' off-screen mirror that announces the full numeric value.",
+ "customization_guide": "Pass value (number), optional padStart (boolean), and decimalSeparator (string). The TRANSITION spring constant controls reel feel — edit stiffness/damping for snappier or softer motion. Style the container via className on SlidingNumber (the outer flex).",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "react-use-measure"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 114,
+ "tags": [
+  "number",
+  "counter",
+  "odometer",
+  "spring",
+  "motion",
+  "digits",
+  "tabular-nums",
+  "animation",
+  "dashboard",
+  "kpi"
+ ],
+ "similar_components": [
+  "builduilabs/animated-counter",
+  "bundui/count-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

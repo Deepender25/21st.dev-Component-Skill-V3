@@ -1,0 +1,91 @@
+{
+ "uid": "reaviz/components/reaviz/area-chart-xs",
+ "name": "area-chart-xs",
+ "slug": "area-chart-xs",
+ "author": "reaviz",
+ "source_path": "components/reaviz/reaviz__area-chart-xs.tsx",
+ "url": "https://21st.dev/@reaviz/components/area-chart-xs",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-01T00:00:00",
+ "original_prompt": null,
+ "what_it_does": "Renders a time-series area chart using the Reaviz library, accepting an array of {key: Date, data: number} points and exposing width, height, colorScheme, axis formatting, and dark-mode props. It reads theme colors from CSS variables (--chart-axis-tick-color, --chart-series-color, --chart-gridline-color, --chart-gradient-stop-2-opacity, --foreground) so the chart adapts to a design-system palette. An empty data array renders a centered 'No data' placeholder.",
+ "design_language": "Design-system-aware data visualization that consumes CSS custom properties for axis, gridline, series, and foreground colors, with graceful hex (3- and 6-digit), rgb, and rgba parsing plus sensible fallbacks. A vertical gradient fill (transparent at 0% → 40% opacity at 100%) softens the area below the line. Axis spines are hidden (axisLine={null}), leaving only minimal tick labels and faint gridlines for a clean editorial chart.",
+ "aesthetic": "Quiet Apple-style chart minimalism — hairline gridlines, no axis spines, and gradient area fills that let the data dominate.",
+ "components_breakdown": [
+  "Component (AreaChart wrapper) — top-level Reaviz AreaChart with id, dimensions, and colorScheme",
+  "AreaSeries + Area + Gradient — area fill with two-stop gradient (0% transparent → 100% opacity-driven)",
+  "LinearXAxis (type='time') with optional LinearXAxisTickSeries and formatted LinearXAxisTickLabel",
+  "LinearYAxis with optional tick series or zero-size placeholder ticks when showYAxisTicks is false",
+  "GridlineSeries with Gridline using --chart-gridline-color",
+  "Theme color resolver — getCssVariable / getCssVariableWithOpacity helpers with hex/rgb/rgba parsing"
+ ],
+ "key_features": [
+  "CSS-variable-driven theming for axis, gridline, series, and foreground colors",
+  "Dark-mode re-evaluation via isDarkMode dependency in useEffect",
+  "Configurable X-axis date formatting via xAxisFormat prop",
+  "Toggle X and Y axis ticks independently via showXAxisTicks / showYAxisTicks",
+  "Empty-state 'No data' fallback when data array is empty",
+  "Vertical gradient area fill with configurable stop opacity",
+  "SSR-safe: returns fallback colors when window is undefined"
+ ],
+ "interactions": [
+  "Purely declarative — no user interaction handlers",
+  "Re-renders on isDarkMode change to recompute theme colors"
+ ],
+ "when_to_use": [
+  "Dashboard panels showing time-series trends",
+  "Embeddings inside apps that drive styling through CSS variables",
+  "Compact chart slots where axis spines would clutter"
+ ],
+ "when_not_to_use": [
+  "Highly interactive charts needing tooltips, brushing, or zoom (component exposes none)",
+  "Projects not already using the Reaviz dependency",
+  "SSR-only contexts that never hydrate (CSS variable reads require window at runtime)"
+ ],
+ "accessibility_notes": "The chart is purely visual with no aria-label or title prop; pair with a visually-hidden data table or descriptive caption for screen reader users.",
+ "customization_guide": "Override colors globally via the --chart-series-color, --chart-axis-tick-color, --chart-gridline-color, --chart-gradient-stop-2-opacity, and --foreground CSS variables; pass colorScheme prop to override the series color directly; supply xAxisFormat for custom tick formatting.",
+ "dependencies": {
+  "runtime": [
+   "reaviz"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 88,
+ "tags": [
+  "chart",
+  "area-chart",
+  "reaviz",
+  "data-visualization",
+  "time-series",
+  "css-variables",
+  "theming",
+  "dark-mode",
+  "dashboard",
+  "minimal"
+ ],
+ "similar_components": [
+  "area-chart",
+  "reaviz-area-chart",
+  "line-chart",
+  "time-series-chart",
+  "gradient-chart"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

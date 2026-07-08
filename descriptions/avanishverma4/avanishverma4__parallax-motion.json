@@ -1,0 +1,88 @@
+{
+ "uid": "avanishverma4/components/avanishverma4/parallax-motion",
+ "name": "parallax-motion",
+ "slug": "parallax-motion",
+ "author": "avanishverma4",
+ "source_path": "components/avanishverma4/avanishverma4__parallax-motion.tsx",
+ "url": "https://21st.dev/@avanishverma4/components/parallax-motion",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-12-18T13:22:02.464133",
+ "original_prompt": null,
+ "what_it_does": "Renders a vertical scroll-snap gallery of five full-height image sections, each with a parallax caption (#001 to #005) that translates ±200px relative to the section's scroll progress. A spring-smoothed progress bar fixed to the bottom of the viewport tracks overall page scroll. Uses motion/react (the new motion package).",
+ "design_language": "Pure-scroll editorial: each section is 100vh with a centered 300x400 image on a #f5f5f5 backdrop. Captions are mint-green (#8df0cc) monospace Azeret Mono at 50px, letter-spacing -3px, positioned just right of the image. A 5px mint progress bar sits 50px from the bottom of the viewport.",
+ "aesthetic": "Scroll-driven photo essay, minimal editorial portfolio.",
+ "components_breakdown": [
+  "useParallax: helper that maps a MotionValue [0,1] to [-distance, distance] via useTransform",
+  "Image: section component that uses useScroll({target:ref}) to drive a parallax y on its h2 caption",
+  "Parallax (default export): composes five Image sections and a progress bar; uses useScroll() for the page-level progress",
+  "StyleSheet: inline <style> tag with scroll-snap, image sizing, and the Azeret Mono caption styling"
+ ],
+ "key_features": [
+  "Per-section parallax using useScroll with target ref (caption moves ±200px as section scrolls)",
+  "Page-level progress bar driven by useSpring(scrollYProgress, {stiffness 100, damping 30})",
+  "CSS scroll-snap-type: y mandatory with scroll-snap-align: start on each section",
+  "Captions hidden initially (visibility:hidden) and revealed after scroll progress measures",
+  "Responsive image sizing at 500px breakpoint (300x400 → 150x200)",
+  "Uses motion/react (modern motion package, not framer-motion)"
+ ],
+ "interactions": [
+  "Scroll vertically to snap through five image sections",
+  "Watch parallax captions move relative to their section",
+  "Track overall scroll progress via the bottom progress bar"
+ ],
+ "when_to_use": [
+  "Photo essays or portfolio galleries with scroll storytelling",
+  "Editorial product showcases needing parallax depth",
+  "Anywhere a scroll-snap section gallery fits",
+  "Demos of motion/react's useScroll + useTransform"
+ ],
+ "when_not_to_use": [
+  "Apps not using the motion/react package",
+  "Mobile contexts where scroll-snap can feel janky",
+  "Pages with content-heavy non-image sections",
+  "Accessibility-strict contexts (no reduced-motion handling)"
+ ],
+ "accessibility_notes": "Images have alt text. Captions are real h2 elements. Scroll-snap may interfere with screen reader navigation. No prefers-reduced-motion guard on the parallax. Progress bar has no role=progressbar or aria-valuenow.",
+ "customization_guide": "Replace the pixabay image URL inside Image with your own. Adjust the parallax distance (200) in useParallax to change caption travel. Tweak the scroll-snap-type in the StyleSheet for stricter or looser snapping. Change #8df0cc to your accent color.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 130,
+ "tags": [
+  "parallax",
+  "scroll-animation",
+  "gallery",
+  "scroll-snap",
+  "motion",
+  "editorial",
+  "portfolio",
+  "image-gallery",
+  "interactive",
+  "minimalist"
+ ],
+ "similar_components": [
+  "avanishverma4/parallax-text-scroll",
+  "avanishverma4/3d-folder"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

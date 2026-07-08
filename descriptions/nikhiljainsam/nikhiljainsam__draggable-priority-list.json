@@ -1,0 +1,92 @@
+{
+ "uid": "nikhiljainsam/components/nikhiljainsam/draggable-priority-list",
+ "name": "draggable-priority-list",
+ "slug": "draggable-priority-list",
+ "author": "nikhiljainsam",
+ "source_path": "components/nikhiljainsam/nikhiljainsam__draggable-priority-list.tsx",
+ "url": "https://21st.dev/@nikhiljainsam/components/draggable-priority-list",
+ "preview_url": "https://cdn.21st.dev/nikhiljainsam/draggable-priority-list/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A draggable priority list supporting both mouse drag-and-drop and full keyboard reordering (Space to grab, ArrowUp/Down to move, Enter to drop, Escape to cancel). Each row shows a rank number (with 'top'/'last' label), title, optional meta line, and a GripVertical drag handle. Reorders fire onChange with the new item order.",
+ "design_language": "Clean shadcn-styled list with card-bg, border-border, ring-ring tokens. Drag-over state shows ring-2 ring-ring. Keyboard-grabbed state shows ring-2 ring-ring with offset. Rank number column is monospaced with 'top'/'last' uppercase tracking-widest labels.",
+ "aesthetic": "accessible draggable priority list with keyboard support",
+ "components_breakdown": [
+  "DraggablePriorityList (default export): listbox with reordering via drag or keyboard",
+  "PriorityItem interface: {id, title, meta?}",
+  "DraggablePriorityListProps: items[], onChange(items[]), className",
+  "Uses useState for order[], dragging, dragOver, kbGrabbed"
+ ],
+ "key_features": [
+  "Drag-and-drop reorder via HTML5 draggable API",
+  "Full keyboard support: Space/Enter to grab, ArrowUp/Down to move, Escape to cancel",
+  "role='listbox' with role='option' items, aria-selected for grabbed state",
+  "aria-label per item: '${title}, rank N of M'",
+  "Rank number column with 'top' (rank 0) / 'last' (rank N-1) labels",
+  "GripVertical (lucide-react) drag handle",
+  "onChange callback fires with reordered items array",
+  "Keyboard hint footer showing Space/Arrows/Esc shortcuts"
+ ],
+ "interactions": [
+  "Mouse drag: onDragStart sets dragging rank, onDragOver sets dragOver, onDrop reorders",
+  "Keyboard: Space/Enter grabs, ArrowUp/Down moves grabbed item, Enter/Space drops, Escape cancels",
+  "Hover: bg-accent/40 + border-border/70",
+  "Dragging: opacity-90, cursor-grabbing, scale 1.02, shadow-lg",
+  "Drag over: border-ring + bg-accent/20",
+  "Keyboard grabbed: ring-2 ring-ring ring-offset"
+ ],
+ "when_to_use": [
+  "Task/priority management interfaces",
+  "Kanban-style card reordering",
+  "Playlist/queue reordering",
+  "Any list where users need to reorder items with accessibility"
+ ],
+ "when_not_to_use": [
+  "Read-only lists (reorder overhead unnecessary)",
+  "Lists with >50 items (drag-and-drop becomes unwieldy)",
+  "Apps needing nested/grouped reordering (this is flat)"
+ ],
+ "accessibility_notes": "Excellent accessibility: role='listbox'/'option', aria-selected, aria-label with rank context, full keyboard support with grab/move/drop/cancel semantics, kbd hints visible. Focus management via focusItem() after reorder. One of the few drag lists that's truly keyboard-usable.",
+ "customization_guide": "Pass items[{id, title, meta?}] and onChange(items[]) callback. Adjust styling via className. Change 'top'/'last' labels by editing the rank-label conditional. Add custom row content by extending PriorityItem type and the body div.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 169,
+ "tags": [
+  "list",
+  "drag-and-drop",
+  "keyboard-nav",
+  "accessible",
+  "reorder",
+  "priority",
+  "shadcn",
+  "lucide-react",
+  "dark-mode",
+  "tailwind"
+ ],
+ "similar_components": [
+  "nayan_radadiya6/timeline-rail",
+  "nikhiljainsam/draggable-priority-list"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

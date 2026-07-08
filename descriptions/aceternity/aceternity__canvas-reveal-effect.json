@@ -1,0 +1,98 @@
+{
+ "uid": "aceternity/aceternity/canvas-reveal-effect",
+ "name": "CanvasRevealEffect",
+ "slug": "canvas-reveal-effect",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__canvas-reveal-effect.tsx",
+ "url": "https://21st.dev/@aceternity/components/canvas-reveal-effect",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/canvas-reveal-effect.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/canvas-reveal-effect.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 537,
+ "likes": 17,
+ "bookmarks": 357,
+ "created_at": "2024-12-02T16:37:59.664217",
+ "original_prompt": "A dot background that expands on hover, as seen on Clerk's website\n\nFeatures:\n-  Animated Reveal: Smooth animations grab users' attention as content pops up.  \n-  Customizable Speed: Tweak the animation speed to match the vibe you want.  \n-  Color and Opacity Control: Play around with colors and opacities for cool visual effects.  \n-  Dot Matrix Effect: Add a modern, techy look with a dot matrix pattern.  \n-  Gradient Overlay: Use an optional gradient overlay for extra visual depth.  \n-  Responsive Design: Fits perfectly on any screen size for a consistent experience.  \n\nExample Use Cases:  \n-  Call to Action on Landing Page: Use fun animations to highlight important actions or offers.  \n-  Cards on Landing Page: Make card displays pop with dynamic reveal effects to showcase key info.\n",
+ "what_it_does": "Renders a full-bleed WebGL canvas via @react-three/fiber running a custom GLSL fragment shader that paints an animated dot-matrix grid. Each dot's opacity is driven by per-cell random + u_time, with an intro animation (distance-based offset reveals cells outward from center). Configurable colors, opacities, dotSize, animationSpeed, and an optional gradient overlay.",
+ "design_language": "WebGL dot-matrix reveal in the Aceternity dark/glass style — the shader renders a centered grid of dots whose opacity varies per-cell over time, with an intro offset that reveals dots from the center outward. Default colors are cyan ([0, 255, 255]); optional bg-gradient-to-t from-gray-950 overlay adds depth.",
+ "aesthetic": "WebGL dot matrix reveal, techy card accent.",
+ "components_breakdown": [
+  "CanvasRevealEffect — main component with animationSpeed, opacities, colors, containerClassName, dotSize, showGradient props",
+  "DotMatrix — configures uniforms (u_colors, u_opacities, u_total_size, u_dot_size) and renders the Shader",
+  "ShaderMaterial — builds a THREE.ShaderMaterial with custom vertex + fragment shaders, glslVersion GLSL3",
+  "Shader — wraps ShaderMaterial in a <Canvas> with useFrame updating u_time",
+  "Fragment shader — random + map + intro_offset (distance from center) for reveal animation"
+ ],
+ "key_features": [
+  "Custom GLSL3 fragment shader with PHI-based random, map function, and distance-based intro offset",
+  "Up to 3 colors blended via show_offset (per-cell random index 0-5)",
+  "10-value u_opacities array for per-dot opacity variation",
+  "Per-frame u_time updates via useFrame (capped at maxFps=60)",
+  "Custom blending (SrcAlpha + One) for additive light feel",
+  "Optional bg-gradient-to-t from-gray-950 overlay (showGradient)"
+ ],
+ "interactions": [
+  "Purely ambient — no user interaction affects the shader",
+  "Animation plays continuously (u_time increments)"
+ ],
+ "when_to_use": [
+  "Card hover reveals (used by CardSpotlight) needing a techy dot-matrix effect",
+  "Hero or section backgrounds wanting a generative dot pattern",
+  "Anywhere a WebGL reveal accent is preferred over CSS"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages — WebGL canvas with custom shaders is GPU-heavy",
+  "Mobile contexts where WebGL may be unreliable",
+  "Sections requiring reduced-motion (no guard, shader always animates)"
+ ],
+ "accessibility_notes": "Purely decorative canvas with no ARIA. No keyboard interaction. WebGL will not render on devices without GPU support — provide a fallback. No prefers-reduced-motion guard.",
+ "customization_guide": "Pass colors=[[r,g,b]] (1-3 colors), opacities=[0-1] (10 values), dotSize (default 3), animationSpeed (0.1-1.0), and showGradient. The shader source is a template string — extend the `shader` prop in DotMatrix for custom effects (already used for the intro offset). The 60fps cap is in ShaderMaterial useFrame.",
+ "dependencies": {
+  "runtime": [
+   "@react-three/fiber",
+   "three",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 308,
+ "tags": [
+  "webgl",
+  "shader",
+  "dot-matrix",
+  "reveal",
+  "three-js",
+  "react-three-fiber",
+  "glsl",
+  "dark-mode",
+  "techy",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/card-spotlight",
+  "aceternity/vortex",
+  "aceternity/sparkles"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props",
+   "tailwind-classes"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

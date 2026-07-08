@@ -1,0 +1,146 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/animated-shader-hero",
+ "name": "animated-shader-hero",
+ "slug": "animated-shader-hero",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__animated-shader-hero.tsx",
+ "url": "https://21st.dev/@ravikatiyar/components/animated-shader-hero",
+ "preview_url": "https://cdn.21st.dev/ravikatiyar162/animated-shader-hero/default/preview.1755360493434.png",
+ "video_url": "https://cdn.21st.dev/ravikatiyar162/animated-shader-hero/default/video.1755360493434.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 1303,
+ "likes": 0,
+ "bookmarks": 2504,
+ "created_at": "2025-08-16T16:08:24.205421",
+ "original_prompt": "Animated Shader Hero\nA stunning React hero component with animated WebGL shader backgrounds, smooth animations, and fully customizable content. Perfect for modern landing pages and SaaS websites.",
+ "what_it_does": "Renders a full-screen hero section with a live WebGL2 fragment shader background that procedurally generates flowing cloud- and fire-like noise patterns, driven by time and pointer position. Overlaid foreground content includes an orange-themed trust badge, two-line gradient headline, subtitle, and primary/secondary CTA buttons that fade in on mount with staggered delays. The shader accepts multi-touch pointer input and respects device pixel ratio for crisp rendering.",
+ "design_language": "Dark cinematic aesthetic with a warm orange-to-amber accent palette layered over the procedurally generated shader backdrop. Typography uses bold gradient-clipped headlines with fade-up keyframe animations, while buttons adopt glass-pill forms with subtle backdrop blur. The composition feels like a sci-fi product launch with high-contrast white text against deep blacks and molten orange flows.",
+ "aesthetic": "cinematic SaaS marketing hero with a live generative WebGL shader background",
+ "components_breakdown": [
+  "useShaderBackground hook: manages WebGL2Renderer lifecycle, pointer tracking, animation loop and resize",
+  "WebGLRenderer class: compiles fragment/vertex shaders, renders a full-screen quad with time/uniform inputs",
+  "PointerHandler class: tracks multi-touch pointer positions and movement deltas on the canvas",
+  "Hero component: overlay UI with trust badge, gradient headline, subtitle and CTA buttons",
+  "defaultShaderSource: GLSL fragment shader computing layered fbm noise clouds and color modulation"
+ ],
+ "key_features": [
+  "WebGL2 fragment shader with fbm noise and cloud rendering",
+  "Multi-touch pointer interaction feeds shader uniforms",
+  "Staggered fade-in CSS keyframe animations for headline and CTAs",
+  "Device pixel ratio aware canvas sizing with resize handling",
+  "Animated gradient text using background-clip",
+  "Custom orange/amber theme with glassmorphism buttons"
+ ],
+ "interactions": [
+  "Pointer movement updates shader touch/move uniforms in real time",
+  "CTA buttons scale up and glow on hover",
+  "Background shader continuously animates via requestAnimationFrame"
+ ],
+ "when_to_use": [
+  "SaaS landing pages needing a striking animated hero",
+  "Product launches where a generative visual backdrop sets the tone",
+  "Marketing sites that benefit from interactive WebGL",
+  "Showcase pages that can afford a heavier GPU-driven hero"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained mobile-first surfaces where WebGL is overkill",
+  "Accessibility-critical pages requiring strict motion reduction",
+  "Static content sites where the shader would distract from messaging"
+ ],
+ "accessibility_notes": "No reduced-motion guard is provided, so users with vestibular sensitivities cannot disable the shader animation. Foreground text uses plain <h1>/<p> and real <button> elements, but color contrast over a constantly shifting background may be inconsistent.",
+ "customization_guide": "Swap the defaultShaderSource string to render a completely different WebGL scene without touching the React layer. Headline, subtitle, trust badge and button labels are passed via the HeroProps interface for easy copy edits. Theme colors are hardcoded as Tailwind orange/amber utilities and would need class overrides to retheme.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 532,
+ "tags": [
+  "hero",
+  "webgl",
+  "shader",
+  "background-effect",
+  "animated",
+  "marketing",
+  "saas",
+  "gradient",
+  "cinematic",
+  "pointer-interaction",
+  "canvas",
+  "fractal-noise"
+ ],
+ "similar_components": [
+  "ravikatiyar162/floating-icons-hero-section",
+  "ravikatiyar162/hero-3",
+  "ravikatiyar162/modern-hero-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "bg-orange-500/10",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-orange-500/20",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "border-orange-300/30",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "border-orange-300/50",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "from-orange-300",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "from-orange-500",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "from-orange-600",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "from-yellow-300",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(1,2,3)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses Tailwind color classes (bg-orange-500/10, bg-orange-500/20, border-orange-300/30, border-orange-300/50, from-orange-300). Find/replace these strings in the source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 9
+ }
+}

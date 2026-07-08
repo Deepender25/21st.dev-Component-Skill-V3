@@ -1,0 +1,81 @@
+{
+ "uid": "designali-in/components/designali-in/fluid-dynamics",
+ "name": "fluid-dynamics",
+ "slug": "fluid-dynamics",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__fluid-dynamics.tsx",
+ "url": "https://21st.dev/@aliimam/components/fluid-dynamics",
+ "preview_url": "https://cdn.21st.dev/designali-in/fluid-dynamics/default/preview.1757260003405.png",
+ "video_url": "https://cdn.21st.dev/designali-in/fluid-dynamics/default/video.1757260003405.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 11,
+ "likes": 0,
+ "bookmarks": 38,
+ "created_at": "2025-09-07T15:43:27.457231",
+ "original_prompt": "You can adjust all the physics parameters, visual settings, and interaction modes without modifying the component code.",
+ "what_it_does": "Implements a real-time Navier-Stokes fluid simulation on a fixed full-viewport canvas, rendering density as a black→red→yellow→white heat-map. Mouse movement injects density and velocity; touch events work on mobile. When the cursor is idle, a circular auto-animated source orbits the simulation grid to keep things moving. All physics parameters (viscosity, diffusion, iterations, strength, radius) and visualization toggles are exposed as props.",
+ "design_language": "Scientific visualization aesthetic with a thermal heat-map palette. The full-bleed fixed canvas and absence of UI chrome make it feel like a screensaver or experimental art piece rather than a typical UI component.",
+ "aesthetic": "Scientific generative-art background.",
+ "components_breakdown": [
+  "FluidDynamics: full-screen canvas component that owns the simulation state in a ref",
+  "Simulation solvers: diffuse, advect, project, velStep, densStep implement the classic stable-fluids algorithm",
+  "Heat-map color generator: builds 500-step black→red→yellow→white RGB lookup arrays",
+  "Hidden canvas: low-resolution ImageData buffer that is scaled up to the visible canvas"
+ ],
+ "key_features": [
+  "Stable-fluids Navier-Stokes simulation with diffuse, advect, and project steps",
+  "Heat-map color palette (black → red → yellow → white) for density visualization",
+  "Mouse and touch input inject density and velocity at the cursor",
+  "Auto-animated circular source keeps the simulation alive when idle",
+  "Configurable viscosity, diffusion, iterations, strength, radius, and visualization toggles",
+  "Low-res offscreen canvas upscaled for performance"
+ ],
+ "interactions": [
+  "Hover/move the mouse to inject density and velocity",
+  "Touch and drag on mobile to inject density and velocity",
+  "Auto-animation resumes when the cursor leaves the canvas"
+ ],
+ "when_to_use": [
+  "Experimental hero sections for creative brands",
+  "Generative-art showcases and product demos",
+  "Interactive backgrounds for music or art sites"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained or low-end devices (heavy per-frame JS work)",
+  "Pages that need the canvas to remain static or keyboard accessible"
+ ],
+ "accessibility_notes": "The canvas is purely decorative with no role or label and the auto-animation runs continuously. Mark the container aria-hidden and gate the simulation under prefers-reduced-motion to be safe.",
+ "customization_guide": "Tweak width, height, iterations, strength, radius, viscosity, diffusion, showVelocity, showDensity, addVelocity, addDensity, animate, and circle through props. The palette and physics constants are hardcoded inside the component; changing the heat-map look requires editing generateColorArrays.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 561,
+ "tags": [
+  "canvas",
+  "fluid-simulation",
+  "navier-stokes",
+  "background-effect",
+  "interactive",
+  "generative-art",
+  "heat-map",
+  "animation",
+  "mouse-tracking",
+  "experimental",
+  "hero"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

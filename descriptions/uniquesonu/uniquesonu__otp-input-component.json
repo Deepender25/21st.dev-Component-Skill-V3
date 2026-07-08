@@ -1,0 +1,96 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/otp-input-component",
+ "name": "otp-input-component",
+ "slug": "otp-input-component",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__otp-input-component.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/otp-input-component",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/otp-input-component/default/preview.1755223594559.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 311,
+ "likes": 0,
+ "bookmarks": 174,
+ "created_at": "2025-08-14T13:26:33.660516",
+ "original_prompt": null,
+ "what_it_does": "A 6-digit OTP input with full keyboard support: typing a digit auto-advances focus, Backspace clears current or jumps to previous, ArrowLeft/Right navigates, and paste fills as many cells as possible. The component exposes onComplete and onValueChange callbacks, supports disabled and error states, and includes a demo with verify/success/error/reset flows (success on '123456').",
+ "design_language": "Clean verification-card aesthetic — six 40x48 bordered inputs with focus ring, destructive red border + ring on error, muted-foreground placeholder, and a card layout with header, OTP row, status message, reset button, and resend-code footer. Ships its own shadcn-style CSS variables for both light and dark.",
+ "aesthetic": "Accessible 6-digit OTP input with paste, keyboard nav, and demo flow.",
+ "components_breakdown": [
+  "OTPInput — the component, owns values array + inputRefs, exposes length, onComplete, onValueChange, disabled, error, errorMessage, className",
+  "handleChange — strips non-digits, takes last char, advances focus, calls onComplete when all filled",
+  "handleKeyDown — Backspace (clear or jump back), ArrowLeft/Right navigation",
+  "handlePaste — extracts digits, fills cells, focuses next empty, calls onComplete if complete",
+  "handleFocus — selects the cell content for easy overwrite",
+  "OTPDemo — default export, owns otp/isVerifying/hasError/isSuccess state and the verify flow (success on '123456')",
+  "Inline <style jsx global> — defines all shadcn CSS variables for :root and .dark"
+ ],
+ "key_features": [
+  "Auto-advance on digit input",
+  "Backspace clears current or jumps to previous cell",
+  "ArrowLeft/Right keyboard navigation between cells",
+  "Paste fills multiple cells at once",
+  "onSelect on focus for easy overwrite",
+  "onComplete callback when all cells are filled",
+  "onValueChange callback on every change",
+  "Disabled state with cursor-not-allowed + opacity-50",
+  "Error state with destructive border + ring",
+  "Demo flow: verifying -> success ('123456') or error -> reset"
+ ],
+ "interactions": [
+  "Typing a digit auto-advances focus to the next cell",
+  "Backspace clears the current cell, or jumps to the previous and clears it",
+  "ArrowLeft/Right moves focus between cells",
+  "Pasting digits fills as many cells as possible",
+  "Focusing a cell selects its content for easy overwrite",
+  "Completing all cells calls onComplete (demo triggers verify after 1.5s)",
+  "Reset clears the OTP and all state"
+ ],
+ "when_to_use": [
+  "OTP / 2FA / SMS code verification screens",
+  "Apps needing accessible, keyboard-friendly OTP input",
+  "Sections where paste support is expected",
+  "Pages using shadcn-style CSS variables"
+ ],
+ "when_not_to_use": [
+  "Simple single-input OTP (this is a per-digit layout)",
+  "Projects that already ship shadcn CSS variables (the inline <style> may conflict)",
+  "Apps needing alphanumeric OTP (this strips to digits only)"
+ ],
+ "accessibility_notes": "Inputs are real <input> elements with inputMode='numeric' and pattern='[0-9]*' for mobile numeric keyboards. Focus ring is visible. Error state is conveyed by color (destructive) but lacks aria-invalid or aria-describedby for screen readers. The demo status messages ('Verifying...', '✓ Verification successful', 'Invalid code') are real text.",
+ "customization_guide": "Pass length (default 6), onComplete, onValueChange, disabled, error, errorMessage, and className to OTPInput. The demo's success code ('123456') and verify delay (1.5s) are in OTPDemo. The inline <style jsx global> defines shadcn CSS variables — remove it if your project already provides them.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 330,
+ "tags": [
+  "otp",
+  "input",
+  "verification",
+  "accessible",
+  "keyboard-nav",
+  "paste",
+  "2fa",
+  "form",
+  "auth"
+ ],
+ "similar_components": [
+  "uniquesonu/auto-resizing-ai-input",
+  "uniquesonu/advanced-file-upload",
+  "uniquesonu/animated-to-do-list"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,94 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/animated-shifting-tab-component",
+ "name": "animated-shifting-tab-component",
+ "slug": "animated-shifting-tab-component",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__animated-shifting-tab-component.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/animated-shifting-tab-component",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/animated-shifting-tab-component/default/preview.1755223435512.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 461,
+ "likes": 0,
+ "bookmarks": 272,
+ "created_at": "2025-08-14T13:23:55.621714",
+ "original_prompt": null,
+ "what_it_does": "A hover-driven shifting dropdown nav: three pill tabs (Products, Pricing, Blog) each open a positioned dropdown panel below them with directional slide animation (left/right depending on tab order). A small arrow 'nub' on top of the dropdown panel slides horizontally to point at the currently hovered tab, measuring each tab's center via getBoundingClientRect. Each tab renders its own custom content (Products multi-column links, Pricing icon grid, Blog image cards).",
+ "design_language": "Dark neutral dropdown aesthetic — neutral-900 gradient panel with hairline neutral-600 border, neutral-400 link text that lightens on hover, indigo-300 accents on the 'View more' links and Pricing icons. The dropdown fades and slides in from y:8 with a 0.25s ease.",
+ "aesthetic": "Hover-driven shifting dropdown with directional slide and pointer nub.",
+ "components_breakdown": [
+  "ShiftingDropDown — exported wrapper, mounts Tabs on a centered background",
+  "Tabs — owns selected + dir state, handles mouseLeave to close, renders Tab buttons + AnimatePresence Content",
+  "Tab — pill button with chevron that rotates 180deg when selected, sets selected + dir on hover/click",
+  "Content — motion.div dropdown panel with initial/animate/exit y:8 + opacity, renders Bridge + Nub + per-tab Component",
+  "Bridge — invisible 24px strip connecting the tabs to the dropdown (prevents mouse-leave flicker)",
+  "Nub — small rotated square on top of the panel that animates its left position to the hovered tab's center",
+  "Products / Pricing / Blog — three content components rendered based on selected tab",
+  "TABS — config array of {title, Component, id}"
+ ],
+ "key_features": [
+  "Directional slide animation (x:100 for left, x:-100 for right) based on tab order",
+  "Arrow nub on top of the dropdown that slides horizontally to the hovered tab's center",
+  "getBoundingClientRect-based nub positioning recalculated on each selection",
+  "Bridge element prevents flicker when moving the mouse from tab to dropdown",
+  "Three custom content components (Products multi-column, Pricing icon grid, Blog image cards)",
+  "Pill tabs with chevron that rotates 180deg when selected"
+ ],
+ "interactions": [
+  "Hovering a tab opens the dropdown and slides it in from the appropriate direction",
+  "Hovering a different tab slides content in the opposite direction",
+  "The arrow nub slides horizontally to point at the hovered tab",
+  "Mouse-leaving the Tabs container closes the dropdown",
+  "Clicking a tab also opens it (touch-friendly)"
+ ],
+ "when_to_use": [
+  "Marketing nav bars with rich dropdown content per top-level item",
+  "SaaS sites where Products/Pricing/Blog each need a mega-menu",
+  "Sections already using framer-motion + react-icons",
+  "Desktop-first navs where hover-driven exploration is expected"
+ ],
+ "when_not_to_use": [
+  "Mobile-first navs — hover doesn't apply (click works but the UX is awkward)",
+  "Sites without framer-motion or react-icons installed",
+  "Navs where tabs should reflect a route rather than hover state"
+ ],
+ "accessibility_notes": "Tabs are real buttons with unique ids, but there's no aria-expanded, aria-controls, or keyboard arrow navigation between tabs. The dropdown content has no role=menu or focus management. Mouse-leaving closes the dropdown with no keyboard equivalent.",
+ "customization_guide": "Edit the TABS array to swap titles and Components — each Component receives no props. The dropdown width (w-96) and tab pill styling are inline. The nub's clipPath polygon creates the triangle shape; adjusting its size requires editing the className.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "react-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 290,
+ "tags": [
+  "dropdown",
+  "mega-menu",
+  "navbar",
+  "hover-animation",
+  "framer-motion",
+  "tabs",
+  "navigation",
+  "marketing",
+  "dark"
+ ],
+ "similar_components": [
+  "uniquesonu/slide-tabs",
+  "uniquesonu/glow-menu",
+  "uniquesonu/animated-chip-tab-component"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,93 @@
+{
+ "uid": "designali-in/components/designali-in/liquid-glass-button",
+ "name": "liquid-glass-button",
+ "slug": "liquid-glass-button",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__liquid-glass-button.tsx",
+ "url": "https://21st.dev/@aliimam/components/liquid-glass-button",
+ "preview_url": "https://cdn.21st.dev/designali-in/liquid-glass-button/default/preview.1750605472950.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2840,
+ "likes": 0,
+ "bookmarks": 3376,
+ "created_at": "2025-06-22T15:17:59.986793",
+ "original_prompt": "Liquid Glass Button",
+ "what_it_does": "A trio of button primitives including a standard shadcn-style Button, a LiquidButton that renders an SVG filter (feTurbulence + feDisplacementMap) on a backdrop-filtered surface to mimic Apple-style liquid glass, and a MetalButton with gradient sheen, shine effect, and press/hover state tracking. Each variant supports asChild slotting via Radix Slot.",
+ "design_language": "Three distinct material languages live in one file: shadcn flat default variants, an Apple visionOS-inspired liquid-glass effect using SVG displacement of backdrop content, and a metallic embossed look with multi-stop gradients, inset shadows, and a moving sheen overlay. The liquid variant relies on layered inset box-shadows plus a turbulence-driven SVG displacement filter to refract content behind the button.",
+ "aesthetic": "Premium glassmorphism mixed with metallic skeuomorphism — desktop OS UI polish.",
+ "components_breakdown": [
+  "Button: shadcn-style cva button with default/destructive/cool/outline/secondary/ghost/link variants.",
+  "LiquidButton: button with absolute glass-refraction layer using SVG feTurbulence/feDisplacementMap on a backdrop-filter surface, plus dark-mode aware inset shadows.",
+  "GlassFilter: hidden SVG defs exporting the #container-glass displacement filter.",
+  "MetalButton: gradient-metal button with shine sweep, press translate, hover brightness, and touch-device detection.",
+  "ShineEffect: opacity-animated gradient sweep overlay revealed on press."
+ ],
+ "key_features": [
+  "Three button systems in one file (flat, liquid glass, metallic)",
+  "Liquid-glass effect via SVG turbulence displacement of backdrop content",
+  "Touch device detection disables hover-driven transforms on MetalButton",
+  "Dark-mode-specific inset shadow definitions for the glass effect",
+  "asChild prop supported on Button and LiquidButton via Radix Slot",
+  "cva variant/size variants for Button and LiquidButton"
+ ],
+ "interactions": [
+  "Hover: LiquidButton scales 1.05; MetalButton brightens inner gradients",
+  "Press (mousedown/touchstart): MetalButton translates down 2.5px and scales to 0.99, ShineEffect fades in",
+  "Touch: hover states suppressed when touch device detected",
+  "Keyboard: focus-visible ring via focus-visible:ring on LiquidButton"
+ ],
+ "when_to_use": [
+  "VisionOS-style hero CTAs requiring a refractive glass material",
+  "Marketing pages that need a premium metallic call-to-action",
+  "Design systems that want one import exposing flat, glass, and metal button styles",
+  "Dark/light themed apps that need automatic shadow swapping"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical forms where SVG filter fallbacks are important",
+  "Performance-sensitive lists — the SVG displacement filter is expensive on each button instance",
+  "Apps without the @/lib/utils cn helper and tailwind theme tokens"
+ ],
+ "accessibility_notes": "Buttons use native <button> elements and forward refs; LiquidButton exposes focus-visible rings, but the LiquidButton export statement references liquidbuttonVariants and LiquidButton before declaration (hoisting works at runtime but is fragile). No explicit aria attributes beyond standard button semantics.",
+ "customization_guide": "Swap color variants by editing the colorVariants map for MetalButton or by overriding tailwind tokens for Button. The glass displacement intensity is controlled by the feDisplacementMap scale attribute (70) in GlassFilter — lower for subtle, higher for dramatic. Adding new LiquidButton sizes means extending the size variant map in cva.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-slot",
+   "class-variance-authority"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 382,
+ "tags": [
+  "button",
+  "glassmorphism",
+  "metallic",
+  "skeuomorphic",
+  "cva",
+  "radix-slot",
+  "svg-filter",
+  "shine-effect",
+  "press-animation",
+  "touch-aware",
+  "dark-mode",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/liquid-glass-card",
+  "designali-in/shiny-button",
+  "designali-in/glowing-shadow"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

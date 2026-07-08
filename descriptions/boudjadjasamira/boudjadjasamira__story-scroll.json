@@ -1,0 +1,88 @@
+{
+ "uid": "boudjadjasamira/components/boudjadjasamira/story-scroll",
+ "name": "story-scroll",
+ "slug": "story-scroll",
+ "author": "boudjadjasamira",
+ "source_path": "components/boudjadjasamira/boudjadjasamira__story-scroll.tsx",
+ "url": "https://21st.dev/@boudjadjasamira/components/story-scroll",
+ "preview_url": "https://cdn.21st.dev/boudjadjasamira/story-scroll/default/preview.1777905625968.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 63,
+ "likes": 0,
+ "bookmarks": 1952,
+ "created_at": "2026-05-04T14:40:24.04262",
+ "original_prompt": null,
+ "what_it_does": "A scroll-driven storytelling container that pins full-screen sections and rotates each one into place as the user scrolls. Each FlowSection is staggered with a 30-degree rotation that scrubs back to zero before the next section pins underneath, producing a layered, page-flipping narrative rhythm. It gracefully disables itself when the user prefers reduced motion.",
+ "design_language": "Editorial scroll-theatre with cinematic full-bleed sections and bottom-left rotation pivots. The aesthetic relies on motion choreography rather than ornamentation, with each panel stacked by z-index like overlapping cards in a deck.",
+ "aesthetic": "Scroll-driven narrative presentation with pin-and-rotate section transitions",
+ "components_breakdown": [
+  "FlowSection: full-screen section wrapper with aria-label and data-flow-section marker for the scroll engine to target",
+  "FlowArt: top-level main container that registers GSAP ScrollTrigger, queries all FlowSection children, and orchestrates the pin + rotation timeline",
+  "cx: tiny classname joiner used internally"
+ ],
+ "key_features": [
+  "GSAP ScrollTrigger powered pinning and rotation scrub",
+  "Respects prefers-reduced-motion via matchMedia listener",
+  "Automatic z-index stacking so later sections overlay earlier ones",
+  "Pinned sections with pinSpacing:false so layout stays compact",
+  "Cleanup kills all ScrollTriggers on unmount"
+ ],
+ "interactions": [
+  "Scroll down: incoming section rotates from 30deg to 0deg while pinned",
+  "Scroll up: rotation reverses back to 30deg as section leaves viewport",
+  "Reduced-motion users see static sections with no pinning or rotation"
+ ],
+ "when_to_use": [
+  "Long-form storytelling pages where each screen is a chapter",
+  "Portfolio or case-study reveals that want a tactile flip rhythm",
+  "Product launch pages that need full-bleed imagery per section",
+  "Marketing narratives where pacing matters more than density"
+ ],
+ "when_not_to_use": [
+  "Content-heavy dashboards or admin panels where pinning frustrates scanning",
+  "Mobile-first sites where ScrollTrigger jank is unacceptable",
+  "Accessibility-critical pages where motion must be absent, not just degrade"
+ ],
+ "accessibility_notes": "Main landmark and aria-label are present, and reduced-motion users get a static fallback, but content order remains DOM order so screen-reader flow is preserved. Keyboard users still need to scroll naturally — there is no focus management between pinned sections.",
+ "customization_guide": "Drop FlowSection children freely; the engine auto-discovers them via the data-flow-section attribute. Tweak the rotation angle (30deg) and scrub start/end positions inside the useGSAP callback, and adjust the px-[4vw] padding on FlowSection to change breathing room. Anything beyond rotation/pin timing would require restructuring the timeline.",
+ "dependencies": {
+  "runtime": [
+   "gsap",
+   "@gsap/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 135,
+ "tags": [
+  "scroll-animation",
+  "storytelling",
+  "gsap",
+  "scrolltrigger",
+  "pin",
+  "rotation",
+  "narrative",
+  "full-screen",
+  "section",
+  "marketing",
+  "editorial",
+  "reduced-motion"
+ ],
+ "similar_components": [
+  "acetensity/scroll-locked-sections",
+  "youssef-aasar/scroll-story"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

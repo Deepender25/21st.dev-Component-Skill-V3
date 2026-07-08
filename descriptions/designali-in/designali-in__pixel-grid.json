@@ -1,0 +1,88 @@
+{
+ "uid": "designali-in/components/designali-in/pixel-grid",
+ "name": "pixel-grid",
+ "slug": "pixel-grid",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__pixel-grid.tsx",
+ "url": "https://21st.dev/@aliimam/components/pixel-grid",
+ "preview_url": "https://cdn.21st.dev/designali-in/pixel-grid/default/preview.1755486352974.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 1890,
+ "likes": 0,
+ "bookmarks": 2210,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "Renders a fixed full-viewport canvas of pixels arranged in a grid (default 10×10 effective columns/rows sized by pixelSize + pixelSpacing). Each pixel has independent lifecycle: born fade-in, lit lifespan, death fade-out, then respawn with new random alpha tier (1, 0.5, or 0.1) and life/offLife values. Optional glow effect via shadowBlur. Configurable bgColor, pixelColor, pixelSize, pixelSpacing, fade rates, life ranges, and glow toggle.",
+ "design_language": "Generative pixel-grid field — small squares (default 3×3) tiled across the viewport, each independently fading in/out with random alpha tiers and lifespans. Optional glow adds shadowBlur for a CRT-phosphor look. Strong retro-tech aesthetic.",
+ "aesthetic": "Generative pixel grid — CRT-phosphor twinkle field.",
+ "components_breakdown": [
+  "PixelGrid: exported client component with canvasRef, pixelsRef, isAppeared state.",
+  "Pixel interface: xPos/yPos, alpha, maxAlpha, life, offLife, isLit, dying, deathFade, bornFade, randomizeSelf().",
+  "randomAlpha: returns 1 (10%), 0.5 (10%), or 0.1 (80%) based on Math.random()*100.",
+  "randomizePixelAttrs: factory building a Pixel with random life/offLife within configured ranges.",
+  "initPixels: builds pixel array based on viewport cols/rows (window.innerWidth/innerHeight divided by pixelSize + spacing).",
+  "drawPixel: handles born fade-in, lit lifespan countdown, death fade-out, and respawn via randomizeSelf().",
+  "renderLoop: clears canvas (or fills bgColor), optionally applies shadowBlur for glow, draws each pixel via rAF.",
+  "resizeCanvas: updates canvas width/height on window resize (does not reinitialize pixels)."
+ ],
+ "key_features": [
+  "Per-pixel lifecycle: born fade-in → lit → death fade-out → respawn",
+  "Three alpha tiers (1, 0.5, 0.1) with 80% chance of dim pixels",
+  "Configurable pixelSize (default 3), pixelSpacing (default 3)",
+  "Configurable fade rates: pixelDeathFade (default 10), pixelBornFade (default 50)",
+  "Configurable life ranges: pixelMaxLife/MinLife (default 500/250), pixelMaxOffLife/MinOffLife (default 500/200)",
+  "Optional glow via shadowBlur=8 + shadowColor=pixelColor",
+  "bgColor prop: 'transparent' for clearRect, or any color for fillRect"
+ ],
+ "interactions": [
+  "Passive — animation runs continuously",
+  "Window resize: updates canvas size (pixels do not reposition)"
+ ],
+ "when_to_use": [
+  "Background texture for retro-tech or sci-fi themed sites",
+  "Loading screens wanting a generative twinkle effect",
+  "Showcase of lifecycle-based particle systems"
+ ],
+ "when_not_to_use": [
+  "Apps targeting low-end mobile — full-viewport canvas with per-pixel lifecycle is GPU-heavy",
+  "Sections where foreground text needs to remain crisp (glow mode competes)",
+  "Pages needing deterministic patterns — pixels are random"
+ ],
+ "accessibility_notes": "Pure decorative canvas; no semantics, no aria. Mark aria-hidden='true'. The animation has no prefers-reduced-motion guard — add one for vestibular safety. Note: resizeCanvas does not reinitialize pixels so the grid will look sparse after resize until re-render.",
+ "customization_guide": "Pass pixelColor (hex, default '#0000ff'), pixelSize (default 3), pixelSpacing (default 3). Tune pixelDeathFade (10) and pixelBornFade (50) for faster/slower transitions. Adjust pixelMaxLife/MinLife (500/250) and pixelMaxOffLife/MinOffLife (500/200) for longer/shorter pixel lifespans. Set glow=true for shadowBlur phosphor effect. Set bgColor to a color string to fill instead of clear.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 199,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "pixel-grid",
+  "generative-art",
+  "lifecycle",
+  "glow",
+  "retro",
+  "crt-phosphor",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/stars-canvas",
+  "designali-in/dot-pattern",
+  "designali-in/canvas-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

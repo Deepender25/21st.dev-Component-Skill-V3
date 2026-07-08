@@ -1,0 +1,88 @@
+{
+ "uid": "aceternity/components/aceternity/text-reveal-card",
+ "name": "TextRevealCard",
+ "slug": "text-reveal-card",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__text-reveal-card.tsx",
+ "url": "https://21st.dev/@aceternity/components/text-reveal-card",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/text-reveal-card.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/text-reveal-card.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 133,
+ "likes": 8,
+ "bookmarks": 157,
+ "created_at": "2024-12-03T17:49:05.311639",
+ "original_prompt": "Mousemove effect to reveal text content at the bottom of the card.",
+ "what_it_does": "A 40rem dark card (#1d1c20) where moving the cursor horizontally drives a clip-path wipe that reveals a brighter revealText over a dimmer text. A vertical 8px gradient handle follows the cursor and tilts slightly based on its position (rotateDeg = (widthPercentage-50)*0.1). Touch handlers mirror mouse events so mobile users can wipe by dragging. A MemoizedStars layer adds 80 ambient twinkling dots behind the text.",
+ "design_language": "Dark editorial card: dim #323238 base text with a white→neutral-300 gradient reveal text that has a soft 4px text-shadow. The wipe handle is a vertical neutral-800 gradient bar. Behind the text, 80 white motion.span dots twinkle with random opacity and scale for a subtle starfield. White/[0.08] hairline border + rounded-lg.",
+ "aesthetic": "interactive text reveal with cursor-driven wipe and ambient stars",
+ "components_breakdown": [
+  "TextRevealCard — main component holding widthPercentage, isMouseOver, and rect state",
+  "TextRevealCardTitle — h2 styled text-white text-lg",
+  "TextRevealCardDescription — p styled text-[#a9a9a9] text-sm",
+  "Stars — 80 motion.span dots with random top/left/opacity/scale and infinite repeat",
+  "MemoizedStars — React.memo wrapper around Stars"
+ ],
+ "key_features": [
+  "clip-path inset wipe driven by relative cursor X position",
+  "Reveal text uses bg-clip-text gradient (white→neutral-300) with text-shadow",
+  "Wipe handle rotates subtly based on cursor offset from center",
+  "Touch handlers (onTouchStart/Move/End) mirror mouse for mobile",
+  "80-star ambient background with memoized random positions",
+  "Mask-image vertical fade for top/bottom of the text block"
+ ],
+ "interactions": [
+  "Mouse move: widthPercentage updates, clip-path wipes the reveal text and handle follows",
+  "Mouse enter/leave: toggles isMouseOver to switch between instant and 0.4s transitions",
+  "Touch move: same as mouse move for mobile drag"
+ ],
+ "when_to_use": [
+  "Marketing sections that want a 'scratch to reveal' headline",
+  "Pricing or feature cards where the reveal text is the punchline",
+  "Hero copy where ambient stars add atmosphere"
+ ],
+ "when_not_to_use": [
+  "Long-form content — the wipe is for short headline-length text",
+  "Pages that must respect prefers-reduced-motion (no guard)"
+ ],
+ "accessibility_notes": "Both text and revealText are rendered in the DOM so screen readers see them, but the wipe is mouse/touch-only; keyboard users can't trigger it. There is no aria-live or hidden labeling for the reveal.",
+ "customization_guide": "Swap text and revealText props to change content; the bg-[#1d1c20] and bg-[#323238] colors can be themed. The 80-star count is in the Stars component (Array(80)) and is easy to reduce. The rotate factor 0.1 controls handle tilt.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 188,
+ "tags": [
+  "card",
+  "text-reveal",
+  "clip-path",
+  "mouse-move",
+  "hover-animation",
+  "framer-motion",
+  "dark-mode",
+  "marketing",
+  "ambient",
+  "touch"
+ ],
+ "similar_components": [
+  "aceternity/diagram-card",
+  "aceternity/direction-aware-hover",
+  "aceternity/glowing-stars"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

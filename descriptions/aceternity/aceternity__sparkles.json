@@ -1,0 +1,89 @@
+{
+ "uid": "aceternity/aceternity/sparkles",
+ "name": "SparklesCore",
+ "slug": "sparkles",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__sparkles.tsx",
+ "url": "https://21st.dev/@aceternity/components/sparkles",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/sparkles.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/sparkles.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 4166,
+ "likes": 121,
+ "bookmarks": 3026,
+ "created_at": "2024-12-03T10:22:34.541759",
+ "original_prompt": "A configurable sparkles component that can be used as a background or as a standalone component.",
+ "what_it_does": "Wraps the @tsparticles/react engine with a SparklesCore component that initializes the slim particle engine on mount, renders a configurable field of white circle particles with animated opacity (twinkle), and supports click-to-push interactivity. Particle density, size range, speed, color, and background are all props; the wrapper fades in via framer-motion once particles load.",
+ "design_language": "Particle-field sparkle effect backed by the tspsarticles engine — small white circles with randomized opacity animation over a dark blue (#0d47a1 default) backdrop. The visual is intentionally minimal (single shape, single color, twinkle-only motion) so it reads as ambient starfield rather than a busy particle system.",
+ "aesthetic": "Starfield particle background, ambient tech.",
+ "components_breakdown": [
+  "SparklesCore — main component initializing @tsparticles/react and rendering the Particles canvas",
+  "motion.div wrapper — fades opacity 0 → 1 after particlesLoaded",
+  "Particle options object — fully-typed tsparticles config (color, opacity, size, move, interactivity)"
+ ],
+ "key_features": [
+  "Lazy-inits the tsparticles slim engine on mount via initParticlesEngine + loadSlim",
+  "Click-to-push interaction (quantity 4 per click) and hover-repulse (disabled by default)",
+  "Configurable particle density, min/max size, speed, color, and background",
+  "Fade-in via framer-motion useAnimation once particles are ready",
+  "fpsLimit of 120 with retina detection"
+ ],
+ "interactions": [
+  "Click anywhere on the canvas pushes 4 new particles",
+  "Hover repulse is configured but disabled by default (onHover.enable: false)",
+  "Resize updates the density-based particle count"
+ ],
+ "when_to_use": [
+  "Hero backgrounds needing an ambient starfield with optional click-to-spawn",
+  "Wrapper sections for testimonials or CTAs that benefit from subtle motion",
+  "Tech/AI product pages where the sparkle motif reinforces 'magic' branding"
+ ],
+ "when_not_to_use": [
+  "Pages with strict performance budgets — tsparticles adds ~100KB+ runtime",
+  "Light-mode sections — the default dark blue background and white particles assume dark canvas",
+  "Sections where users may rapidly click (e.g., game UIs) — particles accumulate without bound"
+ ],
+ "accessibility_notes": "The canvas is decorative and has no aria-label or role; pointer events trigger particle spawning but provide no semantic feedback. No prefers-reduced-motion handling — twinkle animation always runs.",
+ "customization_guide": "Tune particleDensity, minSize/maxSize, speed, particleColor, and background props for different moods (e.g., 50 density + 2px max for subtle, 300 density + 5px for dense). To enable hover-repulse, set interactivity.events.onHover.enable = true in the options object (requires forking the source).",
+ "dependencies": {
+  "runtime": [
+   "@tsparticles/react",
+   "@tsparticles/slim",
+   "@tsparticles/engine",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 434,
+ "tags": [
+  "background-effect",
+  "particles",
+  "starfield",
+  "sparkles",
+  "tsparticles",
+  "framer-motion",
+  "hero",
+  "dark-mode",
+  "interactive",
+  "canvas",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/stars-background",
+  "aceternity/shooting-stars",
+  "aceternity/aurora-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

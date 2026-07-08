@@ -1,0 +1,91 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/modern-animated-hero-section",
+ "name": "modern-animated-hero-section",
+ "slug": "modern-animated-hero-section",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__modern-animated-hero-section.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/modern-animated-hero-section",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/modern-animated-hero-section/default/preview.1755223553760.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 311,
+ "likes": 0,
+ "bookmarks": 174,
+ "created_at": "2025-08-14T13:25:53.832706",
+ "original_prompt": null,
+ "what_it_does": "A black, Matrix-style fullscreen hero where ~300 random ASCII characters fall continuously down the viewport while a centered monospace headline scrambles through six preset phrases using a custom TextScramble class. A handful of characters flicker green and scale up at any moment to mimic terminal glow. The component is fully self-contained and runs an animation loop via requestAnimationFrame.",
+ "design_language": "Cyberpunk terminal aesthetic — pure black canvas, monospace type, slate-600 falling characters with occasional neon-green #00ff00 highlighted 'active' characters that pulse with a white text-shadow glow. The scramble effect uses the classic '!<>-_\\\\/[]{}—=+*^?#' character set for transition noise.",
+ "aesthetic": "Matrix-rain cyberpunk terminal hero with text-scramble title.",
+ "components_breakdown": [
+  "TextScramble — vanilla class that drives a per-character scramble animation via requestAnimationFrame",
+  "ScrambledTitle — centered h1 that cycles six phrases through TextScramble with a 2s gap",
+  "RainingLetters — default export, owns the 300-character rain state, the active-flicker set, and the position-update RAF loop",
+  "createCharacters — factory that seeds 300 random chars at random x/y with random speeds",
+  "updateActiveIndices — 50ms interval that picks 3-6 random indices to highlight green",
+  "updatePositions — RAF loop that advances each character's y by its speed and recycles off-screen chars to the top with a new identity",
+  "Inline global style block — sets the .dud class color for scramble noise characters"
+ ],
+ "key_features": [
+  "300 simultaneously animated falling ASCII characters via requestAnimationFrame",
+  "Random 3-6 characters flicker to neon green every 50ms with scale + glow",
+  "Custom TextScramble class cycling 6 phrases through character-by-character noise",
+  "Characters recycle to the top with a fresh random identity when they fall off-screen",
+  "Monospace typography and pure-black background for a terminal feel",
+  "Inline <style jsx global> for the .dud noise-character color"
+ ],
+ "interactions": [
+  "Characters continuously fall — no user input needed",
+  "Active characters scale 1.25x, glow with a white shadow, and pulse",
+  "Title phrases cycle every ~2s with a scramble transition",
+  "Will-change hints on transform and top for smoother animation"
+ ],
+ "when_to_use": [
+  "Cyberpunk, hacker, or dev-tool landing heroes that want a Matrix vibe",
+  "Black-themed product launches where terminal aesthetic fits the brand",
+  "Section backgrounds that benefit from ambient motion",
+  "Demo/showcase pages where visual impact outweighs readability"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical pages — there is no semantic heading text, only scrambled noise",
+  "Performance-sensitive mobile pages — 300 RAF-driven DOM nodes is heavy",
+  "Sites where the brand voice is calm or enterprise-traditional",
+  "Sections that need to be readable while loading"
+ ],
+ "accessibility_notes": "The headline is constantly mutating text via innerHTML and provides no stable label for screen readers, and the rain is purely decorative without aria-hidden. There is no semantic h1 fallback and the entire component is keyboard-inaccessible as it has no interactive elements.",
+ "customization_guide": "Swap the phrases array in the ScrambledTitle effect for your own copy; the character pool and rain density live in the createCharacters useCallback (300 chars, full alphanumeric+symbols). Adjusting the green highlight requires editing the activeIndices className conditional and the inline text-shadow.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 242,
+ "tags": [
+  "hero",
+  "matrix-rain",
+  "text-scramble",
+  "cyberpunk",
+  "terminal",
+  "canvas-like",
+  "animation",
+  "monospace",
+  "dark",
+  "background-effect"
+ ],
+ "similar_components": [
+  "uniquesonu/animated-text-with-staggered-effect",
+  "uniquesonu/hover-text-effect",
+  "uniquesonu/modern-background-paths"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

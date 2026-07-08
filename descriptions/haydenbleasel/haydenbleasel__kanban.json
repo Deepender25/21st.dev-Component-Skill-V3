@@ -1,0 +1,86 @@
+{
+ "uid": "haydenbleasel/components/haydenbleasel/kanban",
+ "name": "KanbanBoard",
+ "slug": "KanbanBoard",
+ "author": "haydenbleasel",
+ "source_path": "components/haydenbleasel/haydenbleasel__kanban.tsx",
+ "url": "https://21st.dev/@haydenbleasel/components/KanbanBoard",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A composable kanban board built on @dnd-kit: a KanbanProvider wraps columns in a DndContext with rectIntersection collision detection, KanbanBoard columns are droppable surfaces that highlight outline-primary when a card is dragged over, KanbanCard items are draggable shadcn Cards that translate with the cursor while dragging, and KanbanHeader renders either custom children or a colored dot + name.",
+ "design_language": "Shadcn-minimal kanban — secondary-background board columns with rounded-md borders and outline-2 ring that turns primary on drag-over. Cards are shadcn Card p-3 with shadow-sm and cursor-grabbing while dragging.",
+ "aesthetic": "SaaS project-management kanban board",
+ "components_breakdown": [
+  "KanbanProvider: DndContext wrapper with rectIntersection collision detection and a CSS grid auto-cols-fr container",
+  "KanbanBoard: Droppable column with outline-2 ring that turns primary when isOver",
+  "KanbanCard: Draggable shadcn Card with transform-based position and dragging cursor",
+  "KanbanCards: Vertical flex container for cards inside a column",
+  "KanbanHeader: Either custom children or a colored dot + name row"
+ ],
+ "key_features": [
+  "Drag-and-drop via @dnd-kit/core (rectIntersection collision detection)",
+  "Droppable columns with outline-primary highlight on drag-over",
+  "Draggable cards with translate transform following cursor",
+  "Composable: KanbanProvider → KanbanBoard → (KanbanHeader, KanbanCards → KanbanCard[])",
+  "Card data carries index and parent for move logic",
+  "Custom KanbanHeader children supported (or name + color dot)",
+  "cursor-grabbing while a card is being dragged",
+  "Auto-cols-fr grid layout for equal-width columns"
+ ],
+ "interactions": [
+  "Drag a card between columns triggers onDragEnd with source/target info",
+  "Drag-over a column highlights it with outline-primary",
+  "Card visually follows cursor while dragging"
+ ],
+ "when_to_use": [
+  "Project management boards (todo/in-progress/done)",
+  "Any kanban-style drag-and-drop workflow UI",
+  "Apps already on shadcn + @dnd-kit"
+ ],
+ "when_not_to_use": [
+  "Apps without @dnd-kit/core installed",
+  "Read-only lists — the drag affordances add overhead",
+  "Mobile-first — touch drag needs additional sensors"
+ ],
+ "accessibility_notes": "@dnd-kit provides keyboard support via the listeners/attributes spread on KanbanCard. Cards are shadcn Card (div) elements — no role=listitem. Column highlight on drag-over is visual only. Consumers should add aria-labels and announcements as needed.",
+ "customization_guide": "Wrap your board layout in <KanbanProvider onDragEnd={...}> with <KanbanBoard id={statusId}> columns inside. Place <KanbanHeader> and <KanbanCards> with <KanbanCard> items in each column. Pass custom children to KanbanCard to replace the default name paragraph. Implement onDragEnd to actually move features between statuses.",
+ "dependencies": {
+  "runtime": [
+   "@dnd-kit/core"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 144,
+ "tags": [
+  "kanban",
+  "drag-and-drop",
+  "dnd-kit",
+  "shadcn",
+  "saas",
+  "project-management",
+  "board",
+  "compound-component"
+ ],
+ "similar_components": [
+  "haydenbleasel/gantt"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

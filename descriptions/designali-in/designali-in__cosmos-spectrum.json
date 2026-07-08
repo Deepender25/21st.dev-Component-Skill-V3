@@ -1,0 +1,89 @@
+{
+ "uid": "designali-in/components/designali-in/cosmos-spectrum",
+ "name": "cosmos-spectrum",
+ "slug": "cosmos-spectrum",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__cosmos-spectrum.tsx",
+ "url": "https://21st.dev/@aliimam/components/cosmos-spectrum",
+ "preview_url": "https://cdn.21st.dev/designali-in/cosmos-spectrum/default/preview.1755194891352.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 69,
+ "likes": 0,
+ "bookmarks": 401,
+ "created_at": "2025-08-14T18:08:17.988798",
+ "original_prompt": "The page will load with all the interactive features including the color theme switcher, GSAP animations, and the beautiful animated spectrum visualization.",
+ "what_it_does": "Renders a full-page hero that animates a character-split 'Cosmos Spectrum' title and a 'Scroll to explore' hint, then on scroll reveals nine vertical gradient bars that scale up from the bottom to form a chromatic spectrum wall with a centered tagline. Nine named color themes (original, blue-pink, blue-orange, sunset, purple, monochrome, pink-purple, blue-black, beige-black) can be selected via prop, with an optional gaussian blur on the bars. GSAP and ScrollTrigger are loaded from a CDN at runtime and orchestrates the entrance and scroll-scrubbed timeline.",
+ "design_language": "Editorial-spectrum vibe — full-bleed gradient bars evoke a prism or audio spectrum, set against a near-empty typographic stage with very tight tracking. Mobile styles shrink the hero to 12vw and stack content vertically, keeping the spectrum proportions fixed.",
+ "aesthetic": "Editorial portfolio hero with a generative-spectrum scroll reveal.",
+ "components_breakdown": [
+  "CosmicSpectrum: top-level component accepting `color` theme and `blur` flag",
+  "colorThemes: object mapping nine theme names to eight-stop hex palettes",
+  "setupAnimations: function that builds a GSAP entrance timeline plus a scroll-scrubbed timeline driving the spectrum reveal and title fade-in",
+  "splitText: helper that breaks a string into per-character spans for staggered animation",
+  "SVG spectrum: 9 vertical paths filled with per-stop linear gradients inside a clip path"
+ ],
+ "key_features": [
+  "Nine switchable color themes with light/dark tagline awareness",
+  "Optional gaussian blur on the spectrum bars via filter",
+  "GSAP timeline with staggered char blur-ins for the hero title and scroll hint",
+  "ScrollTrigger scrubbed timeline that scales the spectrum up and floats tagline + labels into place",
+  "Responsive mobile styles via styled-jsx media query",
+  "External GSAP scripts loaded dynamically from cdnjs"
+ ],
+ "interactions": [
+  "Scroll drives the scrubbed timeline (spectrum grows, tagline appears, labels rise)",
+  "Hero title and scroll hint animate in on mount",
+  "Window resize triggers ScrollTrigger.refresh()"
+ ],
+ "when_to_use": [
+  "Single-page editorial or portfolio hero where scroll should reveal a big visual statement",
+  "Brand sites that want a thematic color-spectrum 'moment'",
+  "Showcase pages for design studios, photographers, or music releases"
+ ],
+ "when_not_to_use": [
+  "Apps that cannot depend on external CDN scripts at runtime",
+  "Pages that need SSR-friendly content (GSAP runs only client-side after script injection)",
+  "Dense dashboards where a full-screen scroll choreography is distracting"
+ ],
+ "accessibility_notes": "Title is real text in an h1 but characters are wrapped in spans; the spectrum SVG is decorative without explicit aria-hidden. No prefers-reduced-motion handling, and GSAP timelines may move content off-screen in ways that affect keyboard focus order.",
+ "customization_guide": "Swap `colorThemes` entries or add new theme keys to extend the palette; toggle `blur` for a softer spectrum. Changing the SVG bar count or layout requires editing the hardcoded path coordinates, and replacing GSAP with another animation library would require rewriting `setupAnimations`.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 346,
+ "tags": [
+  "hero",
+  "scroll-animation",
+  "gsap",
+  "spectrum",
+  "gradient",
+  "editorial",
+  "portfolio",
+  "marketing",
+  "tailwind",
+  "client-only"
+ ],
+ "similar_components": [
+  "designali-in/hero-01",
+  "designali-in/hero-03",
+  "designali-in/hero-04"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

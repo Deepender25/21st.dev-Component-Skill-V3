@@ -1,0 +1,119 @@
+{
+ "uid": "easemize/components/easemize/noisy-gradient-backgrounds",
+ "name": "noisy-gradient-backgrounds",
+ "slug": "noisy-gradient-backgrounds",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__noisy-gradient-backgrounds.tsx",
+ "url": "https://21st.dev/@easemize/components/noisy-gradient-backgrounds",
+ "preview_url": "https://cdn.21st.dev/easemize/noisy-gradient-backgrounds/default/preview.1748332862993.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 193,
+ "likes": 0,
+ "bookmarks": 176,
+ "created_at": "2025-05-27T08:01:05.051886",
+ "original_prompt": "A versatile React component for creating stunning, animated gradient backgrounds with an optional, customizable noise overlay. Easily configure gradient origins, a rich array of color stops, and noise parameters to generate unique and vibrant backdrops for your projects. This showcase demonstrates 9 beautiful, full-screen examples ready to inspire your designs. Built with Tailwind CSS in mind.",
+ "what_it_does": "A configurable gradient background component that supports radial, linear, and conic gradients with nine origin positions and arbitrary color stops, layered with a Canvas2D noise/grain overlay. The noise is generated into a small pattern canvas (default 100×100) and tiled via createPattern, refreshing on a configurable interval with adjustable alpha, scale, and intensity. DPR-aware resize handling keeps the grain crisp.",
+ "design_language": "Editorial warm-sunset gradient (default palette: orange → pink → lavender → sky blue) with a film-grain noise overlay. Heavy use of CSS gradient strings built dynamically from a colors[] array, plus a Canvas2D random-noise pattern for tactile grain.",
+ "aesthetic": "Cinematic grainy gradient backdrop with a sunset-to-twilight palette.",
+ "components_breakdown": [
+  "GradientBackground — exported wrapper generating the gradient CSS string and rendering the noise overlay",
+  "Noise — inner canvas component that builds a small pattern canvas and tiles it via createPattern",
+  "generateGradient — builds radial/linear/conic gradient strings from origin + colors",
+  "getGradientPosition — maps origin names (bottom-middle, top-left, etc.) to CSS percentages"
+ ],
+ "key_features": [
+  "Three gradient types: radial, linear, conic",
+  "Nine gradient origin presets",
+  "Custom color stops array",
+  "Canvas2D noise overlay with patternSize, scaleX/Y, refreshInterval, alpha, intensity",
+  "DPR-aware resize via parent rect",
+  "Optional customGradient string overrides everything"
+ ],
+ "interactions": [
+  "Noise pattern re-randomizes every patternRefreshInterval frames",
+  "Window resize re-sizes both canvas and pattern"
+ ],
+ "when_to_use": [
+  "Marketing hero backgrounds needing a grainy film aesthetic",
+  "Editorial or lifestyle sites wanting warm gradient ambiance",
+  "Anywhere a customizable animated-noise gradient is wanted"
+ ],
+ "when_not_to_use": [
+  "Performance-tight pages (continuous noise redraw at interval 1 = 60fps)",
+  "Apps where the default sunset palette clashes with brand",
+  "Static contexts where a single PNG would suffice"
+ ],
+ "accessibility_notes": "Both layers are decorative — wrap in aria-hidden='true' when used as a background. The noise canvas runs requestAnimationFrame continuously; consider respecting prefers-reduced-motion.",
+ "customization_guide": "Pass gradientType, gradientOrigin, gradientSize, colors[], or a customGradient string. Tune noise via enableNoise, noisePatternSize, noisePatternScaleX/Y, noisePatternRefreshInterval (higher = slower grain), noisePatternAlpha, noiseIntensity.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 239,
+ "tags": [
+  "background-effect",
+  "gradient",
+  "noise",
+  "film-grain",
+  "canvas",
+  "configurable",
+  "radial",
+  "linear",
+  "conic",
+  "animated",
+  "editorial"
+ ],
+ "similar_components": [
+  "easemize/animated-blur-blob-background",
+  "easemize/soft-gradient-background-animation",
+  "easemize/dotted-vignette-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "rgba(148,201,233,1)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(202,179,214,1)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(238,174,202,1)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(245,120,2,1)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(245,140,2,1)",
+    "format": "rgb",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 5
+ }
+}

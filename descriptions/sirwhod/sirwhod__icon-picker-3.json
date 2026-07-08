@@ -1,0 +1,83 @@
+{
+ "uid": "sirwhod/components/sirwhod/icon-picker-3",
+ "name": "icon-picker-3",
+ "slug": "icon-picker-3",
+ "author": "sirwhod",
+ "source_path": "components/sirwhod/sirwhod__icon-picker-3.tsx",
+ "url": "https://21st.dev/@sirwhod/components/icon-picker-3",
+ "preview_url": "https://cdn.21st.dev/sirwhod/icon-picker-3/default/preview.1747856712722.png",
+ "video_url": null,
+ "license": "",
+ "registry": "icons",
+ "downloads": 59,
+ "likes": 0,
+ "bookmarks": 93,
+ "created_at": "2025-05-21T19:46:47.372788",
+ "original_prompt": "A Component responsible for making all lucide react icons available for selection and returning the icon name.",
+ "what_it_does": "A scrollable icon picker grid that lazily renders lucide-react icons passed in as a name array. It shows an initial batch (100 icons) and progressively loads 18 more as the user scrolls near the bottom of the Radix ScrollArea viewport, resetting to the top and reloading whenever the icon list prop changes. Clicking or pressing Enter/Space on a cell calls back with the selected IconName.",
+ "design_language": "Shadcn-style minimal grid: a 5-column (9 on sm+) gap-1 grid of square padded cells with subtle hover background and a primary-colored ring on the active selection. Icons render at 16px via lucide-react's DynamicIcon so each glyph is loaded on demand.",
+ "aesthetic": "Clean shadcn/Radix icon picker, utilitarian design-system grid.",
+ "components_breakdown": [
+  "IconPicker — exported component taking icons[], onIconSelect, optional selectedIcon, optional heightClassName",
+  "loadMoreIcons — bumps visibleCount by ICONS_BY_CHARGE up to icons.length",
+  "Inline scroll listener — attached to the Radix scroll-area-viewport to trigger loadMoreIcons near the bottom"
+ ],
+ "key_features": [
+  "Progressive infinite-style loading via visibleCount state to keep DOM light",
+  "Resets scroll and visibleCount when the icons prop changes",
+  "Keyboard accessible — each cell has role=button, tabIndex=0, and Enter/Space handlers",
+  "Active selection shown with bg-accent + ring-2 ring-primary",
+  "Hover scales the icon to 110% with a smooth transition"
+ ],
+ "interactions": [
+  "Click an icon cell — calls onIconSelect with the IconName",
+  "Keyboard focus + Enter/Space — selects the focused icon",
+  "Scroll near bottom — automatically loads the next 18 icons",
+  "Hover a cell — lifts the icon via scale-110 transition"
+ ],
+ "when_to_use": [
+  "Settings panels where users pick an icon for a custom label, badge, or category",
+  "Icon explorers inside design system storybooks",
+  "Form fields that need an icon picker wired to lucide-react"
+ ],
+ "when_not_to_use": [
+  "Projects not using lucide-react as their icon library",
+  "Tiny pickers with <20 icons where infinite scroll is overkill",
+  "Apps without the shadcn ScrollArea primitive available at @/components/ui/scroll-area"
+ ],
+ "accessibility_notes": "Each cell is keyboard-focusable with role=button and Enter/Space activation, and a title attribute exposes the icon name on hover. There is no aria-live announcement when more icons load, which can confuse screen reader users mid-scroll.",
+ "customization_guide": "Pass any subset of lucide IconName values via the icons prop and listen to onIconSelect. Change the grid density via the grid-cols-* classes; tune the lazy-load batch sizes via ICON_INITIAL_CHARGE and ICONS_BY_CHARGE constants; swap heightClassName to fit the host layout.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "@radix-ui/react-scroll-area"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 100,
+ "tags": [
+  "icon-picker",
+  "icons",
+  "lucide-react",
+  "infinite-scroll",
+  "grid",
+  "shadcn",
+  "radix",
+  "form",
+  "design-system",
+  "accessibility"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

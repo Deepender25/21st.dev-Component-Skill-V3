@@ -1,0 +1,84 @@
+{
+ "uid": "chetanverma16/components/chetanverma16/status-cycle-button",
+ "name": "status-cycle-button",
+ "slug": "status-cycle-button",
+ "author": "chetanverma16",
+ "source_path": "components/chetanverma16/chetanverma16__status-cycle-button.tsx",
+ "url": "https://21st.dev/@chetanverma16/components/status-cycle-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A button that automatically cycles through a list of status strings at a configurable interval, with each transition animated via AnimatePresence (blur-out up, blur-in from below). The button's layout animates smoothly when the text width changes, and a single onClick handler fires regardless of which status is showing.",
+ "design_language": "Glassmorphic-adjacent status pill — built on shadcn Button with motion.div wrapper for layout animation. The text cross-fade uses blur and y-translation for a smooth, premium feel, and the layout prop ensures the button width animates rather than jumps.",
+ "aesthetic": "Auto-cycling status button with blur transitions",
+ "components_breakdown": [
+  "CycleStatusButton (default export): motion.div wrapper with layout animation containing a shadcn Button with AnimatePresence-driven status text",
+  "useEffect interval: advances currentStatusIndex every cycleInterval ms (default 2000)",
+  "AnimatePresence mode='wait': ensures the outgoing status finishes exiting before the incoming one enters"
+ ],
+ "key_features": [
+  "Auto-cycles through statuses at configurable interval (default 2000ms)",
+  "Per-status blur-and-translate transition (y:10→0, blur 10px→0)",
+  "Layout animation smooths width changes between statuses",
+  "No-op when statuses.length <= 1 (no interval set)",
+  "Configurable variant and size (passed through to shadcn Button)",
+  "Single onClick handler fires on any click"
+ ],
+ "interactions": [
+  "Idle: status automatically advances every cycleInterval ms",
+  "Click button: fires onClick (status continues cycling)"
+ ],
+ "when_to_use": [
+  "Live status indicators showing rotating system states",
+  "Hero CTAs cycling through value propositions",
+  "Demo buttons showcasing multiple states automatically"
+ ],
+ "when_not_to_use": [
+  "Apps where the user should control status changes (this auto-cycles)",
+  "Buttons with stable labels — the cycling is distracting",
+  "Accessibility-critical controls (the rapid text change could confuse screen readers)"
+ ],
+ "accessibility_notes": "Uses shadcn Button so keyboard activation works, but the rapidly changing text is not announced to screen readers (no aria-live). The auto-cycle could be confusing for users who need more time to read. Consider pausing on hover or focus, and adding aria-live='polite' to the status span.",
+ "customization_guide": "Pass a statuses array (required), an optional cycleInterval (default 2000ms), onClick, className, variant, and size. The 0.3s transition duration and 0.1s delay are hard-coded in the motion.span — edit them to change pacing. To stop cycling on hover, add onMouseEnter/Leave handlers that clear and reset the interval.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 66,
+ "tags": [
+  "button",
+  "status",
+  "cycle",
+  "auto-rotate",
+  "framer-motion",
+  "shadcn",
+  "blur",
+  "layout-animation",
+  "interactive",
+  "tailwind"
+ ],
+ "similar_components": [
+  "chetanverma16/word-loader",
+  "bundui/animated-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

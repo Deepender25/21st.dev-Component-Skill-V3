@@ -1,0 +1,83 @@
+{
+ "uid": "serafimcloud/components/serafimcloud/pixel-canvas",
+ "name": "pixel-canvas",
+ "slug": "pixel-canvas",
+ "author": "serafimcloud",
+ "source_path": "components/serafimcloud/serafimcloud__pixel-canvas.tsx",
+ "url": "https://21st.dev/@serafimcloud/components/pixel-canvas",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "An interactive pixel-grid background implemented as a custom element (<pixel-canvas>) backed by a Canvas2D Pixel class. On parent mouseenter/focus the pixels appear with a per-pixel delay proportional to their distance from the bottom-left (or center for the 'icon' variant), shimmer between min/max size, then disappear on mouseleave/blur. The React wrapper registers the custom element once and forwards gap, speed, colors, variant and noFocus props via data attributes.",
+ "design_language": "MagicUI-style pixel reveal canvas: subtle slate swatch palette (#f8fafc/#f1f5f9/#cbd5e1 by default), grid gaps clamp 4–50px, and a 60fps requestAnimationFrame loop with device-pixel-ratio scaling. The shimmer gives a soft twinkling sparkle that reacts to hover and keyboard focus.",
+ "aesthetic": "Interactive pixel-grid canvas, sparkle reveal, MagicUI-inspired.",
+ "components_breakdown": [
+  "Pixel — class managing one canvas pixel's appear/disappear/shimmer lifecycle",
+  "PixelCanvasElement — HTMLElement custom element wrapping canvas, ResizeObserver and parent-event listeners",
+  "PixelCanvas — React forwardRef wrapper that registers the custom element and forwards props as data attributes"
+ ],
+ "key_features": [
+  "Custom element registered as <pixel-canvas>",
+  "Per-pixel delay based on distance to bottom-left (default) or center (icon variant)",
+  "Shimmer animation oscillates pixel size between min and max",
+  "DPR-aware canvas scaling for crisp rendering",
+  "ResizeObserver triggers pixel regeneration on layout change",
+  "Honours prefers-reduced-motion (sets speed to 0)",
+  "Reacts to parent mouseenter/leave AND focus/blur (unless data-no-focus)"
+ ],
+ "interactions": [
+  "Hover the parent: pixels appear with delay, then shimmer",
+  "Move away: pixels disappear back to size 0",
+  "Focus the parent (capture phase): same appear animation (unless noFocus)",
+  "Blur: disappear animation",
+  "Window resize: pixels regenerate at new dimensions"
+ ],
+ "when_to_use": [
+  "Hero sections and CTA cards that want a sparkle-on-hover pixel reveal",
+  "Icon containers that should 'light up' on focus",
+  "Marketing backgrounds needing a tasteful interactive texture"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages with many canvases on screen",
+  "Accessibility-critical contexts where motion is distracting even with reduced-motion guard",
+  "Apps that ship to browsers without customElements / Canvas2D support"
+ ],
+ "accessibility_notes": "The canvas is decorative (pointer-events: none, no aria). Reduced-motion users get a static (speed 0) experience. The component reacts to focus/blur on the parent so keyboard users see the same reveal as mouse users — set data-no-focus to disable this if it's distracting.",
+ "customization_guide": "Pass gap (4–50), speed (0–100), colors (array joined to data-colors), variant ('default' or 'icon') and noFocus via props. Colors must be valid CSS hexes. The canvas fills its absolutely-positioned parent — make sure the parent is position: relative and has dimensions.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 375,
+ "tags": [
+  "canvas",
+  "pixel-grid",
+  "background-effect",
+  "interactive",
+  "hover-animation",
+  "magicui",
+  "custom-element",
+  "sparkle",
+  "reduced-motion",
+  "focus-aware"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

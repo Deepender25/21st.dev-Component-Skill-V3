@@ -1,0 +1,88 @@
+{
+ "uid": "easemize/components/easemize/apple-tahoe-liquid-glass-button",
+ "name": "apple-tahoe-liquid-glass-button",
+ "slug": "apple-tahoe-liquid-glass-button",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__apple-tahoe-liquid-glass-button.tsx",
+ "url": "https://21st.dev/@easemize/components/apple-tahoe-liquid-glass-button",
+ "preview_url": "https://cdn.21st.dev/easemize/apple-tahoe-liquid-glass-button/default/preview.1783155783019.png",
+ "video_url": "https://cdn.21st.dev/easemize/apple-tahoe-liquid-glass-button/default/video.1783155783019.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 42,
+ "likes": 0,
+ "bookmarks": 723,
+ "created_at": "2026-05-04T10:49:46.129977",
+ "original_prompt": "A high-fidelity Liquid Glass Button engineered for shadcn/ui and Tailwind CSS. It features a hyper-realistic glassmorphism engine driven by an inline WebP SVG displacement map (feDisplacementMap) and backdrop-filter refraction. It utilizes an isolated z-index lens layer to guarantee zero text-ghosting, while an intricate, multi-layered box-shadow stack handles dynamic light and dark reflections. Features fluid scale transforms, oklch color mix customization, and auto-scaling filters. Zero-dependency, fully accessible, and single-file portable.",
+ "what_it_does": "A high-fidelity Apple Tahoe-style liquid glass button that uses an SVG/WebGL/blur fallback cascade to render real refraction of the background image through a convex glass surface. The viewport wrapper generates a smooth convex displacement map per button, analyzes refraction bins for chromatic dispersion, tracks a fixed light source for specular highlights, and registers buttons via context so the WebGL renderer can update displacements as buttons move/resize. Falls back to backdrop-filter blur if WebGL is unavailable.",
+ "design_language": "Apple 'Tahoe 26' liquid-glass aesthetic — convex displacement with chromatic aberration at edges, dynamic specular highlights from a top-center light source, and contextual magnification of background content. The displacement map uses a superellipse (power 3.5) with sine-curve displacement magnitude for smooth refraction.",
+ "aesthetic": "Apple-quality refractive glass button that bends and magnifies the background.",
+ "components_breakdown": [
+  "LiquidGlassViewport — wrapper that owns the SVG filter, WebGL renderer, displacement map generator, and button registry",
+  "LiquidGlassButton — button that registers with the viewport context for displacement updates",
+  "LiquidGlassContext — context exposing registerButton/unregisterButton and current mode",
+  "generateSmoothConvexMap — generates a superellipse displacement map with sine-curve displacement",
+  "analyzeRefraction — bins displacement vectors for chromatic dispersion analysis",
+  "WebGL renderer (glRef) — renders background with displacement map and chromatic aberration"
+ ],
+ "key_features": [
+  "Three-tier fallback: SVG filter → WebGL → backdrop-filter blur",
+  "Convex displacement map generated per button via superellipse + sine displacement",
+  "Chromatic dispersion via 24-bin refraction analysis",
+  "Fixed top-center light source for specular highlights",
+  "Dynamic displacement updates as buttons move/resize",
+  "Context-based button registry (multiple buttons share one viewport)",
+  "Configurable bgImage and fallbackMode on the viewport"
+ ],
+ "interactions": [
+  "Buttons refract the background image dynamically as they move or resize",
+  "Specular highlights shift based on the fixed light source position",
+  "Falls back gracefully to backdrop-filter blur when WebGL/SVG unavailable"
+ ],
+ "when_to_use": [
+  "Premium product showcases wanting Apple-grade glass aesthetics",
+  "Hero sections over photography where refraction adds depth",
+  "Design-system showpieces demonstrating material fidelity"
+ ],
+ "when_not_to_use": [
+  "Apps without WebGL support and a meaningful background image (the effect needs both)",
+  "Performance-tight pages (per-button displacement regeneration is costly)",
+  "Surfaces where the glass effect distracts from content clarity"
+ ],
+ "accessibility_notes": "Built on a native <button> so semantic role and keyboard behavior come for free. The decorative refraction is purely visual. Ensure the button label has sufficient contrast against the refracted background.",
+ "customization_guide": "Wrap your UI in LiquidGlassViewport with a bgImage and fallbackMode ('webgl' or 'blur'). Place LiquidGlassButton instances anywhere inside. The displacement map power (3.5), light source position (top-center), and 24 refraction bins are constants in the viewport — tune for different glass shapes.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 533,
+ "tags": [
+  "button",
+  "glassmorphism",
+  "liquid-glass",
+  "apple-tahoe",
+  "webgl",
+  "refraction",
+  "displacement-map",
+  "shadcn",
+  "premium",
+  "tailwind",
+  "chromatic-aberration"
+ ],
+ "similar_components": [
+  "easemize/glass-button",
+  "easemize/pixel-perfect-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

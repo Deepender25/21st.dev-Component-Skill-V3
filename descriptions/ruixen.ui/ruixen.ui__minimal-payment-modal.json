@@ -1,0 +1,89 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/minimal-payment-modal",
+ "name": "minimal-payment-modal",
+ "slug": "minimal-payment-modal",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__minimal-payment-modal.tsx",
+ "url": "https://21st.dev/@ruixenui/components/minimal-payment-modal",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/minimal-payment-modal/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/minimal-payment-modal/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 27,
+ "likes": 0,
+ "bookmarks": 132,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A minimal payment checkout dialog with cardholder name, card number (with credit card icon), expiry and CVC fields, an optional coupon code toggle, and a 'Pay Now' button. Triggered by an outline 'Checkout' button.",
+ "what_it_does": "A minimal checkout Dialog opened by an outline 'Checkout' button. The form collects cardholder name, card number (with a CreditCardIcon inside the input), expiry (MM/YY, maxLength 5), and CVC (maxLength 4). An '+ Apply Coupon' link toggles a coupon Input. The form ends with a full-width 'Pay Now' button (type=button, no submit wired) and a small disclaimer about secure non-refundable payments. Field IDs are namespaced via useId.",
+ "design_language": "Clean centered dialog with rounded-2xl corners and space-y-6 rhythm. Each field uses Label + Input pairs with rounded-lg inputs; expiry and CVC share a flex gap-3 row. The credit card icon sits absolutely positioned inside the card number input. Understated muted-foreground disclaimer at the bottom.",
+ "aesthetic": "Minimal payment checkout dialog with coupon toggle",
+ "components_breakdown": [
+  "MinimalPaymentModal (default export): Dialog host with coupon state",
+  "Trigger: outline 'Checkout' Button",
+  "Header: centered DialogTitle + DialogDescription",
+  "Cardholder name field: Label + Input",
+  "Card number field: Label + Input with CreditCardIcon overlay",
+  "Expiry + CVC: two flex-1 fields side by side",
+  "Coupon toggle: link button reveals coupon Input",
+  "Pay Now Button: full-width, type=button",
+  "Disclaimer: muted-foreground xs text"
+ ],
+ "key_features": [
+  "maxLength enforced on card number (19), expiry (5), CVC (4)",
+  "CreditCardIcon absolutely positioned inside card number input",
+  "Coupon code field revealed via state toggle",
+  "useId-derived field IDs prevent collisions when multiple instances render",
+  "All inputs marked required",
+  "Pay Now button is type=button (no form submit wired)"
+ ],
+ "interactions": [
+  "Click Checkout: opens Dialog",
+  "Click '+ Apply Coupon': reveals coupon Input",
+  "Click 'Pay Now': no handler wired (decorative)",
+  "Type in fields: standard controlled/uncontrolled input behavior"
+ ],
+ "when_to_use": [
+  "Checkout flows needing a card form in a dialog",
+  "Demo payment UIs where actual processing is out of scope",
+  "SaaS subscription upgrade prompts"
+ ],
+ "when_not_to_use": [
+  "Real payment flows — there is no validation, formatting or tokenization wired",
+  "Apps requiring payment gateway integration (Stripe Elements, Braintree, etc.)",
+  "Cases needing billing address or saved payment methods"
+ ],
+ "accessibility_notes": "All inputs have associated Label elements with htmlFor pointing at useId-derived IDs, which is good. The coupon toggle is a button with text content, and the Dialog uses shadcn primitives with proper focus management. The Pay Now button has no aria-busy or disabled state.",
+ "customization_guide": "Swap the placeholder text and disclaimer in JSX. To make Pay Now functional, change type to 'submit' and add an onSubmit handler. Card number formatting (auto-spaces) and validation would need to be added — currently only maxLength is enforced.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 104,
+ "tags": [
+  "payment",
+  "checkout",
+  "modal",
+  "dialog",
+  "form",
+  "shadcn",
+  "credit-card",
+  "coupon",
+  "fintech",
+  "ecommerce"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

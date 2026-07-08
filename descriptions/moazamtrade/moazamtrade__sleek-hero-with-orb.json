@@ -1,0 +1,133 @@
+{
+ "uid": "moazamtrade/components/moazamtrade/sleek-hero-with-orb",
+ "name": "sleek-hero-with-orb",
+ "slug": "sleek-hero-with-orb",
+ "author": "moazamtrade",
+ "source_path": "components/moazamtrade/moazamtrade__sleek-hero-with-orb.tsx",
+ "url": "https://21st.dev/@moazamtrade/components/sleek-hero-with-orb",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a SaaS hero with a sticky pill navbar (sickui logo + Products/Pricing/Docs + mobile hamburger menu), a serif headline 'Effortless custom contract billing by sickui' with staggered framer-motion entrance, a CTA 'Start for free' button, and a decorative WebGL orb (IcosahedronGeometry with custom GLSL simplex-noise vertex displacement + filmic tonemapped iridescent fragment shader) that subtly rotates with the cursor.",
+ "design_language": "Sleek SaaS hero with serif typography (text-foreground), thin vertical guide lines flanking the content, and a softly-masked WebGL orb below the CTA. The orb uses 3-stop accent colors (#6ee7ff cyan, #a78bfa violet, #22d3ee cyan) with filmic tonemap, fresnel rim, and iridescent thin-film tint. Navbar transitions bg opacity / blur on scroll.",
+ "aesthetic": "Premium SaaS hero with refractive WebGL orb",
+ "components_breakdown": [
+  "HeroWithNavbar (default export) — main hero with scroll-driven navbar state, framer-motion staggered entrance and the OrbCanvas",
+  "OrbCanvas (internal) — Three.js scene with IcosahedronGeometry + custom ShaderMaterial (simplex noise vertex + iridescent fragment)",
+  "motion.nav — pill navbar with sickui logo, nav buttons, mobile hamburger menu",
+  "Mobile menu — AnimatePresence-driven dropdown for small screens",
+  "Container variants — framer-motion staggered children for headline/subtitle/CTA"
+ ],
+ "key_features": [
+  "Scroll-driven navbar state (isScrolled > 50px) with backdrop-blur transition",
+  "Framer-motion staggered entrance (container + item variants, 0.2s staggerChildren)",
+  "WebGL orb with custom GLSL: simplex-noise vertex displacement, fresnel rim, iridescent palette, filmic tonemap",
+  "Orb subtly rotates following cursor (lerp 0.06) plus slow time-driven rotation",
+  "Responsive font sizes from xs:text-[28px] to lg:text-[80px]",
+  "Mobile hamburger menu with AnimatePresence dropdown",
+  "CSS mask on orb container (radial-gradient) for soft top fade",
+  "Thin vertical guide lines (1px) flanking the content"
+ ],
+ "interactions": [
+  "Scroll -> navbar bg/blur intensifies past 50px",
+  "Mobile hamburger click -> dropdown menu toggles",
+  "Hover CTA -> scale 1.05; tap -> scale 0.95",
+  "Mouse move -> orb rotation target updates (lerp 0.06)",
+  "Window resize -> orb camera aspect + renderer resize"
+ ],
+ "when_to_use": [
+  "Premium SaaS landing pages needing a 'wow' visual centerpiece",
+  "Product launches with an iridescent / refractive brand aesthetic",
+  "Marketing sites where the hero IS the brand visual",
+  "Showcase pieces pairing typography with WebGL"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices (continuous WebGL + framer-motion)",
+  "Mobile-only contexts (cursor-driven orb rotation is desktop-first)",
+  "Reduced-motion contexts (no fallback for the orb's continuous animation)"
+ ],
+ "accessibility_notes": "Navbar hamburger has aria-label='Toggle menu' and the orb container is correctly marked aria-hidden. Headline uses semantic divs (not h1) which weakens document outline. The orb has no keyboard interaction.",
+ "customization_guide": "Swap the sickui brand text, nav items and CTA copy inline. Tune the orb's three accent colors (uAccentA/B/C uniforms) or the simplex noise frequency (1.6 in vertex shader). The navbar scroll threshold (50px) is in the handleScroll function.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 494,
+ "tags": [
+  "hero",
+  "navbar",
+  "webgl",
+  "three-js",
+  "shader",
+  "glsl",
+  "orb",
+  "iridescent",
+  "saas",
+  "marketing",
+  "framer-motion",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#22d3ee",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#6ee7ff",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#a78bfa",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "--background",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "vec3(0.0,1.0,0.2)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.9,0.95,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "css-variables",
+   "inline-hex",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses CSS variables (--background). Override these in your globals.css to recolor. Contains inline hex colors (#22d3ee, #6ee7ff, #a78bfa). Find/replace in source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 6
+ }
+}

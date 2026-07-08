@@ -1,0 +1,105 @@
+{
+ "uid": "ephraimduncan/components/ephraimduncan/dialog-info",
+ "name": "dialog-info",
+ "slug": "dialog-info",
+ "author": "ephraimduncan",
+ "source_path": "components/ephraimduncan/ephraimduncan__dialog-info.tsx",
+ "url": "https://21st.dev/@ephraimduncan/components/dialog-info",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-05T19:47:40.894812",
+ "original_prompt": "",
+ "what_it_does": "A self-contained 'Add a writer' dialog with an 'Open Dialog' trigger, a max-w-lg rounded-3xl modal split into a header (title) and a 5-col grid body: a 2-col left avatar upload zone (Avatar with image preview, UserRoundIcon fallback, a Plus/X toggle button to add or remove image, an 'Add Image' outline button, and a hidden file input), and a 3-col right form with author name and title inputs and Cancel + Save Changes buttons. Validates file size ≤1MB.",
+ "design_language": "shadcn add-writer dialog: max-w-lg rounded-3xl p-0 content with a border-b header, a 5-col grid body (md:grid-cols-5), a 2-col left avatar zone with a 96px Avatar and a floating Plus/X button, and a 3-col right form. Uses Radix Avatar, FileReader for image preview, and lucide-react Plus, UserRoundIcon, X icons.",
+ "aesthetic": "Modern SaaS author/writer creation dialog; clean, avatar-upload-aware, two-pane.",
+ "components_breakdown": [
+  "Dialog12 (default export) — 'Add a writer' dialog with avatar upload, name, title, and Save Changes actions",
+  "Avatar / AvatarImage / AvatarFallback — inline shadcn Avatar primitives on Radix AvatarPrimitive",
+  "Button — inline shadcn Button with cva variants",
+  "Dialog / DialogTrigger / DialogPortal / DialogContent / DialogHeader / DialogTitle — inline shadcn Dialog primitives (no DialogDescription here)",
+  "Input — inline shadcn Input",
+  "Label — inline shadcn Label on Radix LabelPrimitive"
+ ],
+ "key_features": [
+  "Self-contained — all shadcn primitives defined inline (Avatar, Button, Dialog, Input, Label)",
+  "Controlled dialog open state (default open=true for demo)",
+  "Avatar with image preview via FileReader (readAsDataURL)",
+  "Plus button to upload image, X button to remove image",
+  "1MB file size validation (alerts if exceeded)",
+  "Hidden file input triggered via ref.click()",
+  "Author name (required) and title inputs",
+  "Cancel + Save Changes action buttons",
+  "Two-pane 5-col grid layout (2-col avatar + 3-col form)",
+  "Avatar fallback with UserRoundIcon"
+ ],
+ "interactions": [
+  "Click 'Open Dialog' trigger opens the dialog",
+  "Click Plus button opens the file picker",
+  "Select an image file (≤1MB) preview loads in the Avatar",
+  "Click X button removes the image preview",
+  "Click 'Add Image' button opens the file picker",
+  "Click 'Cancel' closes the dialog",
+  "Click 'Save Changes' closes the dialog (no real handler wired)"
+ ],
+ "when_to_use": [
+  "Author or team-member creation dialogs in SaaS apps",
+  "Anywhere users need to upload an avatar with name/title metadata",
+  "Prototyping with a self-contained file (no external imports)"
+ ],
+ "when_not_to_use": [
+  "Production without wiring up real save handlers",
+  "Apps with an existing shadcn primitive set (use external imports instead of inline)",
+  "Cases needing server-side image upload (FileReader is client-side only)"
+ ],
+ "accessibility_notes": "Built on Radix Dialog (role=dialog, focus trap, Esc) and Radix Avatar. The Plus/X button has an sr-only label that updates ('Upload image' / 'Remove image'). The author name input is marked required. Note: DialogDescription is not included — authors should add one for full Radix a11y (aria-describedby).",
+ "customization_guide": "Edit the title, field labels, and button copy. Wire up real save handlers (the image is a base64 data URL — upload to a server). The inline primitives can be replaced with imports from your shadcn ui/* components. The default open=true is for demo — change to false for normal use.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "class-variance-authority",
+   "@radix-ui/react-slot",
+   "@radix-ui/react-dialog",
+   "@radix-ui/react-label",
+   "@radix-ui/react-avatar",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 357,
+ "tags": [
+  "dialog",
+  "avatar-upload",
+  "form",
+  "shadcn",
+  "radix-ui",
+  "lucide-react",
+  "saas",
+  "self-contained",
+  "accessible",
+  "file-upload",
+  "two-pane"
+ ],
+ "similar_components": [
+  "ephraimduncan/dialog",
+  "ephraimduncan/dialog-1",
+  "ephraimduncan/dialog-projectstarter"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

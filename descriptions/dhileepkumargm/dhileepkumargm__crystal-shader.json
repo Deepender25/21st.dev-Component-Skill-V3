@@ -1,0 +1,99 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/crystal-shader",
+ "name": "crystal-shader",
+ "slug": "crystal-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__crystal-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/crystal-shader",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/crystal-shader/default/preview.1756395241702.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/crystal-shader/default/video.1756395241702.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 43,
+ "created_at": "2025-08-28T15:34:01.702611",
+ "original_prompt": null,
+ "what_it_does": "A full-viewport raw-WebGL shader that paints a layered Voronoi pattern warped by a second Voronoi pass and repelled by the mouse. The fragment shader uses random2(), voronoi() (returning shortest and second-shortest distances), and a time-cycled cos palette for color. Props expose cellDensity, animationSpeed, warpFactor and mouseInfluence.",
+ "design_language": "Generative crystalline lattice aesthetic with thin Voronoi cell borders on a black background, accented by a cos-cycled palette. The mouse repulsion creates a soft 'push' in the lattice where the cursor moves.",
+ "aesthetic": "Sci-fi / data-viz shader background.",
+ "components_breakdown": [
+  "InteractiveShader (default): fixed full-viewport canvas owning the WebGL program",
+  "Inline GLSL: vertex shader is a passthrough; fragment shader implements random2(), voronoi() (m/m2), mouse-repel displacement, second-pass voronoi warp and a cos-cycled base color"
+ ],
+ "key_features": [
+  "Two-pass Voronoi (base + warp) for organic crystal lattice",
+  "Mouse-repel displacement (smoothstep on mouse distance)",
+  "Time-cycled cos palette (vec3(0.5+0.5*cos(t*0.5+vec3(0,0.2,0.4))))",
+  "DPR-aware canvas resize",
+  "Props (cellDensity, animationSpeed, warpFactor, mouseInfluence) pipe into uniforms",
+  "Full cleanup of shaders, program and buffer"
+ ],
+ "interactions": [
+  "Mouse move repels the lattice outward from the cursor",
+  "Window resize updates canvas dimensions and iResolution",
+  "Pattern continuously cycles through the color palette over time"
+ ],
+ "when_to_use": [
+  "Sci-fi / data-viz product heroes wanting a generative lattice",
+  "Backgrounds for crypto / AI launches where the mouse-reactive motif fits",
+  "Showcases of raw-WebGL Voronoi techniques"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts where per-pixel Voronoi + warp is expensive",
+  "Reading-focused pages where continuous motion distracts",
+  "Light-themed pages (canvas is opaque black)"
+ ],
+ "accessibility_notes": "The canvas has no role or aria-label; treat as decorative. Continuous motion is not reduced-motion aware.",
+ "customization_guide": "Pass cellDensity (Voronoi cell count), animationSpeed, warpFactor (second-pass warp strength) and mouseInfluence as props. Edit the cos palette multiplier in the shader for a different color scheme, or change voronoi() loop range (-1..1) for a denser/sparser search.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 254,
+ "tags": [
+  "background-effect",
+  "shader",
+  "webgl",
+  "voronoi",
+  "crystal",
+  "lattice",
+  "interactive",
+  "mouse-tracking",
+  "generative-art",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "dhileepkumargm/liquid-crystal",
+  "dhileepkumargm/crystalline-cube",
+  "dhileepkumargm/neon-crystal-city"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.0,0.2,0.4)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/animated-profile-card",
+ "name": "animated-profile-card",
+ "slug": "animated-profile-card",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__animated-profile-card.tsx",
+ "url": "https://21st.dev/@erikx/components/animated-profile-card",
+ "preview_url": "https://cdn.21st.dev/aghasisahakyan1/animated-profile-card/default/preview.1759236393866.png",
+ "video_url": "https://cdn.21st.dev/aghasisahakyan1/animated-profile-card/default/video.1759236393866.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 84,
+ "likes": 0,
+ "bookmarks": 323,
+ "created_at": "2025-09-30T12:46:38.545635",
+ "original_prompt": "Animated Profile Card",
+ "what_it_does": "Renders an identity card with avatar, place, name, bio, and social links. On hover, a GSAP-driven circular clip-path reveal expands an overlay (inverted theme color) from the avatar position to cover the card. The overlay shows the same card content but in the opposite theme, creating a reveal effect.",
+ "design_language": "shadcn Card with rounded-3xl, hairline accent border, ring-offset avatar with accent color. The reveal uses GSAP timeline with circle clip-path animation (50px → 160% radius) and expo.inOut easing. Two schemes: 'plain' (default card bg) and 'accented' (overlay with --accent-color).",
+ "aesthetic": "shadcn identity card with GSAP circular clip-path reveal on hover.",
+ "components_breakdown": [
+  "IdentityCardBody — forwardRef card body with avatar, place, name, bio, socials",
+  "RevealCardContainer — forwardRef container managing base + overlay layers, GSAP reveal",
+  "SocialItem type — {id, url, icon, label} for social links"
+ ],
+ "key_features": [
+  "GSAP useGSAP hook scoped to the card container",
+  "Circular clip-path reveal: circle(50px) → circle(160%) with expo.inOut 0.8s",
+  "Conceal animation: circle(160%) → circle(50px) with expo.out 1s",
+  "Theme-aware overlay (light in dark mode, dark in light mode via next-themes useTheme)",
+  "Two schemes: 'plain' (default) and 'accented' (uses --accent-color CSS vars)",
+  "Configurable accent, textOnAccent, mutedOnAccent colors",
+  "Avatar with ring-2 ring-offset-4 + accent color",
+  "Social links with aria-label and target=_blank"
+ ],
+ "interactions": [
+  "Mouse enter — overlay reveals via expanding circle clip-path",
+  "Mouse leave — overlay conceals via shrinking circle clip-path"
+ ],
+ "when_to_use": [
+  "Team member cards on about pages",
+  "Profile cards that reveal additional info on hover",
+  "Portfolio pieces showcasing GSAP clip-path animation"
+ ],
+ "when_not_to_use": [
+  "Mobile-first UX (hover doesn't translate to touch)",
+  "Apps without GSAP installed",
+  "Accessibility-critical cards (reveal hides content from keyboard users)"
+ ],
+ "accessibility_notes": "Social links have aria-label and target=_blank rel=noopener. The overlay content is duplicated in the DOM — screen readers may read both versions. No keyboard trigger for the reveal (hover-only). No reduced-motion guard on GSAP.",
+ "customization_guide": "IdentityCardBody props: fullName, place, about, avatarUrl, avatarText, scheme ('plain'|'accented'), socials, displayAvatar, plus className overrides (titleCss, cardCss, descClass, bioClass, footerClass). RevealCardContainer props: base, overlay, accent, textOnAccent, mutedOnAccent. The reveal radius (50px start, 160% expand) is in startClip/expandClip constants.",
+ "dependencies": {
+  "runtime": [
+   "@/components",
+   "@/lib",
+   "@gsap/react",
+   "gsap",
+   "next-themes"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 251,
+ "tags": [
+  "card",
+  "profile",
+  "gsap",
+  "clip-path",
+  "reveal",
+  "shadcn",
+  "next-themes",
+  "tailwind",
+  "client-component",
+  "hover-animation"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/user-profile-card",
+  "aghasisahakyan1/blog-post-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

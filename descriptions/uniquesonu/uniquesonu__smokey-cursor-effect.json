@@ -1,0 +1,91 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/smokey-cursor-effect",
+ "name": "smokey-cursor-effect",
+ "slug": "smokey-cursor-effect",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__smokey-cursor-effect.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/smokey-cursor-effect",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/smokey-cursor-effect/default/preview.1755223587985.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 311,
+ "likes": 0,
+ "bookmarks": 174,
+ "created_at": "2025-08-14T13:26:28.062414",
+ "original_prompt": null,
+ "what_it_does": "A WebGL fluid-dynamics cursor effect that renders a full-screen canvas behind a dark page. Mouse movement injects colored dye into a Navier-Stokes fluid simulation running on the GPU (advection, diffusion, vorticity, pressure solve), producing a smoky, swirling paint-trail that follows the cursor. The simulation runs at 128x128 sim resolution with 1440 dye resolution and configurable dissipation/curl/splat parameters.",
+ "design_language": "Pure GPU-computed fluid art — transparent canvas over a dark background, color-randomized splats (random RGB) with configurable density/velocity dissipation, and a strong curl (3.0) that creates swirly vortices. The simulation is the WebGL Pavlick/PavelDoGreat fluid demo ported to React.",
+ "aesthetic": "WebGL fluid-simulation cursor trail with vortex curl.",
+ "components_breakdown": [
+  "FluidCursorEffect — exported React component, owns canvasRef and the useEffect that boots the WebGL sim",
+  "config — simulation config object (SIM_RESOLUTION, DYE_RESOLUTION, density/velocity dissipation, pressure, curl, splat radius/force, color update speed)",
+  "initializeWebGL — sets up the GL context and compiles all shader programs",
+  "Shader programs — copyProgram, clearProgram, splatProgram, advectionProgram, divergenceProgram, curlProgram, vorticityProgram, pressureProgram, gradientSubtractProgram, displayMaterial",
+  "Frame buffers — dye, velocity, divergence, curlFBO, pressureFBO",
+  "Pointers — pointer state with prev/current texcoords, delta, color",
+  "Render loop — step + render functions called each frame"
+ ],
+ "key_features": [
+  "Full Navier-Stokes fluid simulation on the GPU (advection, diffusion, vorticity, pressure)",
+  "20 pressure iterations per frame for stable fluid",
+  "Configurable density (3.5) and velocity (2.0) dissipation",
+  "Strong curl (3.0) creates swirly vortices",
+  "Random-color splats with 6000 force and 0.2 radius",
+  "1440 dye resolution for crisp dye edges",
+  "Transparent canvas (alpha=true) so it overlays the page"
+ ],
+ "interactions": [
+  "Mouse movement injects dye + velocity at the cursor position",
+  "Pointer delta feeds the splat force vector",
+  "Color updates every 10 frames with fresh random RGB",
+  "Cursor leaves a dissipating smoky trail that swirls via vorticity confinement"
+ ],
+ "when_to_use": [
+  "Creative portfolio or agency sites that want a striking WebGL backdrop",
+  "Hero sections where the cursor itself is part of the experience",
+  "Demo/showcase pages for fluid simulation",
+  "Pages already loading WebGL and tolerant of GPU usage"
+ ],
+ "when_not_to_use": [
+  "Mobile pages — the simulation is GPU-heavy and touch input is partially supported",
+  "Pages where the cursor trail would compete with content",
+  "Performance-critical sites without WebGL capability detection",
+  "Sites where reduced motion must be respected"
+ ],
+ "accessibility_notes": "The canvas is purely decorative but lacks aria-hidden, and there's no reduced-motion fallback. The fluid sim consumes significant GPU/CPU which may impact users with slower devices. Mouse-only input excludes touch users.",
+ "customization_guide": "Tweak the config object (density dissipation, velocity dissipation, curl, splat radius/force) to change the smoke feel — lower dissipation for longer trails, higher curl for tighter vortices. The BACK_COLOR is semi-transparent ({r:0.5, g:0, b:0}) so it shows a faint red tint; set TRANSPARENT to false for an opaque background.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 600,
+ "tags": [
+  "cursor-effect",
+  "webgl",
+  "fluid-simulation",
+  "background-effect",
+  "gpu",
+  "navier-stokes",
+  "smoke",
+  "glsl",
+  "creative-coding"
+ ],
+ "similar_components": [
+  "uniquesonu/animated-svg-background",
+  "uniquesonu/radial-animated-doodle",
+  "uniquesonu/floating-bubbles-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

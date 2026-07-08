@@ -1,0 +1,92 @@
+{
+ "uid": "edwinvakayil/components/edwinvakayil/tooltip",
+ "name": "tooltip",
+ "slug": "tooltip",
+ "author": "edwinvakayil",
+ "source_path": "components/edwinvakayil/edwinvakayil__tooltip.tsx",
+ "url": "https://21st.dev/@edwinvakayil/components/tooltip",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-05T19:47:40.894812",
+ "original_prompt": "",
+ "what_it_does": "An animated tooltip built on Radix Tooltip that wraps any single element child, forwards hover/focus via Slot, manages open state with a configurable delay, and renders a small dark popover with a spring-driven scale+blur entrance and a rotated-square arrow that springs in slightly after. Dev-warns if content exceeds 80 chars or contains newlines.",
+ "design_language": "Minimal dark tooltip (light: bg-#111111, dark: bg-#f6f3ec) with rounded-lg, max-w-60, leading-snug text, shadow, and a rotated 8px square arrow positioned per side via group-data-side utilities. Spring physics drive the scale+blur entrance and the arrow pop.",
+ "aesthetic": "Refined SaaS tooltip; springy, compact, theme-aware.",
+ "components_breakdown": [
+  "Tooltip — main component with delay-managed open state, Slot trigger, and animated content",
+  "isTooltipTriggerElement — validates a single non-Fragment child",
+  "mergeDescribedBy — combines existing aria-describedby with the tooltip id"
+ ],
+ "key_features": [
+  "Wraps any single element child via Slot (preserves the child's element type)",
+  "Configurable open delay (default 150ms)",
+  "Spring-driven scale+blur entrance and exit",
+  "Rotated-square arrow that springs in 30ms after content",
+  "Collision-aware positioning (avoidCollisions, collisionPadding=12)",
+  "Forwards aria-describedby to the trigger when open",
+  "Dev-only warning when content exceeds 80 chars or contains newlines",
+  "Reduced-motion aware via MotionConfig + system preference",
+  "Inverted light/dark palette (--tt-surface / --tt-foreground)"
+ ],
+ "interactions": [
+  "Hover or focus on trigger opens the tooltip after delay",
+  "Blur or pointer leave closes immediately",
+  "Arrow springs in 30ms after the content",
+  "Content springs in with scale+blur"
+ ],
+ "when_to_use": [
+  "Icon buttons or short labels needing a hint",
+  "Form fields with helper text that should appear on focus",
+  "Anywhere a short, non-interactive tooltip is appropriate"
+ ],
+ "when_not_to_use": [
+  "Long or multiline content (dev-warns; use a Popover instead)",
+  "Interactive content (tooltips should be non-interactive)",
+  "Critical information that must always be visible"
+ ],
+ "accessibility_notes": "Uses role=tooltip, aria-describedby on the trigger (merged with any existing value), and is built on Radix Tooltip which provides proper hover/focus open and Esc close. The dev warning encourages short, single-line content for screen-reader friendliness.",
+ "customization_guide": "Pass content (string), side ('top' | 'bottom' | 'left' | 'right', default top), delay (seconds, default 0.15), and a single element child. The tooltipThemeClassName and tooltipContentClassName constants tune the look; the spring stiffness/damping on the content and arrow are inline.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@radix-ui/react-tooltip",
+   "@radix-ui/react-slot"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 221,
+ "tags": [
+  "tooltip",
+  "radix-ui",
+  "framer-motion",
+  "spring",
+  "accessible",
+  "aria-describedby",
+  "saas",
+  "dark-mode",
+  "reduced-motion",
+  "popover",
+  "hint",
+  "slot"
+ ],
+ "similar_components": [
+  "edwinvakayil/new-hover-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

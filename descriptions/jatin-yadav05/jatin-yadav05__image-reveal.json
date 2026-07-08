@@ -1,0 +1,90 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/image-reveal",
+ "name": "image-reveal",
+ "slug": "image-reveal",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__image-reveal.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/image-reveal",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen black container with a centered aspect-video image card. The image is covered by a blurred dark overlay, and as the user moves the mouse, a circular spotlight reveals the underlying sharp image through the overlay via a multi-stop radial-gradient mask with soft edges. A subtle white glow ring trails the cursor at the reveal edge. Touch devices get the same effect without lerping.",
+ "design_language": "Cinematic image reveal — Unsplash beach image behind a bg-black/80 backdrop-blur-[6px] overlay, with a multi-stop radial-gradient mask creating a soft circular reveal window with 5 opacity stops from transparent to black. The responsive radius scales with viewport (70-140px). A mixBlendMode: 'screen' white glow ring (radius+30) adds a luminous edge.",
+ "aesthetic": "Cinematic spotlight image reveal with soft-edged cursor mask.",
+ "components_breakdown": [
+  "ImageHover (named export): main full-screen container with mousePos, lerpedPos, hovered, radius, targetRadius, values, isTouchDevice state",
+  "getResponsiveValues: utility returning viewport-scaled MAX_RADIUS, SOFT_EDGE, LERP_SPEED, RADIUS_LERP_SPEED",
+  "Lerp RAF loop: smoothly interpolates displayed position toward mousePos (0.18 factor)",
+  "Radius RAF loop: smoothly interpolates radius toward target (0.13 factor)",
+  "Mask overlay: bg-black/80 backdrop-blur-[6px] with multi-stop radial-gradient mask",
+  "Glow ring: mixBlendMode screen radial-gradient that follows cursor"
+ ],
+ "key_features": [
+  "Multi-stop radial-gradient mask with 5 opacity stops for soft reveal edge",
+  "Lerped cursor position (0.18 factor) for smooth follow",
+  "Lerped radius (0.13 factor) for smooth enter/exit",
+  "Responsive radius scaling (70px mobile, 80-100 tablet, 110-140 desktop)",
+  "Touch device detection with no-lerp fallback",
+  "White glow ring with mixBlendMode: 'screen' at radius+30",
+  "Hardcoded Unsplash beach image",
+  "Resize listener updates responsive values"
+ ],
+ "interactions": [
+  "Hover image: overlay fades to 90% opacity, spotlight reveals sharp image beneath",
+  "Move mouse: spotlight follows cursor with smooth lerp + soft-edged mask",
+  "Touch move: spotlight jumps to touch position (no lerp)",
+  "Mouse leave: spotlight radius animates to 0, overlay returns to full opacity"
+ ],
+ "when_to_use": [
+  "Hero images that should reveal on interaction",
+  "Product showcases with a 'spotlight' reveal effect",
+  "Cinematic landing page sections"
+ ],
+ "when_not_to_use": [
+  "Apps where the image must always be fully visible",
+  "Performance-sensitive pages (multiple RAF loops + mask rendering)",
+  "Apps requiring many image-reveal instances (each is expensive)"
+ ],
+ "accessibility_notes": "Image has alt text ('Beach Marine'). The reveal is purely decorative — the image is always in the DOM and accessible to screen readers. Hover/touch interactions are not keyboard-accessible. No aria-live needed since the image is always present.",
+ "customization_guide": "Swap the Unsplash image src inline. The responsive radius breakpoints (768/1440/2560px) and LERP speeds (0.18/0.13) are in getResponsiveValues. The mask's 5 opacity stops are in maskStyle. Card aspect-video and max-w-4xl are inline.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 196,
+ "tags": [
+  "image",
+  "reveal",
+  "spotlight",
+  "mask",
+  "cursor",
+  "hover-animation",
+  "touch",
+  "cinematic",
+  "interactive",
+  "responsive"
+ ],
+ "similar_components": [
+  "jatin-yadav05/reveal-text",
+  "jatin-yadav05/feature-spotlight",
+  "jatin-yadav05/showcase-card-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

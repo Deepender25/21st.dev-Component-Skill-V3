@@ -1,0 +1,113 @@
+{
+ "uid": "21stdev/21stdev/markdown/streaming",
+ "name": "Markdown",
+ "slug": "markdown",
+ "author": "21stdev",
+ "source_path": "components/21stdev/21stdev__markdown.tsx",
+ "url": "https://21st.dev/@21st.dev/components/markdown/streaming",
+ "preview_url": "https://cdn.21st.dev/21st.dev/markdown/default/preview.1777450870903.png",
+ "video_url": "https://cdn.21st.dev/21st.dev/markdown/default/video.1777450870903.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 28,
+ "created_at": "2026-04-29T08:21:09.855168",
+ "original_prompt": "Render markdown with headings, lists, tables, blockquotes, code fences, and safe external links. State-friendly for streaming text. Self-contained port from 21st.dev Agent Elements (uses react-markdown + remark-gfm in place of streamdown + @streamdown/code).",
+ "what_it_does": "Variant of Markdown showcasing streaming-friendly rendering: stateless, re-renders on each content change as text streams in. Renders markdown content (string) using react-markdown + remark-gfm with a curated set of styled component overrides: headings, paragraphs, lists, tables (wrapped in an overflow-x-auto bordered container), blockquotes, code (inline pill + fenced <pre>), and safe external links (target=_blank with rel=noopener noreferrer). Before rendering, the content is normalized: numbered-list line breaks are repaired and code-fence languages are validated against a whitelist (others fall back to \"text\").",
+ "design_language": "Editorial agent-message typography: neutral-700/300 body text at 14px, neutral-900/50 headings, blue-600/400 links with underline-offset, neutral-100/900 inline code pills, neutral-50/950 fenced code blocks with hairline borders. Tables are wrapped in 10px-radius bordered containers with sticky thead. Dark mode throughout.",
+ "aesthetic": "Editorial AI-assistant markdown body.",
+ "components_breakdown": [
+  "Markdown: top-level markdown renderer with curated component overrides",
+  "fixNumberedListBreaks: repairs broken numbered-list line breaks",
+  "normalizeCodeFenceLanguages: validates code-fence languages against a whitelist",
+  "components: per-element styled overrides (h1-h4, p, ul, ol, li, strong, em, a, blockquote, hr, table, code, pre)"
+ ],
+ "key_features": [
+  "GitHub-flavored markdown via remark-gfm (tables, strikethrough, task lists)",
+  "Curated styled overrides for every common element",
+  "Safe external links (target=_blank, rel=noopener noreferrer)",
+  "Code-fence language normalization (whitelist + fallback to \"text\")",
+  "Numbered-list line-break repair",
+  "Inline code pill vs fenced code block styling",
+  "Tables wrapped in bordered overflow-x-auto containers",
+  "Dark mode throughout",
+  "Memoized"
+ ],
+ "interactions": [
+  "Click external links to open in a new tab",
+  "Horizontal scroll tables and code blocks when content overflows"
+ ],
+ "when_to_use": [
+  "Rendering assistant markdown messages in an AI chat UI",
+  "Streaming-friendly markdown body (stateless, re-renders on content change)",
+  "Anywhere you want safe, styled GFM markdown without building your own overrides"
+ ],
+ "when_not_to_use": [
+  "Apps that need syntax-highlighted code blocks (this only styles the container)",
+  "Heavy markdown editing (read-only renderer)",
+  "Apps not using react-markdown and remark-gfm"
+ ],
+ "accessibility_notes": "Renders semantic HTML (h1-h4, p, ul, ol, table, blockquote) which is good for screen readers. External links have rel=noopener noreferrer but no visual external-link indicator. Code blocks have no language label.",
+ "customization_guide": "Pass content (string) and optional className. The component overrides are defined as a module-level constant — edit them to restyle. To add syntax highlighting you'd swap the `code`/`pre` overrides to use a highlighter like shiki or prism. The whitelist of code-fence languages is in CODE_FENCE_LANGS.",
+ "dependencies": {
+  "runtime": [
+   "react-markdown",
+   "remark-gfm",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 233,
+ "tags": [
+  "markdown",
+  "rich-text",
+  "ai-agent",
+  "gfm",
+  "react-markdown",
+  "code-block",
+  "tables",
+  "tailwind",
+  "dark-mode",
+  "editorial"
+ ],
+ "similar_components": [
+  "21stdev/agent-chat",
+  "21stdev/user-message",
+  "21stdev/thinking-tool"
+ ],
+ "variants": [
+  {
+   "uid": "21stdev/21stdev__markdown",
+   "author": "21stdev",
+   "name": "Markdown",
+   "slug": "markdown",
+   "url": "https://21st.dev/@21st.dev/components/markdown",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 16
+  },
+  {
+   "uid": "21stdev/21stdev__markdown__tables-links",
+   "author": "21stdev",
+   "name": "Markdown",
+   "slug": "markdown",
+   "url": "https://21st.dev/@21st.dev/components/markdown/tables-links",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 1
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

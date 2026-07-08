@@ -1,0 +1,87 @@
+{
+ "uid": "xubohuah/components/xubohuah/fluid-swirl-shader",
+ "name": "fluid-swirl-shader",
+ "slug": "fluid-swirl-shader",
+ "author": "xubohuah",
+ "source_path": "components/xubohuah/xubohuah__fluid-swirl-shader.tsx",
+ "url": "https://21st.dev/@Kain0127/components/fluid-swirl-shader",
+ "preview_url": "https://cdn.21st.dev/xubohuah/fluid-swirl-shader/default/preview.1756362733065.png",
+ "video_url": "https://cdn.21st.dev/xubohuah/fluid-swirl-shader/default/video.1756362733065.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 6,
+ "likes": 0,
+ "bookmarks": 21,
+ "created_at": "2025-08-28T06:32:18.758145",
+ "original_prompt": "Interactive fluid paint shader with swirling colors and pixel effects.",
+ "what_it_does": "Renders a full-viewport WebGL canvas running a hand-written fluid-paint fragment shader that iteratively distorts UVs through 5 sin/cos passes to produce a swirling tri-color paint pattern. Mouse X drives the spin rotation uniform so the swirl follows the cursor horizontally; the colors (red-pink, blue, yellow-gold) and parameters (contrast 2.0, spin_amount 0.36, pixel_filter 700) are baked in. Touch input is supported alongside mouse.",
+ "design_language": "Liquid psychedelic shader art with a chunky pixelation filter (700 divisor) and tri-color gradient bands. The aesthetic sits between MagicRD's fluid-paint Shadertoy pieces and a Generative-art desktop wallpaper.",
+ "aesthetic": "psychedelic fluid paint shader",
+ "components_breakdown": [
+  "FluidSwirl — single component owning the WebGL context, shader program, uniforms and RAF loop"
+ ],
+ "key_features": [
+  "Hand-written fragment shader with 5-iteration UV swirl distortion",
+  "Tri-color paint blending (c1p/c2p/c3p contrast bands)",
+  "Polar-coordinates code path (currently disabled via uniform)",
+  "Mouse X drives spin rotation, mouse Y is captured but not heavily used",
+  "DPR-aware canvas sizing and touch + mouse input",
+  "Proper WebGL resource cleanup on unmount"
+ ],
+ "interactions": [
+  "Mouse move horizontally rotates the swirl",
+  "Touch drag mirrors mouse on mobile",
+  "Window resize updates canvas and viewport"
+ ],
+ "when_to_use": [
+  "Full-bleed hero background for creative or art-directed brands",
+  "Generative-art installation",
+  "Loading or transition screens that need a fluid wow moment",
+  "Showcase for raw WebGL / shader craft"
+ ],
+ "when_not_to_use": [
+  "Mobile-first contexts — full-viewport fragment shaders are GPU-heavy",
+  "Pages that must respect prefers-reduced-motion",
+  "Sites without WebGL support"
+ ],
+ "accessibility_notes": "Pure decorative canvas with no semantic content. No reduced-motion fallback is provided.",
+ "customization_guide": "Edit the colors object (color1/2/3 as RGB 0-1 triples) to retune the palette. Tune contrast, spin_amount and pixel_filter uniforms in render() for stronger/weaker swirl and chunkier/smoother pixels. The 5-iteration shader loop and SPIN_EASE constant live in the fragment shader string.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 277,
+ "tags": [
+  "background-effect",
+  "shader",
+  "webgl",
+  "fluid",
+  "swirl",
+  "psychedelic",
+  "generative-art",
+  "mouse-tracking",
+  "interactive",
+  "full-bleed"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "uid": "aceternity/aceternity/background-beams",
+ "name": "BackgroundBeams",
+ "slug": "background-beams",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__background-beams.tsx",
+ "url": "https://21st.dev/@aceternity/components/background-beams",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/background-beams.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/background-beams.mov",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 1178,
+ "likes": 46,
+ "bookmarks": 628,
+ "created_at": "2024-12-03T08:28:40.601652",
+ "original_prompt": "Multiple background beams that follow a path of SVG, makes a good hero section background.",
+ "what_it_does": "Renders a full-bleed SVG containing ~70 diagonal path strings, each with an animated linearGradient that travels along the path with random duration (10-20s) and delay. A faint radial gradient path overlays all beams for ambient texture. The whole SVG is masked into a 40px no-repeat mask so beams only show in a circular region.",
+ "design_language": "Cinematic beam/light-streak background built entirely from SVG <path> + animated <linearGradient> stops. Colors range from #18CCFC (cyan) to #6344F5 (indigo) to #AE48FF (violet), giving a sci-fi/aurora feel. The 40px mask creates a small focused 'window' of beams rather than a full-bleed wash.",
+ "aesthetic": "Cinematic light beams, sci-fi dark hero.",
+ "components_breakdown": [
+  "BackgroundBeams (React.memo) — main component with the hardcoded 70-path array",
+  "Single combined path — full SVG path with all beams, painted with a radial gradient at low opacity",
+  "Per-beam motion.path — individual path strings with animated linearGradient stroke",
+  "Per-beam motion.linearGradient — animates x1/x2/y1/y2 stops with random duration/delay",
+  "defs — radial gradient for the ambient combined path"
+ ],
+ "key_features": [
+  "~70 hand-coded diagonal beam paths with consistent start/end geometry",
+  "Per-beam animated linearGradient with random 10-20s duration and random delay",
+  "Three-stop gradient: cyan (#18CCFC) → indigo (#6344F5) → violet (#AE48FF)",
+  "40px mask-size mask creating a focused circular 'window' of beams",
+  "React.memo wrapping for cheap re-renders"
+ ],
+ "interactions": [
+  "No user interaction — beams animate continuously with infinite repeat"
+ ],
+ "when_to_use": [
+  "Dark hero sections wanting a sci-fi / aurora beam field",
+  "Tech or AI product launch backgrounds",
+  "Sections where a small focused 'window' of motion is preferred over full-bleed"
+ ],
+ "when_not_to_use": [
+  "Light-mode pages — the dark palette and low-opacity strokes assume dark canvas",
+  "Performance-sensitive pages — 70 animated SVG gradients is GPU-heavy",
+  "Pages requiring prefers-reduced-motion (no guard)"
+ ],
+ "accessibility_notes": "Purely decorative SVG with no ARIA. The pointer-events-none class on the SVG prevents interaction. No prefers-reduced-motion guard — beams animate regardless.",
+ "customization_guide": "Swap the three gradient stops (#18CCFC, #6344F5, #AE48FF) to recolor. Adjust the mask-size (40px) for a wider/narrower window. The path array is hardcoded — generate your own paths programmatically for different beam geometry. Reduce the number of paths for better performance.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 141,
+ "tags": [
+  "background-effect",
+  "beams",
+  "svg",
+  "light-streaks",
+  "framer-motion",
+  "dark-mode",
+  "sci-fi",
+  "marketing",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/background-beams-with-collision",
+  "aceternity/pulse-beams",
+  "aceternity/aurora-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#18ccfc",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#6344f5",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ae48ff",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "inline-hex"
+  ],
+  "customization_notes": "Contains inline hex colors (#18ccfc, #6344f5, #ae48ff). Find/replace in source.",
+  "color_count_detected": 3
+ }
+}

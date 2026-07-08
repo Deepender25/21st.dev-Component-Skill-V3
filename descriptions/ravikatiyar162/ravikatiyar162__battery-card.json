@@ -1,0 +1,78 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/battery-card",
+ "name": "battery-card",
+ "slug": "battery-card",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__battery-card.tsx",
+ "url": "https://21st.dev/@ravikatiyar162/battery-card",
+ "preview_url": "https://cdn.21st.dev/ravikatiyar162/battery-card/default/preview.1758173196163.png",
+ "video_url": "https://cdn.21st.dev/ravikatiyar162/battery-card/default/video.1758173196163.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 15,
+ "likes": 0,
+ "bookmarks": 60,
+ "created_at": "2025-09-19T11:26:36.163",
+ "original_prompt": null,
+ "what_it_does": "A BatteryCard showing a device name (with Smartphone icon), a 3-column grid where the first column is a vertical 'battery' container with two animated wave SVGs whose height equals the battery level percentage and a centered charging Zap icon + percentage, and the remaining two columns show the time-to-full estimate and label. The battery level is clamped 0-100.",
+ "design_language": "macOS / iOS-style battery card with a vertical liquid battery visualization (two overlapping animated wave SVGs at different speeds and opacities), centered percentage text and optional Zap charging icon. Right side shows a large bold time estimate with a small muted label.",
+ "aesthetic": "System settings / device battery widget.",
+ "components_breakdown": [
+  "BatteryCard: forwardRef div composing device name header, a 3-col grid with the battery visualizer (animated wave SVGs + charging icon + percentage) and a time estimate column"
+ ],
+ "key_features": [
+  "Two overlapping wave SVGs animated at 7s and 10s linear infinite (requires `wave-animation` keyframe in your CSS)",
+  "Battery level clamped 0-100 via Math.max/min",
+  "Conditional Zap charging icon when isCharging",
+  "Theme-token driven wave color (hsl(var(--battery-wave))) and text color (hsl(var(--battery-wave-foreground)))",
+  "Configurable deviceName, deviceIcon, batteryLevel, isCharging, timeToFull and estimateLabel"
+ ],
+ "interactions": [
+  "Mount: wave SVGs animate continuously",
+  "batteryLevel change: liquid height transitions over 500ms ease-in-out"
+ ],
+ "when_to_use": [
+  "System settings battery widgets",
+  "Find My device battery cards",
+  "IoT device status tiles",
+  "Wearable / accessory battery panels"
+ ],
+ "when_not_to_use": [
+  " contexts without the `wave-animation` keyframe and `--battery-wave` / `--battery-wave-foreground` CSS variables defined (the visual will be broken)",
+  "Reports where a numeric battery percentage suffices"
+ ],
+ "accessibility_notes": "The device name and percentage are conveyed as text. The wave SVGs are decorative and lack aria-labels. Consider adding an aria-label like `Battery at ${level}%, ${isCharging ? 'charging' : 'not charging'}` to the card root.",
+ "customization_guide": "Pass `deviceName`, optional `deviceIcon`, `batteryLevel` (0-100), `isCharging`, `timeToFull` and optional `estimateLabel`. The wave colors require `--battery-wave` and `--battery-wave-foreground` CSS variables and a `wave-animation` keyframe in your global CSS.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 102,
+ "tags": [
+  "card",
+  "battery",
+  "device",
+  "wave-animation",
+  "system-app",
+  "lucide-react",
+  "css-animations",
+  "settings",
+  "ios-style",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

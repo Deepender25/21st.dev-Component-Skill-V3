@@ -1,0 +1,86 @@
+{
+ "uid": "Shatlyk1011/components/Shatlyk1011/fancy-text-hover",
+ "name": "Fancy Text Hover",
+ "slug": "fancy-text-hover",
+ "author": "Shatlyk1011",
+ "source_path": "components/Shatlyk1011/Shatlyk1011__fancy-text-hover.tsx",
+ "url": "https://21st.dev/@Shatlyk1011/components/fancy-text-hover",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a vertical stack of large uppercase text links. On hover, GSAP splits each link's text into individual letter spans and scatters them to predefined offsets (translation + rotation) while each letter's inner span continuously floats up and down on an infinite loop. On mouse leave every letter eases back to its resting position and the float tween is killed.",
+ "design_language": "Big editorial typography with a kinetic hover treatment — letters explode into a scattered floating cloud and then reassemble. The scatter positions are hardcoded in a `SCATTER_TRANSFORMS` record (8-letter maximum).",
+ "aesthetic": "Playful kinetic-typography link list with floating scattered letters on hover.",
+ "components_breakdown": [
+  "FancyTextHover: container that uses useGSAP to split each link into per-letter spans and attach hover-driven scatter + float tweens",
+  "SCATTER_TRANSFORMS: record of per-letter-index x/y/rotation offsets (max 8 letters)",
+  "DefaultLinks: demo list of Github/LinkedIn links"
+ ],
+ "key_features": [
+  "Per-letter splitting via DOM manipulation in useGSAP",
+  "Hardcoded scatter offsets (8-letter max — extend the record for more)",
+  "GSAP keyframed infinite floating loop per letter on hover",
+  "Kills tweens and eases back on mouse leave",
+  "Configurable `links` array (label + href)"
+ ],
+ "interactions": [
+  "Hover link: letters scatter to predefined offsets and begin floating",
+  "Mouse leave: letters reset to original position, float tween killed"
+ ],
+ "when_to_use": [
+  "Hero sections of creative agency sites",
+  "Portfolio navigation menus",
+  "Anywhere a memorable kinetic typography effect fits the brand"
+ ],
+ "when_not_to_use": [
+  "Accessibility-strict contexts — the letter splitting destroys the original text node and could confuse screen readers",
+  "Links with more than 8 characters per word unless you extend SCATTER_TRANSFORMS",
+  "Performance-sensitive mobile pages (many tweens per link)"
+ ],
+ "accessibility_notes": "The component rebuilds each anchor's text node into spans at runtime; while the link remains an `<a>` with `target='_blank' rel='noopener noreferrer'`, the splitting could interfere with screen reader pronunciation. No reduced-motion fallback for the float tween.",
+ "customization_guide": "Pass your own `links=[{label, href}]` array. Extend `SCATTER_TRANSFORMS` to support more than 8 letters per link. Adjust scatter offsets and float duration inside the `onEnter` GSAP call. To make it accessible, render an aria-label on each anchor that matches the visible label.",
+ "dependencies": {
+  "runtime": [
+   "@gsap/react",
+   "gsap",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 160,
+ "tags": [
+  "text-animation",
+  "typography",
+  "gsap",
+  "hover-animation",
+  "kinetic",
+  "navigation",
+  "links",
+  "portfolio",
+  "ui",
+  "interactive",
+  "scatter"
+ ],
+ "similar_components": [
+  "Shatlyk1011/link-hover"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

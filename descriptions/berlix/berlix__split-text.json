@@ -1,0 +1,96 @@
+{
+ "uid": "berlix/components/berlix/split-text",
+ "name": "split-text",
+ "slug": "split-text",
+ "author": "berlix",
+ "source_path": "components/berlix/berlix__split-text.tsx",
+ "url": "https://21st.dev/@berlix/components/split-text",
+ "preview_url": "https://cdn.21st.dev/larsen66/split-text/default/preview.1750174629608.png",
+ "video_url": "https://cdn.21st.dev/larsen66/split-text/default/video.1750174629609.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 23,
+ "likes": 0,
+ "bookmarks": 88,
+ "created_at": "2025-06-17T15:37:18.044672",
+ "original_prompt": "Here is Split Text component",
+ "what_it_does": "Splits a string into individual characters and stacks each character as two motion spans (a top half and a bottom half). On hover over a character the two halves split apart vertically with a falloff-based ripple that also displaces neighboring characters based on distance from the hovered index. The maxMove and falloff props tune how far the split travels and how quickly it decays across neighbors.",
+ "design_language": "Kinetic typographic flourish — letters are literally cleaved in half and pushed apart as you sweep the cursor across. The styling is intentionally bare (just relative flex columns per char) so the motion itself is the entire effect, in the spirit of award-winning portfolio typography.",
+ "aesthetic": "Kinetic typography hover effect, editorial",
+ "components_breakdown": [
+  "TextSplit — wrapper that splits children string into per-character vertical stacks and tracks hoverIndex state",
+  "Top motion.span — upper half of each character, animates y upward by offset%",
+  "Bottom motion.span — lower half of each character with an inner span translated -y-1/2, animates y downward by offset%"
+ ],
+ "key_features": [
+  "Per-character split into top and bottom halves for cleave animation",
+  "Distance-based falloff that ripples displacement to neighboring letters",
+  "Configurable maxMove (px-equivalent %) and falloff multiplier",
+  "Independent topClassName / bottomClassName lets you color or style each half differently"
+ ],
+ "interactions": [
+  "Hovering a character sets hoverIndex; that character splits the most",
+  "Adjacent characters split less depending on distance × falloff",
+  "Mouse leave resets hoverIndex and all characters return to rest"
+ ],
+ "when_to_use": [
+  "Hero or section headings where typography is the centerpiece",
+  "Portfolio or studio sites that want playful cursor-reactive text",
+  "Marketing micro-interactions on key headings",
+  "Anywhere a memorable typographic moment is worth the perf cost"
+ ],
+ "when_not_to_use": [
+  "Long paragraphs (every character spawns two motion spans, which is expensive)",
+  "Body copy or content that must be readable while hovered",
+  "Mobile-only surfaces where hover is not available"
+ ],
+ "accessibility_notes": "The text is rendered as decorative motion spans; the underlying string is still readable by screen readers because the literal characters are present in the DOM, but there is no aria-label wrapping and motion cannot be disabled via prefers-reduced-motion inside the component.",
+ "customization_guide": "Tune the split intensity via maxMove and falloff props; style each half differently using topClassName and bottomClassName (e.g., gradient on top, monochrome on bottom). Restructuring would be needed to support multi-line wrapping since the layout assumes a single flex row.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 74,
+ "tags": [
+  "text",
+  "typography",
+  "hover-animation",
+  "split-text",
+  "kinetic-typography",
+  "framer-motion",
+  "editorial",
+  "ripple-effect",
+  "interactive",
+  "marketing"
+ ],
+ "similar_components": [
+  "aceternity/text-split",
+  "magicui/animated-shiny-text",
+  "21stdev/split-text"
+ ],
+ "variants": [
+  {
+   "uid": "berlix/berlix__split-text__default-1",
+   "author": "berlix",
+   "name": "split-text",
+   "slug": "split-text",
+   "url": "https://21st.dev/@berlix/components/split-text/default-1",
+   "downloads": 23,
+   "likes": 0,
+   "bookmarks": 61
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

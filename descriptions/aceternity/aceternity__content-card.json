@@ -1,0 +1,85 @@
+{
+ "uid": "aceternity/aceternity/content-card",
+ "name": "AuthorCard",
+ "slug": "content-card",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__content-card.tsx",
+ "url": "https://21st.dev/@aceternity/components/content-card",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/content-card.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 159,
+ "likes": 10,
+ "bookmarks": 108,
+ "created_at": "2024-12-23T11:29:15.31965",
+ "original_prompt": "Content Card with Author Avatar",
+ "what_it_does": "A blog/article preview card with a background image, an author row (avatar + name + read time), and a content row (title + description). On hover, a black/60 overlay fades in over the background. The card is max-w-xs w-full, h-96 rounded-md with shadow-xl.",
+ "design_language": "Editorial blog preview card in the Aceternity dark-overlay style — bg-cover background image with absolute black/60 overlay on hover, author avatar (h-10 w-10 rounded-full border-2) + name + read time at top, title + description at bottom. Text uses gray-50 (over the dark overlay) for legibility.",
+ "aesthetic": "Article preview card, blog editorial.",
+ "components_breakdown": [
+  "AuthorCard — main component receiving className, backgroundImage, author {name, avatar, readTime?}, content {title, description}",
+  "Background image — inline style backgroundImage=url(...)",
+  "Hover overlay — absolute w-full h-full bg-black opacity-60 transition 300ms group-hover/card:bg-black (note: this class is a no-op as written)",
+  "Author row — Image avatar + name (gray-50) + readTime (gray-400)",
+  "Content row — title (text-xl md:text-2xl gray-50) + description (text-sm gray-50)"
+ ],
+ "key_features": [
+  "Background image via inline style (configurable per card)",
+  "Author row with avatar (h-10 w-10 rounded-full border-2) + name + readTime",
+  "Content row with title + description",
+  "Hover overlay (absolute bg-black opacity-60, 300ms transition)",
+  "max-w-xs w-full, h-96 rounded-md shadow-xl",
+  "z-10 relative positioning for text over overlay"
+ ],
+ "interactions": [
+  "Hover on the card triggers the overlay (note: the group-hover/card:bg-black class is a no-op — overlay is always opacity-60)"
+ ],
+ "when_to_use": [
+  "Blog post preview cards on index pages",
+  "Article or news cards with author attribution",
+  "Anywhere an image-led article preview fits"
+ ],
+ "when_not_to_use": [
+  "Apps needing the overlay to actually toggle on hover (the group-hover class is malformed)",
+  "Sections with very long titles (no truncation/clamp)",
+  "Mobile contexts where h-96 may be too tall"
+ ],
+ "accessibility_notes": "Avatar Image has alt='${author.name}\\'s avatar'. Title is a real <h1> (should be h3 for card context). The hover overlay is decorative. No keyboard handler (card is non-interactive). Consider wrapping in an <a> if the card should be clickable.",
+ "customization_guide": "Pass backgroundImage (URL), author {name, avatar, readTime?}, content {title, description}. The h-96 height and max-w-xs width are tunable. The hover overlay class (group-hover/card:bg-black) is malformed — fix to group-hover/card:opacity-100 + base opacity-0 if you want the overlay to toggle. Add an <a> wrapper with href to make the card clickable.",
+ "dependencies": {
+  "runtime": [
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 64,
+ "tags": [
+  "card",
+  "article",
+  "blog",
+  "preview",
+  "author",
+  "next-image",
+  "editorial",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/focus-cards",
+  "aceternity/layout-grid",
+  "aceternity/animated-testimonials"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

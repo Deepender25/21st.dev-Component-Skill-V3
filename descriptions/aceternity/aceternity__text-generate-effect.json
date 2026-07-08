@@ -1,0 +1,83 @@
+{
+ "uid": "aceternity/aceternity/text-generate-effect",
+ "name": "TextGenerateEffect",
+ "slug": "text-generate-effect",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__text-generate-effect.tsx",
+ "url": "https://21st.dev/@aceternity/components/text-generate-effect",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/text-generate-effect.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/text-generate-effect.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 818,
+ "likes": 30,
+ "bookmarks": 293,
+ "created_at": "2024-12-03T17:58:51.17626",
+ "original_prompt": "A cool text effect that fades in text on page load, one by one.",
+ "what_it_does": "Splits a `words` string into tokens and animates each from opacity 0 + blur(10px) to opacity 1 + blur(0) with a 0.2s stagger via framer-motion's useAnimate + stagger. The animation runs on mount when the scope ref is set. Optional `filter` and `duration` props control whether blur is applied and the per-word duration.",
+ "design_language": "Word-by-word blur-in text reveal — minimal typography in the Aceternity dark/light neutral palette (dark:text-white text-black), bold by default. The animation is the only motion; no decorative elements. Reads as 'AI generating text' or 'cinematic headline reveal'.",
+ "aesthetic": "Blur-in text reveal, cinematic headline.",
+ "components_breakdown": [
+  "TextGenerateEffect — main component receiving words, className, filter, duration",
+  "useAnimate scope — ref + animate function bound to the word container",
+  "renderWords — splits words by space into motion.span elements with initial blur(10px) opacity 0",
+  "useEffect — runs animate('span', {opacity:1, filter:blur(0)}, {duration, delay: stagger(0.2)}) on mount"
+ ],
+ "key_features": [
+  "Per-word blur-in (10px → 0) with 0.2s stagger",
+  "Configurable filter (default true) and duration (default 0.5s)",
+  "useAnimate + stagger pattern from framer-motion",
+  "Plain bold typography with dark/light variants",
+  "Animation runs on mount (not on scroll)"
+ ],
+ "interactions": [
+  "Purely on-mount animation — no user interaction",
+  "Re-runs if scope.current changes (rare)"
+ ],
+ "when_to_use": [
+  "Hero headlines needing a cinematic reveal on page load",
+  "AI/chatbot message rendering where text 'appears' word-by-word",
+  "Section titles that should draw attention on mount"
+ ],
+ "when_not_to_use": [
+  "Long paragraphs — 0.2s stagger makes the reveal too slow",
+  "Sections above the fold where the reveal will be missed if user lands mid-page",
+  "Performance-critical pages with many simultaneous reveals"
+ ],
+ "accessibility_notes": "Text is real <span> elements so screen readers read it normally. The blur(10px) initial state may briefly obscure text from low-vision users on slow devices. No prefers-reduced-motion guard.",
+ "customization_guide": "Pass words as a single string (split by space). Set filter=false to disable blur (opacity-only reveal). Adjust duration (per-word) and the 0.2s stagger delay. Override the font-bold and text-2xl classes via className. Animation runs on mount — wrap in whileInView if you want scroll-triggered.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 62,
+ "tags": [
+  "text-animation",
+  "blur-in",
+  "stagger",
+  "headline",
+  "framer-motion",
+  "marketing",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/typewriter-effect",
+  "aceternity/flip-words",
+  "aceternity/hero-highlight"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

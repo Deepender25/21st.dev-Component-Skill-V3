@@ -1,0 +1,84 @@
+{
+ "uid": "paceui/components/paceui/liquid-glass",
+ "name": "liquid-glass",
+ "slug": "liquid-glass",
+ "author": "paceui",
+ "source_path": "components/paceui/paceui__liquid-glass.tsx",
+ "url": "https://21st.dev/@paceui/components/liquid-glass",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a floating glass element that follows the mouse cursor within its parent, with an SVG feTurbulence+feDisplacementMap filter creating a liquid refraction effect over a backdrop-blur layer. A subtle white tint and inset highlight give the blob a glassy depth. Width, height, border radius, tint opacity and blur are all configurable.",
+ "design_language": "Apple Vision Pro-inspired liquid glass with SVG fractal noise displacement, backdrop-blur, white tint overlay and inset highlight. The blob hovers above content via isolate z-999 and animates position with gsap power2.out over 0.6s.",
+ "aesthetic": "Spatial computing liquid glass cursor",
+ "components_breakdown": [
+  "LiquidGlass: component registering a global mousemove listener that animates the glass div's left/top via gsap",
+  "SVG filter (glass-distortion): feTurbulence fractalNoise + feGaussianBlur + feDisplacementMap producing the refraction",
+  "Glass div: absolute pointer-events-none element with before (tint+inset shadow) and after (filter+backdrop-blur) pseudo layers"
+ ],
+ "key_features": [
+  "SVG feDisplacementMap with fractalNoise baseFrequency 0.008 produces liquid distortion",
+  "Backdrop-blur (configurable px) over content behind the glass",
+  "White tint overlay (configurable opacity) with inset white shadow for glossy depth",
+  "Mouse position relative to parent drives gsap.to on left/top with 0.6s power2.out",
+  "Configurable width, height, borderRadius, tintOpacity and blur props",
+  "Cleanup removes mousemove listener"
+ ],
+ "interactions": [
+  "Mouse move anywhere on the page animates the glass to follow",
+  "No click or hover behavior; purely decorative"
+ ],
+ "when_to_use": [
+  "Spatial-computing or visionOS-inspired marketing pages",
+  "Hero sections wanting a tactile glass cursor effect",
+  "Anywhere a high-end glassmorphism accent elevates the brand"
+ ],
+ "when_not_to_use": [
+  "Pages with existing custom cursors (conflict on z-999)",
+  "Performance-sensitive mobile contexts (feDisplacementMap is expensive)",
+  "Accessibility-critical pages where decorative motion distracts"
+ ],
+ "accessibility_notes": "The glass element is purely decorative and pointer-events-none, so it doesn't block interaction. The component does not honor prefers-reduced-motion. Mouse-only tracking means touch users see no movement.",
+ "customization_guide": "Props: width, height, borderRadius, tintOpacity, blur. CSS custom properties --lg-border-radius, --lg-tint-opacity, --lg-blur drive the pseudo-element styling. Filter intensity (feDisplacementMap scale 80, baseFrequency 0.008) is hardcoded in the SVG and can be tweaked for stronger/weaker refraction.",
+ "dependencies": {
+  "runtime": [
+   "gsap",
+   "@gsap/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 99,
+ "tags": [
+  "glassmorphism",
+  "cursor",
+  "liquid-glass",
+  "svg-filter",
+  "displacement-map",
+  "gsap",
+  "spatial",
+  "visionos",
+  "decorative",
+  "background-effect"
+ ],
+ "similar_components": [
+  "paceui/liquid-cursor"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

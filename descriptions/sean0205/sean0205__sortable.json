@@ -1,0 +1,122 @@
+{
+ "uid": "sean0205/components/sean0205/sortable",
+ "name": "sortable",
+ "slug": "sortable",
+ "author": "sean0205",
+ "source_path": "components/sean0205/sean0205__sortable.tsx",
+ "url": "https://21st.dev/@reui/components/sortable",
+ "preview_url": "https://cdn.21st.dev/sean0205/sortable/default/preview.1757489871341.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 55,
+ "likes": 0,
+ "bookmarks": 41,
+ "created_at": "2025-09-10T07:38:02.252397",
+ "original_prompt": "A drag-and-drop sortable component designed for seamless item organization across customizable columns.",
+ "what_it_does": "A composable Kanban + Sortable primitive built on @dnd-kit with two main APIs: a multi-column Kanban board (with reordable columns and items that can move between columns) and a simpler single-list Sortable component (with horizontal/vertical/grid strategies). Items expose drag handles, an overlay shows a ghost preview during drag, and keyboard sorting is supported via sortableKeyboardCoordinates.",
+ "design_language": "Headless layout primitives styled with Tailwind tokens. Dragging items fade to opacity-50, column handles appear on hover via group-hover/kanban-column:opacity-100, and the DragOverlay clones the active child with shadow-lg and z-50. Uses CSS.Translate transforms for GPU-friendly reordering.",
+ "aesthetic": "Headless dnd-kit Kanban and sortable list for shadcn-style apps.",
+ "components_breakdown": [
+  "Kanban — root context provider with DndContext sensors and drag handlers",
+  "KanbanBoard — grid container (sm:grid-cols-3) wrapping a SortableContext for columns",
+  "KanbanColumn — sortable column wrapper with handle, disabled, and drag-state styles",
+  "KanbanColumnHandle — drag handle for reordering columns (asChild supported)",
+  "KanbanItem — sortable item wrapper (asChild supported)",
+  "KanbanItemHandle — drag handle for items (asChild supported)",
+  "KanbanColumnContent — vertical-list SortableContext bound to a column's items",
+  "KanbanOverlay — DragOverlay with measured dimensions and column/item variant callback",
+  "Sortable — multipurpose single-list sortable root with strategy prop",
+  "SortableItem — sortable item for the single-list API",
+  "SortableItemHandle — drag handle for the single-list API"
+ ],
+ "key_features": [
+  "Two APIs in one file: Kanban (multi-column) and Sortable (single-list)",
+  "Cross-column item moves with onDragOver splice logic",
+  "Column reordering via arrayMove on drag end",
+  "Optional onMove callback to take over move logic (skips internal splice)",
+  "Three Sortable strategies: horizontal, vertical, grid (rect or vertical list)",
+  "PointerSensor with 10px activation distance + KeyboardSensor for a11y",
+  "DragOverlay clones active child with shadow-lg for a floating preview",
+  "Disabled state on items and columns fades opacity to 0.5"
+ ],
+ "interactions": [
+  "Drag a column handle to reorder columns",
+  "Drag an item handle to reorder within a column",
+  "Drag an item across columns to move it between lists",
+  "Keyboard: focus handle and use arrow keys (sortableKeyboardCoordinates)",
+  "Hover a column to reveal its drag handle"
+ ],
+ "when_to_use": [
+  "Trello/Linear-style Kanban boards",
+  "Reorderable task lists, menus, or media galleries",
+  "Multi-column dashboards with drag-to-reorganize",
+  "Anywhere you need accessible drag-and-drop with a controlled value"
+ ],
+ "when_not_to_use": [
+  "Single-select pickers (use a list component)",
+  "Tree views with deep nesting (the Kanban API is flat columns)",
+  "Touch-only UIs without testing PointerSensor behavior"
+ ],
+ "accessibility_notes": "Uses dnd-kit's KeyboardSensor with sortableKeyboardCoordinates, so keyboard users can move items with arrow keys. Drag handles should be wrapped in a focusable element with an aria-label for screen readers.",
+ "customization_guide": "Pass value/onValueChange and getItemValue to either Kanban or Sortable. Use the *Handle components (with asChild to render as a button) to designate the drag affordance. Override strategy on Sortable to switch between horizontal/vertical/grid. Pass onMove to take over move semantics for server-side persistence.",
+ "dependencies": {
+  "runtime": [
+   "@dnd-kit/core",
+   "@dnd-kit/sortable",
+   "@dnd-kit/utilities",
+   "@radix-ui/react-slot"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 720,
+ "tags": [
+  "sortable",
+  "kanban",
+  "drag-and-drop",
+  "dnd-kit",
+  "board",
+  "shadcn",
+  "tailwind",
+  "ui-primitive",
+  "accessibility",
+  "context"
+ ],
+ "similar_components": [
+  "sean0205/sortable/nested",
+  "sean0205/sortable/grid"
+ ],
+ "variants": [
+  {
+   "uid": "sean0205/sean0205__sortable__grid",
+   "author": "sean0205",
+   "name": "sortable",
+   "slug": "sortable",
+   "url": "https://21st.dev/@reui/components/sortable/grid",
+   "downloads": 55,
+   "likes": 0,
+   "bookmarks": 14
+  },
+  {
+   "uid": "sean0205/sean0205__sortable__nested",
+   "author": "sean0205",
+   "name": "sortable",
+   "slug": "sortable",
+   "url": "https://21st.dev/@reui/components/sortable/nested",
+   "downloads": 55,
+   "likes": 0,
+   "bookmarks": 11
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

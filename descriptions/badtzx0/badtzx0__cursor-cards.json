@@ -1,0 +1,93 @@
+{
+ "uid": "badtzx0/components/badtzx0/cursor-cards",
+ "name": "cursor-cards",
+ "slug": "cursor-cards",
+ "author": "badtzx0",
+ "source_path": "components/badtzx0/badtzx0__cursor-cards.tsx",
+ "url": "https://21st.dev/@badtzx0/components/cursor-cards",
+ "preview_url": "https://cdn.21st.dev/larsen66/cursor-cards/default/preview.1754500341063.png",
+ "video_url": "https://cdn.21st.dev/larsen66/cursor-cards/default/video.1754500341063.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 72,
+ "likes": 0,
+ "bookmarks": 94,
+ "created_at": "2025-08-06T17:12:27.961162",
+ "original_prompt": "Here is Cursor Cards component",
+ "what_it_does": "Renders a container that tracks the global pointer position and a set of CursorCard children that each light up with a radial gradient spotlight when the cursor enters an extended proximity zone. The container clones its CursorCard children to inject global mouse coordinates, while each card computes its own local mouse position relative to its bounding rect and feeds it into motion templates for the spotlight and illumination layers.",
+ "design_language": "Spotlight-driven glass cards: each card has a thin border, a white/black inner fill, and two motion-template radial gradients (color spotlight + soft illumination) that follow the cursor. The container has a configurable proximity range so cards 'wake up' before the cursor actually lands on them. Default palette is light-blue to blue with neutral borders.",
+ "aesthetic": "Cursor-reactive spotlight card grid with proximity wake-up.",
+ "components_breakdown": [
+  "CursorCardsContainer - tracks pointer globally and injects coords into CursorCard children",
+  "useMousePosition hook - listens to pointermove and computes proximity to the wrapper",
+  "CursorCard - individual card with spotlight and illumination layers",
+  "useCardActivation hook - computes local mouse X/Y and an isCardActive flag per card",
+  "gradientBackground motion template - radial spotlight following local mouse",
+  "illuminationBackground motion template - soft glow layer that fades in when active"
+ ],
+ "key_features": [
+  "Global pointer tracking with a configurable proximityRange (default 400px)",
+  "Per-card local mouse coordinates via motion values",
+  "Two stacked motion-template radial gradients (color + illumination)",
+  "Cards illuminate when the cursor is within an extended 100px proximity",
+  "Configurable primaryHue, secondaryHue, illuminationColor, borderColor",
+  "Dark mode aware"
+ ],
+ "interactions": [
+  "Pointer move near container activates nearby cards",
+  "Cards within ~100px show the illumination layer",
+  "Pointer leaving the proximity zone dims all cards"
+ ],
+ "when_to_use": [
+  "Pricing or feature card grids that should feel alive on desktop",
+  "Hero sections with multiple interactive tiles",
+  "Marketing pages emphasizing cursor interactivity",
+  "Portfolio showcases where each card has a distinct spotlight"
+ ],
+ "when_not_to_use": [
+  "Touch-only mobile contexts where pointer tracking adds nothing",
+  "Static or content-dense lists where motion distracts",
+  "Pages that must respect strict prefers-reduced-motion"
+ ],
+ "accessibility_notes": "Interactions are pointer-only; keyboard and touch users will not see the spotlight effect. The component does not provide focus-visible styles, so custom focus rings must be added by the consumer on inner content.",
+ "customization_guide": "Tune proximityRange on the container and illuminationRadius/primaryHue/secondaryHue/borderColor on each card. Children passed into CursorCard are rendered above the spotlight layers, so any content works. The extended 100px activation buffer is hard-coded inside useCardActivation and would need editing to change.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 206,
+ "tags": [
+  "card",
+  "spotlight",
+  "cursor-tracking",
+  "proximity",
+  "hover-animation",
+  "glassmorphism",
+  "framer-motion",
+  "marketing",
+  "grid",
+  "dark-mode",
+  "interactive",
+  "saas"
+ ],
+ "similar_components": [
+  "badtzx0/animated-card",
+  "badtzx0/cursor-cards"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

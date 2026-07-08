@@ -1,0 +1,85 @@
+{
+ "uid": "chetanverma16/components/chetanverma16/word-loader",
+ "name": "word-loader",
+ "slug": "word-loader",
+ "author": "chetanverma16",
+ "source_path": "components/chetanverma16/chetanverma16__word-loader.tsx",
+ "url": "https://21st.dev/@chetanverma16/components/word-loader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an infinite GSAP timeline that cycles through a list of words, animating each character in (rise + fade) and out (rise + fade) with a stagger. Words are stacked absolutely so they overlap, and the timeline loops forever with a 0.3s gap between words. Default words are branding-related (branding, design, development, ecommerce, mobile apps, packaging).",
+ "design_language": "Editorial word-cycler — bold tracking-wider text, with each character animating independently via GSAP stagger. The blur-in/out and rise/fade give it a typewriter-meets-fade rhythm, and the absolute stacking means only one word is fully visible at a time.",
+ "aesthetic": "Infinite GSAP word-cycler with per-character stagger",
+ "components_breakdown": [
+  "WordLoader (default export): top-level component that registers useGSAP and renders the absolutely-stacked word spans",
+  "useGSAP timeline: gsap.timeline({ repeat: -1 }) with per-word fromTo (in) and to (out) tweens",
+  "Word spans: absolute-positioned spans with class 'word-N', each containing 'char' spans per character"
+ ],
+ "key_features": [
+  "Infinite GSAP timeline (repeat: -1)",
+  "Per-character stagger (0.04s) for in and out animations",
+  "Rise + fade in (y:10→0, opacity 0→1) and rise + fade out (y:0→-5, opacity 1→0)",
+  "0.3s gap between words, 0.4s per in/out tween",
+  "Absolute-stacked words so only one is fully visible at a time",
+  "Configurable words array and className",
+  "Scoped to containerRef via useGSAP"
+ ],
+ "interactions": [
+  "No user interactions — purely an ambient looping animation"
+ ],
+ "when_to_use": [
+  "Hero sections cycling through value propositions",
+  "Loading screens showing a sequence of brand-relevant words",
+  "Marketing headers where a single word slot needs to rotate"
+ ],
+ "when_not_to_use": [
+  "Apps without gsap and @gsap/react installed",
+  "Accessibility-critical text (the rapid cycling could distract)",
+  "Contexts needing user-controlled pause/resume (no controls exposed)"
+ ],
+ "accessibility_notes": "All words are in the DOM simultaneously (absolutely stacked), so screen readers may announce all of them at once. Add aria-hidden to non-active word spans or render only the active word with an aria-live region. The animation has no prefers-reduced-motion guard.",
+ "customization_guide": "Pass a words array (defaults to six branding-related words) and an optional className. The wordDelay (0.3s), wordDuration (0.8s), and stagger (0.04s) are hard-coded inside the useGSAP callback — edit them to change pacing. The text-xl tracking-wider font-bold styling is on the word spans.",
+ "dependencies": {
+  "runtime": [
+   "gsap",
+   "@gsap/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 97,
+ "tags": [
+  "text-animation",
+  "word-cycle",
+  "gsap",
+  "stagger",
+  "typography",
+  "hero",
+  "loader",
+  "loop",
+  "tailwind",
+  "marketing"
+ ],
+ "similar_components": [
+  "bundui/animated-text",
+  "magicui/text-reveal"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

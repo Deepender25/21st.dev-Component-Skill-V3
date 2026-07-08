@@ -1,0 +1,100 @@
+{
+ "uid": "bankkroll/components/bankkroll/code-editor-sheet",
+ "name": "code-editor-sheet",
+ "slug": "code-editor-sheet",
+ "author": "bankkroll",
+ "source_path": "components/bankkroll/bankkroll__code-editor-sheet.tsx",
+ "url": "https://21st.dev/@bankkroll/components/code-editor-sheet",
+ "preview_url": "https://cdn.21st.dev/bankkroll/code-editor-sheet/default/preview.1748669728165.png",
+ "video_url": "https://cdn.21st.dev/bankkroll/code-editor-sheet/default/video.1748669728165.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-31T05:35:29.351259",
+ "original_prompt": "Code Editor Sheet",
+ "what_it_does": "Renders a slide-in Sheet panel containing an AceEditor with 15 language modes (CSS, JS, TS, HTML, JSON, Python, Java, C/C++, Ruby, PHP, SQL, Markdown, Go, Rust, Lua), a header with title/description and language extension badge, controls for language switching (optional), reset, and save. Theme adapts to next-themes (tomorrow/tomorrow_night). Both composable primitives and a ready-to-use CodeEditorSheetComposed are exported.",
+ "design_language": "IDE-style side sheet with shadcn-flavored controls, border-b separators, Badge for language extension, and Select for language switching. Slide animations via data-state classes. Ace editor fills the remaining height with JetBrains Mono font.",
+ "aesthetic": "Slide-in code editor sheet with AceEditor and language switching.",
+ "components_breakdown": [
+  "CodeEditorSheet - Radix Dialog Root wrapper",
+  "CodeEditorSheetTrigger - default trigger button (Open Code Editor) or custom child",
+  "CodeEditorSheetContent - side sheet content with overlay and slide animation",
+  "CodeEditorSheetHeader - title, description and language extension badge",
+  "CodeEditorSheetControls - language Select, Reset and Save buttons",
+  "CodeEditor - AceEditor wrapper with theme + options",
+  "CodeEditorSheetComposed - pre-composed all-in-one with state management"
+ ],
+ "key_features": [
+  "15 language modes with auto-loaded AceEditor mode modules",
+  "Theme switching via next-themes (tomorrow/tomorrow_night)",
+  "Optional language switching via shadcn Select",
+  "Reset and Save buttons with callbacks",
+  "Composable primitives plus pre-composed component",
+  "AceEditor with autocompletion, snippets, line numbers, tab size 2",
+  "SSR-safe theme detection (returns 'tomorrow' until mounted)"
+ ],
+ "interactions": [
+  "Click trigger to open the sheet",
+  "Edit code in the AceEditor (fires onChange)",
+  "Switch language via Select (if allowLanguageChange)",
+  "Click Reset to restore defaultValue",
+  "Click Save to fire onSave(code, language)",
+  "Click overlay or press Escape to close"
+ ],
+ "when_to_use": [
+  "Apps needing custom code editing (CSS overrides, custom JS, etc.)",
+  "Documentation sites with editable examples",
+  "Low-code or no-code builders with code escape hatches",
+  "Admin panels for editing config files"
+ ],
+ "when_not_to_use": [
+  "Apps without react-ace and ace-builds installed (heavy dependency)",
+  "Mobile-only contexts where a side sheet is awkward",
+  "Performance-sensitive pages (AceEditor is large)"
+ ],
+ "accessibility_notes": "Sheet uses Radix Dialog primitives with proper ARIA. Title and Description are Radix-primitive elements. Trigger button has sr-only accessible text via the Button. No explicit aria-live for save/reset feedback. The Ace editor itself has its own accessibility quirks; consider pairing with a textarea fallback for screen reader users.",
+ "customization_guide": "Use CodeEditorSheetComposed for an all-in-one experience, or compose the primitives yourself. Pass defaultLanguage, defaultValue, allowLanguageChange, onSave(code, lang), onReset, placeholder, title and description. The language list and placeholder snippets are hard-coded in LANGUAGE_OPTIONS and PLACEHOLDERS.",
+ "dependencies": {
+  "runtime": [
+   "react-ace",
+   "ace-builds",
+   "next-themes",
+   "@radix-ui/react-dialog",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 449,
+ "tags": [
+  "code-editor",
+  "ace-editor",
+  "sheet",
+  "ide",
+  "developer-tool",
+  "radix",
+  "shadcn",
+  "dark-mode",
+  "syntax-highlighting",
+  "language-switcher",
+  "save-reset",
+  "side-panel"
+ ],
+ "similar_components": [
+  "bankkroll/file-viewer",
+  "bankkroll/emoji-picker"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

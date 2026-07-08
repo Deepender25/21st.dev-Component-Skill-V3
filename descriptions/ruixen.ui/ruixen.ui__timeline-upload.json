@@ -1,0 +1,82 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/timeline-upload",
+ "name": "timeline-upload",
+ "slug": "timeline-upload",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__timeline-upload.tsx",
+ "url": "https://21st.dev/@ruixenui/components/timeline-upload",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/timeline-upload/default/preview.1757275090196.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-07T19:58:14.871885",
+ "original_prompt": null,
+ "what_it_does": "Renders a vertical timeline of file upload cards. Each card shows a file icon + name, an uploading/done status, a progress bar (shadcn Progress) while uploading, and a remove (trash) button. A status icon (blue Circle while uploading, green CheckCircle2 when done) connects to the next file via a vertical line — pure presentational component driven by an UploadFile[] prop.",
+ "design_language": "Clean status timeline — left status-icon column with hairline connector line, right card with file name, muted status text and red trash icon. Progress bars are shadcn Progress (h-2). The done state swaps the icon colour and removes the progress bar.",
+ "aesthetic": "Upload manager, file-transfer timeline, dashboard list.",
+ "components_breakdown": [
+  "Timeline connector — status icon (Circle/CheckCircle2) + vertical muted line to next item",
+  "File Card — shadcn Card with file name, status text, optional Progress bar and remove Button",
+  "Status icons — blue Circle while uploading, green CheckCircle2 when done",
+  "Progress bar — shadcn Progress (hidden once status === 'done')"
+ ],
+ "key_features": [
+  "Visual timeline with status icons and connector lines",
+  "Per-file status: 'uploading' (progress bar) or 'done' (check icon, no bar)",
+  "Optional onRemove callback per file (trash button)",
+  "Purely presentational — driven entirely by parent-supplied files prop",
+  "Break-all filename display so long names don't overflow"
+ ],
+ "interactions": [
+  "Click the trash icon — fires onRemove(file.id)"
+ ],
+ "when_to_use": [
+  "File-upload UIs that need a chronological status list",
+  "Multi-file transfer managers showing per-file progress",
+  "Activity feed cards with per-item state"
+ ],
+ "when_not_to_use": [
+  "Single-file uploads (timeline metaphor is wasted)",
+  "Apps that need pause/resume — the component only renders status, doesn't control it"
+ ],
+ "accessibility_notes": "The status is conveyed via icon colour and text ('Uploading...' / 'Completed'), so it's accessible to colour-blind users. The remove button uses an icon without visible label — add aria-label='Remove file' for screen readers. Progress bar is shadcn Progress which has role='progressbar'.",
+ "customization_guide": "Pass files as UploadFile[] ({id, file, progress, status}) and optional onRemove callback. The icon choice (Circle vs CheckCircle2) is driven by status; progress bar shows only when status !== 'done'. Colours (blue-500, green-600) are Tailwind utilities easy to swap.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 73,
+ "tags": [
+  "timeline",
+  "upload",
+  "progress",
+  "file",
+  "shadcn",
+  "tailwind",
+  "lucide-react",
+  "status",
+  "list",
+  "dashboard"
+ ],
+ "similar_components": [
+  "ruixen.ui/progressive-flux-loader",
+  "ruixen.ui/worm-loader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

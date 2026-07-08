@@ -1,0 +1,80 @@
+{
+ "uid": "kauasodreas/components/kauasodreas/whisper-text",
+ "name": "whisper-text",
+ "slug": "whisper-text",
+ "author": "kauasodreas",
+ "source_path": "components/kauasodreas/kauasodreas__whisper-text.tsx",
+ "url": "https://21st.dev/@kauasodreas/components/whisper-text",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a wrapping block of words that each slide into place from a configurable offset (x,y) when scrolled into view, driven by GSAP ScrollTrigger. Words start invisible and shifted, then stagger in by delay/1000 seconds each with a power2.out ease. Animation triggers once per element.",
+ "design_language": "Pure motion effect on inline-block words with whitespace-nowrap and small gap-x spacing — no decoration, designed to layer onto any typography. The 'whisper' name comes from the soft, low-distance slide-in feel.",
+ "aesthetic": "scroll-triggered word-by-word reveal for editorial sections",
+ "components_breakdown": [
+  "WhisperText — top-level div with gsap.context-scoped ScrollTrigger animation per word"
+ ],
+ "key_features": [
+  "GSAP ScrollTrigger integration with once:true toggleActions",
+  "Per-word stagger via configurable delay (default 80ms)",
+  "Configurable x/y start offset, duration, and triggerStart position",
+  "Re-runs animation when text or animation props change",
+  "Uses gsap.context for clean cleanup on unmount"
+ ],
+ "interactions": [
+  "Scroll into view triggers the staggered word reveal; no other interaction"
+ ],
+ "when_to_use": [
+  "Long-form article intros where words should subtly arrive",
+  "Section headlines that should react to scroll",
+  "Editorial portfolio pieces needing whisper-quiet motion",
+  "Marketing pages already using GSAP ScrollTrigger"
+ ],
+ "when_not_to_use": [
+  "Apps that don't want GSAP + ScrollTrigger in the bundle",
+  "SSR-critical text that must be visible without JS (initial state is opacity:0)",
+  "Sections above the fold (scroll trigger may fire too early or never)"
+ ],
+ "accessibility_notes": "Initial GSAP state sets opacity:0 on all words — if JS fails or ScrollTrigger doesn't fire, text is invisible. Provide a prefers-reduced-motion fallback or noscript alternative for screen readers and SEO.",
+ "customization_guide": "Pass text, optional className, and tune delay/duration/x/y/triggerStart to shape the reveal. The triggerStart defaults to 'top 90%' — adjust to control when the animation fires relative to viewport scroll. Word splitting is by space, so punctuation stays attached to words.",
+ "dependencies": {
+  "runtime": [
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 77,
+ "tags": [
+  "text-animation",
+  "scroll-animation",
+  "reveal",
+  "gsap",
+  "scrolltrigger",
+  "stagger",
+  "word",
+  "typography",
+  "editorial",
+  "whisper"
+ ],
+ "similar_components": [
+  "kauasodreas/blur-text-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

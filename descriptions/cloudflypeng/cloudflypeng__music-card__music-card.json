@@ -1,0 +1,85 @@
+{
+ "uid": "cloudflypeng/components/cloudflypeng/music-card/music-card",
+ "name": "MusicCard",
+ "slug": "MusicCard",
+ "author": "cloudflypeng",
+ "source_path": "components/cloudflypeng/cloudflypeng__music-card__music-card.tsx",
+ "url": "https://21st.dev/@cloudflypeng/components/music-card/music-card",
+ "preview_url": "https://cdn.21st.dev/user_2rjpzADfOR3DWEAH4YhIDRbHEhx/music-card/music-card/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 19,
+ "likes": 2,
+ "bookmarks": 27,
+ "created_at": "2025-02-02T08:38:20.011934",
+ "original_prompt": "a music card",
+ "what_it_does": "Renders a glassmorphic music player card with album poster, title/artist, a clickable progress bar, and play/pause/skip controls. Audio is handled by Howler.js — the component instantiates a Howl on mount, tracks play state, polls seek position every second, and supports skipping ±10 seconds. The main color theming flows through CSS variables (--main-color) for the progress fill and button tints.",
+ "design_language": "Glassmorphic player card — white/10 (or black/20 in dark) backdrop-blur surface with rounded-xl corners and shadow-xl → shadow-2xl on hover. The poster image scales 1.1 on group hover. Progress bar is a 1px-tall pill with a 12px circular thumb that scales in on hover.",
+ "aesthetic": "Modern music-streaming card UI, suitable for a Spotify-clone or playlist feature.",
+ "components_breakdown": [
+  "MusicCard — single exported component, manages Howl instance, play state, progress, and seek"
+ ],
+ "key_features": [
+  "Howler.js audio engine with play/pause/skip controls",
+  "Click-to-seek progress bar computing percentage from cursor x",
+  "±10 second skip forward/backward buttons",
+  "Time formatting (m:ss) for current and total duration",
+  "CSS variable theming via mainColor prop (--main-color, --hover-color)",
+  "Auto-play option via autoPlay prop",
+  "Dark-mode aware via Tailwind dark: variants",
+  "Hover effects on poster (scale 1.1) and progress thumb (scale 0 → 1)"
+ ],
+ "interactions": [
+  "Click play/pause to toggle audio state",
+  "Click anywhere on the progress bar to seek to that position",
+  "Click skip back/forward to jump ±10 seconds",
+  "Hover poster to zoom image",
+  "Hover progress bar to reveal the thumb"
+ ],
+ "when_to_use": [
+  "Music streaming or playlist UIs",
+  "Podcast player cards in editorial or blog layouts",
+  "Audio preview widgets for product demos",
+  "Personal portfolio showcasing audio work"
+ ],
+ "when_not_to_use": [
+  "Pages without audio files or CDN-hosted media",
+  "Mobile apps where Howler overhead is unnecessary",
+  "Accessibility-critical contexts needing full keyboard media controls"
+ ],
+ "accessibility_notes": "Buttons have title attributes for hover tooltips but no aria-label. The progress bar is a div with onClick — no role='slider', no keyboard support, no aria-valuenow. Not usable by screen readers or keyboard users without additional work.",
+ "customization_guide": "Pass src (audio URL), poster (image URL), title, artist, autoPlay, and mainColor (hex). Override dark/light surfaces via the className or replace the Tailwind dark: variants. The Howl instance is recreated whenever src changes.",
+ "dependencies": {
+  "runtime": [
+   "howler",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 205,
+ "tags": [
+  "music-player",
+  "audio",
+  "howler",
+  "glassmorphism",
+  "card",
+  "interactive",
+  "media",
+  "dark-mode",
+  "lucide-react"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,90 @@
+{
+ "uid": "kokonutd/components/kokonutd/activity-card",
+ "name": "ActivityCard",
+ "slug": "activity-card",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__activity-card.tsx",
+ "url": "https://21st.dev/@kokonutd/components/activity-card",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/activity-card.png",
+ "video_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/activity-card.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 134,
+ "likes": 31,
+ "bookmarks": 275,
+ "created_at": "2025-01-08T14:32:43.906459",
+ "original_prompt": "A versatile card component for displaying fitness and activity tracking data with interactive goals and metrics visualization.",
+ "what_it_does": "Renders an Apple-Fitness-style activity card with an Activity icon header + title + category, a 3-column row of circular metric rings (Move/Exercise/Stand) — each a 4px-bordered circle whose inner ring uses clipPath to fill to the trend percentage and is colored red/green/blue per category. Hovering a ring scales it 1.05×. Below sits a Today's Goals list with a Plus add button, each goal a button row with a CheckCircle2 icon (emerald when completed, line-through text) and onToggleGoal callback. A 'View Activity Details' link sits at the bottom.",
+ "design_language": "Apple Fitness-inspired card — clean white/dark surface, hairline zinc borders, 3 colored ring metrics (Move #FF2D55, Exercise #2CD758, Stand #007AFF), gradient divider, emerald CheckCircle2 for completed goals. Tight tracking-tight Apple-style typography.",
+ "aesthetic": "Apple Fitness activity card with colored progress rings and a goals checklist.",
+ "components_breakdown": [
+  "ActivityCard (named export) — composes the Activity header, 3-column metric rings (clipPath fill), Today's Goals checklist, and View Details link",
+  "Metric (exported interface) — label/value/trend/unit? shape (unit: 'cal'|'min'|'hrs')",
+  "Goal (exported interface) — id/title/isCompleted shape",
+  "METRIC_COLORS — red/green/blue color map for Move/Exercise/Stand"
+ ],
+ "key_features": [
+  "3 circular metric rings (24×24px) with 4px borders and clipPath percentage fill",
+  "Per-metric color from METRIC_COLORS (Move red #FF2D55, Exercise green #2CD758, Stand blue #007AFF)",
+  "Hover ring scales 1.05× (transition 500ms)",
+  "Today's Goals list with Plus add button (onAddGoal) and per-goal toggle (onToggleGoal)",
+  "CheckCircle2 icon emerald when completed, zinc when not; line-through on completed goal text",
+  "Gradient hairline divider between metrics and goals",
+  "View Activity Details link with ArrowUpRight at the bottom",
+  "Full light + dark mode"
+ ],
+ "interactions": [
+  "Hover metric ring — scales 1.05×",
+  "Click goal row — toggles isCompleted via onToggleGoal(goalId)",
+  "Click Plus button — fires onAddGoal",
+  "Click View Activity Details — fires onViewDetails"
+ ],
+ "when_to_use": [
+  "Fitness / health tracking dashboards",
+  "Apple Fitness-style activity summaries",
+  "Goal-oriented card surfaces (daily goals + metrics)"
+ ],
+ "when_not_to_use": [
+  "Apps without Next.js Link + lucide-react + cn utility (Link is imported but unused — could be removed)",
+  "Pages needing accurate circular progress (clipPath-based fill is approximate, not a real SVG ring)"
+ ],
+ "accessibility_notes": "Headings use h3/h4. Add/toggle/details are real <button type='button'>. Goal rows are buttons (good for keyboard). CheckCircle2 is decorative (no aria-label). No aria-pressed on goal toggles. Color contrast is good. Hover-only ring scale won't fire on touch.",
+ "customization_guide": "Pass metrics: Metric[] (label/value/trend/unit), dailyGoals: Goal[] (id/title/isCompleted), and optional onAddGoal/onToggleGoal/onViewDetails callbacks. METRIC_COLORS is keyed by metric.label (Move/Exercise/Stand) — extend for additional categories. The ring fill uses clipPath polygon (0 0, 100% 0, 100% {trend}%, 0 {trend}%) — not a real circular progress; for accurate rings, replace with an SVG circle stroke-dasharray approach.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "next/link"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 191,
+ "tags": [
+  "activity-card",
+  "fitness",
+  "apple-fitness",
+  "rings",
+  "progress",
+  "goals",
+  "checklist",
+  "tailwind",
+  "dark-mode",
+  "dashboard"
+ ],
+ "similar_components": [
+  "kokonutd/apple-activity-ring",
+  "kokonutd/bento-grid",
+  "kokonutd/social-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

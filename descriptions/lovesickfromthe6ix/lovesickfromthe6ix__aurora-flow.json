@@ -1,0 +1,133 @@
+{
+ "uid": "lovesickfromthe6ix/components/lovesickfromthe6ix/aurora-flow",
+ "name": "aurora-flow",
+ "slug": "aurora-flow",
+ "author": "lovesickfromthe6ix",
+ "source_path": "components/lovesickfromthe6ix/lovesickfromthe6ix__aurora-flow.tsx",
+ "url": "https://21st.dev/@Scottclayton3d/components/aurora-flow",
+ "preview_url": "https://cdn.21st.dev/lovesickfromthe6ix/aurora-flow/default/preview.1756607944622.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 140,
+ "likes": 0,
+ "bookmarks": 723,
+ "created_at": "2025-08-30T13:14:22.929444",
+ "original_prompt": null,
+ "what_it_does": "A React Three Fiber hero that renders a full-screen GLSL aurora shader on a plane behind a centered hero text block. The shader uses 2D simplex noise with three stacked flow layers and streak functions to produce flowing teal/cyan/green aurora bands. A slow camera drift via useFrame adds parallax while two colored point lights accent the scene.",
+ "design_language": "Nordic aurora visualization: dark teal base with cyan, bright-cyan, and green accent bands generated entirely in fragment shader. Typography is a clean gradient-text hero title with subtitle and primary/secondary CTA buttons.",
+ "aesthetic": "Atmospheric aurora-borealis WebGL hero with gradient text and CTA buttons.",
+ "components_breakdown": [
+  "Component: main hero that mounts the R3F Canvas, lights, and hero text overlay",
+  "AuroraBackground: useThree-scene Mesh with custom ShaderMaterial mixing three simplex-noise flow layers into aurora colors",
+  "CameraController: useFrame hook that orbits the camera slightly using sin/cos of elapsed time"
+ ],
+ "key_features": [
+  "Custom GLSL fragment shader with simplex noise (snoise) implementation",
+  "Three stacked flow layers combined with streak functions for aurora effect",
+  "Multi-stop color palette (dark teal → teal → cyan → bright cyan → green)",
+  "Slow camera drift via useFrame for parallax",
+  "Two colored point lights for scene accent",
+  "Hero text overlay with gradient-text title and CTA buttons"
+ ],
+ "interactions": [
+  "Camera continuously drifts; no user input required",
+  "Hero buttons are presentational anchors"
+ ],
+ "when_to_use": [
+  "Atmospheric product launches that benefit from a calm visual hero",
+  "Nature, climate, or sustainability brand intros",
+  "Creative agency portfolios needing an organic shader backdrop",
+  "Music or meditation app landing pages"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained mobile pages without GPU tier detection",
+  "Information-dense hero sections requiring fast text scanning",
+  "Accessibility-critical pages (motion-heavy with no reduced-motion fallback)"
+ ],
+ "accessibility_notes": "No reduced-motion handling and no ARIA landmarks on the hero section. Hero buttons are real <button> elements so they remain focusable, but the WebGL canvas has no semantic role.",
+ "customization_guide": "Edit the fragment shader's color vectors (darkTeal/teal/cyan/brightCyan/green) to retune the palette. Swap hero-title, hero-description, and button copy in JSX. Camera drift amplitude is in CameraController (sin/cos multipliers).",
+ "dependencies": {
+  "runtime": [
+   "@react-three/fiber",
+   "@react-three/drei",
+   "three",
+   "simplex-noise"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 202,
+ "tags": [
+  "hero",
+  "three-js",
+  "shader",
+  "aurora",
+  "webgl",
+  "react-three-fiber",
+  "noise",
+  "gradient",
+  "atmospheric",
+  "marketing",
+  "background-effect",
+  "cinematic"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#00cccc",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#00ff99",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(0.0,0.1,0.15)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.0,0.3,0.4)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.0,0.6,0.7)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.0,0.7,0.4)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.2,0.8,0.9)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#00cccc, #00ff99). Find/replace in source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 7
+ }
+}

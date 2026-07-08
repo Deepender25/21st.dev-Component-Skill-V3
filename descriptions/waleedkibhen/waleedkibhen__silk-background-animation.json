@@ -1,0 +1,98 @@
+{
+ "uid": "waleedkibhen/components/waleedkibhen/silk-background-animation",
+ "name": "silk-background-animation",
+ "slug": "silk-background-animation",
+ "author": "waleedkibhen",
+ "source_path": "components/waleedkibhen/waleedkibhen__silk-background-animation.tsx",
+ "url": "https://21st.dev/@waleedkibhen/components/silk-background-animation",
+ "preview_url": "https://cdn.21st.dev/97711f30-65ab-4404-a7f3-e404692a0053/default/preview/1737226409644.png",
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 309,
+ "likes": 16,
+ "bookmarks": 32,
+ "created_at": "2025-01-18T16:53:29.658776",
+ "original_prompt": "Silk texture canvas animation",
+ "what_it_does": "A full-screen animated silk-texture canvas background. The animation uses a custom noise function combined with sine waves at multiple frequencies to generate flowing purple-gray silk-like patterns. Overlaid on top is a large 'silk' wordmark with mix-blend-difference and a 'flowing • texture • art' subtitle, plus a '2025' corner accent — all fade in on mount.",
+ "design_language": "Editorial silk art piece — canvas fills with purple-gray (rgb 123,116,129) modulated by sin/cos waves, radial vignette darkens edges. Foreground text uses font-light tracking-[-0.05em] for 'silk' (12–14rem) and tracking-[0.2em] uppercase for subtitle. mix-blend-difference + mix-blend-overlay for non-destructive compositing.",
+ "aesthetic": "experimental silk art canvas, editorial typography",
+ "components_breakdown": [
+  "Component — full-screen canvas + overlay content",
+  "Canvas animation loop — createImageData per frame, per-pixel sin/cos pattern with noise",
+  "Inline <style> block — fadeInUp / fadeInCorner keyframes",
+  "Foreground content — 'silk' wordmark + 'flowing • texture • art' subtitle + '2025' corner"
+ ],
+ "key_features": [
+  "Per-pixel 2D canvas rendering (every 2px) with multi-frequency sine pattern",
+  "Custom noise function (G-sin-based) for grain",
+  "Radial vignette overlay for depth",
+  "Three staggered entrance animations: fadeInUp (title), fadeInUpDelay (subtitle), fadeInCorner (2025)",
+  "Resizes canvas on window resize"
+ ],
+ "interactions": [
+  "On mount — content fades in over ~1s",
+  "Continuous — silk texture animates at rAF speed (0.02)"
+ ],
+ "when_to_use": [
+  "Editorial/art landing pages with bold typography",
+  "Showcase sections where the background IS the art",
+  "Anywhere a generative silk/flow texture fits"
+ ],
+ "when_not_to_use": [
+  "Mobile — per-pixel ImageData is expensive at full screen",
+  "Pages with strict 60fps budgets on low-end devices",
+  "Where the background competes with content readability"
+ ],
+ "accessibility_notes": "The canvas is decorative but has no `aria-hidden`. Foreground text is real DOM and readable by SR. No `prefers-reduced-motion` respect — the canvas animation runs continuously.",
+ "customization_guide": "Swap the foreground text strings ('silk', subtitle, '2025'). The silk color (rgb 123,116,129) is in the per-pixel loop. The pattern frequencies (5.0, 8.0, 20.0, 3.0) and speed (0.02) drive the texture — tweak for different flow speeds.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 249,
+ "tags": [
+  "silk",
+  "canvas",
+  "background",
+  "animation",
+  "generative",
+  "editorial",
+  "experimental",
+  "request-animation-frame",
+  "noise",
+  "art"
+ ],
+ "similar_components": [
+  "victorwelander/gooey-text-morphing",
+  "waleedkibhen/retro-grid",
+  "waleedkibhen/matrix-code-rain"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#2a2a2a",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes",
+   "inline-hex"
+  ],
+  "customization_notes": "Contains inline hex colors (#2a2a2a). Find/replace in source.",
+  "color_count_detected": 1
+ }
+}

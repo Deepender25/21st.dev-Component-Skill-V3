@@ -1,0 +1,99 @@
+{
+ "uid": "Codehagen/components/Codehagen/popover",
+ "name": "PopoverRoot",
+ "slug": "popover",
+ "author": "Codehagen",
+ "source_path": "components/Codehagen/Codehagen__popover.tsx",
+ "url": "https://21st.dev/@Codehagen/components/popover",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A composable popover system built on framer-motion shared-layout animations (no Radix Popover). The PopoverRoot provides context; PopoverTrigger is a shadcn Button whose label morphs into the panel header via shared layoutId. PopoverContent opens below with a spring scale animation and closes on outside-click or Escape. Includes subcomponents for forms (PopoverForm + PopoverTextarea + PopoverSubmitButton), labels, headers, body, footer and a close button.",
+ "design_language": "Minimal popover panel using shadcn tokens (bg-popover, text-popover-foreground, border, shadow-md). The trigger Button (default outline variant) morphs into the panel via shared layoutId. The label uses a layoutId too so it can fly from the trigger into the panel header. Spring transition (0.3s, bounce 0.05) is snappy with minimal overshoot. The form variant is designed for a single-textarea note input (placeholder label fades when text is entered).",
+ "aesthetic": "Modern SaaS note-taking popover;Linear/Notion-style quick-input panel.",
+ "components_breakdown": [
+  "PopoverRoot — context provider, forwardRef div with MotionConfig",
+  "PopoverTrigger — shadcn Button whose label flies into the panel via shared layoutId",
+  "PopoverContent — animated panel that opens below; closes on outside-click/Escape",
+  "PopoverForm — wraps children in a <form>, fires onSubmit with the note text",
+  "PopoverLabel — placeholder label that fades out when the user types",
+  "PopoverTextarea — controlled textarea wired to context's note state",
+  "PopoverFooter — bottom border-t footer area with muted background",
+  "PopoverCloseButton — ghost icon button with Cross2Icon, aria-label='Close popover'",
+  "PopoverSubmitButton — default-variant submit button, aria-label='Submit note'",
+  "PopoverHeader / PopoverBody / PopoverButton — structural subcomponents for layouts",
+  "usePopover — internal context hook (throws if used outside PopoverRoot)"
+ ],
+ "key_features": [
+  "Shared-layout morph from trigger to panel via framer-motion layoutId",
+  "Two shared layoutIds (popover-${id} for the panel, popover-label-${id} for the label)",
+  "Closes on outside-click (mousedown listener) and Escape (keydown listener)",
+  "Spring transition (0.3s, bounce 0.05) tuned for snappy popover open/close",
+  "Composable 12-subcomponent API covering trigger/content/form/label/textarea/footer/buttons/header/body",
+  "Note-mode label fades out (opacity 0) when the user types",
+  "All subcomponents are forwardRef for ref composition",
+  "Useful error message if usePopover is called outside a PopoverRoot"
+ ],
+ "interactions": [
+  "Click trigger — opens the popover with a spring scale animation",
+  "Click outside the panel — closes it",
+  "Press Escape — closes the popover",
+  "Type in textarea — placeholder label fades out",
+  "Submit form — calls onSubmit with the note text and closes",
+  "Click close button — closes the popover"
+ ],
+ "when_to_use": [
+  "Quick-add note popovers in task managers or CRMs",
+  "Inline edit forms that should morph from a trigger button",
+  "Anywhere a small popover with shared-layout morph fits",
+  "Note-taking UIs inspired by Linear or Notion"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion installed",
+  "Cases needing Radix Popover's full a11y (focus trap, aria attributes) — this is a custom implementation",
+  "Complex forms with multiple fields — the built-in form is a single textarea"
+ ],
+ "accessibility_notes": "Closes on Escape and outside-click. The close button has aria-label='Close popover' and the submit button has aria-label='Submit note'. No focus trap or focus restore is implemented — focus stays on the trigger after open, which is a partial a11y gap. The textarea uses autoFocus so it grabs focus when the form renders.",
+ "customization_guide": "Compose the subcomponents you need inside a PopoverRoot. The trigger label and panel header share a layoutId so they morph — keep the label text consistent if you want the morph to feel right. The spring transition (0.3s, bounce 0.05) is in the TRANSITION constant. The PopoverTrigger variant defaults to 'outline' — pass variant prop to change. All subcomponents accept className overrides.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "@radix-ui/react-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 412,
+ "tags": [
+  "popover",
+  "shared-layout",
+  "framer-motion",
+  "shadcn",
+  "context-api",
+  "outside-click",
+  "escape-key",
+  "note-input",
+  "composable",
+  "saas"
+ ],
+ "similar_components": [
+  "Codehagen/floating-action-panel"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

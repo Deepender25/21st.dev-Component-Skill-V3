@@ -1,0 +1,89 @@
+{
+ "uid": "info-mdshakeeb/components/info-mdshakeeb/image-cropper",
+ "name": "image-cropper",
+ "slug": "image-cropper",
+ "author": "info-mdshakeeb",
+ "source_path": "components/info-mdshakeeb/info-mdshakeeb__image-cropper.tsx",
+ "url": "https://21st.dev/@info-mdshakeeb/components/image-cropper",
+ "preview_url": "https://cdn.21st.dev/info-mdshakeeb/image-cropper/default/preview.1756297395589.png",
+ "video_url": "https://cdn.21st.dev/info-mdshakeeb/image-cropper/default/video.1756297395589.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 19,
+ "likes": 0,
+ "bookmarks": 42,
+ "created_at": "2025-08-27T12:23:25.107266",
+ "original_prompt": "A reusable React image uploader with cropping support for Next.js.\nSupports drag & drop, file validation, fixed size or aspect ratio cropping.\nIncludes live preview, error handling, and integration-ready callbacks.",
+ "what_it_does": "Combines a drag-and-drop image uploader with a modal crop editor. On file select (or drop) it validates format and size, then either accepts the image as-is if it matches a fixedSize, or opens a Dialog with a draggable/resizable crop rectangle that respects a target aspect ratio. Cropping happens on a hidden canvas via drawImage and toBlob, producing a new JPEG File plus metadata that is forwarded through onImageCropped/onChange callbacks.",
+ "design_language": "Shadcn-driven dialog editor: dashed muted dropzone that highlights on drag-over and turns destructive on error, a primary-bordered crop rectangle with a size badge, and a footer with cancel/crop buttons. The crop UI is functional rather than decorative, prioritizing precise pixel readouts over visual flourish.",
+ "aesthetic": "Form-integrated image cropper with shadcn dialog editor",
+ "components_breakdown": [
+  "ImageCropper: main controlled component owning drag state, crop area, validation, processing flag, and dialog open state",
+  "Dropzone layer: handles onDrop/onDragOver/onDragLeave and shows the dashed border, Upload icon, placeholder, and supported-formats caption",
+  "Preview layer: cropped image with hover overlay and a remove button",
+  "Hidden file input: triggers validation flow on change",
+  "Crop Dialog: shows the source image with an absolutely-positioned draggable/resizable crop rectangle plus a size badge",
+  "Hidden canvas: used for the actual drawImage + toBlob crop operation"
+ ],
+ "key_features": [
+  "Drag-and-drop and click-to-select file upload",
+  "Format and size validation with inline error messaging",
+  "Optional fixed-size mode that bypasses the crop dialog when dimensions match",
+  "Aspect-ratio-locked crop rectangle with a resize handle and live size badge",
+  "Canvas-based crop producing a JPEG blob with configurable quality",
+  "Proper blob URL revocation on cleanup and on remove"
+ ],
+ "interactions": [
+  "Drag a file over the dropzone highlights the border",
+  "Click the dropzone opens the native file picker",
+  "Drag the crop rectangle to reposition; drag the bottom-right handle to resize",
+  "Click Crop Image in the dialog commits the crop and closes",
+  "Click the remove button on a preview clears the value"
+ ],
+ "when_to_use": [
+  "Profile picture uploads where you need consistent aspect ratios",
+  "Cover image fields that should be cropped to a fixed banner size",
+  "Any form where users must supply a specific image dimension"
+ ],
+ "when_not_to_use": [
+  "Apps that don't already use shadcn Dialog/Badge/Button (heavy dependency footprint)",
+  "Free-form, non-aspect-ratio crops (the resize logic is aspect-locked)",
+  "Server-side cropping pipelines (this is purely client-side canvas)"
+ ],
+ "accessibility_notes": "The dialog uses shadcn Dialog which provides focus trapping and Escape handling, but the crop rectangle is mouse-driven with no keyboard equivalent and the dropzone div has no keyboard role, so keyboard users cannot reposition the crop or trigger the file picker without falling through to the hidden input.",
+ "customization_guide": "Pass fixedSize or aspectRatio to control the crop constraint, maxFileSize and supportedFormats to tune validation, and onImageCropped to receive { url, file, metadata }. The output format and quality are hardcoded to image/jpeg at 0.9 in cropImage, so swap those lines for PNG or higher fidelity.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 706,
+ "tags": [
+  "image-cropper",
+  "image-upload",
+  "drag-and-drop",
+  "shadcn",
+  "dialog",
+  "canvas",
+  "form-field",
+  "validation",
+  "aspect-ratio",
+  "controlled-component",
+  "lucide-react",
+  "tailwind"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

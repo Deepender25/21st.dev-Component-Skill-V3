@@ -1,0 +1,81 @@
+{
+ "uid": "arlanoska/components/arlanoska/ghosty-reveal",
+ "name": "ghosty-reveal",
+ "slug": "ghosty-reveal",
+ "author": "arlanoska",
+ "source_path": "components/arlanoska/arlanoska__ghosty-reveal.tsx",
+ "url": "https://21st.dev/@arlanoska/components/ghosty-reveal",
+ "preview_url": "https://cdn.21st.dev/larsen66/ghosty-reveal/default/preview.1783012679824.png",
+ "video_url": "https://cdn.21st.dev/larsen66/ghosty-reveal/default/video.1783012679824.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-07-02T16:36:30.629588",
+ "original_prompt": "A soft \"ghostly\" image/element reveal. A tall, feathered alpha mask is laid over the element and animating `mask-position` slides that soft gradient across the element, so the content bleeds in through a cloudy, feathered edge instead of a hard wipe — the ghost look.",
+ "what_it_does": "Renders GhostReveal — a soft 'ghostly' image or element reveal driven by a tall, feathered alpha mask. Animating mask-position (or -webkit-mask-position) slides the soft gradient across the box so content bleeds in through a cloudy, feathered edge instead of a hard wipe. Direction rotates which mask edge leads (up/down/left/right). Reveals on scroll-into-view by default via IntersectionObserver, or use the `play` prop to drive it yourself; fires `onHidden` when the mask finishes animating out so a driver can swap child content without a flash.",
+ "design_language": "Feathered-mask reveal — the mask is several times taller (or wider) than the box, so the gradient transition is slow and soft. Up/down use a vertical-ramp PNG; left/right use a horizontal-ramp PNG (no element rotation, so non-square boxes never clip). Reduced-motion users get a clean opacity fade instead.",
+ "aesthetic": "soft ghostly image reveal, feathered mask transition, ambient content entrance",
+ "components_breakdown": [
+  "GhostReveal — the wrapper component applying the mask and transition",
+  "axisFor — internal helper returning the mask image, size, and from/to positions per direction"
+ ],
+ "key_features": [
+  "Feathered alpha mask slide via mask-position transition",
+  "Four directions: up, down, left, right",
+  "Scroll-triggered by default via IntersectionObserver (once)",
+  "Controlled `play` prop for driver-based triggering",
+  "onHidden callback fires when mask finishes hiding (for image swaps)",
+  "Honours prefers-reduced-motion (falls back to opacity fade)"
+ ],
+ "interactions": [
+  "Scroll-into-view triggers the reveal once (uncontrolled)",
+  "Pass `play` to drive the mask from outside (controlled)",
+  "onHidden fires after the mask fully hides the content"
+ ],
+ "when_to_use": [
+  "Editorial image reveals where a soft, cloudy entrance fits the tone",
+  "Hero sections wanting a feathered, dreamy reveal",
+  "Image carousels where onHidden enables a no-flash swap"
+ ],
+ "when_not_to_use": [
+  "Sections where a hard wipe or instant fade is more appropriate",
+  "Apps that must avoid mask-image on older browsers"
+ ],
+ "accessibility_notes": "The reveal is purely visual; the child content remains in the DOM and accessible. Reduced-motion users get an opacity fade instead of the mask slide.",
+ "customization_guide": "Provide a vertical-ramp `maskSrc` PNG (and an optional horizontal `maskSrcH` for left/right). Tune `scale` (mask over-size), `duration`, `easing`, `direction`, and `threshold`. Use `play` + `onHidden` to drive controlled image swaps.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 178,
+ "tags": [
+  "reveal",
+  "mask",
+  "feathered",
+  "image",
+  "scroll-animation",
+  "transition",
+  "ghostly",
+  "soft",
+  "editorial",
+  "ambient"
+ ],
+ "similar_components": [
+  "arlanoska/dia-gradient__peaked",
+  "arlanoska/vector-editor"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,89 @@
+{
+ "uid": "maxim.bort.devel/components/maxim.bort.devel/splashed-push-notifications",
+ "name": "splashed-push-notifications",
+ "slug": "splashed-push-notifications",
+ "author": "maxim.bort.devel",
+ "source_path": "components/maxim.bort.devel/maxim.bort.devel__splashed-push-notifications.tsx",
+ "url": "https://21st.dev/@maxim.bort.devel/components/splashed-push-notifications",
+ "preview_url": "https://cdn.21st.dev/maxim.bort.devel/splashed-push-notifications/default/preview.1755259900000.png",
+ "video_url": "https://cdn.21st.dev/maxim.bort.devel/splashed-push-notifications/default/video.1755259900000.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 145,
+ "likes": 0,
+ "bookmarks": 234,
+ "created_at": "2025-08-15T11:35:00.000000",
+ "original_prompt": null,
+ "what_it_does": "Renders an imperative API push-notification system: a forwardRef component exposing createNotification and createRtlNotification methods that build DOM toasts (success/help/warning/error) with a paint-splatter ::before pseudo-element, an icon badge, a countdown timer bar, hover-to-pause, and slide-in/out bounce animations.",
+ "design_language": "Paint-splatter notifications: each toast has a complex radial-gradient ::before creating a splattered edge effect, a circular icon badge (::after) above-left, and a 4px timer bar at the bottom that shrinks from both ends. Default colours are blue (help), green (success), orange (warning), red (error).",
+ "aesthetic": "paint-splatter toast notifications with countdown timer and RTL variant",
+ "components_breakdown": [
+  "SplashedPushNotifications (default forwardRef export) — renders two containers (LTR + RTL) and exposes imperative API",
+  "createNotification — builds a DOM toast with icon, title, content, timer, and close button; manages hover-pause via timers",
+  "createRtlNotification — mirror variant that flips text via scale(-1,1) and direction: rtl",
+  "setTimerAnimation — injects a per-toast @keyframes timerShrink-{uniqueId} for the countdown bar",
+  "removeNotification — plays slideOutWithBounce and removes after 600ms"
+ ],
+ "key_features": [
+  "Imperative API via forwardRef + useImperativeHandle (createNotification, createRtlNotification)",
+  "Four notification types with dedicated SVG icons and color schemes",
+  "Paint-splatter ::before using 12+ radial-gradient layers",
+  "Circular icon badge via ::after",
+  "Dual timer halves (left/right) shrinking from 100% to 0 over 5000ms",
+  "Hover pauses the timer and clears the timeout; mouse leave resumes with remaining time",
+  "slideInWithBounce and slideOutWithBounce keyframes",
+  "RTL variant flips the entire toast with scale(-1,1) and sets direction:rtl"
+ ],
+ "interactions": [
+  "Call ref.current.createNotification(type, title, content) to spawn an LTR toast",
+  "Call ref.current.createRtlNotification(...) for an RTL toast",
+  "Hover the toast to pause the countdown timer",
+  "Mouse leave to resume with remaining time",
+  "Click the X close button to dismiss immediately",
+  "Auto-dismiss after 5 seconds"
+ ],
+ "when_to_use": [
+  "Apps wanting unique paint-splatter style notifications",
+  "Bilingual apps needing both LTR and RTL toast variants",
+  "Action confirmations with a visible countdown",
+  "Creative or marketing sites where standard toasts are too plain"
+ ],
+ "when_not_to_use": [
+  "Production apps where the imperative DOM API breaks React patterns (prefer state-driven toasts)",
+  "Apps needing accessible live regions (this lacks aria-live)",
+  "Performance-sensitive pages (many gradient layers per toast)"
+ ],
+ "accessibility_notes": "Toasts are built via direct DOM manipulation without role='alert' or aria-live, so screen readers won't announce them. The close button is a <button> with an X SVG but no aria-label. Consider wrapping in an aria-live='polite' container.",
+ "customization_guide": "Pass timerColor and timerBgColor to theme the countdown bar. Call createNotification(type, title, content) via a ref. The CSS is injected once with id='splashed-toast-css'. To add new types, extend NotificationType and ICON_SVGS and add a .toast.{type} rule.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 261,
+ "tags": [
+  "toast",
+  "notification",
+  "imperative-api",
+  "paint-splatter",
+  "countdown",
+  "rtl",
+  "hover-pause",
+  "dom-manipulation",
+  "creative"
+ ],
+ "similar_components": [
+  "m.umairwaheedansari/toast-buttons"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

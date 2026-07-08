@@ -1,0 +1,85 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/flip-card",
+ "name": "flip-card",
+ "slug": "flip-card",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__flip-card.tsx",
+ "url": "https://21st.dev/@ruixenui/components/flip-card",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/flip-card/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/flip-card/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 31,
+ "likes": 0,
+ "bookmarks": 117,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A 3D flip card with a welcome front face and a login form on the back. Clicking 'Login' on the front flips the card to reveal email/password fields. Submitting the form calls an onLogin callback; on success the front face shows a success message instead of the welcome.",
+ "what_it_does": "A 3D flip card that shows a welcome front face by default. Clicking the Login button rotates the card 180° on the Y axis to reveal a back face with a configurable list of form fields (default email + password). Submitting the form calls an async onLogin callback; if it returns true (or if no callback is supplied) the front face swaps to a success state, otherwise an 'Invalid credentials' error appears on the back. Loading and error states are handled.",
+ "design_language": "Standard 3D flip-card pattern with perspective-1000 parent and backface-hidden children, the back rotated 180°. White rounded-2xl cards with subtle shadow-md. Default illustrations are flat colored circles (blue for welcome, green for success). Compact 320×420 default size, configurable via cardWidth/cardHeight.",
+ "aesthetic": "3D flip login card with welcome, form and success faces",
+ "components_breakdown": [
+  "FlipCard (default export): stateful wrapper managing flipped, formData, success, loading, error",
+  "Front face Card: welcome illustration, title, description, Login Button (or success state when success=true)",
+  "Back face Card: rotated 180°, contains backTitle/description and a dynamic form generated from fields prop",
+  "Form: maps fields to labeled Inputs, shows error text, Login submit Button, Back outline Button"
+ ],
+ "key_features": [
+  "Configurable fields array (name, type, label, placeholder)",
+  "Async onLogin callback returning boolean",
+  "Loading state disables submit and shows 'Loading...'",
+  "Error state shows 'Invalid credentials' or 'Login failed'",
+  "Success state replaces front face content",
+  "Configurable cardWidth/cardHeight and initial flip via showBackInitially",
+  "Custom illustrations for front/back/success via props"
+ ],
+ "interactions": [
+  "Click Login on front: flips to back face (rotateY 180°)",
+  "Click Back on back face: flips back to front",
+  "Submit form: calls onLogin, shows loading then success or error",
+  "Type in fields: updates formData state"
+ ],
+ "when_to_use": [
+  "Auth flows where a single compact card handles welcome + login + success",
+  "Marketing demos that want a tactile 3D micro-interaction",
+  "Onboarding cards that flip to reveal a form"
+ ],
+ "when_not_to_use": [
+  "Forms needing more than 2–3 fields — the 320×420 default gets cramped",
+  "Strict accessibility contexts — flip animation has no reduced-motion guard",
+  "Cases where you need the success and welcome faces visible simultaneously"
+ ],
+ "accessibility_notes": "Inputs have associated <label> elements, but the back face is rotated 180° and visually hidden rather than aria-hidden, so screen readers may still traverse it. There is no focus management when flipping — focus stays on the now-hidden Login button. The 3D animation has no prefers-reduced-motion check.",
+ "customization_guide": "Pass fields, onLogin, titles, descriptions, button text and illustrations via props. The card size is controlled by cardWidth/cardHeight. The flip duration (0.6s) is hardcoded in the motion.div transition. Field types map directly to Input type, so date/number/etc. all work.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 161,
+ "tags": [
+  "flip-card",
+  "auth",
+  "login-form",
+  "3d-flip",
+  "framer-motion",
+  "shadcn",
+  "card",
+  "form",
+  "welcome-screen",
+  "success-state"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

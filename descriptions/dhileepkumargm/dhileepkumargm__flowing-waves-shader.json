@@ -1,0 +1,125 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/flowing-waves-shader",
+ "name": "flowing-waves-shader",
+ "slug": "flowing-waves-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__flowing-waves-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/flowing-waves-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Interactive Three.js shader that renders a flowing wave pattern driven by 9 iterations of cos-based domain warping, with three React state-driven palettes (neutral gray, blue for active reminders, green for upcoming reminders) and a center-radial dimming mask. Three demo buttons at the bottom toggle the palette state and dimming.",
+ "design_language": "Generative wave shader with a phosphorescent 1/sin rim and a domain-warped UV field (9 iterations of cos(i*uv + time)). Three state palettes — neutral gray, blue for active reminders, green for upcoming — let the visual mood reflect app state, while a center-radial dimming mask keeps foreground UI legible. The demo buttons use a dark glassmorphic pill style.",
+ "aesthetic": "Reactive wave-phosphor shader with state-driven palette swapping.",
+ "components_breakdown": [
+  "InteractiveWaveShader — fixed full-viewport Three.js plane with a domain-warped wave fragment shader, three palette branches, center dimming, and a demo control panel with three toggle buttons"
+ ],
+ "key_features": [
+  "9-iteration cos-based domain warping of UVs (uv.x += 0.6/i * cos(i*2.5*uv.y + time))",
+  "Three palette branches driven by hasActiveReminders / hasUpcomingReminders booleans",
+  "Phosphorescent rim via vec3(color) / abs(sin(iTime - uv.y - uv.x))",
+  "Center-radial dimming mask (smoothstep from radius*0.3 to radius*0.5), toggleable",
+  "Three demo buttons that toggle state and reflect active palette via background color",
+  "WebGL-unsupported fallback message",
+  "Proper Three.js disposal and listener cleanup"
+ ],
+ "interactions": [
+  "Clicking 'Active Reminders' toggles the blue palette",
+  "Clicking 'Upcoming Reminders' toggles the green palette",
+  "Clicking 'Disable Dimming' toggles the center-radial dimming mask",
+  "Mousemove updates the iMouse uniform (currently unused in the shader but available)",
+  "Window resize updates renderer size and iResolution uniform"
+ ],
+ "when_to_use": [
+  "Reminder or notification apps that want ambient state visualization",
+  "Calendar or focus apps where color should hint at activity",
+  "Demo / showcase pages for shader-driven reactive backgrounds",
+  "Lock-screen-style backdrops behind glassmorphic UI"
+ ],
+ "when_not_to_use": [
+  "Production pages — the demo control panel is hardcoded inline",
+  "Performance-constrained devices where continuous 9-iteration warping is too costly",
+  "Accessibility-critical contexts where unpauseable motion is a concern"
+ ],
+ "accessibility_notes": "The container carries aria-label='Interactive wave animation' and the demo buttons are keyboard-focusable, but the shader cannot be paused and prefers-reduced-motion is not honored. Button state is conveyed only by background color, so add aria-pressed for screen readers.",
+ "customization_guide": "The three palette branches (gray/blue/green) live inline in the fragmentShader string. The dimming radius (0.3-0.5 of min(iResolution)) and warp iteration count (9) are easy to tune. To remove the demo panel, delete the inline-styled control div and wire the state externally via props.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 222,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "webgl",
+  "wave",
+  "reactive",
+  "interactive",
+  "dark-mode",
+  "generative",
+  "phosphor"
+ ],
+ "similar_components": [
+  "dhileepkumargm/liquid-shader",
+  "dhileepkumargm/aurora-shader",
+  "dhileepkumargm/digital-aurora"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#007bff",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#28a745",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#dc3545",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(0.1,0.3,0.6)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.1,0.5,0.2)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#007bff, #28a745, #dc3545). Find/replace in source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 5
+ }
+}

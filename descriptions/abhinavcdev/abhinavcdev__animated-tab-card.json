@@ -1,0 +1,95 @@
+{
+ "uid": "abhinavcdev/components/abhinavcdev/animated-tab-card",
+ "name": "animated-tab-card",
+ "slug": "animated-tab-card",
+ "author": "abhinavcdev",
+ "source_path": "components/abhinavcdev/abhinavcdev__animated-tab-card.tsx",
+ "url": "https://21st.dev/@abhinavcdev/components/animated-tab-card",
+ "preview_url": "https://cdn.21st.dev/abhinavcdev/animated-tab-card/default/preview.1758247143288.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 6,
+ "likes": 0,
+ "bookmarks": 10,
+ "created_at": "2025-09-19T01:59:05.201985",
+ "original_prompt": "A card that switches content based on tab selection.",
+ "what_it_does": "Renders a centered card above a four-tab bottom toolbar (Models / MCPs / Agents / Users). Clicking a tab slides the previous card content out and the new content in via AnimatePresence with blur+scale+translateX directionality, and a spring-animated colored pill (blue/purple/emerald/amber) slides under the new tab. The card body displays a title, a one-line description, and an animated SVG waveform pattern tinted to the tab's color.",
+ "design_language": "Modern AI-tool UI — a floating bg-card panel (200px tall, half-width, centered) sitting above a slim pill toolbar. Each tab has its own brand color (blue-500, purple-500, emerald-500, amber-500) that tints the sliding indicator, the waveform SVG (fill+stroke), and the soft [text-shadow] under the title. Motion uses a custom cubic-bezier (0.32, 0.72, 0, 1) for the card slide and a spring (stiffness 400, damping 30) for the indicator.",
+ "aesthetic": "AI-tool tabbed card with animated waveform accents — clean, modern, color-coded.",
+ "components_breakdown": [
+  "SmoothTab (default export): owns selected / direction / dimensions state, buttonRefs Map, containerRef, useLayoutEffect that measures the active button and updates indicator width+left, and renders the card area + toolbar",
+  "WaveformPath: motion.path that draws a multi-cubic waveform and animates x: [0, 10, 0] infinitely over 5s linear",
+  "DEFAULT_TABS: four TabItem definitions (Models/MCPs/Agents/Users), each with id, title, color (Tailwind bg-* hover:bg-*), and cardContent JSX (relative h-full div with absolute SVG waveform layer + content padding)",
+  "Card area: AnimatePresence with popLayout mode, motion.div keyed by `card-${selected}` with slideVariants (enter/center/exit) for blur+scale+x direction-aware transitions, wraps cardContent in a next/link",
+  "Toolbar: bg-background w-[400px] mx-auto border rounded-xl, with absolute motion.div indicator (spring-animated width + x) and a grid-cols-4 of motion.button tabs"
+ ],
+ "key_features": [
+  "Direction-aware card slide animation (enter from left/right based on tab index delta)",
+  "Blur + scale + translateX card transitions with custom cubic-bezier easing",
+  "Spring-animated sliding indicator that matches the active tab's measured width + left offset",
+  "Per-tab color theming via the TabItem.color field (Tailwind bg-* classes)",
+  "Animated SVG waveform (cubic-curve path) tinted to the active tab's color, infinitely translating horizontally",
+  "Resizable: useLayoutEffect re-measures on window resize",
+  "Controlled or uncontrolled: defaultTabId + onChange callback",
+  "Keyboard support: Enter / Space activate the focused tab; tabIndex roving (selected=0, others=-1)",
+  "ARIA: role='tablist' on toolbar, role='tab' + aria-selected + aria-controls + id on each tab button"
+ ],
+ "interactions": [
+  "Click a tab → card slides out with blur+scale, new card slides in from the direction of the click, indicator springs to the new tab position",
+  "Press Enter / Space on a focused tab → activates it",
+  "Window resize → indicator re-measures and repositions",
+  "Click anywhere on the card → opens https://kokonutui.com/ in a new tab (the card is wrapped in next/link)",
+  "Continuous: waveform path translates x: 0 → 10 → 0 every 5s linearly"
+ ],
+ "when_to_use": [
+  "AI / agent tool UIs where you switch between resource types (Models, MCPs, Agents, Users)",
+  "Product dashboards that want a polished tabbed card with a sliding indicator",
+  "Marketing components showcasing capability switching with waveform visual accents",
+  "Anywhere you need a controlled tab component with full keyboard + ARIA support"
+ ],
+ "when_not_to_use": [
+  "Apps that need the card to render real content (not just title + description) — the default tabs ship with placeholder copy",
+  "Layouts that can't spare the mt-48 top margin: the card is positioned with a fixed mt-48 above the toolbar",
+  "Sites without next/link — the card wraps its content in next/link pointing at kokonutui.com",
+  "Apps where the toolbar width (hardcoded w-[400px]) doesn't fit the layout"
+ ],
+ "accessibility_notes": "Solid ARIA implementation: role='tablist' on the container, role='tab' + aria-selected + aria-controls + id on each button, and tabIndex roving so only the active tab is in the tab order. Enter/Space activation is wired. The waveform SVG is correctly marked aria-hidden + role='presentation'. One gap: there is no corresponding role='tabpanel' element with aria-labelledby matching each tab's id, so the panel-card relationship is incomplete.",
+ "customization_guide": "Pass an items prop (array of { id, title, color, cardContent? }) to replace DEFAULT_TABS — keep the color field as Tailwind bg-* classes for the indicator to pick up. defaultTabId and onChange make it controlled. The card area uses fixed dimensions (h-[200px] w-1/2 mt-48) and the toolbar is fixed at w-[400px] — adjust these inline if your layout differs. To remove the kokonutui.com external link, replace the next/link wrapper with a plain div.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react",
+   "next/link"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 427,
+ "tags": [
+  "tabs",
+  "card",
+  "animated",
+  "framer-motion",
+  "sliding-indicator",
+  "waveform",
+  "svg",
+  "ai-tool",
+  "color-coded",
+  "keyboard-nav",
+  "aria",
+  "client-component"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

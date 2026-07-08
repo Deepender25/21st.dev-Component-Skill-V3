@@ -1,0 +1,88 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/scale-letter",
+ "name": "scale-letter",
+ "slug": "scale-letter",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__scale-letter.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/scale-letter",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a large 'Hover Me' text where each letter individually responds to the cursor with a falloff effect: the hovered letter scales 1.4x, lifts -20px, rotateX -15deg, brightness 1.3, and translateZ 30px; neighbors within distance 1 and 2 get progressively smaller effects. All letters use perspective(1000px) for 3D depth and theme-aware CSS variables for color/shadow.",
+ "design_language": "3D per-letter hover effect with falloff — each letter has independent transform (translateY, rotateX, scale, translateZ) based on distance from hovered index. Uses perspective(1000px) for 3D depth, brightness filter, and text-shadow via CSS variables (--th-text, --th-shadow, --th-shadow-light) that adapt to light/dark themes.",
+ "aesthetic": "3D per-letter hover text with falloff and theme-aware shadows.",
+ "components_breakdown": [
+  "LetterHoverEffect (default export): main component with hoveredIndex state",
+  "Hardcoded text: 'Hover Me'",
+  "getThemeColors: returns text/shadow CSS variables for theme-awareness",
+  "getLetterStyle: computes per-letter transform/filter/shadow/zIndex based on hover distance",
+  "Per-letter span: inline-block with perspective transform",
+  "Global CSS: :root and html.dark CSS variable definitions for --th-text and --th-shadow"
+ ],
+ "key_features": [
+  "Per-letter 3D transform with perspective(1000px)",
+  "Falloff: hovered letter (scale 1.4, y -20, rotateX -15, brightness 1.3, z 30), distance 1 (1.2/-10/-8/1.15/15), distance 2 (1.1/-5/-4/1.08/15)",
+  "Theme-aware via CSS variables (--th-text, --th-shadow, --th-shadow-light)",
+  "Light/dark theme CSS variable definitions in styled-jsx global",
+  "zIndex: hovered=10, distance≤2=5, else=1",
+  "text-shadow varies by distance",
+  "cubic-bezier(0.175, 0.885, 0.32, 1.275) easing with overshoot",
+  "400ms transition duration"
+ ],
+ "interactions": [
+  "Hover letter: that letter scales/lifts/rotates, neighbors within distance 2 get smaller effects",
+  "Mouse leave: all letters reset to default"
+ ],
+ "when_to_use": [
+  "Hero headings wanting a tactile per-letter interaction",
+  "Playful portfolio or creative agency text",
+  "Sections demonstrating 3D per-letter hover effects"
+ ],
+ "when_not_to_use": [
+  "Apps where the hover effect distracts from readability",
+  "Mobile contexts (hover doesn't work on touch)",
+  "Apps with very long text (per-letter spans get expensive)"
+ ],
+ "accessibility_notes": "Letters are spans with onMouseEnter/Leave but no keyboard interaction. The text 'Hover Me' is readable by screen readers. The 3D transforms are decorative. Color contrast depends on theme CSS variables — ensure --th-text has sufficient contrast against the background.",
+ "customization_guide": "Change the `text` variable ('Hover Me') to any string. The falloff values (scale 1.4/1.2/1.1, y -20/-10/-5, etc.) are in getLetterStyle. The CSS variables (--th-text, --th-shadow, --th-shadow-light) can be overridden globally or via Tailwind. The 400ms duration and cubic-bezier easing are inline.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 99,
+ "tags": [
+  "text-effect",
+  "hover-animation",
+  "3d",
+  "per-letter",
+  "falloff",
+  "interactive",
+  "theme-aware",
+  "perspective",
+  "hero",
+  "playful"
+ ],
+ "similar_components": [
+  "jatin-yadav05/text-scramble",
+  "jatin-yadav05/morphing-text-reveal",
+  "jatin-yadav05/magic-text-reveal"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,83 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/scroll-animation",
+ "name": "scroll-animation",
+ "slug": "scroll-animation",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__scroll-animation.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/scroll-animation",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A reusable motion.div wrapper that animates its children into view on scroll. Defaults to a blur+rise reveal from a configurable direction (up/down/left/right), with whileInView triggering when 30% of the element is visible. Accepts custom variants, viewport config, delay and direction props; forwards a ref and passes through arbitrary motion props.",
+ "design_language": "Headless scroll-reveal primitive — no opinionated styling beyond the cn() utility. The default reveal is a 10px blur + 100px translate + opacity fade-in over 0.5s easeOut. Visual presentation is entirely delegated to the consumer via className.",
+ "aesthetic": "headless scroll-reveal motion wrapper",
+ "components_breakdown": [
+  "component (default, forwarded ref): wraps children in a motion.div with whileInView, initial='hidden' and variants derived from direction (or custom variants); merges delay into the visible variant's transition"
+ ],
+ "key_features": [
+  "Default blur+rise reveal from configurable direction (up/down/left/right)",
+  "whileInView trigger with viewport amount=0.3 and a -200px bottom margin",
+  "Custom variants prop overrides the direction-based defaults",
+  "Custom viewport prop (amount, margin, once) overrides defaults",
+  "Delay prop merged into the visible variant's transition",
+  "Forwards ref and passes through arbitrary HTMLMotionProps + SVGMotionProps"
+ ],
+ "interactions": [
+  "Scroll the element into view to trigger the blur+rise reveal",
+  "Re-trigger on every entry if viewport.once is false (default)"
+ ],
+ "when_to_use": [
+  "Any section or card that wants a tasteful blur+rise scroll reveal",
+  "Marketing pages that want consistent scroll choreography across many blocks",
+  "Apps wanting a reusable motion wrapper with sensible defaults and override hooks"
+ ],
+ "when_not_to_use": [
+  "Apps that don't already use motion/react",
+  "Pages requiring strict accessibility — the reveal animation has no reduced-motion fallback",
+  "Cases where the consumer wants the animation to fire on mount rather than on scroll"
+ ],
+ "accessibility_notes": "The wrapper is a plain motion.div with no semantic role; semantics come from its children. The blur+opacity reveal has no reduced-motion fallback — wrap with a prefers-reduced-motion check or use motion's reduced-motion features if accessibility matters.",
+ "customization_guide": "Wrap any content with <component direction='up' delay={0.2}>…</component>. Pass custom variants via the `variants` prop to override the direction-based defaults. Tune the trigger via the `viewport` prop (amount, margin, once). Pass any motion props (animate, whileHover, etc.) via rest props.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 95,
+ "tags": [
+  "scroll-animation",
+  "reveal",
+  "motion",
+  "framer-motion",
+  "while-in-view",
+  "blur",
+  "headless",
+  "wrapper",
+  "marketing",
+  "animation"
+ ],
+ "similar_components": [
+  "uilayout.contact/hero-scroll-animation",
+  "uilayout.contact/stacking-card",
+  "uilayout.contact/scroll-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

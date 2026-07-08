@@ -1,0 +1,389 @@
+{
+ "uid": "LegionWebDev/components/LegionWebDev/radar-chart",
+ "name": "radar-chart",
+ "slug": "radar-chart",
+ "author": "LegionWebDev",
+ "source_path": "components/LegionWebDev/LegionWebDev__bar-chart.tsx",
+ "url": "https://21st.dev/@LegionWebDev/components/radar-chart",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "Implements the shadcn/ui chart-container harness — a React context wrapper around Recharts' ResponsiveContainer that injects per-series CSS variables (`--color-<key>`) for theming, exposes ChartTooltip and ChartLegend content components, and restyles Recharts internals (cartesian grid, tooltip cursors, polar grids, sectors) to match shadcn design tokens. The file is byte-identical across all LegionWebDev chart variants — the visual differentiation comes from the consumer's chart composition (e.g. a Recharts `<RadarChart>` wrapped in `<ChartContainer>`), not from this harness file itself.",
+ "design_language": "Calm shadcn / Tailwind design-token styling. Per-theme CSS variables for series colors, muted-foreground axis tick text, softened polar grid lines to `stroke-border`, and tooltips rendered in a `bg-background` rounded-lg border card with tabular-nums values.",
+ "aesthetic": "shadcn chart-container harness for building radar / spider charts with consistent theming.",
+ "components_breakdown": [
+  "ChartContainer — wraps Recharts ResponsiveContainer, generates a unique chart id, provides ChartContext",
+  "ChartStyle — injects per-chart CSS variables for series colors (light + dark)",
+  "ChartTooltip — re-export of Recharts' Tooltip primitive",
+  "ChartTooltipContent — shadcn-styled tooltip body with dot/line/dashed indicators",
+  "ChartLegend — re-export of Recharts' Legend primitive",
+  "ChartLegendContent — shadcn-styled legend row with icon or color swatch",
+  "getPayloadConfigFromPayload — helper resolving a payload back to its ChartConfig entry"
+ ],
+ "key_features": [
+  "Recharts ResponsiveContainer wrapper with unique chart id via React.useId()",
+  "ChartConfig supports per-key color or per-theme color map (light + .dark)",
+  "Tooltip with three indicator styles: dot, line, dashed",
+  "Restyles Recharts polar grid lines, reference lines, tooltip cursors, and sector strokes",
+  "Container has aspect-video default layout with text-xs base font"
+ ],
+ "interactions": [
+  "Hover a radar vertex to trigger Recharts' tooltip (ChartTooltipContent renders the active payload)",
+  "Legend updates automatically based on the chart's payload"
+ ],
+ "when_to_use": [
+  "Radar / spider chart dashboards needing shadcn theming",
+  "Multi-dimensional skill / performance comparisons",
+  "Apps that want consistent tooltip and legend styling across multiple chart types",
+  "As the base harness for all LegionWebDev radar-chart variants (glow-stroke, glowing-multiple-stroke)"
+ ],
+ "when_not_to_use": [
+  "Apps that don't use Recharts",
+  "Use cases needing highly custom tooltips that don't fit the dot/line/dashed indicator model"
+ ],
+ "accessibility_notes": "The container has no role or aria-label — authors should add `role=\"img\"` and an `aria-label`. Radar charts can be hard to read for users with low vision; pair with a data table showing each axis value.",
+ "customization_guide": "Pass a `config` prop mapping each series key to `{ label, color }` or `{ label, theme: { light, dark } }`. Override className to change aspect ratio or sizing. Pass `formatter`, `labelFormatter`, `indicator`, `nameKey`, or `labelKey` to ChartTooltipContent.",
+ "dependencies": {
+  "runtime": [
+   "recharts"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 353,
+ "tags": [
+  "chart",
+  "radar-chart",
+  "spider-chart",
+  "shadcn",
+  "recharts",
+  "data-viz",
+  "dashboard",
+  "responsive",
+  "tooltip",
+  "legend"
+ ],
+ "similar_components": [
+  "LegionWebDev/pie-chart",
+  "LegionWebDev/line-chart",
+  "LegionWebDev/bar-chart"
+ ],
+ "variants": [
+  {
+   "uid": "LegionWebDev/LegionWebDev__pie-chart",
+   "author": "LegionWebDev",
+   "name": "pie-chart",
+   "slug": "pie-chart",
+   "url": "https://21st.dev/@svg-ui/components/pie-chart",
+   "downloads": 168,
+   "likes": 0,
+   "bookmarks": 106
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__radar-chart__glowing-multiple-stroke",
+   "author": "LegionWebDev",
+   "name": "radar-chart",
+   "slug": "radar-chart",
+   "url": "https://21st.dev/@svg-ui/components/radar-chart/glowing-multiple-stroke",
+   "downloads": 134,
+   "likes": 0,
+   "bookmarks": 86
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__line-chart__glowing-line-chart",
+   "author": "LegionWebDev",
+   "name": "line-chart",
+   "slug": "line-chart",
+   "url": "https://21st.dev/@svg-ui/components/line-chart/glowing-line-chart",
+   "downloads": 181,
+   "likes": 0,
+   "bookmarks": 68
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__radar-chart__glow-stroke-radar-chart",
+   "author": "LegionWebDev",
+   "name": "radar-chart",
+   "slug": "radar-chart",
+   "url": "https://21st.dev/@svg-ui/components/radar-chart/glow-stroke-radar-chart",
+   "downloads": 134,
+   "likes": 0,
+   "bookmarks": 74
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__line-chart",
+   "author": "LegionWebDev",
+   "name": "line-chart",
+   "slug": "line-chart",
+   "url": "https://21st.dev/@svg-ui/components/line-chart",
+   "downloads": 181,
+   "likes": 0,
+   "bookmarks": 56
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__pie-chart__radial-chart",
+   "author": "LegionWebDev",
+   "name": "pie-chart",
+   "slug": "pie-chart",
+   "url": "https://21st.dev/@svg-ui/components/pie-chart/radial-chart",
+   "downloads": 168,
+   "likes": 0,
+   "bookmarks": 52
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__line-chart__pinging-dot-chart",
+   "author": "LegionWebDev",
+   "name": "line-chart",
+   "slug": "line-chart",
+   "url": "https://21st.dev/@svg-ui/components/line-chart/pinging-dot-chart",
+   "downloads": 181,
+   "likes": 0,
+   "bookmarks": 38
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__bar-chart__hatched-multiple-bar-chart",
+   "author": "LegionWebDev",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@svg-ui/components/bar-chart/hatched-multiple-bar-chart",
+   "downloads": 172,
+   "likes": 0,
+   "bookmarks": 39
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__bar-chart__glowing-bar-chart",
+   "author": "LegionWebDev",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@svg-ui/components/bar-chart/glowing-bar-chart",
+   "downloads": 172,
+   "likes": 0,
+   "bookmarks": 37
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__line-chart__rainbow-line-chart",
+   "author": "LegionWebDev",
+   "name": "line-chart",
+   "slug": "line-chart",
+   "url": "https://21st.dev/@svg-ui/components/line-chart/rainbow-line-chart",
+   "downloads": 181,
+   "likes": 0,
+   "bookmarks": 35
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__line-chart__multi-line-chart",
+   "author": "LegionWebDev",
+   "name": "line-chart",
+   "slug": "line-chart",
+   "url": "https://21st.dev/@svg-ui/components/line-chart/multi-line-chart",
+   "downloads": 181,
+   "likes": 0,
+   "bookmarks": 26
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__bar-chart",
+   "author": "LegionWebDev",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@svg-ui/components/bar-chart",
+   "downloads": 172,
+   "likes": 0,
+   "bookmarks": 26
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__pie-chart__sized-pie-chart",
+   "author": "LegionWebDev",
+   "name": "pie-chart",
+   "slug": "pie-chart",
+   "url": "https://21st.dev/@svg-ui/components/pie-chart/sized-pie-chart",
+   "downloads": 168,
+   "likes": 0,
+   "bookmarks": 25
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__bar-chart__hatched-bar-chart",
+   "author": "LegionWebDev",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@svg-ui/components/bar-chart/hatched-bar-chart",
+   "downloads": 172,
+   "likes": 0,
+   "bookmarks": 23
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__area-chart__rounded-area-chart",
+   "author": "LegionWebDev",
+   "name": "area-chart",
+   "slug": "area-chart",
+   "url": "https://21st.dev/@svg-ui/components/area-chart/rounded-area-chart",
+   "downloads": 47,
+   "likes": 0,
+   "bookmarks": 44
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__bar-chart__monospace-bar-chart",
+   "author": "LegionWebDev",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@svg-ui/components/bar-chart/monospace-bar-chart",
+   "downloads": 172,
+   "likes": 0,
+   "bookmarks": 18
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__bar-chart__highlighted-bar-chart",
+   "author": "LegionWebDev",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@svg-ui/components/bar-chart/highlighted-bar-chart",
+   "downloads": 172,
+   "likes": 0,
+   "bookmarks": 18
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__line-chart__number-dot-chart",
+   "author": "LegionWebDev",
+   "name": "line-chart",
+   "slug": "line-chart",
+   "url": "https://21st.dev/@svg-ui/components/line-chart/number-dot-chart",
+   "downloads": 181,
+   "likes": 0,
+   "bookmarks": 13
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__area-chart",
+   "author": "LegionWebDev",
+   "name": "area-chart",
+   "slug": "area-chart",
+   "url": "https://21st.dev/@svg-ui/components/area-chart",
+   "downloads": 47,
+   "likes": 0,
+   "bookmarks": 39
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__bar-chart__duotone-bar-chart",
+   "author": "LegionWebDev",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@svg-ui/components/bar-chart/duotone-bar-chart",
+   "downloads": 172,
+   "likes": 0,
+   "bookmarks": 13
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__bar-chart__value-line-bar-chart",
+   "author": "LegionWebDev",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@svg-ui/components/bar-chart/value-line-bar-chart",
+   "downloads": 172,
+   "likes": 0,
+   "bookmarks": 11
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__bar-chart__gradient-bar-chart",
+   "author": "LegionWebDev",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@svg-ui/components/bar-chart/gradient-bar-chart",
+   "downloads": 172,
+   "likes": 0,
+   "bookmarks": 10
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__area-chart__hatched-area-chart",
+   "author": "LegionWebDev",
+   "name": "area-chart",
+   "slug": "area-chart",
+   "url": "https://21st.dev/@svg-ui/components/area-chart/hatched-area-chart",
+   "downloads": 47,
+   "likes": 0,
+   "bookmarks": 35
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__area-chart__dotted-area-chart",
+   "author": "LegionWebDev",
+   "name": "area-chart",
+   "slug": "area-chart",
+   "url": "https://21st.dev/@svg-ui/components/area-chart/dotted-area-chart",
+   "downloads": 47,
+   "likes": 0,
+   "bookmarks": 34
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__bar-chart__gradient-multiple-bar-chart",
+   "author": "LegionWebDev",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@svg-ui/components/bar-chart/gradient-multiple-bar-chart",
+   "downloads": 172,
+   "likes": 0,
+   "bookmarks": 8
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__bar-chart__duotone-multiple-bar-chart",
+   "author": "LegionWebDev",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@svg-ui/components/bar-chart/duotone-multiple-bar-chart",
+   "downloads": 172,
+   "likes": 0,
+   "bookmarks": 6
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__bar-chart__highlighted-multiple-bar-chart",
+   "author": "LegionWebDev",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@svg-ui/components/bar-chart/highlighted-multiple-bar-chart",
+   "downloads": 172,
+   "likes": 0,
+   "bookmarks": 6
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__area-chart__bar-area-chart",
+   "author": "LegionWebDev",
+   "name": "area-chart",
+   "slug": "area-chart",
+   "url": "https://21st.dev/@svg-ui/components/area-chart/bar-area-chart",
+   "downloads": 47,
+   "likes": 0,
+   "bookmarks": 28
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__bar-chart__multiple-bar-chart",
+   "author": "LegionWebDev",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@svg-ui/components/bar-chart/multiple-bar-chart",
+   "downloads": 172,
+   "likes": 0,
+   "bookmarks": 3
+  },
+  {
+   "uid": "LegionWebDev/LegionWebDev__area-chart__highlighted-area-chart",
+   "author": "LegionWebDev",
+   "name": "area-chart",
+   "slug": "area-chart",
+   "url": "https://21st.dev/@svg-ui/components/area-chart/highlighted-area-chart",
+   "downloads": 47,
+   "likes": 0,
+   "bookmarks": 14
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 31
+}

@@ -1,0 +1,172 @@
+{
+ "uid": "arihantcodes_1f7b8c4d/components/arihantcodes_1f7b8c4d/multiple-selector",
+ "name": "multiple-selector",
+ "slug": "multiple-selector",
+ "author": "arihantcodes_1f7b8c4d",
+ "source_path": "components/arihantcodes_1f7b8c4d/arihantcodes_1f7b8c4d__multiple-selector.tsx",
+ "url": "https://21st.dev/@arihantcodes_1f7b8c4d/components/multiple-selector",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2024-12-30T16:13:09.972281",
+ "original_prompt": null,
+ "what_it_does": "Exports a feature-rich MultipleSelector component built on cmdk Command primitives — a multi-value combobox with debounced async/sync search, creatable options, maxSelected limit, fixed (non-removable) options, groupBy grouping, disabled options, hideClearAllButton toggle, and an imperative ref API exposing selectedValue/input/focus/reset. Selected options render as removable Badges with X buttons; a debounced input drives the async or sync search callbacks. Note: the variant filenames (controlled-selector, creatable-selector, etc.) suggest demos, but all files contain the same generic MultipleSelector primitive.",
+ "design_language": "shadcn/ui-style combobox using min-h-10 rounded-md border border-input wrapper, focus-within ring, and shadcn Badge for selected chips. The dropdown is a CommandList with bg-popover text-popover-foreground shadow-md animate-in entrance. Selected chips use data-disabled/data-fixed variants for muted styling. The structure closely follows hsuanyi-chou/shadcn-ui-expansions.",
+ "aesthetic": "shadcn-style multi-select combobox with chip badges.",
+ "components_breakdown": [
+  "MultipleSelector — forwardRef component (default export) handling selection, search, dropdown, keyboard, and imperative ref API",
+  "CommandEmpty — internal forwardRef div rendering only when cmdk filtered.count === 0 (workaround for shadcn CommandEmpty)",
+  "CreatableItem — internal component rendering a 'Create \"...\"' CommandItem when creatable is enabled",
+  "EmptyItem — internal callback returning either a disabled CommandItem or CommandEmpty based on search mode",
+  "useDebounce — exported generic debounce hook (default 500ms)",
+  "transToGroupOption — internal helper grouping options by a key",
+  "removePickedOption — internal helper removing already-selected options from the group",
+  "isOptionsExist — internal predicate checking if a target option exists in groups"
+ ],
+ "key_features": [
+  "Multi-select with removable chip badges",
+  "Async search via onSearch (Promise<Option[]>) with debounce",
+  "Sync search via onSearchSync (Option[])",
+  "Creatable mode adds 'Create \"...\"' option for unmatched input",
+  "maxSelected cap with onMaxSelected callback",
+  "Fixed options that can't be removed (used for default selections)",
+  "groupBy prop for grouping options in the dropdown",
+  "hideClearAllButton and hidePlaceholderWhenSelected toggles",
+  "triggerSearchOnFocus to load initial options on focus",
+  "Imperative ref API: selectedValue, input, focus(), reset()",
+  "Keyboard support: Backspace/Delete removes last non-fixed option, Escape blurs",
+  "Click-outside and scroll-aware blur via document mousedown/touchend listeners"
+ ],
+ "interactions": [
+  "Type in input to filter options (sync) or trigger debounced search (async)",
+  "Click a CommandItem to add it to selected",
+  "Click X on a badge to remove it (disabled for fixed items)",
+  "Backspace/Delete on empty input removes the last non-fixed selected option",
+  "Escape blurs the input",
+  "Click clear-all button (top-right X) to remove all non-fixed selections",
+  "Click outside closes the dropdown"
+ ],
+ "when_to_use": [
+  "Tag pickers, recipient selectors, multi-filter UIs",
+  "Forms needing async server-side option search",
+  "Apps requiring user-created options not in the original list (creatable)",
+  "Cases with default non-removable selections (fixed prop)"
+ ],
+ "when_not_to_use": [
+  "Single-select dropdowns — use shadcn Select instead",
+  "Apps where consumers need to see the variant demos promised by filenames — these files all contain the same generic primitive",
+  "Tiny option sets with no search need — overkill"
+ ],
+ "accessibility_notes": "Built on cmdk Command, which provides listbox semantics, keyboard navigation (arrow keys, Enter), and ARIA combobox role. Selected-badge X buttons are real <button> elements with focus ring styling. Empty state uses role=presentation. The clear-all button lacks an aria-label.",
+ "customization_guide": "Pass options/defaultOptions/value props to control selection. Wire onSearch or onSearchSync for filtering. Use the imperative ref to programmatically reset() or focus(). Override styles via className and badgeClassName. Pass through commandProps and inputProps for deep customization.",
+ "dependencies": {
+  "runtime": [
+   "cmdk",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 637,
+ "tags": [
+  "multi-select",
+  "combobox",
+  "cmdk",
+  "shadcn",
+  "tailwind",
+  "form-input",
+  "creatable",
+  "async-search",
+  "badge",
+  "filter",
+  "accessibility",
+  "mislabeled"
+ ],
+ "similar_components": [],
+ "variants": [
+  {
+   "uid": "arihantcodes_1f7b8c4d/arihantcodes_1f7b8c4d__multiple-selector__disable-option",
+   "author": "arihantcodes_1f7b8c4d",
+   "name": "multiple-selector",
+   "slug": "multiple-selector",
+   "url": "https://21st.dev/@arihantcodes_1f7b8c4d/components/multiple-selector/disable-option",
+   "downloads": 31,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "arihantcodes_1f7b8c4d/arihantcodes_1f7b8c4d__multiple-selector__creatable-selector",
+   "author": "arihantcodes_1f7b8c4d",
+   "name": "multiple-selector",
+   "slug": "multiple-selector",
+   "url": "https://21st.dev/@arihantcodes_1f7b8c4d/components/multiple-selector/creatable-selector",
+   "downloads": 31,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "arihantcodes_1f7b8c4d/arihantcodes_1f7b8c4d__multiple-selector__trigger-search-on-focus",
+   "author": "arihantcodes_1f7b8c4d",
+   "name": "multiple-selector",
+   "slug": "multiple-selector",
+   "url": "https://21st.dev/@arihantcodes_1f7b8c4d/components/multiple-selector/trigger-search-on-focus",
+   "downloads": 31,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "arihantcodes_1f7b8c4d/arihantcodes_1f7b8c4d__multiple-selector__disable-first-item-selected",
+   "author": "arihantcodes_1f7b8c4d",
+   "name": "multiple-selector",
+   "slug": "multiple-selector",
+   "url": "https://21st.dev/@arihantcodes_1f7b8c4d/components/multiple-selector/disable-first-item-selected",
+   "downloads": 31,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "arihantcodes_1f7b8c4d/arihantcodes_1f7b8c4d__multiple-selector__disabled-selector",
+   "author": "arihantcodes_1f7b8c4d",
+   "name": "multiple-selector",
+   "slug": "multiple-selector",
+   "url": "https://21st.dev/@arihantcodes_1f7b8c4d/components/multiple-selector/disabled-selector",
+   "downloads": 31,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "arihantcodes_1f7b8c4d/arihantcodes_1f7b8c4d__multiple-selector__controlled-selector",
+   "author": "arihantcodes_1f7b8c4d",
+   "name": "multiple-selector",
+   "slug": "multiple-selector",
+   "url": "https://21st.dev/@arihantcodes_1f7b8c4d/components/multiple-selector/controlled-selector",
+   "downloads": 31,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "arihantcodes_1f7b8c4d/arihantcodes_1f7b8c4d__multiple-selector__hide-clear-all-button-selector",
+   "author": "arihantcodes_1f7b8c4d",
+   "name": "multiple-selector",
+   "slug": "multiple-selector",
+   "url": "https://21st.dev/@arihantcodes_1f7b8c4d/components/multiple-selector/hide-clear-all-button-selector",
+   "downloads": 31,
+   "likes": 0,
+   "bookmarks": 0
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 8
+}

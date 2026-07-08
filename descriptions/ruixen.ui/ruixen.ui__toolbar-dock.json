@@ -1,0 +1,92 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/toolbar-dock",
+ "name": "toolbar-dock",
+ "slug": "toolbar-dock",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__toolbar-dock.tsx",
+ "url": "https://21st.dev/@ruixenui/components/toolbar-dock",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": "React menu component- a Vercel-style floating icon dock with a single tooltip rail that slides and clip-path reveals each label above the hovered button.",
+ "what_it_does": "Renders a Vercel-style floating icon dock: a rounded-full pill of icon buttons with one item marked as a collapse toggle (pinned right). Hovering or focusing any button reveals a continuous tooltip rail above the dock that slides (spring x) and clip-paths to show only the active label, perfectly aligned above its button. Clicking the toggle collapses the icon strip with a spring-animated width, keeping the toggle pinned.",
+ "design_language": "Vercel-style floating dock — rounded-full border-border bg-background/95 backdrop-blur pill with shadow-lg, 8px-icon buttons, optional notification badges, and a primary-colored tooltip rail. Per-role springs (clip near-critically damped, x livelier, collapse width with a hint of settle) keep motion intentional. Geometry is read via offsetLeft (transform-independent) to avoid fighting in-flight animations.",
+ "aesthetic": "Vercel-style floating icon dock with sliding clip-path tooltip rail",
+ "components_breakdown": [
+  "ToolbarDock — named-export dock composing the tooltip rail, icon strip and pinned toggle",
+  "renderButton (inline) — circular button with optional badge, sr-only label and aria-expanded for toggle",
+  "Tooltip rail (inline) — single motion.div with per-item segments, spring x and clipPath reveal",
+  "offsetLeftWithin (utility) — transform-independent offset sum up to an ancestor"
+ ],
+ "key_features": [
+  "Single continuous tooltip rail that slides (x) and clip-paths to reveal only the active label",
+  "Spring-driven x and clipPath in the same rAF tick (no desync)",
+  "Collapse toggle that springs the icon-strip width 0 ⇄ measured",
+  "Constant footprint reservation so the toggle never moves during collapse",
+  "Per-role spring tuning (SPRING_X, SPRING_CLIP, COLLAPSE_SPRING)",
+  "Notification badges on items (badge: true)",
+  "Keyboard shortcut chips in the tooltip (e.g. ⌘ K with Command icon)",
+  "Geometry read via offsetLeft (transform-independent)",
+  "useIsoLayoutEffect for pre-paint measurement of strip width and footprint",
+  "Default items: Comment, Inbox, Feature Flags, Draft Mode, Share, Menu (toggle)"
+ ],
+ "interactions": [
+  "Hover or focus a dock button to slide the tooltip rail to that label",
+  "Click the toggle button to collapse/expand the icon strip",
+  "Click any non-toggle button to call its onClick",
+  "Mouse leave or blur hides the tooltip",
+  "Collapsed state sets tabIndex=-1 on non-toggle buttons"
+ ],
+ "when_to_use": [
+  "Editorial or product surfaces wanting a Vercel-style floating toolbar",
+  "Comment / share / menu docks on article or app pages",
+  "Anywhere a collapsible icon dock with rich tooltips fits"
+ ],
+ "when_not_to_use": [
+  "Apps that don't want @hugeicons/react and @hugeicons/core-free-icons as dependencies",
+  "Touch-first UIs — hover tooltips don't translate (focus reveals them, but discoverability is limited)",
+  "Simple icon bars where the sliding tooltip rail would be overkill"
+ ],
+ "accessibility_notes": "Buttons are real <button> elements with sr-only labels and aria-expanded on the toggle. Focus and hover both trigger the tooltip, which is good for keyboard users. Collapsed non-toggle buttons get tabIndex=-1 to remove them from the tab order. The tooltip rail has role implicit via motion.div — adding role='tooltip' and aria-labelledby would be even better.",
+ "customization_guide": "Pass items as an array of {id, label, icon, shortcut?, badge?, toggle?, onClick?}. The defaultCollapsed prop starts collapsed. Swap HugeiconsIcon for any icon component by changing the icon node. Spring constants (SPRING_X, SPRING_CLIP, COLLAPSE_SPRING) are tuned per role — adjust for snappier or softer motion. The footprint is measured pre-paint, so dynamic item changes re-measure on items prop change.",
+ "dependencies": {
+  "runtime": [
+   "@hugeicons/core-free-icons",
+   "@hugeicons/react",
+   "framer-motion",
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 367,
+ "tags": [
+  "dock",
+  "toolbar",
+  "tooltip",
+  "vercel-style",
+  "framer-motion",
+  "spring-animation",
+  "clip-path",
+  "collapse",
+  "hugeicons",
+  "floating"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

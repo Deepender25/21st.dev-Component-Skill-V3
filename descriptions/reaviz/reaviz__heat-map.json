@@ -1,0 +1,88 @@
+{
+ "uid": "reaviz/components/reaviz/heat-map",
+ "name": "HeatMap",
+ "slug": "heat-map",
+ "author": "reaviz",
+ "source_path": "components/reaviz/reaviz__heat-map.tsx",
+ "url": "https://21st.dev/@reaviz/components/heat-map",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-02-24T05:54:33.925424",
+ "original_prompt": null,
+ "what_it_does": "Exports `IncidentHeatmapReportCard`: the smallest (350×450) SOC dashboard card with a reaviz Heatmap of incident counts by day-of-week (Mon–Fri) × 4-hour buckets, paired with a SequentialLegend using a custom 3-color scheme (#FFD440 glow → #F8A340 → #E84045). Includes a useDarkMode hook that watches `prefers-color-scheme: dark` and adapts X-axis label fill. No stats or metrics list — pure heatmap card.",
+ "design_language": "Smallest SOC dashboard card on rounded-3xl white/black surface with the layered shadow stack. Heatmap uses a 3-color warm scheme with a glow drop-shadow on the lightest cells. Y-axis labels hidden; X-axis labels rotated -60° and themed dynamically. Monospace title.",
+ "aesthetic": "minimal cybersecurity heatmap card, warm 3-color palette, dark-mode-aware",
+ "components_breakdown": [
+  "IncidentHeatmapReportCard — default export; 350×450 heatmap-only card",
+  "Header — 'Incident Report' title",
+  "Heatmap (reaviz) — day-of-week rows × 4-hour buckets with hidden Y-axis and rotated X-axis labels",
+  "HeatmapCell — custom cell renderer applying glow filter to lightest-color cells",
+  "SequentialLegend — vertical gradient legend using same 3-color scheme",
+  "useDarkMode — hook watching prefers-color-scheme media query"
+ ],
+ "key_features": [
+  "Heatmap via reaviz with 3-color warm scheme (#FFD440 glow → #E84045)",
+  "Custom HeatmapCell renderer applying drop-shadow glow to lightest cells",
+  "useDarkMode hook watching prefers-color-scheme media query (SSR-safe)",
+  "SequentialLegend with consistent 3-color scheme",
+  "Data validation pass (null/undefined/NaN values → 0)",
+  "Heavy layered drop shadow stack for card depth"
+ ],
+ "interactions": [
+  "System dark-mode toggle → X-axis label fill switches between #374151 and #E5E7EB"
+ ],
+ "when_to_use": [
+  "Compact SOC widgets showing incident density by day × time-of-day",
+  "Minimal heatmap cards without stats or metrics list",
+  "Use cases where dark mode follows OS preference"
+ ],
+ "when_not_to_use": [
+  "Apps without reaviz",
+  "Use cases requiring stats/CountUp or metrics list (none here)",
+  "Responsive layouts (fixed 350×450)"
+ ],
+ "accessibility_notes": "Heatmap container lacks accessible label/description; no interactive controls. Dark-mode detection is OS-driven only (no manual toggle).",
+ "customization_guide": "Replace `rawHeatmapData` with real data; heatmap colors flow from `heatmapVisualizationColorScheme`. The useDarkMode hook can be replaced with a controlled prop if needed.",
+ "dependencies": {
+  "runtime": [
+   "reaviz"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 173,
+ "tags": [
+  "heatmap",
+  "incident-report",
+  "security",
+  "soc",
+  "reaviz",
+  "data-viz",
+  "dark-mode",
+  "warm-palette",
+  "sequential-legend",
+  "responsive-dark-mode",
+  "compact"
+ ],
+ "similar_components": [
+  "reaviz/heat-map-middle",
+  "reaviz/heat-map-xl",
+  "reaviz/incident-report-large"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,92 @@
+{
+ "uid": "ringlabs/components/ringlabs/interactive-animated-arrow-icon",
+ "name": "interactive-animated-arrow-icon",
+ "slug": "interactive-animated-arrow-icon",
+ "author": "ringlabs",
+ "source_path": "components/ringlabs/ringlabs__interactive-animated-arrow-icon.tsx",
+ "url": "https://21st.dev/@ringlabs/components/interactive-animated-arrow-icon",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Exports an IntIcon component that renders a Lottie animation (from URL or JSON object) with extensive interaction controls: autoplay, loop, playOnClick, toggleDirectionOnClick, playDirectionOnEnter/Leave, and optional black/white color override applied to all SVG path/circle/rect/etc elements. Tracks isPlaying state and shows a 'Loading animation...' fallback while fetching.",
+ "design_language": "Wrapper-agnostic Lottie player with cursor-pointer inline-block display. Color override forces all fill/stroke to #000000 or #FFFFFF for monochrome use cases.",
+ "aesthetic": "Interactive Lottie icon player with hover/click direction controls.",
+ "components_breakdown": [
+  "IntIcon (default export): Lottie player with animationData (string URL or JSON object) and config props.",
+  "useEffect fetch: if animationData is a string, fetches JSON from URL.",
+  "useEffect lottie.loadAnimation: creates the Lottie instance with loop/autoplay options.",
+  "applyColor: post-DOMLoaded color override for path/circle/rect/ellipse/polygon/line/polyline elements.",
+  "handleClick / handleMouseEnter / handleMouseLeave: direction-aware play controls.",
+  "sizeStyle: numeric size -> px, or string passthrough."
+ ],
+ "key_features": [
+  "Accepts animationData as URL (fetched) or inline JSON object",
+  "Autoplay and loop options",
+  "playOnClick: plays from start on click",
+  "toggleDirectionOnClick: reverses direction each click",
+  "playDirectionOnEnter / playDirectionOnLeave: hover-driven direction-aware playback",
+  "Color override to black or white applied to all SVG elements post-load",
+  "Configurable size (number = px, string = passthrough)",
+  "isPlaying state tracking via 'complete' event listener"
+ ],
+ "interactions": [
+  "Mouseenter: optionally plays animation in specified direction",
+  "Mouseleave: optionally plays animation in specified direction",
+  "Click: optionally plays or toggles direction",
+  "Idle: optionally autoplays/loops"
+ ],
+ "when_to_use": [
+  "Interactive icons that should animate on hover or click",
+  "Brand logos with Lottie motion",
+  "Animated button icons (e.g. menu open/close)",
+  "Anywhere a Lottie animation needs direction-aware playback control"
+ ],
+ "when_not_to_use": [
+  "Apps without lottie-web installed",
+  "Static icon contexts (use a plain SVG instead)",
+  "Bundle-size-sensitive pages (Lottie JSON can be heavy)"
+ ],
+ "accessibility_notes": "The container is a div with cursor:pointer, not a real button — keyboard users cannot activate it. Add role='button' tabIndex={0} and onKeyDown handler for parity. The 'Loading animation...' fallback is plain text.",
+ "customization_guide": "Pass animationData (URL string or JSON object) and any combination of autoplay, loop, playOnClick, toggleDirectionOnClick, playDirectionOnEnter/Leave, color, size. The color override only supports 'black'/'white' currently — extend applyColor for more.",
+ "dependencies": {
+  "runtime": [
+   "lottie-web"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 169,
+ "tags": [
+  "icon",
+  "lottie",
+  "animation",
+  "interactive",
+  "hover",
+  "click",
+  "playback",
+  "ui",
+  "color-override",
+  "json"
+ ],
+ "similar_components": [
+  "reuno-ui/theme-toggle-buttons",
+  "reuno-ui/music-toggle-btn"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

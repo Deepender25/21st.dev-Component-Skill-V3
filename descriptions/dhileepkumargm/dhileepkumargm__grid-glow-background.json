@@ -1,0 +1,105 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/grid-glow-background",
+ "name": "grid-glow-background",
+ "slug": "grid-glow-background",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__grid-glow-background.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/grid-glow-background",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Full-screen canvas background that draws a faint grid plus 10 roaming radial-gradient glows that ease toward random grid-aligned targets, fading in over time. Children render in a centered foreground slot. Props control background color, grid color/size, glow palette and glow count.",
+ "design_language": "Dark synthwave-meets-network backdrop with a 50px white/5 grid and purple-gradient glows (default #4A00E0 / #8E2DE2) that drift between grid intersections. The canvas runs at 50% opacity so foreground content stays readable, and each glow fades in from alpha 0 to 1 as it eases toward its target.",
+ "aesthetic": "Drifting purple-glow grid background for hero or section emphasis.",
+ "components_breakdown": [
+  "Glow (internal class) — canvas glow with grid-aligned position, target, radius, speed, color and alpha; eases toward target and picks a new one on arrival",
+  "GridGlowBackground — top-level section that mounts the canvas, runs the animation loop, draws the grid, and renders children in a centered slot"
+ ],
+ "key_features": [
+  "Configurable background color, grid color, grid size, glow palette and glow count via props",
+  "10 default glows easing toward grid-aligned targets with per-glow speed (0.01-0.025)",
+  "Per-glow fade-in alpha animation",
+  "Radial-gradient glow rendering (color -> transparent)",
+  "Canvas at 50% opacity for foreground legibility",
+  "Responsive resize that re-seeds the glow pool"
+ ],
+ "interactions": [
+  "Glows continuously drift between random grid intersections; no user input required",
+  "Window resize updates canvas dimensions and re-seeds glows"
+ ],
+ "when_to_use": [
+  "Dark hero sections wanting a generative grid + glow backdrop",
+  "SaaS or dev-tool marketing pages with a synthwave palette",
+  "Section dividers with a futuristic network motif",
+  "Centered-CTA heroes where ambient motion adds depth"
+ ],
+ "when_not_to_use": [
+  "Light or editorial sites that clash with the purple/dark palette",
+  "Performance-constrained devices — 10 radial-gradient draws per frame add up",
+  "Accessibility-critical contexts where unpauseable motion is a concern"
+ ],
+ "accessibility_notes": "The canvas has no role or aria-label; consumers should add aria-hidden. Children render in a centered slot with proper z-index, so semantic content remains accessible. The animation cannot be paused and prefers-reduced-motion is not honored.",
+ "customization_guide": "backgroundColor, gridColor, gridSize (50), glowColors (purple palette) and glowCount (10) are props and trivially tunable. Glow radius (40-120px) and speed (0.01-0.025) live in the Glow constructor. To respect reduced motion, gate the rAF loop on a matchMedia check.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 159,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "grid",
+  "glow",
+  "purple",
+  "dark-mode",
+  "interactive",
+  "marketing",
+  "hero",
+  "synthwave"
+ ],
+ "similar_components": [
+  "dhileepkumargm/cybernetic-grid-shader",
+  "dhileepkumargm/spotlight-background",
+  "dhileepkumargm/data-grid-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#4a00e0",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#8e2de2",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#4a00e0, #8e2de2). Find/replace in source.",
+  "color_count_detected": 2
+ }
+}

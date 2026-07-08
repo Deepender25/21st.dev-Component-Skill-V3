@@ -1,0 +1,85 @@
+{
+ "uid": "aceternity/aceternity/3d-card-effect",
+ "name": "3d-card-effect",
+ "slug": "3d-card-effect",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__3d-card-effect.tsx",
+ "url": "https://21st.dev/@aceternity/components/3d-card-effect",
+ "preview_url": "https://cdn.21st.dev/larsen66/3d-card-effect/default/preview.1750552787385.png",
+ "video_url": "https://cdn.21st.dev/larsen66/3d-card-effect/default/video.1750552787385.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 255,
+ "likes": 0,
+ "bookmarks": 183,
+ "created_at": "2025-06-22T00:39:53.26869",
+ "original_prompt": "Here is 3D Card Effect",
+ "what_it_does": "A context-driven 3D card system: CardContainer wraps children in a perspective(1000px) parent and rotates the inner div on mouse move (rotateY/rotateX based on cursor offset from center). CardItem translates/rotates on Z-axis when the mouse is inside (via useMouseEnter context hook), creating a parallax depth effect between items at different translateZ values.",
+ "design_language": "3D tilt card with per-item parallax depth in the Aceternity minimal style — perspective 1000px parent, transform-style: preserve-3d on container and children. CardBody is h-96 w-96 with [transform-style:preserve-3d] propagating to children. CardItem accepts translateX/Y/Z and rotateX/Y/Z props applied only when isMouseEntered is true.",
+ "aesthetic": "3D tilt card with parallax depth, interactive showcase.",
+ "components_breakdown": [
+  "CardContainer — perspective 1000px parent, handleMouseMove updates container transform via style",
+  "MouseEnterContext — [boolean, setBoolean] context shared across the card",
+  "CardBody — h-96 w-96 wrapper with [transform-style:preserve-3d] + [&>*]:[transform-style:preserve-3d]",
+  "CardItem — polymorphic (as prop) element with translateX/Y/Z + rotateX/Y/Z props applied on isMouseEntered",
+  "useMouseEnter — hook reading the context (throws if used outside CardContainer)"
+ ],
+ "key_features": [
+  "Perspective 1000px parent with transform-style: preserve-3d",
+  "Mouse-tracked rotation: rotateY (x/25 deg) + rotateX (y/25 deg) on CardContainer",
+  "Per-CardItem translateZ + rotate props applied only when isMouseEntered",
+  "Context-driven: useMouseEnter hook for any child to react to hover state",
+  "Polymorphic CardItem (as prop, default 'div')",
+  "200ms ease-linear transition on transforms"
+ ],
+ "interactions": [
+  "Mouse enter sets isMouseEntered=true, triggering CardItem transforms",
+  "Mouse move updates CardContainer rotateX/rotateY based on cursor offset from center",
+  "Mouse leave resets CardContainer transform to 0,0 and isMouseEntered to false (CardItems reset)"
+ ],
+ "when_to_use": [
+  "Product or feature cards wanting 3D tilt with parallax depth",
+  "Hero showcase tiles where multiple elements have different Z-depths",
+  "Anywhere a 3D card with interactive depth is preferred over a flat card"
+ ],
+ "when_not_to_use": [
+  "Touch-only interfaces — mouse tracking has no touch equivalent",
+  "Lists with many 3D cards (per-card mouse handlers + 3D transforms is GPU-heavy)",
+  "Sections requiring reduced-motion (no guard)"
+ ],
+ "accessibility_notes": "CardItems are polymorphic (default div) — semantic HTML is preserved. The 3D transforms are decorative. No keyboard handler — depth effect only activates on mouse enter. Consider adding focus handlers for keyboard parity. No prefers-reduced-motion guard.",
+ "customization_guide": "Compose CardContainer > CardBody > CardItem with translateX/Y/Z and rotateX/Y/Z props per item. Adjust the /25 divisor in handleMouseMove for stronger/weaker tilt. The 200ms ease-linear transition is tunable. CardBody is h-96 w-96 — override via className. Use `as` prop on CardItem to render as h1, img, button, etc.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 155,
+ "tags": [
+  "card",
+  "3d-card",
+  "tilt",
+  "parallax",
+  "context",
+  "perspective",
+  "interactive",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/glare-card",
+  "aceternity/3d-pin",
+  "aceternity/container-scroll-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

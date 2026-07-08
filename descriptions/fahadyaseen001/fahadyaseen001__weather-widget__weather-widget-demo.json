@@ -1,0 +1,94 @@
+{
+ "uid": "fahadyaseen001/components/fahadyaseen001/weather-widget/weather-widget-demo",
+ "name": "WeatherWidget",
+ "slug": "WeatherWidget",
+ "author": "fahadyaseen001",
+ "source_path": "components/fahadyaseen001/fahadyaseen001__weather-widget__weather-widget-demo.tsx",
+ "url": "https://21st.dev/@fahadyaseen001/components/WeatherWidget",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A complete weather widget that uses the browser geolocation API (with optional fallback coordinates) to fetch current weather from OpenWeather (or a custom onFetchWeather function), displays temperature, city, date/time, and an animated weather icon for clear/clouds/rain/snow/thunderstorm/mist conditions in day or night variants. Includes refresh-on-interval (default 15 min), permission handling with helpful errors, animated transitions between loading/error/loaded states, and an accessible skeleton + aria-live announcements.",
+ "design_language": "Glassmorphism card with backdrop-blur and a from-background/90 to-muted/90 gradient, lucide-react icons (Sun, Moon, Cloud, CloudRain, Snowflake, CloudLightning, CloudFog, MapPin, RefreshCw, Loader2, Thermometer), and per-weather framer-motion animation variants — pulsing sun, drifting clouds, falling rain, swaying snow, flashing lightning, drifting mist.",
+ "aesthetic": "polished weather widget with playful per-condition animations",
+ "components_breakdown": [
+  "WeatherWidget — exported component with full props (apiKey, location, fallbackLocation, refreshInterval, width, onFetchWeather, callbacks, animated)",
+  "WeatherData, WeatherApiResponse, WeatherWidgetProps — exported types",
+  "mapWeatherType — internal condition string to WeatherType mapper",
+  "weatherAnimations — internal framer-motion variants (container, item, rotate, pulse, rain, snow, lightning, mist)",
+  "AnimatedWeatherIcons — internal map of weather type to animated icon components",
+  "WeatherSkeleton — internal skeleton loading state",
+  "getWeatherIcon — internal icon selector"
+ ],
+ "key_features": [
+  "Geolocation API with permission query, error handling and fallback coordinates",
+  "OpenWeather API integration (or custom onFetchWeather override)",
+  "Six animated weather types (clear, clouds, rain, snow, thunderstorm, mist) with day/night variants",
+  "Auto-refresh interval (default 15 minutes)",
+  "Animated transitions between loading/skeleton/error/loaded states via framer-motion AnimatePresence",
+  "Refresh button with rotating RefreshCw icon while refreshing",
+  "Debounced refresh to prevent spamming",
+  "aria-live region announces weather updates for screen readers",
+  "Configurable width (default 16rem) and animated toggle",
+  "Detailed geolocation error messages (permission denied, unavailable, timeout)"
+ ],
+ "interactions": [
+  "Click 'Get Weather' to grant location and fetch",
+  "Click refresh icon to manually refresh (with rotation animation while loading)",
+  "Auto-refresh every refreshInterval ms",
+  "Animated icon variants loop continuously (rotating sun, drifting clouds, falling rain, etc.)"
+ ],
+ "when_to_use": [
+  "Dashboards wanting a local weather widget",
+  "Travel or outdoor apps that benefit from current conditions",
+  "Apps that already use shadcn Card and framer-motion"
+ ],
+ "when_not_to_use": [
+  "Apps without an OpenWeather API key or custom fetcher",
+  "Server-rendered contexts where geolocation is unavailable (client component only)",
+  "Apps that can't tolerate the framer-motion bundle weight"
+ ],
+ "accessibility_notes": "Card has role='region', aria-label, aria-live='polite' and aria-atomic. A hidden sr-only div with aria-live='assertive' announces updates. Refresh button has aria-label and disabled state. Error state has role='alert'. Temperature has aria-label with degrees. Solid a11y implementation.",
+ "customization_guide": "Pass apiKey for OpenWeather, or onFetchWeather for a custom data source. Provide location {latitude, longitude} for fixed coordinates or fallbackLocation for graceful degradation. Tune refreshInterval, width, and animated flag. Handle onWeatherLoaded and onError callbacks for integration. Override styling via className.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 756,
+ "tags": [
+  "weather",
+  "widget",
+  "geolocation",
+  "openweather",
+  "framer-motion",
+  "lucide",
+  "shadcn",
+  "tailwind",
+  "use-client",
+  "animation",
+  "dashboard",
+  "accessibility"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

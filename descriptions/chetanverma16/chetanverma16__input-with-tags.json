@@ -1,0 +1,89 @@
+{
+ "uid": "chetanverma16/components/chetanverma16/input-with-tags",
+ "name": "InputWithTags",
+ "slug": "input-with-tags",
+ "author": "chetanverma16",
+ "source_path": "components/chetanverma16/chetanverma16__input-with-tags.tsx",
+ "url": "https://21st.dev/@chetanverma16/components/input-with-tags",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A glassmorphic text input that turns each Enter-pressed value into a removable tag chip displayed below the input. Tags animate in and out with a blur-and-scale spring, the input disables itself when the tag limit is reached, and each tag has an X button to remove it.",
+ "design_language": "Glassmorphic tag input — translucent #11111198 input and chips with backdrop-blur-sm, rounded-xl corners, and 20px shadows. The chips match the input's glass treatment, and the X button is a transparent circular Button that brightens on hover.",
+ "aesthetic": "Glassmorphic tag input with spring chip animations",
+ "components_breakdown": [
+  "InputWithTags (named export): top-level component managing tags array and inputValue, rendering the motion.input and the chip list",
+  "Tag (internal): single chip with blur-in/out animation, text label, and X button",
+  "handleKeyDown: listens for Enter and pushes the trimmed value as a new tag (respecting limit)",
+  "removeTag: filters the tags array by index"
+ ],
+ "key_features": [
+  "Enter-to-add-tag interaction with trim and empty-check",
+  "Configurable tag limit (default 10) — input disables when reached",
+  "Spring-animated chip enter/exit (blur + scale + y, 0.4s circInOut spring)",
+  "Per-chip X button with hover scale 1.1 and tap scale 0.9",
+  "Glassmorphic translucent input and chips with backdrop-blur-sm",
+  "Input hover/tap micro-interactions (scale and bg color shift)"
+ ],
+ "interactions": [
+  "Type and press Enter: adds a new tag chip with blur-in animation",
+  "Click X on a tag: removes it with blur-out animation",
+  "Hover input: scales to 1.01 and bg brightens",
+  "Tap input: scales to 0.99"
+ ],
+ "when_to_use": [
+  "Email recipients or invite fields",
+  "Skill or interest pickers in onboarding forms",
+  "Search filter chips that users build up over time"
+ ],
+ "when_not_to_use": [
+  "Apps that need paste-multiple-values or autocomplete (not implemented)",
+  "Forms requiring server-side tag validation before adding",
+  "Mobile-only contexts where the Enter-to-add pattern is unfamiliar"
+ ],
+ "accessibility_notes": "The input is a real text field with keyboard support, but the tag chips' X buttons are shadcn Buttons without aria-label, so screen readers won't announce what each X removes. Add aria-label={`Remove ${text}`} to each X button for clarity.",
+ "customization_guide": "Pass an optional placeholder, className, and limit. The glassmorphic color (#11111198) is hard-coded — edit the className strings to retheme. To expose the tags array to the parent, lift state up or use a forwardRef with useImperativeHandle.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 102,
+ "tags": [
+  "input",
+  "tags",
+  "chips",
+  "glassmorphism",
+  "framer-motion",
+  "spring",
+  "shadcn",
+  "backdrop-blur",
+  "interactive",
+  "form",
+  "tailwind"
+ ],
+ "similar_components": [
+  "shadcn/tag-input",
+  "react-tag-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

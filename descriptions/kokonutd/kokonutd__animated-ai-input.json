@@ -1,0 +1,92 @@
+{
+ "uid": "kokonutd/components/kokonutd/animated-ai-input",
+ "name": "AI_Prompt",
+ "slug": "animated-ai-input",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__animated-ai-input.tsx",
+ "url": "https://21st.dev/@kokonutd/components/animated-ai-input",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/animated-ai-input/default/preview.1746444542947.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 574,
+ "likes": 0,
+ "bookmarks": 439,
+ "created_at": "2025-05-03T17:09:52.716786",
+ "original_prompt": "AI input with animated model switching. ",
+ "what_it_does": "Renders a multi-model AI prompt composer with an auto-resizing Textarea (72–300px), a model-switcher dropdown (5 models: o3-mini, Gemini 2.5 Flash, Claude 3.5 Sonnet, GPT-4-1 Mini, GPT-4-1) with per-model brand SVG icons that crossfade via Framer Motion AnimatePresence, a Paperclip file-input label, and an ArrowRight send button (disabled until there's input). Enter submits + clears; Shift+Enter for newline.",
+ "design_language": "Soft two-tone AI prompt composer — outer rounded-2xl wrapper in bg-black/5 dark:bg-white/5, inner textarea + a 14px-tall footer bar hosting the model dropdown, divider, attach label, and send button. All controls share the same translucent black/5 grey chips. Per-model brand SVGs (OpenAI, Gemini gradient, Anthropic A) with dark-mode variants.",
+ "aesthetic": "Multi-model AI prompt composer with animated model-switcher dropdown.",
+ "components_breakdown": [
+  "useAutoResizeTextarea (internal hook) — same shrink-then-remeasure pattern as the standalone hook",
+  "OPENAI_ICON + MODEL_ICONS map — per-model brand SVGs with light/dark variants",
+  "AI_Prompt (named export) — composes the textarea, shadcn DropdownMenu model switcher, Paperclip file input, and ArrowRight send button"
+ ],
+ "key_features": [
+  "5-model dropdown (o3-mini, Gemini 2.5 Flash, Claude 3.5 Sonnet, GPT-4-1 Mini, GPT-4-1) with per-model brand SVG icons",
+  "AnimatePresence crossfade on model change (opacity + y ±5px, 150ms)",
+  "Auto-resizing Textarea (72–300px)",
+  "Enter submits + clears; Shift+Enter inserts newline",
+  "Send button disabled until value.trim() is non-empty; ArrowRight opacity ramps 30%→100%",
+  "Paperclip file input (hidden input wrapped in a label)",
+  "Active model marked with a blue Check icon in the dropdown",
+  "shadcn DropdownMenu + Button + Textarea primitives"
+ ],
+ "interactions": [
+  "Click model dropdown trigger — opens menu",
+  "Select a model — crossfade animation swaps icon + label, dropdown closes, check moves",
+  "Click attach — opens OS file picker (no upload logic wired)",
+  "Click send (or press Enter) — clears input + resets height (no actual send wired)",
+  "Type — textarea auto-resizes"
+ ],
+ "when_to_use": [
+  "Multi-model AI chat composers (OpenAI/Anthropic/Google)",
+  "Prompt inputs needing a model picker + file attach affordance",
+  "Dark or light mode product surfaces"
+ ],
+ "when_not_to_use": [
+  "Production without wiring actual send/upload logic (handlers are stubbed)",
+  "Apps without shadcn DropdownMenu + Button + Textarea + cn utility"
+ ],
+ "accessibility_notes": "Dropdown trigger is a shadcn Button. Attach label has aria-label='Attach file'. Send button has aria-label='Send message' and correctly disabled when empty. SVG icons have <title> elements. Focus-visible rings are explicitly enabled (ring-blue-500) on the custom controls — good. Heading hierarchy is absent (no h1/h2).",
+ "customization_guide": "Edit the AI_MODELS array to add/remove models, and MODEL_ICONS map to set per-model SVG icons. The textarea min/maxHeight (72/300) are in the useAutoResizeTextarea call. Stubbed handlers (handleKeyDown + send onClick) need to be wired to your actual send + upload logic. Brand SVG colors (OpenAI black/white, Gemini gradient #1C7DFF→#F0DCD6, Anthropic black/white) are inline.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 322,
+ "tags": [
+  "ai-input",
+  "model-switcher",
+  "dropdown",
+  "framer-motion",
+  "shadcn",
+  "textarea",
+  "auto-resize",
+  "multi-model",
+  "openai",
+  "gemini",
+  "claude",
+  "chat"
+ ],
+ "similar_components": [
+  "kokonutd/v0-ai-chat",
+  "kokonutd/ai-input-with-search",
+  "kokonutd/ai-input-with-file"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

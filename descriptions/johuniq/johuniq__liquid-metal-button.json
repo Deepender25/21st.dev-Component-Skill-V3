@@ -1,0 +1,109 @@
+{
+ "uid": "johuniq/components/johuniq/liquid-metal-button",
+ "name": "Liquid Metal Button",
+ "slug": "liquid-metal-button",
+ "author": "johuniq",
+ "source_path": "components/johuniq/johuniq__liquid-metal-button.tsx",
+ "url": "https://21st.dev/@johuniq/components/liquid-metal-button",
+ "preview_url": "https://cdn.21st.dev/user_2rOaJzeYmWcsYVMWFS0A1Jq23sQ/liquid-metal-button/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A button rendered as a 3D-exploded pill with a live liquid-metal GLSL shader behind the surface, an inset dark gradient cap, and a deep multi-layer drop shadow that flattens on hover. Hovering speeds up the shader to 1×, clicking bumps it to 2.4× for 300ms while spawning a radial ripple at the click coordinates. Supports both text and icon-only modes with different dimensions.",
+ "design_language": "Industrial 3D-pressable button with chrome-like shader shimmer — uses @paper-design/shaders' liquidMetalFragmentShader with perspective 1000px, preserve-3d layering (translateZ 0/10/20/25px), and cubic-bezier(0.34, 1.56, 0.64, 1) overshoot easing. The base is a black-to-darker-black linear gradient with stacked box-shadows (36px blur → 20px → 9px → 2px) that compress on hover.",
+ "aesthetic": "Liquid-metal hardware button with GLSL chrome shimmer and physical press feedback.",
+ "components_breakdown": [
+  "LiquidMetalButton — main exported component that mounts the ShaderMount, manages hover/press/ripple state, and renders the 3D layer stack",
+  "dimensions memo — switches between text (142×46) and icon (46×46) mode sizes"
+ ],
+ "key_features": [
+  "Live liquid-metal GLSL fragment shader via @paper-design/shaders ShaderMount",
+  "3D exploded layer stack with perspective and translateZ depth",
+  "Three shader speeds: idle 0.6, hover 1, click 2.4 (auto-reverts after 300ms)",
+  "Click-position-tracked ripple animation (600ms)",
+  "Multi-layer physical shadow that compresses on hover for a pressable feel",
+  "Icon-only mode with Sparkles lucide icon, text mode with custom label",
+  "Injected global style block for the shader canvas and ripple keyframes"
+ ],
+ "interactions": [
+  "Mouse enter speeds up shader to 1×",
+  "Mouse leave returns shader to 0.6×",
+  "Click bumps shader to 2.4× for 300ms and spawns a ripple at cursor position",
+  "Mouse down/up toggle isPressed for translateY + scale(0.98) press effect"
+ ],
+ "when_to_use": [
+  "Hero CTAs on creative or product launch pages wanting a premium tactile button",
+  "Design portfolios showcasing shader-driven UI",
+  "High-conversion marketing pages where the CTA deserves extra emphasis",
+  "Apps with a dark, hardware-inspired aesthetic"
+ ],
+ "when_not_to_use": [
+  "Forms or dashboards with many buttons — the shader overhead is significant",
+  "Mobile contexts where hover states don't apply",
+  "Light-themed UIs (the chrome/black palette is tuned for dark backgrounds)",
+  "Apps where WebGL may be disabled on low-end devices"
+ ],
+ "accessibility_notes": "The button has an aria-label derived from the label prop, but the entire surface is a transparent <button> overlay at translateZ(25px) — keyboard focus styling is not provided, so focus indicators would need to be added. The shader is decorative and aria-hidden is not set on the canvas wrapper.",
+ "customization_guide": "Adjust the shader uniforms (u_repetition, u_softness, u_shiftRed/Blue, u_angle, u_scale, u_shape, offsets) in the ShaderMount constructor. Change label, viewMode, and dimensions via props. The cubic-bezier transition timings and box-shadow layers are hardcoded inline — retuning the press feel requires editing those values throughout.",
+ "dependencies": {
+  "runtime": [
+   "@paper-design/shaders",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 352,
+ "tags": [
+  "button",
+  "shader",
+  "glsl",
+  "liquid-metal",
+  "3d",
+  "ripple",
+  "click-animation",
+  "hover-animation",
+  "premium",
+  "dark-ui"
+ ],
+ "similar_components": [
+  "johuniq/joly-button",
+  "jefatura.frontend/button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#202020",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#666666",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#202020, #666666). Find/replace in source.",
+  "color_count_detected": 2
+ }
+}

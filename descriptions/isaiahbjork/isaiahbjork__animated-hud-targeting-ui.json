@@ -1,0 +1,93 @@
+{
+ "uid": "isaiahbjork/components/isaiahbjork/animated-hud-targeting-ui",
+ "name": "animated-hud-targeting-ui",
+ "slug": "animated-hud-targeting-ui",
+ "author": "isaiahbjork",
+ "source_path": "components/isaiahbjork/isaiahbjork__animated-hud-targeting-ui.tsx",
+ "url": "https://21st.dev/@isaiahbjork/components/animated-hud-targeting-ui",
+ "preview_url": "https://cdn.21st.dev/isaiahbjork/animated-hud-targeting-ui/default/preview.png?v=1",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-31T20:14:19.590506",
+ "original_prompt": null,
+ "what_it_does": "An animated SVG HUD targeting reticle (237x220) featuring top and bottom targeting arcs that draw in via staggered path animations, diagonal crosshair lines that draw via pathLength, a central rotating ring with corner registration dots, and a HudFrame wrapper that supports background image, color, or video. The whole sequence reveals over ~1.5 seconds with sub-step delays for a boot-up feel.",
+ "design_language": "Military/tactical HUD reticle with hairline strokes, monochrome dot registration marks, concentric targeting arcs, and crosshair diagonals. Theme-aware path color (default white) keeps it monochrome for overlay on any background.",
+ "aesthetic": "sci-fi targeting reticle, tactical HUD overlay",
+ "components_breakdown": [
+  "TargetingUI (named export): the SVG reticle with staggered path draw-in",
+  "Top targeting arc: rounded pattern of staggered paths drawing in over ~0.2s intervals",
+  "Bottom targeting arc: same as top but flipped vertically",
+  "Diagonal crosshair lines: pathLength-animated lines from corners to center",
+  "Central rotating ring: motion.g with corner registration dots",
+  "HudFrame (named export): wrapper supporting backgroundImage, backgroundColor, backgroundVideo"
+ ],
+ "key_features": [
+  "Staggered path draw-in for top and bottom targeting arcs (~0.02s per segment)",
+  "pathLength-animated diagonal crosshair lines",
+  "Central ring with 2x2 grid of registration dots on left and right",
+  "Theme-aware path color (light/dark) via next-themes",
+  "HudFrame wrapper supports image, color, or video background",
+  "SSR-safe mounted guard prevents hydration mismatch",
+  "All animation timings hardcoded for a consistent boot-up sequence"
+ ],
+ "interactions": [
+  "Mount triggers the full ~1.5s reveal sequence",
+  "No user interaction — purely decorative"
+ ],
+ "when_to_use": [
+  "Gaming or sci-fi hero sections with a tactical aesthetic",
+  "Marketing pages for defense, security, or tech products",
+  "Demo pages showcasing staggered SVG pathLength techniques",
+  "Overlay HUD elements on video or image backgrounds"
+ ],
+ "when_not_to_use": [
+  "Enterprise or consumer apps where a targeting reticle is confusing",
+  "Accessibility-critical pages — the reticle is decorative and animates continuously",
+  "Performance-sensitive pages — many motion.path elements re-render"
+ ],
+ "accessibility_notes": "The SVG is purely decorative with no role='img', aria-label, or title. It should carry aria-hidden when used as ornament. The continuous animations have no reduced-motion fallback, which is a concern for vestibular sensitivity.",
+ "customization_guide": "Pass pathColors as {light, dark} strings via props. HudFrame accepts backgroundImage, backgroundColor, backgroundVideo for theming. The 237x220 viewBox and path coordinates are fixed to this specific reticle shape.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next-themes"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 964,
+ "tags": [
+  "hud",
+  "targeting-reticle",
+  "sci-fi",
+  "svg",
+  "framer-motion",
+  "pathlength",
+  "stagger",
+  "tactical",
+  "boot-up",
+  "decorative",
+  "gaming",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "isaiahbjork/hud-button",
+  "isaiahbjork/hud-area-chart-1",
+  "isaiahbjork/hud-status-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

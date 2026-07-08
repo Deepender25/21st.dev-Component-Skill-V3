@@ -1,0 +1,88 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/stats-card-2",
+ "name": "stats-card-2",
+ "slug": "stats-card-2",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__stats-card-2.tsx",
+ "url": "https://21st.dev/@ravikatiyar/stats-card-2",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-07-18T08:39:24.159896",
+ "original_prompt": null,
+ "what_it_does": "A forwardRef CryptoStatsCard with four sections: market cap (large formatted number with T/B suffixes + percentage change), an animated SVG sparkline with draw-in path animation, a Bitcoin-dominance section with colored dots and a stacked horizontal bar, and a coin list with icons, prices, and per-coin percentage changes. The sparkline animates its line via pathLength 0->1 over 1.5s, then the gradient area fades in 0.2s later.",
+ "design_language": "shadcn/ui-flavored crypto stats card with rounded-xl bordered surface, primary-tinted SVG sparkline with gradient fill (hsl(var(--primary)) at 0.2 opacity), and per-coin colored dots for the dominance legend. Numbers use compact formatting (T/B suffixes) for market cap and 2-decimal formatting for prices.",
+ "aesthetic": "crypto market cap card, fintech KPI tile, sparkline + dominance + coin list",
+ "components_breakdown": [
+  "CryptoStatsCard — forwardRef main card with market cap, sparkline, dominance, and coin list sections",
+  "SparkLineChart — sub-component rendering an animated SVG sparkline with pathLength draw-in + gradient area fade-in",
+  "Coin — interface for {iconUrl, name, symbol, price, change}",
+  "Dominance — interface for {name, percentage, color}",
+  "formatMarketCap — helper formatting large numbers with T/B suffixes",
+  "formatPrice — helper using Intl.NumberFormat with 2 decimals"
+ ],
+ "key_features": [
+  "Animated SVG sparkline with pathLength 0->1 draw-in over 1.5s",
+  "Gradient area fill (hsl(var(--primary)) 0.2 opacity) fades in 0.2s after the line",
+  "Market cap formatted with T/B suffixes via custom helper",
+  "Bitcoin dominance section with colored dot legend + stacked horizontal bar",
+  "Coin list with per-coin icons, prices (2-decimal formatted), and percentage changes",
+  "Sign-aware coloring: green for positive change, destructive for negative"
+ ],
+ "interactions": [
+  "Mount triggers sparkline draw-in animation (pathLength 0->1, 1.5s easeInOut)",
+  "Mount triggers gradient area fade-in (delayed 0.2s)",
+  "No hover interactions defined — the card is static after mount"
+ ],
+ "when_to_use": [
+  "Crypto portfolio dashboards showing market cap + sparkline + dominance",
+  "Fintech apps displaying top coins with their prices and changes",
+  "shadcn/ui-based admin panels needing a compact crypto overview card"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion — the sparkline draw-in is the only motion",
+  "Non-crypto contexts — the layout is specific to market cap + dominance + coin list",
+  "Static report contexts where mount animation would be wasted"
+ ],
+ "accessibility_notes": "The sparkline has aria-label='Sparkline chart showing market trend over the last month'. Coin icons have alt text from coin.name. Color is used as the only differentiator for positive/negative change (green/destructive) with no text or icon cue beyond the +/- sign.",
+ "customization_guide": "Pass marketCapUSD, marketCapChange, chartData[], dominanceData[{name, percentage, color}], coinData[{iconUrl, name, symbol, price, change}], and currencySymbol via props. To retheme the sparkline, edit hsl(var(--primary)) in the linearGradient stops.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 218,
+ "tags": [
+  "stats-card",
+  "crypto",
+  "sparkline",
+  "svg",
+  "framer-motion",
+  "path-animation",
+  "shadcn",
+  "fintech",
+  "dashboard",
+  "market-cap",
+  "dominance-chart",
+  "coin-list"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

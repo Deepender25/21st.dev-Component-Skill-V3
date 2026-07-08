@@ -1,0 +1,96 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/liquid-notification",
+ "name": "liquid-notification",
+ "slug": "liquid-notification",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__liquid-notification.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/liquid-notification",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A configurable LiquidGlassCard surface (identical API to liquid-weather-glass) suitable as a notification tile. It renders children inside a frosted-glass surface using backdrop-blur plus an SVG feTurbulence+feDisplacementMap distortion filter. It can be made draggable (with elastic snap-back) and expandable on click (animated width/height). Blur, glow, shadow, border-radius and inset highlight intensities are all knob-driven via props.",
+ "design_language": "Apple-inspired liquid glass: backdrop-blur layer with an SVG displacement filter for the bend, plus three absolutely-positioned layers for the face glow, edge highlights and content. The card lifts subtly on hover (scale 1.01), shrinks on tap (0.98), and grows on drag (1.02).",
+ "aesthetic": "frosted liquid-glass notification tile",
+ "components_breakdown": [
+  "LiquidGlassCard (default export): polymorphic motion.div or plain div that composes the bend (backdrop-blur + SVG filter), face (glow), edge (inset highlights) and content layers",
+  "Hidden SVG filter #glass-blur: feTurbulence fractalNoise + feDisplacementMap producing the glass distortion"
+ ],
+ "key_features": [
+  "Backdrop-blur bend layer driven by an SVG feTurbulence+feDisplacementMap filter",
+  "Adjustable blurIntensity (sm/md/lg/xl), shadowIntensity, glowIntensity and borderRadius props",
+  "Optional drag with elastic snap-back (dragConstraints, dragElastic, dragTransition)",
+  "Optional click-to-expand with animated width/height variants",
+  "Hover/tap micro-interactions (scale 1.01 / 0.98)",
+  "Inverted inset-highlight box-shadows for the glass-edge specular feel"
+ ],
+ "interactions": [
+  "Drag the card (when draggable=true) — it snaps back elastically",
+  "Click the card (when expandable=true) — it animates to expandedWidth/Height; clicks on interactive elements are ignored",
+  "Hover to slightly scale up; tap to slightly scale down"
+ ],
+ "when_to_use": [
+  "Notification tiles or toasts that want a real glass aesthetic over photography or gradients",
+  "Floating widgets where backdrop-blur shines",
+  "Dashboards that want draggable, expandable glass notification tiles"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages — SVG feDisplacementMap is GPU-heavy",
+  "Static notification cards where the glass effect adds visual noise",
+  "Sites without framer-motion installed"
+ ],
+ "accessibility_notes": "When expandable=true the card uses onClick on a div, which is not keyboard-accessible — there is no role='button', no tabindex, and no Enter/Space handler. The drag interaction also has no keyboard equivalent. Screen-reader users get the children content but no semantic toggle. Reduced-motion is not respected.",
+ "customization_guide": "Tune the glass look via blurIntensity, shadowIntensity, glowIntensity and borderRadius props. Toggle drag and expand via the `draggable` and `expandable` booleans; pass width/height and expandedWidth/expandedHeight to drive the animated size. The SVG filter id is hardcoded as 'glass-blur' — make sure to rename if you stack multiple cards on the same page.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 202,
+ "tags": [
+  "card",
+  "glassmorphism",
+  "liquid-glass",
+  "notification",
+  "backdrop-blur",
+  "svg-filter",
+  "framer-motion",
+  "draggable",
+  "expandable",
+  "widget"
+ ],
+ "similar_components": [
+  "uilayout.contact/liquid-weather-glass",
+  "uilayout.contact/linear-card",
+  "uilayout.contact/card-hover"
+ ],
+ "variants": [
+  {
+   "uid": "uilayout.contact/uilayout.contact__liquid-weather-glass",
+   "author": "uilayout.contact",
+   "name": "liquid-weather-glass",
+   "slug": "liquid-weather-glass",
+   "url": "https://21st.dev/@ui-layouts/components/liquid-weather-glass",
+   "downloads": 145,
+   "likes": 0,
+   "bookmarks": 189
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

@@ -1,0 +1,89 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/delivery-scheduler",
+ "name": "delivery-scheduler",
+ "slug": "delivery-scheduler",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__delivery-scheduler.tsx",
+ "url": "https://21st.dev/@ravikatiyar/delivery-scheduler",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-07-18T08:39:24.159896",
+ "original_prompt": null,
+ "what_it_does": "A React.FC DeliveryScheduler for picking a delivery date and time slot. The header shows month/year with prev/next week navigation buttons. A 6-column day grid shows Mon-Sat with a layoutId-shared primary background that springs between selected days. A 3-column time-slot grid uses the same layoutId pattern for time selection. Cancel and Schedule buttons sit at the bottom; Schedule fires onSchedule with the selected date+time.",
+ "design_language": "shadcn/ui-flavored scheduler card with rounded-2xl bordered surface, 6-column day grid with weekday labels above each cell, and 3-column time-slot grid. Two separate layoutId motion divs ('date-selector' and 'time-selector') spring between selected cells for a polished shared-element transition.",
+ "aesthetic": "shadcn delivery scheduler, date+time picker, shared-element selection",
+ "components_breakdown": [
+  "DeliveryScheduler — React.FC main component with date header, day grid, time grid, and action buttons",
+  "scheduleButtonVariants — CVA definition with default and selected variants",
+  "getWeekDays — helper returning 6 days (Mon-Sat) from a given start date",
+  "changeWeek — inline handler shifting currentDate by ±7 days",
+  "handleSchedule — inline handler firing onSchedule with selectedDate and selectedTime"
+ ],
+ "key_features": [
+  "6-day week view (Mon-Sat) with prev/next week navigation",
+  "Two layoutId-shared motion backgrounds ('date-selector' and 'time-selector') that spring between selections",
+  "CVA button variants for default and selected states with focus ring",
+  "Time-zone display above the time-slot grid",
+  "Spring physics (stiffness 300, damping 25) on the shared selection backgrounds",
+  "Initial date and time slot pre-selected from props"
+ ],
+ "interactions": [
+  "Click a day to select it (shared background springs into place)",
+  "Click a time slot to select it (separate shared background springs)",
+  "Click prev/next week to shift the day grid by 7 days",
+  "Click Schedule to fire onSchedule with the selected date+time"
+ ],
+ "when_to_use": [
+  "E-commerce checkout flows letting customers pick delivery windows",
+  "Service booking apps (food, grocery, packages) needing date+time",
+  "Appointment scheduling where a 6-day window fits the workflow"
+ ],
+ "when_not_to_use": [
+  "Apps needing full month calendars — this is a 6-day week view only",
+  "Apps without framer-motion — the layoutId animation is core to the UX",
+  "Mobile-only contexts where the 6-column day grid is too cramped"
+ ],
+ "accessibility_notes": "Day and time buttons use CVA focus-visible ring classes (focus:ring-2 focus:ring-ring). The date selection has a 'Delivery Window*' label but the day/time buttons themselves have no aria-label or aria-pressed state for screen readers.",
+ "customization_guide": "Pass initialDate, timeSlots[], timeZone, onSchedule, and optional className via props. To change week length, edit the getWeekDays loop bound; to retheme selection, swap bg-primary on the layoutId motion divs.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion",
+   "lucide-react",
+   "class-variance-authority"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 191,
+ "tags": [
+  "delivery-scheduler",
+  "date-picker",
+  "time-picker",
+  "shadcn",
+  "framer-motion",
+  "layoutid",
+  "cva",
+  "spring",
+  "e-commerce",
+  "booking",
+  "calendar"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

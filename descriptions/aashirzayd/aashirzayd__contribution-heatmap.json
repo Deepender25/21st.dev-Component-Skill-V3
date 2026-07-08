@@ -1,0 +1,92 @@
+{
+ "uid": "aashirzayd/components/aashirzayd/contribution-heatmap",
+ "name": "Contribution Heatmap",
+ "slug": "contribution-heatmap",
+ "author": "aashirzayd",
+ "source_path": "components/aashirzayd/aashirzayd__contribution-heatmap.tsx",
+ "url": "https://21st.dev/@aashirzayd/components/contribution-heatmap",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a GitHub-style contribution heatmap from a `data` array of `{date, count}` entries, padding the calendar to full weeks. The grid (7 rows × N weeks) is colored by intensity using one of three palettes (github, ocean, sunset). Includes header controls (Download PNG via html-to-image, Replay animation that progressively reveals cells every 8ms, and a Dark/Light theme toggle), a palette selector, weekday/month labels, a 'Less/More' legend, and a fixed-position hover tooltip showing the count and date.",
+ "design_language": "GitHub-inspired contribution graph — rounded-sm cells, intensity-based 5-step palette, dark/light theme variants. Card has rounded-xl border + shadow, with a clean header (title + sublabel) and right-aligned icon buttons.",
+ "aesthetic": "Polished dev-portfolio contribution heatmap with three palettes and theme toggle.",
+ "components_breakdown": [
+  "ContributionHeatmap (default export): main card with header, palette selector, grid, legend, and tooltip; accepts data/cellSize/gap props",
+  "WeekdayLabels: 7-row grid showing Mon/Wed/Fri labels",
+  "MonthLabels: dynamic month-label grid positioned by week column",
+  "Legend: 'Less → More' color scale using the active palette",
+  "generateCalendar: helper that pads the data range to full weeks (Sun-Sat)"
+ ],
+ "key_features": [
+  "Three palettes: github (greens), ocean (blues), sunset (oranges)",
+  "Dark/Light theme toggle",
+  "Download PNG export via html-to-image",
+  "Replay animation progressively reveals cells every 8ms",
+  "Hover tooltip with count + formatted date",
+  "Configurable cellSize (default 12) and gap (default 4)",
+  "Weekday (Mon/Wed/Fri) and month labels auto-positioned",
+  "Intensity-based 5-step color mapping"
+ ],
+ "interactions": [
+  "Hover cell: fixed-position tooltip with count + date, cell scales 110%",
+  "Click Download: exports heatmap as PNG",
+  "Click Replay: animates cells in from start over ~time",
+  "Click Theme toggle: switches dark/light",
+  "Click palette button: switches color palette"
+ ],
+ "when_to_use": [
+  "Developer portfolio pages showing GitHub-style activity",
+  "Open-source project landing pages",
+  "Personal dashboards visualizing daily habits",
+  "Anywhere a contribution-graph aesthetic fits"
+ ],
+ "when_not_to_use": [
+  "Apps where the html-to-image dependency is too heavy",
+  "Mobile-narrow layouts where the wide grid overflows",
+  "Accessibility-strict contexts (hover tooltip is pointer-only)"
+ ],
+ "accessibility_notes": "Cells have `tabIndex={0}` so they're keyboard-focusable, but there's no focus-visible style and the tooltip only triggers on mouse enter (keyboard users won't see it). Theme/palette buttons are real `<button>` elements. The grid has no role='grid' or aria-label.",
+ "customization_guide": "Pass `data=[{date, count}]`, `cellSize`, and `gap` as props. Add your own palettes by extending the `palettes` object. The Download button captures whatever is in `mapRef` — adjust its scope by moving the ref. The Replay timing is hardcoded at 8ms per cell — tune in the useEffect.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "html-to-image"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 400,
+ "tags": [
+  "heatmap",
+  "data-visualization",
+  "contribution-graph",
+  "github",
+  "dark-mode",
+  "palette",
+  "export",
+  "replay",
+  "ui",
+  "dashboard",
+  "portfolio",
+  "saas"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

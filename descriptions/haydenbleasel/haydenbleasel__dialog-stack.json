@@ -1,0 +1,93 @@
+{
+ "uid": "haydenbleasel/components/haydenbleasel/dialog-stack",
+ "name": "DialogStack",
+ "slug": "DialogStack",
+ "author": "haydenbleasel",
+ "source_path": "components/haydenbleasel/haydenbleasel__dialog-stack.tsx",
+ "url": "https://21st.dev/@haydenbleasel/components/DialogStack",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A multi-step dialog stack where each DialogStackContent renders as a card in a vertical stack — inactive cards offset by N×10px above/below the active one, narrower by N×10px width, and dimmed with opacity 0. Optional clickable mode lets users click a previous card to navigate back. Includes Next/Previous buttons and a Portal-rendered overlay.",
+ "design_language": "Shadcn dialog stack — bg-background cards with rounded-lg border and shadow-lg, fixed overlay bg-black/80, pointer-events-none container with max-w-lg centered. Cards behind the active one are absolutely positioned and offset vertically.",
+ "aesthetic": "SaaS multi-step dialog / wizard",
+ "components_breakdown": [
+  "DialogStack: Context provider with isOpen, activeIndex, clickable, totalDialogs state",
+  "DialogStackTrigger: Button (or asChild) that opens the stack",
+  "DialogStackOverlay: Fixed bg-black/80 overlay, click closes",
+  "DialogStackBody: Portal-rendered centered container that maps children with index",
+  "DialogStackContent: Individual card with translateY offset, width shrink, opacity dim based on distance from activeIndex",
+  "DialogStackHeader / DialogStackTitle / DialogStackDescription: Standard shadcn-style header layout",
+  "DialogStackFooter: Right-aligned action row",
+  "DialogStackNext / DialogStackPrevious: Buttons (or asChild) that increment/decrement activeIndex"
+ ],
+ "key_features": [
+  "Multi-step dialog with vertical card stack visualization",
+  "Inactive cards offset by distanceFromActive × 10px (up if behind, down if ahead)",
+  "Inactive cards shrink width by distanceFromActive × 10px",
+  "Opacity dimming on cards ahead of activeIndex",
+  "Optional clickable mode — clicking a previous card navigates back",
+  "Portal-rendered overlay and body via @radix-ui/react-portal",
+  "Next/Previous buttons with disabled state at boundaries",
+  "asChild pattern supported on Trigger, Next, Previous",
+  "Controlled via open prop and onOpenChange callback"
+ ],
+ "interactions": [
+  "Click trigger opens the stack",
+  "Click overlay closes",
+  "Click Next/Previous navigates between cards",
+  "Click a previous card (if clickable) jumps back to it",
+  "Cards behind active are visually offset upward"
+ ],
+ "when_to_use": [
+  "Multi-step wizards and onboarding flows",
+  "Dialog flows where seeing prior steps provides context",
+  "SaaS apps needing a polished multi-step modal"
+ ],
+ "when_not_to_use": [
+  "Single-step dialogs — use shadcn Dialog directly",
+  "Apps without @radix-ui/react-portal",
+  "Mobile-first — small screens may not fit the stacked offset well"
+ ],
+ "accessibility_notes": "Cards use real <div> with onClick — clickable mode is not keyboard-accessible (no tabindex on cards). Next/Previous are real <button> with disabled state. Overlay click closes but lacks Esc handling. Focus is not trapped inside the portal. Consider adding focus management for full accessibility.",
+ "customization_guide": "Compose <DialogStack open={...} onOpenChange={...}><DialogStackTrigger/><DialogStackOverlay/><DialogStackBody><DialogStackContent>...</DialogStackContent></DialogStackBody></DialogStack>. Set clickable=true to allow click-to-go-back. Use DialogStackNext/Previous inside any card's footer. Each DialogStackContent gets an auto-injected index.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-portal"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 414,
+ "tags": [
+  "dialog",
+  "modal",
+  "multi-step",
+  "wizard",
+  "shadcn",
+  "radix-portal",
+  "compound-component",
+  "saas",
+  "controlled-component"
+ ],
+ "similar_components": [
+  "hari/transaction-list"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

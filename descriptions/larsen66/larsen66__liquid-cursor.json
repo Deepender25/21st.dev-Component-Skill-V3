@@ -1,0 +1,84 @@
+{
+ "uid": "larsen66/components/larsen66/liquid-cursor",
+ "name": "liquid-cursor",
+ "slug": "liquid-cursor",
+ "author": "larsen66",
+ "source_path": "components/larsen66/larsen66__liquid-cursor.tsx",
+ "url": "https://21st.dev/@reapollo/components/liquid-cursor",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 27,
+ "likes": 0,
+ "bookmarks": 53,
+ "created_at": "2025-09-12T14:10:10.468629",
+ "original_prompt": "Here is expand on hover ",
+ "what_it_does": "Renders a fixed full-screen canvas overlay that draws colored circles (pink, purple, blue, cyan, red, gold) trailing the mouse cursor. Each mousemove adds random-radius particles with velocity and decaying life; the canvas is composited with an SVG `feGaussianBlur` + `feColorMatrix` gooey filter so the circles merge into a single liquid blob. pointer-events-none ensures the overlay never blocks interaction.",
+ "design_language": "Playful liquid/blob cursor effect: random colored circles trailing the mouse, blurred and merged via SVG gooey filter into a single liquid mass. Closer to award-winning agency sites (Awwwards-style) than to product UI.",
+ "aesthetic": "Liquid gooey cursor trail with rainbow-colored blobs.",
+ "components_breakdown": [
+  "LiquidCursor — named export rendering the fixed overlay canvas with SVG gooey filter",
+  "Point interface — x/y/vx/vy/life/maxLife/radius/color for each particle",
+  "COLORS — array of 6 hex colors (pink, purple, blue, cyan, red, gold)",
+  "addPoint — pushes a random-radius, random-color particle at x,y",
+  "animate — requestAnimationFrame loop that interpolates points along the mousemove, updates life/position/radius, and draws each circle"
+ ],
+ "key_features": [
+  "Canvas-based particle trail with random radius (10-30px) and color per particle",
+  "SVG gooey filter (feGaussianBlur + feColorMatrix) merges circles into liquid blobs",
+  "Velocity-based particle motion with random angle and speed",
+  "Life decay (0.01/frame) and radius shrink (0.99/frame)",
+  "Interpolated point spawning for smooth trails",
+  "pointer-events-none overlay at z-[9999] so it never blocks interaction",
+  "Handles window resize"
+ ],
+ "interactions": [
+  "Mousemove spawns colored particles that follow the cursor",
+  "Particles fade out and shrink over their lifetime",
+  "The SVG gooey filter makes overlapping particles merge into a single liquid blob"
+ ],
+ "when_to_use": [
+  "Creative agency or portfolio sites wanting a playful cursor effect",
+  "Hero sections that benefit from a memorable interaction",
+  "Awwwards-style experimental sites"
+ ],
+ "when_not_to_use": [
+  "Enterprise or SaaS apps where the effect would feel unprofessional",
+  "Apps targeting mobile (no mousemove)",
+  "Performance-critical pages (continuous rAF + canvas + SVG filter is expensive)",
+  "Accessibility-critical contexts where autonomous motion is distracting"
+ ],
+ "accessibility_notes": "The overlay is pointer-events-none and aria-hidden would be appropriate (currently missing). The effect is purely decorative and should be disabled via prefers-reduced-motion. The z-[9999] stacking ensures it sits above everything but never blocks clicks.",
+ "customization_guide": "Edit the COLORS array for a different palette. Tweak the radius range (Math.random() * 20 + 10), speed (Math.random() * 0.5), life decay (0.01), and radius shrink (0.99) in the animate loop. Adjust the feGaussianBlur stdDeviation (10) for a softer or sharper gooey edge.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 170,
+ "tags": [
+  "cursor",
+  "canvas",
+  "particle",
+  "liquid",
+  "gooey",
+  "svg-filter",
+  "background-effect",
+  "playful",
+  "agency",
+  "experimental"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

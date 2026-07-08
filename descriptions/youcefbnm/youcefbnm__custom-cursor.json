@@ -1,0 +1,83 @@
+{
+ "uid": "youcefbnm/components/youcefbnm/custom-cursor",
+ "name": "useSetCursorVariant",
+ "slug": "custom-cursor",
+ "author": "youcefbnm",
+ "source_path": "components/youcefbnm/youcefbnm__custom-cursor.tsx",
+ "url": "https://21st.dev/@YoucefBnm/components/custom-cursor",
+ "preview_url": "https://cdn.21st.dev/user_2sdAd21yCZlZRkVtZyf4K8ogkBh/custom-cursor/default/preview.1739030415866.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 14,
+ "likes": 0,
+ "bookmarks": 22,
+ "created_at": "2025-02-08T15:49:17.884436",
+ "original_prompt": "Smooth cursor movement using spring.",
+ "what_it_does": "Renders a fixed custom cursor that follows the mouse with spring-smoothed motion (damping 25, stiffness 250) and supports two variants (default scale 1, sm scale 0.4) plus optional text that slides up into view via AnimatePresence. The cursor uses mix-blend-difference for high-contrast over any background and is pointer-events-none so it never blocks clicks. A useSetCursorVariant hook lets any component drive the cursor variant and text.",
+ "design_language": "Modern custom-cursor utility with cyan-500 fill, mix-blend-difference and spring physics. The aesthetic is closest to award-winning agency sites that replace the OS cursor with a branded dot/label.",
+ "aesthetic": "spring-smoothed custom cursor",
+ "components_breakdown": [
+  "CustomCursor — fixed motion.div that follows the mouse via spring-smoothed motion values, supports variant and text props",
+  "useFollowMouse — internal hook that wires mousemove to cursorX/cursorY motion values with spring smoothing",
+  "useSetCursorVariant — exported hook that returns cursorVariant/setCursorVariant and cursorText/setCursorText state",
+  "customCursorVariants — variant map (default scale 1, sm scale 0.4)"
+ ],
+ "key_features": [
+  "Spring-smoothed cursor follow (damping 25, stiffness 250, mass 1)",
+  "Two cursor variants (default, sm) via customCursorVariants",
+  "Optional text label that slides up via AnimatePresence",
+  "mix-blend-difference for high-contrast over any background",
+  "pointer-events-none so the cursor never blocks clicks",
+  "useSetCursorVariant hook for external variant/text control"
+ ],
+ "interactions": [
+  "Mouse move drives the spring-smoothed cursor position",
+  "External components can call setCursorVariant / setCursorText to morph the cursor"
+ ],
+ "when_to_use": [
+  "Branded agency / portfolio sites that want a custom cursor",
+  "Interactive showcases where the cursor should morph (e.g. 'drag', 'view')",
+  "Anywhere a spring-smoothed custom cursor fits",
+  "Product galleries with hover-driven cursor text"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical sites — custom cursors hide the OS cursor's affordances",
+  "Mobile-only contexts — there's no mouse",
+  "Apps where the cursor would interfere with text selection or drag-and-drop"
+ ],
+ "accessibility_notes": "Custom cursors are inherently problematic for accessibility — they replace the OS cursor's context affordances (text caret, pointer, resize, etc.). The component does not hide the native cursor (callers must add `cursor-none` themselves), and there's no fallback for touch / keyboard users.",
+ "customization_guide": "Pass variant ('default'|'sm') and text props to CustomCursor. Use the useSetCursorVariant hook from any descendant to drive variant and text. The spring config (damping 25, stiffness 250) is in customCursorSpringConfig — edit it to retune the smoothing. The cyan-500 fill and mix-blend-difference are in className.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 108,
+ "tags": [
+  "cursor",
+  "spring",
+  "mix-blend",
+  "motion",
+  "ui",
+  "interactive",
+  "agency",
+  "premium",
+  "variant-system",
+  "custom"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

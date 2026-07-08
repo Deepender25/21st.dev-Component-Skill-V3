@@ -1,0 +1,90 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/financial-dashboard",
+ "name": "financial-dashboard",
+ "slug": "financial-dashboard",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__financial-dashboard.tsx",
+ "url": "https://21st.dev/@ravikatiyar/financial-dashboard",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-07-18T08:39:24.159896",
+ "original_prompt": null,
+ "what_it_does": "A React.FC FinancialDashboard with four sections: a search input with ⌘K kbd shortcut hint, a 2/4-column quick actions grid (icon + title + description), a Recent Activity list with per-entry icon, title, time, and signed amount (green/red), and a Financial Services list with optional 'Premium' badge and ChevronRight arrow. All sections stagger in on mount, and quick actions scale to 1.05x with muted background on hover.",
+ "design_language": "shadcn/ui-flavored fintech dashboard with rounded-2xl bordered card, search input with kbd ⌘K shortcut chip, IconWrapper helper for circular icon containers, and sign-aware amount coloring (green-500/10 for positive, red-500/10 for negative). The card uses max-w-2xl for a compact dashboard feel.",
+ "aesthetic": "shadcn financial dashboard, fintech command panel, recent activity list",
+ "components_breakdown": [
+  "FinancialDashboard — React.FC main dashboard with search, quick actions, recent activity, and financial services",
+  "QuickAction — type for {icon, title, description}",
+  "Activity — type for {icon (ReactNode), title, time, amount}",
+  "Service — type for {icon, title, description, isPremium?, hasAction?}",
+  "IconWrapper — helper component rendering a circular icon container with configurable className",
+  "cn — inline utility combining clsx + tailwind-merge"
+ ],
+ "key_features": [
+  "Search input with ⌘K kbd shortcut chip (hidden on mobile)",
+  "2/4-column responsive quick actions grid with hover scale + muted background",
+  "Recent Activity list with per-entry icon (accepts ReactNode or ElementType)",
+  "Sign-aware amount coloring: green for positive, red for negative",
+  "Financial Services list with optional 'Premium' badge and ChevronRight arrow",
+  "Staggered mount with 0.1s staggerChildren across all sections"
+ ],
+ "interactions": [
+  "Mount triggers staggered fade-up of search, quick actions, activity, and services",
+  "Hover a quick action to scale it 1.05x and tint its background muted",
+  "Hover a financial service to scale it 1.02x, tint muted, and add a soft shadow"
+ ],
+ "when_to_use": [
+  "Fintech app home screens with search, quick actions, and activity feed",
+  "Banking dashboards showing transactions and financial services",
+  "shadcn/ui-based admin panels needing a command-palette-style dashboard"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion — the staggered mount is the only motion",
+  "Contexts needing real search functionality — the input has no onChange wired",
+  "Mobile-only layouts where the 4-column quick actions grid is too cramped"
+ ],
+ "accessibility_notes": "The search input has a placeholder but no associated label. Quick actions and services are divs with cursor-pointer but no role or keyboard handler — they're not keyboard-accessible. Amount colors are reinforced with +/- signs for screen-reader clarity.",
+ "customization_guide": "Pass quickActions[{icon, title, description}], recentActivity[{icon, title, time, amount}], and financialServices[{icon, title, description, isPremium?, hasAction?}] via props. To wire the search, add an onChange handler to the input.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion",
+   "lucide-react",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 231,
+ "tags": [
+  "financial-dashboard",
+  "fintech",
+  "shadcn",
+  "framer-motion",
+  "stagger-animation",
+  "search",
+  "quick-actions",
+  "recent-activity",
+  "command-palette",
+  "dashboard",
+  "hover-animation"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

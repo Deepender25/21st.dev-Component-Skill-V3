@@ -1,0 +1,108 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/background-grid-beam",
+ "name": "background-grid-beam",
+ "slug": "background-grid-beam",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__background-grid-beam.tsx",
+ "url": "https://21st.dev/@thanh/components/background-grid-beam",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/background-grid-beam/default/preview.1749003393329.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/background-grid-beam/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 822,
+ "likes": 0,
+ "bookmarks": 1131,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a grid background with an animated SVG beam that travels along the grid lines",
+ "what_it_does": "Exports GridBeam (a wrapper that overlays an animated beam on a bg-grid surface) and Beam (an SVG with a motion.linearGradient that animates its x1/y1/x2/y2 coordinates over 1.8s, repeating infinitely with a 2s delay). The gradient runs from transparent cyan (#18CCFC) through violet (#6344F5) to transparent magenta (#AE48FF), making it look like a beam of light traveling along the SVG's grid-cross path.",
+ "design_language": "Magic-UI inspired grid backdrop with a single animated SVG beam following grid-cross paths. The beam uses a four-stop linear gradient (transparent → cyan → violet → transparent magenta) for a glowing-light-traveling effect. Minimal chrome — just the beam on top of a grid background.",
+ "aesthetic": "Magic-UI style animated grid beam for tech-product backgrounds.",
+ "components_breakdown": [
+  "GridBeam (named export) — wrapper that renders a relative bg-grid surface, mounts the Beam, and accepts children",
+  "Beam (named export) — 156×63 SVG with a grid-cross path stroke and a framer-motion animated linearGradient"
+ ],
+ "key_features": [
+  "SVG path traces a grid-cross pattern (horizontal + vertical strokes)",
+  "motion.linearGradient animates x1/x2/y1/y2 from initial (40/50/160/180%) to animate (0/10/-40/-20%)",
+  "1.8s duration, infinite repeat, 2s repeatDelay for a pause between beams",
+  "Four-stop gradient: transparent cyan → solid cyan → violet → transparent magenta",
+  "Wrapper uses cn() utility from @/lib/utils to merge classes",
+  "Beam positioned absolute top-0 left-0 with ml-24 mt-8 offset"
+ ],
+ "interactions": [
+  "Beam animates automatically on a loop — no user interaction required"
+ ],
+ "when_to_use": [
+  "Tech product hero backgrounds that want a subtle 'data flowing' effect",
+  "Marketing pages for developer tools or infrastructure products",
+  "Anywhere a Magic-UI-style grid background fits the brand",
+  "Sections that need ambient motion without distraction"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion and @/lib/utils installed",
+  "Pages where the bg-grid CSS class isn't defined (you'll need to add it)",
+  "Reduced-motion contexts — the beam animation has no pause",
+  "Mobile contexts with strict GPU budgets"
+ ],
+ "accessibility_notes": "The beam SVG is decorative and should be marked aria-hidden (it currently isn't). The wrapper renders children as semantic content. No focus issues since the beam is pointer-events-none. No reduced-motion fallback exists.",
+ "customization_guide": "Adjust the gradient stops (#18CCFC, #6344F5, #AE48FF) to retheme the beam color. Change the path data to draw along different grid lines. The 1.8s duration, 2s repeatDelay, and linear ease can be tuned in the transition prop. Ensure your project defines the bg-grid CSS class (typically a background-image with grid lines).",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 69,
+ "tags": [
+  "background-effect",
+  "grid",
+  "beam",
+  "svg",
+  "framer-motion",
+  "animation",
+  "magicui",
+  "shadcn",
+  "tailwind",
+  "marketing"
+ ],
+ "similar_components": [
+  "minhxthanh/shader-background",
+  "minhxthahn/animated-background-lines"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#18ccfc",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#6344f5",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ae48ff",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "inline-hex"
+  ],
+  "customization_notes": "Contains inline hex colors (#18ccfc, #6344f5, #ae48ff). Find/replace in source.",
+  "color_count_detected": 3
+ }
+}

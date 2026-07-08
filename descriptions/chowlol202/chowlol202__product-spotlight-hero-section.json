@@ -1,0 +1,93 @@
+{
+ "uid": "chowlol202/components/chowlol202/product-spotlight-hero-section",
+ "name": "product-spotlight-hero-section",
+ "slug": "product-spotlight-hero-section",
+ "author": "chowlol202",
+ "source_path": "components/chowlol202/chowlol202__product-spotlight-hero-section.tsx",
+ "url": "https://21st.dev/@chow-stack/components/product-spotlight-hero-section",
+ "preview_url": "https://cdn.21st.dev/chowlol202/product-spotlight-hero-section/default/preview.1755809722660.png",
+ "video_url": "https://cdn.21st.dev/chowlol202/product-spotlight-hero-section/default/video.1755809722660.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-21T20:55:26.387723",
+ "original_prompt": null,
+ "what_it_does": "Renders a two-column hero where the left column carries marketing copy and a CTA, while the right column hosts an animated product field. Inside the field, 15 background product images float along curved random paths with blur and opacity variation, while a single 'key product' periodically flies in from a random edge, enlarges at the center for 3 seconds (showing price/score/name metadata bubbles), then exits to another edge.",
+ "design_language": "Modern SaaS hero with a playful, data-aware product carousel. Background products are blurred and undersized; the key product is sharp and 1.8x scaled at center. Metadata bubbles use white/95 with subtle borders and backdrop-blur, with a conic-gradient circular score indicator in green.",
+ "aesthetic": "E-commerce-meets-SaaS hero — feels like a product discovery or dropshipping analytics tool showcasing trending items.",
+ "components_breakdown": [
+  "Component — main exported component, manages container sizing, key product rotation, and metadata state",
+  "AnimatedProduct — handles either key-product (curved path → center pause → exit) or background-product (infinite looping drift) animation",
+  "CircularProgress — conic-gradient ring showing a 0–100 score",
+  "MetadataDisplay — memoized floating overlay with price, score, and name bubbles around the centered key product",
+  "getRandomEdgePoint / getRandomInsidePoint / createCurvedPath — geometry helpers for motion paths"
+ ],
+ "key_features": [
+  "Two motion modes: key-product spotlight vs. infinite background drift",
+  "Curved multi-segment motion paths via Framer Motion useAnimation",
+  "Conic-gradient circular progress indicator (no SVG, performant)",
+  "Debounced container resize via ResizeObserver",
+  "Stable background product instances (no mount/unmount churn)",
+  "Memoized metadata display to limit re-renders",
+  "Next.js Image with priority/quality differentiation",
+  "Responsive 2-column grid with order swap on mobile"
+ ],
+ "interactions": [
+  "Background products drift autonomously — no user input",
+  "Key product auto-rotates through the 5-product sample list",
+  "Metadata bubbles animate in (scale + translate) when the key product reaches center"
+ ],
+ "when_to_use": [
+  "E-commerce or product-discovery landing pages",
+  "Analytics tool heroes wanting to show 'trending' products",
+  "Marketing pages for dropshipping or trend-spotting SaaS",
+  "Portfolio pieces showcasing product animation work"
+ ],
+ "when_not_to_use": [
+  "Performance-critical mobile pages (15+ simultaneous animations is heavy)",
+  "Pages requiring strict reduced-motion support",
+  "Heroes where product images are not available or licensed"
+ ],
+ "accessibility_notes": "Images use descriptive alt text. The decorative overlay div has pointer-events-none. There is no aria-live region for the rotating metadata, so screen reader users will not be informed when the displayed product changes. Motion is not gated by prefers-reduced-motion.",
+ "customization_guide": "Replace the sampleProducts array with your own product data (id, name, price, score, image). The first 5 are treated as key products. Adjust key product timing (3s pause, 2.5–3s entrance, etc.) in the animateProduct function. Circular progress color (green) is hardcoded in the conic-gradient string.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 616,
+ "tags": [
+  "hero",
+  "product-spotlight",
+  "framer-motion",
+  "animated-background",
+  "e-commerce",
+  "marketing",
+  "saas",
+  "card-grid",
+  "conic-gradient",
+  "circular-progress"
+ ],
+ "similar_components": [
+  "chowlol202/liquid-metal-hero",
+  "chowlol202/globe-hero",
+  "chowlol202/grain-gradient-hero-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

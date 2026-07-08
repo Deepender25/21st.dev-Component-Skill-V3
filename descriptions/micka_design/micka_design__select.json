@@ -1,0 +1,119 @@
+{
+ "uid": "micka_design/components/micka_design/select",
+ "name": "Select",
+ "slug": "select",
+ "author": "micka_design",
+ "source_path": "components/micka_design/micka_design__select.tsx",
+ "url": "https://21st.dev/@micka_design/components/select",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-07-24T18:06:10.099666",
+ "original_prompt": null,
+ "what_it_does": "A compound select dropdown rendered via React portal with proximity-based hover tracking that animates a highlight pill between options. Trigger is a combobox button supporting bordered and borderless variants, optional leading icon, and an error state. The dropdown opens with a scale-y animation, supports keyboard arrow navigation, Home/End shortcuts, and renders an animated checkmark on the selected item using path-length animation.",
+ "design_language": "Soft-functional pill-based UI with rounded-[20px] containers, neutral tints (neutral-200/40 in light, neutral-800/25 in dark), and a 6B97FF focus ring. Spring physics (fast 0.08s, moderate 0.16s) drive the dropdown entry, hover pill position, and checkmark draw. Variable font weights shift between muted and foreground based on active state.",
+ "aesthetic": "Refined SaaS form control with fluid proximity hover.",
+ "components_breakdown": [
+  "Select — root context provider with controlled/uncontrolled value, open state, and labelMap",
+  "SelectTrigger — combobox button with bordered/borderless variants, leading icon, placeholder, and error slot",
+  "SelectContent — portal-rendered listbox with proximity hover, animated checked/active/focus pills, and Escape-to-close",
+  "SelectItem — option row with optional icon, animated checkmark on selected, aria-selected and tabIndex management",
+  "SelectGroup / SelectLabel / SelectSeparator — grouping primitives for labeled sections",
+  "triggerVariants — cva definition for bordered vs borderless variants",
+  "useProximityHover — inline hook tracking nearest option to cursor"
+ ],
+ "key_features": [
+  "Controlled and uncontrolled value via value/defaultValue/onValueChange",
+  "Hidden input support for native form submission via name prop",
+  "Portal-rendered dropdown positioned relative to trigger rect",
+  "Proximity-based hover pill animates between options",
+  "Animated checked background and checkmark path-length draw",
+  "Keyboard navigation: ArrowDown/Up/Left/Right, Home, End, Enter, Space, Escape",
+  "Outside-click and Escape close handlers",
+  "Bordered and borderless trigger variants via cva"
+ ],
+ "interactions": [
+  "Click trigger opens dropdown",
+  "Mouse move over dropdown animates hover pill to nearest option",
+  "Click option selects and closes dropdown, focus returns to trigger",
+  "Keyboard arrow keys navigate options with roving tabindex",
+  "Escape closes dropdown and returns focus to trigger",
+  "Outside click closes dropdown"
+ ],
+ "when_to_use": [
+  "Form fields requiring a single choice with rich visual feedback",
+  "Settings panels needing grouped, labeled option lists",
+  "Filters where the selected value should be visually confirmed with a checkmark",
+  "Apps wanting a non-native dropdown with custom motion"
+ ],
+ "when_not_to_use": [
+  "Forms requiring native select semantics and browser autofill",
+  "Mobile-only contexts where portal positioning adds complexity",
+  "Apps without Framer Motion or Radix UI available"
+ ],
+ "accessibility_notes": "Uses ARIA combobox role on trigger, listbox on content, and option on items. aria-expanded, aria-haspopup, aria-selected, and aria-invalid are wired. Full keyboard navigation with roving tabindex, Home/End, and Escape is implemented. Focus is returned to trigger on close.",
+ "customization_guide": "Adjust the `springs` and `shape` constants to change motion timing and corner radius. Add new trigger variants in the cva definition (e.g. filled, destructive). The hover pill and checked pill colors use neutral tints — override via the className prop or by modifying the motion.div background classes. The checkmark animation duration can be tuned in the motion.path transition.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "clsx",
+   "tailwind-merge",
+   "class-variance-authority"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 439,
+ "tags": [
+  "select",
+  "dropdown",
+  "combobox",
+  "proximity-hover",
+  "spring-animation",
+  "portal",
+  "compound-component",
+  "minimalist",
+  "saas",
+  "form-control",
+  "keyboard-nav",
+  "dark-mode"
+ ],
+ "similar_components": [],
+ "variants": [
+  {
+   "uid": "micka_design/micka_design__select__borderless",
+   "author": "micka_design",
+   "name": "Select",
+   "slug": "select",
+   "url": "https://21st.dev/@micka_design/components/select/borderless",
+   "downloads": 10,
+   "likes": 0,
+   "bookmarks": 37
+  },
+  {
+   "uid": "micka_design/micka_design__select__grouped",
+   "author": "micka_design",
+   "name": "Select",
+   "slug": "select",
+   "url": "https://21st.dev/@micka_design/components/select/grouped",
+   "downloads": 10,
+   "likes": 0,
+   "bookmarks": 3
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

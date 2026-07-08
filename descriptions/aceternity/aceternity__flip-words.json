@@ -1,0 +1,86 @@
+{
+ "uid": "aceternity/aceternity/flip-words",
+ "name": "FlipWords",
+ "slug": "flip-words",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__flip-words.tsx",
+ "url": "https://21st.dev/@aceternity/components/flip-words",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/flip-words.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/flip-words.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 428,
+ "likes": 12,
+ "bookmarks": 515,
+ "created_at": "2024-12-03T11:54:14.96991",
+ "original_prompt": "A component that flips through a list of words",
+ "what_it_does": "Cycles through a words[] array, displaying each word for `duration` ms (default 3000) before transitioning. The current word splits into letters, each animating from opacity 0 + blur(8px) + y:10 to opacity 1 + blur(0) + y:0 with staggered delays (wordIndex * 0.3 + letterIndex * 0.05). On exit, the whole word blurs and scales up while translating up-right.",
+ "design_language": "Word-cycler with letter-by-letter blur-in — minimal inline-block text in the foreground color, no decoration. The animation is the only motion; reads as 'rotating tagline' for hero headlines.",
+ "aesthetic": "Rotating word cycler, hero tagline.",
+ "components_breakdown": [
+  "FlipWords — main component receiving words[] and duration (default 3000)",
+  "startAnimation — useCallback that advances currentWord to the next in array (wraps to 0)",
+  "useEffect timer — calls startAnimation after duration when not animating",
+  "AnimatePresence onExitComplete — resets isAnimating",
+  "Per-word render — splits currentWord into words then letters, each motion.span with blur+opacity+y stagger"
+ ],
+ "key_features": [
+  "Cycles through words[] with configurable duration (default 3000ms)",
+  "Letter-by-letter blur-in (filter blur 8px → 0, y 10 → 0) with staggered delays",
+  "Per-word stagger (wordIndex * 0.3) + per-letter stagger (letterIndex * 0.05)",
+  "Exit animation: opacity 0, y -40, x 40, blur 8px, scale 2, position absolute",
+  "AnimatePresence onExitComplete resets isAnimating to allow next cycle",
+  "Spring entry (stiffness 100, damping 10)"
+ ],
+ "interactions": [
+  "Purely ambient — cycles automatically based on duration timer",
+  "No user interaction"
+ ],
+ "when_to_use": [
+  "Hero taglines where the rotating word reinforces value props (e.g., 'Build [fast/beautiful/modern] apps')",
+  "Section headers with rotating emphasis words",
+  "CTA sections wanting subtle motion without distracting from CTA"
+ ],
+ "when_not_to_use": [
+  "Long words arrays — the per-letter stagger makes each transition slow",
+  "Sections requiring precise timing (the timer + animation timing is approximate)",
+  "Accessibility-critical text (screen readers may read all words at once)"
+ ],
+ "accessibility_notes": "Words are real motion.span elements with semantic text. Screen readers may read all words in the array since they're rendered briefly. Consider aria-live='off' or only rendering the current word. No prefers-reduced-motion guard.",
+ "customization_guide": "Pass words=['fast', 'beautiful', 'modern'] for the rotation. Adjust duration (default 3000ms) for slower/faster cycling. The per-word (0.3) and per-letter (0.05) stagger delays are tunable in the transition. The exit animation (y -40, x 40, blur 8px, scale 2) can be softened. Override text-foreground via className.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 98,
+ "tags": [
+  "text-animation",
+  "word-cycler",
+  "blur-in",
+  "stagger",
+  "headline",
+  "framer-motion",
+  "marketing",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/typewriter-effect",
+  "aceternity/text-generate-effect",
+  "aceternity/placeholders-and-vanish-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,81 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/multi-state-morph-button",
+ "name": "multi-state-morph-button",
+ "slug": "multi-state-morph-button",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__multi-state-morph-button.tsx",
+ "url": "https://21st.dev/@ruixenui/components/multi-state-morph-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A submit button that morphs through idle, loading, success, and error states with framer-motion AnimatePresence transitions and animated border-radius (rounded square when idle, pill on success/error). On click, it awaits an async onClick, shows a spinning hourglass while pending, then a check or X for 2 seconds before resetting to idle. Each state has a configurable background color.",
+ "design_language": "Smooth morphing CTA with state-tinted backgrounds (blue idle/loading, green success, red error) and animated corner radius. Content crossfades with vertical slide transitions and scale-in for success/error icons.",
+ "aesthetic": "Animated async submit button",
+ "components_breakdown": [
+  "MultiStateMorphButton — default export managing state and invoking async onClick",
+  "ButtonState type — 'idle' | 'loading' | 'success' | 'error'",
+  "Per-state motion.span — content layer for each state with distinct enter/exit animations"
+ ],
+ "key_features": [
+  "Four-state machine with auto-reset to idle after 2 seconds",
+  "Animated border-radius morph (square ↔ pill) tied to state",
+  "Per-state configurable colors via colors prop",
+  "framer-motion AnimatePresence for crossfade content transitions",
+  "Loading state ignores repeat clicks"
+ ],
+ "interactions": [
+  "Click to trigger async onClick (locked while loading)",
+  "Success/error icons scale in and auto-dismiss after 2s",
+  "Border-radius animates between square and pill shapes"
+ ],
+ "when_to_use": [
+  "Async submit buttons (forms, payments, exports)",
+  "Anywhere you want to confirm a successful action inline",
+  "Demo buttons showcasing stateful UI"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion or react-icons in their bundle",
+  "Critical submit flows where the auto-reset could mask a persisted error"
+ ],
+ "accessibility_notes": "The button uses shadcn Button (real <button>) but the state changes are conveyed only visually — there is no aria-live region announcing loading/success/error to screen readers. The loading icon is an emoji hourglass, which screen readers may announce inconsistently.",
+ "customization_guide": "Pass label, async onClick, dimensions (width/height), and per-state colors. The auto-reset timeout (2000ms) is hardcoded; adjust if you want longer persistence. Adding a persistent error state requires removing the setTimeout reset.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "react-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 117,
+ "tags": [
+  "button",
+  "async",
+  "stateful",
+  "framer-motion",
+  "animation",
+  "shadcn",
+  "form",
+  "loading",
+  "success",
+  "error-feedback"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

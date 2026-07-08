@@ -1,0 +1,87 @@
+{
+ "uid": "youcefbnm/components/youcefbnm/flip-card/flip-card",
+ "name": "FlipCard",
+ "slug": "flip-card",
+ "author": "youcefbnm",
+ "source_path": "components/youcefbnm/youcefbnm__flip-card__flip-card.tsx",
+ "url": "https://21st.dev/@YoucefBnm/components/flip-card/flip-card",
+ "preview_url": "https://cdn.21st.dev/user_2sdAd21yCZlZRkVtZyf4K8ogkBh/flip-card/default/preview.1743934829113.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 80,
+ "likes": 0,
+ "bookmarks": 156,
+ "created_at": "2025-04-05T21:24:36.172119",
+ "original_prompt": "An interactive card component that flips on hover with smooth 3D transitions.",
+ "what_it_does": "Renders a 3D flip card that flips on hover: FlipCard owns isFlipped state via context and triggers on mouseenter/mouseleave, FlipCardFront rotates from 0 to -180° (horizontal: rotateY, vertical: rotateX) on flip, and FlipCardBack rotates from 180° to 0° so the back face becomes visible. Uses preserve-3d, perspective 1000px and backface-visibility hidden for a clean 3D flip. Supports horizontal/vertical direction, initialFlipped, disabled state and an onFlip callback.",
+ "design_language": "Clean 3D flip card with preserve-3d, perspective 1000px and a 0.7s cubic-bezier (0.4, 0.2, 0.2, 1) flip transition. The aesthetic is closest to a portfolio card or product card that hides secondary content on the back face.",
+ "aesthetic": "3d hover flip card",
+ "components_breakdown": [
+  "FlipCard — context provider owning isFlipped state, mouseenter/leave handlers, role=button, tabIndex and aria-pressed",
+  "FlipCardFront — absolute-positioned motion.div that rotates 0 to -180° on flip (z-20)",
+  "FlipCardBack — absolute-positioned motion.div that starts at 180° and rotates to 0° on flip (z-10)",
+  "useFlipCardContext — context hook that throws if used outside FlipCard"
+ ],
+ "key_features": [
+  "Horizontal (rotateY) or vertical (rotateX) flip via flipDirection prop",
+  "preserve-3d, perspective 1000px, backface-visibility hidden for clean 3D",
+  "0.7s cubic-bezier (0.4, 0.2, 0.2, 1) flip transition",
+  "initialFlipped, disabled and onFlip callback props",
+  "role='button', tabIndex and aria-pressed for accessibility",
+  "React.memo on all three components for render perf"
+ ],
+ "interactions": [
+  "Hover the card to flip from front to back",
+  "Mouse leave flips back to front",
+  "Keyboard focus (via tabIndex) and aria-pressed expose state to AT",
+  "Disabled state drops pointer events"
+ ],
+ "when_to_use": [
+  "Portfolio case-study cards with hidden detail",
+  "Product cards with front (image) / back (spec) layout",
+  "Team member cards with bio on the back",
+  "Flashcard / quiz UIs"
+ ],
+ "when_not_to_use": [
+  "Touch-only / mobile contexts — hover is the only flip trigger (though tabIndex could enable keyboard flip)",
+  "Cards with very long back content — the flip animation works best with concise copy",
+  "Sections that need the back content always visible"
+ ],
+ "accessibility_notes": "FlipCard uses role='button', tabIndex and aria-pressed, which is good. However the flip only fires on mouseenter/leave — adding a click or Enter/Space keydown handler would make the flip keyboard-accessible. The back content is in the DOM but visually rotated, so screen readers can access it.",
+ "customization_guide": "Pass flipDirection='horizontal'|'vertical', initialFlipped, disabled and onFlip props to FlipCard. Compose FlipCardFront and FlipCardBack children with your own content. The 0.7s transition and 1000px perspective are constants — edit TRANSITION_CONFIG and TRANSFORM_STYLES to retune.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 168,
+ "tags": [
+  "card",
+  "flip-card",
+  "3d",
+  "hover-animation",
+  "motion",
+  "interactive",
+  "ui",
+  "preserve-3d",
+  "accessible",
+  "premium"
+ ],
+ "similar_components": [
+  "youcefbnm/reveal-on-hover"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

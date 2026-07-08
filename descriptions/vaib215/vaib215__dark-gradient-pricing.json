@@ -1,0 +1,88 @@
+{
+ "uid": "vaib215/components/vaib215/dark-gradient-pricing",
+ "name": "DarkGradientPricing",
+ "slug": "dark-gradient-pricing",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__dark-gradient-pricing.tsx",
+ "url": "https://21st.dev/@vaib215/components/dark-gradient-pricing",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A pricing card component with a blur-in entrance animation (filter: blur 2px → 0px over 0.5s with 0.25s delay). Each card has a tier name, large price, 'best for' gradient-clipped subtitle, a list of benefits with check/x icons, and a CTA button. The card uses a gradient background that flips between light (zinc-50/100) and dark (zinc-950/900) modes via Tailwind's `dark:` variants.",
+ "design_language": "Shadcn-influenced with dark-mode-first gradients. Light: `bg-gradient-to-br from-zinc-50/50 to-zinc-100/80`. Dark: `dark:from-zinc-950/50 dark:to-zinc-900/80`. 'Best for' text uses `bg-clip-text text-transparent` over a zinc gradient (200→500 in dark, 700→900 in light). The Pro tier CTA uses variant='default', others use 'ghost'.",
+ "aesthetic": "Modern SaaS pricing card with subtle blur-in reveal and dark gradient treatment.",
+ "components_breakdown": [
+  "PricingCard: main card with tier, price, bestFor, CTA, and benefits list",
+  "Benefit: per-benefit row with check (primary fill) or x (zinc-200/800) icon and text",
+  "motion.div wrapper: applies initial blur → inView blur(0px) animation via framer-motion whileInView"
+ ],
+ "key_features": [
+  "Blur-in entrance animation (filter: blur(2px) → blur(0px))",
+  "Dark gradient background (zinc-950/900 → zinc-50/100 in light)",
+  "Gradient-clipped 'best for' subtitle text",
+  "Benefit list with check/x icons that auto-color via primary vs zinc tokens",
+  "Pro tier gets default button variant; others get ghost",
+  "Triggered via whileInView so it animates when scrolled into view"
+ ],
+ "interactions": [
+  "Scroll into view: card blurs in from 2px to 0px over 0.5s with 0.25s delay",
+  "Hover button: shadcn default hover styles"
+ ],
+ "when_to_use": [
+  "Pricing pages where a subtle reveal animation enhances the experience",
+  "Dark-mode-friendly SaaS marketing sites",
+  "Multi-tier pricing comparison with check/x feature matrices"
+ ],
+ "when_not_to_use": [
+  "Without framer-motion installed",
+  "For single-tier pricing (overkill — use a simpler card)",
+  "Where the blur-in animation would distract from content scanning"
+ ],
+ "accessibility_notes": "Standard shadcn Button and Card primitives. The blur animation may be jarring for users with motion sensitivity — consider gating behind prefers-reduced-motion.",
+ "customization_guide": "Pass tier, price, bestFor, CTA, and benefits array ({ text, checked }). Override background gradient via className on the Card. To change the CTA button variant logic, edit the `variant={tier === 'Pro' ? 'default' : 'ghost'}` ternary.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 87,
+ "tags": [
+  "pricing",
+  "card",
+  "gradient",
+  "dark-mode",
+  "framer-motion",
+  "tailwind",
+  "shadcn",
+  "lucide",
+  "blur-animation",
+  "marketing",
+  "design-system",
+  "reveal"
+ ],
+ "similar_components": [
+  "vaib215/pricing-table",
+  "vaib215/squishy-pricing",
+  "vaib215/adaptive-pricing-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

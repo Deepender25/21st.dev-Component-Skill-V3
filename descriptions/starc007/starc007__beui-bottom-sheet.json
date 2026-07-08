@@ -1,0 +1,91 @@
+{
+ "uid": "starc007/components/starc007/beui-bottom-sheet",
+ "name": "beui-bottom-sheet",
+ "slug": "beui-bottom-sheet",
+ "author": "starc007",
+ "source_path": "components/starc007/starc007__beui-bottom-sheet.tsx",
+ "url": "https://21st.dev/@starc007/components/beui-bottom-sheet",
+ "preview_url": "https://cdn.21st.dev/larsen66/beui-bottom-sheet/default/preview.1782312543498.png",
+ "video_url": "https://cdn.21st.dev/larsen66/beui-bottom-sheet/default/video.1782312543498.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 27,
+ "created_at": "2026-06-24T14:33:40.479993",
+ "original_prompt": "",
+ "what_it_does": "A portal-rendered bottom sheet with multi-point snap (fraction-of-viewport or 'auto'), drag-to-dismiss, drag-to-snap-up/down, and body-scroll lock. The drag handle area starts a controlled drag; fling velocity decides whether to dismiss, snap up, or snap down.",
+ "design_language": "iOS-style sheet: rounded-t-3xl card with border-border, bg-card, shadow-xl, max-w-2xl, mx-auto. Backdrop is bg-background/5 + backdrop-blur-md + saturate-150. Drag handle is a 1.5×10 pill at the top. SPRING_PANEL (420/40) drives the entry/exit.",
+ "aesthetic": "Mobile bottom sheet with snap points and fling.",
+ "components_breakdown": [
+  "BottomSheet — main exported component with portal, backdrop, sheet, drag handle",
+  "useDragControls — motion's dragControls so only the handle starts the drag",
+  "Body scroll lock — fixed-position lock preserving scroll position"
+ ],
+ "key_features": [
+  "Multi-snap points: fractions of viewport (0-1) or 'auto'",
+  "Drag handle initiates drag; fling velocity decides snap direction",
+  "Dismiss on strong downward fling or large offset",
+  "Body scroll lock with scroll position preservation",
+  "Optional title and description in the handle area",
+  "Reduced-motion falls back to opacity-only entry/exit",
+  "aria-modal=true, role=dialog, aria-label=title"
+ ],
+ "interactions": [
+  "Drag handle down to dismiss or snap-down",
+  "Drag handle up to snap-up",
+  "Fling up/down triggers snap direction",
+  "Click backdrop closes"
+ ],
+ "when_to_use": [
+  "Mobile-first product surfaces needing sheets",
+  "Filter/sort panels in commerce apps",
+  "Quick-action menus on touch devices",
+  "Anywhere iOS-style sheets are expected"
+ ],
+ "when_not_to_use": [
+  "Centered modals (use be-ui-morphing-modal)",
+  "Side drawers (use be-ui-drawer)",
+  "Desktop-only contexts where a sheet feels odd"
+ ],
+ "accessibility_notes": "Sheet has role=dialog, aria-modal=true, aria-label=title. Backdrop is clickable to close. No focus trap is implemented — consumers should add one. Drag interaction is pointer-only; keyboard users can only close via backdrop click (no Escape handler).",
+ "customization_guide": "Drive via open + onOpenChange. Configure snapPoints (e.g. [0.5, 0.92]) and defaultSnap index. Set title/description for the handle header. Override styles via className. The dismissThreshold (120px) is tunable.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 272,
+ "tags": [
+  "bottom-sheet",
+  "mobile",
+  "snap-points",
+  "drag",
+  "framer-motion",
+  "tailwind",
+  "saas",
+  "reduced-motion",
+  "ios-like",
+  "portal",
+  "design-system"
+ ],
+ "similar_components": [
+  "starc007/be-ui-drawer",
+  "starc007/be-ui-morphing-modal"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

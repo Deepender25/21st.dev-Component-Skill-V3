@@ -1,0 +1,97 @@
+{
+ "uid": "muhammad-binsalman/components/muhammad-binsalman/glowing-ai-chat-assistant",
+ "name": "glowing-ai-chat-assistant",
+ "slug": "glowing-ai-chat-assistant",
+ "author": "muhammad-binsalman",
+ "source_path": "components/muhammad-binsalman/muhammad-binsalman__glowing-ai-chat-assistant.tsx",
+ "url": "https://21st.dev/@muhammad-binsalman/components/glowing-ai-chat-assistant",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders a fixed bottom-right floating AI assistant with a glowing 3D-style launcher button (purple gradient + triple box-shadow glow + animate-ping halo) that opens a glassmorphic chat panel. The panel has a header (status dot, AI Assistant label, GPT-4 and Pro badges, close button), a textarea input with character counter (max 2000), and a toolbar with attachment/link/code/mic icons plus a Send button. Click-outside closes the panel; Enter sends, Shift+Enter newlines.",
+ "design_language": "Glowing glassmorphic AI chat — launcher button uses indigo→purple gradient with 3-layer box-shadow glow (20px/40px/60px) and an animate-ping halo. The panel uses backdrop-blur-3xl, gradient zinc-800/80 → zinc-900/90 bg, hairline border, and popIn entrance (0.3s cubic-bezier bouncy). Toolbar icons are muted zinc with hover bg.",
+ "aesthetic": "Premium floating AI assistant widget for SaaS products.",
+ "components_breakdown": [
+  "FloatingAiAssistant — root owning isChatOpen, message, charCount state and click-outside handler",
+  "Launcher button — 64px round gradient button with triple glow box-shadow + animate-ping halo + Bot/X icon swap + rotate-90 when open",
+  "Chat panel — popIn-animated glass container with header, textarea, toolbar",
+  "Header — green pulse status dot, AI Assistant label, GPT-4 + Pro badges, close X button",
+  "Textarea — 4-row input with char counter (max 2000), Enter-to-send, Shift+Enter newline",
+  "Toolbar — Paperclip, Link, Code, Mic icons + Send button",
+  "Click-outside handler — useEffect with mousedown listener closing the panel"
+ ],
+ "key_features": [
+  "Glowing 3D-style launcher with triple box-shadow glow (20px/40px/60px) + animate-ping halo",
+  "Launcher rotates 90deg and swaps Bot→X icon when open",
+  "Glassmorphic panel with backdrop-blur-3xl and popIn entrance (cubic-bezier bouncy)",
+  "Character counter with 2000-char max",
+  "Enter to send, Shift+Enter for newline",
+  "Click-outside closes the panel (mousedown listener)",
+  "Toolbar with Paperclip/Link/Code/Mic icons",
+  "GPT-4 and Pro badges in header",
+  "Green pulse status dot indicating online"
+ ],
+ "interactions": [
+  "Click launcher: opens/closes panel with popIn animation and rotates launcher 90deg",
+  "Type: updates message and char count (max 2000)",
+  "Enter: sends message (logs to console, clears input)",
+  "Shift+Enter: inserts newline",
+  "Click X or outside: closes panel",
+  "Hover toolbar icons: bg brightens",
+  "Send disabled when message is empty"
+ ],
+ "when_to_use": [
+  "SaaS products wanting a floating AI assistant",
+  "Documentation sites with conversational help",
+  "Marketing pages offering AI-powered support",
+  "Productivity apps with AI features"
+ ],
+ "when_not_to_use": [
+  "Production chat (send handler only console.logs, no real backend)",
+  "Mobile-only designs (the panel is desktop-oriented)",
+  "Apps without an AI feature"
+ ],
+ "accessibility_notes": "Launcher and close button are real <button>s; textarea is a real <textarea> with placeholder. The launcher lacks aria-label and aria-expanded. No focus trap when the panel is open — Tab could escape to background content.",
+ "customization_guide": "Replace the console.log in handleSend with a real API call. Tune the gradient (rgba(99,102,241) → rgba(168,85,247)) and box-shadow glow values in the inline style. The maxChars (2000) and panel max-width (500px) are editable.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 272,
+ "tags": [
+  "chat-widget",
+  "ai-assistant",
+  "floating",
+  "glassmorphism",
+  "glow",
+  "saas",
+  "textarea",
+  "toolbar",
+  "purple",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "moumensoliman/floating-chat-widget-shadcnui",
+  "moumensoliman/expanding-search-dock-shadcnui"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

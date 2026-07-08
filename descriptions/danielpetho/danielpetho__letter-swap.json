@@ -1,0 +1,85 @@
+{
+ "uid": "danielpetho/components/danielpetho/letter-swap",
+ "name": "LetterSwapForward",
+ "slug": "letter-swap",
+ "author": "danielpetho",
+ "source_path": "components/danielpetho/danielpetho__letter-swap.tsx",
+ "url": "https://21st.dev/@danielpetho/components/letter-swap",
+ "preview_url": "https://cdn.21st.dev/user_danielpetho/letter-swap/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-29T14:50:23.925651",
+ "original_prompt": null,
+ "what_it_does": "Exposes two hover-driven text components. LetterSwapForward plays a one-shot staggered letter swap on hover: each letter slides out (up or down based on reverse) while a secondary copy slides in from the opposite side, then resets. LetterSwapPingPong plays the swap on hoverStart and reverses it on hoverEnd, so the original text returns when the cursor leaves.",
+ "design_language": "Each letter is wrapped in an overflow-hidden span so the slide-in secondary copy is clipped until it enters. Spring physics (default duration 0.7) plus a stagger (default 0.03s from first) give the swap a wave-like rhythm. sr-only span preserves the label for screen readers.",
+ "aesthetic": "Editorial hover micro-interaction for nav items, buttons, and link lists.",
+ "components_breakdown": [
+  "LetterSwapForward — one-shot staggered letter swap on mouseEnter, resets after completion",
+  "LetterSwapPingPong — hover-driven swap that reverses on hoverEnd (debounced)"
+ ],
+ "key_features": [
+  "Per-letter primary and secondary copies for the swap effect",
+  "Configurable reverse direction, transition, staggerDuration, and staggerFrom",
+  "LetterSwapForward blocks re-trigger until the current animation completes",
+  "LetterSwapPingPong debounces hover events (100ms) with leading+trailing",
+  "sr-only span preserves the label for screen readers"
+ ],
+ "interactions": [
+  "LetterSwapForward: hover triggers a one-shot swap and reset",
+  "LetterSwapPingPong: hover triggers the swap, hoverEnd reverses it",
+  "Optional onClick handler"
+ ],
+ "when_to_use": [
+  "Nav links that need a tactile hover micro-interaction",
+  "Button labels that should feel playful on hover",
+  "Anywhere a staggered letter swap adds character without distracting"
+ ],
+ "when_not_to_use": [
+  "Touch-first interfaces (no hover state)",
+  "Accessibility-critical reading content where the swap motion would distract",
+  "Server components (declares \"use client\")"
+ ],
+ "accessibility_notes": "Includes an sr-only span with the label and marks the secondary copy aria-hidden; the primary copy remains visible at rest. The swap motion has no reduced-motion guard.",
+ "customization_guide": "Pass label, reverse, transition, staggerDuration, and staggerFrom to control behavior. Apply className for sizing/color; the component manages its own overflow-hidden clipping.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lodash"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 217,
+ "tags": [
+  "text-animation",
+  "hover-animation",
+  "letter-swap",
+  "framer-motion",
+  "spring-physics",
+  "staggered-animation",
+  "micro-interaction",
+  "nav",
+  "use-animate",
+  "lodash"
+ ],
+ "similar_components": [
+  "danielpetho/random-letter-swap",
+  "danielpetho/variable-font-hover-by-letter",
+  "danielpetho/scramble-hover"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

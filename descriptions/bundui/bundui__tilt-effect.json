@@ -1,0 +1,87 @@
+{
+ "uid": "bundui/components/bundui/tilt-effect",
+ "name": "tilt-effect",
+ "slug": "tilt-effect",
+ "author": "bundui",
+ "source_path": "components/bundui/bundui__tilt-effect.tsx",
+ "url": "https://21st.dev/@bundui/components/tilt-effect",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A 3D tilt wrapper that rotates its child on the X and Y axes based on the cursor's position relative to the element's center. The rotation amount is configurable via tiltFactor, the perspective via the perspective prop, and motion is spring-smoothed for a natural follow. On mouse leave, the rotation springs back to neutral.",
+ "design_language": "Pure interaction utility with no visual styling — it's a transparent motion.div that delegates all appearance to its children. The 3D perspective and preserve-3d transform-style give the child real depth, and the spring config (damping 30, stiffness 400, mass 0.5) feels snappy yet smooth.",
+ "aesthetic": "Tactile 3D tilt-on-hover wrapper",
+ "components_breakdown": [
+  "TiltEffect (named export): outer motion.div with perspective and preserve-3d, plus inner motion.div with rotateX/rotateY",
+  "useMotionValue x/y: track cursor offset from element center",
+  "useSpring xSpring/ySpring: smooth the rotation with the springConfig",
+  "useTransform rotateX/rotateY: map the spring values to ±tiltFactor degrees based on element dimensions",
+  "useEffect: measures the element size on mount and on window resize"
+ ],
+ "key_features": [
+  "Configurable tiltFactor (default 12 degrees) for rotation intensity",
+  "Configurable perspective (default 1000px) for depth perception",
+  "Spring-smoothed rotation (damping 30, stiffness 400, mass 0.5)",
+  "Element size measured on mount and on resize for accurate centering",
+  "Resets to neutral on mouse leave",
+  "preserve-3d transform-style enables nested 3D children"
+ ],
+ "interactions": [
+  "Mouse move inside element: rotates toward the cursor in 3D",
+  "Mouse leave: springs back to flat (0, 0)",
+  "No touch handler — desktop mouse only"
+ ],
+ "when_to_use": [
+  "Product cards or image thumbnails that should feel tactile",
+  "Hero sections with a single focal element that benefits from depth",
+  "Portfolio pieces where the tilt adds a premium micro-interaction"
+ ],
+ "when_not_to_use": [
+  "Mobile-first apps (no touch handler)",
+  "Pages with many tilt-enabled cards (each measures and listens)",
+  "Apps that need prefers-reduced-motion (no guard implemented)"
+ ],
+ "accessibility_notes": "The tilt is purely decorative and based on mouse position, so keyboard and touch users get a static element. Consider disabling the tilt entirely when prefers-reduced-motion is set, since the 3D rotation could be uncomfortable.",
+ "customization_guide": "Pass any child, plus optional tiltFactor, perspective, and transitionDuration. The spring config is hard-coded in springConfig — edit it for a softer or stiffer feel. To add a glare or shadow effect, nest another motion element inside the child.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 95,
+ "tags": [
+  "tilt",
+  "3d",
+  "hover",
+  "motion",
+  "spring",
+  "interactive",
+  "wrapper",
+  "perspective",
+  "rotate",
+  "micro-interaction"
+ ],
+ "similar_components": [
+  "magicui/tilt-card",
+  "shadcn/tilt"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

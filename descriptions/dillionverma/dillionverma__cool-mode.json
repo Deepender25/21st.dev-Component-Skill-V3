@@ -1,0 +1,87 @@
+{
+ "uid": "dillionverma/components/dillionverma/cool-mode",
+ "name": "CoolMode",
+ "slug": "cool-mode",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__cool-mode.tsx",
+ "url": "https://21st.dev/@dillionverma/components/cool-mode",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Wraps any single child element and attaches particle-burst behavior to it: on mousedown/touchstart, colorful circle SVGs (or custom image particles) emit from the cursor and shoot upward with horizontal drift and rotation until they fall off-screen. Particles are managed in a global singleton container (`_coolMode_effect` div appended to document.body), with a 45-particle limit and 30ms generation delay. Cleanup is per-instance with auto-removal of the container when the last instance unmounts.",
+ "design_language": "MagicUI cool-mode particle burst — small colorful HSL circles (or custom images) that erupt from the cursor on press, with horizontal drift, upward velocity, gravity, and spin. Pure decorative delight.",
+ "aesthetic": "magicui particle-burst playful",
+ "components_breakdown": [
+  "CoolMode — React wrapper that clones its child with a ref and applies the particle effect via useEffect",
+  "applyParticleEffect — imperative function that creates a global particle container, attaches mouse/touch listeners, and runs the requestAnimationFrame loop",
+  "BaseParticle / CoolParticle / CoolParticleOptions — exported type interfaces"
+ ],
+ "key_features": [
+  "Per-cursor particle emission on mouse/touch down",
+  "Random HSL circle SVGs or custom image particles",
+  "Per-particle horizontal drift, upward velocity, gravity, and spin",
+  "45-particle limit with 30ms generation delay",
+  "Global singleton container shared across all CoolMode instances",
+  "Auto-cleanup of container when last instance unmounts",
+  "Touch and mouse support via feature detection",
+  "Configurable particle, size, particleCount, speedHorz, speedUp"
+ ],
+ "interactions": [
+  "Mouse/touch down on the wrapped element — starts emitting particles",
+  "Mouse/touch move — updates the emission origin",
+  "Mouse/touch up or leave — stops emitting, existing particles fall and are removed"
+ ],
+ "when_to_use": [
+  "Playful CTAs on creative agency sites",
+  "Celebration moments (sign-up success, achievement unlocked)",
+  "Children's apps or game-like UIs",
+  "Anywhere a burst of particles adds delight on interaction"
+ ],
+ "when_not_to_use": [
+  "Enterprise/B2B contexts — particle bursts undermine seriousness",
+  "Performance-sensitive pages — many particles with rAF can be costly",
+  "Apps requiring prefers-reduced-motion support (no fallback)"
+ ],
+ "accessibility_notes": "Particles are purely decorative in a `pointer-events:none` container at max z-index — safe for AT. The wrapped child retains its original semantics. The particle burst has no reduced-motion fallback.",
+ "customization_guide": "Wrap a single child element with `<CoolMode options={...}>`. Options include `particle` ('circle' for default SVG, or an image URL string), `size`, `particleCount`, `speedHorz`, and `speedUp`. The wrapped child must accept a `ref` (uses React.cloneElement). The 45-particle limit and 30ms delay are hardcoded.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 238,
+ "tags": [
+  "particles",
+  "burst",
+  "magicui",
+  "interactive",
+  "playful",
+  "celebration",
+  "request-animation-frame",
+  "mouse",
+  "touch",
+  "decorative"
+ ],
+ "similar_components": [
+  "dillionverma/confetti",
+  "dillionverma/particles",
+  "dillionverma/scratch-to-reveal"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,89 @@
+{
+ "uid": "aceternity/aceternity/3d-pin",
+ "name": "PinContainer",
+ "slug": "3d-pin",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__3d-pin.tsx",
+ "url": "https://21st.dev/@aceternity/components/3d-pin",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/3d-pin/default/preview.png?v=1",
+ "video_url": "",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 282,
+ "likes": 14,
+ "bookmarks": 573,
+ "created_at": "2025-02-15T10:34:48.193635",
+ "original_prompt": "A gradient pin that animates on hover, perfect for product links.",
+ "what_it_does": "A 3D tilt pin card that rotates 40° on X and scales to 0.8 on mouse enter, with three expanding sky-500 pulse rings (delayed 0/2/4s) animating in the rotated perspective plane. A cyan vertical 'pin' with a glowing dot drops below the card, and a title pill appears at the top on hover.",
+ "design_language": "3D pushpin card in the Aceternity dark style — black bg-black border-white/[0.1] card mounted on a rotateX(70deg) perspective plane with three sky-500/[0.08] pulse rings expanding outward. A cyan-300/cyan-600 vertical 'pin' with glow dot sits below. The card scales 0.8 + rotateX 40° on hover for a 'pushing into the board' effect.",
+ "aesthetic": "3D pushpin card, interactive showcase.",
+ "components_breakdown": [
+  "PinContainer — main component receiving children, title, href, className, containerClassName",
+  "Card transform div — perspective 1000px, rotateX(70deg) translateZ(0), with onMouseEnter/Leave updating transform state",
+  "Inner card — bg-black border-white/[0.1] rounded-2xl shadow-[0_8px_16px_rgb(0_0_0/0.4)]",
+  "PinPerspective — pulse rings (3 motion.divs with sky-500/[0.08] expanding, 6s duration, delays 0/2/4s) + cyan vertical pin + glow dots",
+  "Title pill — appears at top on hover via group-hover/pin:opacity-100"
+ ],
+ "key_features": [
+  "3D tilt on hover: translate(-50%,-50%) rotateX(40deg) scale(0.8)",
+  "Perspective plane: rotateX(70deg) translateZ(0deg) for the pulse rings",
+  "3 expanding pulse rings (sky-500/[0.08], 11.25rem, 6s duration, delays 0/2/4s, opacity [0,1,0.5,0])",
+  "Cyan vertical pin (from-transparent to-cyan-500) extending on hover (h-20 → h-40)",
+  "Glow dots (cyan-300 blur-[3px] + cyan-600 blur-[3px])",
+  "Title pill at top with emerald-400 gradient underline"
+ ],
+ "interactions": [
+  "Mouse enter tilts the card (rotateX 40°, scale 0.8) and reveals the pulse rings + pin + title pill",
+  "Mouse leave resets the card to rotateX 0°, scale 1",
+  "Pulse rings animate continuously while hovered"
+ ],
+ "when_to_use": [
+  "Showcase cards wanting a 3D pushpin aesthetic",
+  "Hero feature tiles where the depth reinforces 'pinned' content",
+  "Anywhere a 3D tilt + pulse rings adds visual interest"
+ ],
+ "when_not_to_use": [
+  "Touch-only interfaces — hover doesn't translate",
+  "Lists with many pin cards (3D + pulse animations per card is GPU-heavy)",
+  "Sections requiring reduced-motion (no guard)"
+ ],
+ "accessibility_notes": "The PinContainer is a next/link with href — keyboard focus works. The 3D tilt and pulse rings are decorative (pointer-events-none on PinPerspective). The title pill is real <a> with text. No aria-label beyond the title text. No prefers-reduced-motion guard.",
+ "customization_guide": "Pass children (card content), title (pill text), href (link target). The 40° rotateX and 0.8 scale on hover are tunable in the transform state. The pulse ring color (sky-500/[0.08]), size (11.25rem), duration (6s), and delays (0/2/4s) are adjustable. The pin gradient (from-transparent to-cyan-500) and glow dots (cyan-300, cyan-600) can be re-themed.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 166,
+ "tags": [
+  "card",
+  "3d-card",
+  "pin",
+  "tilt",
+  "pulse-rings",
+  "perspective",
+  "framer-motion",
+  "next",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/3d-card-effect",
+  "aceternity/container-scroll-animation",
+  "aceternity/glare-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

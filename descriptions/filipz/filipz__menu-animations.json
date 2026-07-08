@@ -1,0 +1,88 @@
+{
+ "uid": "filipz/components/filipz/menu-animations",
+ "name": "menu-animations",
+ "slug": "menu-animations",
+ "author": "filipz",
+ "source_path": "components/filipz/filipz__menu-animations.tsx",
+ "url": "https://21st.dev/@filipz/components/menu-animations",
+ "preview_url": "https://cdn.21st.dev/larsen66/menu-animations/default/preview.1754020539506.png",
+ "video_url": "https://cdn.21st.dev/larsen66/menu-animations/default/video.1754020539506.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 30,
+ "likes": 0,
+ "bookmarks": 99,
+ "created_at": "2025-08-01T13:15:39.506789",
+ "original_prompt": "Here is Menu Animations",
+ "what_it_does": "Renders the MenuAnimation card, a click-to-toggle showcase of nine GSAP-driven menu button micro-animations (dots-grid, text-morph, plus-morph, circle-pulse, cube-spin, stacked-circles, rotating-circles, isometric-cube, expanding-circles). Each card mounts an animation renderer plus its own init/activate/deactivate config, registers GSAP's CustomEase plugin once globally, and runs the activate timeline on click and the deactivate timeline on the next click. Four plus-shaped corner icons fade in on hover.",
+ "design_language": "Monochrome HUD console: every animation uses the foreground token for fills and borders on a black/50 panel with foreground/10 hairlines that brighten on hover. Geometric primitives (dots, plus signs, circles, isometric cubes) evoke interface buttons for a sci-fi OS. A custom 'circleEase' cubic-bezier (0.68, -0.55, 0.265, 1.55) gives the motions a slightly elastic overshoot.",
+ "aesthetic": "sci-fi interface button gallery, click-to-toggle micro-animation showcase",
+ "components_breakdown": [
+  "Corner: decorative SVG plus icon positioned at each card corner, revealed on hover",
+  "animationRenderers: map of nine React FCs that draw each animation's static markup (dots, text, cube faces, circles)",
+  "animationConfigs: map of nine {init, activate, deactivate} GSAP tween/timeline recipes",
+  "MenuAnimation: card that manages isActive state and runs the matching config's activate or deactivate timeline on click"
+ ],
+ "key_features": [
+  "Nine distinct click-toggle menu animations sharing one card shell",
+  "GSAP with a registered CustomEase curve for elastic motion",
+  "init/activate/deactivate lifecycle per animation for clean state transitions",
+  "3D cube-spin and isometric-cube animations using transformStyle: preserve-3d",
+  "Staggered particle bursts in the circle-pulse animation",
+  "Global GSAP initialization guard prevents duplicate plugin registration"
+ ],
+ "interactions": [
+  "Click the animation area: runs the activate timeline and flips isActive",
+  "Click again: runs the deactivate timeline to return to the resting state",
+  "Hover the card: corner decorations fade in with sequential delays and the border brightens"
+ ],
+ "when_to_use": [
+  "Showcase of menu-button micro-interactions for a design system site",
+  "Reference library for GSAP-driven UI motion patterns",
+  "Portfolio piece demonstrating interactive animation choreography",
+  "Inspiration grid for hamburger / menu icon morph designs"
+ ],
+ "when_not_to_use": [
+  "Projects that do not bundle GSAP and the CustomEase plugin",
+  "Pages requiring keyboard-only activation (the toggle is click-only, no key handler)",
+  "Accessibility-critical contexts where the animated icon must convey state to screen readers"
+ ],
+ "accessibility_notes": "The animation area is a div with an onClick handler and no role, tabIndex, or keyboard handler, so it is not keyboard accessible and does not announce its toggled state. The card title is the only semantic text. No prefers-reduced-motion guard is provided.",
+ "customization_guide": "Add a new entry to animationRenderers (the static markup) and a matching entry in animationConfigs (the GSAP init/activate/deactivate tweens) to introduce a new animation. The 'circleEase' bezier can be edited in initializeGsap, or replaced with stock GSAP eases per tween. All colors come from the foreground token, so retheme by setting --foreground on a parent.",
+ "dependencies": {
+  "runtime": [
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 353,
+ "tags": [
+  "gsap",
+  "menu",
+  "button",
+  "micro-interaction",
+  "toggle",
+  "animation",
+  "monochrome",
+  "sci-fi",
+  "hud",
+  "gallery"
+ ],
+ "similar_components": [
+  "filipz/circle-animations-collection",
+  "filipz/circle-animations-collection-3",
+  "filipz/set-of-animations-4"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

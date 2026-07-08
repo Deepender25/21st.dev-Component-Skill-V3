@@ -1,0 +1,87 @@
+{
+ "uid": "originui/components/originui/use-image-upload",
+ "name": "use-image-upload",
+ "slug": "use-image-upload",
+ "author": "originui",
+ "source_path": "components/originui/originui__use-image-upload.tsx",
+ "url": "https://21st.dev/@originui/components/use-image-upload",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 1925,
+ "likes": 25,
+ "bookmarks": 11,
+ "created_at": "2025-01-21T18:04:25.565486",
+ "original_prompt": "use image upload",
+ "what_it_does": "A React hook that manages client-side image-upload preview state. It exposes a `fileInputRef` to attach to a hidden file input, a `handleThumbnailClick` to programmatically open the picker, a `handleFileChange` that converts the chosen File to an object URL and calls an optional `onUpload` callback, and a `handleRemove` that revokes the object URL and clears state. The hook also revokes the object URL on unmount to avoid memory leaks.",
+ "design_language": "Pure logic hook — no visual styling. The hook returns plain state (previewUrl string | null, fileName string | null) plus refs and handlers, leaving all presentation to the consumer.",
+ "aesthetic": "Headless utility hook for image-upload UIs.",
+ "components_breakdown": [
+  "useImageUpload({ onUpload }): main hook — manages previewUrl, fileName, fileInputRef and exposes click/change/remove handlers",
+  "handleThumbnailClick: programmatically triggers the hidden file input click",
+  "handleFileChange: reads the chosen File, creates an object URL, sets preview state, calls onUpload",
+  "handleRemove: revokes the object URL, clears state, resets the file input value",
+  "useEffect cleanup: revokes the object URL on unmount to prevent memory leaks"
+ ],
+ "key_features": [
+  "Creates and revokes object URLs for client-side image previews without server round-trips",
+  "Stores both the preview URL and the original file name",
+  "Optional `onUpload(url)` callback fires whenever a new file is picked",
+  "Cleanup on unmount prevents blob-URL memory leaks",
+  "Headless — pair with any visual presentation (avatar, dropzone, thumbnail)"
+ ],
+ "interactions": [
+  "Programmatic: call `handleThumbnailClick()` to open the OS file picker",
+  "Programmatic: call `handleRemove()` to clear the selection and revoke the URL",
+  "Event-driven: wire `handleFileChange` to a hidden `<input type=\"file\">`'s onChange",
+  "Lifecycle: object URL is revoked when the component unmounts"
+ ],
+ "when_to_use": [
+  "Avatar uploaders that show a live preview before submission",
+  "Image-picker forms where the user should see the chosen image immediately",
+  "Drag-and-drop or click-to-upload UIs that need a backing file-input mechanism"
+ ],
+ "when_not_to_use": [
+  "Server-side image processing where you need the raw bytes streamed",
+  "Multi-file uploads (the hook only tracks a single file)",
+  "Forms where the preview should persist across navigation (object URLs are session-scoped)"
+ ],
+ "accessibility_notes": "The hook is headless; accessibility depends on the consumer's UI. Ensure the trigger element is keyboard-focusable and labelled, and that the hidden file input can be reached via keyboard (e.g. by attaching `ref` to a real `<input type=\"file\">` and triggering via button click).",
+ "customization_guide": "Pass an `onUpload(url: string)` callback to react to new selections. The returned `fileInputRef` should be attached to a hidden `<input type=\"file\" accept=\"image/*\">`. Use `previewUrl` for an `<img src>` and `fileName` for an accessible label. Call `handleRemove` from your UI's clear button.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 59,
+ "tags": [
+  "hook",
+  "image-upload",
+  "file-input",
+  "object-url",
+  "preview",
+  "headless",
+  "react",
+  "utility",
+  "form",
+  "avatar"
+ ],
+ "similar_components": [
+  "originui/use-character-limit",
+  "originui/use-pagination",
+  "originui/use-slider-with-input",
+  "originui/avatar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

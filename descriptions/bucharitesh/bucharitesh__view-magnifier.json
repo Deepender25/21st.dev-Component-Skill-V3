@@ -1,0 +1,90 @@
+{
+ "uid": "bucharitesh/components/bucharitesh/view-magnifier",
+ "name": "view-magnifier",
+ "slug": "view-magnifier",
+ "author": "bucharitesh",
+ "source_path": "components/bucharitesh/bucharitesh__view-magnifier.tsx",
+ "url": "https://21st.dev/@bucharitesh/components/view-magnifier",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Wraps any content in a draggable zoom container that scales up to a configurable maxScale using framer-motion's spring physics. A vertical handle on the right side acts as a slider — drag it up or down to zoom — and releasing snaps back to 1x with a spring animation. A blurred backdrop overlay fades in as zoom increases to isolate the magnified content.",
+ "design_language": "macOS-Launchpad-meets-Figma zoom panel — full-screen backdrop blur, rounded corners, layered shadows, and a slim grab-handle on the right edge. The aesthetic is glassy and tool-like rather than playful.",
+ "aesthetic": "Tool-grade magnifier panel with spring zoom and backdrop blur",
+ "components_breakdown": [
+  "Component (default export): zoom container with pointer-event handlers, motion values for scale and opacity, and a backdrop overlay",
+  "Backdrop motion.div: full-screen backdrop-blur layer whose opacity tracks the scale",
+  "Content motion.div: scaled container that holds children, with translateX centering and a layered drop shadow",
+  "Slider motion.button: role='slider' handle on the right edge, driven by horizontal pointer drag",
+  "handleZoomAnimation: snaps scale back to 1 with a spring on pointer up"
+ ],
+ "key_features": [
+  "Spring-based zoom via framer-motion animate() with stiffness 400 / damping 30",
+  "Pointer capture for smooth drag even outside the handle bounds",
+  "Backdrop blur and shadow that intensify with zoom level",
+  "Live zoom percentage in aria-label and aria-valuenow",
+  "Callbacks onScaleChange and onMaxScaleReached for parent coordination",
+  "Desktop-only handle (hidden on small screens via md:block)"
+ ],
+ "interactions": [
+  "Drag handle horizontally: zoom in/out proportionally to delta X",
+  "Release handle: spring-animated snap back to 100%",
+  "Hover handle: subtle background color change",
+  "Focus handle: visible focus ring with ring-offset"
+ ],
+ "when_to_use": [
+  "Image galleries or product viewers where users inspect fine detail",
+  "Dashboard widgets that benefit from temporary focus-and-zoom",
+  "Reading experiences for magnifying small text or charts"
+ ],
+ "when_not_to_use": [
+  "Mobile-first layouts (the handle is hidden on small screens)",
+  "Pages with many simultaneous zoomables — backdrop blur is expensive",
+  "Apps that need pinch-to-zoom semantics instead of drag-handle"
+ ],
+ "accessibility_notes": "The handle is a button with role='slider', aria-valuemin/max/now, and an aria-label announcing the current zoom level. The scaled content is labeled with role='img' and a live zoom description. Keyboard adjustment of the slider is not implemented — only pointer drag works.",
+ "customization_guide": "Set maxScale (default 1.8) to control the upper zoom bound, and wire onScaleChange / onMaxScaleReached to coordinate with parent UI like a zoom badge. The spring stiffness and damping are hard-coded in handleZoomAnimation and would need editing for a snappier or softer feel. Tailwind classes on the handle and backdrop are easily restyled.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 172,
+ "tags": [
+  "zoom",
+  "magnifier",
+  "drag",
+  "slider",
+  "framer-motion",
+  "spring",
+  "glassmorphism",
+  "backdrop-blur",
+  "pointer",
+  "accessibility",
+  "interactive",
+  "image-viewer"
+ ],
+ "similar_components": [
+  "shadcn/image-zoom",
+  "react-zoom-pan-pinch"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,86 @@
+{
+ "uid": "chetanverma16/components/chetanverma16/avatar-group",
+ "name": "avatar-group",
+ "slug": "avatar-group",
+ "author": "chetanverma16",
+ "source_path": "components/chetanverma16/chetanverma16__avatar-group.tsx",
+ "url": "https://21st.dev/@chetanverma16/components/avatar-group",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an overlapping avatar group (maxVisible defaults to 5) using Next.js Image, with each avatar slightly negative-margin-stacked and z-indexed. Hovering an avatar pops a spring-animated tooltip card above it showing the person's name and designation, and the hovered avatar scales up to 1.05. Any overflow beyond maxVisible shows a '+N' counter circle.",
+ "design_language": "Standard overlapping avatar pile with 2px background-color borders, rounded-full images, and a muted '+N' overflow indicator. The hover tooltip is a clean white card with bold name and muted designation, springing in from below.",
+ "aesthetic": "Overlapping avatar group with spring tooltip on hover",
+ "components_breakdown": [
+  "AvatarGroup (default export): top-level flex container managing hoveredIndex state, slicing items to maxVisible and rendering the overflow counter",
+  "Avatar (internal): individual avatar with AnimatePresence tooltip, motion.div scale-on-hover, and Next.js Image",
+  "Overflow counter (motion.div): muted circle showing +N for items beyond maxVisible"
+ ],
+ "key_features": [
+  "Overlapping avatars with -0.5rem left margin and z-index stacking",
+  "Spring-animated hover tooltip (stiffness 200, damping 20) with name + designation",
+  "Hover scale 1.05 with spring physics (stiffness 200, damping 15)",
+  "Three sizes: sm (h-8), md (h-10), lg (h-12)",
+  "Configurable maxVisible (default 5) with '+N' overflow counter",
+  "Uses Next.js Image with explicit 100×100 dimensions"
+ ],
+ "interactions": [
+  "Hover avatar: tooltip springs up showing name and designation, avatar scales to 1.05",
+  "Mouse leave: tooltip springs out, avatar returns to 1.0",
+  "No click interactions"
+ ],
+ "when_to_use": [
+  "Showing team members or contributors on a project page",
+  "Displaying recent commenters or participants in a thread",
+  "Social proof on landing pages (joined-by avatars)"
+ ],
+ "when_not_to_use": [
+  "Apps without Next.js Image configured (would need to swap to plain img)",
+  "Lists where every avatar must be visible (it caps at maxVisible)",
+  "Mobile-only contexts where hover doesn't work (no touch handler)"
+ ],
+ "accessibility_notes": "Avatars are divs with mouseenter/leave handlers but no role, tabindex, or focus handlers, so keyboard users can't trigger the tooltip. The tooltip is not associated with the avatar via aria-describedby. Consider adding focus handlers that mirror the hover state and aria-labels on each avatar.",
+ "customization_guide": "Pass an items array of {id, name, designation, image}, an optional maxVisible (default 5), size ('sm' | 'md' | 'lg', default 'md'), and className. The tooltip positioning (-top-16) and avatar border (border-background) are hard-coded — edit them in the Avatar component.",
+ "dependencies": {
+  "runtime": [
+   "next",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 150,
+ "tags": [
+  "avatar",
+  "avatar-group",
+  "tooltip",
+  "hover",
+  "framer-motion",
+  "spring",
+  "next-image",
+  "interactive",
+  "tailwind",
+  "team"
+ ],
+ "similar_components": [
+  "shadcn/avatar",
+  "magicui/avatar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

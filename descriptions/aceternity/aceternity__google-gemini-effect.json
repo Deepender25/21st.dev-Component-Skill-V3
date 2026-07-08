@@ -1,0 +1,88 @@
+{
+ "uid": "aceternity/aceternity/google-gemini-effect",
+ "name": "GoogleGeminiEffect",
+ "slug": "google-gemini-effect",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__google-gemini-effect.tsx",
+ "url": "https://21st.dev/@aceternity/components/google-gemini-effect",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/google-gemini-effect.png",
+ "video_url": "",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 577,
+ "likes": 31,
+ "bookmarks": 949,
+ "created_at": "2024-12-03T12:14:07.794956",
+ "original_prompt": "An effect of SVGs as seen on the Google Gemini Website",
+ "what_it_does": "Renders a sticky element containing a headline, description, a centered white pill button, and a large SVG with 5 hand-coded motion.path strings (pink, peach, blue, light-blue, royal-blue) whose pathLength is driven by external MotionValues. Each path also has a blurred duplicate for a glow effect. The parent passes pathLengths[] from useScroll on a tall scroll container.",
+ "design_language": "Scroll-driven SVG path animation in the Google Gemini gradient palette (FFB7C5 pink, FFDDB7 peach, B1C5FF light blue, 4FABFF sky, 076EFF royal). The headline uses bg-clip-text text-transparent with a from-neutral-100 to-neutral-300 gradient. A feGaussianBlur(5) filter creates a blurred duplicate of each path for a 'glow' underlay.",
+ "aesthetic": "Scroll-driven SVG path reveal, Gemini-style.",
+ "components_breakdown": [
+  "GoogleGeminiEffect — main component receiving pathLengths[] (5 MotionValues), title, description, className",
+  "Headline — bg-clip-text gradient text (neutral-100 → neutral-300)",
+  "Pill button — white rounded-full centered over the SVG",
+  "5 motion.path — each with style={{pathLength: pathLengths[i]}}, unique stroke color",
+  "5 blurred path duplicates — same d, filter=url(#blurMe), pathLength=1 (always full)",
+  "defs filter — feGaussianBlur stdDeviation=5"
+ ],
+ "key_features": [
+  "5 hand-coded SVG path strings (long bezier curves representing abstract flowing lines)",
+  "pathLength driven by external MotionValues (parent supplies via useScroll on a tall container)",
+  "Per-path unique stroke color (pink, peach, light-blue, sky, royal)",
+  "Blurred duplicate per path for glow underlay (feGaussianBlur 5)",
+  "Sticky positioning (top-80) so the SVG stays in view while parent scrolls",
+  "Defaults for title/description/button text"
+ ],
+ "interactions": [
+  "Scrolling the parent container drives all 5 pathLengths simultaneously",
+  "Paths 'draw themselves' from 0 to 1 as the user scrolls"
+ ],
+ "when_to_use": [
+  "Scroll storytelling sections where SVG paths should draw as the user reads",
+  "AI/ML product pages echoing the Google Gemini visual language",
+  "Long-form case studies needing a sticky visual anchor"
+ ],
+ "when_not_to_use": [
+  "Short pages — the effect needs scroll distance to play out",
+  "Sections where the parent doesn't supply pathLengths (the component is useless without them)",
+  "Light-mode pages — the dark gradient headline and dark SVG colors assume dark canvas"
+ ],
+ "accessibility_notes": "Headline and description are real <p> elements. The pill button is a real <button>. SVG paths are decorative. No prefers-reduced-motion guard — pathLength animates on scroll regardless.",
+ "customization_guide": "Parent must supply pathLengths: MotionValue[] (typically 5 useTransform values from useScroll). Pass title, description, and a button label. The 5 path d strings are hardcoded — replace with your own SVG geometry. Recolor via the stroke attributes (FFB7C5, FFDDB7, B1C5FF, 4FABFF, 076EFF). Adjust the stdDeviation(5) blur for stronger/softer glow.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 161,
+ "tags": [
+  "scroll-animation",
+  "svg",
+  "path-animation",
+  "sticky",
+  "gemini",
+  "gradient",
+  "framer-motion",
+  "marketing",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/timeline",
+  "aceternity/sticky-scroll-reveal",
+  "aceternity/tracing-beam"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

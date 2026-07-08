@@ -1,0 +1,83 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/sticky-scroll-cards-section",
+ "name": "sticky-scroll-cards-section",
+ "slug": "sticky-scroll-cards-section",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__sticky-scroll-cards-section.tsx",
+ "url": "https://21st.dev/@thanh/components/sticky-scroll-cards-section",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/sticky-scroll-cards-section/default/preview.1749003393329.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/sticky-scroll-cards-section/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 649,
+ "likes": 0,
+ "bookmarks": 1029,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a sticky scroll section where feature cards stack on top of each other",
+ "what_it_does": "Renders a section with an animated header (headline + subcopy that fade and slide up when scrolled into view) followed by four feature cards that each have `position: sticky; top: 200px`. As the user scrolls, each card sticks at the same offset and stacks behind the next one, creating a card-stacking effect. Each card has a colored background, a title, description, and a lazy-loaded image with a placehold.co fallback.",
+ "design_language": "Warm SaaS marketing aesthetic with pastel yellow/amber/orange card backgrounds (and dark-mode variants), rounded-3xl corners, gray-50 page background, and shadow-lg product images. Typography uses 4xl–5xl bold headlines and 2xl–3xl card titles. The sticky-stack effect is the centerpiece — cards visually pile up as you scroll.",
+ "aesthetic": "SaaS feature showcase with a sticky card-stacking scroll effect.",
+ "components_breakdown": [
+  "useScrollAnimation — custom hook wrapping IntersectionObserver (10% threshold) that returns [ref, inView]",
+  "AnimatedHeader — headline + subcopy that animate from translate-y-10 opacity-0 to translate-y-0 opacity-100 when in view",
+  "StickyFeatureSection (named export) — top-level section that maps over 4 features and renders sticky cards"
+ ],
+ "key_features": [
+  "Four sticky cards (top: 200px) that stack on scroll",
+  "IntersectionObserver-driven header and subcopy animations (10% threshold)",
+  "Per-card colored backgrounds with dark mode variants (yellow-200/800, amber-200/800, orange-200/800)",
+  "Lazy-loaded images (loading='lazy') with onError fallback to placehold.co",
+  "preserve-3d transform-style on header elements",
+  "Responsive 1-col → 2-col grid inside each card"
+ ],
+ "interactions": [
+  "Scroll — header text fades and slides into view when 10% visible",
+  "Continue scrolling — each sticky card pins at top:200px and the next card slides over it"
+ ],
+ "when_to_use": [
+  "SaaS product feature sections that want a card-stacking scroll narrative",
+  "Marketing pages with 3-5 features that benefit from sequential reveal",
+  "Anywhere a sticky-scroll story strengthens the message"
+ ],
+ "when_not_to_use": [
+  "Pages with strict scroll performance budgets — sticky + images can jank on low-end devices",
+  "Mobile contexts where sticky stacking is awkward (consider testing thoroughly)",
+  "Apps where dark mode tokens for yellow/amber/orange aren't configured"
+ ],
+ "accessibility_notes": "Headings use semantic h2/h3 hierarchy, images have alt text, and lazy loading is enabled. The IntersectionObserver animations don't respect prefers-reduced-motion. No ARIA live regions are needed here, but the sticky positioning could trap screen-reader focus expectations if not tested.",
+ "customization_guide": "Swap the `features` array (title, description, imageUrl, bgColor, textColor) with your own copy and imagery. Adjust the sticky `top: '200px'` offset and the `mb-16` margin between cards to tune the stacking rhythm. Replace placehold.co fallback with your own branded image.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 138,
+ "tags": [
+  "scroll-animation",
+  "sticky",
+  "feature",
+  "marketing",
+  "saas",
+  "card",
+  "intersection-observer",
+  "dark-mode",
+  "tailwind",
+  "stacking"
+ ],
+ "similar_components": [
+  "minhxthanh/animated-feature-carousel",
+  "minhxthanh/interactive-scrolling-story-component",
+  "minhxthanh/parallax-scrolling-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

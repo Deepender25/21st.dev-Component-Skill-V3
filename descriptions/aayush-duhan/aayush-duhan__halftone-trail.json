@@ -1,0 +1,107 @@
+{
+ "uid": "aayush-duhan/components/aayush-duhan/halftone-trail",
+ "name": "Halftone Trail",
+ "slug": "halftone-trail",
+ "author": "aayush-duhan",
+ "source_path": "components/aayush-duhan/aayush-duhan__halftone-trail.tsx",
+ "url": "https://21st.dev/@aayush-duhan/components/halftone-trail",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a WebGL canvas overlay that paints a halftone dot trail following the cursor. A trail fragment shader accumulates a velocity-stretched gaussian blob at the mouse position with per-frame decay, then a halftone fragment shader samples the trail texture at each cell center and renders a circle whose radius scales with trail density. The dot color resolves from any CSS color (including `var(--foreground)` and oklch) via a 1×1 canvas probe, and recomputes when the html class changes (e.g. dark-mode toggle).",
+ "design_language": "Procedural WebGL background effect — pure GLSL shaders, ping-pong FBOs at 512×512 for the trail texture, halftone cells via `fwidth`-based anti-aliasing. Color is theme-aware via MutationObserver on `<html>` class. Defaults are subtle (cell 9px, brush 0.04, decay 0.97).",
+ "aesthetic": "Cursor-following halftone dot trail with theme-aware color and hover-state intensity changes.",
+ "components_breakdown": [
+  "HalftoneTrail (default + named export, React.FC): container div + canvas + engine lifecycle",
+  "HalftoneTrailEngine: framework-agnostic WebGL engine class managing GL context, programs, FBOs, RAF loop, and pointer state",
+  "VERT_SHADER / TRAIL_FRAG / HALFTONE_FRAG: GLSL shader sources",
+  "compileShader / linkProgram / createFBO: WebGL helper functions",
+  "resolveColor: resolves any CSS color (incl. var() and oklch) to normalized [r,g,b] using a 1×1 canvas probe",
+  "EngineConfig: decay, brushSize, hoverBrushSize, opacity, hoverOpacity, speedScale, cellSize, hoverSelector"
+ ],
+ "key_features": [
+  "WebGL1 with OES_standard_derivatives extension for fwidth-based AA",
+  "Two-pass ping-pong FBO rendering: trail accumulation → halftone display",
+  "Velocity-stretched gaussian blob (elongation scales with cursor speed)",
+  "Halftone dot radius scales with trail density per cell",
+  "Theme-aware color resolution via getComputedStyle + 1×1 canvas probe",
+  "MutationObserver on <html> class re-resolves color on dark-mode toggle",
+  "Configurable cellSize, brushSize, hoverBrushSize, opacity, hoverOpacity, decay, speedScale, hoverSelector",
+  "Hover detection via `document.elementFromPoint` + `hoverSelector` (default 'a, button, [data-hover]')",
+  "ResizeObserver handles container resize with DPR cap at 2",
+  "Graceful fallback (returns null) if WebGL unavailable"
+ ],
+ "interactions": [
+  "Pointer move (window-wide): updates trail position and velocity",
+  "Hovering a link/button/data-hover element: brush size shrinks and opacity drops for a subtle effect",
+  "Idle: trail decays per `decay` factor"
+ ],
+ "when_to_use": [
+  "Portfolio sites needing a tactile cursor effect",
+  "Editorial landing pages where a halftone trail elevates the design",
+  "Anywhere a theme-aware cursor background effect fits",
+  "Marketing sites with bold typography (the halftone dots complement display type)"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive mobile pages (WebGL + RAF + pointermove listener)",
+  "Accessibility-strict contexts (no reduced-motion fallback — set `respectReducedMotion` on the wrapper)",
+  "Apps targeting browsers without WebGL support"
+ ],
+ "accessibility_notes": "The canvas has `pointer-events: none` and `aria-hidden`-equivalent invisibility — purely decorative. No reduced-motion fallback; consumers should gate on `prefers-reduced-motion` and skip mounting. The effect doesn't trap or alter focus.",
+ "customization_guide": "Pass `color` (any CSS color, defaults to `var(--foreground)`), `cellSize` (default 9px), `brushSize`/`hoverBrushSize` (default 0.04 / 0.012 — UV-space), `opacity`/`hoverOpacity` (1.0 / 0.2), `decay` (0.97), `speedScale` (35.0), `hoverSelector` ('a, button, [data-hover]'). Position the component absolutely within a `position: relative` parent.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 455,
+ "tags": [
+  "webgl",
+  "glsl",
+  "halftone",
+  "cursor-effect",
+  "background-effect",
+  "shader",
+  "theme-aware",
+  "interactive",
+  "experimental",
+  "ui",
+  "mouse-trail"
+ ],
+ "similar_components": [
+  "aayush-duhan/ink-reveal",
+  "aayush-duhan/liquid-gradient"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "--foreground",
+    "format": "css-var",
+    "role": "theme-token"
+   }
+  ],
+  "customizable_via": [
+   "css-variables",
+   "props"
+  ],
+  "customization_notes": "Uses CSS variables (--foreground). Override these in your globals.css to recolor. Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 1
+ }
+}

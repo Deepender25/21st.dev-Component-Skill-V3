@@ -1,0 +1,98 @@
+{
+ "uid": "rahil1202/components/rahil1202/aurora-flux",
+ "name": "aurora-flux",
+ "slug": "aurora-flux",
+ "author": "rahil1202",
+ "source_path": "components/rahil1202/rahil1202__aurora-flux.tsx",
+ "url": "https://21st.dev/@rahil1202/components/aurora-flux",
+ "preview_url": "https://cdn.21st.dev/rahil1202/aurora-flux/default/preview.1782988323590.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 14,
+ "created_at": "2026-06-30T06:39:18.873626",
+ "original_prompt": "Pre-built shader background components — AuroraFlux WebGL2 fragment shader with tanh iterations and glow channel.",
+ "what_it_does": "A WebGL2 fragment shader background that renders an 8-iteration tanh-feedback pattern producing aurora-like flowing colors. A second 'glow' pass multiplies the result by a 3-channel sin() vector for shifting RGB dominance over time. The shader is DPR-aware, ResizeObserver-driven, and can pause when the page is hidden or on hover. Configurable via fullScreen, pauseWhenHidden, pauseOnHover, mix, className, style, ariaLabel.",
+ "design_language": "Abstract aurora-flow aesthetic — black background, 8-iteration tanh feedback loop with abs(f.x - f.y) for color separation, plus a glow multiplier (0.6 + 0.4*sin(channel + offset)) shifting RGB dominance. The pattern reads as flowing colored light reminiscent of polar auroras.",
+ "aesthetic": "WebGL2 aurora-flow shader background with tanh feedback and glow pass.",
+ "components_breakdown": [
+  "AuroraFlux (default export) — canvas wrapper with shader + rAF loop",
+  "VERT — #version 300 es vertex shader (passthrough)",
+  "FRAG — #version 300 es fragment shader (tanh iterations + glow channel)",
+  "compileShader / createProgram — GL helpers",
+  "Internal resize / visibility / hover handlers"
+ ],
+ "key_features": [
+  "WebGL2 fragment shader with 8-iteration tanh feedback loop",
+  "Glow pass multiplies result by sin() RGB vector for shifting color dominance",
+  "DPR-aware canvas sizing",
+  "ResizeObserver + window resize listener",
+  "pauseWhenHidden: pauses rAF when document is hidden (default true)",
+  "pauseOnHover: pauses rAF when pointer is over the canvas (default false)",
+  "Configurable: fullScreen, pauseWhenHidden, pauseOnHover, mix, className, style, ariaLabel",
+  "Cleanup: cancels rAF, removes listeners, deletes buffers/program/textures"
+ ],
+ "interactions": [
+  "Shader animates continuously",
+  "Page hidden → rAF pauses (if pauseWhenHidden)",
+  "Pointer hover → rAF pauses (if pauseOnHover)"
+ ],
+ "when_to_use": [
+  "Hero / section backgrounds wanting an aurora-flow shader",
+  "Creative landing pages with shader art",
+  "Apps that want a calm ambient background (the flow is slow and continuous)"
+ ],
+ "when_not_to_use": [
+  "Apps without WebGL2 support (no fallback shown)",
+  "Performance-critical mobile pages (8-iteration tanh per pixel is GPU-heavy)",
+  "Apps that need pointer interactivity in the background"
+ ],
+ "accessibility_notes": "Canvas has role='img' and configurable ariaLabel (default undefined). The shader is purely decorative. No prefers-reduced-motion guard — use pauseWhenHidden or pauseOnHover to mitigate. Page-visibility pause is a thoughtful default.",
+ "customization_guide": "fullScreen, pauseWhenHidden (default true), pauseOnHover (default false), mix, className, style, ariaLabel are props. VERT and FRAG are constant strings — replace FRAG to change the shader. The 8-iteration loop count is hard-coded in FRAG (i.y <= 8.0).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 258,
+ "tags": [
+  "background-effect",
+  "shader",
+  "glsl",
+  "webgl",
+  "aurora",
+  "flow",
+  "creative",
+  "animated",
+  "hero",
+  "marketing",
+  "shader-art",
+  "accessibility"
+ ],
+ "similar_components": [
+  "rahil1202/light-speed",
+  "rahil1202/aether-hero",
+  "rahil1202/interactive-gradient-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

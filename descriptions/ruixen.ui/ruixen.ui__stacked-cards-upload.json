@@ -1,0 +1,88 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/stacked-cards-upload",
+ "name": "stacked-cards-upload",
+ "slug": "stacked-cards-upload",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__stacked-cards-upload.tsx",
+ "url": "https://21st.dev/@ruixenui/components/stacked-cards-upload",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/stacked-cards-upload/default/preview.1758446482275.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/stacked-cards-upload/default/video.1758446482275.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-21T09:21:26.235752",
+ "original_prompt": null,
+ "what_it_does": "Renders an animated vertical stack of upload file cards driven by a files prop. Each card shows the file name, an optional delete button, and a translucent progress bar filling the background while status is 'uploading'. Framer Motion animates cards in/out and assigns z-index by stack position.",
+ "design_language": "Minimal shadcn card stack with a subtle progress overlay filling the card from left to right at 30% opacity. The exit/enter animations create a tidy queue feel, and the red Trash2 icon hints at removal.",
+ "aesthetic": "File-upload queue list, calm and progressive.",
+ "components_breakdown": [
+  "StackedCardsUpload — main exported component mapping files to animated cards",
+  "UploadFile (type) — id, file, progress, status shape",
+  "Progress background — absolute left-anchored div sized by file.progress %",
+  "Per-card remove button — ghost icon button with red Trash2"
+ ],
+ "key_features": [
+  "Framer Motion enter/exit transitions (opacity + y)",
+  "Per-card z-index derived from position in stack",
+  "Progress bar overlay sized by file.progress while uploading",
+  "Optional onRemove callback controlling the delete button",
+  "File name centered on small screens, left-aligned on sm+",
+  "Status 'done' hides the progress overlay"
+ ],
+ "interactions": [
+  "Cards animate in from above when files arrive",
+  "Cards animate out upward when removed",
+  "Click the Trash2 icon to trigger onRemove(file.id)",
+  "Progress overlay visually advances as file.progress updates"
+ ],
+ "when_to_use": [
+  "Multi-file upload queues with per-file progress",
+  "Drag-and-drop dropzone result panels",
+  "Media manager uploads where each file deserves a card",
+  "Async batch processing dashboards"
+ ],
+ "when_not_to_use": [
+  "Single-file upload UIs (overkill)",
+  "Tables that need columns like size, type, owner"
+ ],
+ "accessibility_notes": "The card itself is not a list item and the remove button is the only keyboard-operable control; progress is conveyed only visually without aria-valuenow, so assistive tech will not announce upload progress.",
+ "customization_guide": "Drive file.progress and status from your upload logic and pass onRemove to handle cancellation. Tweak the transition duration and y offset for a different animation feel. To show file size or type, extend UploadFile and add columns inside CardContent.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 67,
+ "tags": [
+  "upload",
+  "file-queue",
+  "card-stack",
+  "progress",
+  "framer-motion",
+  "shadcn",
+  "tailwind",
+  "animation",
+  "interactive"
+ ],
+ "similar_components": [
+  "ruixen.ui/advanced-image-uploader",
+  "ruixen.ui/ruixen-upload-input",
+  "ruixen.ui/sketchpad-dropzone"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

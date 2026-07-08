@@ -1,0 +1,88 @@
+{
+ "uid": "aceternity/components/aceternity/diagram-card",
+ "name": "Diagram Card",
+ "slug": "diagram-card",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__diagram-card.tsx",
+ "url": "https://21st.dev/@aceternity/components/diagram-card",
+ "preview_url": "https://cdn.21st.dev/aceternity/diagram-card/demos/default/preview.1773393863788.png",
+ "video_url": "https://cdn.21st.dev/aceternity/diagram-card/demos/default/video.1773393863788.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 12,
+ "likes": 0,
+ "bookmarks": 212,
+ "created_at": "2026-03-13T09:24:13.40979",
+ "original_prompt": "A mousemove effect that reveals text content by dragging the cursor across the card. As seen on Diagram's website.",
+ "what_it_does": "Near-identical to aceternity's text-reveal-card: a 40rem dark card (#1d1c20) where moving the cursor horizontally drives a clip-path wipe that reveals a brighter revealText over a dimmer text. A vertical 8px gradient handle follows the cursor with subtle rotation (rotateDeg = (widthPercentage-50)*0.1). A MemoizedStars layer adds 80 ambient twinkling dots behind the text. Note: this version imports from motion/react instead of framer-motion and includes a local cn() helper, but the visual behavior is the same as text-reveal-card.",
+ "design_language": "Dark editorial card: dim #323238 base text with a white→neutral-300 gradient reveal text with 4px text-shadow. The wipe handle is a vertical neutral-800 gradient bar. Behind the text, 80 white motion.span dots twinkle with random opacity and scale. White/[0.08] hairline border + rounded-lg.",
+ "aesthetic": "interactive text reveal with cursor-driven wipe (Diagram-style, duplicate of text-reveal-card)",
+ "components_breakdown": [
+  "TextRevealCard — main component holding widthPercentage, isMouseOver, and rect state",
+  "TextRevealCardTitle — h2 styled text-white text-lg",
+  "TextRevealCardDescription — p styled text-[#a9a9a9] text-sm",
+  "Stars — 80 motion.span dots with random top/left/opacity/scale and infinite repeat",
+  "MemoizedStars — React.memo wrapper around Stars",
+  "Local cn() helper — twMerge-free string joiner (this file doesn't import @/lib/utils)"
+ ],
+ "key_features": [
+  "clip-path inset wipe driven by relative cursor X position",
+  "Reveal text uses bg-clip-text gradient (white→neutral-300) with text-shadow",
+  "Wipe handle rotates subtly based on cursor offset from center",
+  "80-star ambient background with memoized random positions",
+  "Mask-image vertical fade for top/bottom of the text block",
+  "Source is structurally identical to text-reveal-card.tsx; differs only in import source (motion/react) and local cn()"
+ ],
+ "interactions": [
+  "Mouse move: widthPercentage updates, clip-path wipes the reveal text and handle follows",
+  "Mouse enter/leave: toggles isMouseOver to switch between instant and 0.4s transitions"
+ ],
+ "when_to_use": [
+  "Marketing sections that want a 'scratch to reveal' headline",
+  "Pricing or feature cards where the reveal text is the punchline",
+  "Hero copy where ambient stars add atmosphere"
+ ],
+ "when_not_to_use": [
+  "Long-form content — the wipe is for short headline-length text",
+  "Pages that must respect prefers-reduced-motion (no guard)"
+ ],
+ "accessibility_notes": "Both text and revealText are rendered in the DOM so screen readers see them, but the wipe is mouse-only; keyboard users can't trigger it. There is no aria-live or hidden labeling for the reveal.",
+ "customization_guide": "Swap text and revealText props to change content; the bg-[#1d1c20] and bg-[#323238] colors can be themed. The 80-star count is in the Stars component and is easy to reduce. The rotate factor 0.1 controls handle tilt.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 171,
+ "tags": [
+  "card",
+  "text-reveal",
+  "clip-path",
+  "mouse-move",
+  "hover-animation",
+  "framer-motion",
+  "dark-mode",
+  "marketing",
+  "ambient",
+  "diagram"
+ ],
+ "similar_components": [
+  "aceternity/text-reveal-card",
+  "aceternity/direction-aware-hover",
+  "aceternity/svg-mask-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,92 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/animated-collection",
+ "name": "Animated Collection",
+ "slug": "animated-collection",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__animated-collection.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/animated-collection",
+ "preview_url": "https://cdn.21st.dev/larsen66/animated-collection/demos/default/preview.1773272502588.png",
+ "video_url": "https://cdn.21st.dev/larsen66/animated-collection/demos/default/video-smart.1773299913061.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 8,
+ "likes": 0,
+ "bookmarks": 213,
+ "created_at": "2026-03-11T23:41:28.528748",
+ "original_prompt": "A collection of items with smooth layout transitions and animations.",
+ "what_it_does": "A collection viewer with three layout modes (List view, Card view, Pack view) toggled by a segmented control. Two collection items smoothly reflow between a horizontal list row, a 2-column card grid, and a stacked rotated 'pack' arrangement. Switching to Pack view also reveals a 'Bundle unlocked' badge. All transitions use shared layoutId for image and info elements.",
+ "design_language": "Modern library / NFT gallery aesthetic with rounded-2xl/1.8rem/2rem corners depending on view mode, primary/5 backgrounds for badges, and a primary-color active segmented control. Pack view fans the two cards with rotate (-12deg and 6deg) and x-offsets for a stacked-card look. Spring physics (stiffness 350, damping 30) throughout, with fastFade (0.1s linear) for info content swaps.",
+ "aesthetic": "Collection viewer with three layout modes and shared-element reflow.",
+ "components_breakdown": [
+  "LayoutSwitcher: exported component; manages view state (list/card/pack)",
+  "Tab: internal segmented-control button with layoutId 'active-tab' indicator",
+  "ITEMS: static data array of two collection items (id, title, subtitle, idNumber, image, icon)",
+  "snappySpring, fastFade: shared Transition configs for layout and fade"
+ ],
+ "key_features": [
+  "Three layout modes: list (horizontal rows), card (2-col grid), pack (stacked rotated)",
+  "Shared layoutId on item cards and inner image masks for cohesive reflow",
+  "Active segmented tab indicator uses layoutId 'active-tab' (bg-primary)",
+  "Pack view applies rotate and x-offsets per item with snappySpring",
+  "Pack view reveals 'Bundle unlocked' badge with blur-in",
+  "List/card info panels fade with fastFade (0.1s linear)"
+ ],
+ "interactions": [
+  "Click a segmented control tab: switches view mode with layout reflow",
+  "Active tab gets bg-primary indicator and primary-foreground text",
+  "Hover a tab: bg-muted/50 (inactive only)"
+ ],
+ "when_to_use": [
+  "Photo / NFT / media collections where multiple view modes help",
+  "Library or catalog apps with list/grid/pack preferences",
+  "Anywhere shared-element layout transitions enhance UX",
+  "Component showcases for LayoutGroup + layoutId patterns"
+ ],
+ "when_not_to_use": [
+  "Collections with more than ~6 items (only 2 are demonstrated; the layout math is for 2)",
+  "Lists requiring drag-to-reorder (no drag interaction)",
+  "Mobile screens where the 3-mode segmented control is cramped"
+ ],
+ "accessibility_notes": "Segmented control tabs are real <button> elements but lack role='tab' or aria-pressed. The collection items are motion.div with no interactive behavior, so no a11y concern there. The view modes are not announced to screen readers. No keyboard shortcut to switch views.",
+ "customization_guide": "Edit ITEMS to swap collection entries (id, title, subtitle, idNumber, image, icon). ViewMode type restricts to 'list' | 'card' | 'pack'. The pack-view rotations and offsets are hard-coded per index in the animate prop (index === 0 ? -12deg : 6deg). snappySpring (stiffness 350, damping 30) controls all layout motion. The 'Bundle unlocked' badge only appears in pack view.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 300,
+ "tags": [
+  "collection",
+  "layout-switcher",
+  "list",
+  "card-grid",
+  "pack-view",
+  "framer-motion",
+  "layout-animation",
+  "spring",
+  "shared-element",
+  "hugeicons",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/stacked-list",
+  "0xUrvish/fluid-expanding-grid",
+  "0xUrvish/expandable-gallery"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

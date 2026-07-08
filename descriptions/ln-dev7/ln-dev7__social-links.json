@@ -1,0 +1,87 @@
+{
+ "uid": "ln-dev7/components/ln-dev7/social-links",
+ "name": "social-links",
+ "slug": "social-links",
+ "author": "ln-dev7",
+ "source_path": "components/ln-dev7/ln-dev7__social-links.tsx",
+ "url": "https://21st.dev/@ln-dev7/components/social-links",
+ "preview_url": "https://cdn.21st.dev/ln-dev7/social-links/default/preview.png",
+ "video_url": "",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 20,
+ "likes": 0,
+ "bookmarks": 42,
+ "created_at": "2025-06-08T22:31:03.078326",
+ "original_prompt": "Here is animated social links component",
+ "what_it_does": "A row of social-link labels where hovering one dims the others (opacity-50) and floats up a randomly-rotated social image (size-16) that blurs in from y:-40. A global window click listener triggers a scale-pulse animation on whichever social is currently hovered.",
+ "design_language": "Playful social links bar — white text labels with sibling-dimming on hover, and a floating image preview that springs up with a random rotation and blur-in. The window-click listener is an unusual pattern that pulses the active image on any click anywhere.",
+ "aesthetic": "Playful social links with floating image preview on hover",
+ "components_breakdown": [
+  "AnimatedSocialLinks: forwardRef default-exported component managing hoveredSocial, rotation, and cliked state",
+  "Social: exported TypeScript type for social shape (name, image)",
+  "animation: internal scale pulse variant for click feedback"
+ ],
+ "key_features": [
+  "Row of social name labels (white text)",
+  "Hover: dims non-hovered labels to opacity-50, floats up a size-16 image preview",
+  "Random rotation per hover (Math.random() * 20 - 10)",
+  "Image enters with blur(2px) → blur(0) and y:-40 → y:-50",
+  "Window click listener triggers scale pulse [1, 1.3, 1] on active image",
+  "AnimatePresence-driven image enter/exit",
+  "All transitions 0.2-0.3s"
+ ],
+ "interactions": [
+  "Hover a social: others dim, its image floats up with random rotation and blur-in",
+  "Click anywhere: the currently-hovered image pulses scale 1→1.3→1",
+  "Mouse leave: image exits with blur and y:-40"
+ ],
+ "when_to_use": [
+  "Footer or contact social link bars",
+  "Portfolio social link rows",
+  "Anywhere a playful floating-image-on-hover social bar fits",
+  "Marketing pages with brand mascots/logos per social"
+ ],
+ "when_not_to_use": [
+  "Compact/minimal social link bars (the floating images are large)",
+  "Apps avoiding Framer Motion",
+  "Cases where the global click listener would cause confusion"
+ ],
+ "accessibility_notes": "Social items are divs with onClick — not keyboard-accessible (no role/tabIndex/onKeyDown). No aria-label on the items. The floating image has alt text from social.name. The window-click listener is a global side effect that may have unintended interactions with other UI. Significant a11y gaps.",
+ "customization_guide": "socials (Social[] with name, image) and HTMLAttributes are props. The image size (size-16), dim opacity (50), and pulse scale ([1, 1.3, 1]) are fixed. The window click listener effect should probably be scoped to the component — currently it triggers on any click anywhere.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 93,
+ "tags": [
+  "social-links",
+  "footer",
+  "animation",
+  "framer-motion",
+  "tailwind",
+  "hover-animation",
+  "playful",
+  "image-preview",
+  "marketing"
+ ],
+ "similar_components": [
+  "ln-dev7/help-button",
+  "ln-dev7/flip-button",
+  "ln-dev7/floating-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,107 @@
+{
+ "uid": "float_ui/components/float_ui/sidebar-with-submenu",
+ "name": "sidebar-with-submenu",
+ "slug": "sidebar-with-submenu",
+ "author": "float_ui",
+ "source_path": "components/float_ui/float_ui__sidebar-with-submenu.tsx",
+ "url": "https://21st.dev/@float_ui/components/sidebar-with-submenu",
+ "preview_url": "https://cdn.21st.dev/larsen66/sidebar-with-submenu/default/preview.1755330886900.png",
+ "video_url": "",
+ "license": "",
+ "registry": "ui",
+ "downloads": 131,
+ "likes": 0,
+ "bookmarks": 94,
+ "created_at": "2025-08-16T07:54:57.913426",
+ "original_prompt": "Here is Sidebar component",
+ "what_it_does": "Renders a fixed-position Sidebar with a user profile header (avatar, name, plan, and a click-outside profile dropdown that supports theme switching), a primary navigation list (Overview, Integration, Plans, Transactions), a collapsible Billing submenu with nested links (Cards, Checkouts, Payments, Get paid), and a footer nav (Help, Settings). The Menu subcomponent manages its own opened/closed state with aria-expanded and aria-controls wiring.",
+ "design_language": "Utility-first SaaS dashboard sidebar: white panel with right border, gray-600 nav text, gray-50/100 hover backgrounds, and 150ms transitions. Section dividers use border-t hairlines. The profile dropdown and submenu share the same rounded-lg + shadow-md + border treatment for consistency.",
+ "aesthetic": "SaaS dashboard navigation, clean utility-first",
+ "components_breakdown": [
+  "Sidebar (default export): full-height fixed nav with profile header, primary nav, billing Menu, and footer nav",
+  "Menu: collapsible submenu component with toggle button, rotating chevron, and rendered nested items",
+  "navigation / nestedNav / navsFooter: arrays of MenuItem objects with name, href, and inline SVG icon",
+  "Profile dropdown: click-outside handler that toggles a small menu with account switcher, theme select, and logout"
+ ],
+ "key_features": [
+  "Collapsible submenu with aria-expanded/aria-controls attributes",
+  "Click-outside detection for the profile dropdown via useEffect listener",
+  "Native <select> for theme switching inside the profile menu",
+  "Rotating chevron icon indicates submenu open state",
+  "Responsive: full-height fixed sidebar at sm:w-80"
+ ],
+ "interactions": [
+  "Click submenu toggle: flips isOpened and rotates the chevron 180deg",
+  "Click profile button: opens dropdown with account, theme, logout options",
+  "Click outside profile: closes the dropdown via document mousedown listener",
+  "Hover nav items: bg-gray-50 with 150ms transition",
+  "Select theme option: native select onChange (no handler wired)"
+ ],
+ "when_to_use": [
+  "App shell navigation for a SaaS dashboard with billing sub-pages",
+  "Settings/account area needing a collapsible secondary nav",
+  "Sidebar with user identity context and quick logout flow"
+ ],
+ "when_not_to_use": [
+  "Mobile-first layouts (the sidebar is fixed full-height and not drawer-based)",
+  "Apps needing deep multi-level nesting (Menu only supports one level)",
+  "Projects avoiding inline SVG icons — every item ships with raw path data"
+ ],
+ "accessibility_notes": "The Menu and profile button expose aria-expanded and aria-controls, and the profile dropdown uses role='menu' and role='menuitem'. The submenu chevron is aria-hidden. However, the profile dropdown is not keyboard-focusable beyond the native select, and Escape-to-close is not implemented.",
+ "customization_guide": "Edit the navigation, nestedNav, and navsFooter arrays to change menu items; each takes a name, href, and JSX icon. The Menu component is generic and can be reused with any items array. Theme switching uses a placeholder native select — wire its onChange to your theme system.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 349,
+ "tags": [
+  "sidebar",
+  "navigation",
+  "dashboard",
+  "submenu",
+  "saas",
+  "profile-menu",
+  "responsive",
+  "tailwind",
+  "accordion",
+  "click-outside"
+ ],
+ "similar_components": [
+  "float_ui/tabs-2",
+  "float_ui/context-menu-with-submenu",
+  "float_ui/select-menu"
+ ],
+ "variants": [
+  {
+   "uid": "float_ui/float_ui__sidebar-with-submenu__sidebar-with-tooltip",
+   "author": "float_ui",
+   "name": "sidebar-with-submenu",
+   "slug": "sidebar-with-submenu",
+   "url": "https://21st.dev/@float_ui/components/sidebar-with-submenu/sidebar-with-tooltip",
+   "downloads": 131,
+   "likes": 0,
+   "bookmarks": 52
+  },
+  {
+   "uid": "float_ui/float_ui__sidebar-with-submenu__sidebar-with-list-of-lessons",
+   "author": "float_ui",
+   "name": "sidebar-with-submenu",
+   "slug": "sidebar-with-submenu",
+   "url": "https://21st.dev/@float_ui/components/sidebar-with-submenu/sidebar-with-list-of-lessons",
+   "downloads": 131,
+   "likes": 0,
+   "bookmarks": 16
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

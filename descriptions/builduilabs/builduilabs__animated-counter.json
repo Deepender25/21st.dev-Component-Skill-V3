@@ -1,0 +1,83 @@
+{
+ "uid": "builduilabs/components/builduilabs/animated-counter",
+ "name": "AnimatedCounter",
+ "slug": "animated-counter",
+ "author": "builduilabs",
+ "source_path": "components/builduilabs/builduilabs__animated-counter.tsx",
+ "url": "https://21st.dev/@builduilabs/components/animated-counter",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A three-digit odometer-style counter that spring-animates each digit (hundreds, tens, ones) vertically when the value prop changes. Each Digit renders all ten numerals stacked absolutely and translates the stack via a framer-motion useTransform so the correct digit slides into view, with the offset snapping to the shortest rotation path.",
+ "design_language": "Mechanical odometer / slot-machine reel aesthetic — monospaced tabular numerals on a card background with rounded corners. The vertical digit reel feels like a vintage counter retrofitted with spring physics.",
+ "aesthetic": "Odometer-style numeric counter with spring digit reels",
+ "components_breakdown": [
+  "AnimatedCounter (named export): three-Digit row container with card background",
+  "Digit: per-place digit reel that creates a useSpring for the rounded place value and renders all 10 Number components",
+  "Number: individual numeral that uses useTransform to translate vertically based on the spring value and shortest-path math"
+ ],
+ "key_features": [
+  "Spring-animated digit reels via framer-motion useSpring + useTransform",
+  "Three hard-coded digit places (100s, 10s, 1s)",
+  "Shortest-path rotation logic — offsets > 5 wrap backwards for minimal travel",
+  "Tabular-nums monospace layout for stable width",
+  "Card-themed background and text colors via Tailwind tokens"
+ ],
+ "interactions": [
+  "Update value prop: each place's spring animates to the new digit",
+  "No direct user interaction — display only"
+ ],
+ "when_to_use": [
+  "Dashboard KPI tiles that need to animate from old to new values",
+  "Pricing pages with rolling discount or follower counts",
+  "Game scoreboards or live leaderboard widgets"
+ ],
+ "when_not_to_use": [
+  "Values over 999 — the component is hard-coded to three digits",
+  "Negative numbers or decimals — only non-negative integers work",
+  "Tiny inline counters where the 30px font is too large"
+ ],
+ "accessibility_notes": "The counter renders visible digits but does not use aria-live, so screen readers won't announce updates. Consider wrapping it with an aria-live='polite' off-screen mirror that announces the full numeric value.",
+ "customization_guide": "Pass a value (0-999) as the only prop. To support more digits, add additional Digit components with place values 1000, 10000, etc. The font size, padding, and colors are hard-coded as constants at the top — edit those to reskin the counter.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 59,
+ "tags": [
+  "counter",
+  "odometer",
+  "number",
+  "framer-motion",
+  "spring",
+  "animation",
+  "dashboard",
+  "kpi",
+  "tabular-nums",
+  "tailwind"
+ ],
+ "similar_components": [
+  "bundui/count-animation",
+  "magicui/number-ticker"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

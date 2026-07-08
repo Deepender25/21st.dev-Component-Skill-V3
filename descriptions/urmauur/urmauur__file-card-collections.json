@@ -1,0 +1,85 @@
+{
+ "uid": "urmauur/components/urmauur/file-card-collections",
+ "name": "file-card-collections",
+ "slug": "file-card-collections",
+ "author": "urmauur",
+ "source_path": "components/urmauur/urmauur__file-card-collections.tsx",
+ "url": "https://21st.dev/@urmauur/components/file-card-collections",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "Renders a small 56×72px file-type preview card with a colored corner banner showing the file extension. Based on the `formatFile` prop (doc, pdf, md, csv, xls, ppt, zip, code, html, js, tsx, css, json, img, video, etc.), the card draws a unique mini placeholder illustration of the file's contents — a markdown header skeleton, spreadsheet grid, comma-separated rows, archive stripes, slide preview, code braces, CSS curly braces, JSON braces, image sample, or video play triangle.",
+ "design_language": "Skeuomorphic-mini placeholder aesthetic — the card is a white (dark:bg-secondary) rounded-md with a 1px ring-border, padded to 8px, with a small uppercase colored ribbon at the bottom-right showing the extension. Each file format gets its own color banner (blue for doc, red for pdf, emerald for xls, orange for ppt, purple for zip, etc.) and a unique layout of thin `bg-foreground/5` to `bg-foreground/20` bars/dots representing the file's structure.",
+ "aesthetic": "File-explorer mini-thumbnail — playful, dense, color-coded by file type.",
+ "components_breakdown": [
+  "FileCard: main component that switches on formatFile to render the appropriate placeholder",
+  "DefaultPlaceholder: generic bar-skeleton used for doc/txt and as fallback",
+  "colorBannerMap: Record<FormatFileProps, string> mapping each format to a Tailwind bg-* + text-white class",
+  "FormatFileProps type: union of 27 supported file extensions"
+ ],
+ "key_features": [
+  "27 supported file formats each with unique placeholder illustration",
+  "Color-coded corner ribbon shows the extension in uppercase",
+  "Spreadsheets render a 3-column grid; markdown shows # header; archives show alternating stripes; code shows <tag> braces; CSS/JSON show curly braces",
+  "Dark mode supported via `dark:bg-secondary` on the card body",
+  "Compact 56×72px footprint makes it suitable for grid layouts and file lists",
+  "Pure presentational — no state, no interactions"
+ ],
+ "interactions": [
+  "Purely presentational — no hover, click, or focus states built in"
+ ],
+ "when_to_use": [
+  "File manager UIs where each row needs a visual file-type indicator",
+  "Drag-and-drop upload zones showing recently added files",
+  "Document management dashboards listing many file types"
+ ],
+ "when_not_to_use": [
+  "When you need actual file thumbnails (use the file's real preview image instead)",
+  "In very compact lists where the 56×72px card is too large",
+  "Outside a Tailwind/shadcn-style setup — relies on `@/lib/utils` cn helper"
+ ],
+ "accessibility_notes": "Card container is `aria-hidden`, so it's treated as decorative. Pair with a sibling text label or table cell that names the file for screen readers.",
+ "customization_guide": "Pass `formatFile` (one of 27 supported extensions) to render the right placeholder. To add a new format, extend the `FormatFileProps` union and the `colorBannerMap`, then add a `filePlaceholder` branch. Override the card size by editing the `sizeClass` constant (`w-14 h-18`).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 395,
+ "tags": [
+  "file-card",
+  "thumbnail",
+  "file-type",
+  "icon",
+  "tailwind",
+  "shadcn",
+  "design-system",
+  "color-coded",
+  "skeleton",
+  "file-manager",
+  "saas",
+  "primitive",
+  "static",
+  "decorative"
+ ],
+ "similar_components": [
+  "urmauur/folder-components"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

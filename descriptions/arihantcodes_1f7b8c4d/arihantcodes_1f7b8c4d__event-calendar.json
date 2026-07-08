@@ -1,0 +1,93 @@
+{
+ "uid": "arihantcodes_1f7b8c4d/components/arihantcodes_1f7b8c4d/event-calendar",
+ "name": "EventCalendar",
+ "slug": "event-calendar",
+ "author": "arihantcodes_1f7b8c4d",
+ "source_path": "components/arihantcodes_1f7b8c4d/arihantcodes_1f7b8c4d__event-calendar.tsx",
+ "url": "https://21st.dev/@arihantcodes_1f7b8c4d/components/event-calendar",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2024-12-30T16:13:09.972281",
+ "original_prompt": null,
+ "what_it_does": "Renders a monthly event calendar where users can add and remove subscriptions on specific dates. The 7-column grid displays day-of-week headers and day cells (with adjacent month days muted), each cell showing a number, today's highlight, and event chips with icon, name, and remove-on-hover X button. A Dialog modal lets users add new events (name, day-of-month number, icon URL, color). Uses date-fns for date math and framer-motion for staggered day reveal.",
+ "design_language": "Clean shadcn calendar with grid-cols-7 gap-px bg-muted dividers, min-h-[100px] cells with bg-background, today's date in primary color, and adjacent-month days muted. Event chips have colored borders matching the user-chosen color. Month title slides in on change via framer-motion key animation.",
+ "aesthetic": "Monthly event calendar with add/remove subscription modal.",
+ "components_breakdown": [
+  "EventCalendar — default export managing subscriptions[], currentMonth, and isAddModalOpen state",
+  "Calendar grid — 7-col grid with SUN-SAT headers and day cells from startOfWeek to endOfWeek",
+  "Day cell — time element with date number, today highlight, and event chips",
+  "Event chip — flex div with Image icon, truncated name, and remove X button on hover",
+  "Add Event Dialog — shadcn Dialog with form (name, day-number, icon URL, color picker)"
+ ],
+ "key_features": [
+  "Monthly calendar grid with date-fns date math (startOfWeek, endOfWeek, eachDayOfInterval)",
+  "Add/remove events via Dialog modal with form fields",
+  "Staggered day reveal animation (0.02s delay per cell)",
+  "Month title slides in/out on prev/next navigation",
+  "Today's date highlighted with bg-accent + primary text",
+  "Adjacent-month days muted with bg-muted/50",
+  "Event chips with custom color border + hover remove button",
+  "Color picker input for event color"
+ ],
+ "interactions": [
+  "Click ChevronLeft/Right buttons to navigate months",
+  "Click 'Add Event' button opens Dialog modal",
+  "Submit form: adds event with name, date (day-of-month only), icon URL, color",
+  "Hover event chip: scale 1.05 + reveal X remove button",
+  "Click X on event chip: removes from state"
+ ],
+ "when_to_use": [
+  "Subscription tracking apps (Netflix, Spotify billing reminders)",
+  "Personal event calendars with custom icons and colors",
+  "Scheduling dashboards needing a monthly view"
+ ],
+ "when_not_to_use": [
+  "Apps needing events to persist (state resets on reload — no backend)",
+  "Calendars needing time-of-day (this only takes day-of-month number)",
+  "Multi-day or recurring events (not supported)"
+ ],
+ "accessibility_notes": "Day cells use <time dateTime='yyyy-MM-dd'> for machine-readable dates. Buttons have icon-only X without aria-label. Dialog provides Radix focus trapping. Color input may not be screen-reader friendly without a label association.",
+ "customization_guide": "Replace the Subscription interface and form fields with your event schema. Wire handleAddSubscription/handleRemoveSubscription to a backend API. Add time-of-day support by extending the date input. The 100px min-h per cell can be adjusted for more/less event density.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "next",
+   "date-fns"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 226,
+ "tags": [
+  "calendar",
+  "event",
+  "date-picker",
+  "framer-motion",
+  "date-fns",
+  "shadcn",
+  "lucide-react",
+  "tailwind",
+  "nextjs",
+  "dialog",
+  "form",
+  "animation"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

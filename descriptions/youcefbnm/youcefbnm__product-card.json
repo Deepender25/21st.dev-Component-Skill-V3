@@ -1,0 +1,85 @@
+{
+ "uid": "youcefbnm/components/youcefbnm/product-card",
+ "name": "ProductCard",
+ "slug": "product-card",
+ "author": "youcefbnm",
+ "source_path": "components/youcefbnm/youcefbnm__product-card.tsx",
+ "url": "https://21st.dev/@YoucefBnm/components/product-card",
+ "preview_url": "https://cdn.21st.dev/user_2sdAd21yCZlZRkVtZyf4K8ogkBh/product-card/product-card/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 27,
+ "likes": 0,
+ "bookmarks": 246,
+ "created_at": "2025-02-24T18:39:40.125567",
+ "original_prompt": "Component for displaying multiple product colors images, perfect for your next ecommerce project.",
+ "what_it_does": "Renders an e-commerce product card with multi-color and multi-image support: ProductCard owns activeColor and activeImage state via useSetActiveProduct, ProductCardImages crossfades between per-color image stacks (image[0] at rest, image[1] on hover) using AnimatePresence + opacity variants, and ProductColorsThumbs renders a row of color swatches with a motion.div layoutId highlight that springs between the active swatch. Uses Next.js Image with fill + object-contain and lazy-loaded second images.",
+ "design_language": "Clean e-commerce product card with aspect-video image area, color-swatch row with a spring-animated outline highlight, and a hover-driven image swap. The aesthetic is closest to a modern DTC / Shopify-style product card.",
+ "aesthetic": "ecommerce product card with color swatches",
+ "components_breakdown": [
+  "ProductCard — main component using useSetActiveProduct hook, composes ProductCardImages and ProductColorsThumbs",
+  "useSetActiveProduct — hook owning activeColor and activeImage state plus handleColorChange and handleMouse callbacks",
+  "ProductCardImages — crossfading stack of per-color images with hover-driven image swap (image[0] → image[1])",
+  "ProductColorsThumbs — color-swatch row with a motion.div layoutId highlight that springs between active swatches"
+ ],
+ "key_features": [
+  "Multi-color product support with per-color image stacks",
+  "Hover swaps the product image from image[0] to image[1]",
+  "Spring-animated layoutId highlight follows the active color swatch (stiffness 500, damping 50)",
+  "Crossfade between color variants via AnimatePresence + opacity variants",
+  "Next.js Image with fill + object-contain, lazy-loaded second image",
+  "Accessible color swatches with role=button and aria-label"
+ ],
+ "interactions": [
+  "Hover the image to swap to the secondary product photo",
+  "Hover a color swatch to change the active color and crossfade the image stack",
+  "The active-swatch highlight springs between swatches"
+ ],
+ "when_to_use": [
+  "E-commerce product grid with multiple color variants",
+  "DTC / Shopify-style product cards",
+  "Lookbook / catalog with color swatches",
+  "Anywhere a multi-image, multi-color product card fits"
+ ],
+ "when_not_to_use": [
+  "Apps without Next.js Image installed (the fill + lazy patterns are Next-specific)",
+  "Single-image products — the hover-swap is wasted",
+  "Sections needing a CTA / price / add-to-cart UI (this card only renders images + swatches)"
+ ],
+ "accessibility_notes": "Color swatches use role=button and aria-label='show product color', which is good. Images have descriptive alt text. However the swatch hover-only activation excludes keyboard users — adding onClick or onKeyDown would help.",
+ "customization_guide": "Pass id, images (ProductImagesProps[] with id, color, images[2]) and colors (string[]) props to ProductCard. The aspect-video image area, swatch size (16px) and spring config (stiffness 500, damping 50) are easy to retune. ProductCardImages and ProductColorsThumbs are internal but composable.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 190,
+ "tags": [
+  "card",
+  "product",
+  "ecommerce",
+  "color-swatches",
+  "motion",
+  "ui",
+  "next-js",
+  "image-swap",
+  "interactive",
+  "premium"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

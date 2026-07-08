@@ -1,0 +1,90 @@
+{
+ "uid": "skyleen77/components/skyleen77/tooltip-1",
+ "name": "tooltip-1",
+ "slug": "tooltip-1",
+ "author": "skyleen77",
+ "source_path": "components/skyleen77/skyleen77__tooltip-1.tsx",
+ "url": "https://21st.dev/@animate-ui/components/tooltip-1",
+ "preview_url": "https://cdn.21st.dev/larsen66/tooltip-1/default/preview.1756725461121.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 7,
+ "likes": 0,
+ "bookmarks": 5,
+ "created_at": "2025-09-01T11:17:45.356146",
+ "original_prompt": "Here is Tooltip component",
+ "what_it_does": "A bespoke global tooltip system using React Context + createPortal. TooltipProvider manages a single currently-open tooltip with configurable openDelay/closeDelay; when moving between triggers it instantly swaps content without re-mounting, and the layoutId='tooltip-overlay-{globalId}' motion.div glides the tooltip between positions. TooltipTrigger clones the child and wires onMouseEnter/onFocus/onMouseLeave/onBlur to show/hide. Position is computed manually from the trigger's DOMRect for 12 side/align combinations.",
+ "design_language": "Shadcn-flavored tooltip: rounded-md bg-primary fill-primary px-3 py-1.5 text-sm text-primary-foreground shadow-md w-fit text-balance. A small rotated 45deg square arrow points back at the trigger. Spring transition (stiffness 300, damping 25) for scale/opacity entrance.",
+ "aesthetic": "Polished animated tooltip with shared-layout gliding between triggers.",
+ "components_breakdown": [
+  "TooltipProvider — owns currentTooltip state, openDelay (700) / closeDelay (300) timers, lastCloseTime short-circuit, and the TooltipOverlay portal",
+  "getTooltipPosition — pure function computing x/y/transform/initial-offset for 12 (side × align) combinations from a DOMRect",
+  "TooltipOverlay — AnimatePresence + TooltipPortal rendering the motion.div with layoutId gliding between positions",
+  "TooltipArrow — small rotated square positioned by side",
+  "Tooltip — context provider for content/side/sideOffset/align/alignOffset/arrow per-tooltip config",
+  "TooltipContent — registers children as the tooltip content (renders null)",
+  "TooltipTrigger — clones the child element with ref, mouse/focus handlers, and data-state/data-side/data-align attributes",
+  "useGlobalTooltip / useTooltip — context hooks with helpful errors"
+ ],
+ "key_features": [
+  "Single shared tooltip instance glides between triggers via layoutId (no per-trigger portal cost)",
+  "12 side/align combinations: top/bottom/left/right × start/center/end",
+  "Configurable openDelay (700ms default) and closeDelay (300ms default); instant swap when a tooltip is already open",
+  "Short-circuit: re-opening within closeDelay skips the openDelay",
+  "Scroll listener hides the tooltip immediately (capture phase, any scroll)",
+  "Optional arrow with side-aware positioning",
+  "Mouse + keyboard focus activation"
+ ],
+ "interactions": [
+  "Hover a trigger — tooltip opens after openDelay (or instantly if another is already open)",
+  "Move between triggers — tooltip glides to the new position via layoutId",
+  "Focus a trigger via keyboard — tooltip opens",
+  "Scroll anywhere — tooltip closes immediately",
+  "Blur/leave — tooltip closes after closeDelay"
+ ],
+ "when_to_use": [
+  "Design systems needing a polished animated tooltip that glides between triggers",
+  "Dense UIs with many tooltips where a single shared portal reduces DOM churn",
+  "Apps that want both mouse and keyboard activation with delay tuning"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion or react-dom createPortal",
+  "Tooltip-heavy UIs where the layoutId glide feels busy",
+  "Projects already committed to Radix Tooltip"
+ ],
+ "accessibility_notes": "TooltipTrigger clones the child and wires both mouse and focus events, so keyboard focus shows the tooltip. The trigger exposes data-state/data-side/data-align attributes. There is no aria-describedby wiring by default, so screen reader users may not access the tooltip content programmatically.",
+ "customization_guide": "Wrap your app (or region) in TooltipProvider and tune openDelay/closeDelay/transition. Use Tooltip + TooltipTrigger + TooltipContent per target. Choose side (top/bottom/left/right), align (start/center/end), sideOffset (default 14), alignOffset, and arrow (default true).",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 497,
+ "tags": [
+  "tooltip",
+  "popover",
+  "framer-motion",
+  "layout-animation",
+  "spring",
+  "portal",
+  "interactive",
+  "design-system",
+  "accessibility",
+  "hover"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

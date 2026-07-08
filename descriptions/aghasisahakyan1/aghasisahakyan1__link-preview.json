@@ -1,0 +1,92 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/link-preview",
+ "name": "HoverPeek",
+ "slug": "link-preview",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__link-preview.tsx",
+ "url": "https://21st.dev/@erikx/components/link-preview",
+ "preview_url": "https://cdn.21st.dev/user_2wRb2ACTQ44hvI4zlLmE3zYQQZU/link-preview/hover-peek-demo-page/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 107,
+ "likes": 0,
+ "bookmarks": 479,
+ "created_at": "2025-05-02T14:45:50.03895",
+ "original_prompt": "An interactive link preview component. Displays a preview card on hover, supporting dynamic website screenshots . Features smooth animations (card flip, optional mouse follow) and  magnifying lens effect for inspecting the preview content.",
+ "what_it_does": "Wraps any child element with a Radix HoverCard trigger that, on hover, shows a preview card with a screenshot of the linked URL (via Microlink API for dynamic shots or a static imageSrc). The card subtly follows the mouse horizontally and includes a magnifying lens effect that zooms into the image on hover within the card. Card entrance uses a 3D rotateY flip animation.",
+ "design_language": "Polished link preview — Radix HoverCard portal with perspective:800px for 3D flip entrance, spring-physics mouse follow (stiffness 120, damping 20), and a radial-gradient mask for the lens. Image has white/neutral-900 bg with hairline border + shadow.",
+ "aesthetic": "Hover-reveal link preview card with mouse-follow and magnifying lens.",
+ "components_breakdown": [
+  "HoverPeek — main export, accepts url, peekWidth, peekHeight, imageQuality, isStatic, imageSrc, enableMouseFollow, enableLensEffect, lensZoomFactor, lensSize",
+  "usePreviewSource — hook that returns static image or builds Microlink URL with qss",
+  "useHoverState — hook managing isPeeking, mouse-follow motion values, open/close",
+  "Arc (lens layer) — masked overlay with scaled-up image at mouse position"
+ ],
+ "key_features": [
+  "Microlink API integration for dynamic URL screenshots (with viewport, colorScheme, deviceScaleFactor)",
+  "Static image fallback via isStatic + imageSrc props",
+  "Spring-physics mouse-follow on the card (followX via useSpring)",
+  "Magnifying lens with configurable size (lensSize) and zoom (lensZoomFactor)",
+  "3D rotateY flip entrance/exit animation",
+  "Image load failure fallback ('Preview unavailable')",
+  "Open/close delays configurable via Radix (75ms open, 150ms close)",
+  "lazy loading on the preview image"
+ ],
+ "interactions": [
+  "Hover trigger — card flips in (rotateY 90° → 0°)",
+  "Mouse move over trigger — card follows horizontally with spring",
+  "Mouse move over card image — magnifying lens appears at cursor",
+  "Mouse leave — lens fades, card flips out"
+ ],
+ "when_to_use": [
+  "Blog/article link previews with rich hover cards",
+  "Documentation sites linking to external resources",
+  "Social-style link unfurls with screenshot + zoom"
+ ],
+ "when_not_to_use": [
+  "Apps without Microlink API access (dynamic mode won't work without an API key or proxy)",
+  "Mobile-first UX (hover doesn't translate to touch)",
+  "Performance-critical lists with many link previews"
+ ],
+ "accessibility_notes": "Radix HoverCard provides keyboard focus trigger support. The preview image has alt text. The lens overlay is aria-hidden. Open/close delays may feel slow for keyboard users. No reduced-motion guard on the flip animation.",
+ "customization_guide": "Props cover all visual knobs: peekWidth/peekHeight (default 200×125), lensSize (100px), lensZoomFactor (1.75), enableMouseFollow, enableLensEffect. For static images, pass isStatic=true + imageSrc. For dynamic, just pass url (Microlink fetches the screenshot).",
+ "dependencies": {
+  "runtime": [
+   "@/lib",
+   "@radix-ui/react-hover-card",
+   "framer-motion",
+   "qss"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 304,
+ "tags": [
+  "link-preview",
+  "hover-card",
+  "radix-ui",
+  "microlink",
+  "magnifying-lens",
+  "mouse-follow",
+  "framer-motion",
+  "tailwind",
+  "client-component",
+  "blog"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/animated-search-bar",
+  "aghasisahakyan1/browser-preview"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

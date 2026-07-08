@@ -1,0 +1,92 @@
+{
+ "uid": "edwinvakayil/components/edwinvakayil/one-avatar",
+ "name": "one-avatar",
+ "slug": "one-avatar",
+ "author": "edwinvakayil",
+ "source_path": "components/edwinvakayil/edwinvakayil__one-avatar.tsx",
+ "url": "https://21st.dev/@edwinvakayil/components/one-avatar",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-05T19:47:40.894812",
+ "original_prompt": "",
+ "what_it_does": "An avatar built on Radix Avatar that preloads the image offscreen, fades between fallback initials and the loaded image with spring transitions, and layers a radial-highlight accent, an inset ring, and hover lift / press feedback. Generates up to two-character uppercase initials from fallback/name/alt text when no image is available.",
+ "design_language": "Glassy 3D-ish avatar with a neutral gradient base, radial white highlight at 30%/25%, inset ring, and shadow-[0_18px_40px_rgba(15,23,42,0.16)] for depth. Spring physics drive the image fade-in, hover lift, and press; reduced-motion users get shorter non-spring transitions.",
+ "aesthetic": "Premium SaaS avatar with depth, gloss highlight, and tactile motion; modern, refined.",
+ "components_breakdown": [
+  "Avatar — forwardRef component with image preload, fallback initials, accent, ring, and hover/press motion",
+  "getFallbackLabel — derives 1-2 character uppercase initials from fallback/name/alt",
+  "getAltText — resolves alt from alt or name",
+  "resolveImageStatus — maps Radix loading status to internal idle/loaded/error",
+  "get*Transition / get*Animate / get*Hover helpers — per-layer motion factories"
+ ],
+ "key_features": [
+  "Offscreen image preload with idle/loaded/error status",
+  "Spring-driven fade between fallback initials and loaded image",
+  "Auto-generated 1-2 character uppercase initials",
+  "Radial highlight accent layer",
+  "Inset ring for glassy depth",
+  "Hover lift (scale 1.02, y -1) and press (scale 0.995) feedback",
+  "Reduced-motion aware via MotionConfig + system preference",
+  "Light/dark inverted gradient base"
+ ],
+ "interactions": [
+  "Hover lifts the avatar with spring",
+  "Tap presses the avatar slightly",
+  "Image load fades in over the fallback",
+  "Accent and ring subtly scale on hover"
+ ],
+ "when_to_use": [
+  "User profile avatars in headers, comment threads, or lists",
+  "Team member grids where image load failures need graceful fallback",
+  "Anywhere a premium avatar with tactile hover is desired"
+ ],
+ "when_not_to_use": [
+  "Tiny avatar lists (the spring/hover overhead is wasted)",
+  "Cases needing square or rounded-rect avatars (this is rounded-full only)",
+  "Projects avoiding framer-motion"
+ ],
+ "accessibility_notes": "Built on Radix AvatarPrimitive which provides proper role=img semantics when an image loads. Alt text is derived from alt or name; fallback initials are decorative. The root motion.div passes through arbitrary props but authors should ensure aria-label or aria-hidden as appropriate.",
+ "customization_guide": "Pass src, fallback, alt, name, loading ('eager' | 'lazy'), and reducedMotion. The 11x11 size is hard-coded in className — override via className. The motion factory functions (getRootTransition, getImageTransition, etc.) tune every animation; edit the constants for stiffer/softer feel.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@radix-ui/react-avatar"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 369,
+ "tags": [
+  "avatar",
+  "radix-ui",
+  "framer-motion",
+  "spring",
+  "image-preload",
+  "fallback",
+  "initials",
+  "glassy",
+  "hover-lift",
+  "saas",
+  "reduced-motion",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "edwinvakayil/one-avatar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

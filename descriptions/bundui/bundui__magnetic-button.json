@@ -1,0 +1,84 @@
+{
+ "uid": "bundui/components/bundui/magnetic-button",
+ "name": "MagneticButton",
+ "slug": "magnetic-button",
+ "author": "bundui",
+ "source_path": "components/bundui/bundui__magnetic-button.tsx",
+ "url": "https://21st.dev/@bundui/components/magnetic-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A wrapper that makes any child element behave like a magnetic button — when the user hovers and moves the mouse, the element springs towards the cursor proportional to a configurable distance factor (default 0.6). On mouse leave the position springs back to center. It works on any child via a single ref and a global mousemove listener.",
+ "design_language": "Pure interaction utility with no visual styling — it's a transparent motion.div that delegates all appearance to its children. The spring config (damping 100, stiffness 400) gives a tight, snappy follow rather than a wobbly one.",
+ "aesthetic": "Headless magnetic-hover wrapper for any element",
+ "components_breakdown": [
+  "MagneticButton (named export): motion.div wrapper with mouseenter/leave state and a document-level mousemove listener that updates x/y motion values",
+  "Internal calculateDistance: computes cursor offset from element center and applies the distance multiplier",
+  "useSpring wrappers: smooth the x and y motion values with the SPRING_CONFIG constants"
+ ],
+ "key_features": [
+  "Wraps any child — pass a button, link, image, or icon",
+  "Configurable magnetic strength via distance prop (0..1)",
+  "Spring-smoothed follow with damping 100 / stiffness 400",
+  "Resets to center on mouse leave",
+  "Document-level mousemove listener (works even when cursor is just outside the element)"
+ ],
+ "interactions": [
+  "Mouse enter: activates the magnetic effect",
+  "Mouse move (anywhere on page while hovered): element springs towards cursor",
+  "Mouse leave: element springs back to origin"
+ ],
+ "when_to_use": [
+  "Hero CTAs that should feel playful and tactile",
+  "Navigation items or icon buttons in interactive portfolios",
+  "Creative agency sites where every micro-interaction matters"
+ ],
+ "when_not_to_use": [
+  "Forms or admin UIs where predictable hit targets matter more than delight",
+  "Mobile-only contexts — there's no touch handler, only mousemove",
+  "Pages with many magnetic elements — each attaches a global listener"
+ ],
+ "accessibility_notes": "The wrapper is a div with no semantic role, so screen readers see only the child. Keyboard users get no magnetic effect (which is fine — it's purely decorative), but the child element must itself be focusable for keyboard activation to work.",
+ "customization_guide": "Pass any child element and optionally adjust the distance prop (lower = subtler, higher = more aggressive). The spring config is hard-coded in SPRING_CONFIG — edit it for a softer or stiffer feel. To use this on a real button, wrap your Button component as the child.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 64,
+ "tags": [
+  "button",
+  "magnetic",
+  "hover",
+  "framer-motion",
+  "spring",
+  "interactive",
+  "headless",
+  "wrapper",
+  "micro-interaction",
+  "cursor"
+ ],
+ "similar_components": [
+  "magicui/magnetic",
+  "builduilabs/magnetic-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

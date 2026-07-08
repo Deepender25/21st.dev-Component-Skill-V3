@@ -1,0 +1,83 @@
+{
+ "uid": "danielpetho/components/danielpetho/pixel-trail",
+ "name": "PixelTrail",
+ "slug": "pixel-trail",
+ "author": "danielpetho",
+ "source_path": "components/danielpetho/danielpetho__pixel-trail.tsx",
+ "url": "https://21st.dev/@danielpetho/components/pixel-trail",
+ "preview_url": "https://cdn.21st.dev/user_danielpetho/pixel-trail/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-29T14:50:23.925651",
+ "original_prompt": null,
+ "what_it_does": "Renders a grid of small pixel-sized dots that fill a container. As the mouse moves over the container, the dot under the cursor is animated from opacity 1 to 0 over a configurable fadeDuration, leaving a transient trail of lit pixels that decay behind the cursor. Each dot is memoized and exposes its animate function via a DOM property to avoid React re-renders.",
+ "design_language": "No chrome — the container is absolutely positioned to fill its parent and the dots are sized via the pixelSize prop (default 20px). The visual style depends entirely on the pixelClassName you pass; without one, the dots are invisible until activated.",
+ "aesthetic": "Pixel-art cursor trail with a configurable decay, suitable for hero backgrounds and playful interactive sections.",
+ "components_breakdown": [
+  "PixelTrail — container that measures its size, builds a rows×columns grid of PixelDot, and routes mouse-move events to the correct dot",
+  "PixelDot (memoized) — single motion.div that exposes an __animatePixel function on its DOM node so the parent can trigger its opacity fade imperatively"
+ ],
+ "key_features": [
+  "Grid dimensions derived from container size and pixelSize",
+  "Per-dot fade animation via framer-motion's useAnimationControls",
+  "Imperative DOM-attached animate function avoids per-frame React re-renders",
+  "Configurable fadeDuration and delay per dot",
+  "Custom pixelClassName for color/size theming"
+ ],
+ "interactions": [
+  "Mouse move over the container triggers the dot under the cursor",
+  "Each triggered dot fades from opacity 1 to 0 over fadeDuration"
+ ],
+ "when_to_use": [
+  "Hero backgrounds that need a playful cursor-follow effect",
+  "Portfolio pieces with a pixel-art aesthetic",
+  "Interactive decorative panels where a soft trail adds life"
+ ],
+ "when_not_to_use": [
+  "Mobile-first pages (no cursor) — fall back to a passive animation",
+  "Accessibility-critical interfaces where motion would distract",
+  "Performance-sensitive pages with very small pixelSize (many dots)"
+ ],
+ "accessibility_notes": "Purely decorative; pair with prefers-reduced-motion to disable the effect. The container is pointer-events-auto so it will intercept clicks if placed above content.",
+ "customization_guide": "Pass pixelSize, fadeDuration, delay, className, and pixelClassName. Use pixelClassName to set the dot's background color and any border styling — without it, the trail is invisible.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "uuid"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 129,
+ "tags": [
+  "mouse-tracking",
+  "pixel-art",
+  "cursor-trail",
+  "framer-motion",
+  "interactive",
+  "hero",
+  "background-effect",
+  "grid",
+  "memoized",
+  "imperative-animation"
+ ],
+ "similar_components": [
+  "danielpetho/image-trail",
+  "danielpetho/text-cursor-proximity"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

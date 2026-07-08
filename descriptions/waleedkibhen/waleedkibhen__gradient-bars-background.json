@@ -1,0 +1,97 @@
+{
+ "uid": "waleedkibhen/components/waleedkibhen/gradient-bars-background",
+ "name": "gradient-bars-background",
+ "slug": "gradient-bars-background",
+ "author": "waleedkibhen",
+ "source_path": "components/waleedkibhen/waleedkibhen__gradient-bars-background.tsx",
+ "url": "https://21st.dev/@waleedkibhen/components/gradient-bars-background",
+ "preview_url": "https://cdn.21st.dev/97711f30-65ab-4404-a7f3-e404692a0053/default/preview/1737106458118.png",
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 167,
+ "likes": 7,
+ "bookmarks": 16,
+ "created_at": "2025-01-17T11:47:38.161447",
+ "original_prompt": "Gradient bars background wrapper",
+ "what_it_does": "A reusable full-screen background wrapper that renders N vertical gradient bars whose heights curve from center (short) to edges (tall), with a pulsing animation. Accepts children rendered in a centered z-10 layer. Configurable bar count, gradient colors, animation duration, and background color.",
+ "design_language": "Abstract gradient bars — flexbox row of N bars each with linear-gradient(to top, gradientFrom, gradientTo), transform-origin bottom, scaleY driven by center distance. The pulse keyframe oscillates between initial-scale and 70% of it.",
+ "aesthetic": "ambient pulsing bars background, configurable palette",
+ "components_breakdown": [
+  "GradientBars (internal) — renders N bars with calculated heights + pulse animation + @keyframes pulseBar",
+  "Component (default) — section wrapper with bg + GradientBars + optional children layer"
+ ],
+ "key_features": [
+  "Configurable: numBars (default 7), gradientFrom, gradientTo, animationDuration, backgroundColor",
+  "Center-curve height formula: `minHeight + (maxHeight - minHeight) * pow(distanceFromCenter * 2, 1.2)`",
+  "CSS custom property `--initial-scale` per bar to drive the pulse keyframe",
+  "Children render in z-10 centered layer above bars"
+ ],
+ "interactions": [
+  "Ambient pulse — bars oscillate between full and 70% of their height",
+  "Staggered via `animationDelay: ${index * 0.1}s`"
+ ],
+ "when_to_use": [
+  "As a reusable wrapper for hero sections needing animated bars",
+  "Background for any content where pulsing vertical gradients fit",
+  "Pair with the gradient-bar-hero-section for consistent visual language"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained pages — N bars × continuous CSS animation",
+  "Where bars compete with content readability"
+ ],
+ "accessibility_notes": "Bars are decorative but lack `aria-hidden='true'`. They use transform/animation only, no semantic content. Add `prefers-reduced-motion` guard if needed.",
+ "customization_guide": "Pass `numBars`, `gradientFrom`, `gradientTo`, `animationDuration`, `backgroundColor`, and `children`. The pulse keyframe is defined inline — adjust `0.7` multiplier for amplitude.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 116,
+ "tags": [
+  "background",
+  "gradient-bars",
+  "pulse",
+  "animation",
+  "wrapper",
+  "configurable",
+  "ambient",
+  "css-animation",
+  "marketing",
+  "abstract"
+ ],
+ "similar_components": [
+  "waleedkibhen/gradient-bar-hero-section",
+  "waleedkibhen/retro-grid"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "rgb(10,10,10)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "rgb(255,60,0)",
+    "format": "rgb",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 2
+ }
+}

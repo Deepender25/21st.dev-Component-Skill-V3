@@ -1,0 +1,81 @@
+{
+ "uid": "osmosupply/components/osmosupply/parallax-scrolling",
+ "name": "parallax-scrolling",
+ "slug": "parallax-scrolling",
+ "author": "osmosupply",
+ "source_path": "components/osmosupply/osmosupply__parallax-scrolling.tsx",
+ "url": "https://21st.dev/@osmosupply/components/parallax-scrolling",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a fixed-height parallax section that scrolls layered images (and a 'Parallax' title) at different vertical speeds using GSAP ScrollTrigger with a Lenis-powered smooth scroll. As the section enters the viewport, four data-parallax-layer elements translate by 70%, 55%, 40% and 10% of their height, creating a depth effect before transitioning into a follow-up content section with an SVG icon.",
+ "design_language": "Editorial scrolling landing-page aesthetic with full-width layered webp images, a black-line overflow element, and a fade scrim to blend into the next section. Movement is precise and linear (ease:'none') so layers stay anchored to scroll progress.",
+ "aesthetic": "Osmo-supply style scroll-driven hero parallax",
+ "components_breakdown": [
+  "ParallaxComponent: registers GSAP ScrollTrigger and Lenis, builds a timeline scrubbed to scroll, animates four layer elements",
+  "parallax__layers section: stacks layer-1..4 images plus a centered 'Parallax' title element",
+  "parallax__content section: follow-up block with an inline SVG osmo icon and credits markup"
+ ],
+ "key_features": [
+  "GSAP ScrollTrigger with scrub:0 tying layer yPercent to scroll progress",
+  "Lenis smooth-scroll wired into GSAP ticker with cleanup on unmount",
+  "Four depth tiers (70/55/40/10 yPercent) for a stacked parallax illusion",
+  "Cleanup kills all ScrollTrigger instances and the Lenis raf loop",
+  "Layered image sources hosted on Webflow CDN"
+ ],
+ "interactions": [
+  "Vertical page scroll drives the parallax timeline",
+  "No hover or click interactions; purely scroll-driven"
+ ],
+ "when_to_use": [
+  "Marketing hero sections wanting layered depth on scroll",
+  "Portfolio or agency landing pages with editorial scroll choreography",
+  "Product reveals where layered illustration sells the story"
+ ],
+ "when_not_to_use": [
+  "Dashboards or app UIs where Lenis hijacking scroll is undesirable",
+  "Pages that must work without JS or with reduced motion preferences (the component does not check prefers-reduced-motion)",
+  "Tight performance budgets on mobile — multiple large webp layers and ScrollTrigger can be heavy"
+ ],
+ "accessibility_notes": "The layered images use empty alt text and the title is decorative; the section relies entirely on visual storytelling with no text alternatives for screen readers. Reduced-motion users are not honored.",
+ "customization_guide": "Swap the four layer src URLs and the title text to repurpose; adjust the yPercent values in the layers array to deepen or flatten the parallax. Styles live in external CSS classes (parallax__*) so structural restyling requires editing the linked stylesheet, not the component.",
+ "dependencies": {
+  "runtime": [
+   "gsap",
+   "@studio-freight/lenis"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 82,
+ "tags": [
+  "parallax",
+  "scroll-animation",
+  "gsap",
+  "lenis",
+  "marketing",
+  "hero",
+  "layered",
+  "editorial",
+  "scroll-trigger",
+  "landing-page"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,94 @@
+{
+ "uid": "abhinavcdev/components/abhinavcdev/interactive-portfolio-terminal-component",
+ "name": "interactive-portfolio-terminal-component",
+ "slug": "interactive-portfolio-terminal-component",
+ "author": "abhinavcdev",
+ "source_path": "components/abhinavcdev/abhinavcdev__interactive-portfolio-terminal-component.tsx",
+ "url": "https://21st.dev/@abhinavcdev/components/interactive-portfolio-terminal-component",
+ "preview_url": "https://cdn.21st.dev/abhinavcdev/interactive-portfolio-terminal-component/default/preview.1755112238764.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 34,
+ "likes": 0,
+ "bookmarks": 56,
+ "created_at": "2025-08-13T19:10:42.769369",
+ "original_prompt": "A sleek, fully functional terminal-style  component built with React and TypeScript. Features a retro ASCII art header, command-line navigation, custom command addition capability.\n\nNote : All the commands and content is simulated this is not a real terminal.",
+ "what_it_does": "Renders a fake developer-terminal portfolio with an ASCII-art WELCOME banner, a blinking cursor prompt (john@portfolio:~$), and seven simulated commands (help, about, projects, skills, experience, education, contact, clear). The user types into an autofocus input, presses Enter to dispatch, and the simulated output is appended to a scrollable history. ArrowUp/Down navigates command history; clicking anywhere in the terminal refocuses the input. URLs and emails in outputs are auto-linked.",
+ "design_language": "Classic green-on-black retro terminal — bg-black surface, text-green-400 primary, text-cyan-400 for the prompt and links, text-gray-300 for output body, with a three-dot macOS-style header bar in bg-gray-800 and a footer hint bar. ASCII art banner dominates the initial output, monospace throughout via font-mono. A pulsing █ block cursor signals the input is live.",
+ "aesthetic": "Retro hacker portfolio terminal — green-on-black, ASCII banner, blinking cursor.",
+ "components_breakdown": [
+  "PortfolioTerminal (default export): owns history array, currentCommand string, historyIndex, and refs to bottomRef/terminalRef/inputRef",
+  "commands object: map of command name → function returning a string (or empty for clear). Each function returns pre-formatted multi-line ASCII / table content",
+  "handleCommand(): trims/lowercases input, looks up the command, falls back to 'Command not found', appends to history (unless clear)",
+  "handleKeyDown(): Enter → dispatch; ArrowUp/Down → walk command history with bounds clamping",
+  "renderOutput(output): splits text by URL regex and email regex, returning <a> tags for matches and <span> for the rest",
+  "Auto-focus effect: adds a click listener on terminalRef that focuses inputRef",
+  "Auto-scroll effect: bottomRef.scrollIntoView on every history change"
+ ],
+ "key_features": [
+  "Eight simulated commands with rich ASCII / formatted output (help, about, projects, skills, experience, education, contact, clear)",
+  "Blinking cursor via animate-pulse on a █ character",
+  "Command history navigation with ArrowUp/Down, clamped to history bounds",
+  "Auto-detection and hyperlinking of URLs (https?://) and emails (mailto:) in command output",
+  "Autofocus input on mount + click-to-focus anywhere in the terminal",
+  "Auto-scroll to bottom on every new history entry",
+  "Custom scrollbar styling (scrollbarWidth: thin, scrollbarColor: #10b981 #1f2937)",
+  "macOS-style window chrome (red/yellow/green dots) with online status indicator"
+ ],
+ "interactions": [
+  "Type a command + Enter → output appended to history",
+  "ArrowUp → recall previous command (clamped to oldest)",
+  "ArrowDown → recall next command (clamped to most recent)",
+  "Click anywhere in the terminal → input refocuses",
+  "Hover URL → text-cyan-300 + underline; click → opens in new tab",
+  "Hover email → text-cyan-300 + underline; click → opens mailto:",
+  "Type 'clear' → history array is emptied"
+ ],
+ "when_to_use": [
+  "Developer portfolios that want a memorable, interactive command-line interface",
+  "Conference / hackathon demo booths where typing 'help' is more engaging than a static page",
+  "Retro / cyberpunk themed sites that lean into terminal aesthetics",
+  "Personal sites where the content (projects, skills, contact) is naturally hierarchical and command-shaped"
+ ],
+ "when_not_to_use": [
+  "Sites where content needs to be discoverable without knowing the command list — there's no menu of buttons, only a 'help' command",
+  "Mobile-first designs: the input has no on-screen keyboard handling and the layout assumes desktop aspect",
+  "Apps that need real shell execution — this is purely simulated, no real subprocess or eval",
+  "Accessibility-critical contexts — there's no ARIA live region for new output, and screen readers won't announce appended history"
+ ],
+ "accessibility_notes": "The input is autofocus and the terminal click-refocuses it (good for keyboard users), but new output is appended to a div with no aria-live region so screen readers won't announce it. The terminal container has no role='log' or aria-label, and the macOS window dots are decorative divs without aria-hidden. Color contrast (green-400 on black) is high, which is fine for vision.",
+ "customization_guide": "Edit the commands object to add or rename commands — each command is a function returning a string. Replace the ASCII banner, projects list, skills matrix, etc. inline. To retheme, swap text-green-400 / text-cyan-400 / bg-black for other Tailwind colors. To extend, register custom commands that take args by parsing currentCommand before dispatch. To make it accessible, wrap the history container in role='log' aria-live='polite' and add aria-hidden to the decorative window dots.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 314,
+ "tags": [
+  "terminal",
+  "portfolio",
+  "command-line",
+  "retro",
+  "ascii-art",
+  "interactive",
+  "client-component",
+  "developer",
+  "green-on-black",
+  "command-history",
+  "autofocus",
+  "monospace"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

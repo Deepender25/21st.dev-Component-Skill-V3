@@ -1,0 +1,95 @@
+{
+ "uid": "suraj-xd/components/suraj-xd/google-drive-uploader-toast",
+ "name": "google-drive-uploader-toast",
+ "slug": "google-drive-uploader-toast",
+ "author": "suraj-xd",
+ "source_path": "components/suraj-xd/suraj-xd__google-drive-uploader-toast.tsx",
+ "url": "https://21st.dev/@suraj-xd/components/google-drive-uploader-toast",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-26T15:30:15.319972",
+ "original_prompt": "",
+ "what_it_does": "A Google-Drive-style upload toast that pops up in the bottom-right when files are added. Each upload row shows a file-type icon, file name, circular progress ring during upload, then a success/error icon. A demo page lets you trigger 10 file-type uploads with simulated progress (5–10s) and a 60% chance of success.",
+ "design_language": "Google Drive aesthetic: rounded-[20px] white card with blue-300 border, blue accent for uploading items, green for success, red for error. File-type icons are coloured per type (PDF red, ZIP grey, JPG yellow, DOC blue, XLS green, PPT orange, MP4 purple, MP3 pink, JS indigo). The progress is a circular SVG ring.",
+ "aesthetic": "Google Drive upload toast with circular progress.",
+ "components_breakdown": [
+  "Component — default exported demo with file-type buttons",
+  "DriveUploadToast — internal toast component with header + collapsible list",
+  "UploadItemRow — internal per-file row with icon, name, progress, status",
+  "CircleProgress — internal SVG circular progress ring",
+  "FileIcon — internal per-type icon picker (lucide)",
+  "StatusIcon — internal success/error icon swap",
+  "useUploadStore — internal state hook for items",
+  "useUploadSimulation — internal hook simulating 5–10s upload with 60% success"
+ ],
+ "key_features": [
+  "10 file-type buttons (PDF, ZIP, JPG, DOC, XLS, PPT, MP4, MP3, JS, TXT)",
+  "Max 6 concurrent uploads enforced",
+  "Circular SVG progress ring with stroke-dasharray",
+  "Simulated 5–10s upload with 60% success rate",
+  "Collapsible toast header (chevron up/down)",
+  "Clear-all button removes all items",
+  "Per-item remove button (X) with hover state",
+  "Dark mode support (dark: variants throughout)"
+ ],
+ "interactions": [
+  "Click a file-type button to start a simulated upload",
+  "Click chevron to collapse/expand the list",
+  "Click X to remove a single item",
+  "Click 'Clear all' to clear all items",
+  "Hover uploading item shows X over the progress ring"
+ ],
+ "when_to_use": [
+  "Cloud-storage apps with upload feedback",
+  "Document managers needing a Drive-like toast",
+  "Anywhere multiple file uploads with progress are needed",
+  "Demo of circular progress + file-type icons"
+ ],
+ "when_not_to_use": [
+  "Production apps (the upload is simulated, not real)",
+  "Apps needing real upload progress (replace useUploadSimulation with actual upload logic)"
+ ],
+ "accessibility_notes": "Buttons have title attributes for collapse/expand/clear. File icons have implicit alt via title attribute on the row span. No aria-live for status changes — consumers should add announcements. The progress ring is decorative; no role='progressbar'.",
+ "customization_guide": "Extract DriveUploadToast for production use; replace useUploadSimulation with real upload logic. Customize the demoFileTypes array for your app's file types. The toast is positioned bottom-right by default — override via className. The MAX_UPLOADS constant (6) is hardcoded.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 476,
+ "tags": [
+  "toast",
+  "upload",
+  "progress",
+  "google-drive-like",
+  "tailwind",
+  "lucide-react",
+  "circular-progress",
+  "dark-mode",
+  "saas",
+  "file-upload",
+  "simulation"
+ ],
+ "similar_components": [
+  "starc007/be-ui-file-upload",
+  "suraj-xd/claude-style-ai-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

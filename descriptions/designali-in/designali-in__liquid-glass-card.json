@@ -1,0 +1,86 @@
+{
+ "uid": "designali-in/components/designali-in/liquid-glass-card",
+ "name": "liquid-glass-card",
+ "slug": "liquid-glass-card",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__liquid-glass-card.tsx",
+ "url": "https://21st.dev/@aliimam/components/liquid-glass-card",
+ "preview_url": "https://cdn.21st.dev/designali-in/liquid-glass-card/default/preview.1755486352972.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2890,
+ "likes": 0,
+ "bookmarks": 3260,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "Bundles a standard shadcn-style Card (Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter) plus a LiquidCard variant that applies a #container-glass SVG displacement filter (feTurbulence + feDisplacementMap scale 120 + feGaussianBlur stdDeviation 4) to its backdrop, with dark-mode-aware inset box-shadows for an Apple visionOS-style refractive glass effect. The GlassFilter SVG def is rendered once per LiquidCard instance.",
+ "design_language": "Two card systems in one file: standard shadcn flat Card with data-slot attributes for theming, and LiquidCard with visionOS-inspired refractive glass material using SVG turbulence displacement of backdrop content. The LiquidCard shadow stack uses 9 inset shadow layers in light mode and a mirrored set in dark mode.",
+ "aesthetic": "Standard shadcn card + visionOS liquid glass card variant.",
+ "components_breakdown": [
+  "Card: shadcn-style card with data-slot='card', bg-card text-card-foreground, rounded-xl border py-6.",
+  "CardHeader: grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6.",
+  "CardTitle: leading-none font-semibold.",
+  "CardDescription: text-muted-foreground text-sm.",
+  "CardAction: col-start-2 row-span-2 row-start-1 self-start justify-self-end.",
+  "CardContent: px-6.",
+  "CardFooter: flex items-center px-6.",
+  "LiquidCard: applies backdrop-filter url(#container-glass) + 9-layer inset shadow stack (dark-mode aware).",
+  "GlassFilter: hidden SVG with feTurbulence baseFrequency 0.02 + feDisplacementMap scale 120 + feGaussianBlur stdDeviation 4."
+ ],
+ "key_features": [
+  "Standard shadcn Card primitives with data-slot attributes",
+  "LiquidCard variant with SVG turbulence displacement of backdrop content",
+  "Dark-mode-aware inset shadow stack (9 layers, mirrored for dark)",
+  "GlassFilter SVG renders per-instance via feTurbulence + feDisplacementMap + feGaussianBlur",
+  "bg-transparent card background to let the backdrop-filter show through",
+  "All components accept className and spread props"
+ ],
+ "interactions": [
+  "Passive — display components; no interactions"
+ ],
+ "when_to_use": [
+  "visionOS-style glass card UIs over photographic or gradient backgrounds",
+  "Marketing cards needing a refractive glass material",
+  "Design systems wanting both flat shadcn cards and liquid-glass variants"
+ ],
+ "when_not_to_use": [
+  "Apps where the SVG displacement filter is too expensive (multiple cards on screen)",
+  "Pages without an interesting backdrop — the glass effect needs something to refract",
+  "Sections requiring high text contrast — the glass tint may reduce legibility"
+ ],
+ "accessibility_notes": "Cards use semantic <div> structure. The LiquidCard's visual effect is decorative. For screen readers, ensure heading hierarchy (CardTitle should map to h2/h3 appropriately based on context). No aria attributes beyond defaults.",
+ "customization_guide": "Use standard Card primitives for flat cards. Use LiquidCard for the glass effect — it accepts the same className/props as Card. The GlassFilter displacement scale (120) controls refraction intensity — lower for subtle, higher for dramatic. The 9-layer inset shadow stack can be tuned per card via className override.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 156,
+ "tags": [
+  "card",
+  "glassmorphism",
+  "visionos",
+  "svg-filter",
+  "shadcn",
+  "liquid-glass",
+  "dark-mode",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/liquid-glass-button",
+  "designali-in/shine-border",
+  "designali-in/glowing-shadow"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

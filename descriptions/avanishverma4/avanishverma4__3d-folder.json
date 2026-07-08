@@ -1,0 +1,96 @@
+{
+ "uid": "avanishverma4/components/avanishverma4/3d-folder",
+ "name": "3d-folder",
+ "slug": "3d-folder",
+ "author": "avanishverma4",
+ "source_path": "components/avanishverma4/avanishverma4__3d-folder.tsx",
+ "url": "https://21st.dev/@avanishverma4/components/3d-folder",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-12-18T13:22:02.464133",
+ "original_prompt": null,
+ "what_it_does": "Renders a portfolio-style 3D folder of stacked project cards that fan out on mount and stack back when collapsed. Clicking a card opens a full-screen lightbox that animates from the card's screen position, supports arrow-key navigation, prev/next buttons, pagination dots, and an external-link action. Includes a dark-mode toggle.",
+ "design_language": "Dark editorial portfolio: card backgrounds in muted card color with hairline white/5 borders, gradient overlays from black/90 to transparent, and tight uppercase tracking-tighter captions. Lightbox uses backdrop-blur and a centered image with a side panel of metadata. Accent rings appear on hover.",
+ "aesthetic": "Cinematic portfolio gallery with 3D card fan and morphing lightbox.",
+ "components_breakdown": [
+  "ProjectCard (forwardRef): absolutely-positioned card with rotation/translation computed from index relative to center, hover lift, gradient overlay, and title caption",
+  "ImageLightbox: full-screen modal that animates open from sourceRect, with internal index state, sliding transitions, prev/next/dot navigation, keyboard support, and Escape-to-close",
+  "FolderStack: composes N ProjectCards in a fan, handles selection, mounts/unmounts the lightbox",
+  "App: page wrapper with dark-mode toggle and project data"
+ ],
+ "key_features": [
+  "Card fan computed from middleIndex: rotation = factor * 25deg, x = factor * 85px, y = abs(factor) * 12px",
+  "Lightbox morphs from the clicked card's DOMRect using useLayoutEffect + requestAnimationFrame double-rAF",
+  "Arrow-key (Left/Right) and Escape keyboard navigation",
+  "Pagination dots with sliding transition (400ms debounce between navigations)",
+  "Body scroll-lock while lightbox is open",
+  "cn() utility with clsx + tailwind-merge for class composition",
+  "Dark-mode toggle synced to html.dark class"
+ ],
+ "interactions": [
+  "Click a fanned card to open the lightbox morphing from its position",
+  "Press ArrowLeft/ArrowRight to navigate images, Escape to close",
+  "Click prev/next arrow buttons in the lightbox header",
+  "Click pagination dots to jump to a specific image",
+  "Hover a card to lift, scale, and ring it with accent color",
+  "Toggle dark mode from the top-right pill"
+ ],
+ "when_to_use": [
+  "Portfolio or case-study gallery pages",
+  "Photography or design-work showcases",
+  "Product image galleries that need a tactile 3D feel",
+  "Anywhere a lightbox with morph-open animation is desired"
+ ],
+ "when_not_to_use": [
+  "Mobile-first contexts (fan math is calibrated for desktop widths)",
+  "Simple list galleries (overkill)",
+  "Pages where reduced motion must be honored (no guard)"
+ ],
+ "accessibility_notes": "Lightbox has keyboard support (Escape, ArrowLeft, ArrowRight) and locks body scroll. Cards are clickable divs without button semantics or aria-haspopup, which is a missed opportunity. Images have alt text. No focus trap inside the lightbox.",
+ "customization_guide": "Replace the projects array (id, image, title) with your own assets. Tweak rotation (25deg) and translation (85px/12px) constants inside ProjectCard to adjust the fan tightness. The morph animation duration is set in CSS transitions (700ms cubic-bezier); change those values to speed up or slow down the lightbox open/close.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 550,
+ "tags": [
+  "gallery",
+  "lightbox",
+  "card-fan",
+  "3d",
+  "portfolio",
+  "dark-mode",
+  "keyboard-navigation",
+  "modal",
+  "hover-animation",
+  "morph-animation",
+  "image-carousel",
+  "marketing"
+ ],
+ "similar_components": [
+  "avanishverma4/thumbnail-carousel",
+  "avanishverma4/animated-carousel",
+  "avanishverma4/stack-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

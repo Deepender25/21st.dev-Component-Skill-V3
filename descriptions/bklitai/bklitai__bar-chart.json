@@ -1,0 +1,206 @@
+{
+ "name": "bar-chart",
+ "slug": "bar-chart",
+ "author": "bklitai",
+ "url": "https://21st.dev/@bklitai/components/bar-chart",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a fully-featured, declarative BarChart built on @visx primitives, with a context-provider architecture that exposes data, scales, tooltips, stacked offsets, and bar geometry to child components. Compose BarXAxis, BarYAxis, Grid, Bar, BarLineIndicator, Legend, LegendItem, ChartTooltip, and PatternLines children to assemble the chart. Supports vertical or horizontal orientation, stacked series, configurable bar gap/width, hover tooltips with custom TooltipRow rendering, animated grow-in via clip-path, and pattern fills.",
+ "design_language": "Engineer-grade bar chart toolkit matching the bklitai area-chart family - clean SVG primitives, hairline grids, monochrome palettes with optional pattern fills, and a clip-path grow-in entrance. The composition model and context API mirror the area-chart so the two families share mental model and theming.",
+ "aesthetic": "Modern analytics dashboard bar chart, restrained and composable",
+ "components_breakdown": [
+  "BarChart - top-level responsive wrapper using @visx/responsive ParentSize; takes data, xDataKey, margin, animationDuration, aspectRatio, barGap, barWidth, orientation, stacked, stackGap, className, and children",
+  "BarChartInner - internal provider that builds scales, computes bar geometry and stack offsets, manages hover/tooltip state, and renders the SVG with a transparent interaction rect",
+  "BarChartProvider / useChart - context and hook exposing data, scales, dimensions, margin, accessors, tooltip state, and bar geometry to children",
+  "Grid - rows + columns overlay",
+  "BarXAxis / BarYAxis - axis tick rendering for vertical and horizontal orientations",
+  "Bar - individual bar with stroke, fill, grow-in animation, and per-bar hover",
+  "BarLineIndicator - vertical line indicator that follows the hovered bar",
+  "Legend / LegendItem / LegendMarker / LegendLabel - legend composition primitives",
+  "ChartTooltip - portal-rendered tooltip with custom TooltipRow rendering",
+  "PatternLines - SVG pattern fill helper"
+ ],
+ "key_features": [
+  "Composable context-provider API: drop Axis/Grid/Bar/Legend/Tooltip children inside BarChart",
+  "Vertical or horizontal orientation via the orientation prop",
+  "Stacked series with configurable stackGap",
+  "Configurable barGap (fraction of band) and explicit barWidth override",
+  "Hover tooltips with d3-array bisector and portal rendering",
+  "Custom ChartTooltip with TooltipRow composition",
+  "BarLineIndicator follows hovered bar for crosshair-style highlighting",
+  "Animated grow-in entrance via clip-path",
+  "Pattern fill support via PatternLines export"
+ ],
+ "interactions": [
+  "Hover the chart: tooltip snaps to nearest bar; BarLineIndicator follows",
+  "Mouse leave: tooltip and indicator clear",
+  "Mount: bars animate in via clip-path width transition",
+  "Resize parent: chart re-measures and re-renders via ParentSize"
+ ],
+ "when_to_use": [
+  "Analytics dashboards needing flexible composable bar charts",
+  "Categorical data visualizations with single or stacked series",
+  "Horizontal bar tables for rankings or long labels",
+  "Design systems where you want full control over chart subcomponents"
+ ],
+ "when_not_to_use": [
+  "Quick one-off charts (the API has high cognitive overhead)",
+  "Apps avoiding heavy runtime deps (@visx/*, d3-array, framer-motion)",
+  "Histograms requiring binning logic (not built in)",
+  "Mobile surfaces where tooltips and crosshairs are awkward"
+ ],
+ "accessibility_notes": "The SVG is marked aria-hidden, so the chart is invisible to screen readers; consumers should provide a textual or table summary. Keyboard navigation for hover/tooltip is not implemented.",
+ "customization_guide": "Compose children inside BarChart to control axes, grids, bars, legends, and tooltips. Set orientation='horizontal' for ranking-style charts, and stacked=true with multiple series for stacked bars. Adjust animationDuration and aspectRatio at the top level.",
+ "dependencies": {
+  "runtime": [
+   "@visx/event",
+   "@visx/curve",
+   "@visx/grid",
+   "@visx/responsive",
+   "@visx/scale",
+   "@visx/shape",
+   "d3-array",
+   "framer-motion",
+   "react-use-measure",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 1661,
+ "tags": [
+  "chart",
+  "bar-chart",
+  "data-visualization",
+  "visx",
+  "d3",
+  "framer-motion",
+  "dashboard",
+  "analytics",
+  "svg",
+  "responsive",
+  "tooltip",
+  "stacked",
+  "interactive",
+  "composable",
+  "context-api"
+ ],
+ "similar_components": [
+  "bklitai/area-chart",
+  "bklitai/funnel-chart",
+  "21stdev/bar-chart",
+  "recharts/bar-chart"
+ ],
+ "uid": "bklitai/bklitai/bar-chart",
+ "source_path": "components/bklitai/bklitai__bar-chart.tsx",
+ "preview_url": "https://cdn.21st.dev/lyanchouss/bar-chart/default/preview.1772645950708.png",
+ "bookmarks": 109,
+ "variants": [
+  {
+   "uid": "bklitai/bklitai__bar-chart__bar-chart-no-gap",
+   "author": "bklitai",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@Bklit/components/bar-chart/bar-chart-no-gap",
+   "downloads": 33,
+   "likes": 0,
+   "bookmarks": 32
+  },
+  {
+   "uid": "bklitai/bklitai__bar-chart__bar-chart-dense-data",
+   "author": "bklitai",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@Bklit/components/bar-chart/bar-chart-dense-data",
+   "downloads": 33,
+   "likes": 0,
+   "bookmarks": 16
+  },
+  {
+   "uid": "bklitai/bklitai__bar-chart__bar-chart-custom-tooltip",
+   "author": "bklitai",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@Bklit/components/bar-chart/bar-chart-custom-tooltip",
+   "downloads": 33,
+   "likes": 0,
+   "bookmarks": 15
+  },
+  {
+   "uid": "bklitai/bklitai__bar-chart__bar-chart-interactive",
+   "author": "bklitai",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@Bklit/components/bar-chart/bar-chart-interactive",
+   "downloads": 33,
+   "likes": 0,
+   "bookmarks": 11
+  },
+  {
+   "uid": "bklitai/bklitai__bar-chart__bar-chart-stacked",
+   "author": "bklitai",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@Bklit/components/bar-chart/bar-chart-stacked",
+   "downloads": 33,
+   "likes": 0,
+   "bookmarks": 6
+  },
+  {
+   "uid": "bklitai/bklitai__bar-chart__bar-chart-pattern",
+   "author": "bklitai",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@Bklit/components/bar-chart/bar-chart-pattern",
+   "downloads": 33,
+   "likes": 0,
+   "bookmarks": 4
+  },
+  {
+   "uid": "bklitai/bklitai__bar-chart__bar-chart-gradient",
+   "author": "bklitai",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@Bklit/components/bar-chart/bar-chart-gradient",
+   "downloads": 33,
+   "likes": 0,
+   "bookmarks": 3
+  },
+  {
+   "uid": "bklitai/bklitai__bar-chart__bar-chart-multiple-series",
+   "author": "bklitai",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@Bklit/components/bar-chart/bar-chart-multiple-series",
+   "downloads": 33,
+   "likes": 0,
+   "bookmarks": 3
+  },
+  {
+   "uid": "bklitai/bklitai__bar-chart__bar-chart-horizontal",
+   "author": "bklitai",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@Bklit/components/bar-chart/bar-chart-horizontal",
+   "downloads": 33,
+   "likes": 0,
+   "bookmarks": 1
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 10
+}

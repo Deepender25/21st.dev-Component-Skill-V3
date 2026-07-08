@@ -1,0 +1,90 @@
+{
+ "uid": "koustubhayadiyala36/components/koustubhayadiyala36/morphing-card-stack",
+ "name": "morphing-card-stack",
+ "slug": "morphing-card-stack",
+ "author": "koustubhayadiyala36",
+ "source_path": "components/koustubhayadiyala36/koustubhayadiyala36__morphing-card-stack.tsx",
+ "url": "https://21st.dev/@kousthubha_sky_/components/morphing-card-stack",
+ "preview_url": "https://cdn.21st.dev/koustubhayadiyala36/morphing-card-stack/default/preview.1764410711764.png",
+ "video_url": "https://cdn.21st.dev/koustubhayadiyala36/morphing-card-stack/default/video.1764410711764.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 254,
+ "likes": 0,
+ "bookmarks": 1287,
+ "created_at": "2025-11-29T10:05:16.300665",
+ "original_prompt": "Unique Crad stack layout different types of layouts from presenting Your data and animations around switching them",
+ "what_it_does": "Renders a set of cards that can switch between stack, grid, and list layouts with smooth Framer Motion morphing transitions. In stack mode the top card is draggable left/right to advance or go back, while pagination dots show the active position. Clicking a card expands it with a primary ring and an onCardClick callback fires.",
+ "design_language": "Shadcn-style tokens (primary, secondary, card, muted-foreground) with rounded-xl borders, soft hover border tinting, and subtle stacked-card rotation/offset for depth. The layout toggle uses a segmented pill control with the active mode filled in primary color.",
+ "aesthetic": "Modern SaaS dashboard widget with playful springy motion and tactile card stacking.",
+ "components_breakdown": [
+  "Component (MorphingCardStack): main wrapper that holds layout state, expanded card state, and active index, renders the layout toggle and the cards container",
+  "LayoutMode type: 'stack' | 'grid' | 'list' union controlling the rendering strategy",
+  "CardData interface: shape for each card with id, title, description, icon, and color",
+  "getStackOrder: reorders cards so the active index becomes the top of the stack",
+  "getLayoutStyles: returns top/left/zIndex/rotate per layout and stack position",
+  "Layout toggle buttons: icon-only buttons using Layers, Grid3X3, LayoutList from lucide-react"
+ ],
+ "key_features": [
+  "Three switchable layout modes (stack, grid, list) with shared layout animation via LayoutGroup + AnimatePresence",
+  "Drag-to-advance gesture on the top stack card using framer-motion drag with velocity-aware swipe threshold",
+  "Pagination dots that mirror the active card index",
+  "Expandable card state with primary ring highlight",
+  "Configurable default layout and onCardClick callback",
+  "Empty state returns null when no cards are provided"
+ ],
+ "interactions": [
+  "Click layout toggle button: switches the entire container to that layout with spring transitions",
+  "Drag top stack card horizontally past threshold: cycles to next/previous card",
+  "Click a card: toggles expanded state (skips if drag just ended)",
+  "Click pagination dot: jumps active index to that card"
+ ],
+ "when_to_use": [
+  "Showcasing a small collection of related items where users benefit from multiple views",
+  "Product or feature galleries where the stack feels like a Tinder-style carousel",
+  "Dashboard widgets where space is constrained and switching between grid/list is useful",
+  "Onboarding flows that want a tactile, swipeable card UX"
+ ],
+ "when_not_to_use": [
+  "Large datasets where the stack metaphor hides too much content",
+  "Accessibility-critical flows requiring full keyboard list navigation (only dots are keyboard-accessible)",
+  "Mobile-only contexts where drag conflicts with horizontal scroll"
+ ],
+ "accessibility_notes": "Layout toggle buttons and pagination dots include aria-labels, but the draggable top card has no keyboard equivalent for advancing and the cards lack role/aria semantics beyond divs. Keyboard users cannot replicate swipe navigation.",
+ "customization_guide": "Pass your own CardData array via the cards prop and pick defaultLayout. Colors per card come from CardData.color, and the whole palette inherits shadcn CSS variables so theme overrides propagate automatically. Adding a fourth layout would require extending the LayoutMode union, layoutIcons, containerStyles, and getLayoutStyles.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 229,
+ "tags": [
+  "card",
+  "layout",
+  "stack",
+  "grid",
+  "list",
+  "drag-and-drop",
+  "hover-animation",
+  "framer-motion",
+  "shadcn",
+  "carousel",
+  "interactive",
+  "dashboard"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

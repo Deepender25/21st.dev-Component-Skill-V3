@@ -1,0 +1,93 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/list-item",
+ "name": "list-item",
+ "slug": "list-item",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__list-item.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/list-item",
+ "preview_url": "https://cdn.21st.dev/larsen66/list-item/default/preview.1773298916583.png",
+ "video_url": "https://cdn.21st.dev/larsen66/list-item/demos/default/video-smart.1773300404119.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 3,
+ "likes": 0,
+ "bookmarks": 81,
+ "created_at": "2026-03-11T23:52:52.743674",
+ "original_prompt": "An animated list item with smooth entrance and exit effects.",
+ "what_it_does": "A filter-picker that starts as two circular icon buttons side by side: a 'filter' icon (with a layoutId 'wrapper' background) and the currently-selected filter's icon. Clicking the filter button expands the wrapper via shared layoutId into a 72-wide panel listing six filter categories (tasks, events, reminders, appointments, meetings, celebrations); selecting one collapses the panel back, animating the chosen filter's icon into the right-side circle.",
+ "design_language": "Compact filter-picker with two circular 80px icon buttons that bloom into a rounded-20 card. Filter rows use a 24px circular radio indicator that fills with bg-primary and a check icon when selected. Spring physics throughout (duration 0.85, bounce 0.35 via MotionConfig), with staggered entrance for list items (delay = (index + 8) * 0.025). Strong Notion / Things3 filter UI aesthetic.",
+ "aesthetic": "Circular filter trigger that blooms into a category picker.",
+ "components_breakdown": [
+  "FilterInteraction: default export; manages selectedFilterKey and isOpened",
+  "ListItem: internal component; renders a single filter row with icon, label, and radio indicator",
+  "filterKeys: static array of six filter categories (name + Icon component)",
+  "MotionConfig: wraps the section for shared spring transition (duration 0.85, bounce 0.35)"
+ ],
+ "key_features": [
+  "Two-stage interaction: collapsed two-circle state vs expanded card list",
+  "Shared layoutId 'wrapper' morphs the small circle into the expanded card",
+  "Staggered list-item entrance with spring (delay = (index + 8) * 0.025)",
+  "Selected filter has bg-primary circle with Tick02Icon; unselected has 2px border",
+  "Right-side circle slides left (-20px) when opened",
+  "Clicking a list item: selects it and closes after 150ms",
+  "MotionConfig sets default spring for all child motions"
+ ],
+ "interactions": [
+  "Click the filter icon (collapsed): expands the panel",
+  "Click a list item: selects the filter and closes the panel after 150ms",
+  "Hover a list item: bg-accent"
+ ],
+ "when_to_use": [
+  "Compact filter pickers in toolbars or list headers",
+  "Anywhere a single-select category picker fits in a small space",
+  "Component showcases for layoutId morph between small and large states",
+  "Apps themed around circular icon triggers (Things3, Notion)"
+ ],
+ "when_not_to_use": [
+  "Multi-select filters (only single selection supported)",
+  "Lists with more than ~8 categories (the panel doesn't scroll)",
+  "Apps needing click-outside-to-close (no outside-click handler; only selection closes)"
+ ],
+ "accessibility_notes": "The filter trigger is a div with onClick, not a button — no keyboard activation, no aria-expanded. List items are motion.div with onClick, not buttons, no role='option' or aria-selected. The radio indicator is purely visual. No Escape key to close. Significant a11y gaps.",
+ "customization_guide": "Edit filterKeys to add or change categories (each has a name and an Icon component wrapping a Hugeicons icon). The MotionConfig spring (duration 0.85, bounce 0.35) sets the default for all child motions. The collapsed-circle size (w-20 h-20), the panel width (w-72), and the slide offset (-20px) are hard-coded. The 150ms close delay after selection is in the ListItem onClick handler.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "clsx",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 184,
+ "tags": [
+  "list-item",
+  "filter-picker",
+  "dropdown",
+  "morph",
+  "framer-motion",
+  "layout-animation",
+  "spring",
+  "shared-element",
+  "hugeicons",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/smooth-dropdown",
+  "0xUrvish/stacked-list",
+  "0xUrvish/discrete-tab"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

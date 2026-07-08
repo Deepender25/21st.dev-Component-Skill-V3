@@ -1,0 +1,99 @@
+{
+ "uid": "dqnamo/components/dqnamo/model-selector",
+ "name": "model-selector",
+ "slug": "model-selector",
+ "author": "dqnamo",
+ "source_path": "components/dqnamo/dqnamo__model-selector.tsx",
+ "url": "https://21st.dev/@dqnamo/components/model-selector",
+ "preview_url": "https://cdn.21st.dev/larsen66/model-selector/default/preview.1782935263971.png",
+ "video_url": "https://cdn.21st.dev/larsen66/model-selector/default/video.1782935263971.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 2,
+ "likes": 0,
+ "bookmarks": 46,
+ "created_at": "2026-07-01T19:22:29.291226",
+ "original_prompt": "A benchmark-informed prompt composer with an advanced LLM model selector for comparing frontier models across capability, speed, context, and cost. The model dropdown is searchable; hovering a model opens a preview card with animated metric bars (intelligence, speed, context, cost) and inline reasoning/speed configuration that adjusts the metrics live. Includes provider marks, per-model configuration badges, a scroll-faded list, and a Send action. Built on Base UI Combobox + Preview Card.",
+ "what_it_does": "Renders a prompt-composer card with a searchable LLM model combobox, an animated preview panel that opens on hover, and a Send button. The preview panel shows four growing-segment metric bars (intelligence, speed, context, cost) that recompute live as the user toggles reasoning level (low/medium/high) or speed (standard/fast). Each model carries a provider mark (Anthropic, OpenAI, Gemini), context-window and pricing info, and configuration badges; the list has a scroll-fade gradient at the bottom.",
+ "design_language": "Editorial SaaS dashboard aesthetic with neutral-white surfaces, hairline neutral-200 borders, and a tight typographic hierarchy (mono uppercase micro-labels, neutral-500 helper text). Metric bars use Radix-style semantic colors (grass-9 green, orange-9, red-9) to color-code performance. The provider marks are inline SVGs so the component is dependency-light on imagery.",
+ "aesthetic": "AI playground control surface, benchmark-informed model picker",
+ "components_breakdown": [
+  "ModelSelectorPrompt (default export): top-level prompt composer with model combobox, textarea, and Send button",
+  "ModelPreviewPanel: side panel with metric bars and segmented radios for reasoning/speed configuration",
+  "MetricBar + GrowSegment: 10-cell animated bar where segments scaleY-up from the bottom with staggered delays",
+  "SegmentedRadio: accessible radiogroup of buttons for Low/Medium/High and Standard/Fast",
+  "ModelComboboxItem: combobox row with provider label and configuration badge",
+  "ModelListWithScrollFade: list wrapper with bottom gradient fade driven by scroll position",
+  "ProviderIcon / ProviderLabel: inline SVG marks for Anthropic, OpenAI, Gemini",
+  "Button: small dark Send button with phosphor plane icon"
+ ],
+ "key_features": [
+  "Searchable combobox of LLM models with auto-highlight",
+  "Hover-triggered preview card (Base UI PreviewCard) showing model details",
+  "Four animated metric bars (intelligence, speed, context, cost) that re-grow on model/config change",
+  "Live reasoning (low/med/high) and speed (standard/fast) configuration that adjusts metrics",
+  "Cost metric is inverted (low cost = green) for honest color coding",
+  "Per-model configuration badges (Brain icon for reasoning, Lightning icon for Fast)",
+  "Scroll-fade gradient at bottom of long model lists",
+  "Controlled or uncontrolled usage (value/defaultValue, prompt/defaultPrompt, configurations/defaultConfigurations)",
+  "onSubmit payload includes model, configuration, configurations map, and prompt",
+  "Inline SVG provider marks (no image dependencies)"
+ ],
+ "interactions": [
+  "Type in textarea: updates prompt value (controlled or uncontrolled)",
+  "Click combobox trigger: opens searchable popup",
+  "Type in search: filters models; closes preview card on input change",
+  "Hover a combobox item: opens preview card to the right after 80ms delay",
+  "Click reasoning/speed radios in preview: updates per-model configuration live",
+  "Click Send: fires onSubmit with full payload",
+  "Scroll list: bottom fade gradient appears/disappears based on scroll position"
+ ],
+ "when_to_use": [
+  "AI product prompt composers where users compare frontier models",
+  "Internal model-routing UIs that expose reasoning/speed levers",
+  "Benchmarking playgrounds needing visual capability comparisons",
+  "Anywhere you want a polished model picker with live configuration"
+ ],
+ "when_not_to_use": [
+  "Apps that cannot adopt @base-ui/react and @phosphor-icons/react",
+  "Simple single-model chat inputs — the combobox + preview machinery is overkill",
+  "Cases requiring SSR-only rendering — the component is 'use client' and uses window/ResizeObserver"
+ ],
+ "accessibility_notes": "Combobox items use proper roles via Base UI, MetricBar exposes role=img with an aria-label 'Intelligence: 7 out of 10', and SegmentedRadio uses role=radiogroup with aria-checked. The disabled state disables both the combobox and Send button. Reduced-motion users still see segment growth (no prefers-reduced-motion guard on the GrowSegment animation).",
+ "customization_guide": "Pass your own models array (LlmModel[]) to override DEFAULT_LLM_MODELS. The reasoning/speed deltas are constants (REASONING_INTELLIGENCE_DELTA, SPEED_METRIC_DELTA) — tweak to balance your own benchmark data. Colors come from the metricColor function using Radix scale-9 hex values. Adding a new provider means extending ProviderIcon with a new SVG branch.",
+ "dependencies": {
+  "runtime": [
+   "@base-ui/react",
+   "@phosphor-icons/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 791,
+ "tags": [
+  "combobox",
+  "form",
+  "ai",
+  "llm",
+  "model-selector",
+  "prompt-composer",
+  "metrics",
+  "preview-card",
+  "base-ui",
+  "phosphor-icons",
+  "saas",
+  "playground"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

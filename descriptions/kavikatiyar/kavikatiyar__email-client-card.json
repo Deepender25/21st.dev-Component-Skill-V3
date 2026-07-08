@@ -1,0 +1,91 @@
+{
+ "uid": "kavikatiyar/components/kavikatiyar/email-client-card",
+ "name": "email-client-card",
+ "slug": "email-client-card",
+ "author": "kavikatiyar",
+ "source_path": "components/kavikatiyar/kavikatiyar__email-client-card.tsx",
+ "url": "https://21st.dev/@kavikatiyar/components/email-client-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a Slack/email-style message card with avatar, sender name and email, timestamp, optional action icons, message body, and a reply footer with text input plus emoji reaction buttons. Header, body, and footer stagger in via framer-motion on mount; action and reaction buttons have hover/tap scale animations.",
+ "design_language": "Chat/email client aesthetic using shadcn Avatar/Button/Input primitives with theme tokens. Card uses hairline borders between sections, muted/50 footer background for the reply bar, and cva-driven card variants for expand/collapse states. Stagger entrance (0.05s) and spring hover/tap on buttons give a tactile feel.",
+ "aesthetic": "Slack/email message card with reply input and emoji reactions",
+ "components_breakdown": [
+  "EmailClientCard — forwardRef motion.div composing header, body, and reply footer",
+  "cardVariants — cva-driven variants for isExpanded state",
+  "containerVariants / itemVariants — framer-motion variants for staggered entrance",
+  "Action buttons — ghost Buttons with whileHover/whileTap scale",
+  "Reaction buttons — emoji Buttons with rotate-spring on hover"
+ ],
+ "key_features": [
+  "Configurable actions array (ReactNode icons) with index-based onActionClick",
+  "Configurable reactions array (emoji strings) with reaction-name onReactionClick",
+  "Staggered spring entrance on header, body, and footer",
+  "Reply input with controlled state (inputValue)",
+  "cva-driven card variants for isExpanded state",
+  "Avatar with image and fallback"
+ ],
+ "interactions": [
+  "Hover action button scales 1.1; tap scales 0.9",
+  "Hover reaction button scales 1.2 and rotates -5deg; tap scales 0.9",
+  "Click action fires onActionClick(index)",
+  "Click reaction fires onReactionClick(reaction)",
+  "Type in reply input updates inputValue (no submit handler wired)"
+ ],
+ "when_to_use": [
+  "Email client interfaces (Gmail/Outlook-style message cards)",
+  "Slack/Discord-style chat message cards",
+  "Inbox/thread UIs with reply + reactions",
+  "Anywhere a message card with avatar, body, and reply input is needed"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn Avatar/Button/Input",
+  "Pages needing real-time messaging (no websocket integration)",
+  "Simple notification toasts (overkill)"
+ ],
+ "accessibility_notes": "Strong a11y: Avatar has alt text, action buttons have aria-label (`Action N`), reaction buttons have aria-label (`React with <emoji>`), and the reply Input is a real text input. The decorative reply input lacks a visible label — add one or aria-label for production.",
+ "customization_guide": "Pass avatarSrc, avatarFallback, senderName, senderEmail, timestamp, message, optional actions[] and reactions[], plus onActionClick/onReactionClick callbacks. The reply input is controlled internally — wire an onSubmit or onChange to send the message. cardVariants supports an isExpanded variant for collapse behavior.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "class-variance-authority"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 172,
+ "tags": [
+  "card",
+  "email",
+  "chat",
+  "message",
+  "reply",
+  "reactions",
+  "framer-motion",
+  "shadcn",
+  "tailwind",
+  "cva",
+  "communication"
+ ],
+ "similar_components": [
+  "kavikatiyar/chat-bubble"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

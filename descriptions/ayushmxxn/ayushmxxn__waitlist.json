@@ -1,0 +1,88 @@
+{
+ "uid": "ayushmxxn/components/ayushmxxn/waitlist",
+ "name": "waitlist",
+ "slug": "waitlist",
+ "author": "ayushmxxn",
+ "source_path": "components/ayushmxxn/ayushmxxn__waitlist.tsx",
+ "url": "https://21st.dev/@ayushmxxn/components/waitlist",
+ "preview_url": "https://cdn.21st.dev/larsen66/waitlist/default/preview.1750533403005.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 41,
+ "likes": 0,
+ "bookmarks": 16,
+ "created_at": "2025-06-21T19:16:46.749827",
+ "original_prompt": "Here is waitlist ui component",
+ "what_it_does": "Renders a centered waitlist capture card with an email input + Join pill button. On submit (basic email validation: non-empty and contains @), the card morphs into a thank-you state showing a checkmark SVG and confirmation copy. A react-intersection-observer InView wrapper gates the framer-motion entrance animations (fade + slide) so they only fire when the card scrolls into view. Supports light and dark modes via a mode prop.",
+ "design_language": "Pill-shaped form in a rounded card: rounded-l-full input + rounded-r-full black Join button, with light (bg-white) or dark (bg-black border border-zinc-600) variants. Headings are 3xl font-bold; copy is gray-400/gray-500 small text. The success state replaces the form with a centered checkmark SVG and a 2xl confirmation heading.",
+ "aesthetic": "Conversion-focused waitlist CTA, minimalist SaaS marketing card.",
+ "components_breakdown": [
+  "Component (named export): holds email + submitted state, runs basic validation, swaps between form and thank-you view, wraps the card in InView for entrance animations"
+ ],
+ "key_features": [
+  "Two-state UI: form vs. thank-you, swapped by submitted boolean",
+  "Light/dark mode via mode prop (affects bg, text, and border colors)",
+  "Email validation: requires non-empty + contains '@' before enabling submit",
+  "Join button disabled (cursor-not-allowed) until email is valid",
+  "react-intersection-observer InView (triggerOnce, threshold 0.5) gates entrance animations",
+  "framer-motion staggered entrance: heading fades+slides in at 0s, copy at 0.2s, form at 0.4s; thank-you state also has scale-in checkmark at 0.4s"
+ ],
+ "interactions": [
+  "Type email: live-validates; Join button enables when input is non-empty and contains @",
+  "Submit form: prevents default, marks submitted, clears email, swaps to thank-you view",
+  "Scroll into view: InView triggers the entrance animations once",
+  "Hover Join (when valid): bg-opacity-90 hover state"
+ ],
+ "when_to_use": [
+  "Pre-launch landing pages collecting interest emails",
+  "Feature waitlists inside SaaS marketing surfaces",
+  "Anywhere a single-input conversion form with a strong success state fits",
+  "Light/dark mode-aware marketing pages"
+ ],
+ "when_not_to_use": [
+  "Real forms needing server-side validation, captcha, or duplicate-email handling (this is purely client-side)",
+  "Apps without framer-motion and react-intersection-observer",
+  "Surfaces where the simple 'contains @' check is too permissive"
+ ],
+ "accessibility_notes": "The form uses a real <form> with onSubmit and the input is type='email', so basic semantics work. The Join button has cursor states but no aria-invalid or aria-describedby for the validation error — there is no visible error message at all. Add an explicit validation error and aria-label on the input for full a11y.",
+ "customization_guide": "Pass mode: 'light' | 'dark'. The success message ('You are on the waitlist' / 'Serenity UI' thank-you copy) is hardcoded — edit directly in the JSX. The basic validation only checks for '@'; add a stricter regex or server call inside handleSubmit. Card width (max-w-md) and the pill input/button styling can be retuned via the Tailwind classes.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "react-intersection-observer"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 123,
+ "tags": [
+  "waitlist",
+  "email-capture",
+  "marketing",
+  "framer-motion",
+  "intersection-observer",
+  "scroll-animation",
+  "light-dark",
+  "conversion",
+  "lead-gen",
+  "form",
+  "ui"
+ ],
+ "similar_components": [
+  "ayushmxxn/newsletter",
+  "avanishverma4/login-1",
+  "avanishverma4/sign-up"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

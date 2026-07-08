@@ -1,0 +1,96 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/bottom-menu",
+ "name": "Bottom Menu",
+ "slug": "bottom-menu",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__bottom-menu.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/bottom-menu",
+ "preview_url": "https://cdn.21st.dev/larsen66/bottom-menu/demos/default/preview.1773272598452.png",
+ "video_url": "https://cdn.21st.dev/larsen66/bottom-menu/demos/default/video-smart.1773300262993.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 24,
+ "likes": 0,
+ "bookmarks": 162,
+ "created_at": "2026-03-11T23:43:05.980376",
+ "original_prompt": "An animated bottom navigation menu with smooth transitions.",
+ "what_it_does": "A floating dock-style bottom menu with five primary icons (home, search, notifications, profile, theme). Clicking any icon opens an animated submenu above the dock with content depending on the icon: action buttons for home, a search input with filter pills for search, list items for notifications, account links plus a destructive Logout for profile, and a light/dark/system theme switcher. Click-outside closes the submenu.",
+ "design_language": "macOS dock / iOS control-center aesthetic with a backdrop-blur-xl background, rounded-[18px] corners, and 12px-radius hover states. Submenus animate in with scaleY/scaleX/height/width spring physics from the bottom center. Inner content uses blur-in transitions on switch. Subtle muted-foreground palette with destructive red for Logout.",
+ "aesthetic": "Floating glass dock with morphing submenu panel.",
+ "components_breakdown": [
+  "BottomMenu: default export; manages view, theme, click-outside, hidden measurement",
+  "MAIN_NAV: static array of five nav items (icon, name)",
+  "HOME_ITEMS, SEARCH_OPTIONS, NOTIFICATION_TYPES, PROFILE_LINKS, THEME_OPTIONS: static content arrays",
+  "sharedHover: shared Tailwind class string for menu item buttons",
+  "useMeasure (react-use-measure): used twice for hidden sizing + visible submenu"
+ ],
+ "key_features": [
+  "Five views: default, home, search, notifications, profile, theme",
+  "Hidden measurement div sizes the submenu before animation using react-use-measure",
+  "Submenu animates height/width/scale from bottom-center origin",
+  "Inner content swaps with blur-in/out via AnimatePresence popLayout",
+  "Click-outside closes the submenu",
+  "Theme switcher with light/dark/system options (state but no actual theme application)",
+  "Profile view includes a destructive Logout button"
+ ],
+ "interactions": [
+  "Click a dock icon: opens or closes its submenu",
+  "Click outside: closes any open submenu",
+  "Click a theme option: updates selected theme state",
+  "Click the same dock icon again: closes the submenu"
+ ],
+ "when_to_use": [
+  "App chrome where a compact dock with morphing submenus fits",
+  "Mobile or floating action bar UIs",
+  "Settings/notification/profile quick-access panels",
+  "Anywhere a control-center style dock enhances UX"
+ ],
+ "when_not_to_use": [
+  "Pages needing real theme switching (this only stores state, doesn't apply)",
+  "Forms with many fields (the submenu widths are limited to 210-270px)",
+  "Apps where the dock would overlap content on small screens"
+ ],
+ "accessibility_notes": "Dock icons are real <button> elements but lack aria-labels or aria-expanded state. The submenu is not announced as a dialog or menu, no role='menu' on the container. Theme switcher buttons lack aria-pressed. Keyboard users can activate dock icons but Escape doesn't close the submenu.",
+ "customization_guide": "Edit MAIN_NAV and the five content arrays (HOME_ITEMS, SEARCH_OPTIONS, etc.) to swap menu items. The sharedHover class string controls item styling. The useMeasure pattern (hidden sizing div + animated visible) is the trick that auto-sizes the submenu — preserve it if restructuring. Theme state is local only; wire setTheme to a real theme provider to make it functional.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "react-use-measure",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 313,
+ "tags": [
+  "bottom-menu",
+  "dock",
+  "navigation",
+  "submenu",
+  "glassmorphism",
+  "backdrop-blur",
+  "framer-motion",
+  "spring",
+  "hugeicons",
+  "react-use-measure",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/dynamic-toolbar",
+  "0xUrvish/smooth-dropdown",
+  "0xUrvish/discover-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

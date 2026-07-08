@@ -1,0 +1,119 @@
+{
+ "uid": "aceternity/aceternity/wavy-background",
+ "name": "WavyBackground",
+ "slug": "wavy-background",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__wavy-background.tsx",
+ "url": "https://21st.dev/@aceternity/components/wavy-background",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/wavy-background.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/wavy-background.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 1303,
+ "likes": 50,
+ "bookmarks": 541,
+ "created_at": "2024-12-03T17:32:04.289882",
+ "original_prompt": "A cool background effect with waves that move.",
+ "what_it_does": "Paints a full-viewport canvas with 5 stacked sine waves generated from a 3D simplex noise field, each in a configurable color from the default sky/indigo/purple/pink/cyan palette. The waves drift with adjustable speed (0.001/0.002) and blur (default 10px); the canvas resizes with the window and the animation runs via requestAnimationFrame.",
+ "design_language": "Generative wave background in the Aceternity purple/blue/pink palette — soft blurred strokes drawn from simplex noise over a black fill. The aesthetic is reminiscent of gradient audio visualizers or fluid simulations, but is purely 2D canvas line drawing with blur filter applied to the context.",
+ "aesthetic": "Ambient wave canvas background, dreamy gradient.",
+ "components_breakdown": [
+  "WavyBackground — main component with all wave config props",
+  "init() — sets canvas size, ctx.filter blur, window.onresize, starts render loop",
+  "drawWave(n) — draws n stacked sine waves using noise3D + per-line color cycling",
+  "render() — clears, fills background, calls drawWave(5), schedules rAF",
+  "Safari detection — applies CSS blur filter as fallback"
+ ],
+ "key_features": [
+  "Canvas 2D rendering with simplex-noise-driven wave field",
+  "5 stacked waves in configurable colors (default sky/indigo/purple/pink/cyan)",
+  "Adjustable speed (slow/fast), blur (default 10px), waveWidth (default 50), waveOpacity (default 0.5)",
+  "Window resize listener re-sizes canvas and re-applies blur",
+  "Safari fallback using CSS filter blur (since ctx.filter is inconsistently supported)"
+ ],
+ "interactions": [
+  "Purely ambient — no user interaction affects the waves",
+  "Window resize re-initializes canvas dimensions"
+ ],
+ "when_to_use": [
+  "Hero section backgrounds needing organic motion",
+  "Creative agency or music product landing pages",
+  "Dark hero sections where the wave palette complements the brand"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages — continuous rAF canvas rendering is GPU-intensive",
+  "Light-mode sections — the black backgroundFill and dark palette assume dark canvas",
+  "Sections with text overlay — wave motion can reduce readability"
+ ],
+ "accessibility_notes": "Purely decorative canvas with no ARIA. No prefers-reduced-motion guard. The rAF loop runs forever, which can drain battery on laptops; consider pausing when off-screen.",
+ "customization_guide": "Pass a colors[] array to recolor the waves. Adjust speed ('slow' = 0.001, 'fast' = 0.002 — extend getSpeed for more), blur (default 10), waveWidth (default 50), waveOpacity (default 0.5), and backgroundFill (default 'black'). The 5-wave count is hardcoded in render() — change drawWave(5) to add/remove waves.",
+ "dependencies": {
+  "runtime": [
+   "simplex-noise"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 132,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "wave",
+  "simplex-noise",
+  "ambient",
+  "dark-mode",
+  "gradient",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/aurora-background",
+  "aceternity/vortex",
+  "aceternity/background-gradient-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#22d3ee",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#38bdf8",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#818cf8",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#c084fc",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#e879f9",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "inline-hex"
+  ],
+  "customization_notes": "Contains inline hex colors (#22d3ee, #38bdf8, #818cf8, #c084fc, #e879f9). Find/replace in source.",
+  "color_count_detected": 5
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "uid": "Shatlyk1011/components/Shatlyk1011/social-button",
+ "name": "Social Button",
+ "slug": "social-button",
+ "author": "Shatlyk1011",
+ "source_path": "components/Shatlyk1011/Shatlyk1011__social-button.tsx",
+ "url": "https://21st.dev/@Shatlyk1011/components/social-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a 120px-wide pill 'Share' button. On click it morphs (spring animation) into a wider row containing Twitter, Instagram, and LinkedIn icon buttons plus a divider and a 'Copy Link' button. Clicking the copy button briefly shows a check icon and a green tint for two seconds; clicking outside the row collapses it back to the Share pill.",
+ "design_language": "Clean white/zinc pill with social icons that tint to their brand colors on hover. Layout uses AnimatePresence to swap between collapsed and expanded states with springy spring physics.",
+ "aesthetic": "Compact social-share dropdown button with brand-tinted icon hovers.",
+ "components_breakdown": [
+  "SocialButton: container managing expanded/collapsed state, copy state, and click-outside",
+  "shareButtons: array of {icon, label, hover-color} entries for Twitter, Instagram, LinkedIn",
+  "useClickOutside: hook for collapsing on outside mousedown",
+  "OnClickOutside: wrapper component binding the hook to children"
+ ],
+ "key_features": [
+  "Pill-to-row morph via spring layout animation",
+  "Brand-color hover tint per social icon",
+  "Copy-link button with 2s check-feedback state",
+  "Click-outside-to-collapse",
+  "Explicit light and dark variants"
+ ],
+ "interactions": [
+  "Click Share: expands to icon row",
+  "Hover icon: brand color tint",
+  "Click Copy Link: shows check icon + green tint for 2s",
+  "Click outside: collapses back to Share pill"
+ ],
+ "when_to_use": [
+  "Blog post footers and share toolbars",
+  "Marketing pages needing a compact social-share affordance",
+  "Anywhere a single-button-to-actions pattern fits"
+ ],
+ "when_not_to_use": [
+  "Locations where users need to see share options at all times",
+  "Tables or grids where the expanding width causes layout shift",
+  "Pages where copy-to-clipboard needs real URL handling (currently a stub)"
+ ],
+ "accessibility_notes": "Each icon button has a `title` attribute for hover tooltip but no `aria-label`, and the copy button's state change is not announced. The container is a motion.div with onClick rather than a real button, which could confuse assistive tech.",
+ "customization_guide": "Replace the `shareButtons` array with your own icon/color/label set, and wire `handleCopy` to actually copy a real URL via `navigator.clipboard.writeText`. The pill width and spring physics can be tuned in the `animate` and `transition` props.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "framer-motion",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 88,
+ "tags": [
+  "button",
+  "social",
+  "share",
+  "framer-motion",
+  "morph",
+  "cta",
+  "marketing",
+  "blog",
+  "ui",
+  "interactive",
+  "click-outside"
+ ],
+ "similar_components": [
+  "Shatlyk1011/animated-dropdown",
+  "Shatlyk1011/interactive-hover-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

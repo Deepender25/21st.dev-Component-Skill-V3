@@ -1,0 +1,120 @@
+{
+ "uid": "muhammad-binsalman/components/muhammad-binsalman/ethereal-beams-hero",
+ "name": "ethereal-beams-hero",
+ "slug": "ethereal-beams-hero",
+ "author": "muhammad-binsalman",
+ "source_path": "components/muhammad-binsalman/muhammad-binsalman__ethereal-beams-hero.tsx",
+ "url": "https://21st.dev/@muhammad-binsalman/components/ethereal-beams-hero",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen hero with a 3D animated light-beams background (react-three-fiber + custom GLSL shaders driving noise-perturbed planes), a glassmorphic pill navbar (brand, nav pills, GitHub + Get Started buttons), a centered hero with badge, gradient headline 'Create exceptional experiences that matter', subtitle, two CTA buttons, and a 3-stat row (1M+ Users, 50+ Countries, 24/7 Support). A gradient overlay improves text readability over the beams.",
+ "design_language": "Black & white cinematic hero — 3D beams rendered via custom ShaderMaterial extending MeshStandardMaterial with vertex noise displacement (cnoise), fragment dithering, time-driven animation, and a PerspectiveCamera at z=20 fov=30. Glassmorphic UI: bg-white/5 backdrop-blur-xl pill navbar, white/10 hairline borders, gradient text-clip headline, shimmer-sweep buttons (skew-x-12 via-white/20). Stats in 3-col grid.",
+ "aesthetic": "Cinematic SaaS hero with generative 3D light beams and monochrome glass UI.",
+ "components_breakdown": [
+  "EtherealBeamsHero — default export; root full-screen hero orchestrating beams bg, navbar, content, and gradient overlay",
+  "Beams — react-three-fiber Canvas component with configurable beamWidth, beamHeight, beamNumber, lightColor, speed, noiseIntensity, scale, rotation",
+  "extendMaterial — helper that extends THREE.MeshStandardMaterial with custom GLSL header, vertex noise displacement, and fragment dithering",
+  "PlaneNoise — forwardRef mesh component generating the beam geometry (count × width × height)",
+  "DirLight — directional light with custom shadow camera bounds",
+  "Button — polymorphic CTA with default/outline/ghost variants, sm/lg sizes, and shimmer-sweep hover effect",
+  "Glassmorphic navbar — brand + pill nav (Home/Components/Templates/Docs) + GitHub/Get Started buttons",
+  "Hero content — Star badge, gradient headline, subtitle, two CTAs, 3-stat grid",
+  "Gradient overlay — from-black/50 via-transparent to-black/30 for text readability"
+ ],
+ "key_features": [
+  "Custom GLSL shaders extending MeshStandardMaterial with cnoise vertex displacement",
+  "Time-driven beam animation via uSpeed uniform",
+  "Fragment dithering with uNoiseIntensity for film-grain effect",
+  "Configurable beam count (12 default, 15 used), width, height, rotation, scale",
+  "Glassmorphic pill navbar with backdrop-blur-xl",
+  "Shimmer-sweep buttons (skew-x-12 white/20 gradient, 1000ms translate)",
+  "Three button variants (default/outline/ghost) and two sizes (sm/lg)",
+  "Gradient text-clip headline (white → gray-200 → gray-400)",
+  "3-stat row (1M+ Users, 50+ Countries, 24/7 Support)",
+  "Gradient overlay for text readability over the 3D bg",
+  "Responsive (md+ shows pill nav, sm+ shows stats grid)"
+ ],
+ "interactions": [
+  "3D beams animate continuously via useFrame time uniform",
+  "Hover nav pill: bg-white/10 fill",
+  "Hover button: shimmer-sweep translates -full → full over 1000ms",
+  "Camera fixed at z=20 fov=30 (no user camera control)"
+ ],
+ "when_to_use": [
+  "Premium SaaS or creative-agency landing heroes",
+  "Tech startup showcases wanting generative 3D motion",
+  "Black & white cinematic marketing pages",
+  "Demos of react-three-fiber + custom ShaderMaterial techniques"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices (3D + shaders are heavy)",
+  "Light themes (the design is dark-only)",
+  "Pages where WebGL may not be supported (no fallback)"
+ ],
+ "accessibility_notes": "The 3D beams canvas is decorative (should be aria-hidden); the navbar uses real <a> tags; buttons are real <button> with focus-visible rings. Stats are static text. No prefers-reduced-motion guard on the 3D animation.",
+ "customization_guide": "Tune the Beams props (beamWidth, beamHeight, beamNumber, lightColor, speed, noiseIntensity, scale, rotation) for different beam aesthetics. Replace the headline, subtitle, stats, and nav links with your content. The Button component accepts variant, size, className, and standard button props.",
+ "dependencies": {
+  "runtime": [
+   "three",
+   "@react-three/fiber",
+   "@react-three/drei",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 590,
+ "tags": [
+  "hero",
+  "3d",
+  "three-js",
+  "react-three-fiber",
+  "glsl",
+  "shader",
+  "beams",
+  "glassmorphism",
+  "cinematic",
+  "marketing",
+  "dark-mode",
+  "saas"
+ ],
+ "similar_components": [
+  "muhammad-binsalman/flux-card-hero",
+  "muhammad-binsalman/light-saas-hero-section",
+  "muhammad-binsalman/quantam-mysh-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.01,0.0,0.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "uid": "xubohuah/components/xubohuah/neon-rgbtext-effect",
+ "name": "neon-rgbtext-effect",
+ "slug": "neon-rgbtext-effect",
+ "author": "xubohuah",
+ "source_path": "components/xubohuah/xubohuah__neon-rgbtext-effect.tsx",
+ "url": "https://21st.dev/@Kain0127/components/neon-rgbtext-effect",
+ "preview_url": "https://cdn.21st.dev/xubohuah/neon-rgbtext-effect/default/preview.1749110951348.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 27,
+ "likes": 0,
+ "bookmarks": 93,
+ "created_at": "2025-06-05T08:09:16.661593",
+ "original_prompt": "A neon text effect component featuring RGB channel splitting, inspired by TikTok's signature glitch aesthetic. Unlike TikTok's dynamic, bouncing RGB separation, this implementation opts for a more subtle and elegant static approach. Using WebGL shaders, it splits the text into red, green, and blue channels with slight horizontal offsets, creating a sophisticated neon glow effect through additive blending. The result is a modern, minimalist take on the glitch effect that maintains visual clarity while adding a touch of digital sophistication.",
+ "what_it_does": "Renders a full-viewport WebGL canvas that draws the text '21st.dev' three times — once each in pure red, green and blue — with small horizontal UV offsets and additive blending, producing a static neon-RGB-split / chromatic-aberration glow on a black background. The text texture is generated on an offscreen 2D canvas with serif font, then sampled by the fragment shader using each channel's offset and color multiplier.",
+ "design_language": "Minimalist glitch-neon on pure black with TikTok-inspired RGB channel splitting but in a restrained, static form rather than a bouncing animation. The aesthetic is closer to editorial glitch typography than to loud motion-design.",
+ "aesthetic": "minimalist glitch-neon typography",
+ "components_breakdown": [
+  "NeonRGBTextEffect — single component owning the WebGL context, shader program, offscreen text-canvas texture and render loop"
+ ],
+ "key_features": [
+  "Raw WebGL (no Three.js) with hand-written vertex and fragment shaders",
+  "Three-pass RGB channel render with 0.005 horizontal offset per channel",
+  "Additive blending (gl.SRC_ALPHA, gl.ONE) for neon glow",
+  "Offscreen 2D canvas generates the text texture (1024x256, 140px serif)",
+  "Aspect-ratio-aware vertex scaling",
+  "Resize handler updates canvas, viewport and aspect uniform"
+ ],
+ "interactions": [
+  "No direct interaction — pure static visual",
+  "Re-renders on window resize"
+ ],
+ "when_to_use": [
+  "Hero centerpiece for a tech / cyberpunk brand",
+  "Logo-style wordmark display with a glitch aesthetic",
+  "Background visual for editorial / music content",
+  "Portfolio showpiece for raw WebGL craft"
+ ],
+ "when_not_to_use": [
+  "Anywhere text must be readable by screen readers (rendered as a texture)",
+  "Sites without WebGL support",
+  "Sections needing reduced-motion support (though this version is static, the neon glow may still be visually intense)"
+ ],
+ "accessibility_notes": "Text is rendered into a canvas texture and is invisible to screen readers. There is no DOM text fallback or aria-label. Adding visually-hidden DOM text would be the minimum a11y fix.",
+ "customization_guide": "Change the displayed text by editing the fillText('21st.dev', ...) call. Tune the RGB offset (offsetAmount = 0.005) for stronger/weaker chromatic aberration. Font family and size live in the offscreen canvas setup. Background is the surrounding div's bg-black.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 163,
+ "tags": [
+  "text-effect",
+  "neon",
+  "rgb-split",
+  "chromatic-aberration",
+  "webgl",
+  "shader",
+  "glitch",
+  "minimalist",
+  "typography",
+  "cyberpunk"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props",
+   "tailwind-classes"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "uid": "y.lamfadelpro/components/y.lamfadelpro/blur-reveal-deck",
+ "name": "blur-reveal-deck",
+ "slug": "blur-reveal-deck",
+ "author": "y.lamfadelpro",
+ "source_path": "components/y.lamfadelpro/y.lamfadelpro__blur-reveal-deck.tsx",
+ "url": "https://21st.dev/@og/components/blur-reveal-deck",
+ "preview_url": "https://cdn.21st.dev/y.lamfadelpro/blur-reveal-deck/default/preview.1782023815201.png",
+ "video_url": "https://cdn.21st.dev/y.lamfadelpro/blur-reveal-deck/default/video.1782023815201.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 36,
+ "created_at": "2026-06-21T06:36:58.324375",
+ "original_prompt": "A beautiful and interactive card deck carousel for React and Tailwind CSS. Users can swipe or click through a stacked deck of cards where the top card smoothly falls away to reveal the next one. Each card change triggers a clean, animated text blur-reveal effect.",
+ "what_it_does": "Renders a stacked card-deck carousel where the front card falls away with a rotate-and-scale transition to reveal the next card, and each newly-revealed card's title and body text blur-and-rise in word by word via a CSS keyframe animation. Cards are absolutely positioned with descending Y-offsets and scales to fake depth, prev/next arrow buttons cycle the active card, dots jump to a specific card, and horizontal pointer swipe gestures (50px threshold) navigate forward/back. An IntersectionObserver triggers the first reveal when the deck scrolls into view.",
+ "design_language": "Clean editorial card stack with white surfaces, hairline #e2e8f0 borders, soft drop shadows and an accent-colored number badge per card. The text blur-in and decorative bar grow animations feel closest to Vercel/Linear marketing-page motion design.",
+ "aesthetic": "editorial card deck carousel",
+ "components_breakdown": [
+  "DeckCarousel — main component owning the active/leaving/revealed state, pointer-swipe handlers, card stacking math and dot/arrow controls",
+  "BlurText — splits a string into words and renders each as a staggered .dc-word span with blur-in animation",
+  "Arrow — small inline SVG chevron used for the prev/next buttons"
+ ],
+ "key_features": [
+  "Stacked-card depth via descending Y-offset and scale per card",
+  "Front card falls away with translateY(120%) rotate(6deg) scale(0.96) on next",
+  "Per-word blur-in reveal for title and body on each new active card",
+  "Decorative bar (.dc-bar) scaleX-in animation per card with cycling colors",
+  "Prev/next arrow buttons, clickable dots and horizontal swipe gestures (50px threshold)",
+  "IntersectionObserver triggers the first reveal at 30% visibility",
+  "CSS injected once via a <style> element with id dc-styles",
+  "Configurable accentColor and barColors props"
+ ],
+ "interactions": [
+  "Click prev/next arrows to navigate (debounced while a card is leaving)",
+  "Click a dot to jump directly to a card",
+  "Swipe left (>50px) goes to next, swipe right goes to prev",
+  "Hover on arrows fills them with the accent color",
+  "Hover/click on inactive cards is disabled via pointerEvents: none"
+ ],
+ "when_to_use": [
+  "Feature highlights on a marketing landing page",
+  "Onboarding or tutorial card sequences",
+  "Editorial / story-format content presentation",
+  "Product showcase with multiple value props"
+ ],
+ "when_not_to_use": [
+  "Long content lists — the deck shows at most 3 cards stacked",
+  "Mobile-only contexts without pointer-event support (swipe is pointer-based)",
+  "Accessibility-critical flows — only the active card is exposed to AT"
+ ],
+ "accessibility_notes": "Inactive cards use aria-hidden and the active card uses semantic <article>/<h3>/<p>. Arrow buttons have aria-label and dots have aria-current. The pointer-swipe gesture has no keyboard equivalent beyond the arrow buttons.",
+ "customization_guide": "Pass an items array of {title, text} and optionally accentColor and barColors props. Tune the fall / settle transitions via the DECK_EASE, SETTLE and FALL constants. The blur-in animation delays (base and step) live in the BlurText calls inside the card markup.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 382,
+ "tags": [
+  "carousel",
+  "card-deck",
+  "blur-reveal",
+  "text-animation",
+  "interactive",
+  "swipe",
+  "editorial",
+  "marketing",
+  "css-keyframes",
+  "ui"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

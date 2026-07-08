@@ -1,0 +1,94 @@
+{
+ "uid": "kokonutd/components/kokonutd/tag-input",
+ "name": "TagInput",
+ "slug": "tag-input",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__tag-input.tsx",
+ "url": "https://21st.dev/@kokonutd/components/tag-input",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/tag-input.png",
+ "video_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/tag-input.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 102,
+ "likes": 24,
+ "bookmarks": 65,
+ "created_at": "2025-01-08T15:43:54.831982",
+ "original_prompt": "A sophisticated tag input component with suggestions, autocomplete, and custom styling.",
+ "what_it_does": "Renders a tag-input composer with autocomplete suggestions. Wraps the useTags hook to manage tag state. As you type, a dropdown shows up to 5 filtered suggestions (excluding already-added tags) + a 'Create \"...\"' button for new tags (randomly assigned blue/purple/green color). Backspace on empty input removes the last tag. Enter selects the highlighted suggestion or creates a new tag. Escape closes the dropdown. Click-outside also closes. Defaults to a KokonutUI sample tag + Next.js/React/Tailwind suggestions.",
+ "design_language": "Polished shadcn-style tag input — bordered rounded-lg container with focus-within indigo ring, colored tag chips (blue/purple/green) with Cross2Icon remove buttons, dropdown with hairline zinc borders + shadow, selected-suggestion highlighted in blue with a CheckIcon, PlusIcon for the 'Create' button.",
+ "aesthetic": "Polished shadcn tag input with autocomplete dropdown and colored chips.",
+ "components_breakdown": [
+  "TagInput (named export) — composes the useTags hook, an input, a dropdown of filtered suggestions + Create button, and per-tag chips with remove buttons",
+  "defaultKokonutTag — indigo KokonutUI sample tag (default tag)",
+  "tagStyles — base chip classes + 3 color variants (blue/purple/green) with dark: hover states"
+ ],
+ "key_features": [
+  "Autocomplete dropdown with up to 5 filtered suggestions (excludes already-added tags)",
+  "'Create \"...\"' button for new tags with randomly-assigned blue/purple/green color",
+  "Backspace on empty input removes the last tag (useTags.removeLastTag)",
+  "Enter selects highlighted suggestion or creates a new tag",
+  "Escape closes the dropdown; useOnClickOutside also closes",
+  "Keyboard navigation: selectedIndex tracks highlighted suggestion (but arrow-key handling isn't implemented — only Enter uses it)",
+  "Per-tag Cross2Icon remove button",
+  "Configurable label, placeholder, defaultTags, suggestions, maxTags (default 10), error prop",
+  "shadcn-style focus-within ring (indigo-500/30)",
+  "Full light + dark mode"
+ ],
+ "interactions": [
+  "Type — opens dropdown with filtered suggestions + Create button",
+  "Click a suggestion chip — adds it as a tag",
+  "Click Create — adds a new tag with a random color",
+  "Click a tag's X — removes it",
+  "Backspace on empty input — removes the last tag",
+  "Enter — adds highlighted suggestion or new tag",
+  "Escape — closes dropdown",
+  "Click outside — closes dropdown"
+ ],
+ "when_to_use": [
+  "Tag/category input UIs with autocomplete",
+  "Article or note editors with suggested tags",
+  "Form fields needing multi-tag selection with create-on-the-fly"
+ ],
+ "when_not_to_use": [
+  "Apps without the useTags + useOnClickOutside hooks + @radix-ui/react-icons + cn utility",
+  "Apps needing arrow-key navigation (selectedIndex is tracked but no ArrowUp/ArrowDown handler is wired)"
+ ],
+ "accessibility_notes": "Input has a real <label> htmlFor={label}. Chips' remove buttons are real <button type='button'>. Suggestion/Create buttons are real buttons. No aria-expanded/aria-controls on the input — the dropdown isn't announced as a listbox. No aria-activedescendant for the highlighted suggestion. Error text is present but lacks aria-live. Keyboard arrow navigation is missing (only Enter uses selectedIndex).",
+ "customization_guide": "Pass onChange, defaultTags (default: KokonutUI), suggestions (default: Next.js/React/Tailwind), maxTags (default 10), label (default 'Tags'), placeholder (default 'Add tags...'), error. The 3 tag colors (blue/purple/green) are in tagStyles.colors — extend for more. The random color assignment for new tags picks from Object.keys(tagStyles.colors). Focus-within ring color (indigo-500/30) is a Tailwind utility. To add arrow-key navigation, wire ArrowUp/ArrowDown handlers in handleKeyDown to update selectedIndex.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 252,
+ "tags": [
+  "tag-input",
+  "autocomplete",
+  "chips",
+  "shadcn",
+  "tailwind",
+  "dark-mode",
+  "form-input",
+  "suggestions",
+  "create-on-the-fly",
+  "keyboard"
+ ],
+ "similar_components": [
+  "kokonutd/use-tags",
+  "kokonutd/color-input",
+  "kokonutd/input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

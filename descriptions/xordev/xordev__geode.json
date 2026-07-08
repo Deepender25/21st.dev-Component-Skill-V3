@@ -1,0 +1,98 @@
+{
+ "uid": "xordev/components/xordev/geode",
+ "name": "geode",
+ "slug": "geode",
+ "author": "xordev",
+ "source_path": "components/xordev/xordev__geode.tsx",
+ "url": "https://21st.dev/@xordev/components/geode",
+ "preview_url": null,
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 8,
+ "likes": 0,
+ "bookmarks": 35,
+ "created_at": "2025-09-03T18:28:05.486159",
+ "original_prompt": "Here is Geode component",
+ "what_it_does": "A WebGL2 fullscreen raymarched 'Geode' shader — 40 iterations project a ray, rotate via reflection with a time-varying axis (`cos(t*0.25 + vec3(0,1,4))`), scroll Z by `-t`, then compute a cellular SDF: `abs(fract(p) - 0.5)` folded with `q.yzx` and `sin(z*0.7)` for displacement. Step is `0.3 * length(min(p, p.yzx))`. Color accumulates with cosine palette, tanh-compressed with `/2000`.",
+ "design_language": "Black fullscreen canvas. Output is a crystalline geode-like structure — cellular fract pattern with rotating reflection and Z-scroll creating an endless crystal cave feel.",
+ "aesthetic": "raymarched crystalline geode, cellular fract displacement",
+ "components_breakdown": [
+  "Component (default) — fixed inset-0 container",
+  "ShaderCanvas (internal) — robust WebGL2 runner",
+  "SHADER_SRC — 40-iter raymarcher with cellular displacement SDF",
+  "VERT_SRC — fullscreen triangle"
+ ],
+ "key_features": [
+  "40-iter raymarcher (moderate weight)",
+  "Cellular SDF: `abs(fract(p) - 0.5)` + `q + q.yzx - sin(z*0.7)`",
+  "Reflection-rotation with `cos(t*0.25 + vec3(0,1,4))` axis",
+  "Z-scroll via `p.z -= t`",
+  "Step length: `0.3 * length(min(p, p.yzx))` (component-wise min)",
+  "Tanh tonemap `/2000` (heavy compression)"
+ ],
+ "interactions": [
+  "Auto-animates via iTime",
+  "Mouse tracked (unused)",
+  "Context loss/recovery handled"
+ ],
+ "when_to_use": [
+  "Crystal/geode-themed backgrounds",
+  "Reference for cellular fract displacement",
+  "Mid-weight alternative between 30-iter and 80-iter siblings"
+ ],
+ "when_not_to_use": [
+  "Mobile — 40 iterations with cellular SDF is still GPU-heavy",
+  "Where heavy color compression loses detail"
+ ],
+ "accessibility_notes": "Decorative canvas. No aria-hidden. No reduced-motion respect.",
+ "customization_guide": "Edit SHADER_SRC. The cellular frequency (fract) controls crystal density. The `sin(z*0.7)` displacement amplitude (0.7) controls roughness. Reduce iterations (40.0) for performance.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 265,
+ "tags": [
+  "shader",
+  "webgl2",
+  "glsl",
+  "raymarching",
+  "geode",
+  "crystal",
+  "cellular",
+  "shadertoy",
+  "fullscreen",
+  "background"
+ ],
+ "similar_components": [
+  "xordev/gigabit",
+  "xordev/phosphor-30",
+  "xordev/cathedral"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.0,1.0,4.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

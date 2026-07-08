@@ -1,0 +1,82 @@
+{
+ "uid": "designali-in/components/designali-in/clock",
+ "name": "clock",
+ "slug": "clock",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__clock.tsx",
+ "url": "https://21st.dev/@aliimam/components/clock",
+ "preview_url": "https://cdn.21st.dev/designali-in/clock/default/preview.1754149863495.png",
+ "video_url": "https://cdn.21st.dev/designali-in/clock/default/video.1754149863495.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 28,
+ "likes": 0,
+ "bookmarks": 50,
+ "created_at": "2025-08-02T15:51:09.087837",
+ "original_prompt": "Clock watch time with current location",
+ "what_it_does": "Renders a skeuomorphic analog wall clock with hour/minute/second hands driven by `timeZone` (default Asia/Calcutta), 12 hour numbers plus 60 minute tick marks, a brand-yellow Batman-shaped logo, the date display (e.g. 'Aug 2') and the timezone string below center. The second hand supports four motion modes — smooth (continuous), tick1 (1Hz), tick2 (2Hz) and highFreq (8Hz) — and is driven by a requestAnimationFrame loop, with a 60-second setInterval fallback for hour/minute updates.",
+ "design_language": "Skeuomorphic neumorphic-Apple-style clock — glass-like inset/outset shadows on a transparent rounded disc, soft-light top blur, overlay highlights, perspective-3d group with backface-hidden, and a bright orange (#ff6b00) second hand casting a glow. Hour marks use subtle text-shadow; minute ticks are 1px rotated lines.",
+ "aesthetic": "Photoreal skeuomorphic analog clock with brand accent second hand.",
+ "components_breakdown": [
+  "Clock: exported component with initialTime, timeZone, initialSecondsMode props",
+  "updateClockHands: computes hour/minute/second angles from a timeZone-corrected Date and applies transforms to ref'd hand divs",
+  "Hour/minute/second hand refs: rotated divs anchored at center bottom",
+  "Hour marks: 60-iteration loop producing either an hour number (every 5th) or a rotated minute tick",
+  "Decorative layers: inset/outset shadow circles, mix-blend-soft-light top blur, mix-blend-overlay highlight, brand-yellow Batman logo SVG, date and timeZone text"
+ ],
+ "key_features": [
+  "Timezone-aware time via toLocaleString('en-US', { timeZone })",
+  "Four second-hand motion modes (smooth, tick1, tick2, highFreq)",
+  "rAF-driven second hand with 60s setInterval fallback",
+  "Hour numbers 1-12 plus 60 minute tick marks positioned via trig",
+  "Skeuomorphic shadows: inset highlights, drop shadows, soft-light and overlay blends",
+  "Brand-yellow Batman SVG logo above center",
+  "Date and timezone text below center"
+ ],
+ "interactions": [
+  "Purely automatic — updates every animation frame",
+  "No direct user interaction"
+ ],
+ "when_to_use": [
+  "World-clock dashboards showing multiple timezones",
+  "Brand landing pages wanting a branded analog clock widget",
+  "Design-system showcases demonstrating skeuomorphic shadows and timezones"
+ ],
+ "when_not_to_use": [
+  "Apps where a digital clock would communicate time more clearly",
+  "Performance-tight contexts — rAF runs continuously",
+  "Production builds without removing the many console.log statements (leftover debug)"
+ ],
+ "accessibility_notes": "The time is presented visually as analog hands with no text alternative for screen readers; consider adding an aria-label or visually-hidden text announcing the current time. The component also logs heavily to console — remove for production.",
+ "customization_guide": "Pass `timeZone` (IANA name) and `initialSecondsMode` ('smooth' | 'tick1' | 'tick2' | 'highFreq') to configure behavior. Replace the Batman SVG and brand-yellow accent for your brand. The clock size (350x350) and hand lengths are hardcoded — adjust the inline styles and class dimensions to resize.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 286,
+ "tags": [
+  "clock",
+  "analog",
+  "skeuomorphic",
+  "timezone",
+  "tailwind",
+  "client-only",
+  "widget",
+  "neumorphism"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

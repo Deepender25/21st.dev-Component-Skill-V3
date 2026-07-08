@@ -1,0 +1,87 @@
+{
+ "uid": "shugar/components/shugar/theme-switcher-1",
+ "name": "theme-switcher-1",
+ "slug": "theme-switcher-1",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__theme-switcher-1.tsx",
+ "url": "https://21st.dev/@shugar/components/theme-switcher-1",
+ "preview_url": "https://cdn.21st.dev/shugar/theme-switcher-1/default/preview.1751391112880.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 43,
+ "likes": 0,
+ "bookmarks": 5,
+ "created_at": "2025-07-01T17:31:56.891232",
+ "original_prompt": "Component that allows users to switch between light and dark themes.",
+ "what_it_does": "Functionally identical to shugar's earlier theme-switcher component — a three-option pill segmented control (system/light/dark) using visually-hidden radio inputs paired with icon labels. On change it toggles the `dark` class on <html>, persists the choice to localStorage under \"theme\", and — when \"system\" is selected — uses matchMedia to follow the OS preference. This version uses clsx for cleaner conditional className composition.",
+ "design_language": "Identical Geist/Vercel segmented theme toggle — 32px pill with three icon cells (system/light/dark). Active segment gains a directional hairline border; icons fill from gray-700 to gray-1000 when active or hovered.",
+ "aesthetic": "Calm SaaS theme toggle (refactored).",
+ "components_breakdown": [
+  "ThemeSwitcher — single export; same fieldset/legend/radio structure as the earlier version",
+  "Inline icons — system (monitor), light (sun), dark (moon) drawn as inline SVG paths"
+ ],
+ "key_features": [
+  "Three modes: system (follows OS), light, dark",
+  "Persists choice to localStorage under the key \"theme\"",
+  "Toggles the `dark` class on document.documentElement",
+  "Uses matchMedia to honor prefers-color-scheme when in system mode",
+  "Fieldset/legend sr-only for screen-reader grouping",
+  "clsx-based conditional className composition (vs. template strings in the original)"
+ ],
+ "interactions": [
+  "Click an icon-cell label selects that theme",
+  "Hover darkens the icon from gray-700 to gray-1000 over 150ms",
+  "Active segment shows a directional hairline border",
+  "No re-render on system theme change — matchMedia is only read on theme change"
+ ],
+ "when_to_use": [
+  "Settings pages where users choose a permanent theme preference",
+  "Marketing sites that should respect the visitor's OS preference by default",
+  "Apps using a `.dark` class-based dark mode strategy",
+  "When you prefer clsx-based conditional styling over the original's template strings"
+ ],
+ "when_not_to_use": [
+  "When you need live-follow of OS theme changes — this only re-reads matchMedia when the user picks \"system\"",
+  "When your dark mode uses a different selector than `.dark` on <html>",
+  "If you already use the original theme-switcher — they are functionally duplicate"
+ ],
+ "accessibility_notes": "Uses a real <fieldset>/<legend> with sr-only text and three radio inputs with aria-labels — solid screen-reader semantics. The icon-only visual state relies on the sr-only labels; keyboard tab navigation works since the radios are focusable.",
+ "customization_guide": "Theme key and class name (\"dark\") are hardcoded in the effect — change them to match your dark mode strategy. The three SVG paths are inline so swapping icons means editing the JSX. This version uses clsx for conditionals so it's slightly more readable than the original template-string version.",
+ "dependencies": {
+  "runtime": [
+   "clsx"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 126,
+ "tags": [
+  "theme-switcher",
+  "dark-mode",
+  "segmented-control",
+  "radio-group",
+  "geist",
+  "vercel-style",
+  "tailwind",
+  "accessibility",
+  "settings",
+  "toggle"
+ ],
+ "similar_components": [
+  "shugar/theme-switcher",
+  "shugar/button",
+  "shugar/checkbox"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

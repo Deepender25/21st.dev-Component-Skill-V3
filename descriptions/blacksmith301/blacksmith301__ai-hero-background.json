@@ -1,0 +1,106 @@
+{
+ "uid": "blacksmith301/components/blacksmith301/ai-hero-background",
+ "name": "ai-hero-background",
+ "slug": "ai-hero-background",
+ "author": "blacksmith301",
+ "source_path": "components/blacksmith301/blacksmith301__ai-hero-background.tsx",
+ "url": "https://21st.dev/@blacksmith301/components/ai-hero-background",
+ "preview_url": "https://cdn.21st.dev/blacksmith301/ai-hero-background/default/preview.1755155323677.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 11,
+ "likes": 0,
+ "bookmarks": 170,
+ "created_at": "2025-08-14T07:08:51.510677",
+ "original_prompt": "A responsive, animated hero background built with Three.js using InstancedMesh and post-processing effects (Unreal Bloom + RGB Shift). Ideal for landing pages, hero sections, and visual effects.",
+ "what_it_does": "Renders a full-bleed Three.js WebGL hero background: a 120x120 hex-offset grid of instanced white circle dots that pulse outward in a rounded-square wave pattern, layered with UnrealBloom and RGBShiftShader post-processing passes for a glitchy, blooming aurora effect. The dot field scales each instance by a distance-based phase offset every frame, and the RGB shift amount oscillates over time. Handles resize via ResizeObserver and cleans up renderer/geometry on unmount.",
+ "design_language": "Generative-art hero aesthetic - a pulsing radial dot field with bloom and chromatic-aberration RGB shift, evoking AI/data-research lab visuals. The palette is monochrome white on pure black, with the post-processing providing all color bleeding. The motion is smooth, periodic, and feels alive without being distracting.",
+ "aesthetic": "Dark AI/tech hero with generative dot-field + bloom + RGB shift",
+ "components_breakdown": [
+  "AiHeroBackground - default exported React component that mounts a Three.js scene into a container div via useEffect",
+  "Component - re-export alias of AiHeroBackground",
+  "Internal Three.js setup: WebGLRenderer + OrthographicCamera + Scene",
+  "InstancedMesh dot grid - 14,400 (120x120) circle-geometry dots with hex-offset positioning and random jitter",
+  "EffectComposer pipeline - RenderPass + UnrealBloomPass + RGBShiftShader",
+  "roundedSquareWave - internal math function that produces the pulsing wave driving the dot scale",
+  "Resize handler - ResizeObserver recomputes camera ortho frustum and renderer/composer/bloom sizes"
+ ],
+ "key_features": [
+  "Three.js InstancedMesh with 14,400 dots for high-throughput rendering",
+  "Hex-offset grid layout with per-dot jitter for organic feel",
+  "Rounded-square-wave pulsing animation driven by per-instance distance from center",
+  "UnrealBloomPass for glow and RGBShiftShader for chromatic aberration",
+  "Oscillating RGB shift amount that pulses with a sine wave",
+  "ResizeObserver-driven camera/renderer/composer resize handling",
+  "Proper cleanup: cancelAnimationFrame, observer disconnect, geometry/material dispose, container child removal",
+  "pointer-events-none and z-0 layering for hero overlay use"
+ ],
+ "interactions": [
+  "No direct user interaction (purely decorative background)",
+  "Container resize triggers camera frustum and renderer recomputation",
+  "Mount/unmount cleanly tears down the WebGL context and observers"
+ ],
+ "when_to_use": [
+  "AI, machine-learning, or research-product hero sections needing a wow-factor backdrop",
+  "Landing pages where generative motion signals technological sophistication",
+  "Sections that overlay headline text on a dark animated canvas",
+  "Demo/showcase pages that benefit from a continuously alive background"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages (14,400 instanced meshes + post-processing is GPU-heavy)",
+  "Mobile-first surfaces (WebGL + 14k instances may not run smoothly on low-end devices)",
+  "Accessibility-critical pages with prefers-reduced-motion users (no reduced-motion fallback)",
+  "Light-themed layouts (the canvas is hard black)"
+ ],
+ "accessibility_notes": "The canvas is decorative and pointer-events-none with no text, but the animation does not respect prefers-reduced-motion, which can be a vestibular trigger for some users. There is no aria-hidden on the container; consider adding it.",
+ "customization_guide": "Tune the GRID object (cols, rows, jitter, hexOffset, dotRadius, spacing) to retune the dot field density and look; adjust bloom params (strength, radius, threshold) and the rgbShift.amount range to retune the post-processing intensity. Speed, amp, freq, and falloff in animate() control the wave's pace and shape. Replacing the dot geometry (e.g., with squares or stars) requires swapping the CircleGeometry.",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 206,
+ "tags": [
+  "background",
+  "three-js",
+  "webgl",
+  "instanced-mesh",
+  "post-processing",
+  "bloom",
+  "rgb-shift",
+  "generative-art",
+  "hero",
+  "ai",
+  "dark",
+  "animation",
+  "canvas",
+  "tech"
+ ],
+ "similar_components": [
+  "21stdev/ai-hero-background",
+  "three-js/dot-field",
+  "magicui/aurora-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

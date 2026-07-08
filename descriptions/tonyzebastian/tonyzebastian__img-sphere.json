@@ -1,0 +1,111 @@
+{
+ "uid": "tonyzebastian/components/tonyzebastian/img-sphere",
+ "name": "img-sphere",
+ "slug": "img-sphere",
+ "author": "tonyzebastian",
+ "source_path": "components/tonyzebastian/tonyzebastian__img-sphere.tsx",
+ "url": "https://21st.dev/@tonyzebastian/components/img-sphere",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-09T23:00:00",
+ "original_prompt": null,
+ "what_it_does": "Renders an interactive 3D sphere of images distributed via Fibonacci sphere distribution, supporting drag-to-rotate with momentum physics, optional auto-rotation, and click-to-zoom modal viewing. Images dynamically scale and fade based on their Z-depth and distance from center, with collision detection to prevent overlap. Touch events are supported for mobile drag. Loading and empty states are handled with placeholder UI.",
+ "design_language": "Photo-sphere carousel with circular image nodes (rounded-full, white border, shadow) positioned via 3D rotation matrices. The sphere uses perspective and z-index layering for depth illusion, with smooth fade zones for back-hemisphere images and pole-image scale forgiveness. The modal uses a clean white card with aspect-square image, X close button, and optional title/description.",
+ "aesthetic": "3d photo sphere, interactive gallery, premium showcase",
+ "components_breakdown": [
+  "SphereImageGrid — main component with state for rotation, velocity, dragging, selected image, and positions",
+  "SPHERE_MATH — math utilities for spherical-to-cartesian conversion, distance, and angle normalization",
+  "generateSpherePositions — Fibonacci sphere distribution with pole bonus and randomization",
+  "calculateWorldPositions — applies 3D rotation, computes scale/visibility/z-index, runs collision detection",
+  "updateMomentum — RAF physics loop with momentum decay and auto-rotation",
+  "renderImageNode — per-image circular node with hover scale and click handler",
+  "renderSpotlightModal — fullscreen modal with enlarged image, close button, and optional title/description"
+ ],
+ "key_features": [
+  "Fibonacci sphere distribution for even image coverage",
+  "Drag-to-rotate with momentum physics (decay 0.95) and clamped rotation speed",
+  "Optional auto-rotation with configurable speed",
+  "Z-depth-based fade and scale (back hemisphere fades out smoothly)",
+  "Collision detection to prevent image overlap on screen",
+  "Click-to-zoom modal with title and description",
+  "Touch support for mobile drag",
+  "Loading state (pulse placeholder) and empty state (dashed border)",
+  "First 3 images load eagerly, rest lazy"
+ ],
+ "interactions": [
+  "Mouse drag: rotates sphere on X/Y axes with momentum",
+  "Touch drag: same rotation on mobile",
+  "Mouse release: momentum continues and decays",
+  "Hover image: scales up to 1.2x",
+  "Click image: opens modal with enlarged view",
+  "Click modal backdrop or X: closes modal"
+ ],
+ "when_to_use": [
+  "Photo gallery showcases needing a 3D interactive feel",
+  "Team member or contributor photo spheres",
+  "Portfolio project galleries with many images",
+  "Marketing hero sections with product image carousels"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical galleries (no keyboard navigation for rotation)",
+  "Pages with many concurrent spheres (RAF + many state updates per sphere)",
+  "Reduced-motion contexts without manual guards",
+  "Apps requiring image lazy-loading virtualization (all images render)"
+ ],
+ "accessibility_notes": "Drag interaction is mouse/touch only — no keyboard support for rotating the sphere. Modal close button is accessible but rotation itself isn't. Consider adding arrow-key rotation and `aria-label` on the container describing the interaction.",
+ "customization_guide": "Pass an `images` array (with id, src, alt, optional title/description). Tune `containerSize`, `sphereRadius`, `dragSensitivity`, `momentumDecay`, `baseImageScale`, `hoverScale`, `perspective`, `autoRotate`, and `autoRotateSpeed` props. The Fibonacci distribution and collision detection parameters are hardcoded but adjustable in source.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 659,
+ "tags": [
+  "image-gallery",
+  "3d",
+  "sphere",
+  "photo-sphere",
+  "drag",
+  "momentum",
+  "physics",
+  "raf",
+  "fibonacci",
+  "interactive",
+  "showcase",
+  "modal",
+  "tailwind",
+  "lucide-react"
+ ],
+ "similar_components": [
+  "tonyzebastian/image-sphere"
+ ],
+ "variants": [
+  {
+   "uid": "tonyzebastian/tonyzebastian__image-sphere",
+   "author": "tonyzebastian",
+   "name": "image-sphere",
+   "slug": "image-sphere",
+   "url": "https://21st.dev/@tonyzebastian/components/image-sphere",
+   "downloads": 183,
+   "likes": 0,
+   "bookmarks": 310
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

@@ -1,0 +1,89 @@
+{
+ "uid": "kristen17/components/kristen17/rounded-box",
+ "name": "rounded-box",
+ "slug": "rounded-box",
+ "author": "kristen17",
+ "source_path": "components/kristen17/kristen17__rounded-box.tsx",
+ "url": "https://21st.dev/@kristen17/components/rounded-box",
+ "preview_url": "https://cdn.21st.dev/larsen66/rounded-box/default/preview.1753895583602.png",
+ "video_url": "",
+ "license": "",
+ "registry": "ui",
+ "downloads": 14,
+ "likes": 0,
+ "bookmarks": 46,
+ "created_at": "2025-07-30T17:13:09.437446",
+ "original_prompt": "Here is Rounded Box component",
+ "what_it_does": "A full-screen Three.js scene that renders a slowly rotating dark background with a rounded white box mesh floating at center and 21 capsule-shaped 'light bars' scattered in 3D space. The box uses a matcap and an Unsplash texture as its map, while OrbitControls allow drag-to-rotate with damping but no zoom. A footer credits an external Instagram link with a logo image.",
+ "design_language": "Minimal WebGL art piece with near-black background (0x000a0b), a soft hemisphere light, a single point light, and 21 thin capsule geometries positioned by sine/cosine around a circle. The matcap material gives the box a smooth ceramic look while an environmental texture adds subtle reflections.",
+ "aesthetic": "Abstract 3D background for creative agency or portfolio hero sections.",
+ "components_breakdown": [
+  "SpinningSphereBackground component (named export): mounts a canvas, sets up THREE scene/camera/renderer/clock, runs an animation loop, and handles resize",
+  "Control class: wraps OrbitControls with rotateSpeed 0.9, damping 0.02, no zoom",
+  "LightBar class: creates a thin CapsuleGeometry mesh positioned via sine/cosine around an index-based angle",
+  "config object: scene.speed (0.2) and object.speed (0) rotation multipliers",
+  "texture constants: three Unsplash URLs for matcap, skin, and env textures",
+  "initThree callback: full Three.js bootstrap including WebGLRenderer with antialias+alpha, PCFSoftShadowMap, hemisphere+point lights, 21 LightBar instances, and the RoundedBoxGeometry mesh with MeshMatcapMaterial",
+  "animate loop: rotates scene.y by elapsed*0.2, rotates box on all axes, bobs y position, renders, updates controls",
+  "Footer: absolute link to victorvergara.co with a logo image"
+ ],
+ "key_features": [
+  "Full Three.js scene with WebGLRenderer, PCFSoftShadowMap, and alpha background",
+  "RoundedBoxGeometry from three/examples with MeshMatcapMaterial and env texture",
+  "21 procedurally placed capsule light bars for ambient sparkle",
+  "OrbitControls with damping and disabled zoom",
+  "Continuous scene rotation plus box rotation/bob animation",
+  "Responsive resize handler that updates camera aspect and renderer size",
+  "Proper disposal on unmount (renderer.dispose, scene.clear)"
+ ],
+ "interactions": [
+  "Drag on canvas: rotates the scene via OrbitControls (with damping)",
+  "Auto: scene.y rotates continuously at 0.2 rad/s; box rotates on all axes and bobs vertically"
+ ],
+ "when_to_use": [
+  "Hero background for creative agency or portfolio sites",
+  "Abstract landing page visuals where a single floating object sets the mood",
+  "Showcase pieces for Three.js capability on a marketing page"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices (Three.js + multiple textures + 21 meshes is heavy)",
+  "Apps that need SSR (this is client-only and relies on browser APIs)",
+  "Content-heavy pages where a moving background would distract from reading"
+ ],
+ "accessibility_notes": "The canvas has no role, label, or fallback content - it is purely decorative. The footer link has alt text on the logo image. Users with reduced-motion preferences still see continuous rotation since there is no motion-reduction guard.",
+ "customization_guide": "Swap the three texture URLs for different matcap/env looks, tweak config.scene.speed and config.object.speed for rotation rates, and adjust the LightBar count (currently 20 in the loop) for denser or sparser scatter. The OrbitControls rotateSpeed and damping are in the Control class. Replacing the RoundedBoxGeometry with another shape only requires changing that one line.",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 200,
+ "tags": [
+  "three-js",
+  "webgl",
+  "3d",
+  "background-effect",
+  "hero",
+  "rounded-box",
+  "matcap",
+  "orbit-controls",
+  "portfolio",
+  "creative",
+  "canvas",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

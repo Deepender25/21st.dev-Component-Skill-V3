@@ -1,0 +1,88 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/health-stat-card",
+ "name": "health-stat-card",
+ "slug": "health-stat-card",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__health-stat-card.tsx",
+ "url": "https://21st.dev/@ruixenui/components/health-stat-card",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/health-stat-card/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/health-stat-card/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 11,
+ "likes": 0,
+ "bookmarks": 47,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A health stats dashboard card with a header icon and title, a 3-column stats row showing values with units and up/down change percentages, an animated bar graph with staggered spring entrance and hover tooltips, and a color-coded legend.",
+ "what_it_does": "A dashboard card for health-style metrics. It renders a header (icon + title), a 3-column stats row where each stat shows a value with optional unit, a label, and an up/down change percentage in green/red, then an animated bar graph (each bar scales up from 0 with a staggered spring entrance). Bars have per-item color gradients and tooltips showing label/value/description, plus a 3D hover tilt (scale, y, boxShadow, rotateX, rotateY). A legend grid below maps colors to labels with optional custom formatting.",
+ "design_language": "Clean dashboard card aesthetic with rounded-2xl border, p-6 padding, and a muted/50 inset panel for the graph. Bars use a vertical linear-gradient from full color to 80%-alpha color. Up/down change indicators use ▲/▼ glyphs in green-500/red-500. Spring stagger (0.05s) gives the entrance a cascading feel.",
+ "aesthetic": "Health/dashboard stats card with animated bar graph and tooltips",
+ "components_breakdown": [
+  "HealthStatCard (named forwardRef export): container with header, stats row, graph and legend",
+  "Header row: optional headerIcon + title",
+  "Stats grid: 3-column row of value/unit/label/changePercent with directional arrow",
+  "Animated graph: motion.div container with staggerChildren, bars with scaleY spring entrance and whileHover 3D tilt",
+  "Bar tooltip: shadcn Tooltip showing label, value% and description",
+  "Legend grid: 2 or 4 column color-dot + label rows with optional legendFormat"
+ ],
+ "key_features": [
+  "Staggered spring entrance animation (stiffness 100, damping 15)",
+  "Per-bar linear-gradient color with 80% alpha bottom",
+  "3D hover tilt on bars (scale 1.1, y -6, rotateX 8, rotateY -6)",
+  "Tooltips with label, value and optional description",
+  "Configurable stats array (value, unit, title, changePercent, changeDirection)",
+  "Configurable graphData (label, value, color, description)",
+  "Optional legendFormat function for custom legend text",
+  "Forwarded ref and HTMLAttributes passthrough"
+ ],
+ "interactions": [
+  "Mount: bars scale up from 0 with staggered spring",
+  "Hover bar: 3D tilt + lift + shadow + tooltip",
+  "Tap bar: scale 0.95",
+  "Hover legend: static text only"
+ ],
+ "when_to_use": [
+  "Health/fitness dashboards showing daily/weekly metrics",
+  "Analytics cards with a small bar chart and KPI row",
+  "SaaS dashboards needing a compact stat + chart combo"
+ ],
+ "when_not_to_use": [
+  "Charts with many series or time-based axes — this is a fixed bar graph",
+  "Cases requiring precise value reading — tooltips show value% only on hover",
+  "Mobile-dense layouts where the 3-column stat row would be too narrow"
+ ],
+ "accessibility_notes": "Bars are divs with tooltips but no role, tabIndex or aria-label — they are not keyboard accessible. The stat values are static text which screen readers will read fine. Color alone distinguishes up/down change direction (green/red), with arrow glyphs as a fallback signal.",
+ "customization_guide": "Pass stats (value/unit/title/changePercent/changeDirection) and graphData (label/value/color/description) arrays. The graph height, legend title, legend visibility and legendFormat are all props. Bar gradient uses `${color}cc` (80% alpha) hardcoded — change the suffix in the style prop for different opacity.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 188,
+ "tags": [
+  "stats-card",
+  "dashboard",
+  "bar-chart",
+  "framer-motion",
+  "shadcn",
+  "tooltip",
+  "kpi",
+  "health",
+  "animated-graph",
+  "data-viz"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

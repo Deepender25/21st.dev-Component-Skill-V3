@@ -1,0 +1,87 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/animated-theme-toggler",
+ "name": "animated-theme-toggler",
+ "slug": "animated-theme-toggler",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__animated-theme-toggler.tsx",
+ "url": "https://21st.dev/@ruixenui/components/animated-theme-toggler",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/animated-theme-toggler/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/animated-theme-toggler/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 38,
+ "likes": 1,
+ "bookmarks": 124,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "Animated Theme Toggler — sun↔moon morph. Sun rays shrink and rotate away. Center circle swells into a moon body. A mask carves the crescent. Spring physics throughout. A soft switch-click sounds on toggle. No shadcn. No lucide. Just motion/react.",
+ "what_it_does": "A theme toggle button that morphs an SVG sun into a crescent moon using motion/react springs. On click it toggles the 'dark' class on document.documentElement and animates eight rays shrinking/rotating away, the center circle swelling from radius 5 to 9, and a mask circle sliding to carve the crescent. Optionally plays a tiny WebAudio click synthesized from a 3400Hz sine plus white noise with an exponential decay envelope, throttled to 80ms.",
+ "design_language": "Iconographic minimalism — pure currentColor SVG on a transparent button, with a CSS custom property (--at-ink) switching between near-black and near-white based on .dark class. No filled background, no border, just the morphing glyph. Spring stiffness 380/damping 30 gives a snappy but slightly bouncy morph.",
+ "aesthetic": "Minimal sun/moon theme toggle with WebAudio click feedback",
+ "components_breakdown": [
+  "AnimatedThemeToggler (named + default export): button + SVG with mask, rays and crescent",
+  "audioCtx helper: lazy singleton AudioContext with webkit fallback",
+  "ensureBuf helper: generates a 6ms click buffer (3400Hz sine + noise, cubic decay)",
+  "tick helper: plays the click with 0.08 gain, throttled to 80ms",
+  "SVG mask: white rect + animated black circle that carves the crescent",
+  "Sun rays group: 8 lines animated via opacity/scale/rotate"
+ ],
+ "key_features": [
+  "Sun-to-moon morph via SVG mask animation",
+  "Toggles .dark class on <html> directly",
+  "Spring physics throughout (stiffness 380, damping 30)",
+  "Optional WebAudio click (sine + noise, 6ms, exponential decay)",
+  "Click throttled to 80ms to avoid stutter",
+  "Skips animation on first render via isFirst ref",
+  "useId-derived unique mask id to support multiple instances",
+  "Respects prefers nothing — uses inline styles, not Tailwind"
+ ],
+ "interactions": [
+  "Click: toggles dark class, plays click (if sound=true), animates the morph",
+  "Hover: button scales to 1.1",
+  "Tap: button scales to 0.86"
+ ],
+ "when_to_use": [
+  "Marketing/landing headers where the toggle itself is a brand moment",
+  "Portfolios and creative sites that want a tactile theme switch",
+  "Anywhere a non-shadcn, dependency-light toggle is preferred"
+ ],
+ "when_not_to_use": [
+  "Apps already using next-themes — this mutates the DOM class directly",
+  "SSR contexts where document is unavailable (this is client-only)",
+  "Accessibility-strict environments where the click sound could be jarring"
+ ],
+ "accessibility_notes": "The button has aria-label='Toggle theme' and is keyboard-focusable, but there is no aria-pressed reflecting the current dark state. The audio click plays on toggle which can be surprising for screen reader users; pass sound={false} to disable.",
+ "customization_guide": "Pass sound={false} to silence the click. The spring constants (stiffness 380, damping 30) can be tuned in the spring object. The CSS var --at-ink controls the icon color per theme. To integrate with next-themes instead of direct DOM manipulation, replace the toggle function body.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 192,
+ "tags": [
+  "theme-toggle",
+  "dark-mode",
+  "sun-moon",
+  "svg-animation",
+  "framer-motion",
+  "webaudio",
+  "spring",
+  "icon",
+  "morphing",
+  "minimal"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

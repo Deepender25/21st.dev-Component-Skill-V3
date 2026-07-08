@@ -1,0 +1,76 @@
+{
+ "uid": "haydenbleasel/components/haydenbleasel/cursor",
+ "name": "Cursor",
+ "slug": "Cursor",
+ "author": "haydenbleasel",
+ "source_path": "components/haydenbleasel/haydenbleasel__cursor.tsx",
+ "url": "https://21st.dev/@haydenbleasel/components/Cursor",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A composable collaborative-cursor UI for showing other users' presence: Cursor is a pointer-events-none wrapper, CursorPointer is a small SVG arrow, CursorBody is a positioned pill (ml-3.5) with bg-secondary that gets a rounded-tl notch and dimmed first child when there are multiple children, and CursorName/CursorMessage are passthrough spans for name and message content.",
+ "design_language": "Collaborative-cursor aesthetic — small 3.5-size SVG pointer arrow (filled with currentColor), secondary-background pill body with rounded-xl, pl-2.5 pr-3 py-1, text-xs. When two children are present (name + message), the first gets opacity-70 and the body gets rounded-tl for a chat-bubble notch.",
+ "aesthetic": "Collaborative-editing cursor label",
+ "components_breakdown": [
+  "Cursor: pointer-events-none relative select-none span wrapper",
+  "CursorPointer: SVG arrow (20x20 viewBox, currentColor fill), aria-hidden, focusable=false",
+  "CursorBody: Pill span with ml-3.5 offset from the pointer; rounded-tl + first-child opacity-70 when multiple children",
+  "CursorName: Passthrough span for the user's name",
+  "CursorMessage: Passthrough span for an optional message"
+ ],
+ "key_features": [
+  "Pointer-events-none so the cursor label doesn't block clicks",
+  "SVG arrow pointer with aria-hidden + focusable=false for a11y",
+  "CursorBody auto-detects multiple children and applies chat-bubble styling (rounded-tl + first opacity-70)",
+  "Composable name + message layout",
+  "Pure presentational — wire to your own presence/cursor-position system"
+ ],
+ "interactions": [
+  "Purely visual — no built-in cursor tracking; the consumer drives position via CSS transform or absolute positioning"
+ ],
+ "when_to_use": [
+  "Collaborative editors (Figma/Notion-style multi-user cursors)",
+  "Whiteboard and design tools showing other users' pointers",
+  "Anywhere a labeled cursor label fits"
+ ],
+ "when_not_to_use": [
+  "Apps expecting built-in cursor tracking — this is purely presentational",
+  "Apps without a real-time presence system to feed it data"
+ ],
+ "accessibility_notes": "CursorPointer SVG has aria-hidden and focusable=false so it's hidden from screen readers. CursorBody content (name + message) is read as plain text. No role is set on the wrapper — consider adding role='img' or aria-label if the cursor conveys presence info.",
+ "customization_guide": "Compose <Cursor><CursorPointer/><CursorBody><CursorName>Alice</CursorName><CursorMessage>editing</CursorMessage></CursorBody></Cursor>. Position the Cursor by wrapping it in an absolutely-positioned parent that you translate based on the remote user's cursor coordinates. Override colors via className (bg-secondary, text-foreground defaults).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 63,
+ "tags": [
+  "cursor",
+  "collaborative",
+  "presence",
+  "shadcn",
+  "compound-component",
+  "svg",
+  "label",
+  "saas"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

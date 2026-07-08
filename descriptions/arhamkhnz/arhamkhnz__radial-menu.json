@@ -1,0 +1,92 @@
+{
+ "uid": "arhamkhnz/components/arhamkhnz/radial-menu",
+ "name": "radial-menu",
+ "slug": "radial-menu",
+ "author": "arhamkhnz",
+ "source_path": "components/arhamkhnz/arhamkhnz__radial-menu.tsx",
+ "url": "https://21st.dev/@arhamkhnz/components/radial-menu",
+ "preview_url": "https://cdn.21st.dev/arhamkhnz/radial-menu/default/preview.1763634251282.png",
+ "video_url": "https://cdn.21st.dev/arhamkhnz/radial-menu/default/video.1763634251282.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 86,
+ "likes": 0,
+ "bookmarks": 348,
+ "created_at": "2025-11-20T10:24:15.758025",
+ "original_prompt": "A circular context menu built with Base UI, displaying actions in a clean radial layout with full keyboard support and smooth interaction.",
+ "what_it_does": "Renders a right-click context menu that opens as a radial wheel of SVG wedge slices with icons arranged around a center point. Built on @base-ui-components/react ContextMenu, it supports keyboard navigation (focus moves the active wedge), spring-scaled open/close, and an onSelect callback per item. The wheel is fully composed from SVG paths computed via polar-to-cartesian math, with configurable size, band width, gap, and outer ring.",
+ "design_language": "Clean Swiss-style radial menu with neutral-100/700 wedge fills, hairline strokes, and a small dotted center crosshair. Spring animation (stiffness 420, damping 32) gives the open a tactile feel. Dark mode variants swap the neutral palette. The wheel reads as a precise instrument rather than a flashy gimmick.",
+ "aesthetic": "minimalist radial context menu with spring physics",
+ "components_breakdown": [
+  "degToRad / polarToCartesian — math helpers converting polar wedge angles to SVG x/y coordinates",
+  "slicePath — generates the SVG path for a single wedge (or a donut ring if total === 1)",
+  "Component (named export) — main radial menu using Base UI ContextMenu with SVG wedges, foreignObject-wrapped items, and keyboard-driven active index"
+ ],
+ "key_features": [
+  "Right-click context menu rendered as a radial wheel of SVG wedge slices",
+  "Built on @base-ui-components/react ContextMenu (accessible primitives)",
+  "Full keyboard support: arrow/home/end navigation via Base UI, focus drives the active wedge highlight",
+  "Configurable size, iconSize, bandWidth, innerGap, outerGap, outerRingWidth",
+  "Spring-animated open/scale (stiffness 420, damping 32)",
+  "Single-item edge case renders a full donut ring",
+  "Dark mode aware neutral palette",
+  "onSelect callback per item with full MenuItem payload"
+ ],
+ "interactions": [
+  "Right-click the trigger area opens the radial menu",
+  "Hover a wedge highlights it and focuses the corresponding item",
+  "Keyboard arrows/home/end navigate between wedges via Base UI",
+  "Click a wedge or press Enter invokes onSelect and closes",
+  "Click outside or Escape closes the menu"
+ ],
+ "when_to_use": [
+  "Power-user context menus for editors, canvases, or design tools",
+  "Apps that want a memorable right-click UX (radial wheels feel fast)",
+  "Touch-friendly alternatives to long-press menus",
+  "Anywhere a small fixed set of actions (4-8) needs quick selection"
+ ],
+ "when_not_to_use": [
+  "Mobile where right-click isn't available (use long-press trigger instead)",
+  "Menus with many items (>8 wedges get cramped)",
+  "Strictly linear/list-style menus that users expect",
+  "Anywhere text labels are required — this wheel is icon-only"
+ ],
+ "accessibility_notes": "Leverages Base UI's accessible ContextMenu primitives with proper keyboard support, focus management, and aria wiring. Each item has an aria-label derived from item.label. The wedge fill change on active state is a visual cue that mirrors keyboard focus, so keyboard users see which wedge is active.",
+ "customization_guide": "Pass `menuItems` (array of {id, label, icon: LucideIcon}) and optional `children` as the trigger. Tune the wheel via `size`, `bandWidth`, `innerGap`, `outerGap`, `outerRingWidth`, and `iconSize`. Colors come from Tailwind neutral-* utilities — swap them in the className conditionals for different palettes. The wedge math is pure and reusable if you want a non-context-menu version.",
+ "dependencies": {
+  "runtime": [
+   "@base-ui-components/react",
+   "motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 303,
+ "tags": [
+  "context-menu",
+  "radial",
+  "wheel",
+  "svg",
+  "keyboard",
+  "accessibility",
+  "motion",
+  "base-ui",
+  "minimalist",
+  "spring"
+ ],
+ "similar_components": [
+  "arhamkhnz/radial-intro"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

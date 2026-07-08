@@ -1,0 +1,89 @@
+{
+ "uid": "aceternity/aceternity/placeholders-and-vanish-input",
+ "name": "PlaceholdersAndVanishInput",
+ "slug": "placeholders-and-vanish-input",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__placeholders-and-vanish-input.tsx",
+ "url": "https://21st.dev/@aceternity/components/placeholders-and-vanish-input",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/placeholders-and-vanish-input.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/placeholders-and-vanish-input.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 841,
+ "likes": 30,
+ "bookmarks": 332,
+ "created_at": "2024-12-03T13:04:38.517916",
+ "original_prompt": "Sliding in placeholders and vanish effect of input on submit",
+ "what_it_does": "A pill-shaped search input that cycles through a list of placeholder strings every 3 seconds (pausing when the tab is hidden). On Enter or submit, the current value is rasterized into an 800×800 canvas, the pixels are extracted, and each pixel is animated with random drift + shrinking radius until the entire string 'vanishes' into particles, then the input clears.",
+ "design_language": "Magic-search input with cinematic vanish-on-submit — the pill form is standard Aceternity (rounded-full, layered box-shadow, dark:bg-zinc-800) but the canvas-particle-explosion-on-submit is unique: the typed text is rendered to an offscreen canvas, scanned pixel-by-pixel, and each non-transparent pixel becomes a moving rect that drifts and shrinks to nothing.",
+ "aesthetic": "Magic search input with particle vanish, AI-search.",
+ "components_breakdown": [
+  "PlaceholdersAndVanishInput — main component receiving placeholders[], onChange, onSubmit",
+  "Placeholder rotator — setInterval cycling currentPlaceholder every 3s, paused on visibilitychange",
+  "Canvas pixel extractor — draws value to 800×800 canvas, scans imageData, builds pixel array",
+  "Particle animator — requestAnimationFrame loop drifting each pixel x±1, y±1, shrinking r by 0.05*random",
+  "Submit button — 8×8 circular pill with animated arrow path (strokeDashoffset based on value)"
+ ],
+ "key_features": [
+  "Rotating placeholders with 3s interval, paused when tab hidden (visibilitychange)",
+  "Canvas-based pixel extraction: text → 800×800 imageData → non-transparent pixel array",
+  "Per-particle random drift (±1px) and radius shrink (0.05*random per frame)",
+  "Wiper animation: clears canvas from pos to right as particles drift left",
+  "Animated arrow icon with strokeDashoffset 0↔50% based on whether input has value",
+  "Form submit prevented during animation"
+ ],
+ "interactions": [
+  "Typing updates the value and hides the placeholder",
+  "Enter or submit triggers vanish animation: rasterize → particle drift → clear",
+  "Submit button disabled when input empty",
+  "Hover/focus states on the input and button"
+ ],
+ "when_to_use": [
+  "AI search bars where the 'magic vanish' reinforces sending the query",
+  "Hero search sections on SaaS landing pages",
+  "Anywhere a search input should feel premium and animated"
+ ],
+ "when_not_to_use": [
+  "Forms requiring fast repeated submits (animation blocks input)",
+  "Mobile keyboards where the canvas-pixel scan may stutter",
+  "Accessibility-critical search (canvas animation is purely visual)"
+ ],
+ "accessibility_notes": "Input is a real <input type='text'> with proper form submission. Submit button has no aria-label (icon-only). The placeholder rotation may be confusing for screen readers (announces changing text). No keyboard shortcut hint visible.",
+ "customization_guide": "Pass placeholders[] for the rotating prompts. Wire onChange and onSubmit to your search handler. The 800×800 canvas size is hardcoded — increase for longer strings, decrease for performance. The particle drift speed (0.05*random) and pos decrement (-8 per frame) tune the vanish pacing. The 3s placeholder interval is in startAnimation.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 276,
+ "tags": [
+  "input",
+  "search",
+  "placeholder-rotation",
+  "canvas",
+  "particle-animation",
+  "vanish",
+  "framer-motion",
+  "ai-search",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/typewriter-effect",
+  "aceternity/flip-words",
+  "aceternity/text-generate-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,84 @@
+{
+ "uid": "OrcDev/components/OrcDev/8bit-enemy-health-display",
+ "name": "8bit-enemy-health-display",
+ "slug": "8bit-enemy-health-display",
+ "author": "OrcDev",
+ "source_path": "components/OrcDev/OrcDev__8bit-enemy-health-display.tsx",
+ "url": "https://21st.dev/@OrcDev/components/8bit-enemy-health-display",
+ "preview_url": "https://cdn.21st.dev/larsen66/8bit-enemy-health-display/default/preview.1780357354947.png",
+ "video_url": "https://cdn.21st.dev/larsen66/8bit-enemy-health-display/default/video.1780357354947.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 5,
+ "likes": 0,
+ "bookmarks": 31,
+ "created_at": "2026-06-01T00:00:00.000000",
+ "original_prompt": null,
+ "what_it_does": "Renders an enemy stat row with name, optional level, current/max HP text, and a HealthBar showing percentage. In retro variant a centered percentage overlay is drawn on top of the bar with a translucent black background. Variant/size/textColor are exposed via cva variants for theming the wrapper text.",
+ "design_language": "JRPG-style enemy HP panel. cva-driven variants (default/retro font, sm/md/lg size, six text colours red/orange/yellow/green/blue/purple) make the wrapper text configurable while the bar itself uses the 8bitcn HealthBar primitive. The retro variant overlays a centered percentage label inside the bar with `bg-black/50 px-1 text-white drop-shadow-lg` for that classic SNES boss-bar look.",
+ "aesthetic": "JRPG enemy info card with name, level, and a chunky red pixel HP bar.",
+ "components_breakdown": [
+  "EnemyHealthDisplay (default export): composes name/level row + health text + HealthBar with optional percentage overlay",
+  "enemyHealthDisplayVariants (cva): variant/size/textColor variants for the wrapper text",
+  "HealthBar: 8bitcn primitive used to render the actual bar",
+  "Percentage overlay: absolute-positioned centered span drawn only when healthBarVariant==='retro'"
+ ],
+ "key_features": [
+  "Auto-calculates health percentage with min/max clamping to 0-100",
+  "Three orthogonal cva variants (font variant, size, text colour) plus default colour sets",
+  "Toggleable level display (`showLevel`) and HP text display (`showHealthText`)",
+  "Two HealthBar variants supported: 'retro' (with overlay) and 'default'",
+  "Configurable healthBarColor and enemyNameColor props override defaults (bg-red-500 / text-foreground)"
+ ],
+ "interactions": [
+  "Purely presentational — value changes are external; the component just re-renders",
+  "No hover/focus states on the bar or overlay"
+ ],
+ "when_to_use": [
+  "Turn-based combat UI showing current enemy HP",
+  "Boss-fight encounter panel with HP % overlay",
+  "RPG enemy preview cards in a bestiary or codex view"
+ ],
+ "when_not_to_use": [
+  "Player HP display — use 8bit-health-bar directly instead",
+  "Apps that don't have the 8bitcn HealthBar primitive installed",
+  "Animated damage-number flows; this component has no animation hooks"
+ ],
+ "accessibility_notes": "The HP percentage is rendered as plain text both in the bar overlay and as a `currentHealth/maxHealth` string, which screen readers will announce. However the bar itself lacks role='progressbar' or aria-valuenow/min/max — that depends on the underlying 8bit HealthBar implementation.",
+ "customization_guide": "Use the cva variant props (variant, size, textColor) for quick theming, or override specific colours via `enemyNameColor` and `healthBarColor` props. Toggle `showLevel` / `showHealthText` to control header density. Switching to the 'default' healthBarVariant removes the percentage overlay.",
+ "dependencies": {
+  "runtime": [
+   "class-variance-authority"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 112,
+ "tags": [
+  "health-bar",
+  "enemy-display",
+  "8bit",
+  "retro",
+  "pixel-art",
+  "rpg",
+  "game-ui",
+  "cva-variants",
+  "progress-bar",
+  "shadcn"
+ ],
+ "similar_components": [
+  "OrcDev/8bit-health-bar",
+  "OrcDev/8bit-mana-bar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,114 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/wave-background",
+ "name": "wave-background",
+ "slug": "wave-background",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__wave-background.tsx",
+ "url": "https://21st.dev/@ruixenui/components/wave-background",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/wave-background/default/preview.1757275090196.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-07T19:58:14.871885",
+ "original_prompt": null,
+ "what_it_does": "A WebGL fragment-shader background that paints flowing sine/cosine wave patterns onto a full-bleed canvas using the ogl library. The shader combines three layered waves with different speeds and offsets, animates over time, and supports light or dark palettes via the darkTheme prop.",
+ "design_language": "Generative shader art — full-canvas triangle mesh with a fragment shader that mixes two colour palettes (light: pale-blue to mid-blue; dark: dark-navy to bright-cyan). The wave function layers sin/cos with different frequencies and speeds for an organic flowing feel.",
+ "aesthetic": "Abstract animated background, generative art, ambient hero effect.",
+ "components_breakdown": [
+  "WaveBackground — React wrapper that creates the canvas and ogl renderer",
+  "Vertex shader — minimal passthrough",
+  "Fragment shader — lightPalette/darkPalette + wave() function with 3 layered waves",
+  "Resize handler — keeps canvas sized to parent with resolutionScale",
+  "Animation loop — requestAnimationFrame updating uTime uniform"
+ ],
+ "key_features": [
+  "Custom GLSL fragment shader with three layered sine/cosine waves",
+  "Light and dark palettes switchable via darkTheme prop",
+  "Resolution scale prop for performance tuning (DPR capped at 2)",
+  "Auto-resize to parent element with window resize listener",
+  "Cleanup on unmount (cancelAnimationFrame + removeEventListener)"
+ ],
+ "interactions": [
+  "Pure ambient animation — no user interaction, plays continuously",
+  "Resize the window — canvas re-sizes to parent"
+ ],
+ "when_to_use": [
+  "Hero sections needing an ambient animated background",
+  "Landing pages with a generative-art aesthetic",
+  "Dark/light themed backgrounds that should match the page mode"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages or low-end devices (WebGL overhead)",
+  "Accessibility-sensitive contexts — pure animation with no pause control",
+  "Pages where the background distracts from foreground content"
+ ],
+ "accessibility_notes": "The canvas is purely decorative; add aria-hidden='true' and ensure no critical content is conveyed only through the animation. There is no prefers-reduced-motion guard, so users with vestibular sensitivity cannot disable it.",
+ "customization_guide": "Edit the fragment shader's wave() function or palette functions for different colours/motion; lower resolutionScale (e.g. 0.5) for better performance on weak devices. The darkTheme prop toggles palettes live — pass a state value to switch with the app theme.",
+ "dependencies": {
+  "runtime": [
+   "ogl"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 132,
+ "tags": [
+  "background",
+  "webgl",
+  "shader",
+  "ogl",
+  "canvas",
+  "animation",
+  "wave",
+  "generative",
+  "ambient",
+  "glsl"
+ ],
+ "similar_components": [
+  "ruixen.ui/progressive-flux-loader",
+  "ruixen.ui/ruixen-carousel-wave"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.05,0.1,0.2)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.1,0.6,0.9)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.2,0.4,0.8)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.9,0.95,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 4
+ }
+}

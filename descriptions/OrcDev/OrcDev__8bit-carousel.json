@@ -1,0 +1,92 @@
+{
+ "uid": "OrcDev/components/OrcDev/8bit-carousel",
+ "name": "8bit-carousel",
+ "slug": "8bit-carousel",
+ "author": "OrcDev",
+ "source_path": "components/OrcDev/OrcDev__8bit-carousel.tsx",
+ "url": "https://21st.dev/@OrcDev/components/8bit-carousel",
+ "preview_url": "https://cdn.21st.dev/larsen66/8bit-carousel/default/preview.1780357854620.png",
+ "video_url": "https://cdn.21st.dev/larsen66/8bit-carousel/default/video.1780357854620.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 5,
+ "likes": 0,
+ "bookmarks": 25,
+ "created_at": "2026-06-01T00:00:00.000000",
+ "original_prompt": null,
+ "what_it_does": "A context-driven 8-bit carousel built on Embla Carousel React. Exposes Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext primitives that share state via a CarouselContext. Supports horizontal/vertical orientation, plugin injection, and keyboard arrow-key navigation. Previous/Next buttons are pixel-art arrow SVGs made of `<rect>` elements on a 14px grid.",
+ "design_language": "Pixel-art carousel wrapping shadcn-style structure. Buttons are 8bitcn Button primitives with `rounded-none` and `aspect-square` grid placement, decorated with chunky pixel arrow glyphs. The arrows themselves are SVGs of 14px rects forming arrow shapes — a clear NES-menu vibe. Layout uses negative margin (-ml-4 / -mt-4) trick for edge-to-edge slides.",
+ "aesthetic": "8-bit / 16-bit console carousel — pixel-art arrow buttons navigating slides like an old RPG menu.",
+ "components_breakdown": [
+  "Carousel (forwardRef): root component setting up Embla, context provider, role='region' with aria-roledescription='carousel', keyboard handler",
+  "CarouselContent (forwardRef): overflow-hidden wrapper + flex container with negative margin for edge-bleed",
+  "CarouselItem (forwardRef): individual slide with role='group' aria-roledescription='slide' and basis-full default",
+  "CarouselPrevious (forwardRef): absolute-positioned 8bit Button with pixel-art left-arrow SVG, sr-only label, disabled when !canScrollPrev",
+  "CarouselNext (forwardRef): absolute-positioned 8bit Button with pixel-art right-arrow SVG, sr-only label, disabled when !canScrollNext",
+  "useCarousel hook: context consumer with explicit error if used outside Carousel",
+  "CarouselContext: shared state object with carouselRef, api, scrollPrev/scrollNext, canScrollPrev/canScrollNext, orientation"
+ ],
+ "key_features": [
+  "Built on Embla Carousel React with full opts/plugin pass-through",
+  "Horizontal or vertical orientation via prop or inferred from opts.axis",
+  "Keyboard arrow-key navigation (ArrowLeft/ArrowRight) with preventDefault",
+  "Disabled-state aware previous/next buttons (canScrollPrev/canScrollNext)",
+  "Pixel-art arrow SVGs hand-built from 14px rect elements",
+  "Full a11y: role=region, aria-roledescription=carousel on root; role=group, aria-roledescription=slide on items; sr-only button labels",
+  "CarouselApi exposed via setApi callback for parent control"
+ ],
+ "interactions": [
+  "Click Previous/Next buttons to scroll one slide at a time",
+  "ArrowLeft / ArrowRight keyboard navigation on the root carousel div",
+  "Buttons disable when at the start or end of the slide range",
+  "select/reInit event listeners keep canScrollPrev/canScrollNext in sync",
+  "Touch/drag handled natively by Embla"
+ ],
+ "when_to_use": [
+  "Image or product carousels in retro-themed marketing sites",
+  "Game-library or character-select screens with a pixel-art vibe",
+  "Any context where shadcn's carousel would be used but the design calls for 8-bit chrome"
+ ],
+ "when_not_to_use": [
+  "Apps without embla-carousel-react installed",
+  "Auto-rotating testimonial sliders — this carousel has no autoplay built in",
+  "Mobile-first flows where the absolute-positioned buttons (-left-10 / -right-10) will clip off-screen on narrow viewports"
+ ],
+ "accessibility_notes": "Solid a11y: root has role=region + aria-roledescription=carousel, items have role=group + aria-roledescription=slide, buttons have sr-only 'Previous slide' / 'Next slide' labels and ArrowLeft/Right keyboard support. Disabled state is properly communicated via the `disabled` attribute.",
+ "customization_guide": "Pass `opts` and `plugins` through to Embla for autoplay, alignment, loop etc. Use `orientation` to switch axes. The arrow SVGs can be swapped for any pixel-art glyph. Default slide basis is `basis-full` — override on CarouselItem className for multi-item layouts (e.g. basis-1/3).",
+ "dependencies": {
+  "runtime": [
+   "embla-carousel-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 318,
+ "tags": [
+  "carousel",
+  "embla",
+  "8bit",
+  "retro",
+  "pixel-art",
+  "slider",
+  "keyboard-nav",
+  "shadcn",
+  "client-component",
+  "image-gallery"
+ ],
+ "similar_components": [
+  "OrcDev/8bit-menubar",
+  "OrcDev/8bit-select"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

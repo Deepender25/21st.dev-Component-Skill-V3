@@ -1,0 +1,94 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/animated-logo-rolodex",
+ "name": "animated-logo-rolodex",
+ "slug": "animated-logo-rolodex",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__animated-logo-rolodex.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/animated-logo-rolodex",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/animated-logo-rolodex/default/preview.1755223432821.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 461,
+ "likes": 0,
+ "bookmarks": 272,
+ "created_at": "2025-08-14T13:23:52.807679",
+ "original_prompt": null,
+ "what_it_does": "A rolodex-style logo flipper: a 3D-rotated card (rotateY -20deg, preserve-3d) holds five brand logos (Amazon, Google, Meta, GitHub, Twitch) on colored tiles. Every 2.5 seconds the index advances and the logo splits horizontally — the top half of the old logo flips up -180deg while the bottom half of the new logo flips down from 180deg, creating a card-flip transition. A hairline <hr> sits at the centerline as the flip pivot.",
+ "design_language": "Dark neutral-950 panel with a single tilted card holding 5 vibrant logo tiles (orange, green, blue, white, purple). The 3D card rotation (rotateY -20deg) and preserve-3d give it a sculptural feel; the hairline neutral-800 <hr> at the centerline is the flip pivot.",
+ "aesthetic": "3D rolodex logo flipper on dark panel with vibrant brand tiles.",
+ "components_breakdown": [
+  "DivOrigami — exported section, mounts LogoRolodex with 5 LogoItem children",
+  "LogoItem — generic tile with configurable bg + text color holding a brand icon",
+  "LogoRolodex — owns index state and a 2.5s interval that increments index",
+  "Top half — motion.div with clipPath top-half polygon, exit rotateX -180deg, backfaceVisibility hidden",
+  "Bottom half — motion.div with clipPath bottom-half polygon, initial rotateX 180deg, animate rotateX 0deg",
+  "Centerline <hr> — translateZ(1px) hairline that stays put as the flip pivot",
+  "DELAY_IN_MS (2500) + TRANSITION_DURATION_IN_SECS (1.5) — timing constants"
+ ],
+ "key_features": [
+  "3D card with rotateY -20deg + preserve-3d + backfaceVisibility hidden",
+  "Top-half clipPath polygon (0% to 50%) that flips rotateX 0 -> -180 on exit",
+  "Bottom-half clipPath polygon (50% to 100%) that flips rotateX 180 -> 0 on enter",
+  "2.5s auto-advance interval with 1.5s ease-in-out flip transition",
+  "Five vibrant brand-tinted tiles (orange, green, blue, white, purple)",
+  "zIndex management so exiting halves sit behind entering halves",
+  "Centerline <hr> at translateZ(1px) as the visual flip pivot"
+ ],
+ "interactions": [
+  "Every 2.5s the index advances, triggering the rolodex flip",
+  "The old logo's top half flips up (-180deg) and out",
+  "The new logo's bottom half flips down (from 180deg to 0deg) and in",
+  "The centerline <hr> remains stationary as the flip pivot"
+ ],
+ "when_to_use": [
+  "Logo clouds or 'trusted by' sections that want a tactile flip animation",
+  "Sections already using framer-motion + react-icons/si",
+  "Pages where 5-7 logos should rotate through a single card slot",
+  "Brand showcase pages with a sculptural, 3D feel"
+ ],
+ "when_not_to_use": [
+  "Pages that need to show all logos at once",
+  "Sites without framer-motion or react-icons/si installed",
+  "Mobile pages where the 3D transform may render poorly",
+  "Accessibility-critical contexts — the auto-advance has no pause control"
+ ],
+ "accessibility_notes": "The brand icons are decorative SVGs without text labels — screen readers may announce 'Amazon, Google, Meta, GitHub, Twitch' if react-icons includes titles, but the auto-advance has no pause control and could be disorienting. There's no reduced-motion fallback.",
+ "customization_guide": "Pass an array of <LogoItem> children with your own brand icons and bg/text colors. The DELAY_IN_MS (2500) and TRANSITION_DURATION_IN_SECS (1.5) constants control timing. The 3D card rotation (rotateY -20deg) and the clipPath polygons are inline styles.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "react-icons",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 121,
+ "tags": [
+  "logo-cloud",
+  "3d-flip",
+  "rolodex",
+  "framer-motion",
+  "react-icons",
+  "brand",
+  "marketing",
+  "animation"
+ ],
+ "similar_components": [
+  "uniquesonu/suffle-hero",
+  "uniquesonu/slide-tabs",
+  "uniquesonu/animated-shifting-tab-component"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

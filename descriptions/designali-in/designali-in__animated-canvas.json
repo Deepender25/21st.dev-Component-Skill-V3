@@ -1,0 +1,83 @@
+{
+ "uid": "designali-in/components/designali-in/animated-canvas",
+ "name": "animated-canvas",
+ "slug": "animated-canvas",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__animated-canvas.tsx",
+ "url": "https://21st.dev/@aliimam/components/animated-canvas",
+ "preview_url": "https://cdn.21st.dev/designali-in/animated-canvas/default/preview.1757519546917.png",
+ "video_url": "https://cdn.21st.dev/designali-in/animated-canvas/default/video.1757519546917.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 14,
+ "likes": 0,
+ "bookmarks": 55,
+ "created_at": "2025-09-10T15:52:33.708003",
+ "original_prompt": "The component will use a canvas to render the animation with configurable parameters.",
+ "what_it_does": "Renders a full-window canvas animation of `count` (default 40) vertical lines that sweep across the screen in unison, each line's vertical extent modulated by ease.quint.in and ease.quint.out applied to a per-line time offset. Lines move either left-to-right or right-to-left based on the `direction` prop. Each line is drawn from y to canvas.height - y creating a symmetric vertical 'mirrored' stroke pattern. Configurable count, line color, height multiplier, speed, line width, className and direction.",
+ "design_language": "Generative line-sweep canvas — symmetric vertical strokes (y to height-y) moving across the screen with quintic easing. Flat color, transparent background, thin line width (default 1). The look is technical-equalizer-adjacent.",
+ "aesthetic": "Symmetric vertical line-sweep canvas with quintic easing.",
+ "components_breakdown": [
+  "AnimatedCanvas: exported component with count, lineColor, heightMultiplier, speed, lineWidth, className, direction props",
+  "ease.quint.in / ease.quint.out: quintic easing functions used to compute line position and height",
+  "lerp: linear interpolation helper",
+  "line(x1,y1,x2,y2,close): moveTo/lineTo/closePath helper",
+  "draw: rAF loop clearing canvas and drawing `count` lines per frame at lerp(width,0,t) or lerp(0,width,t) depending on direction",
+  "resizeCanvas: full-window canvas sizing"
+ ],
+ "key_features": [
+  "Configurable line count, color, height multiplier, speed, line width, direction",
+  "Quintic in/out easing for organic motion",
+  "Symmetric vertical strokes (y to height-y) for mirrored look",
+  "Left-to-right or right-to-left direction",
+  "Full-window canvas with resize handler",
+  "Configurable className for the canvas element"
+ ],
+ "interactions": [
+  "Purely ambient — no direct interaction"
+ ],
+ "when_to_use": [
+  "Hero backgrounds wanting a calm symmetric line-sweep motion",
+  "Audio-reactive or data-viz placeholder visuals",
+  "Loading or splash screens with a generative feel"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical pages without reduced-motion guard",
+  "Performance-tight pages — full-window canvas + per-frame line loop",
+  "Apps wanting richer colors (single lineColor only)"
+ ],
+ "accessibility_notes": "Decorative canvas with no aria-hidden or role. No prefers-reduced-motion guard. Should be marked aria-hidden when used as a background.",
+ "customization_guide": "Tune count, lineColor, heightMultiplier, speed, lineWidth, direction via props. Edit the ease functions (quint.in/out) for different motion curves. The symmetric y to height-y drawing can be changed to non-mirrored by editing the line() call in draw.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 91,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "line",
+  "sweep",
+  "easing",
+  "animation",
+  "generative"
+ ],
+ "similar_components": [
+  "designali-in/wave-animation",
+  "designali-in/mechanical-waves"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

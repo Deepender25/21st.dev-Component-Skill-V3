@@ -1,0 +1,97 @@
+{
+ "uid": "trophyso/components/trophyso/achievement-unlocked",
+ "name": "achievement-unlocked",
+ "slug": "achievement-unlocked",
+ "author": "trophyso",
+ "source_path": "components/trophyso/trophyso__achievement-unlocked.tsx",
+ "url": "https://21st.dev/@trophyso/components/achievement-unlocked",
+ "preview_url": "https://cdn.21st.dev/larsen66/achievement-unlocked/default/preview.1779975012777.png",
+ "video_url": "https://cdn.21st.dev/larsen66/achievement-unlocked/default/video.1779975012777.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 1,
+ "likes": 0,
+ "bookmarks": 10,
+ "created_at": "2026-05-28T13:30:17.103752",
+ "original_prompt": "",
+ "what_it_does": "Renders a modal celebration dialog when an achievement is unlocked, featuring a fixed backdrop, centered card with close button, an xl-sized AchievementBadge at the top, a date pill showing when the achievement was earned, the achievement name as a 4xl headline, optional description, and two action buttons (secondary Share + primary 'Awesome!'). Manages escape-key dismissal and body scroll lock while open.",
+ "design_language": "Celebration modal with backdrop blur, centered fixed card (max-w-md), and centered text-column layout. AchievementBadge is rendered borderless and shadowless to feel like a floating trophy. Date pill uses rounded-full bordered chip with CalendarDays icon. Buttons use shadcn Button variants (outline for secondary, default for primary).",
+ "aesthetic": "Game-achievement unlock celebration, modal flourish with share affordance.",
+ "components_breakdown": [
+  "AchievementUnlocked (forwardRef) — modal dialog component",
+  "Backdrop — fixed inset-0 bg-foreground/80 overlay that closes on click",
+  "Close button — ghost icon button top-right with X icon",
+  "AchievementBadge (xl size, transparent) — celebration centerpiece",
+  "Date pill — bordered chip with CalendarDays icon and formatted earned date",
+  "Action buttons — optional Share (outline) and required 'Awesome!' (default)"
+ ],
+ "key_features": [
+  "Controlled open state via open prop and onOpenChange callback",
+  "Escape key dismissal with global keydown listener",
+  "Body scroll lock (document.body.style.overflow) while open",
+  "Returns null when closed (no DOM footprint)",
+  "AchievementBadge at xl size, transparent borderless styling",
+  "Date formatting with fallback to 'Earned today' on invalid dates",
+  "Secondary action button with deprecated onShare fallback (use onSecondaryActionClick)",
+  "role=dialog with aria-modal=true and aria-labelledby"
+ ],
+ "interactions": [
+  "Press Escape → closes dialog",
+  "Click backdrop → closes dialog",
+  "Click close (X) button → closes dialog",
+  "Click 'Awesome!' primary button → closes dialog",
+  "Click secondary Share button → onSecondaryActionClick callback",
+  "Body scroll locked while open"
+ ],
+ "when_to_use": [
+  "Triggered moments when a user unlocks a new achievement",
+  "Onboarding celebration flows for first-time achievements",
+  "Marketing showcases of unlock moments",
+  "Game-like reward loops where recognition needs visual emphasis"
+ ],
+ "when_not_to_use": [
+  "Non-modal contexts (this is a blocking dialog)",
+  "Quiet 'achievement added' notifications (use a toast instead)",
+  "Apps that need to stack multiple unlock notifications"
+ ],
+ "accessibility_notes": "Uses role=dialog, aria-modal=true, and aria-labelledby='achievement-title'. Escape key closes the dialog. Backdrop click also closes. Body scroll is locked while open. However, focus is not explicitly trapped or moved into the dialog on open — consider adding focus management for full WAI-ARIA modal compliance.",
+ "customization_guide": "Title, description, and date come from the achievement prop. Secondary action label and handler are configurable. The primary 'Awesome!' button is hardcoded — edit the JSX to change its label. Badge size is fixed at xl. To swap the AchievementBadge for a custom visual you'd need to edit the dialog body.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "@radix-ui/react-slot"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 187,
+ "tags": [
+  "achievement",
+  "modal",
+  "dialog",
+  "celebration",
+  "gamification",
+  "trophy",
+  "unlock",
+  "shadcn",
+  "trophyso",
+  "backdrop",
+  "share"
+ ],
+ "similar_components": [
+  "trophyso/achievement-badge",
+  "trophyso/achievement-card",
+  "trophyso/streak-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

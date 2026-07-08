@@ -1,0 +1,88 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/dynamic-text-slider",
+ "name": "dynamic-text-slider",
+ "slug": "dynamic-text-slider",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__dynamic-text-slider.tsx",
+ "url": "https://21st.dev/@thanh/components/dynamic-text-slider",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/dynamic-text-slider/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/dynamic-text-slider/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 632,
+ "likes": 0,
+ "bookmarks": 927,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a two-handle range slider that reveals a clipped text label and tilts dynamically based on handle position",
+ "what_it_does": "Renders a centered hero with a 'The Open Source' headline and a two-handle range slider that clips the text 'Video Editor' between left/right positions. Dragging either handle reveals more or less of the text via a clip-path inset, and the entire slider dynamically tilts (±3°) based on how far the handle midpoint deviates from the slider's center. Pointer events handle drag, arrow keys nudge handles by 10px, and an off-screen measurement span keeps the slider width synced to the actual rendered text width.",
+ "design_language": "Bold minimalist editorial hero with a yellow-on-black slider aesthetic. The slider has a yellow-500 border, dark #262626 handle bodies with yellow-500 stripes, and the clipped 'Video Editor' text in tight 5xl/7xl bold tracking. The base headline 'The Open Source' uses the same typography. The slider's dynamic tilt adds a tactile, playful feel.",
+ "aesthetic": "Editorial text-reveal slider with dynamic tilt and yellow-on-dark accents.",
+ "components_breakdown": [
+  "TitleComponent (default export) — top-level hero with 'The Open Source' headline + an off-screen measurement span + OpenSourceSlider + subcopy",
+  "OpenSourceSlider — two-handle rotated slider with pointer-drag, arrow-key nudge, dynamic tilt, and clip-path text reveal"
+ ],
+ "key_features": [
+  "Two-handle range slider with MIN_RANGE (50px) gap enforcement",
+  "Pointer-capture-based drag with global pointermove/pointerup/pointercancel listeners",
+  "Drag delta projected onto the slider's rotation angle (COS_THETA/SIN_THETA) for consistent feel",
+  "Dynamic rotation: ROTATION_DEG ± 3° based on handle midpoint deviation from slider center",
+  "ArrowLeft/ArrowRight keys nudge handles by 10px",
+  "Off-screen measurement span + ResizeObserver keeps slider width synced to actual text width",
+  "clip-path inset reveals 'Video Editor' between left/right handle positions",
+  "Dark mode supported (dark:bg-black, dark:text-white)",
+  "Focus-visible ring (focus:ring-yellow-400) on handles for keyboard users"
+ ],
+ "interactions": [
+  "Drag left handle — adjusts start clip position (clamped to right - 50px)",
+  "Drag right handle — adjusts end clip position (clamped to left + 50px)",
+  "Slider dynamically tilts based on handle midpoint position",
+  "ArrowLeft/Right on a focused handle — nudges it by 10px",
+  "Window resize — re-measures text width via ResizeObserver"
+ ],
+ "when_to_use": [
+  "Marketing heroes for video editors, photo editors, or content tools",
+  "Editorial product pages where a tactile text-reveal slider reinforces the brand",
+  "Open-source project landing pages with a bold typographic statement",
+  "Anywhere a two-handle range slider drives a clip-path reveal"
+ ],
+ "when_not_to_use": [
+  "Mobile-only contexts — pointer drag should be tested on touch (touchAction:none is set)",
+  "Apps where the dynamic tilt would feel gimmicky",
+  "Pages where the 5xl/7xl headline would overflow on small screens"
+ ],
+ "accessibility_notes": "Handles are real <button> elements with aria-label ('Adjust start' / 'Adjust end'), arrow-key support (ArrowLeft/Right), and focus-visible:ring-yellow-400. This is well done. The clipped text is decorative (pointer-events-none) — the headline hierarchy (h1 'The Open Source' + clipped 'Video Editor') may benefit from making 'Video Editor' an h2 for screen readers.",
+ "customization_guide": "Replace the headline 'The Open Source' and clipped text 'Video Editor' inline (keep the off-screen measurement span's text in sync). Adjust ROTATION_DEG (-2.76) and maxAdditionalTilt (3) to retune the tilt behavior. The yellow-500 accent and #262626 handle body can be retuned via Tailwind classes. MIN_RANGE (50px) controls the minimum gap between handles.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 204,
+ "tags": [
+  "slider",
+  "range",
+  "text-reveal",
+  "clip-path",
+  "drag-and-drop",
+  "keyboard",
+  "tilt",
+  "marketing",
+  "tailwind",
+  "interactive"
+ ],
+ "similar_components": [
+  "minhxthanh/image-comparison-slider",
+  "minhxthanh/slide-tabs"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

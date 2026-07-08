@@ -1,0 +1,87 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/scheduler",
+ "name": "scheduler",
+ "slug": "scheduler",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__scheduler.tsx",
+ "url": "https://21st.dev/@ruixenui/components/scheduler",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/scheduler/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/scheduler/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 13,
+ "likes": 0,
+ "bookmarks": 59,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A simple event scheduler. An outline 'Schedule Event' button opens a popover with a calendar, hour select (0-23), minute select (00/15/30/45) and an 'Add Event' button. Events appear as cards with date and time, each with edit and delete buttons. Editing an event reloads its values into the popover.",
+ "what_it_does": "A self-contained event scheduler. An outline 'Schedule Event' button opens a Popover containing a shadcn Calendar (single-select mode), an hour Select (0–23, zero-padded) and a minute Select (00/15/30/45). Saving adds an event card showing date and time, with edit and delete buttons. Editing reloads the popover with the event's date/hour/minute and switches the button label to 'Update Event'; deleting removes the card.",
+ "design_language": "Compact shadcn pattern — outline trigger, calendar + two narrow selects side by side in a w-auto popover, then a list of Cards with ghost icon buttons (Edit2, Trash2 in red). Empty state is a muted 'No events scheduled.' message. All state lives in the parent component.",
+ "aesthetic": "Simple calendar-based event scheduler with edit/delete",
+ "components_breakdown": [
+  "Scheduler (default export): stateful container with events array, selectedDate, hour, minute, editingEvent",
+  "Trigger Button: outline 'Schedule Event' or 'Edit Event' depending on state",
+  "Popover content: Calendar + Hour Select + Minute Select + Save Button",
+  "Event Card: date + time with Edit (Edit2) and Delete (Trash2) ghost buttons",
+  "Empty state: muted 'No events scheduled.'"
+ ],
+ "key_features": [
+  "Single-select Calendar with hour/minute selects",
+  "Hour options 0–23 zero-padded; minute options 00/15/30/45",
+  "Edit mode reloads popover state from the event",
+  "Delete removes by id filter",
+  "Events identified by Date.now() as id",
+  "Popover closes on save and resets state"
+ ],
+ "interactions": [
+  "Click Schedule Event: opens popover",
+  "Pick date / hour / minute: updates state",
+  "Click Add Event: appends event and closes popover",
+  "Click Edit (pencil): loads event into popover and reopens it",
+  "Click Update Event: replaces the event in place",
+  "Click Delete (trash): removes the event"
+ ],
+ "when_to_use": [
+  "Simple appointment or reminder schedulers",
+  "Admin tools needing date+time event creation",
+  "Demo apps showing shadcn Calendar + Select composition"
+ ],
+ "when_not_to_use": [
+  "Calendars needing recurring events, durations or attendees",
+  "Timezone-aware scheduling — this stores local Date strings",
+  "Cases needing drag-to-reschedule or month/week views"
+ ],
+ "accessibility_notes": "Uses shadcn Calendar (Radix-based, keyboard accessible) and Select primitives. The edit and delete icon buttons have no aria-label — they rely on the icon. The Calendar's accessible label should be set via aria-label prop on the Calendar.",
+ "customization_guide": "The minute options array (['00','15','30','45']) and hour range (0–23) are easy to edit. To persist events, lift the events state up or wire an API in handleSave. The Date is stored as a Date object and rendered via toDateString().",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 139,
+ "tags": [
+  "scheduler",
+  "calendar",
+  "event-management",
+  "shadcn",
+  "popover",
+  "select",
+  "crud",
+  "appointment",
+  "datetime-picker",
+  "admin"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

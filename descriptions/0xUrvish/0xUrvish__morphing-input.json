@@ -1,0 +1,94 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/morphing-input",
+ "name": "Morphing Input",
+ "slug": "morphing-input",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__morphing-input.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/morphing-input",
+ "preview_url": "https://cdn.21st.dev/larsen66/morphing-input/demos/default/preview.1773274420811.png",
+ "video_url": "https://cdn.21st.dev/larsen66/morphing-input/demos/default/video-v2.1773293516500.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 15,
+ "likes": 0,
+ "bookmarks": 93,
+ "created_at": "2026-03-11T23:54:22.512709",
+ "original_prompt": "An input field that morphs between different states with smooth animations.",
+ "what_it_does": "A pill-shaped search input with a leading icon button that cycles through placeholder modes (e.g. 'Search anything...' with Sparkles icon, then 'Generate Image' with Album icon). Each placeholder letter animates in with rotateX flip, y-translate, and blur; the icon morphs with a blur-in/out swap. A trailing arrow button submits. Typing replaces the placeholder; clearing the input brings it back.",
+ "design_language": "Modern AI-app prompt bar with rounded-full pill, muted background, and three-button layout (icon toggle / input / submit). Letters flip in 3D (rotateX 80deg → 0deg) with staggered delays — a hallmark of high-end prompt UIs. The icon-swap with blur and the trailing shadow-sm submit button give a Linear / Vercel AI SDK feel.",
+ "aesthetic": "AI prompt bar with morphing placeholder and icon.",
+ "components_breakdown": [
+  "InputSwitch: default export; manages activeIndex and inputValue",
+  "AnimatedPlaceholder: renders text letter-by-letter with rotateX flip-in animation",
+  "placeholderOptions: static array of two modes (id, placeholder, icon)",
+  "shadcn Input: imported from @/components/ui/input for the actual text input"
+ ],
+ "key_features": [
+  "Letter-by-letter placeholder animation with 3D rotateX flip and blur",
+  "Cycling icon button morphs between placeholder modes via AnimatePresence",
+  "Staggered letter delays (0.015s per letter) for typewriter feel",
+  "Spring physics (damping 16, stiffness 240, mass 1.2) on each letter",
+  "Icon swap with blur-in/out",
+  "Submit arrow button with active:scale-95",
+  "Placeholder hides when input has value, returns when cleared"
+ ],
+ "interactions": [
+  "Click the icon button: cycles to next placeholder mode",
+  "Type in the input: replaces the animated placeholder",
+  "Clear the input: brings back the animated placeholder",
+  "Tap the icon button: whileTap scale 0.9",
+  "Click the trailing arrow button: active:scale-95 (no submit handler wired)"
+ ],
+ "when_to_use": [
+  "AI prompt bars with multiple modes (search, generate, etc.)",
+  "Hero search inputs where animated placeholders draw attention",
+  "Anywhere a morphing icon + placeholder combo fits",
+  "Component showcases for letter-by-letter animations"
+ ],
+ "when_not_to_use": [
+  "Long-form text inputs (the letter animation is for placeholders only)",
+  "Forms requiring labels and validation (no label or error states)",
+  "Apps where the icon button should submit rather than cycle modes"
+ ],
+ "accessibility_notes": "The icon-toggle button is a motion.button with whileTap but no aria-label or title. The shadcn Input is real but the animated placeholder is a separate motion.div positioned absolutely over it — screen readers may not announce the placeholder correctly. The trailing arrow button has no aria-label. No form submission wiring.",
+ "customization_guide": "Edit placeholderOptions to add or change modes (id, placeholder, icon). Each placeholder string animates letter-by-letter; longer strings take proportionally longer to animate. Spring config (damping 16, stiffness 240, mass 1.2) is per-letter. The trailing arrow has no onClick — wire one to submit. The shadcn Input styling is overridden with !border-0 and bg-transparent!.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 153,
+ "tags": [
+  "input",
+  "search",
+  "ai-prompt",
+  "placeholder",
+  "morph",
+  "framer-motion",
+  "spring",
+  "shadcn",
+  "hugeicons",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/discover-button",
+  "0xUrvish/inline-edit",
+  "0xUrvish/discrete-tab"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

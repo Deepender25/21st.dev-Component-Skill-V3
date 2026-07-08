@@ -1,0 +1,82 @@
+{
+ "uid": "starc007/components/starc007/be-ui-action-swap",
+ "name": "be-ui-action-swap",
+ "slug": "be-ui-action-swap",
+ "author": "starc007",
+ "source_path": "components/starc007/starc007__be-ui-action-swap.tsx",
+ "url": "https://21st.dev/@starc007/components/be-ui-action-swap",
+ "preview_url": "https://cdn.21st.dev/larsen66/be-ui-action-swap/default/preview.1782311612620.png",
+ "video_url": "https://cdn.21st.dev/larsen66/be-ui-action-swap/default/video.1782311612620.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 21,
+ "created_at": "2026-06-24T14:33:35.645618",
+ "original_prompt": "",
+ "what_it_does": "Exposes three rotating-button variants (ActionSwapButton, ActionSwapText, ActionSwapIcon) that cycle through a list of items on each click. The next item animates in with a small translateY + blur settle driven by an inline CSS keyframe (`action-swap-in`), giving a soft reeling transition.",
+ "design_language": "Shadcn-flavoured pill button with primary/secondary/ghost variants in three sizes, plus Cascade variants that are thin aliases. Solid tokens (bg-primary, ring-ring) keep it native to a Tailwind design system, while the custom 180ms blur-slide keyframe adds a tactile micro-interaction.",
+ "aesthetic": "Polished SaaS form/button micro-interaction.",
+ "components_breakdown": [
+  "ActionSwapButton — pill button with icon + label that cycles through items",
+  "ActionSwapText — text-only rotating button",
+  "ActionSwapIcon — icon-only rotating button",
+  "ActionSwapCascade* — variant aliases passing animation='cascade'"
+ ],
+ "key_features": [
+  "Three sizes (sm/md/lg) and three variants (primary/secondary/ghost)",
+  "Click-to-rotate through arbitrary items list, looping with modulo",
+  "Pure CSS keyframe animation injected via <style> tags — no animation lib",
+  "Custom cn() helper with no tailwind-merge dependency",
+  "Exposed aria-label per item"
+ ],
+ "interactions": [
+  "Click rotates to the next item in the list and fires onClick(item)",
+  "Focus-visible ring shows on keyboard navigation"
+ ],
+ "when_to_use": [
+  "Toolbar buttons cycling through actions (e.g. reply / reply-all / forward)",
+  "React/Next SaaS dashboards needing a quick variant switcher",
+  "Mobile-friendly icon-only action toggles",
+  "Anywhere a single button needs to morph through N states"
+ ],
+ "when_not_to_use": [
+  "When you need simultaneous visibility of all options (use a menu instead)",
+  "Accessibility-critical flows where the rotating label could confuse screen readers — they announce the current label only"
+ ],
+ "accessibility_notes": "Each button exposes aria-label (item.ariaLabel ?? item.label) so screen readers announce the current state. Focus-visible ring is styled. No live-region announcement when the item changes, which may confuse users who tab away and back.",
+ "customization_guide": "Pass items=[{id,label,icon,ariaLabel}] to define the cycle. Override size/variant on ActionSwapButton. The blur-slide duration is hardcoded in the keyframe string; retime by editing the `action-swap-in` keyframe in each component's <style> block.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 180,
+ "tags": [
+  "button",
+  "micro-interaction",
+  "swap",
+  "animation",
+  "tailwind",
+  "variants",
+  "toolbar",
+  "saas",
+  "accessibility",
+  "css-keyframes"
+ ],
+ "similar_components": [
+  "starc007/be-ui-button",
+  "starc007/be-ui-expandable-tabs"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

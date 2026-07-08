@@ -1,0 +1,89 @@
+{
+ "uid": "aceternity/aceternity/vortex",
+ "name": "Vortex",
+ "slug": "vortex",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__vortex.tsx",
+ "url": "https://21st.dev/@aceternity/components/vortex",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/vortex.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/vortex.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 633,
+ "likes": 17,
+ "bookmarks": 338,
+ "created_at": "2024-12-03T17:35:05.933789",
+ "original_prompt": "A wavy, swirly, vortex background ideal for CTAs and backgrounds.",
+ "what_it_does": "Spawns 700 particles on a canvas, each with random position, velocity, life, ttl, speed, radius, and hue. Per frame, the simplex-noise 3D field drives each particle's angle; particles drift along the noise field, draw a stroked line from old to new position, and respawn when out of bounds or expired. A double renderGlow pass (blur 8px + 4px) creates the bloom, and renderToScreen adds the final composite.",
+ "design_language": "Particle flow-field visualization in saturated HSL hues (default base 220 ± 100, 100% saturation, 60% lightness) over a black background. The aesthetic is 'flowing energy' — particles leave short line trails through the simplex noise field, with double-blur bloom making it read as glowing plasma rather than discrete particles.",
+ "aesthetic": "Flow-field particle vortex, generative art.",
+ "components_breakdown": [
+  "Vortex — main component with all particle config props (count, rangeY, baseHue, speed, radius, backgroundColor)",
+  "setup() — resizes canvas, initializes Float32Array particleProps, starts draw loop",
+  "initParticle(i) — random x/y/vx/vy/life/ttl/speed/radius/hue per particle",
+  "updateParticle(i, ctx) — samples noise3D, lerps velocity, draws line, increments life, respawns if out-of-bounds or expired",
+  "renderGlow() — two-pass blur(8px) + blur(4px) with globalCompositeOperation='lighter' for bloom",
+  "renderToScreen() — final lighter-composite drawImage"
+ ],
+ "key_features": [
+  "700-particle Float32Array for memory-efficient storage",
+  "simplex-noise 3D flow field driving particle angle (noiseSteps=3, TAU scaled)",
+  "Per-particle HSL color with fadeInOut life-based alpha",
+  "Double renderGlow pass (8px + 4px blur, 'lighter' blend) for bloom",
+  "Configurable baseHue (default 220 blue), rangeY, baseSpeed, baseRadius, particleCount, backgroundColor",
+  "Window resize listener re-sizes canvas and recenters"
+ ],
+ "interactions": [
+  "Purely ambient — no user interaction affects particles",
+  "Window resize triggers canvas re-initialization"
+ ],
+ "when_to_use": [
+  "Hero backgrounds for creative agencies, music, or generative-art products",
+  "Sections wanting plasma/energy flow visualization",
+  "Dark hero pages where particle motion reinforces the brand"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages — 700 particles + double blur pass is GPU-heavy",
+  "Light-mode sections — the black background and saturated hues assume dark canvas",
+  "Pages requiring prefers-reduced-motion (no guard, particles always flow)"
+ ],
+ "accessibility_notes": "Purely decorative canvas with no ARIA. No keyboard interaction. The continuous rAF loop drains battery — consider pausing when off-screen. No prefers-reduced-motion guard.",
+ "customization_guide": "Tune particleCount (default 700), baseHue (default 220), rangeY (default 100), baseSpeed (default 0), rangeSpeed (default 1.5), baseRadius (default 1), and backgroundColor (default #000000). The noiseSteps (3) and offset multipliers (xOff 0.00125, yOff 0.00125, zOff 0.0005) control flow smoothness. Adjust renderGlow blur values for stronger/softer bloom.",
+ "dependencies": {
+  "runtime": [
+   "simplex-noise",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 255,
+ "tags": [
+  "background-effect",
+  "particles",
+  "flow-field",
+  "simplex-noise",
+  "canvas",
+  "generative",
+  "bloom",
+  "dark-mode",
+  "framer-motion",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/wavy-background",
+  "aceternity/sparkles",
+  "aceternity/background-gradient-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

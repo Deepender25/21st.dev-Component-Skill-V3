@@ -1,0 +1,83 @@
+{
+ "uid": "ibssibss7/components/ibssibss7/elixr",
+ "name": "elixr",
+ "slug": "elixr",
+ "author": "ibssibss7",
+ "source_path": "components/ibssibss7/ibssibss7__elixr.tsx",
+ "url": "https://21st.dev/@ibssibss7/components/elixr",
+ "preview_url": "https://cdn.21st.dev/ibssibss7/elixr/default/preview.1755313634240.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 3,
+ "likes": 0,
+ "bookmarks": 53,
+ "created_at": "2025-08-16T03:07:23.197204",
+ "original_prompt": "Made for elixr copied",
+ "what_it_does": "Renders a full-screen canvas starfield warp animation driven by a GSAP timeline. An AnimationController seeds 5000 stars, projects them through a moving camera, and traces a spiral path with an elastic trail that bursts outward. The component reacts to window resize, recomputes the canvas size, and cleans up its timeline on unmount.",
+ "design_language": "Pure-black canvas with monochrome white particles evoking deep-space cosmology and sci-fi UI loading sequences. The composition leans on procedural mathematics (spirals, elastic eases, perspective projection) rather than decorative styling, producing a cinematic hyperspace-wormhole effect.",
+ "aesthetic": "Cinematic sci-fi starfield warp / hyperspace loading screen",
+ "components_breakdown": [
+  "Vector2D / Vector3D: tiny math helpers for 2D and 3D points with a static random helper",
+  "Star: per-particle model that computes its own spiral anchor, z-depth, rotation direction, expansion rate, and renders a projected dot with staged easing phases",
+  "AnimationController: owns the GSAP timeline, camera state, spiral path math, ease helpers, projected-dot renderer, trail drawer, and lifecycle (pause/resume/destroy)",
+  "SpiralAnimation: default exported React component that mounts the canvas, sets DPR scaling, and re-instantiates the controller on resize"
+ ],
+ "key_features": [
+  "5000 seeded stars with deterministic pseudo-random generator override",
+  "Perspective camera projection with dpr-aware canvas sizing",
+  "GSAP infinite timeline with 15s cycle and elastic easing on the trail",
+  "Resize listener rebuilds the controller and canvas at new dimensions",
+  "Clean teardown via timeline.kill() on unmount"
+ ],
+ "interactions": [
+  "Auto-plays on mount, no user input required",
+  "Responds to window resize by recomputing dimensions"
+ ],
+ "when_to_use": [
+  "Hero loading sequence for a sci-fi, gaming, or space-themed product",
+  "Background ambient effect behind a minimal splash screen",
+  "Showcase piece where you want a striking, never-repeating procedural animation"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical surfaces where motion must be disabled",
+  "Performance-constrained mobile pages (5000 stars plus GSAP can be heavy)",
+  "Anywhere a calm, static visual is needed"
+ ],
+ "accessibility_notes": "The animation is purely decorative canvas with no semantic markup or reduced-motion handling, so screen-reader users and motion-sensitive users are not accommodated.",
+ "customization_guide": "Tweak numeric constants at the top of AnimationController (numberOfStars, trailLength, cameraTravelDistance, viewZoom) to dial density and depth. Swap the spiral math or ease functions to change the motion shape; replacing the black fillStyle and white fill colors requires touching render() and drawTrail().",
+ "dependencies": {
+  "runtime": [
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 330,
+ "tags": [
+  "canvas-animation",
+  "starfield",
+  "background-effect",
+  "loading-screen",
+  "gsap",
+  "procedural",
+  "sci-fi",
+  "spiral",
+  "particles",
+  "warp-effect",
+  "fullscreen",
+  "hero"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,84 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/smooth-wavy-canvas",
+ "name": "smooth-wavy-canvas",
+ "slug": "smooth-wavy-canvas",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__smooth-wavy-canvas.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/smooth-wavy-canvas",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A canvas-based animated flowing-line background. Three layers of sine-driven lines — 35 horizontal, 25 vertical, 15 diagonal — drift over time with per-line amplitude, frequency, speed, thickness and opacity. The mouse within 200px of a line perturbs it; clicking does nothing (energy-field logic was removed). Configurable colors, opacity and animation speed.",
+ "design_language": "Generative line-field aesthetic: warm cream background (#F8F6F0) with three grayscale ink tones (45, 80, 120) drifting in sine-driven waves. The visual feel is between a topographic map and a phosphor oscilloscope — soft, mathematical and quietly meditative.",
+ "aesthetic": "generative flowing-line canvas background",
+ "components_breakdown": [
+  "SmoothWavyCanvas (default): canvas component owning refs for time, mouse and energy fields; runs a rAF loop computing three layers of sine-driven lines with mouse influence",
+  "getMouseInfluence: linear falloff within 200px of the mouse",
+  "getEnergyFieldInfluence: leftover helper for click ripples (currently unused since energy fields are no longer created)"
+ ],
+ "key_features": [
+  "Three layers of sine-driven lines: 35 horizontal, 25 vertical, 15 diagonal",
+  "Per-line amplitude, frequency, speed, thickness and opacity driven by time and index",
+  "Mouse within 200px perturbs each line's amplitude, frequency and thickness",
+  "Configurable backgroundColor, primaryColor, secondaryColor, accentColor, lineOpacity and animationSpeed",
+  "Window-resize aware (canvas matches innerWidth/innerHeight)",
+  "DPR-unaware (uses innerWidth/innerHeight directly — slightly soft on retina)"
+ ],
+ "interactions": [
+  "Move the mouse to perturb nearby lines (200px falloff)",
+  "Window resize triggers canvas resize"
+ ],
+ "when_to_use": [
+  "Hero or section background that wants a flowing-line generative aesthetic",
+  "Creative portfolio or about page that responds subtly to mouse",
+  "Pages that want a calm, meditative animated background"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages — 75 lines redrawn per frame is CPU-heavy",
+  "Accessibility-critical contexts — no reduced-motion fallback and no keyboard interaction",
+  "Pages wanting crisp rendering on retina (canvas is DPR-unaware)"
+ ],
+ "accessibility_notes": "The canvas is purely decorative but has no aria-hidden attribute. There is no reduced-motion fallback; the rAF loop runs regardless of prefers-reduced-motion. Mouse-only interaction — no keyboard, no touch fallback beyond mouse events. The component renders a <canvas> with no role or label.",
+ "customization_guide": "Tune colors via backgroundColor, primaryColor, secondaryColor and accentColor props (the latter three are 'r, g, b' strings). Adjust line counts via the numPrimaryLines (35), numSecondaryLines (25) and numAccentLines (15) constants. Adjust loop speed with animationSpeed. Set lineOpacity to dial overall opacity.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 282,
+ "tags": [
+  "canvas",
+  "background-effect",
+  "generative",
+  "wave",
+  "line",
+  "mouse-interaction",
+  "creative-coding",
+  "marketing",
+  "ambient",
+  "oscilloscope"
+ ],
+ "similar_components": [
+  "uilayout.contact/delicate-ascii-dots",
+  "uilayout.contact/flowing-ribbons-effect",
+  "uilayout.contact/dots-pattern",
+  "uilayout.contact/dot-particles"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

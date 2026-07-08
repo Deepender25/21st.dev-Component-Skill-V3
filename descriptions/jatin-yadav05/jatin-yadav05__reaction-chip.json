@@ -1,0 +1,90 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/reaction-chip",
+ "name": "reaction-chip",
+ "slug": "reaction-chip",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__reaction-chip.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/reaction-chip",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a chat-style message bubble with text and a hover-revealed reaction chip (👍 ❤️ 😂 🎉 by default) positioned at the top-right. Selecting an emoji adds a reaction pill below the message that bumps (scale-110 for 180ms) on add. Clicking the same emoji again toggles it off. The chip is keyboard-focusable via focus-within and buttons blur after click to prevent sticky focus.",
+ "design_language": "Clean chat-bubble aesthetic — rounded-lg border bg-card message with text-pretty, muted reaction pills with ring-1 ring-border and tabular-nums count, and a backdrop-blur reaction chip with hover/focus scale-110 on emoji buttons. Active state shows ring + bg-muted highlight.",
+ "aesthetic": "Chat message bubble with hover-revealed emoji reaction chip.",
+ "components_breakdown": [
+  "MessageWithReactions (named export): main message card accepting text and reactionOptions props",
+  "Reaction pill: muted rounded-full with emoji + tabular-nums count, bump animation on add",
+  "Reaction chip wrapper: absolute -top-3 right-0 that fades/slides in on group-hover or focus-within",
+  "ReactionChip (internal): role='group' container with emoji buttons",
+  "Emoji button: rounded-full p-1 with hover/focus scale-110, aria-pressed, blurs after click"
+ ],
+ "key_features": [
+  "Hover-revealed reaction chip with translate-y + opacity transition",
+  "focus-within reveals chip (keyboard accessible)",
+  "Toggle behavior — clicking same emoji removes the reaction",
+  "180ms bump (scale-110) on reaction add",
+  "aria-live='polite' on reactions row for SR announcements",
+  "aria-pressed on emoji buttons",
+  "onMouseDown preventDefault + setTimeout blur to prevent sticky focus",
+  "Configurable reactionOptions (default 👍 ❤️ 😂 🎉)",
+  "Only one active reaction at a time"
+ ],
+ "interactions": [
+  "Hover message: reaction chip fades in at top-right",
+  "Focus message (keyboard): chip reveals via focus-within",
+  "Click emoji: adds reaction pill with bump; clicking same emoji toggles off",
+  "Click emoji button: blurs after selection"
+ ],
+ "when_to_use": [
+  "Chat or comment UIs needing emoji reactions",
+  "Messaging apps with per-message reaction pickers",
+  "Collaborative editing surfaces with quick emoji feedback"
+ ],
+ "when_not_to_use": [
+  "Apps requiring multiple simultaneous reactions per user",
+  "Apps needing custom reaction emojis beyond the 4 default",
+  "Apps where the hover-to-reveal pattern is too subtle"
+ ],
+ "accessibility_notes": "Excellent a11y — aria-live='polite' on reactions row, aria-pressed on emoji buttons, role='group' with aria-label on chip, focus-within reveals chip for keyboard users, aria-label per emoji button, blur-after-click prevents sticky focus. onMouseDown preventDefault stops mouse-focus but keyboard still works.",
+ "customization_guide": "Pass text and reactionOptions (array of emoji strings) via props. The bump duration (180ms) and scale (110) are inline. The chip position (-top-3 right-0) and transition (200ms) are in className. To allow multiple reactions, change activeReactions logic in useMemo.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 135,
+ "tags": [
+  "reaction",
+  "emoji",
+  "chat",
+  "message",
+  "hover-animation",
+  "interactive",
+  "accessibility",
+  "toggle",
+  "social",
+  "click-animation"
+ ],
+ "similar_components": [
+  "jatin-yadav05/emoji-rating",
+  "jatin-yadav05/bouncy-toggle",
+  "jatin-yadav05/location-tag"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

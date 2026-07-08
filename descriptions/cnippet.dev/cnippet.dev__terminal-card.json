@@ -1,0 +1,80 @@
+{
+ "uid": "cnippet.dev/components/cnippet.dev/terminal-card",
+ "name": "terminal-card",
+ "slug": "terminal-card",
+ "author": "cnippet.dev",
+ "source_path": "components/cnippet.dev/cnippet.dev__terminal-card.tsx",
+ "url": "https://21st.dev/@cnippet_dev/components/terminal-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 1,
+ "likes": 0,
+ "bookmarks": 5,
+ "created_at": "2026-03-21T18:15:53.851198",
+ "original_prompt": "A React component that renders a simulated terminal interface, cycling through a predefined list of log messages at regular intervals.",
+ "what_it_does": "Renders a simulated terminal card with a title bar (red/yellow/green square dots and 'terminal.cnippet' label) and a body that cycles through a hardcoded list of 32 log lines at 1.8-second intervals. Only the last 9 lines are visible at once, with the most recent at full opacity and older lines at 60%. A blinking cursor underscore sits below the active line.",
+ "design_language": "Classic terminal aesthetic — black background (bg-foreground), monospace font, hard 2px borders in black (dark mode white), and three flat colored dots (red-600, yellow-500, green-500) for the macOS-style window controls. No rounded corners, no shadows — pure flat brutalism.",
+ "aesthetic": "Developer-tool / terminal display — feels like a CNippet CLI demo or build-log widget.",
+ "components_breakdown": [
+  "TerminalCard (default export) — manages line state via setInterval and renders the title bar + body",
+  "LOG_LINES — inline const array of 32 simulated log strings"
+ ],
+ "key_features": [
+  "32 hardcoded log lines simulating a CLI session (init, optimization passes, file creation, deployment, status)",
+  "1.8-second interval line reveal via setInterval",
+  "Rolling window of 9 visible lines (slice(-8) + new line)",
+  "Opacity dimming for older lines (60% vs 100% for active)",
+  "Blinking cursor underscore (animate-blink)",
+  "macOS-style window dots (red/yellow/green)",
+  "Brutalist 2px border (border-2 border-black dark:border-white)",
+  "Max-width xl constraint, full-height flex layout"
+ ],
+ "interactions": [
+  "No user interaction — autonomous log cycling",
+  "Loop restarts from line 0 after the last line"
+ ],
+ "when_to_use": [
+  "Developer-tool landing pages showing a fake CLI session",
+  "Build-log or deploy-status widgets",
+  "Portfolio pieces for CLI or devtools products",
+  "Loading or 'initializing' placeholders"
+ ],
+ "when_not_to_use": [
+  "Real terminal emulators (this is purely cosmetic)",
+  "Sites needing actual log streaming",
+  "Accessibility-critical contexts (rapidly changing text is hard to read with screen readers)"
+ ],
+ "accessibility_notes": "The terminal content is purely decorative and updates every 1.8s. There is no aria-live region, no aria-label, and no reduced-motion guard. Screen reader users will be unaware of the changing content. Consider aria-hidden='true' if the terminal is purely decorative.",
+ "customization_guide": "Replace the LOG_LINES array with your own log strings. Adjust the interval (currently 1800ms) in the setInterval call. Change the visible window size by editing the slice(-8) call. The animate-blink class for the cursor must be defined in your Tailwind config or global CSS.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 86,
+ "tags": [
+  "terminal",
+  "developer-tool",
+  "log-display",
+  "brutalist",
+  "cli",
+  "animated-text",
+  "marketing",
+  "loading",
+  "dark-mode"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

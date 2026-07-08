@@ -1,0 +1,81 @@
+{
+ "uid": "SubframeApp/components/SubframeApp/accordion-1",
+ "name": "Accordion",
+ "slug": "accordion-1",
+ "author": "SubframeApp",
+ "source_path": "components/SubframeApp/SubframeApp__accordion-1.tsx",
+ "url": "https://21st.dev/@SubframeApp/components/accordion-1",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Compound accordion built on `@subframe/core`'s `Collapsible` primitive. The `Root` accepts a `trigger` node and children (content); `Trigger`, `Content`, and `Chevron` are exported as compound subcomponents. The container shrinks to fit its content (`w-auto`) and the open state is driven by SubframeCore.Collapsible's `data-state` attribute.",
+ "design_language": "Subframe design system — auto-width rounded-md container with text-body default-font color. The chevron uses FeatherChevronDown from Subframe's icon set. Inline comments in Russian hint that the author reshaped w-full → w-auto for content-fit sizing.",
+ "aesthetic": "Minimal auto-width SaaS accordion driven by Collapsible primitive.",
+ "components_breakdown": [
+  "AccordionRoot (default export, forwardRef): wraps SubframeCore.Collapsible.Root asChild with a w-auto flex-col container",
+  "Trigger: wraps SubframeCore.Collapsible.Trigger asChild with a flex-col div",
+  "Content: wraps SubframeCore.Collapsible.Content asChild with a flex-col div",
+  "Chevron: wraps SubframeCore.Collapsible.Chevron with a FeatherChevronDown icon",
+  "Accordion (Object.assign export): Root with Trigger, Content, Chevron as compound properties"
+ ],
+ "key_features": [
+  "Compound component API (Root.Trigger, Root.Content, Root.Chevron)",
+  "Built on SubframeCore.Collapsible — proper open/close state management",
+  "Auto-width container (w-auto) instead of forced full-width",
+  "Renders null when no children for Trigger/Content",
+  "Group-scoped data-state selectors for open/close styling hooks"
+ ],
+ "interactions": [
+  "Click Trigger: toggles open/closed state via SubframeCore.Collapsible",
+  "Chevron rotates per Collapsible.Chevron's built-in behavior"
+ ],
+ "when_to_use": [
+  "FAQ accordions",
+  "Settings panels with collapsible sections",
+  "Sidebar navigation with expandable groups",
+  "Anywhere a Subframe-styled accordion is needed"
+ ],
+ "when_not_to_use": [
+  "Projects not using @subframe/core",
+  "Accordions requiring multi-item open at once (this is single Collapsible, not an Accordion primitive)"
+ ],
+ "accessibility_notes": "Delegates to SubframeCore.Collapsible which provides aria-expanded, aria-controls, and keyboard support. The Trigger is rendered as a div with asChild — consumers should ensure the trigger content includes a real button or that SubframeCore handles the role.",
+ "customization_guide": "Compose `<Accordion trigger={<YourTrigger/>}><YourContent/></Accordion>` or use the compound API `<Accordion.Root><Accordion.Trigger>...</Accordion.Trigger><Accordion.Content>...</Accordion.Content></Accordion.Root>`. Override width by passing a `className` like `w-full` to the Root.",
+ "dependencies": {
+  "runtime": [
+   "@subframe/core"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 141,
+ "tags": [
+  "accordion",
+  "collapsible",
+  "saas",
+  "subframe",
+  "ui",
+  "compound-component",
+  "chevron",
+  "navigation",
+  "faq"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

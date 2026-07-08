@@ -1,0 +1,83 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/anomaly-heatmap",
+ "name": "anomaly-heatmap",
+ "slug": "anomaly-heatmap",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__anomaly-heatmap.tsx",
+ "url": "https://21st.dev/@erikx/components/anomaly-heatmap",
+ "preview_url": "https://cdn.21st.dev/aghasisahakyan1/anomaly-heatmap/default/preview.1757030404711.png",
+ "video_url": "https://cdn.21st.dev/aghasisahakyan1/anomaly-heatmap/default/video.1757030404711.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 14,
+ "likes": 0,
+ "bookmarks": 30,
+ "created_at": "2025-09-05T00:00:10.599751",
+ "original_prompt": "Anomaly heatmap",
+ "what_it_does": "Renders a 6×10 grid heatmap of anomaly intensities generated via Math.sin(i * 1.3). Each cell animates in with opacity + scale, and on hover the entire grid subtly scales up (1.05) with an inset cyan glow shadow. Cell color intensity is based on the sin value (rgba cyan 0.15-0.85 alpha).",
+ "design_language": "Soft analytics card — neutral-50/900 bg with rounded-md + border. Heatmap cells use cyan (rgba 34, 211, 238) with varying alpha for intensity. Title in text-primary, description in neutral-600/400. Cells are m-[2px] h-5 w-6 rounded-[3px].",
+ "aesthetic": "Cyan anomaly heatmap card with hover-to-scale interaction.",
+ "components_breakdown": [
+  "AnomalyHeatmap — main export, manages hovered state + generates sin-based data",
+  "default exports AnomalyHeatmap as default"
+ ],
+ "key_features": [
+  "6×10 grid heatmap (rows × cols configurable)",
+  "Sin-wave generated intensity data (Math.sin(i * 1.3))",
+  "Per-cell entrance animation (opacity + scale with staggered delay)",
+  "Hover scales all cells to 1.05 with inset cyan glow shadow",
+  "Cell color: rgba(34, 211, 238, 0.15 + v * 0.7) based on intensity",
+  "Configurable: rows, cols, cardTitle, cardDescription",
+  "Light + dark mode aware"
+ ],
+ "interactions": [
+  "Hover card — all cells scale up + inset glow appears",
+  "Mouse leave — cells return to rest"
+ ],
+ "when_to_use": [
+  "Security/analytics dashboards showing anomaly intensity",
+  "Monitoring cards with time-window heatmaps",
+  "Ops/SRE dashboards visualizing suspicious signals"
+ ],
+ "when_not_to_use": [
+  "Apps needing interactive cells (no per-cell click handler)",
+  "Real-time data (data is generated once via useMemo)",
+  "Mobile-only contexts (hover doesn't translate to touch)"
+ ],
+ "accessibility_notes": "Heatmap cells are motion.div without role or aria-label. No sr-only text describing the data. The hover scale has no reduced-motion guard. Consider adding a data table alternative for screen reader users.",
+ "customization_guide": "Props: rows (default 6), cols (default 10), cardTitle, cardDescription. Data generation (Math.sin(i * 1.3)) can be replaced with real data. Cell color formula (rgba 0.15 + v * 0.7) and glow shadow can be tuned. Card dimensions (350px max, 20rem height) are hard-coded.",
+ "dependencies": {
+  "runtime": [
+   "@/lib",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 69,
+ "tags": [
+  "card",
+  "heatmap",
+  "analytics",
+  "motion",
+  "cyan",
+  "tailwind",
+  "client-component",
+  "dashboard"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/login-activity",
+  "aghasisahakyan1/animated-chart-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,94 @@
+{
+ "uid": "jshguo/components/jshguo/sidebar-component",
+ "name": "sidebar-component",
+ "slug": "sidebar-component",
+ "author": "jshguo",
+ "source_path": "components/jshguo/jshguo__sidebar-component.tsx",
+ "url": "https://21st.dev/@jshguo/components/sidebar-component",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a dark two-level application sidebar: a narrow 64px icon rail on the left for top-level sections (Dashboard, Tasks, Projects, Calendar, Teams, Analytics, Files, Settings) and a wider 320px detail panel on the right that swaps in section-specific nested menus with expandable sub-items. The detail panel can collapse to icon-only mode, supports inline search, tracks expanded items in a Set, and animates all transitions with a soft spring cubic-bezier. Content for each top-level section is hard-coded in a contentMap.",
+ "design_language": "Linear-inspired dark dashboard chrome with a near-black palette (#000, neutral-800, neutral-50 text), rounded-2xl panels, hairline neutral-800 borders, and the Lexend font family. Tight 8px gaps, 10px-rounded hover states, and persistent neutral-400 secondary labels evoke a polished SaaS app shell. Icons come from Carbon Design's @carbon/icons-react set.",
+ "aesthetic": "Pro-SaaS dashboard sidebar in the Linear/Notion mold.",
+ "components_breakdown": [
+  "Frame760 — exported root that wraps everything in a #1a1a1a centered frame",
+  "TwoLevelSidebar — composes IconNavigation + DetailSidebar and owns activeSection state",
+  "IconNavigation — narrow left icon rail with section buttons, logo, settings, avatar",
+  "DetailSidebar — right panel with brand badge, section title, search, scrollable menu, footer",
+  "MenuSection / MenuItem / SubMenuItem — recursive menu rendering with expand/collapse",
+  "SearchContainer — controlled search input that collapses with the panel",
+  "SectionTitle — header with collapse/expand chevron toggle",
+  "AvatarCircle / BrandBadge / InterfacesLogoSquare — identity bits using inline SVG paths",
+  "IconNavButton — small reusable icon button with active state",
+  "getSidebarContent — returns section-specific menu data from a contentMap"
+ ],
+ "key_features": [
+  "Two-level navigation: icon rail + detail panel with section-specific menus",
+  "Collapsible detail panel that morphs between w-80 and w-16 with spring easing",
+  "Expandable menu items with multi-level children tracked in a Set",
+  "Inline search input with tabIndex and opacity-aware collapse",
+  "Hard-coded contentMap with seven top-level sections plus settings",
+  "Soft cubic-bezier(0.25, 1.1, 0.4, 1) easing on every transition",
+  "Inline SVG path data for the brand logo and avatar glyphs"
+ ],
+ "interactions": [
+  "Click an icon-rail button to switch activeSection and re-render the detail panel",
+  "Click a menu item with hasDropdown to expand/collapse its children",
+  "Click the section title chevron to collapse the entire detail panel to icon-only",
+  "Type in the search input (hidden when collapsed)",
+  "Hover menu items to highlight with neutral-800 background"
+ ],
+ "when_to_use": [
+  "As the navigation shell of a Linear- or Notion-style productivity dashboard",
+  "When you need a deep multi-section sidebar with collapsible sub-menus",
+  "For a dark-themed internal tool where icon-rail + detail panel is the expected pattern"
+ ],
+ "when_not_to_use": [
+  "Light-mode apps — the palette is hard-coded to near-black",
+  "Mobile-first layouts — the 800px fixed height and dual-panel structure won't fit",
+  "When you need real routing instead of console.log click handlers"
+ ],
+ "accessibility_notes": "Buttons have aria-labels for collapse/expand and the panel uses title attributes when collapsed, but the menu items themselves are divs with onClick rather than semantic buttons or links — keyboard and screen-reader users will struggle. Search input has tabIndex management but the menu lacks ARIA roles for tree navigation.",
+ "customization_guide": "Edit getSidebarContent's contentMap to swap in your real navigation data, and tweak the icon rail's navItems array to change top-level sections. The palette, fonts, and easing constants are scattered across the file — search for neutral-800, Lexend, and softSpringEasing to retheme. Replacing the div-based menu items with real links/buttons would require restructuring MenuItem and SubMenuItem.",
+ "dependencies": {
+  "runtime": [
+   "@carbon/icons-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 954,
+ "tags": [
+  "sidebar",
+  "navigation",
+  "dashboard",
+  "dark-mode",
+  "collapsible",
+  "icon-rail",
+  "menu",
+  "linear-style",
+  "saas",
+  "carbon-icons",
+  "tailwind",
+  "marketing"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

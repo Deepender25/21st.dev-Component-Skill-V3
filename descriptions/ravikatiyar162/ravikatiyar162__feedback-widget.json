@@ -1,0 +1,84 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/feedback-widget",
+ "name": "feedback-widget",
+ "slug": "feedback-widget",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__feedback-widget.tsx",
+ "url": "https://21st.dev/@ravikatiyar162/feedback-widget",
+ "preview_url": "https://cdn.21st.dev/ravikatiyar162/feedback-widget/default/preview.1758194299463.png",
+ "video_url": "https://cdn.21st.dev/ravikatiyar162/feedback-widget/default/video.1758194299463.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 20,
+ "likes": 0,
+ "bookmarks": 96,
+ "created_at": "2025-09-19T15:31:39.463",
+ "original_prompt": null,
+ "what_it_does": "A client-side FeedbackWidget that floats at the bottom-right of the viewport as a shadcn Card with a title, a close X, two Helpful/Not-helpful toggle buttons (aria-pressed), an AnimatePresence-revealed Textarea for comments once a rating is selected, and a Cancel + Submit footer with a yellow Submit button. Submit calls onSubmit({rating, comment}) (async), disables while submitting and shows a Loader2 spinner.",
+ "design_language": "Friendly feedback popover with a strong shadow-2xl card, two-column rating buttons (outline by default, default variant when selected), AnimatePresence height-animated Textarea and a bright yellow Submit button. Bottom-right fixed positioning with z-50.",
+ "aesthetic": "In-app feedback / NPS widget.",
+ "components_breakdown": [
+  "FeedbackWidget: exported functional component managing rating, comment and isSubmitting state, composing a shadcn Card with header, rating buttons, AnimatePresence Textarea and a Cancel/Submit footer"
+ ],
+ "key_features": [
+  "Helpful/Not-helpful toggle buttons with aria-pressed",
+  "AnimatePresence-revealed Textarea (height + opacity) once a rating is selected",
+  "Async onSubmit with isSubmitting state and Loader2 spinner",
+  "Submit disabled until a rating is selected or while submitting",
+  "Yellow Submit button (light + dark variants)",
+  "aria-live='polite' on the container for screen reader announcements",
+  "Close button with aria-label"
+ ],
+ "interactions": [
+  "Mount: card springs in with bounce",
+  "Click Helpful/Not-helpful: toggles the rating (click again to deselect)",
+  "Select rating: Textarea expands with height/opacity animation",
+  "Click Submit: calls onSubmit, disables button, shows spinner",
+  "Click Cancel or X: invokes onClose"
+ ],
+ "when_to_use": [
+  "In-app feedback collection",
+  "NPS or satisfaction surveys",
+  "Article / docs 'was this helpful?' widgets",
+  "Product feedback prompts after key actions"
+ ],
+ "when_not_to_use": [
+  "Pages where a bottom-right floating widget would obscure content",
+  " contexts requiring longer forms (the widget has one Textarea only)"
+ ],
+ "accessibility_notes": "Container has aria-live='polite', rating buttons have aria-pressed, Textarea has aria-label, and the close button has aria-label. Submit is properly disabled when no rating is selected.",
+ "customization_guide": "Pass `title`, `placeholder`, `submitText`, `cancelText`, `onSubmit({rating, comment})` and `onClose`. The yellow Submit button colors are hardcoded via Tailwind classes (yellow-400/yellow-900 light, yellow-500/yellow-950 dark). The widget is fixed bottom-right — adjust the className if you need different positioning.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 139,
+ "tags": [
+  "feedback",
+  "widget",
+  "popover",
+  "rating",
+  "framer-motion",
+  "shadcn",
+  "lucide-react",
+  "animate-presence",
+  "accessible",
+  "nps"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

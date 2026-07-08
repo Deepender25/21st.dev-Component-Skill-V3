@@ -1,0 +1,94 @@
+{
+ "uid": "easemize/components/easemize/material-design-3-button",
+ "name": "material-design-3-button",
+ "slug": "material-design-3-button",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__material-design-3-button.tsx",
+ "url": "https://21st.dev/@easemize/components/material-design-3-button",
+ "preview_url": "https://cdn.21st.dev/easemize/material-design-3-button/default/preview.1776452277005.png",
+ "video_url": "https://cdn.21st.dev/easemize/material-design-3-button/default/video.1776452277005.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 15,
+ "likes": 0,
+ "bookmarks": 80,
+ "created_at": "2026-01-11T11:35:40.725369",
+ "original_prompt": "A high-fidelity implementation of the Google Material Design 3 (M3) button, architected specifically for shadcn/ui and Tailwind CSS.\nUnlike standard buttons, this component includes a custom physics-based Ripple engine (ported from Google's web components), dual-layer elevation shadows (Key + Ambient), and mathematically accurate state layers (hover/press opacity).\nFeatures:\nTrue M3 Physics: \"Standard Easing\" motion curves and \"Press Hold\" ripple logic.\n5 Official Variants: Filled, Elevated, Tonal, Outlined, and Text.\nTailwind Native: Styled entirely with utility classes and CSS variables (no heavy JS libraries).\nRadix Slot Support: Fully polymorphic (use as Link, a, or div) via the asChild prop.\nThe perfect choice for developers who want the tactile feel of Android/Google apps within a modern React codebase.",
+ "what_it_does": "A high-fidelity Material Design 3 button with five variants (filled, tonal, outlined, text, elevated), audio haptic feedback via Web Audio API (sine pop with pitch drop), MD3-spec ripple physics via a state machine (INACTIVE/TOUCH_DELAY/HOLDING/WAITING_FOR_CLICK), pointer-aware press states, focus rings, and leading/trailing icon support. The ripple uses dynamic sizing with soft-edge gradient fade and Web Animations API.",
+ "design_language": "Faithful Material Design 3 — filled (primary bg), tonal (secondary container), outlined (hairline border), text (transparent), and elevated (shadow) variants. State layers with ripple physics, INITIAL_ORIGIN_SCALE 0.2, PRESS_GROW_MS 450ms, and cubic-bezier(0.2, 0, 0, 1) standard easing.",
+ "aesthetic": "Premium Material Design 3 button with audio haptics and physics-based ripple.",
+ "components_breakdown": [
+  "Button — exported forwardRef component with CVA variants and ripple hook",
+  "useMaterialRipple — hook managing ripple state machine and Web Animations API",
+  "playTactilePopSound — Web Audio API function generating a snappy sine pop",
+  "buttonVariants — CVA defining variants (filled/tonal/outlined/text/elevated) and sizes",
+  "RippleState enum — INACTIVE, TOUCH_DELAY, HOLDING, WAITING_FOR_CLICK"
+ ],
+ "key_features": [
+  "Five CVA variants: filled, tonal, outlined, text, elevated",
+  "Web Audio API haptic feedback (sine pop with pitch drop 600→100Hz)",
+  "MD3-spec ripple state machine with touch delay (150ms) and MINIMUM_PRESS_MS (300ms)",
+  "Dynamic ripple sizing based on container dimensions + soft-edge minimums",
+  "Web Animations API for smooth ripple growth",
+  "Pointer-aware press states (touch vs mouse)",
+  "Leading and trailing icon support via Lucide or custom elements",
+  "Focus-visible rings"
+ ],
+ "interactions": [
+  "Press triggers ripple growth from click point",
+  "Press and hold for MINIMUM_PRESS_MS to commit ripple",
+  "Touch input has 150ms delay before ripple",
+  "Click plays optional tactile pop sound via Web Audio",
+  "Hover changes state-layer opacity",
+  "Focus-visible shows ring"
+ ],
+ "when_to_use": [
+  "Apps targeting Material Design 3 specifications",
+  "Design systems wanting a faithful M3 button with haptics",
+  "Surfaces where audio haptic feedback enhances perceived quality"
+ ],
+ "when_not_to_use": [
+  "Apps not following M3 spec (the ripple physics are tuned for M3)",
+  "Lightweight designs where audio haptics would be intrusive",
+  "Server-rendered contexts where AudioContext could fail (handled with try/catch but silent)"
+ ],
+ "accessibility_notes": "Built on a native <button> or Slot asChild, so semantic role, keyboard, and form participation come for free. Focus-visible ring is included. The audio haptic is opt-in (only plays for XL/2XL buttons). The ripple is decorative and pointer-events-none.",
+ "customization_guide": "Pass variant (filled/tonal/outlined/text/elevated), size, asChild (for Slot composition), leadingIcon/trailingIcon, and standard button attributes. The physics constants (PRESS_GROW_MS, MINIMUM_PRESS_MS, INITIAL_ORIGIN_SCALE, SOFT_EDGE_MINIMUM_SIZE) are at the top of the file.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-slot",
+   "class-variance-authority"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 510,
+ "tags": [
+  "button",
+  "material-design-3",
+  "ripple",
+  "haptics",
+  "web-audio",
+  "state-machine",
+  "cva",
+  "shadcn",
+  "tailwind",
+  "physics"
+ ],
+ "similar_components": [
+  "easemize/material-design-3-switch",
+  "easemize/material-design-3-ripple",
+  "easemize/multi-type-ripple-buttons"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,86 @@
+{
+ "uid": "dillionverma/components/dillionverma/animated-beam",
+ "name": "AnimatedBeam",
+ "slug": "animated-beam",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__animated-beam.tsx",
+ "url": "https://21st.dev/@dillionverma/components/animated-beam",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an SVG path between two DOM elements (referenced via `fromRef` and `toRef`) inside a `containerRef`, with a Framer Motion animated linear gradient that travels along the path to simulate flowing energy or data. The path is recomputed on container resize via ResizeObserver, supports a configurable curvature (quadratic Bézier), and can be reversed. A faint static path is drawn underneath the animated gradient.",
+ "design_language": "MagicUI data-flow aesthetic — thin hairline base path (gray, 0.2 opacity) with a warm-to-cool gradient beam (default #ffaa40 → #9c40ff) sweeping along it. Designed to visualize connections between nodes in diagrams.",
+ "aesthetic": "magicui animated-beam data-flow",
+ "components_breakdown": [
+  "AnimatedBeam — SVG overlay computing a quadratic Bézier between two element centers and animating a linear gradient along it"
+ ],
+ "key_features": [
+  "Path computed from `fromRef` and `toRef` element rects relative to `containerRef`",
+  "Configurable curvature via quadratic Bézier control point",
+  "Framer Motion animated linearGradient with easeOutExpo + infinite repeat",
+  "Reverse direction support",
+  "ResizeObserver-driven path recomputation",
+  "Configurable pathColor, pathWidth, pathOpacity, gradientStartColor, gradientStopColor, delay, duration, start/end offsets",
+  "GPU-accelerated transforms"
+ ],
+ "interactions": [
+  "Idle — gradient continuously travels from→to (or to→from if reversed)",
+  "Window/container resize — path recomputes to track element positions",
+  "No direct user interaction"
+ ],
+ "when_to_use": [
+  "Architecture diagrams showing service-to-service data flow",
+  "Integration pages connecting SaaS products visually",
+  "Onboarding flows illustrating steps and transitions",
+  "Pricing comparison showing included features connecting tiers"
+ ],
+ "when_not_to_use": [
+  "Static diagrams — the animation adds nothing",
+  "Mobile contexts where the SVG path can be expensive to track on resize",
+  "Apps needing prefers-reduced-motion support (no fallback)"
+ ],
+ "accessibility_notes": "SVG is `pointer-events-none` with no aria-label — purely decorative. Consider adding a textual description of the relationship between connected elements elsewhere in the document for screen readers.",
+ "customization_guide": "Wire `containerRef`, `fromRef`, and `toRef` to the relevant DOM elements. Tune `curvature` for arc depth, `pathWidth`/`pathOpacity` for the static base, and `gradientStartColor`/`gradientStopColor` for the beam colors. `duration` accepts a number in seconds (default randomized 4-7s).",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 188,
+ "tags": [
+  "svg",
+  "animation",
+  "magicui",
+  "data-flow",
+  "diagram",
+  "framer-motion",
+  "gradient",
+  "bezier",
+  "connections",
+  "marketing"
+ ],
+ "similar_components": [
+  "dillionverma/orbiting-circles",
+  "dillionverma/border-beam",
+  "dillionverma/magic-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

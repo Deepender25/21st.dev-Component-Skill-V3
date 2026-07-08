@@ -1,0 +1,85 @@
+{
+ "uid": "satyam-mishra-dev/components/satyam-mishra-dev/motion-menu",
+ "name": "motion-menu",
+ "slug": "motion-menu",
+ "author": "satyam-mishra-dev",
+ "source_path": "components/satyam-mishra-dev/satyam-mishra-dev__motion-menu.tsx",
+ "url": "https://21st.dev/@satyam-mishra-dev/components/motion-menu",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": "MotionMenu is an interactive navigation component that uses smooth animations and directional hover effects to create a dynamic, engaging menu experience.",
+ "what_it_does": "Renders a full-screen vertical menu of three large uppercase items (Home, About, Work) on a dark #060010 background. Hovering an item detects the closest edge (top or bottom) and slides in a white marquee panel from that edge using GSAP, with a horizontally-scrolling marquee of the item text and a background image repeated to fill the viewport. Leaving the item slides the marquee panel back out toward the closest edge.",
+ "design_language": "Cinematic full-screen menu — bg-[#060010] with uppercase text-[4vh] font-semibold items separated by 1px white borders. On hover, a white panel slides in from the closest edge containing a horizontally-scrolling marquee (text + rounded-[50px] image thumbnails) in the inverse color (#060010 on white). GSAP drives the slide with expo easing and 0.6s duration.",
+ "aesthetic": "cinematic full-screen menu with directional marquee hover reveals",
+ "components_breakdown": [
+  "Component — default-export full-screen menu mapping items to MenuItem components",
+  "MenuItem — GSAP-driven item with edge-detection, marquee slide-in and infinite marquee scroll",
+  "findClosestEdge — utility determining whether the cursor entered from top or bottom"
+ ],
+ "key_features": [
+  "Edge-detection hover (top vs bottom) for directional slide-in",
+  "GSAP timeline with expo easing and 0.6s duration",
+  "Infinite horizontal marquee via gsap.to with repeat:-1",
+  "Dynamic marquee repetition count based on viewport width (calculateRepetitions)",
+  "Marquee content: text + bg-cover rounded-[50px] image thumbnails",
+  "Configurable speed, text color, marquee bg/text colors and border color per item",
+  "Three default items (Home, About, Work) with picsum.photos images",
+  "isFirst flag suppresses top border on the first item"
+ ],
+ "interactions": [
+  "Mouse enter an item: marquee panel slides in from the closest edge (top or bottom)",
+  "Mouse leave: marquee panel slides out toward the closest edge",
+  "Marquee content scrolls horizontally on an infinite loop while hovered"
+ ],
+ "when_to_use": [
+  "Portfolio or agency sites wanting a dramatic full-screen menu",
+  "Cinematic landing pages where hover reveals set the tone",
+  "Creative agency navigation with strong motion design"
+ ],
+ "when_not_to_use": [
+  "Apps that don't want GSAP as a runtime dependency",
+  "Mobile-first UIs — edge-detection and marquee don't translate to touch",
+  "Accessibility-critical contexts — the menu relies on mouse hover for content reveal"
+ ],
+ "accessibility_notes": "Menu items are anchor links (good) but the marquee reveal is mouse-only — keyboard users see only the static text. The full-screen layout would trap focus if not managed. GSAP animations have no prefers-reduced-motion guard. Consider adding focus-within reveals for keyboard parity.",
+ "customization_guide": "Edit the items array (text, link, image) for your menu. Per-item props (speed, textColor, marqueeBgColor, marqueeTextColor, borderColor) are configurable on each MenuItem. The 4vh text size and 50px image radius are in className. The 200px image width and 7vh height are hard-coded in the marquee-part style. Tune GSAP duration (0.6) and ease ('expo') for different feel.",
+ "dependencies": {
+  "runtime": [
+   "gsap",
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 255,
+ "tags": [
+  "menu",
+  "navigation",
+  "gsap",
+  "marquee",
+  "directional-hover",
+  "edge-detection",
+  "full-screen",
+  "cinematic",
+  "portfolio",
+  "animation"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

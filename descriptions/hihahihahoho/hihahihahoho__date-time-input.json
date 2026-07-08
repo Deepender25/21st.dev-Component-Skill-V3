@@ -1,0 +1,88 @@
+{
+ "uid": "hihahihahoho/components/hihahihahoho/date-time-input",
+ "name": "DateGroup",
+ "slug": "date-time-input",
+ "author": "hihahihahoho",
+ "source_path": "components/hihahihahoho/hihahihahoho__date-time-input.tsx",
+ "url": "https://21st.dev/@hihahihahoho/components/date-time-input",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A segmented date / time / datetime input composed of contentEditable spinbutton cells (month / day / year / hour / minute) that the user can type into, navigate with arrow keys, or step with arrow up/down. It supports en-US, en-GB, and de-DE locales (different segment order, separators, and placeholders), auto-advances focus when a segment is complete, clamps day-of-month based on the selected month/year, and exposes a forwardRef handle with `focus()` and `clear()` methods. A `DateGroup` context wrapper coordinates focus movement between sibling segments.",
+ "design_language": "Tailwind-driven form styling: muted-foreground placeholders, focused segment highlighted with `bg-primary/20`, hover with `bg-accent`, tabular-nums for alignment, caret-transparent to hide the native caret. The segments read like a native date picker chip with thin separators (`/`, `.`, `:`, or `,` depending on locale).",
+ "aesthetic": "native-input-style segmented date picker with locale support",
+ "components_breakdown": [
+  "DateGroup: context provider that registers child segments and moves focus between them on arrow keys",
+  "useDateGroupContext: context hook used by segments to register and request focus moves",
+  "DateSegment: single contentEditable spinbutton cell that handles digit entry, overwrite mode, ArrowUp/Down stepping, Backspace, Delete, and focus navigation",
+  "DateTimeInput: top-level forwardRef component that wires segments together per locale, manages value/defaultValue, and exposes imperative focus/clear methods"
+ ],
+ "key_features": [
+  "Segmented contentEditable spinbutton cells with role=spinbutton, aria-label, and inputMode=numeric",
+  "Three locale presets (en-US MM/DD/YYYY, en-GB DD/MM/YYYY, de-DE DD.MM.YYYY) with localised labels and separators",
+  "Auto-advance to the next segment when the current one is complete or out of range",
+  "ArrowUp/Down stepping, Backspace/Delete editing, ArrowLeft/Right segment navigation",
+  "Day-of-month auto-clamps when month/year changes (uses date-fns getDaysInMonth)",
+  "Granularity prop switches between date, time, and datetime modes",
+  "Imperative handle exposes focus() (focuses first unfilled segment) and clear()",
+  "Fires onValueChange with a parsed Date, 'invalid', or undefined"
+ ],
+ "interactions": [
+  "Click a segment to focus it (overwrite mode enabled)",
+  "Type digits to fill a segment; auto-advances when complete",
+  "ArrowUp/Down to step the focused segment",
+  "ArrowLeft/Right or Backspace-at-start to move between segments",
+  "Tab toggles overwrite mode without moving focus"
+ ],
+ "when_to_use": [
+  "Form fields that need a custom-styled date/time entry without a native input",
+  "Booking or scheduling flows where keyboard-only entry must be fast",
+  "Multi-locale apps that need both US and European date ordering",
+  "Anywhere you want the look-and-feel of a native datetime-local input but with full styling control"
+ ],
+ "when_not_to_use": [
+  "Simple forms where the native <input type=\"date\"> is enough",
+  "Mobile-first contexts where the native picker UX is preferable",
+  "Projects that don't already pull in date-fns"
+ ],
+ "accessibility_notes": "Each segment has role=spinbutton, aria-label, inputMode=numeric, and tabIndex=0; ArrowUp/Down and Left/Right are keyboard-operable. The container has aria-label='Date/Time Input' but no role — consumers may want to wrap with role=\"group\" and a visible label for tighter a11y.",
+ "customization_guide": "Add new locales by extending the LOCALES record with format, segments, and optional separator. Toggle between date/time/datetime via the `granularity` prop. Pass `disabled` or `readonly` to lock the field. Styling flows through Tailwind classes inside DateSegment — override the highlight/hover classes for a different look.",
+ "dependencies": {
+  "runtime": [
+   "date-fns"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 753,
+ "tags": [
+  "form",
+  "date-input",
+  "time-input",
+  "segmented",
+  "locale",
+  "accessibility",
+  "keyboard",
+  "shadcn",
+  "input",
+  "spinbutton"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

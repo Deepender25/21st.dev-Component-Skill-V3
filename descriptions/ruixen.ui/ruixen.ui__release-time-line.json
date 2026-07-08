@@ -1,0 +1,84 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/release-time-line",
+ "name": "release-time-line",
+ "slug": "release-time-line",
+ "author": "ruixen.ui",
+ "url": "https://21st.dev/@ruixenui/components/release-time-line",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/release-time-line/default/preview.1762282588589.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 388,
+ "likes": 0,
+ "bookmarks": 1232,
+ "created_at": "2025-11-04T19:25:56.361414",
+ "original_prompt": null,
+ "what_it_does": "A vertical release-notes timeline that opens the card currently closest to a third of the viewport height. Each entry has a sticky left meta column (icon, title, version+date) and a content card whose items list and CTA expand/collapse via grid-rows transition. A rAF loop measures each sentinel's distance from a target Y to determine the active entry, animating content in/out as you scroll.",
+ "design_language": "Clean documentation-style timeline with sticky meta column, hairline borders and subtle shadow lift on the active card. Typography mixes muted subtitles with foreground headings; expand transitions use grid-rows-[1fr]/[0fr] for a smooth content reveal without layout jumps.",
+ "aesthetic": "Modern changelog / release-notes timeline with scroll-driven expansion.",
+ "components_breakdown": [
+  "TimeLine_01: main component with title/description and entries",
+  "TimeLine_01Entry / TimeLine_01Props: typed shape for entries (icon/title/subtitle/desc/items/image/button)",
+  "defaultEntries: 4 sample Ruixen UI release entries",
+  "Sentinel refs + rAF proximity loop: tracks which entry is closest to viewport y=1/3",
+  "Sticky meta column + content article with grid-rows expand"
+ ],
+ "key_features": [
+  "Scroll-driven active entry via rAF proximity tracking against viewport y=1/3",
+  "Sticky per-entry meta column with icon, title and version subtitle",
+  "Smooth expand/collapse via grid-rows-[1fr]/[0fr] + opacity transitions",
+  "Active card border + shadow lift",
+  "Optional CTA button with arrow that translates on hover",
+  "Image lazy-loaded per entry"
+ ],
+ "interactions": [
+  "Scroll to bring a different entry into the active zone to auto-expand it",
+  "Hover the CTA button to nudge the arrow up-right",
+  "Click the CTA link to open the entry's url in a new tab"
+ ],
+ "when_to_use": [
+  "Changelog / release notes pages",
+  "Long-form case study or roadmap timelines",
+  "Documentation pages where one entry should be focused at a time"
+ ],
+ "when_not_to_use": [
+  "Pages where the rAF scroll listener would conflict with other heavy scroll work",
+  "Mobile contexts where viewport y=1/3 may behave unexpectedly with sticky columns",
+  "Sections needing all entries fully expanded for print/SEO"
+ ],
+ "accessibility_notes": "Active entry sets aria-current and the collapsed content uses aria-hidden, but the grid-rows collapse hides content from screen readers when not active. The rAF loop runs continuously which can be a battery concern.",
+ "customization_guide": "Pass your own entries array; each entry supports icon, title, subtitle, description, items[], image and an optional button. The active-zone Y (innerHeight/3) and transition durations are inline and tunable. Card styling uses muted/foreground tokens.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "@/components/ui/button"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 303,
+ "tags": [
+  "timeline",
+  "changelog",
+  "release-notes",
+  "scroll-animation",
+  "sticky",
+  "expand",
+  "documentation",
+  "shadcn",
+  "marketing",
+  "dark-mode"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

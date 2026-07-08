@@ -1,0 +1,85 @@
+{
+ "uid": "designali-in/components/designali-in/calendar",
+ "name": "Calendar",
+ "slug": "calendar",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__calendar.tsx",
+ "url": "https://21st.dev/@aliimam/components/calendar",
+ "preview_url": "https://cdn.21st.dev/designali-in/calendar/default/preview.1755486352936.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 1670,
+ "likes": 0,
+ "bookmarks": 1980,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "Renders a booking-card layout with a heading 'Any questions about Design?', a 'Book Now' button linking to cal.com, and a monthly calendar grid for the current month with ~30% of dates randomly highlighted in indigo. Wrapped in a reusable BentoCard that supports optional linkTo, hover gradient overlay, and a hover-revealed arrow icon. The card links to cal.com/aliimam/designali when clicked.",
+ "design_language": "Bento-card aesthetic with indigo accent on a calendar grid. Inner calendar uses a bordered grid-cols-7 grid-rows-5 layout with rounded-xl day cells; ~30% randomly filled with bg-indigo-500. Outer card uses hover gradient and arrow icon.",
+ "aesthetic": "Bento-style booking card with mini calendar grid.",
+ "components_breakdown": [
+  "CalendarDay: small cell component for day numbers or headers, randomly bg-indigo-500 with 30% probability.",
+  "Calendar: composes header (heading + 'Book Now' button) + calendar grid for current month.",
+  "renderCalendarDays: builds SUN..SAT header row + empty leading cells + days 1..daysInMonth.",
+  "BentoCard: reusable wrapper with hover gradient overlay, optional linkTo (internal Link or external <a>), and hover-reveal arrow icon.",
+  "BentoCardProps: rowSpan, colSpan, height, showHoverGradient, hideOverflow, linkTo, className."
+ ],
+ "key_features": [
+  "Calendar auto-renders current month with day-of-week headers",
+  "Random ~30% day highlight in indigo for visual interest",
+  "BentoCard reusable wrapper with hover arrow + gradient overlay",
+  "External link via cal.com integration (book Now button)",
+  "Responsive md: breakpoints for hover positioning"
+ ],
+ "interactions": [
+  "Hover BentoCard: bg-gradient-to-tl from-indigo-400/20 fades in, arrow icon translates up -8px and rotates to 0°",
+  "Click BentoCard: opens linkTo (external target=_blank or internal Next Link)",
+  "Click 'Book Now' button: standalone shadcn Button (no onClick wired)"
+ ],
+ "when_to_use": [
+  "Booking card on personal/portfolio sites that use cal.com",
+  "Bento-grid landing pages with a contact/calendar tile",
+  "Design service sites needing a quick 'schedule a call' CTA"
+ ],
+ "when_not_to_use": [
+  "Apps that need a real date picker — this is decorative only, no selection logic",
+  "Sites without @/components/ui/button and Next Link configured",
+  "Pages where the random day highlight would mislead users (it's not real availability)"
+ ],
+ "accessibility_notes": "Calendar cells are <div> elements without role='grid' or aria-label. Day headers use SUN..SAT abbreviations. Booking link opens with target='_blank' rel='noopener noreferrer'. The 'Book Now' button lacks a click handler — should be wrapped in a Link or have onClick wired.",
+ "customization_guide": "Swap the bookingLink constant for your cal.com URL. The 30% highlight probability is in CalendarDay's Math.random() < 0.3 check — make it deterministic for real availability. BentoCard props (rowSpan, colSpan, height, showHoverGradient, hideOverflow) are reusable for other bento tiles.",
+ "dependencies": {
+  "runtime": [
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 183,
+ "tags": [
+  "calendar",
+  "bento-card",
+  "booking",
+  "cal-com",
+  "indigo",
+  "hover-animation",
+  "marketing",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/bento-grid",
+  "designali-in/git-hub-calendar",
+  "designali-in/award"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

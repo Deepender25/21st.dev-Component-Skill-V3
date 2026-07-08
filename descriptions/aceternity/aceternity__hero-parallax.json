@@ -1,0 +1,88 @@
+{
+ "uid": "aceternity/aceternity/hero-parallax",
+ "name": "HeroParallax",
+ "slug": "hero-parallax",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__hero-parallax.tsx",
+ "url": "https://21st.dev/@aceternity/components/hero-parallax",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/hero-parallax.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/hero-parallax.mp4",
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 555,
+ "likes": 28,
+ "bookmarks": 1290,
+ "created_at": "2024-12-03T12:26:12.392851",
+ "original_prompt": "A scroll effect with rotation, translation and opacity animations.",
+ "what_it_does": "Renders a 300vh hero section with a Header and three rows of product cards (5 per row) that translate horizontally in opposite directions as the user scrolls. The whole stage rotates on X and Z axes, translates Y, and fades in based on scroll progress, all driven by useSpring-smoothed useTransform values from useScroll. ProductCard lifts y:-20 on hover and reveals a black overlay with the title.",
+ "design_language": "3D parallax product showcase in the Aceternity dark hero style — three rows of large image cards (h-96 w-[30rem]) translate opposite directions while the entire stage rotates 15°→0° on X, 20°→0° on Z, and translates -700→500 on Y. The spring (stiffness 300, damping 30, bounce 100) gives a heavy, cinematic feel.",
+ "aesthetic": "3D parallax product carousel, cinematic hero.",
+ "components_breakdown": [
+  "HeroParallax — main component receiving products[] (split into 3 rows of 5)",
+  "Header — pre-built 'The Ultimate development studio' headline block",
+  "useScroll — target ref, offset start start → end start",
+  "5 useSpring-smoothed useTransform values: translateX, translateXReverse, rotateX, opacity, rotateZ, translateY",
+  "ProductCard — motion.div with x:translate, whileHover y:-20, image overlay on hover"
+ ],
+ "key_features": [
+  "3-row × 5-card parallax layout (15 products total)",
+  "6 useSpring-smoothed useTransform values per scroll: translateX (±1000), rotateX (15→0), rotateZ (20→0), translateY (-700→500), opacity (0.2→1)",
+  "Perspective 1000px parent with preserve-3d",
+  "Per-card whileHover y:-20 lift + black overlay + title reveal",
+  "300vh container gives ample scroll runway for the parallax to play out"
+ ],
+ "interactions": [
+  "Scroll drives the 3D rotation, translation, and per-row horizontal parallax",
+  "Hover on a ProductCard lifts it up and reveals a black overlay with the title",
+  "Click on a card follows the product.link href"
+ ],
+ "when_to_use": [
+  "Product showcase heroes with 10-15 product screenshots",
+  "Portfolio or studio landing pages wanting a cinematic 3D scroll",
+  "Marketing sections where the parallax reinforces 'depth' of offerings"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts — 300vh height + 3D transforms is heavy on mobile",
+  "Sections needing precise card visibility (cards scroll past quickly)",
+  "Pages with multiple parallax heroes (motion fatigue)"
+ ],
+ "accessibility_notes": "Header uses semantic h1/p. ProductCards are real <Link> elements with proper alt text. The 3D transforms and opacity changes do not affect keyboard focus, but the 300vh container may disorient screen reader users. No prefers-reduced-motion guard.",
+ "customization_guide": "Pass products=[{title, link, thumbnail}] (15 items, sliced into 3 rows of 5). Adjust the springConfig (stiffness 300, damping 30, bounce 100) for snappier/softer motion. The transform ranges (translateX ±1000, rotateX 15→0, etc.) are tunable. Replace the hardcoded Header with your own headline.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 159,
+ "tags": [
+  "hero",
+  "parallax",
+  "3d",
+  "scroll-animation",
+  "product-showcase",
+  "framer-motion",
+  "next-image",
+  "marketing",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/container-scroll-animation",
+  "aceternity/3d-card-effect",
+  "aceternity/parallax-scroll"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

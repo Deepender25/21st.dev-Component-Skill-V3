@@ -1,0 +1,87 @@
+{
+ "uid": "designali-in/components/designali-in/dot-sphere",
+ "name": "dot-sphere",
+ "slug": "dot-sphere",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__dot-sphere.tsx",
+ "url": "https://21st.dev/@aliimam/components/dot-sphere",
+ "preview_url": "https://cdn.21st.dev/designali-in/dot-sphere/default/preview.1761666397426.png",
+ "video_url": "https://cdn.21st.dev/designali-in/dot-sphere/default/video.1761666397426.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 20,
+ "likes": 0,
+ "bookmarks": 87,
+ "created_at": "2025-10-28T15:46:45.67573",
+ "original_prompt": "Dot Sphere with props",
+ "what_it_does": "Renders a full-window canvas dot-grid where dots within `sphereRadius` of a moving center point become visible, sized and alpha-faded by their distance to the center (gaussian-style falloff). The center can either follow the cursor (followMouse=true) or drift autonomously via two Ease instances that interpolate between random normalized positions with eased timing. Dot gap, sphere radius, max dot radius, drift speed, colors and followMouse are configurable.",
+ "design_language": "Generative dot-sphere reveal — flat dots on a solid bg, only the dots within a circular radius around the moving center are visible. The look is a soft 'flashlight over a starfield' or 'magnetic dot attractor'.",
+ "aesthetic": "Drifting dot-sphere spotlight on a dot grid.",
+ "components_breakdown": [
+  "DotSphere: exported component with dotGap, sphereRadius, dotRadiusMax, speed, bgColor, dotColor, followMouse props",
+  "Ease class: eased value interpolator with random begin/end, easePow, duration derived from distance, init() picks new target on completion",
+  "handleResize / setDotParams: compute grid dimensions and starting offset, centered",
+  "getDistance / getAlpha / getRadius: distance-from-center math driving per-dot alpha and radius",
+  "drawDots: iterates the dot grid (with hexagonal offset via gapX based on j%2), drawing only dots within sphereRadius",
+  "moveCenter(null | e): drifts via Ease when not following mouse, or snaps to cursor when following",
+  "render + draw: rAF loop"
+ ],
+ "key_features": [
+  "Dot grid with hexagonal stagger (gapX based on row parity)",
+  "Sphere-radius visibility with linear alpha + radius falloff",
+  "Autonomous drift via two Ease instances (X and Y) when not following mouse",
+  "Optional mouse-follow mode",
+  "Configurable dot gap, sphere radius, max dot radius, drift speed, colors",
+  "Window resize handler"
+ ],
+ "interactions": [
+  "Mousemove moves the sphere center (when followMouse=true)",
+  "Purely ambient otherwise (auto-drift)"
+ ],
+ "when_to_use": [
+  "Hero backgrounds wanting a 'flashlight over dots' interactive moment",
+  "Creative agency or product pages that reward cursor movement",
+  "Showcase sections needing a calm generative visual"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical pages without reduced-motion guard",
+  "Performance-tight pages — full-window dot-grid loop per frame",
+  "Cases where the dot grid would clash with text legibility"
+ ],
+ "accessibility_notes": "Decorative canvas with no aria-hidden or role. No prefers-reduced-motion guard. Should be marked aria-hidden when used as a background.",
+ "customization_guide": "Tune dotGap, sphereRadius, dotRadiusMax, speed, bgColor, dotColor and followMouse via props. Edit the Ease class pow and maxDuration for different drift character. The hexagonal stagger (gapX) can be removed by setting it to 0 for a square grid.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 213,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "dots",
+  "sphere",
+  "spotlight",
+  "interactive",
+  "mouse-tracking",
+  "client-only"
+ ],
+ "similar_components": [
+  "designali-in/interactive-grid",
+  "designali-in/interactive-light",
+  "designali-in/animated-dots"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

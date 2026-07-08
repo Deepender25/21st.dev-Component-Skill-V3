@@ -1,0 +1,94 @@
+{
+ "uid": "lovesickfromthe6ix/components/lovesickfromthe6ix/particle-hero",
+ "name": "particle-hero",
+ "slug": "particle-hero",
+ "author": "lovesickfromthe6ix",
+ "source_path": "components/lovesickfromthe6ix/lovesickfromthe6ix__particle-hero.tsx",
+ "url": "https://21st.dev/@Scottclayton3d/components/particle-hero",
+ "preview_url": "https://cdn.21st.dev/lovesickfromthe6ix/particle-hero/default/preview.1756677817262.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 33,
+ "likes": 0,
+ "bookmarks": 145,
+ "created_at": "2025-08-31T15:14:22.929444",
+ "original_prompt": null,
+ "what_it_does": "A WebGL hero that renders a slowly rotating cube (custom mat4 perspective/rotateY/translate, hand-written vertex+fragment shaders with lambertian diffuse + animated sinusoidal color noise) plus a DOM layer of 50 drifting particles. Mouse position influences the cube's Y rotation and the animation loop tracks delta time. Foreground shows a centered 'Say Something Bold' title.",
+ "design_language": "Dark dev-tool aesthetic: near-black background (#0a0a14), 50 floating DOM particles, soft radial glow behind the cube, and a violet-tinted cube color ([0.65, 0.6, 1.0]). Title is large and centered in white. The shader attempts animated sinusoidal color noise (note: fragment shader has syntax errors and won't compile as written).",
+ "aesthetic": "WebGL cube hero with DOM particles and a 'Say Something Bold' tagline.",
+ "components_breakdown": [
+  "Component: main hero that initializes WebGL, cube geometry (24 vertices, 36 indices), and the render loop",
+  "useAnimationFrame: requestAnimationFrame hook with delta-time callback",
+  "useMousePosition: window mousemove tracker returning {x, y}",
+  "mat4: hand-rolled create/identity/perspective/multiply/rotateY/translate matrix utilities",
+  "createCubeGeometry: positions/normals/indices for a 6-face cube"
+ ],
+ "key_features": [
+  "Hand-written mat4 matrix utilities (perspective, multiply, rotateY, translate)",
+  "Custom WebGL vertex+fragment shaders with lambertian diffuse lighting",
+  "Cube geometry (24 vertices, 36 indices, 6 faces with normals)",
+  "50 DOM particles with velocity and bounce-off-walls physics",
+  "Mouse X influences cube Y rotation",
+  "Delta-time-driven rotation increment",
+  "Centered title overlay"
+ ],
+ "interactions": [
+  "Mouse X position tilts the cube's Y rotation",
+  "Cube continuously rotates and DOM particles drift"
+ ],
+ "when_to_use": [
+  "Dev-tool or creative-coding portfolio intros",
+  "WebGL learning demos showing raw WebGL (no Three.js)",
+  "Dark dev-themed product landing pages"
+ ],
+ "when_not_to_use": [
+  "Production pages (fragment shader has syntax errors that will fail to compile)",
+  "Performance-sensitive contexts (per-frame state updates trigger React re-renders)",
+  "Pages needing reliable cross-browser WebGL behavior"
+ ],
+ "accessibility_notes": "Title is real text in the DOM. No ARIA on the canvas. No reduced-motion guard. Note: the fragmentShaderSource contains syntax errors (undeclared sin1/sin2/sin3 variables and missing vec3 constructor) that will cause shader compilation to fail.",
+ "customization_guide": "Swap the title text in JSX. Tweak u_color uniform [r,g,b] for the cube color. Adjust particle count (currently 50) in the init effect. Replace vertexShaderSource/fragmentShaderSource (and fix the syntax errors) for custom shading.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 485,
+ "tags": [
+  "hero",
+  "webgl",
+  "cube",
+  "particles",
+  "raw-webgl",
+  "shader",
+  "glsl",
+  "dev",
+  "dark",
+  "animation",
+  "mouse",
+  "marketing"
+ ],
+ "similar_components": [
+  "lovesickfromthe6ix/shader-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

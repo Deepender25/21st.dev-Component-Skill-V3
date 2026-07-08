@@ -1,0 +1,120 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/celestial-sphere-shader",
+ "name": "celestial-sphere-shader",
+ "slug": "celestial-sphere-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__celestial-sphere-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/celestial-sphere-shader",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/celestial-sphere-shader/default/preview.1758728793380.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/celestial-sphere-shader/default/video.1758728793380.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 49,
+ "created_at": "2025-09-24T15:27:54.138454",
+ "original_prompt": "A nebula sphere shader that rotates and glows with fresnel rim lighting.",
+ "what_it_does": "A full-viewport Three.js scene that renders a single sphere with a custom ShaderMaterial: the fragment shader maps UV onto a sphere, samples 3D fBm noise to produce a swirling nebula cloud, and adds a Fresnel rim glow in a second color. The sphere slowly rotates on Y, and color1/color2/cloudDensity/glowIntensity/rotationSpeed props are exposed for runtime tuning.",
+ "design_language": "Cosmic-nebula aesthetic: a glowing planet-like sphere on a pitch-black background with cloud-color and rim-color pairs (default red/blue) creating a hot/cold gas-giant look. The black clearColor lets the sphere dominate the frame.",
+ "aesthetic": "Astronomical / sci-fi product hero.",
+ "components_breakdown": [
+  "ShaderCanvas (default export, memoized): owns the Three.js scene, camera, renderer, sphere mesh and animation loop",
+  "Inline GLSL vertex + fragment shaders: random3D(), noise3D(), fbm3D() and Fresnel rim lighting calculation"
+ ],
+ "key_features": [
+  "Configurable color1, color2, cloudDensity, glowIntensity, rotationSpeed props",
+  "3D fBm noise sampling on the sphere surface for nebula texture",
+  "Fresnel rim glow in a separate color for planet-like silhouette",
+  "Pixel-ratio clamped at 2 for performance",
+  "Full cleanup of geometry, material and renderer on unmount"
+ ],
+ "interactions": [
+  "Sphere continuously rotates on Y axis at rotationSpeed radians/sec",
+  "Window resize updates camera aspect and renderer size",
+  "Prop changes (color1/color2/etc.) re-run the setup effect to rebuild uniforms"
+ ],
+ "when_to_use": [
+  "Space / sci-fi product heroes",
+  "Showcases of memoised, props-driven Three.js shader components",
+  "Loading or splash screens with a cosmic theme"
+ ],
+ "when_not_to_use": [
+  "Light-themed pages (clearColor is hardcoded black)",
+  "Mobile pages where 6-octave 3D noise per pixel is expensive",
+  "Pages where prefers-reduced-motion must be honored"
+ ],
+ "accessibility_notes": "The container has no aria-label or role; treat as decorative and add aria-hidden at the integration layer. Continuous rotation may be problematic for motion-sensitive users.",
+ "customization_guide": "Pass color1, color2 (THREE.Color / hex / string), cloudDensity, glowIntensity and rotationSpeed props to retune the look. Edit the Fresnel pow() exponent (2.0) for a sharper/softer rim. Adjust fbm() octaves (6) for performance vs. detail.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 199,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "sphere",
+  "nebula",
+  "fresnel",
+  "noise",
+  "generative-art",
+  "dark-mode",
+  "marketing"
+ ],
+ "similar_components": [
+  "dhileepkumargm/molten-core-shader",
+  "dhileepkumargm/cosmic-ocean-shader",
+  "dhileepkumargm/geometric-sphere"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0,0,0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0,0,1)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0,1,0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0,1,1)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1,0,0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 5
+ }
+}

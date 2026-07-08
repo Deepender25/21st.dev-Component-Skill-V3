@@ -1,0 +1,104 @@
+{
+ "uid": "abhi3hekk/components/abhi3hekk/social-stories",
+ "name": "social-stories",
+ "slug": "social-stories",
+ "author": "abhi3hekk",
+ "source_path": "components/abhi3hekk/abhi3hekk__social-stories.tsx",
+ "url": "https://21st.dev/@abhi3hekk/components/social-stories",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 13,
+ "likes": 0,
+ "bookmarks": 61,
+ "created_at": "2025-12-27T20:41:00.640206",
+ "original_prompt": "Here is social stories component",
+ "what_it_does": "Instagram/LinkedIn-style Stories viewer: a gradient-ringed avatar trigger opens a portaled 9:16 modal with a backdrop blur. Inside, stories auto-advance via a requestAnimationFrame-driven progress bar (images) or video currentTime sync (videos). Hold-to-pause, tap-left-third to go prev, tap-right-two-thirds to go next, and an X button closes. Each story supports an optional external link button in the footer.",
+ "design_language": "Social-platform Stories pattern rendered dark — black modal surface, white-on-black typography with drop-shadow-md for legibility over media, thin 2-px top progress segments, and a yellow-500 gradient ring around the trigger avatar. Framer Motion's layoutId animates the trigger avatar into the modal card for a shared-element transition, and backdrop-blur-xl softens the dimmed background.",
+ "aesthetic": "Instagram-meets-LinkedIn Stories modal — premium dark, vertical-video-first, mobile-native feel.",
+ "components_breakdown": [
+  "SocialStories (named export, prop-driven): owns isOpen / currentIndex / isPaused / isMediaReady / mounted state plus refs for the active progress bar, RAF handle, start time, paused-at time, video element, and last progress value",
+  "Story / SocialStoriesProps types: typed contract for stories array (id, platform, mediaUrl, linkUrl, caption, duration) and profile (name, avatarUrl)",
+  "isVideo(url): regex helper detecting .mp4/.webm/.ogg or /video/ in the URL",
+  "Trigger layer: layoutId='story-trigger' motion.div with a yellow-500 gradient ring and inner avatar image, whileHover/whileTap scales",
+  "Modal layer (createPortal to document.body): AnimatePresence-wrapped, with motion backdrop, motion card (layoutId='story-card-modal'), per-story top progress bars, header (avatar + name + platform + X), media layer (Image or <video>), readability gradient, and footer (caption + external link button)",
+  "Image timer effect: RAF loop computing progress = elapsed/durationMs, calls goNext when progress ≥ 1",
+  "Video sync effect: RAF loop reading videoRef.currentTime / video.duration to drive the same progress bar",
+  "Pause/resume effect: pauses video and stops RAF when isPaused; on resume, shifts startTimeRef by the paused delta"
+ ],
+ "key_features": [
+  "Vertical 9:16 modal with max-h-[85vh] and max-w-[420px] for desktop, w-[90vw] on mobile",
+  "Per-story progress segments at the top, current one driven by a transform: scaleX() ref mutation (no re-renders)",
+  "Auto-advance with defaultDuration (5s) override per-story via Story.duration",
+  "Image and video stories share the same progress pipeline; videos sync to their own currentTime/duration",
+  "Hold-to-pause (mouseDown/touchStart) with proper time-shift on resume so the timer doesn't jump",
+  "Tap zones: left third → goPrev, right two-thirds → goNext; ignores taps on buttons/anchors",
+  "Portal-rendered modal with z-[9999] to escape parent stacking contexts",
+  "Shared-element layout animation between trigger avatar and modal card via layoutId",
+  "useReducedMotion imported from framer-motion (note: imported but not yet applied to animations)",
+  "Hydration-safe (returns null until mounted) so SSR renders nothing and the portal only mounts client-side",
+  "Loading spinner overlay until image onLoad or video onLoadedData fires"
+ ],
+ "interactions": [
+  "Click trigger avatar → modal opens with shared-layout spring animation",
+  "Click backdrop or X button → modal closes",
+  "Press-and-hold on the media → pauses the timer and the video",
+  "Release hold → resumes (timer start time shifted by the paused delta)",
+  "Tap left third of the media → previous story (ignored at index 0)",
+  "Tap right two-thirds → next story (closes modal if on last story)",
+  "Hover the footer link button → bg white/20 → white/30, scale 1.05",
+  "Video onEnded → auto-advance"
+ ],
+ "when_to_use": [
+  "Social app UIs that need a familiar Stories viewer for time-boxed image/video content",
+  "Marketing pages that want a tap-through story reel for product highlights",
+  "Profile pages where a gradient-ringed avatar opens a vertical video reel",
+  "Cross-platform (LinkedIn/Instagram) story surfaces where you want a single shared component"
+ ],
+ "when_not_to_use": [
+  "Apps that need SSR or strict SEO — the portal + mounted gate means no content renders server-side",
+  "Embed contexts where you cannot render to document.body (e.g. isolated iframes with no portal root)",
+  "Cases where keyboard / screen-reader story navigation is required — there's no Escape-to-close, no arrow-key navigation, and no aria-label on the modal"
+ ],
+ "accessibility_notes": "The trigger avatar uses next/image with proper alt text, the close button has a lucide X icon but no aria-label, and the modal lacks role='dialog', aria-modal, or an Escape key handler. Tap navigation is mouse/touch only — there is no keyboard equivalent to advance or pause stories. Reduced-motion users import useReducedMotion but the import is unused, so animations still run.",
+ "customization_guide": "Pass stories (with optional duration per story) and profile props; defaultDuration (5s) is the fallback when a story omits duration. The yellow-500 trigger ring, max-w-[420px] card, and 9:16 aspect ratio are hardcoded but easy to tweak in the JSX. To add keyboard support, wrap the modal in a focus trap and listen for Escape / ArrowLeft / ArrowRight. To support audio, mute handling lives in the inline video element — extend its props.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "next/image"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 371,
+ "tags": [
+  "stories",
+  "modal",
+  "carousel",
+  "social",
+  "instagram",
+  "linkedin",
+  "video",
+  "image",
+  "framer-motion",
+  "portal",
+  "progress-bar",
+  "hold-to-pause",
+  "dark-mode",
+  "client-component"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

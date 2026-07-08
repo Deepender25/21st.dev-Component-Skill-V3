@@ -1,0 +1,109 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/circular-gallery-2",
+ "name": "circular-gallery-2",
+ "slug": "circular-gallery-2",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__circular-gallery-2.tsx",
+ "url": "https://21st.dev/@ravikatiyar/components/circular-gallery-2",
+ "preview_url": "https://cdn.21st.dev/ravikatiyar162/circular-gallery-2/default/preview.1761994137915.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 123,
+ "likes": 0,
+ "bookmarks": 563,
+ "created_at": "2025-11-01T10:49:05.278153",
+ "original_prompt": "",
+ "what_it_does": "Renders an OGL/WebGL-powered curved image gallery where image planes are arranged in a horizontal strip and bent along an arc (configurable bend factor). The gallery scrolls horizontally based on wheel, mouse drag and touch input with eased lerp interpolation, and image planes wobble with a sin/cos vertex shader driven by time and scroll speed. Each plane has rounded corners (SDF-based) and an attached text label rendered as a texture; items are duplicated for seamless looping.",
+ "design_language": "Cinematic WebGL gallery with perspective camera, curved-plane layout and shader-driven vertex wobble for a fluid, organic feel. Images use rounded-rectangle SDF in the fragment shader and theme-adaptive text labels (computed from container styles) for a polished, branded presentation.",
+ "aesthetic": "WebGL curved image gallery with scroll-driven motion and shader wobble",
+ "components_breakdown": [
+  "CircularGallery: React component initializing the OGL App and cleaning up on unmount",
+  "App class: OGL renderer/camera/scene setup, scroll state, wheel/drag/touch listeners and rAF loop",
+  "Media class: per-image plane with shader (vertex wobble + rounded-box SDF fragment) and scroll-wrap logic",
+  "Title class: per-image text label rendered to a canvas texture and parented to its plane",
+  "createTextTexture/autoBind/lerp/debounce: OGL helper utilities"
+ ],
+ "key_features": [
+  "OGL (WebGL) renderer with perspective camera and Plane geometry",
+  "Vertex shader wobble driven by uTime and uSpeed (scroll velocity)",
+  "Fragment shader with rounded-box SDF for soft corner antialiasing",
+  "Curved-plane layout via arc math (configurable bend factor)",
+  "Wheel, mouse drag and touch input with eased lerp scroll",
+  "Seamless loop by duplicating items and wrapping plane positions",
+  "Theme-adaptive text labels (reads computed font/color from container)"
+ ],
+ "interactions": [
+  "Wheel scrolls the gallery horizontally",
+  "Mouse drag and touch drag scroll the gallery",
+  "Scroll snaps to nearest item on release (debounced onCheck)",
+  "Vertex shader wobble intensifies with scroll speed"
+ ],
+ "when_to_use": [
+  "Portfolio or product galleries wanting a premium WebGL presentation",
+  "Showcase sections that benefit from curved, scroll-driven motion",
+  "Marketing pages with high-quality imagery and a cinematic feel",
+  "Cases where WebGL is acceptable and a single library (OGL) is preferred"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained or mobile-first contexts where WebGL is overkill",
+  "Accessibility-sensitive pages lacking reduced-motion fallback",
+  "Sites that can't ship the OGL dependency",
+  "Galleries requiring click-through navigation (no click handler is wired)"
+ ],
+ "accessibility_notes": "The gallery is a canvas-based WebGL surface with no semantic markup, so screen readers cannot access the images or labels. The container has no aria-label and the underlying images are loaded as WebGL textures, not <img> tags. There is no reduced-motion fallback for the continuous shader wobble.",
+ "customization_guide": "Pass items (GalleryItem[] of {image, text}), bend (default 3), borderRadius (default 0.05), scrollSpeed (default 2), scrollEase (default 0.05) and optional fontClassName via CircularGalleryProps. The text label font/color are derived from the container's computed style, so wrapping the component in a themed parent affects label appearance. Default items are grayscale Picsum placeholders.",
+ "dependencies": {
+  "runtime": [
+   "ogl",
+   "@/lib/utils"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 731,
+ "tags": [
+  "gallery",
+  "webgl",
+  "ogl",
+  "shader",
+  "curved-layout",
+  "scroll-animation",
+  "drag-and-drop",
+  "image-gallery",
+  "showcase",
+  "cinematic",
+  "rounded-corners"
+ ],
+ "similar_components": [
+  "ravikatiyar162/circular-gallery",
+  "ravikatiyar162/ai-image-generator-hero",
+  "ravikatiyar162/animated-shader-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "--foreground",
+    "format": "css-var",
+    "role": "theme-token"
+   }
+  ],
+  "customizable_via": [
+   "css-variables",
+   "props"
+  ],
+  "customization_notes": "Uses CSS variables (--foreground). Override these in your globals.css to recolor. Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 1
+ }
+}

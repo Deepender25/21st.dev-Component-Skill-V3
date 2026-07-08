@@ -1,0 +1,86 @@
+{
+ "uid": "designali-in/components/designali-in/text-particle",
+ "name": "TextParticle",
+ "slug": "text-particle",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__text-particle.tsx",
+ "url": "https://21st.dev/@aliimam/components/text-particle",
+ "preview_url": "https://cdn.21st.dev/designali-in/text-particle/default/preview.1755486352950.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2230,
+ "likes": 0,
+ "bookmarks": 2680,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "Renders an interactive canvas that samples the alpha channel of a text string drawn offscreen, then spawns one particle per sampled pixel grid cell (particleDensity step). Each particle drifts back to its base position with 0.05 spring easing and is repelled by the cursor within 100px radius, producing a magnetic text that disperses and reforms as the mouse moves through it.",
+ "design_language": "Interactive particle text — monochrome dots forming letter shapes that scatter on cursor proximity. Minimalist canvas art with physics-based restoration.",
+ "aesthetic": "Particle text — kinetic typography that reacts to cursor.",
+ "components_breakdown": [
+  "TextParticle: client component with canvasRef, particles state, dimensions, mouse state, animationRef.",
+  "Particle interface: x/y, size, baseX/baseY, density, color.",
+  "initText: draws text to canvas via fillText, samples getImageData alpha at particleDensity step, builds Particle array.",
+  "animate: rAF loop applying cursor repulsion within 100px + spring restore (baseX-x)*0.05.",
+  "handleMouseMove / handleMouseLeave: updates or clears mouse state.",
+  "handleResize: reinitializes canvas + particles on window resize."
+ ],
+ "key_features": [
+  "Pixel-sampled text-to-particle conversion via getImageData alpha",
+  "Per-particle spring restore to base position (factor 0.05)",
+  "Cursor repulsion within 100px radius (force = 3 * direction/distance)",
+  "Configurable text, fontSize, fontFamily, particleSize, particleColor, particleDensity, backgroundColor",
+  "Window-resize aware reinitialization",
+  "DPR-aware via canvas.offsetWidth/Height"
+ ],
+ "interactions": [
+  "Mouse move over canvas: particles within 100px are pushed away from cursor",
+  "Mouse leave: particles drift back to base position",
+  "Window resize: re-samples text and rebuilds particles"
+ ],
+ "when_to_use": [
+  "Interactive hero headlines for tech or design portfolios",
+  "Creative agency landing pages wanting a signature interaction",
+  "Showcase of cursor-reactive particle systems"
+ ],
+ "when_not_to_use": [
+  "Body text or content that needs to remain readable",
+  "Mobile-first apps — mouse interaction is primary",
+  "Performance-constrained devices — getImageData sampling is expensive at large canvas sizes"
+ ],
+ "accessibility_notes": "The text content is not in the DOM as readable text — it's only rendered to canvas. Screen readers will not see it. Add an sr-only <span> with the same text for accessibility. The canvas should be marked aria-hidden='true' and aria-label set to the text.",
+ "customization_guide": "Pass text (string), fontSize (default 80), fontFamily, particleSize (default 2), particleColor (hex), particleDensity (default 8 — lower = more particles), backgroundColor. Repulsion range is hardcoded at 100px in the animate loop; spring factor 0.05 controls restore speed. Both can be tuned inside the component.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 203,
+ "tags": [
+  "text-effect",
+  "particle",
+  "canvas",
+  "mouse-interaction",
+  "physics",
+  "spring",
+  "repulsion",
+  "kinetic-typography",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/highlighter",
+  "designali-in/particle-hero",
+  "designali-in/stars-canvas"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

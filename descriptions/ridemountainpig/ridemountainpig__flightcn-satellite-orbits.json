@@ -1,0 +1,106 @@
+{
+ "uid": "ridemountainpig/components/ridemountainpig/flightcn-satellite-orbits",
+ "name": "SatelliteOrbits",
+ "slug": "SatelliteOrbits",
+ "author": "ridemountainpig",
+ "source_path": "components/ridemountainpig/ridemountainpig__flightcn-satellite-orbit.tsx",
+ "url": "https://21st.dev/@ridemountainpig/components/SatelliteOrbits",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A sibling of flightcn-satellite-orbit.tsx that combines the FlightAirport base map primitives with satellite-orbit visualization utilities. It exports FlightAirport plus satellite theme detection (getSatelliteDocumentTheme, getSatelliteSystemTheme, useSatelliteMapTheme) and spherical-math utilities (degreesToRadians, radiansToDegrees, clamp, normalizeLongitude, angularDistanceDegrees, orbitPointFromPhase, buildOrbitCoordinates, splitVisibleSegments, estimateGlobeScreenRadius, elevatePoint) for rendering satellite ground tracks on a MapLibre map with antimeridian handling and globe-aware screen-radius estimation.",
+ "design_language": "Cartographic satellite-orbit map aesthetic on MapLibre with light/dark CARTO basemaps. Orbit math handles spherical geometry for accurate ground-track rendering across the antimeridian.",
+ "aesthetic": "Satellite orbit ground-track visualisation on a world map.",
+ "components_breakdown": [
+  "FlightAirport: base airport map (markers, controls, popups, cluster).",
+  "Satellite theme detection: getSatelliteDocumentTheme / getSatelliteSystemTheme / useSatelliteMapTheme.",
+  "degreesToRadians / radiansToDegrees / clamp: math helpers.",
+  "normalizeLongitude / angularDistanceDegrees: spherical-coordinate helpers.",
+  "orbitPointFromPhase / buildOrbitCoordinates: orbit ground-track generators.",
+  "splitVisibleSegments: splits orbits at antimeridian for clean rendering.",
+  "estimateGlobeScreenRadius: globe-aware radius estimation.",
+  "elevatePoint: altitude-elevation helper.",
+  "React 19 optimizations: memo + startTransition for orbit recomput."
+ ],
+ "key_features": [
+  "Satellite ground-track orbit rendering on MapLibre",
+  "Spherical-math utilities for accurate orbits",
+  "Antimeridian-aware segment splitting",
+  "Globe screen-radius estimation",
+  "React 19 startTransition + memo for performance",
+  "Light/dark satellite-specific theme detection",
+  "All FlightAirport primitives included"
+ ],
+ "interactions": [
+  "Drag/pan/zoom map",
+  "Click airport markers: opens popups",
+  "Click controls: zoom/locate/maximize/compass"
+ ],
+ "when_to_use": [
+  "Satellite tracking dashboards",
+  "Orbit visualisation for space-domain-awareness apps",
+  "Aerospace education tools",
+  "Mission-control style monitoring UIs"
+ ],
+ "when_not_to_use": [
+  "Apps without MapLibre and React 19+ (uses memo + startTransition)",
+  "Pages where a flat 2D satellite icon would suffice",
+  "Bundle-size-sensitive contexts"
+ ],
+ "accessibility_notes": "MapLibre canvas isn't keyboard-navigable. Orbit lines and satellite markers need ARIA labels and live-region wiring for screen reader users. Control buttons need explicit aria-labels.",
+ "customization_guide": "Pass orbit parameters (inclination, phase, altitude) to drive buildOrbitCoordinates. Override the satellite theme via the theme prop. The math utilities (degreesToRadians, etc.) are exported and reusable.",
+ "dependencies": {
+  "runtime": [
+   "maplibre-gl",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 4132,
+ "tags": [
+  "map",
+  "maplibre",
+  "satellite",
+  "orbit",
+  "aviation",
+  "space",
+  "interactive",
+  "data-visualization",
+  "geospatial",
+  "react-19"
+ ],
+ "similar_components": [
+  "ridemountainpig/flightcn-satellite-orbit",
+  "ridemountainpig/flightcn-flight-airport",
+  "ridemountainpig/flightcn-flight-route"
+ ],
+ "variants": [
+  {
+   "uid": "ridemountainpig/ridemountainpig__flightcn-satellite-orbit",
+   "author": "ridemountainpig",
+   "name": "SatelliteOrbit",
+   "slug": "flightcn-satellite-orbit",
+   "url": "https://21st.dev/@ridemountainpig/components/flightcn-satellite-orbit",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 10
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

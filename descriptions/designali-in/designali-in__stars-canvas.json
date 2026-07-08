@@ -1,0 +1,85 @@
+{
+ "uid": "designali-in/components/designali-in/stars-canvas",
+ "name": "stars-canvas",
+ "slug": "stars-canvas",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__stars-canvas.tsx",
+ "url": "https://21st.dev/@aliimam/components/stars-canvas",
+ "preview_url": "https://cdn.21st.dev/designali-in/stars-canvas/default/preview.1755486352955.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2120,
+ "likes": 0,
+ "bookmarks": 2480,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "Renders a fixed full-viewport canvas of up to 1200 stars that orbit the center of the screen in elliptical paths. Each star has a randomized orbit radius, speed, alpha, and twinkle probability per frame; stars are drawn as cached radial-gradient sprites in a configurable hue (default 217 — blue). A paused prop halts the animation, and a transparent prop lets the background show through.",
+ "design_language": "Starfield with orbital motion — stars are drawn as cached radial-gradient sprites (white center fading through hsl(hue,61%,33%) to hsl(hue,64%,6%) to transparent), composited with 'lighter' blend mode for a luminous, deep-space feel.",
+ "aesthetic": "Orbital starfield — deep-space ambient background.",
+ "components_breakdown": [
+  "StarsCanvas: client component with canvasRef, animationRef, props for transparent/maxStars/hue/brightness/speedMultiplier/twinkleIntensity/paused/className.",
+  "Star class: orbitRadius, radius, orbitX/orbitY (center), timePassed, speed, alpha; draw() uses sin/cos for elliptical orbit, twinkle randomization, drawImage of cached gradient sprite.",
+  "Cached gradient sprite: 100×100 canvas with radial gradient (white → hsl(hue,61%,33%) → hsl(hue,64%,6%) → transparent).",
+  "Utility functions: random(min,max), maxOrbit(x,y).",
+  "Animation loop: clears with hsla background, draws stars with 'lighter' composite, rAF loop.",
+  "Resize handler: updates canvas width/height on window resize."
+ ],
+ "key_features": [
+  "Up to 1200 stars orbiting screen center in elliptical paths",
+  "Cached radial-gradient sprite for each star (no per-frame gradient recreation)",
+  "Per-star twinkle probability (twinkleIntensity, default 20)",
+  "Configurable hue (default 217 — blue star palette)",
+  "Brightness multiplier (default 10, scaled to 0-1 alpha)",
+  "speedMultiplier (default 1), paused prop halts animation",
+  "transparent prop enables see-through background"
+ ],
+ "interactions": [
+  "Passive — animation runs continuously unless paused prop is true"
+ ],
+ "when_to_use": [
+  "Space-themed or sci-fi landing pages",
+  "Dark-mode portfolio hero backgrounds",
+  "Ambient deep-space texture for any dark UI"
+ ],
+ "when_not_to_use": [
+  "Light-themed pages — the deep-space blue background clashes",
+  "Performance-constrained devices — 1200 stars × per-frame draw is GPU-heavy",
+  "Sections where foreground content needs to remain crisp (stars compete visually)"
+ ],
+ "accessibility_notes": "Pure decorative canvas; no semantics, no aria. Mark aria-hidden='true' and provide a static alternative for screen readers. The animation has no prefers-reduced-motion guard — add one for vestibular safety.",
+ "customization_guide": "Pass hue (0-360) for color palette, maxStars (default 1200), brightness (default 10), speedMultiplier (default 1), twinkleIntensity (default 20). Set transparent=true to layer over an existing background. Set paused=true to halt animation. The orbit center defaults to window center; edit Star class for off-center orbits.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 152,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "stars",
+  "starfield",
+  "orbital",
+  "particle",
+  "ambient",
+  "deep-space",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/highlighter",
+  "designali-in/particle-hero",
+  "designali-in/text-particle"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

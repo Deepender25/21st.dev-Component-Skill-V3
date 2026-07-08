@@ -1,0 +1,88 @@
+{
+ "uid": "trophyso/components/trophyso/points-levels-list",
+ "name": "points-levels-list",
+ "slug": "points-levels-list",
+ "author": "trophyso",
+ "source_path": "components/trophyso/trophyso__points-levels-list.tsx",
+ "url": "https://21st.dev/@trophyso/components/points-levels-list",
+ "preview_url": "https://cdn.21st.dev/larsen66/points-levels-list/default/preview.1779988801192.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 1,
+ "likes": 0,
+ "bookmarks": 20,
+ "created_at": "2026-05-28T17:20:09.426724",
+ "original_prompt": "",
+ "what_it_does": "Renders a list of points-based levels with optional progress bar header showing current level, next level, points until next, and percentage progress. Each row shows an icon (mapped from iconType: beginner/novice/intermediate/professional/expert/master/grand-master/enlightened), points range, level name, and a 'Your current level' label on the active row.",
+ "design_language": "Tabular level list with cva-free utility classes and CSS-variable theming. Progress bar uses primary-color fill on muted track with foreground-colored circle icons flanking it. Level icons map to a curated set of lucide icons (Shield, ShieldHalf, BadgeCheck, ShieldCheck, Medal, Trophy, Sparkles) per tier. Three-column grid (14rem / 1fr / 12rem) per row.",
+ "aesthetic": "RPG/leveling progression table, gamification rank ladder.",
+ "components_breakdown": [
+  "PointsLevelsList (forwardRef) — main list with optional progress header",
+  "Progress bar header — current points summary, icon-flanked progress bar (role=progressbar)",
+  "Level row — icon, points range, name, current-level label",
+  "pointsLevelListIconMap — iconType → LucideIcon mapping",
+  "formatRange — formats 'X-Y' or 'X+' range strings"
+ ],
+ "key_features": [
+  "Optional progress bar header showing current level, next level, and points until next",
+  "Eight iconType tiers: beginner, novice, intermediate, professional, expert, master, grand-master, enlightened",
+  "Auto-detection of current level from currentPoints prop",
+  "Per-level icon color flips to primary when unlocked (currentPoints >= level.points)",
+  "role=progressbar with aria-valuenow/min/max on the progress bar",
+  "Customizable formatPoints function",
+  "'Your current level' label is configurable via currentLevelLabel prop"
+ ],
+ "interactions": [
+  "Purely presentational — no hover or click handlers"
+ ],
+ "when_to_use": [
+  "Profile pages showing rank progression with current-level emphasis",
+  "Onboarding flows explaining the leveling system",
+  "Anywhere a points-tier ladder needs visual representation",
+  "Settings pages where users review their level standing"
+ ],
+ "when_not_to_use": [
+  "When you need a timeline visualization (use points-levels-timeline instead)",
+  "When levels don't have a points-based ordering",
+  "Highly custom level layouts that don't fit the three-column grid"
+ ],
+ "accessibility_notes": "Progress bar uses role=progressbar with aria-label, aria-valuenow, aria-valuemin, aria-valuemax. List has role=list with aria-label='Points levels'. Decorative icons are aria-hidden. The 'Your current level' label provides context for screen readers on the active row.",
+ "customization_guide": "Levels array, currentPoints, showProgressBar, currentLevelLabel, and formatPoints are all top-level props. The iconType → icon mapping is hardcoded in pointsLevelListIconMap — extend or override to add new tiers. Grid columns are hardcoded inline (14rem/1fr/12rem) — adjust the className to change column widths.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 234,
+ "tags": [
+  "points",
+  "levels",
+  "list",
+  "gamification",
+  "progress-bar",
+  "rank-ladder",
+  "trophyso",
+  "dashboard",
+  "rpg",
+  "progression"
+ ],
+ "similar_components": [
+  "trophyso/points-levels-timeline",
+  "trophyso/points-chart",
+  "trophyso/points-awards"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

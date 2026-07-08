@@ -1,0 +1,88 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/event-scheduler",
+ "name": "event-scheduler",
+ "slug": "event-scheduler",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__event-scheduler.tsx",
+ "url": "https://21st.dev/@ruixenui/components/event-scheduler",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/event-scheduler/default/preview.1757275090196.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-07T19:58:14.871885",
+ "original_prompt": null,
+ "what_it_does": "A two-column scheduler: the left card is a create-event form (title input, calendar date popover, hour/minute/AM-PM selects, Add Event button), and the right card lists scheduled events with formatted date-time and a delete button. Events are stored in local React state and combining the picked date and time via useMemo.",
+ "design_language": "Clean shadcn card grid — rounded-2xl cards with subtle shadow, two-column md layout, primary-tinted icons (CalendarDays, PlusCircle), and outlined list rows with red-trash delete buttons. Labels are small and bold, muted-foreground for secondary text.",
+ "aesthetic": "Scheduling form, calendar event planner, admin dashboard.",
+ "components_breakdown": [
+  "Create Event card — title Input, date Popover+Calendar, time Selects (HH/MM/AM-PM), Add Button",
+  "Scheduled Events card — list of events with formatted datetime and delete button",
+  "Date+Time combiner — useMemo that builds a Date from selected pieces",
+  "Empty state — 'No events scheduled' muted text"
+ ],
+ "key_features": [
+  "Date + 12-hour time selection combined into a single Date",
+  "15-minute granularity for minutes",
+  "Add Event button disabled until title + datetime are present",
+  "Per-event delete with red trash icon",
+  "Form resets after each add",
+  "Responsive md:grid-cols-2 layout"
+ ],
+ "interactions": [
+  "Click the date button to open the calendar popover",
+  "Pick hour/minute/AM-PM from the dropdowns",
+  "Click Add Event to push to the events list (form resets)",
+  "Click the trash icon on an event to remove it"
+ ],
+ "when_to_use": [
+  "Appointment / meeting schedulers in dashboards",
+  "Personal calendar apps with create + list views",
+  "Demo apps showcasing date+time combination logic"
+ ],
+ "when_not_to_use": [
+  "Production schedulers needing persistence, recurrence, or timezone handling",
+  "Mobile-heavy UIs (two-column layout is desktop-first)"
+ ],
+ "accessibility_notes": "Each form field has an associated <label>, and the calendar/popover inherit Radix a11y. The delete buttons use icon-only ghost variant without aria-label — add aria-label='Delete event' for screen-reader clarity.",
+ "customization_guide": "Lift the events state up via a parent prop or context to persist; the date-time combination logic is reusable. The 15-minute minute array can be expanded for finer granularity; styling is straight Tailwind utilities on shadcn primitives.",
+ "dependencies": {
+  "runtime": [
+   "date-fns",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 198,
+ "tags": [
+  "scheduler",
+  "calendar",
+  "form",
+  "event",
+  "shadcn",
+  "tailwind",
+  "popover",
+  "select",
+  "date-picker",
+  "admin"
+ ],
+ "similar_components": [
+  "ruixen.ui/date-time-picker",
+  "ruixen.ui/three-dwall-calendar",
+  "ruixen.ui/calendar-with-presets"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

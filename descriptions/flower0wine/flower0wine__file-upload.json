@@ -1,0 +1,97 @@
+{
+ "uid": "flower0wine/components/flower0wine/file-upload",
+ "name": "file-upload",
+ "slug": "file-upload",
+ "author": "flower0wine",
+ "source_path": "components/flower0wine/flower0wine__file-upload.tsx",
+ "url": "https://21st.dev/@flower0wine/components/file-upload",
+ "preview_url": "https://cdn.21st.dev/user_2xoBLmlv7N5T9mOtP6pMUhgiwjX/file-upload/default/preview.1750815212117.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 78,
+ "likes": 0,
+ "bookmarks": 28,
+ "created_at": "2025-06-09T08:43:09.83998",
+ "original_prompt": "upload file",
+ "what_it_does": "A composable file upload system built around a React Context provider that manages file selection, validation, progress state, and pause/resume/cancel lifecycles. It exposes DropZone, FileList, FileItem, FileProgress, and FileError subcomponents that assemble together to render a draggable upload area plus a list of queued files with individual progress bars and per-file controls. Validation enforces max count, max size (MB), and accept rules with localized error messages displayed in an animated banner.",
+ "design_language": "Shadcn-style minimal with hairline borders, muted foreground text, and destructive accent for errors. Rounded-md surfaces, dashed-border drop zone that highlights on drag-over, and flat iconography from lucide-react. AnimatePresence-driven slide/fade transitions on error banners keep motion understated.",
+ "aesthetic": "SaaS form control, admin-dashboard file uploader",
+ "components_breakdown": [
+  "FileUploadProvider: Context provider that holds files, error, validation rules, and callbacks",
+  "FileUpload: Default wrapper that renders the provider plus a flex column container",
+  "DropZone: Dashed-border click-or-drag area that opens a hidden file input and validates dropped files",
+  "FileList: Renders selected files with a Clear All button and optional Start Upload button",
+  "FileItem: Row with file icon, name, size, progress bar, pause/resume and remove buttons",
+  "FileProgress: Thin colored bar (primary/amber/destructive) keyed off FileStatus enum",
+  "FileError: Animated top banner showing the latest validation error with a close button",
+  "FileTypeIcon / formatFileSize: Small helpers for icon switching and byte formatting"
+ ],
+ "key_features": [
+  "Drag-and-drop plus click-to-select file input",
+  "Per-file status state machine: Pending, Uploading, Paused, Completed, Error, Cancelled",
+  "Configurable validation for maxCount, maxSize (MB), accept (MIME or extension)",
+  "Animated error banner via framer-motion AnimatePresence",
+  "Compound component pattern — subcomponents pull state from context",
+  "Disabled mode dims the entire uploader and blocks interaction",
+  "Human-readable file size formatting (B/KB/MB/GB)"
+ ],
+ "interactions": [
+  "Click drop zone opens native file picker",
+  "Drag files over drop zone highlights border and tints background",
+  "Click pause on uploading file flips state to Paused and shows play button",
+  "Click trash icon removes a file from the queue",
+  "Click X on error banner animates it out",
+  "Clear All empties the file list"
+ ],
+ "when_to_use": [
+  "Admin dashboards or SaaS apps needing a controlled multi-file uploader",
+  "Forms where users must upload documents with size and type constraints",
+  "Upload flows that benefit from per-file pause/resume control surfaces",
+  "Apps already on the shadcn/ui stack that need a context-driven upload component"
+ ],
+ "when_not_to_use": [
+  "Simple single-image avatar picker (overkill)",
+  "Apps not using Tailwind/shadcn — heavy rewrites needed",
+  "Uploads requiring real chunked/resumable HTTP — this only models state, not the network"
+ ],
+ "accessibility_notes": "Uses native button primitives from shadcn and a real <input type=file>, so it is keyboard reachable, but the drop zone itself is a div with onClick and lacks an explicit role/label, and focus-visible styling on the drop area is not provided.",
+ "customization_guide": "Tweak variant via className overrides on each subcomponent; swap lucide icons by replacing imports; validation rules are props on FileUploadProvider (maxCount, maxSize, accept). Restructuring required if you need real XHR upload or chunked transfers — the component only models local file state.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 608,
+ "tags": [
+  "file-upload",
+  "dropzone",
+  "form",
+  "drag-and-drop",
+  "context",
+  "shadcn",
+  "framer-motion",
+  "lucide",
+  "progress-bar",
+  "admin-dashboard",
+  "saas",
+  "compound-component"
+ ],
+ "similar_components": [
+  "haydenbleasel/dropzone"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,82 @@
+{
+ "uid": "clementjanssens/components/clementjanssens/color-picker",
+ "name": "color-picker",
+ "slug": "color-picker",
+ "author": "clementjanssens",
+ "source_path": "components/clementjanssens/clementjanssens__color-picker.tsx",
+ "url": "https://21st.dev/@clementjanssens/components/color-picker",
+ "preview_url": "https://cdn.21st.dev/clementjanssens/color-picker/default/preview.1755809722660.png",
+ "video_url": "https://cdn.21st.dev/clementjanssens/color-picker/default/video.1755809722660.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-21T20:55:26.387723",
+ "original_prompt": null,
+ "what_it_does": "Renders a circular HSL color picker on a canvas — angle maps to hue, radius maps to lightness (saturation fixed at 100%). A draggable bullet selects the current color; optional secondary and tertiary bullets (numPoints ≥ 2 or 3) sit at a configurable angular spread and mirror the selection. Pointer down/move updates the color and fires onColorChange with the hex array.",
+ "design_language": "Minimal circular UI — a canvas-painted HSL wheel with a grayscale-to-bright radial gradient, plus floating circular bullets with white borders and shadows. The wheel can be hidden (showColorWheel=false) so only the bullets remain, useful for showcasing selected swatches.",
+ "aesthetic": "Designer-tool color picker — clean, drag-driven, suitable for design apps or theme editors.",
+ "components_breakdown": [
+  "ColorPicker — default exported component managing angle/radius state, drag handlers, canvas drawing, and color callbacks",
+  "hslToHex — utility converting HSL to hex"
+ ],
+ "key_features": [
+  "Canvas-rendered HSL wheel (angle → hue, radius → lightness)",
+  "Single, dual, or triple color output (numPoints 1/2/3)",
+  "Configurable spread factor (spreadFactor) and spread range (minSpread/maxSpread)",
+  "Configurable lightness range (minLight/maxLight)",
+  "Optional wheel visibility toggle (showColorWheel)",
+  "Pointer capture for smooth dragging outside the canvas",
+  "onColorChange callback returning hex string array",
+  "Configurable size, padding, and bullet radius"
+ ],
+ "interactions": [
+  "Pointer down on the main bullet starts dragging",
+  "Pointer move (while dragging) updates angle/radius",
+  "Pointer up/leave ends the drag",
+  "setPointerCapture keeps events flowing outside the element"
+ ],
+ "when_to_use": [
+  "Design tools where users pick a hue and lightness",
+  "Theme editors allowing palette generation from a base color",
+  "Art or illustration apps needing an HSL picker",
+  "Settings panels for branding/color customization"
+ ],
+ "when_not_to_use": [
+  "Forms needing simple hex entry",
+  "Mobile apps where canvas + pointer math is brittle",
+  "Accessibility-critical color selection (no keyboard support)"
+ ],
+ "accessibility_notes": "The picker is mouse/touch-only — there is no keyboard support, no role='slider', and no ARIA attributes for the value or position. The canvas itself has no semantic role. Not usable by screen reader or keyboard users without significant additional work.",
+ "customization_guide": "Tweak size, padding, bulletRadius, spreadFactor, minSpread/maxSpread, minLight/maxLight, numPoints, and showColorWheel via props. Subscribe to color changes via onColorChange to receive the hex array. To force a different saturation, modify the hslToHex call (currently hardcoded to 100).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 181,
+ "tags": [
+  "color-picker",
+  "canvas",
+  "hsl",
+  "design-tool",
+  "drag-and-drop",
+  "interactive",
+  "palette",
+  "ui-control",
+  "pointer-events"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

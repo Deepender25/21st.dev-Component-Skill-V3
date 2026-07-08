@@ -1,0 +1,106 @@
+{
+ "uid": "preetsuthar17/components/preetsuthar17/command-menu",
+ "name": "command-menu",
+ "slug": "command-menu",
+ "author": "preetsuthar17",
+ "source_path": "components/preetsuthar17/preetsuthar17__command-menu.tsx",
+ "url": "https://21st.dev/@hextaui/components/command-menu",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A full command-palette component (Cmd/Ctrl+K) built on Radix Dialog, with search input, keyboard-navigable list (arrows + Enter), grouped items with optional heading, per-item icon and shortcut display (with platform-aware modifier symbols ⌘/Ctrl/⇧/⌥), separator, empty state, and a useCommandMenuShortcut hook for global triggering. Includes a small Kbd hint in the corner.",
+ "design_language": "Linear/Raycast-inspired command palette: backdrop-blur dark overlay, fixed-position motion-animated card (scale + y-translate entrance), border-b separated search input with Search icon, accent-highlighted selected item, Kbd-rendered shortcuts with platform-aware symbols, ScrollArea-wrapped list with configurable type and hideDelay.",
+ "aesthetic": "Power-user command palette — fast, dense, keyboard-first.",
+ "components_breakdown": [
+  "CommandMenu — Radix Dialog root",
+  "CommandMenuTrigger / CommandMenuPortal / CommandMenuClose — Radix passthroughs",
+  "CommandMenuContent — animated card with provider, hidden title for a11y, close button, Kbd shortcut hint",
+  "CommandMenuInput — search field bound to context value",
+  "CommandMenuList — ScrollArea-wrapped list with arrow-key navigation",
+  "CommandMenuGroup — section with optional uppercase heading",
+  "CommandMenuItem — selectable row with icon, label, shortcut, click/enter handling",
+  "CommandMenuSeparator — thin bg-border divider",
+  "CommandMenuEmpty — centered empty-state text",
+  "CommandMenuTitle / CommandMenuDescription — Radix Dialog title/desc (visually hidden by default)",
+  "useCommandMenu — context hook with guard",
+  "useCommandMenuShortcut — exported hook binding Cmd/Ctrl+K to a callback"
+ ],
+ "key_features": [
+  "Cmd/Ctrl+K global shortcut hook",
+  "Arrow-up/down navigation with auto-scroll-into-view",
+  "Enter to select highlighted item",
+  "Mouse hover updates selection",
+  "Platform-aware modifier symbols (⌘ on Mac, Ctrl elsewhere)",
+  "Per-item icon + shortcut Kbd display",
+  "Groupable items with uppercase heading",
+  "ScrollArea with configurable type/hideDelay",
+  "Empty state and separator primitives",
+  "Visually-hidden Dialog title for screen-reader a11y",
+  "Backdrop blur overlay + motion entrance"
+ ],
+ "interactions": [
+  "Cmd/Ctrl+K (via hook) — opens menu",
+  "Type in search — value updates in context",
+  "Arrow up/down — moves selection, scrolls into view",
+  "Enter — selects active item, fires onSelect",
+  "Mouse hover — sets selected index",
+  "Click X — closes menu",
+  "Esc (Radix) — closes menu"
+ ],
+ "when_to_use": [
+  "App-wide command palettes (Linear, Raycast, Notion style)",
+  "Quick-action launchers in SaaS dashboards",
+  "Documentation sites with search-as-you-type",
+  "Settings panels with many actions"
+ ],
+ "when_not_to_use": [
+  "Simple dropdown menus — overkill",
+  "Mobile-first apps — keyboard navigation has no equivalent",
+  "Single-action contexts where a button suffices"
+ ],
+ "accessibility_notes": "Strong a11y foundation: VisuallyHidden Dialog title, sr-only 'Close' label, ScrollArea preserves focus, Kbd semantic elements. However, items use <div> with data-command-item rather than role='option' / listbox semantics, and arrow navigation is global document-level rather than scoped — could conflict with other palettes on the same page.",
+ "customization_guide": "Variants on items are not cva-driven but className-based — pass any classes to override. Modifier symbol detection (getModifierKey) is platform-based; pass explicit shortcut strings if you need fixed symbols. ScrollArea type/hideDelay are props on CommandMenuContent. The list uses document-level keydown listeners, so only one menu should be open at a time.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-dialog",
+   "@radix-ui/react-visually-hidden",
+   "class-variance-authority",
+   "lucide-react",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 498,
+ "tags": [
+  "command-palette",
+  "cmdk",
+  "shadcn",
+  "radix",
+  "motion",
+  "keyboard",
+  "search",
+  "accessibility",
+  "saas",
+  "power-user",
+  "dialog"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

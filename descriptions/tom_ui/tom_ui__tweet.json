@@ -1,0 +1,99 @@
+{
+ "uid": "tom_ui/components/tom_ui/tweet",
+ "name": "tweet",
+ "slug": "tweet",
+ "author": "tom_ui",
+ "source_path": "components/tom_ui/tom_ui__tweet.tsx",
+ "url": "https://21st.dev/@tom_ui/components/tweet",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-09T23:00:00",
+ "original_prompt": null,
+ "what_it_does": "Renders a Twitter/X-style tweet card with avatar, name, verified badge, body text (with entities like URLs, hashtags, mentions linked), photos grid or autoplaying muted video, timestamp, like count, and copy-link button. The component ships with a hardcoded sample tweet and uses `react-tweet`'s `enrichTweet` to normalize entities for rendering. Subcomponents for skeleton, not-found, header, body, media, and footer are exported internally for composition.",
+ "design_language": "Faithful Twitter web aesthetic — rounded card with subtle shadow, 38px circular avatar, blue verified checkmark, blue accent links, muted-foreground metadata. Layout uses `max-w-[590px]` matching real Twitter cards, with a 2-column photo grid and `row-span-2` for the first photo in a 3-photo set.",
+ "aesthetic": "social-media embed, twitter clone, content card",
+ "components_breakdown": [
+  "Tweet — top-level component accepting an `id` and rendering enriched sample data",
+  "TweetContent — card shell wrapping header/body/media/footer",
+  "TweetHeader — avatar, name, verified badge, and external X link",
+  "TweetBody — renders enriched entities (text/urls/hashtags/mentions) with links",
+  "TweetMedia — autoplaying video or 1/2/3+ photo grid",
+  "TweetFooter — timestamp, like count link, and copy-link button",
+  "TweetSkeleton — animated placeholder for loading state",
+  "TweetNotFound — empty state card",
+  "VerifiedBadge — inline SVG checkmark",
+  "formatNumber / formatDate — number abbreviation and 12-hour date formatting"
+ ],
+ "key_features": [
+  "Faithful Twitter/X visual clone with shadows and rounded corners",
+  "Entity-aware body rendering (URLs, hashtags, mentions, symbols)",
+  "1/2/3+ photo grid layouts with row-span for 3-photo edge case",
+  "Autoplaying muted looping video with poster image",
+  "Copy-link button with checkmark confirmation and 1.5s reset",
+  "Skeleton and not-found subcomponents for loading/error states",
+  "Verified badge supporting both legacy and blue verification"
+ ],
+ "interactions": [
+  "Click copy-link: writes tweet URL to clipboard and shows check icon for 1.5s",
+  "Click like count: opens X intent URL in new tab",
+  "Click X icon / entity links: opens external links in new tab"
+ ],
+ "when_to_use": [
+  "Testimonials sections on marketing sites",
+  "Social proof embeds in product landing pages",
+  "Blog post pull-quotes referencing tweets",
+  "Dashboard widgets showing recent mentions"
+ ],
+ "when_not_to_use": [
+  "Production sites where you need real tweet data (sample is hardcoded)",
+  "Pages without `react-tweet` and `@icons-pack/react-simple-icons` dependencies",
+  "Apps targeting strict no-third-party-content policies"
+ ],
+ "accessibility_notes": "Avatar has descriptive alt text, links use `rel=\"noopener noreferrer\"`, and the verified badge has `role=\"img\"` with aria-label. The copy-link button lacks an explicit `aria-live` for the copied state announcement.",
+ "customization_guide": "Toggle footer elements via `showDate`, `showLikeButton`, `showCopyLink` props. Replace the hardcoded sample tweet object with real `react-tweet` fetched data for production use. Colors and spacing are Tailwind-driven and can be themed via CSS variables.",
+ "dependencies": {
+  "runtime": [
+   "react-tweet",
+   "lucide-react",
+   "@icons-pack/react-simple-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 391,
+ "tags": [
+  "tweet",
+  "social",
+  "twitter",
+  "embed",
+  "card",
+  "testimonial",
+  "media",
+  "video",
+  "photo-grid",
+  "lucide-react",
+  "react-tweet",
+  "marketing",
+  "content-card",
+  "social-proof"
+ ],
+ "similar_components": [
+  "tom_ui/copy-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,151 @@
+{
+ "uid": "lovesickfromthe6ix/components/lovesickfromthe6ix/ethereal",
+ "name": "ethereal",
+ "slug": "ethereal",
+ "author": "lovesickfromthe6ix",
+ "source_path": "components/lovesickfromthe6ix/lovesickfromthe6ix__ethereal.tsx",
+ "url": "https://21st.dev/@Scottclayton3d/components/ethereal",
+ "preview_url": "https://cdn.21st.dev/lovesickfromthe6ix/ethereal/default/preview.1756677747262.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 95,
+ "likes": 0,
+ "bookmarks": 380,
+ "created_at": "2025-08-31T14:04:22.929444",
+ "original_prompt": null,
+ "what_it_does": "A scroll-driven Three.js hero with a custom PBR ShaderMaterial on an icosahedron that does simplex-noise domain warping, ridge displacement, scroll-velocity twist, GGX microfacet specular, fresnel rim, fake environment reflection, and cosine-palette color crossfade across sections. A cinematic post-processing chain (RenderPass → UnrealBloom → custom ACES/vignette/grain/CA/letterbox ShaderPass) finishes the look, and GSAP ScrollTrigger drives section palette morphs.",
+ "design_language": "Cinematic organic-metal sculpture: displaced icosahedron with animated cosine palette, three moving cinematic lights, GGX specular, fresnel rim, and ACES-filmic post with chromatic aberration, grain, vignette, and letterbox bars. Indigo/violet/pink/mint brand palette crossfades per section.",
+ "aesthetic": "Cinematic scroll-driven 3D sculpture hero with filmic post-processing.",
+ "components_breakdown": [
+  "ScrollHero: default export that initializes Three.js scene, mesh, composer, scroll logic, and section palette crossfades",
+  "vertexShader: simplex-noise domain warping + ridge displacement + scroll-velocity twist",
+  "fragmentShader: GGX/Schlick/Smith microfacet BRDF with three cinematic lights, fresnel rim, env reflection, holographic shimmer",
+  "cinematicPostShader: ACES filmic + temp/tint + saturation/contrast + vignette + chromatic aberration + grain + letterbox",
+  "paletteGLSL: cosine-palette helper (IQ's technique)"
+ ],
+ "key_features": [
+  "Custom ShaderMaterial with 5-octave simplex FBM and ridge displacement",
+  "GGX microfacet BRDF with Schlick fresnel and Smith geometry shadowing",
+  "Three moving cinematic lights (sin/cos orbits) with brand color mixing",
+  "Fake environment reflection via sky/ground gradient",
+  "Cosine-palette crossfade between sections (palette A vs B)",
+  "ScrollTrigger-driven mesh rotation (no time-based auto-rotation)",
+  "Scroll velocity introduces twist deformation on vertices",
+  "Post chain: UnrealBloom + custom ACES/vignette/grain/CA/letterbox",
+  "Progress bar, nav with active-section highlight, loading overlay"
+ ],
+ "interactions": [
+  "Scroll to rotate the mesh (x: 3π, y: 4.5π across full scroll) and crossfade palettes",
+  "Scroll velocity triggers vertex twist deformation",
+  "Mouse moves smoothed into shader for glow/iris effect (no rotation)",
+  "Section enter triggers GSAP palette morph on uSectionIndex uniform",
+  "Idle (no scroll velocity) gently bobs the mesh in Y"
+ ],
+ "when_to_use": [
+  "Premium studio or agency sites needing a cinematic statement",
+  "Product launches with chaptered scroll storytelling",
+  "3D design portfolios showcasing PBR shader authoring",
+  "Award-submission style immersive landing pages"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained mobile (heavy shader + post chain)",
+  "Accessibility-critical pages (motion-heavy, no reduced-motion guard)",
+  "Quick-loading marketing pages where 5-second init is unacceptable"
+ ],
+ "accessibility_notes": "Nav uses semantic anchors with active class. Loading overlay disappears on init. No reduced-motion handling; the continuous scroll-driven rotation may cause discomfort. Section content uses h1/h2/p landmarks.",
+ "customization_guide": "Pass your own sections array (id, headline, subheadline, body), colorPalette (primary/secondary/tertiary/accent/dark), logo, and menuItems. Tune shader uniforms (metallic/rough ranges) in fragmentShader. Post-processing intensities (uTemperature, uVignette, uGrain, uAberration, uLetterbox) are in cinematicPostShader uniforms.",
+ "dependencies": {
+  "runtime": [
+   "three",
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 743,
+ "tags": [
+  "hero",
+  "three-js",
+  "shader",
+  "pbr",
+  "ggx",
+  "cinematic",
+  "scroll-animation",
+  "bloom",
+  "aces",
+  "chromatic-aberration",
+  "film-grain",
+  "marketing"
+ ],
+ "similar_components": [
+  "lovesickfromthe6ix/horizon-hero-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#06ffa5",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#6366f1",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#8b5cf6",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ec4899",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(0.00,0.35,0.55)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.01,0.01,0.012)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.04,0.06,0.10)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.12,0.16,0.25)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.25,0.10,0.60)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#06ffa5, #6366f1, #8b5cf6, #ec4899). Find/replace in source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 9
+ }
+}

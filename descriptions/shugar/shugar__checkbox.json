@@ -1,0 +1,85 @@
+{
+ "uid": "shugar/components/shugar/checkbox",
+ "name": "Checkbox",
+ "slug": "checkbox",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__checkbox.tsx",
+ "url": "https://21st.dev/@shugar/components/checkbox",
+ "preview_url": "https://cdn.21st.dev/user_2uAqrF8oLIpxBVD9ZqYRYLfhKZ1/checkbox/default/preview.1.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 47,
+ "likes": 0,
+ "bookmarks": 58,
+ "created_at": "2025-03-14T16:32:25.147569",
+ "original_prompt": "A control that toggles between two options, checked or unchecked.",
+ "what_it_does": "Renders a 16x16 custom checkbox with a visually-hidden native <input type=\"checkbox\"> for accessibility, a styled visual box that shows a checkmark or indeterminate dash, and an optional label. Supports checked, indeterminate, and disabled states with carefully computed color classes for each combination.",
+ "design_language": "Geist/Vercel checkbox — 16x16 rounded box with hairline border that turns solid gray-1000 (near-black) when checked. Indeterminate shows a horizontal dash; checked shows a checkmark. Disabled uses gray-100 background with gray-500 border. The whole row uses group-hover so the box bg shifts on hover.",
+ "aesthetic": "Calm SaaS checkbox with label.",
+ "components_breakdown": [
+  "Checkbox — single export; renders a flex row with visually-hidden input, styled visual span (with SVG inside), and label",
+  "getInputClasses — helper that builds the visual box className for each state combination",
+  "Inline SVG — renders either a check path or an indeterminate line based on the indeterminate prop"
+ ],
+ "key_features": [
+  "Three states: unchecked, checked, indeterminate (dash)",
+  "Disabled state with muted gray styling",
+  "Visually-hidden native <input type=\"checkbox\"> for accessibility (1px, overflow-hidden)",
+  "Group-hover effect — hovering the label changes the box's background",
+  "Optional children rendered as a label to the right",
+  "13px font-sans text consistent with Geist design system"
+ ],
+ "interactions": [
+  "Click the row toggles checked (unless indeterminate — onChange is suppressed)",
+  "Hover the row shifts the box's background (group-hover)",
+  "Indeterminate checkbox ignores clicks — caller must reset it",
+  "Native input handles keyboard Space/Enter"
+ ],
+ "when_to_use": [
+  "Form fields with a single yes/no choice plus optional label",
+  "List rows with select/deselect-all in indeterminate state",
+  "Settings toggles that benefit from explicit checked/unchecked visual"
+ ],
+ "when_not_to_use": [
+  "Binary on/off settings — a Switch is a better UX pattern",
+  "Multi-select lists where Space-bar selection should toggle (indeterminate behavior blocks onChange)",
+  "When the label needs to wrap or include rich content — this renders plain children"
+ ],
+ "accessibility_notes": "The visually-hidden native input keeps keyboard and screen-reader behavior intact; the visible styled box is decorative. However, clicking the indeterminate checkbox does nothing (no toggle, no onChange) which may confuse keyboard users.",
+ "customization_guide": "State colors live in the getInputClasses helper — swap gray-1000/gray-700/gray-500 tokens to retheme. The check/dash SVG paths are inline; replacing the icon means editing the JSX. To enable indeterminate toggling, change the onClick guard.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 83,
+ "tags": [
+  "checkbox",
+  "form-control",
+  "indeterminate",
+  "geist",
+  "vercel-style",
+  "tailwind",
+  "accessibility",
+  "group-hover",
+  "input",
+  "toggle"
+ ],
+ "similar_components": [
+  "shugar/select-1",
+  "shugar/button",
+  "shugar/textarea"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,93 @@
+{
+ "uid": "aceternity/aceternity/resizable-navbar",
+ "name": "resizable-navbar",
+ "slug": "resizable-navbar",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__resizable-navbar.tsx",
+ "url": "https://21st.dev/@aceternity/components/resizable-navbar",
+ "preview_url": "https://cdn.21st.dev/larsen66/resizable-navbar/default/preview.1750553635255.png",
+ "video_url": "",
+ "license": "",
+ "registry": "ui",
+ "downloads": 389,
+ "likes": 0,
+ "bookmarks": 124,
+ "created_at": "2025-06-22T00:53:59.537411",
+ "original_prompt": "Here is Resizable Navbar component",
+ "what_it_does": "A composable navbar system (Navbar, NavBody, NavItems, MobileNav, MobileNavHeader, MobileNavMenu, MobileNavToggle, NavbarLogo, NavbarButton) that shrinks from full-width to 40% pill on desktop (90% on mobile) when the user scrolls past 100px, with backdrop-blur and layered box-shadow appearing. NavItems use shared-layout (layoutId='hovered') for hover highlighting.",
+ "design_language": "Scroll-aware resizable navbar in the Aceternity dark glass style — starts full-width transparent, shrinks to a centered pill (40% desktop, 90% mobile) with bg-white/80 dark:bg-neutral-950/80 backdrop-blur(10px) and a 6-layer box-shadow once scrolled. NavItems use motion layoutId='hovered' for a smooth sliding highlight pill.",
+ "aesthetic": "Scroll-aware pill navbar, modern SaaS.",
+ "components_breakdown": [
+  "Navbar — top-level sticky container, useScroll + useMotionValueEvent to set visible > 100px",
+  "NavBody — desktop pill (hidden lg:flex), animates width/y/backdropFilter/boxShadow",
+  "NavItems — link list with layoutId='hovered' sliding highlight pill",
+  "MobileNav — mobile container (lg:hidden), animates width/padding/borderRadius",
+  "MobileNavHeader / MobileNavMenu / MobileNavToggle — composable mobile drawer pieces",
+  "NavbarLogo — pre-built logo + 'Startup' label",
+  "NavbarButton — 4-variant button (primary/secondary/dark/gradient)"
+ ],
+ "key_features": [
+  "Scroll-aware: visible state toggles when scrollY > 100px",
+  "Desktop shrinks 100% → 40% width, mobile 100% → 90% width",
+  "Backdrop blur (10px) + 6-layer box-shadow on scroll",
+  "NavItems shared-layout hover pill (layoutId='hovered') with bg-gray-100 dark:neutral-800",
+  "Composable mobile drawer (MobileNavMenu with AnimatePresence)",
+  "NavbarButton 4 variants: primary, secondary, dark, gradient (blue-500 → blue-700)",
+  "Spring transitions (stiffness 200, damping 50)"
+ ],
+ "interactions": [
+  "Scroll past 100px triggers pill shrink + backdrop blur + shadow",
+  "Hover on NavItems slides the shared-layout highlight pill",
+  "Click MobileNavToggle (IconMenu2 / IconX) opens/closes the mobile drawer",
+  "NavbarButton hover translates -0.5"
+ ],
+ "when_to_use": [
+  "SaaS marketing site headers needing a scroll-aware pill navbar",
+  "Sites wanting a desktop pill + mobile drawer pattern",
+  "Apps where the navbar should shrink on scroll to give content room"
+ ],
+ "when_not_to_use": [
+  "Apps needing a fixed-width navbar (the resize is core to the effect)",
+  "Pages with no scroll (the visible state never toggles)",
+  "Sites requiring the navbar at the very top (this is sticky top-20)"
+ ],
+ "accessibility_notes": "NavItems are <a> elements with proper href. NavbarButton supports `as` prop for polymorphic rendering. MobileNavToggle uses onClick but no aria-expanded/aria-controls. MobileNavMenu has no focus trap. Add aria-expanded and focus management for full a11y.",
+ "customization_guide": "Compose Navbar > [NavBody > [NavbarLogo, NavItems, NavbarButton] + MobileNav > [MobileNavHeader > [NavbarLogo, MobileNavToggle], MobileNavMenu > [NavItems, NavbarButton]]]. Adjust the 100px scroll threshold in useMotionValueEvent. Tune the spring (stiffness 200, damping 50). Swap NavbarLogo image URL. NavbarButton variants are extensible.",
+ "dependencies": {
+  "runtime": [
+   "@tabler/icons-react",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 288,
+ "tags": [
+  "navbar",
+  "scroll-aware",
+  "pill",
+  "shared-layout",
+  "responsive",
+  "motion",
+  "tabler-icons",
+  "saas",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/navbar-menu",
+  "aceternity/floating-navbar",
+  "aceternity/sidebar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

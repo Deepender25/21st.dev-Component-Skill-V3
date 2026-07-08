@@ -1,0 +1,87 @@
+{
+ "uid": "youcefbnm/components/youcefbnm/text-stagger-hover",
+ "name": "text-stagger-hover",
+ "slug": "text-stagger-hover",
+ "author": "youcefbnm",
+ "source_path": "components/youcefbnm/youcefbnm__text-stagger-hover.tsx",
+ "url": "https://21st.dev/@YoucefBnm/components/text-stagger-hover",
+ "preview_url": "https://cdn.21st.dev/user_2sdAd21yCZlZRkVtZyf4K8ogkBh/text-stagger-hover/default/preview.1750815012964.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 54,
+ "likes": 0,
+ "bookmarks": 165,
+ "created_at": "2025-06-09T17:04:57.160876",
+ "original_prompt": "- Splitted text with orchestrated delay animations",
+ "what_it_does": "Renders a hover-driven text swap where two layers of per-character motion.span stacks animate in opposite directions: TextStaggerHoverActive (visible at rest) hides on hover, TextStaggerHoverHidden (hidden at rest) reveals on hover. Both layers split their text into characters and apply per-character stagger delays via setStaggerDirection (start/middle/end), with six animation variants (left/right/top/bottom/z/blur). TextStaggerHover wraps both layers and owns isMouseIn state via context.",
+ "design_language": "Kinetic typography utility with per-character stagger and six directional variants. The aesthetic is closest to award-winning agency menu / link hovers — text dissolves and re-assembles character by character.",
+ "aesthetic": "kinetic hover typography",
+ "components_breakdown": [
+  "TextStaggerHover — context provider owning isMouseIn state, renders a polymorphic 'as' element",
+  "TextStaggerHoverActive — visible-at-rest character stack that hides on hover",
+  "TextStaggerHoverHidden — hidden-at-rest character stack that reveals on hover",
+  "splitText — utility that splits a string into words and characters with counts",
+  "setStaggerDirection — utility that computes per-character delay for start/middle/end direction",
+  "useAnimationVariants — hook that returns motion variants for left/right/top/bottom/z/blur"
+ ],
+ "key_features": [
+  "Six animation variants (left, right, top, bottom, z-scale, blur)",
+  "Three stagger directions (start, middle, end) via setStaggerDirection",
+  "Two-layer character stack — active hides on hover, hidden reveals on hover",
+  "Configurable staggerValue (default 0.02s per character)",
+  "Polymorphic 'as' prop on the wrapper (default <span>)",
+  "Per-character delay, ease [0.25, 0.46, 0.45, 0.94] and 0.3s duration"
+ ],
+ "interactions": [
+  "Hover the wrapper to hide the active text and reveal the hidden text character-by-character",
+  "Mouse leave reverses the swap"
+ ],
+ "when_to_use": [
+  "Menu / nav links with a kinetic hover affordance",
+  "Headlines that want a per-character reveal on hover",
+  "Portfolio links with secondary text revealed on hover",
+  "Anywhere a premium kinetic typography hover fits"
+ ],
+ "when_not_to_use": [
+  "Touch-only / mobile contexts — hover is the only trigger",
+  "Long-form text — the per-character split is meant for short labels",
+  "Sections needing keyboard-accessible hover (no :focus-within handler)"
+ ],
+ "accessibility_notes": "Both text layers are in the DOM as real characters, so screen readers may announce duplicate text. Adding aria-hidden to one layer would help. Hover is the only trigger, which excludes keyboard and touch users.",
+ "customization_guide": "Compose TextStaggerHover with TextStaggerHoverActive and TextStaggerHoverHidden children. Pass animation, staggerDirection and transition props to each layer. Pass as='span'|'a'|'button'|... to the wrapper for semantic flexibility.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 219,
+ "tags": [
+  "text-effect",
+  "stagger",
+  "hover-animation",
+  "kinetic-typography",
+  "framer-motion",
+  "ui",
+  "interactive",
+  "menu",
+  "per-character",
+  "premium"
+ ],
+ "similar_components": [
+  "youcefbnm/animated-slideshow"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

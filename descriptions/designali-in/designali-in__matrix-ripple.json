@@ -1,0 +1,77 @@
+{
+ "uid": "designali-in/components/designali-in/matrix-ripple",
+ "name": "matrix-ripple",
+ "slug": "matrix-ripple",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__matrix-ripple.tsx",
+ "url": "https://21st.dev/@aliimam/components/matrix-ripple",
+ "preview_url": "https://cdn.21st.dev/designali-in/matrix-ripple/default/preview.1761036083191.png",
+ "video_url": "https://cdn.21st.dev/designali-in/matrix-ripple/default/video.1761036083191.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 11,
+ "likes": 0,
+ "bookmarks": 100,
+ "created_at": "2025-10-21T08:36:47.793961",
+ "original_prompt": "Matrix Ripple with props",
+ "what_it_does": "Renders a fixed full-screen ASCII ripple by measuring the pixel weight of every printable ASCII character (32–126), sorting them from lightest to darkest, and writing a new width×height grid of characters into a <pre> on every animation frame. The character chosen per cell is driven by a sine wave over the radial distance from the grid center, producing concentric ripple rings. Hovering swaps the text color from textColor (red) to hoverColor (blue).",
+ "design_language": "Pure ASCII-art ripple with monospace font and a glowing single-color text fill. Mathematically driven by sine-of-distance-from-center, producing classic concentric pond ripples rendered as printable ASCII density.",
+ "aesthetic": "Retro terminal / ASCII art ripple.",
+ "components_breakdown": [
+  "MatrixRipple: stateful component owning the preRef and the rAF draw loop",
+  "Offscreen canvas measurement: temporary span + canvas to compute per-character pixel weights for sorting",
+  "draw loop: per-frame builds a width×height string grid using sin(...) over radial distance and writes it to the <pre>"
+ ],
+ "key_features": [
+  "ASCII character density sorting via offscreen canvas pixel-weight measurement",
+  "Concentric ripple produced by sine-of-radial-distance math",
+  "Hover swaps text color with a 0.2s transition",
+  "Configurable grid size, font size/family, text color, hover color, and viewing-angle math constants",
+  "Full-screen fixed overlay with centered pre block"
+ ],
+ "interactions": [
+  "Hover the overlay to switch the ripple color",
+  "Auto-loops continuously via requestAnimationFrame"
+ ],
+ "when_to_use": [
+  "Hero sections for developer or terminal-themed brands",
+  "Retro or cyberpunk landing pages",
+  "Demo screens for ASCII-art effects"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages (per-frame string building and DOM textContent writes)",
+  "Sections where the fixed overlay would block underlying content"
+ ],
+ "accessibility_notes": "The pre is purely decorative and has no role or label; the ASCII pattern is not meaningful text. Mark the container aria-hidden and gate the animation under prefers-reduced-motion.",
+ "customization_guide": "Tune width, height, fontSize, fontFamily, textColor, hoverColor, and the three viewing-angle math constants via props. The character set is fixed to ASCII 32–126; extending it requires editing the chars array.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 137,
+ "tags": [
+  "ascii-art",
+  "background-effect",
+  "ripple",
+  "matrix",
+  "terminal",
+  "retro",
+  "animation",
+  "interactive",
+  "hover-animation",
+  "hero"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

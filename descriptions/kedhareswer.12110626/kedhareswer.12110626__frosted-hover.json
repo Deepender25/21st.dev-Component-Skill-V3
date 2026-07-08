@@ -1,0 +1,76 @@
+{
+ "uid": "kedhareswer.12110626/components/kedhareswer.12110626/frosted-hover",
+ "name": "frosted-hover",
+ "slug": "frosted-hover",
+ "author": "kedhareswer.12110626",
+ "source_path": "components/kedhareswer.12110626/kedhareswer.12110626__frosted-hover.tsx",
+ "url": "https://21st.dev/@kedhar/components/frosted-hover",
+ "preview_url": "https://cdn.21st.dev/kedhareswer.12110626/frosted-hover/default/preview.1758738683772.png",
+ "video_url": "https://cdn.21st.dev/kedhareswer.12110626/frosted-hover/default/video.1758738683772.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 90,
+ "likes": 0,
+ "bookmarks": 35,
+ "created_at": "2025-09-24T18:18:54.948052",
+ "original_prompt": "A frosted glass hover effect over a background image using an SVG frost filter with quantization, gaussian blur, and turbulence-driven displacement. The image is overlaid with a grid of invisible hover cells that locally apply the frost effect on hover.",
+ "what_it_does": "Renders a background image inside a nav, overlaid by an invisible grid of 30×30 (900) <i> cells. A complex inline SVG filter ('❄️') — combining discrete component-transfer quantization, feGaussianBlur, feTurbulence, and feDisplacementMap — produces a frosted-glass distortion. The hover cells (assumed styled externally) locally activate that frost filter on hover, revealing an icy patch over the underlying photo.",
+ "design_language": "Photo-overlaid winter frost effect driven entirely by SVG filter primitives — discrete color quantization chained with turbulence displacement. The JSX itself is mostly an enormous inline <defs> with tableValues lookup tables; the visible surface is just an image plus a 900-cell overlay grid.",
+ "aesthetic": "Frozen-window photo effect — image becomes locally frosted-over on hover.",
+ "components_breakdown": [
+  "FrostedHoverNav (default export) — renders a nav with a background image and a 900-cell invisible hover grid, plus a hidden SVG with the frost filter, gray-pack/unpack quantization filters"
+ ],
+ "key_features": [
+  "30×30 invisible hover-cell grid (900 cells) over an image",
+  "Inline SVG filter with feComponentTransfer (64-step and 4-step quantization), feGaussianBlur, feTurbulence, feDisplacementMap, feColorMatrix luminance-to-alpha, feMerge",
+  "Filter is named '❄️' (emoji id) and applied to the hover cells via CSS",
+  "Hard-coded image source from Pexels"
+ ],
+ "interactions": [
+  "Hover over any of the 900 grid cells — locally frosts the underlying image (filter behaviour wired through external CSS)"
+ ],
+ "when_to_use": [
+  "Winter / festive landing heroes",
+  "Photography portfolios where ambient temperature matters",
+  "Art-directed showpieces that lean on SVG filter craft"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive mobile (SVG turbulence + 900 hoverable cells is expensive)",
+  "Content-driven sites where the photo needs to stay readable"
+ ],
+ "accessibility_notes": "The hover-area grid is marked aria-hidden='true' which is appropriate since it's purely decorative. The underlying image has alt='cold image'. Keyboard users cannot trigger the frost effect.",
+ "customization_guide": "Swap IMAGE_SRC (currently a Pexels photo) to change the underlying picture. Grid resolution is controlled by HOVER_AREAS (30×30=900); raise for finer frost patches, lower for performance. The frost look lives entirely in the inline SVG filter — tweaking stdDeviation, baseFrequency, scale, and the tableValues will change the frost intensity and color quantization.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 224,
+ "tags": [
+  "frost",
+  "hover-effect",
+  "svg-filter",
+  "turbulence",
+  "displacement-map",
+  "winter",
+  "image-overlay",
+  "experimental",
+  "visual-effect",
+  "portfolio"
+ ],
+ "similar_components": [
+  "kedhareswer.12110626/glass-cards",
+  "kedhareswer.12110626/glass-clock"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

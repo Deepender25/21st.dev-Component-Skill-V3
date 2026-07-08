@@ -1,0 +1,95 @@
+{
+ "uid": "sshahaider/components/sshahaider/contact-page",
+ "name": "contact-page",
+ "slug": "contact-page",
+ "author": "sshahaider",
+ "source_path": "components/sshahaider/sshahaider__contact-page.tsx",
+ "url": "https://21st.dev/@sshahaider/components/contact-page",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-01T00:00:00",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-page contact section with a centered header, a 3-column grid of Email / Office / Phone contact boxes, and a 'Find us online' social links cluster. Phone numbers and emails have one-click copy buttons that write to the clipboard via navigator.clipboard and show a check icon for 1.5 seconds. The background uses layered radial gradients and a dotted radial-mask pattern for a modern editorial feel.",
+ "design_language": "Editorial, monospace-accented contact layout: bold display headings, font-mono contact details with tracking-wide letterspacing, and bordered boxes that bleed into each other via md:border-r and border-b utilities. The decorative background combines three radial-gradient panels (rotated -45deg) with a dotted color-mix grid masked into a radial ellipse. Social links are pill-shaped muted chips that lift to accent on hover.",
+ "aesthetic": "Sophisticated modern editorial — monospace data, generous borders, subtle radial backgrounds, and tasteful dot-grid accents.",
+ "components_breakdown": [
+  "ContactPage — top-level full-screen layout with max-w-6xl centered column and lg:border-x frame",
+  "Decorative background layer — three radial-gradient divs (rotated -45deg) absolutely positioned behind content",
+  "Header — 'Contact Us' h1 + muted-foreground subtitle",
+  "BorderSeparator — absolute inset-x-0 horizontal divider",
+  "Box (ContactBox) — three-column contact card with icon header, content area, and description footer",
+  "CopyButton — ghost icon button using navigator.clipboard with animated Check / Copy swap and 1.5s confirmation",
+  "Social links cluster — radial dot-grid background with pill-shaped GitHub / Twitter / LinkedIn / Instagram anchors"
+ ],
+ "key_features": [
+  "Three contact channels (email, office, phone) with shared Box layout",
+  "One-click copy-to-clipboard with 1.5s confirmation state and animated Check / Copy icon swap",
+  "Layered radial-gradient background panels for depth",
+  "Dotted radial-mask grid behind the social section",
+  "Hardcoded APP_EMAIL, APP_PHONE, APP_PHONE_2 constants at top of file",
+  "Responsive: stacks to single column under md",
+  "Lucide icons (Mail, MapPin, Phone, Github, Twitter, Linkedin, Instagram, Check, Copy)",
+  "All contact values are clickable (mailto: and tel: hrefs)"
+ ],
+ "interactions": [
+  "Click phone or email to launch mailto: / tel: handler",
+  "Click CopyButton to copy the value to clipboard and see a Check icon for 1.5s",
+  "Hover social links for bg-accent transition",
+  "Social links open in a new tab with rel=noopener noreferrer"
+ ],
+ "when_to_use": [
+  "Marketing or product contact pages",
+  "Sites needing copyable contact details with a single click",
+  "Layouts that want an editorial, monospace-accented aesthetic"
+ ],
+ "when_not_to_use": [
+  "Apps without a Button shadcn primitive (depends on @/components/ui/button)",
+  "Forms-first contact pages (this component has no form)",
+  "SSR-only deployments — CopyButton uses navigator.clipboard which requires a client context"
+ ],
+ "accessibility_notes": "Copy buttons expose an aria-label that toggles between 'Copy to clipboard' and 'Copied'; social links use target=_blank with rel=noopener noreferrer; decorative background layers are marked aria-hidden. Note the component lacks a 'use client' directive despite using React state.",
+ "customization_guide": "Replace the APP_EMAIL / APP_PHONE / APP_PHONE_2 constants and the socialLinks array with your own; adjust border behavior via the Box className prop (the Phone box example sets border-b-0 md:border-r-0); tweak the radial-gradient background by editing the inline arbitrary Tailwind values.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 244,
+ "tags": [
+  "contact-page",
+  "contact",
+  "marketing",
+  "copy-to-clipboard",
+  "social-links",
+  "monospace",
+  "editorial",
+  "shadcn-ui",
+  "lucide",
+  "landing-section"
+ ],
+ "similar_components": [
+  "contact-page",
+  "contact-section",
+  "contact-card",
+  "contact-form",
+  "footer-with-contact"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

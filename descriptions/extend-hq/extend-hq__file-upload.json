@@ -1,0 +1,97 @@
+{
+ "uid": "extend-hq/components/extend-hq/file-upload",
+ "name": "file-upload",
+ "slug": "file-upload",
+ "author": "extend-hq",
+ "source_path": "components/extend-hq/extend-hq__file-upload.tsx",
+ "url": "https://21st.dev/@extend-hq/components/file-upload",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a drag-and-drop file upload dropzone with a BorderBeam accent when dragging, an animated UploadIconCluster that spreads/focuses icons based on drag state, optional file-type filtering via accept, and an optional post-upload file list showing thumbnails, names, types and sizes. Accepts multiple files by default and supports PDF/DOC/DOCX/XLSX/CSV/PNG/JPG via default accept. Calls onFilesAccepted and onFilesChange callbacks and manages object URL lifecycle.",
+ "design_language": "Polished shadcn-style upload card — rounded-2xl dashed border, large icon cluster (image/spreadsheet/upload icons) that animates apart when dragging, optional BorderBeam ocean-themed ring when active, theme tokens for hover/drag states, and a clean file list below with FileThumbnail previews. Uses Hugeicons for accepted file types and motion-reduce guards throughout.",
+ "aesthetic": "modern file upload dropzone with animated icon cluster and border beam",
+ "components_breakdown": [
+  "FileUpload — exported dropzone component with full prop surface",
+  "FileUploadProps — exported type with accept, multiple, labels, callbacks, showBorderBeam, showFileList",
+  "FileUploadItem — exported type for uploaded file shape",
+  "AcceptedFileType — exported type for icon/label/accept triple",
+  "UploadIconCluster — internal animated icon cluster",
+  "Card, FileThumbnail, FileThumbnailLoadingOverlay — internal copies of shadcn-style primitives",
+  "Helper functions — formatBytes, matchesAccept, toUploadItems"
+ ],
+ "key_features": [
+  "Drag-and-drop with dragDepthRef counter to handle nested drag events",
+  "Click-to-browse via hidden file input",
+  "BorderBeam ocean-themed ring (border-beam package) when dragging",
+  "Animated UploadIconCluster that spreads and scales icons on drag",
+  "File-type filtering via accept string (extension, mime, or wildcard)",
+  "Multiple or single file mode",
+  "File list with FileThumbnail previews (image previews show object URL)",
+  "Object URL lifecycle management with cleanup on unmount",
+  "Rejection message for unsupported file types",
+  "Keyboard accessible (role=button, tabIndex=0, Enter/Space handlers)",
+  "motion-reduce guards on all transitions"
+ ],
+ "interactions": [
+  "Click dropzone or press Enter/Space to open file dialog",
+  "Drag files over to activate border beam and spread icons",
+  "Drop files to commit (filtered by accept, sliced to 1 if not multiple)",
+  "Hover dropzone to highlight border",
+  "Files appear in list below with thumbnail, name, type and size"
+ ],
+ "when_to_use": [
+  "Upload forms needing polished drag-and-drop with file previews",
+  "Document upload UIs accepting PDF/Office/image types",
+  "Apps using border-beam and shadcn-style design tokens"
+ ],
+ "when_not_to_use": [
+  "Apps not wanting the border-beam dependency",
+  "Simple file inputs where animation is overkill",
+  "Uploads requiring progress bars or chunked upload (this is a dropzone only)"
+ ],
+ "accessibility_notes": "Dropzone has role='button', tabIndex=0 and Enter/Space key handlers. Hidden file input is properly labeled via accept. Object URLs are cleaned up. Rejection message is shown in destructive color but lacks aria-live announcement.",
+ "customization_guide": "Pass accept, multiple, title, description, browseLabel, draggingLabel, acceptedFileTypes (icon/label/accept triples), showBorderBeam, showFileList. Handle onFilesAccepted (File[]) and onFilesChange (FileUploadItem[]). Override styling via className. The BorderBeam props (colorVariant, duration, brightness) are tunable.",
+ "dependencies": {
+  "runtime": [
+   "border-beam",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 529,
+ "tags": [
+  "file-upload",
+  "dropzone",
+  "drag-and-drop",
+  "border-beam",
+  "shadcn",
+  "hugeicons",
+  "tailwind",
+  "use-client",
+  "animation",
+  "file-list",
+  "form",
+  "motion-reduce"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

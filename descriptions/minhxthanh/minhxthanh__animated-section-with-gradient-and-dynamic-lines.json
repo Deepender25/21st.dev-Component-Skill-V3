@@ -1,0 +1,86 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/animated-section-with-gradient-and-dynamic-lines",
+ "name": "animated-section-with-gradient-and-dynamic-lines",
+ "slug": "animated-section-with-gradient-and-dynamic-lines",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__animated-section-with-gradient-and-dynamic-lines.tsx",
+ "url": "https://21st.dev/@thanh/components/animated-section-with-gradient-and-dynamic-lines",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/animated-section-with-gradient-and-dynamic-lines/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/animated-section-with-gradient-and-dynamic-lines/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 442,
+ "likes": 0,
+ "bookmarks": 690,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a dark hero with two animated corner-bracket SVG paths and 4 horizontal stripe lines with moving gradient masks",
+ "what_it_does": "Renders a full-screen dark hero with: two corner-bracket SVG paths (left and right) that self-draw via CSS --path-length variable and stroke-dashoffset animation, four horizontal stripe lines at 15/35/55/75% top with mask-rect-driven gradient sweeps (the orange #f90 stripe lines reveal a moving highlight), and a centered 'Ready to build / the software of the future?' headline with an orange gradient (from #ff6b35 via #f7931e to #ffdd00) on the second line, plus a 'Start building' CTA.",
+ "design_language": "Dark tech-product hero with orange (#f90, #ff6b35, #f7931e, #ffdd00) accent palette, four horizontal SVG stripe lines with alternating direction (some up-down zigzag, some down-up), and animated gradient masks that sweep across the stripes. The corner-bracket SVGs use stroke-dasharray with a CSS variable --path-length for accurate draw animation.",
+ "aesthetic": "Dark tech hero with animated corner brackets, stripe lines with gradient sweeps, and orange gradient headline.",
+ "components_breakdown": [
+  "AnimatedSection (default export) — top-level section with corner SVGs, 4 stripe lines, headline + CTA, and a useEffect that computes getTotalLength() for each .line-animation-path and sets the --path-length CSS variable"
+ ],
+ "key_features": [
+  "Two corner-bracket SVG paths (left/right) with --path-length CSS variable set via getTotalLength()",
+  "Self-draw animation via stroke-dasharray: var(--path-length) and stroke-dashoffset keyframes (defined in CSS, not shown in this file)",
+  "Four stripe lines at 15/35/55/75% top, each with two SVG layers: background (currentColor stroke) and masked gradient overlay",
+  "Per-stripe mask-rect (width 20%) with linear-gradient (transparent → white 20% → transparent 40%) for moving highlight effect",
+  "Stripes alternate direction: lines 1 and 4 go down-up, lines 2 and 3 go up-down",
+  "Orange (#f90) stripe color for lines 2, 3, 4; currentColor (white) for line 1",
+  "Headline second line uses bg-gradient-to-r from #ff6b35 via #f7931e to #ffdd00 with bg-clip-text text-transparent",
+  "Responsive headline: text-[clamp(3rem,8vw,6rem)]",
+  "CTA hover: -translate-y-0.5 + shadow-lg"
+ ],
+ "interactions": [
+  "On mount — corner SVGs self-draw via CSS stroke-dashoffset animation",
+  "Stripe mask-rects animate continuously (CSS animation defined elsewhere)",
+  "Hover CTA — lifts 0.5px and gains shadow-lg"
+ ],
+ "when_to_use": [
+  "Tech product or dev-tool hero sections that want an orange-accented aesthetic",
+  "Marketing pages with a 'build the future' message",
+  "Anywhere animated SVG stripe lines + corner brackets fit the brand",
+  "Pages that already have the CSS keyframes for --path-length and mask-rect animations"
+ ],
+ "when_not_to_use": [
+  "Apps without the supporting CSS keyframes (the .line-animation-path and .mask-rect classes need external CSS)",
+  "Pages where the orange (#ff6b35, #f7931e, #ffdd00) palette clashes with brand",
+  "Reduced-motion contexts — the mask-rect and stroke-dashoffset animations have no pause"
+ ],
+ "accessibility_notes": "Headline uses semantic h2. CTA is a real <a href='#'>. The decorative SVGs are not marked aria-hidden. The 'Ready to build' copy is readable. The animations have no reduced-motion fallback. The component relies on external CSS classes (.line-animation-path, .mask-rect, .line-background) that must be defined.",
+ "customization_guide": "Edit the headline ('Ready to build' / 'the software of the future?') and CTA ('Start building') inline. Adjust the orange gradient stops (#ff6b35, #f7931e, #ffdd00) in the bg-gradient-to-r className. The four stripe lines can be added/removed/retimed by editing the JSX. The corner-bracket SVG path 'd' attributes can be redrawn. Ensure your project defines the .line-animation-path, .mask-rect, and .line-background CSS classes.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 231,
+ "tags": [
+  "hero",
+  "svg",
+  "line-drawing",
+  "stripe",
+  "gradient",
+  "animation",
+  "marketing",
+  "tailwind",
+  "dark-ui",
+  "tech"
+ ],
+ "similar_components": [
+  "minhxthanh/animated-background-lines",
+  "minhxthanh/dynamic-animated-hero-section-with-gradient",
+  "minhxthanh/background-grid-beam"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

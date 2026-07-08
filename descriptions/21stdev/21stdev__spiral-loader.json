@@ -1,0 +1,95 @@
+{
+ "uid": "21stdev/21stdev/spiral-loader",
+ "name": "SpiralLoader",
+ "slug": "spiral-loader",
+ "author": "21stdev",
+ "source_path": "components/21stdev/21stdev__spiral-loader.tsx",
+ "url": "https://21st.dev/@21st.dev/components/spiral-loader",
+ "preview_url": "https://cdn.21st.dev/21st.dev/spiral-loader/default/preview.1777383791881.png",
+ "video_url": "https://cdn.21st.dev/21st.dev/spiral-loader/default/video.1777383791881.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 108,
+ "created_at": "2026-04-28T13:43:10.803201",
+ "original_prompt": "Two-phase Lottie spiral loader for streaming agents. Self-contained port from 21st.dev Agent Elements.",
+ "what_it_does": "Renders a two-phase Lottie spiral loader: a fast spiral animation repeats 4 times, then transitions to a slow spiral that repeats 2 times, then loops back to fast — indefinitely. The two Lottie animations are cross-faded via opacity. Automatically inverts color in light mode (via Tailwind invert class) and watches documentElement for dark-mode class changes via MutationObserver. The loader mounts only after first client render to avoid SSR hydration mismatch.",
+ "design_language": "Minimal 16px spiral stroke animation: white-on-transparent Lottie vector that auto-inverts for light themes. No chrome, no label. The two-phase rhythm (fast burst → slow settle) gives a breathing quality distinct from a uniform spinner.",
+ "aesthetic": "Minimal two-phase spiral Lottie loader.",
+ "components_breakdown": [
+  "SpiralLoader: two-phase Lottie loader with dark-mode auto-invert",
+  "useIsDarkTheme: MutationObserver hook watching documentElement for \"dark\" class",
+  "spiralFastData / spiralSlowData: inline Lottie JSON for the two phases"
+ ],
+ "key_features": [
+  "Two-phase animation: 4 fast repeats → 2 slow repeats → loop",
+  "Cross-fade between phases via opacity transition",
+  "Auto-inverts color in light mode (Tailwind invert class)",
+  "MutationObserver watches documentElement for dark-mode class changes",
+  "SSR-safe (renders null until mounted)",
+  "Configurable size (default 16px)"
+ ],
+ "interactions": [
+  "None — pure loading animation"
+ ],
+ "when_to_use": [
+  "Streaming AI agent status indicator (à la Claude/Anthropic spiral)",
+  "Anywhere a subtle, premium-feeling loading animation is wanted",
+  "Apps that want a breathing two-phase rhythm instead of a uniform spinner"
+ ],
+ "when_not_to_use": [
+  "Apps that don't want a Lottie runtime dependency",
+  "Layouts that need a labeled progress indicator",
+  "Apps without client-side rendering (Lottie requires DOM)"
+ ],
+ "accessibility_notes": "Pure decorative animation with no aria-label or role=\"status\". Screen readers won't announce the loading state. Consider adding aria-hidden=\"true\" and a separate live-region status message for accessibility.",
+ "customization_guide": "Pass a size number (default 16) and optional className. The two Lottie JSON blobs are inlined — replace them to swap the animation. The fast/slow repeat counts (FAST_REPEATS=4, SLOW_REPEATS=2) are module-level constants.",
+ "dependencies": {
+  "runtime": [
+   "lottie-react",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 127,
+ "tags": [
+  "loader",
+  "lottie",
+  "animation",
+  "spiral",
+  "ai-agent",
+  "dark-mode",
+  "two-phase",
+  "tailwind",
+  "minimalist"
+ ],
+ "similar_components": [
+  "21stdev/text-shimmer",
+  "21stdev/thinking-tool"
+ ],
+ "variants": [
+  {
+   "uid": "21stdev/21stdev__spiral-loader__sizes",
+   "author": "21stdev",
+   "name": "SpiralLoader",
+   "slug": "spiral-loader",
+   "url": "https://21st.dev/@21st.dev/components/spiral-loader/sizes",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 7
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

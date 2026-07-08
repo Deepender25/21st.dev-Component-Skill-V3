@@ -1,0 +1,86 @@
+{
+ "uid": "designali-in/components/designali-in/highlighter",
+ "name": "useMousePosition",
+ "slug": "highlighter",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__highlighter.tsx",
+ "url": "https://21st.dev/@aliimam/components/highlighter",
+ "preview_url": "https://cdn.21st.dev/designali-in/highlighter/default/preview.1755486352923.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2103,
+ "likes": 0,
+ "bookmarks": 2456,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "A multi-purpose mouse-tracking toolkit exposing a useMousePosition hook, a HighlightGroup wrapper that propagates --mouse-x/--mouse-y CSS variables to child HighlighterItem elements (which render a blurred lime spotlight overlay on hover), and a Particles canvas component that draws 30 magnetic circles drifting with the cursor. The Particles component tracks an internal circle pool with magnetism, alpha fade-in near edges, and respawn-on-exit logic.",
+ "design_language": "Subtle spotlight-on-hover with a tightly tuned lime/white blur overlay, plus a discrete drifting particle field for ambient depth. Reads as modern SaaS marketing polish with restrained neon accents.",
+ "aesthetic": "Modern SaaS marketing — spotlight hover, ambient particles.",
+ "components_breakdown": [
+  "useMousePosition: hook returning {x,y} from window mousemove.",
+  "HighlightGroup: container that computes per-child --mouse-x/--mouse-y CSS variables for spotlight effects.",
+  "HighlighterItem: child wrapper with before:-left-48 blur-[100px] spotlight pseudo-element that fades in on hover.",
+  "Particles: canvas with quantity/staticity/ease/color/vx/vy props; draws magnetically-coupled circles that respawn at canvas edges.",
+  "hexToRgb: helper converting hex color string to [r,g,b] array for canvas fillStyle.",
+  "Circle: particle state shape with x/y/translateX/translateY/size/alpha/targetAlpha/dx/dy/magnetism."
+ ],
+ "key_features": [
+  "CSS-variable-driven spotlight propagation from group to items",
+  "Particle canvas with mouse magnetism and per-particle alpha easing",
+  "Edge-aware respawn so particles recycle when leaving the canvas",
+  "Configurable particle count, color, staticity, ease, and drift velocity (vx/vy)",
+  "Dark-mode aware spotlight color (lime in light, white/50 in dark)"
+ ],
+ "interactions": [
+  "Hover over HighlighterItem triggers the spotlight overlay opacity",
+  "Mouse move over Particles canvas translates particles toward cursor with magnetism factor",
+  "Window resize re-initializes canvas size and redraws particles"
+ ],
+ "when_to_use": [
+  "SaaS feature grids that want subtle hover-spotlight polish",
+  "Hero sections needing ambient drifting particles behind content",
+  "Portfolio cards where mouse-following glows reinforce interactivity"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical interfaces where decorative animation distracts",
+  "Mobile-first apps — particles are canvas-driven and pointer-centric",
+  "Pages where the spotlight overlay would clash with card content"
+ ],
+ "accessibility_notes": "Particles canvas is marked aria-hidden. HighlighterItem relies on :hover only — no focus-based spotlight, so keyboard users won't see the effect. Consider adding focus-within handling for parity.",
+ "customization_guide": "Spotlight color is set via before:bg-lime-500 and dark:before:bg-white/50 — swap these classes to recolor. Particle density, drift, and color all expose props; tune magnetism in circleParams (0.1 + Math.random() * 4) for stronger or weaker cursor attraction. HighlighterItem requires grouping inside HighlightGroup to receive the CSS variables.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 384,
+ "tags": [
+  "hook",
+  "mouse-position",
+  "spotlight",
+  "hover-effect",
+  "particles",
+  "canvas",
+  "magnetism",
+  "ambient",
+  "saas-marketing",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/stars-canvas",
+  "designali-in/particle-hero",
+  "designali-in/text-particle"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

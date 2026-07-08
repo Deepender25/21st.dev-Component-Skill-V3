@@ -1,0 +1,94 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/magnified-bento",
+ "name": "Magnified Bento",
+ "slug": "magnified-bento",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__magnified-bento.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/magnified-bento",
+ "preview_url": "https://cdn.21st.dev/larsen66/magnified-bento/demos/default/preview.1773273230416.png",
+ "video_url": "https://cdn.21st.dev/larsen66/magnified-bento/demos/default/video-smart.1773300425637.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 49,
+ "likes": 0,
+ "bookmarks": 513,
+ "created_at": "2026-03-11T23:53:38.082711",
+ "original_prompt": "A bento grid with magnification effect on hover.",
+ "what_it_does": "A bento card containing three horizontal rows of skill/phase tag chips that continuously marquee-scroll in alternating directions. A draggable magnifying glass (rendered as a flat icon SVG) sits in the center; as the user drags it over the marquee, a circular clip-path reveals a magnified, primary-colored version of the tags at the lens position. A reverse radial mask hides the original tags beneath the lens to avoid double-rendering.",
+ "design_language": "Magic-UI inspired 'spotlight reveal' aesthetic: muted chip rows scrolling in the background, with a glass lens that exposes a higher-contrast version of the same content. The lens itself is a Figma-style flat magnifying-glass SVG in muted blue-gray tones. Card chrome uses rounded-[2rem] corners, soft primary shadow on hover, and a single accent color for the revealed content.",
+ "aesthetic": "Interactive 'magnifying glass over marquee' bento showcase.",
+ "components_breakdown": [
+  "MagnifiedBento: default export; renders marquee rows, lens, and reveal layer",
+  "MagnifyingLens: inline SVG component for the magnifier icon",
+  "TAG_ROWS: static data array of three rows of five labeled tags with icons",
+  "CONFIG: title, description, containerHeight, lensSize constants"
+ ],
+ "key_features": [
+  "Three marquee rows scrolling at 25s linear infinite in alternating directions",
+  "Draggable lens (motion drag) constrained to the container ref",
+  "Circular clipPath positioned at lens coordinates reveals magnified content layer",
+  "Inverse radial mask on the base layer prevents double-rendering under the lens",
+  "Revealed tags are 1.25x scaled, primary-colored, and shadowed",
+  "Side gradient fades mask the marquee edges",
+  "useMotionValue + useMotionTemplate for performant lens position tracking"
+ ],
+ "interactions": [
+  "Drag the magnifying lens: reveals magnified version of the chips beneath",
+  "Hover the card: lifts up with primary shadow",
+  "Background marquees scroll continuously"
+ ],
+ "when_to_use": [
+  "Showcasing a large taxonomy of skills, services, or features in a small space",
+  "Hero bento cards on agency or portfolio sites",
+  "Anywhere a 'discover by exploring' interaction fits the brand",
+  "Product pages that benefit from a tactile, playful interaction"
+ ],
+ "when_not_to_use": [
+  "Touch-only devices (drag conflicts with scroll)",
+  "Accessibility-critical content (the lens interaction is mouse-only)",
+  "Dense lists where every tag must be readable without interaction",
+  "Performance-constrained pages (clip-path + mask + marquee is GPU-heavy)"
+ ],
+ "accessibility_notes": "The lens is a draggable motion.div with no keyboard equivalent. Tag rows are decorative divs without list semantics. There is no focus management and the interaction is essentially mouse-only. Screen readers will read all tag labels but cannot trigger magnification.",
+ "customization_guide": "Edit TAG_ROWS (three arrays of {id, icon, label}) to swap content. Adjust CONFIG.lensSize (default 92) and CONFIG.containerHeight to resize. Marquee speed is the 25s duration in the transition prop. The reveal layer's scale-125 and primary color are hard-coded — theming requires editing those classes.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 238,
+ "tags": [
+  "bento",
+  "magnifier",
+  "marquee",
+  "drag",
+  "clip-path",
+  "spotlight",
+  "marketing",
+  "framer-motion",
+  "spring",
+  "hugeicons",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/bento-card",
+  "0xUrvish/dynamic-toolbar",
+  "0xUrvish/discover-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

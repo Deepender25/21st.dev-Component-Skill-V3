@@ -1,0 +1,84 @@
+{
+ "uid": "hurerag24/components/hurerag24/interactive-hover-links",
+ "name": "interactive-hover-links",
+ "slug": "interactive-hover-links",
+ "author": "hurerag24",
+ "source_path": "components/hurerag24/hurerag24__interactive-hover-links.tsx",
+ "url": "https://21st.dev/@hurerag24/components/interactive-hover-links",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A vertical list of large navigation links (Services, Team, Projects, Careers, Playground) where hovering each row triggers a spring-animated choreography: each letter of the heading slides rightward individually with staggered springs, an associated image floats into view following the cursor position, an arrow icon slides in from the right, and the row's bottom border swaps from muted to foreground. The cursor position is tracked via motion values + useSpring for a smooth parallax effect on the floating image.",
+ "design_language": "Editorial portfolio aesthetic — extra-large bold headings (text-4xl to text-6xl) in muted-foreground that snap to foreground on hover, hairline 2px bottom borders between rows, and a floating preview image (h-24 w-32 / h-48 w-64) that orbits based on cursor. The whole effect feels like a high-end design-studio nav.",
+ "aesthetic": "editorial design-studio hover navigation with floating image previews",
+ "components_breakdown": [
+  "InteractiveHoverLinks: top-level section that maps the INTERACTIVE_LINKS array into Link components",
+  "Link: motion.a row that tracks mouse position via useMotionValue + useSpring, splits heading into per-letter spans, and animates image + arrow reveal",
+  "INTERACTIVE_LINKS: default data array with heading/subheading/imgSrc/href for Services, Team, Projects, Careers, Playground"
+ ],
+ "key_features": [
+  "Per-letter spring animation on the heading text (staggerChildren 0.075s, delayChildren 0.25s)",
+  "Cursor-tracked floating image preview using useMotionValue + useSpring + useTransform",
+  "Arrow icon slides in from the right on hover with spring physics",
+  "Border colour transitions from muted to foreground on hover (duration 500ms)",
+  "Default link data set is overrideable via the `links` prop",
+  "Responsive text sizing (text-4xl on mobile, text-6xl on md+)"
+ ],
+ "interactions": [
+  "Hover a link row to trigger the full choreography",
+  "Move the cursor within the row to parallax the floating image",
+  "Mouse leave resets motion values to 0"
+ ],
+ "when_to_use": [
+  "Design-studio or agency portfolio navigation",
+  "Marketing pages where each link deserves a visual preview",
+  "Product landing pages with feature/category navigation",
+  "Anywhere a hover-driven editorial nav fits the brand"
+ ],
+ "when_not_to_use": [
+  "Touch-only mobile contexts (the hover effect is essential)",
+  "Accessibility-critical navigation (letter-splitting can confuse some screen readers)",
+  "Pages where the floating image would cause layout jank"
+ ],
+ "accessibility_notes": "The links are real <a> elements with hrefs and the floating image has a descriptive alt (`Image representing ${heading}`), so the underlying navigation is screen-reader accessible. The per-letter span splitting is decorative and won't harm semantics, but the floating image is purely visual and could be marked aria-hidden if it duplicates information.",
+ "customization_guide": "Pass your own `links` array via the prop (heading, subheading, imgSrc, href per item). Adjust the spring stiffness via the useSpring defaults, the image size via the className on motion.img, and the heading scale via the text-4xl/6xl utilities. The arrow icon can be swapped by replacing the ArrowRight import.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 178,
+ "tags": [
+  "navigation",
+  "hover-animation",
+  "motion",
+  "framer-motion",
+  "editorial",
+  "portfolio",
+  "link",
+  "image-preview",
+  "spring",
+  "marketing"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

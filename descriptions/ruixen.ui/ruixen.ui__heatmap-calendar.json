@@ -1,0 +1,82 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/heatmap-calendar",
+ "name": "heatmap-calendar",
+ "slug": "heatmap-calendar",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__heatmap-calendar.tsx",
+ "url": "https://21st.dev/@ruixenui/components/heatmap-calendar",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A month-grid heatmap calendar where each day cell is colored by event count (gray for 0, escalating green tints for 1/2/3+). Clicking a day opens a popover listing that day's events with delete buttons; an input below the grid adds new events for the selected date. Uses uuid for IDs and date-fns for month iteration and formatting.",
+ "design_language": "GitHub-contribution-style heatmap with rounded 10x10 day cells in a 7-column grid. Green intensity ramps from green-200 to green-600; the popover surfaces a compact card with hairline-separated event rows and ghost trash buttons.",
+ "aesthetic": "Activity heatmap calendar",
+ "components_breakdown": [
+  "HeatmapCalendar — exported component rendering the month grid, per-day popovers, and add-event input",
+  "CalendarEvent type — id, title, ISO date string",
+  "HeatmapCalendarProps — events, onAddEvent, onRemoveEvent"
+ ],
+ "key_features": [
+  "Per-day event-count heatmap with 4 intensity buckets",
+  "Popover per day showing event list and delete buttons",
+  "Add-event input bound to selected date",
+  "uuid v4 for stable event IDs",
+  "date-fns for month bounds and formatting"
+ ],
+ "interactions": [
+  "Click a day cell to set it as selectedDate and open its popover",
+  "Click trash icon in popover to remove that event",
+  "Type title and click Add Event to push a new event for the selected date"
+ ],
+ "when_to_use": [
+  "Habit trackers and streak visualizations",
+  "Activity dashboards (commits, workouts, check-ins)",
+  "Editorial calendars showing posting density"
+ ],
+ "when_not_to_use": [
+  "Time-of-day scheduling (cells are day-level only)",
+  "Mobile layouts where a 7-column grid is too tight"
+ ],
+ "accessibility_notes": "Day cells are <div> with onClick and no keyboard handler or role, making them unreachable via keyboard. The popover trigger pattern should use a real Button for a11y. Add-event input has no associated Label.",
+ "customization_guide": "Swap the getIntensityColor thresholds for different buckets, pass events/onAddEvent/onRemoveEvent from parent state, and retheme via Tailwind color tokens. Switching to a year-wide GitHub-style strip would require restructuring the grid.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "uuid",
+   "date-fns"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 123,
+ "tags": [
+  "calendar",
+  "heatmap",
+  "activity",
+  "shadcn",
+  "popover",
+  "date-fns",
+  "uuid",
+  "dashboard",
+  "saas",
+  "accessibility-poor"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

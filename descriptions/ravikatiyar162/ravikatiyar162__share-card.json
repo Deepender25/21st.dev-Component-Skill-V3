@@ -1,0 +1,82 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/share-card",
+ "name": "share-card",
+ "slug": "share-card",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__share-card.tsx",
+ "url": "https://21st.dev/@ravikatiyar162/share-card",
+ "preview_url": "https://cdn.21st.dev/ravikatiyar162/share-card/default/preview.1758173232973.png",
+ "video_url": "https://cdn.21st.dev/ravikatiyar162/share-card/default/video.1758173232973.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 19,
+ "likes": 0,
+ "bookmarks": 88,
+ "created_at": "2025-09-19T11:27:12.973",
+ "original_prompt": null,
+ "what_it_does": "A client-side ShareCard for folder sharing that shows a folder thumbnail, name and item count, an invite section with email Input, role Select (Viewer/Editor) and a Send Invite Button, and an access list of users with avatars and per-user role Selects (or 'Owner' text for owners). Inviting fires onInvite(email, role) and changing a user's role fires onRoleChange(userId, newRole). The user list animates in with stagger and uses layout animations for smooth reordering.",
+ "design_language": "Cloud storage share dialog with rounded-2xl card, folder thumbnail + name + count header, two-column invite row (email + role + button) and a clean access list with avatars, names, emails and right-aligned role Selects. Restrained, Google Drive / Dropbox-style.",
+ "aesthetic": "Cloud storage / collaboration share dialog.",
+ "components_breakdown": [
+  "ShareCard: exported client component managing inviteEmail/inviteRole state, staggered list variants and composing header, invite section and AnimatePresence-wrapped access list"
+ ],
+ "key_features": [
+  "Email + role invite form with Send Invite button",
+  "Per-user role Select (Viewer/Editor) with Owner as read-only text",
+  "Avatar with initials fallback via shadcn Avatar",
+  "Staggered list entrance with layout animations for reordering",
+  "Anchored on shadcn Input, Select, Avatar and Button primitives",
+  "Configurable onInvite and onRoleChange callbacks"
+ ],
+ "interactions": [
+  "Type email + pick role + click Send Invite: invokes onInvite, clears email",
+  "Change a user's role Select: invokes onRoleChange(userId, newRole)",
+  "Mount: users stagger in",
+  "Re-order users: layout animates the change"
+ ],
+ "when_to_use": [
+  "Cloud storage folder share dialogs",
+  "Document collaboration access panels",
+  "Workspace member permission managers",
+  "Project share modals"
+ ],
+ "when_not_to_use": [
+  "Single-owner resources with no sharing (the UI is overkill)",
+  " contexts where shadcn Select/Input aren't available"
+ ],
+ "accessibility_notes": "Built on shadcn primitives so inputs and selects are accessible. The folder thumbnail image has alt='Folder Thumbnail' (consider making it dynamic). The user list is a motion.ul but lacks role='list'.",
+ "customization_guide": "Pass `folderName`, `itemCount`, `users[]` ({id, name, email, avatar, role}), `onInvite(email, role)` and `onRoleChange(userId, role)`. The folder thumbnail URL is hardcoded — replace with your own image. Role options are Viewer/Editor only (Owner is read-only).",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 175,
+ "tags": [
+  "card",
+  "share",
+  "collaboration",
+  "cloud-storage",
+  "framer-motion",
+  "shadcn",
+  "lucide-react",
+  "permissions",
+  "invite",
+  "layout-animation"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

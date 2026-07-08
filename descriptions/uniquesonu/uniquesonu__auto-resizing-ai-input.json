@@ -1,0 +1,101 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/auto-resizing-ai-input",
+ "name": "auto-resizing-ai-input",
+ "slug": "auto-resizing-ai-input",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__auto-resizing-ai-input.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/auto-resizing-ai-input",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/auto-resizing-ai-input/default/preview.1755223429123.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 461,
+ "likes": 0,
+ "bookmarks": 272,
+ "created_at": "2025-08-14T13:23:49.126219",
+ "original_prompt": null,
+ "what_it_does": "A modern AI chat input with an auto-resizing textarea (56-200px), a file upload button that accepts and previews images, a web-search toggle that swaps the animated placeholder and shows a 'Web search enabled' status pill, drag-and-drop image support with overlay, character count, and a gradient send button. The placeholder animates between 'Ask AI anything...' and 'Search the web for real-time information...' on toggle.",
+ "design_language": "Modern AI chat aesthetic — rounded-2xl white/dark card with backdrop-blur, gray-50/50 footer bar separating controls, gradient (blue->purple) send button, emerald-tinted web-search toggle when active, blue-tinted file-upload button when an image is attached. Subtle ring-2 highlight on drag-over.",
+ "aesthetic": "Modern AI chat input with auto-resize, image preview, and web-search toggle.",
+ "components_breakdown": [
+  "ModernAiInput — default export, owns value/showSearch/imagePreview/isDragOver state and all handlers",
+  "useAutoResizeTextarea — custom hook that adjusts textarea height between minHeight and maxHeight on input and window resize",
+  "AnimatedPlaceholder — AnimatePresence component that swaps between Sparkles 'Ask AI anything' and Globe 'Search the web' copy",
+  "Image preview — AnimatePresence motion.div with img + red X close button",
+  "Textarea — auto-resizing input with placeholder overlay when empty",
+  "File upload label — motion.label with hidden file input and Paperclip icon, tinted blue when image is attached",
+  "Web search toggle — motion.button that rotates the Globe icon 180deg and expands a 'Web Search' label",
+  "Send button — gradient (blue->purple) Send icon button, disabled when value and imagePreview are both empty",
+  "Status pill — emerald 'Web search enabled' indicator with pulsing dot",
+  "Drag overlay — absolute blue-tinted overlay with 'Drop your image here' when dragging"
+ ],
+ "key_features": [
+  "Custom useAutoResizeTextarea hook (56-200px) with reset on submit",
+  "File upload + drag-and-drop image preview with URL.revokeObjectURL cleanup",
+  "Animated placeholder swap between AI and web-search copy via AnimatePresence",
+  "Web-search toggle with rotating Globe icon and expanding 'Web Search' label",
+  "Drag-and-drop overlay with 'Drop your image here' copy",
+  "Character count display when value is non-empty",
+  "Gradient send button (blue->purple) with disabled state",
+  "Enter to submit, Shift+Enter for newline",
+  "Web-search enabled status pill with pulsing dot"
+ ],
+ "interactions": [
+  "Typing resizes the textarea up to 200px",
+  "Enter submits (Shift+Enter for newline)",
+  "Clicking the paperclip opens the file picker",
+  "Dragging an image over the input shows a blue overlay",
+  "Dropping an image previews it in a 80x80 tile with an X close button",
+  "Clicking the web-search toggle swaps the placeholder and shows the status pill",
+  "Clicking send clears the textarea, resets its height, and logs the submission"
+ ],
+ "when_to_use": [
+  "AI chat or prompt input bars that need auto-resize + image attach",
+  "Apps with a web-search toggle that should change the placeholder copy",
+  "Sections already using framer-motion + lucide-react",
+  "Chat interfaces where drag-and-drop file upload is expected"
+ ],
+ "when_not_to_use": [
+  "Simple forms that don't need auto-resize or image upload",
+  "Projects without framer-motion installed",
+  "Mobile-only contexts where drag-and-drop doesn't apply"
+ ],
+ "accessibility_notes": "The textarea is a real input with keyboard support (Enter to submit, Shift+Enter for newline). The file upload is a real label + input. The web-search toggle has visible state but no aria-pressed. The send button has disabled state but no aria-label. The drag overlay is decorative only.",
+ "customization_guide": "Adjust MIN_HEIGHT (56) and MAX_HEIGHT (200) constants for the resize range. The gradient colors (blue-500 to purple-600) are inline Tailwind classes. The placeholder copy and web-search status text are inline. The handleSubmit currently logs — wire it to your API.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 346,
+ "tags": [
+  "ai-input",
+  "textarea",
+  "auto-resize",
+  "file-upload",
+  "drag-and-drop",
+  "web-search",
+  "framer-motion",
+  "chat",
+  "image-preview"
+ ],
+ "similar_components": [
+  "uniquesonu/animated-to-do-list",
+  "uniquesonu/advanced-file-upload",
+  "uniquesonu/otp-input-component"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

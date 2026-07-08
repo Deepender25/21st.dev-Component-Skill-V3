@@ -1,0 +1,81 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/hero-section-3",
+ "name": "hero-section-3",
+ "slug": "hero-section-3",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__hero-section-3.tsx",
+ "url": "https://21st.dev/@ravikatiyar/hero-section-3",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-07-18T08:39:24.159896",
+ "original_prompt": null,
+ "what_it_does": "A forwardRef ScrollFlyIn scroll-triggered hero: a 200vh tall container with a sticky inner viewport that pins centered text content while an image (e.g. a plane) flies across the screen from -5x to +2.5x screen width as the user scrolls. The image fades in at 10% scroll progress, holds full opacity through 70%, then fades out by 80%. Image errors fall back to a placehold.co placeholder.",
+ "design_language": "Cinematic scroll-driven hero using framer-motion's useScroll + useTransform for parallax-style horizontal fly-through. The pinned sticky container fills the viewport so the flying image stays centered relative to the user's scroll position, creating a 'plane crossing the sky' effect over static text.",
+ "aesthetic": "scroll-driven fly-in hero, parallax plane animation, cinematic landing section",
+ "components_breakdown": [
+  "ScrollFlyIn — forwardRef main component with 200vh scroll target, sticky viewport, static text, and animated image",
+  "useScroll hook — tracks scroll progress through the 200vh target with start-end offset",
+  "useTransform hooks — map scroll progress to x position (-5x to +2.5x screen width) and opacity (0->1->1->0)"
+ ],
+ "key_features": [
+  "200vh scroll target with sticky inner viewport for pinned hero",
+  "Image flies from -5x to +2.5x screen width via useTransform on scrollYProgress",
+  "Opacity fade-in (10-25%), hold (25-70%), fade-out (70-80%) keyed to scroll progress",
+  "Image onError fallback to placehold.co placeholder",
+  "Uses window.innerWidth at render time for screen-relative transforms"
+ ],
+ "interactions": [
+  "Scroll vertically to fly the image horizontally across the pinned viewport",
+  "Image opacity animates with scroll position"
+ ],
+ "when_to_use": [
+  "Landing pages wanting a cinematic scroll-driven reveal",
+  "Hero sections where a product image (plane, car, package) should cross the screen",
+  "Storytelling sections that pin text while imagery parallax-scrolls"
+ ],
+ "when_not_to_use": [
+  "Mobile-only apps — the 200vh scroll target eats vertical real estate",
+  "Pages without 'use client' support — the file is explicitly client-only",
+  "Accessibility-strict contexts — scroll-driven motion has no reduced-motion fallback"
+ ],
+ "accessibility_notes": "The image has alt text from imageAlt prop (defaulting to 'Animated image'). The scroll-driven motion has no prefers-reduced-motion guard, and the 200vh scroll target may be disorienting for keyboard users.",
+ "customization_guide": "Pass children (static text content), imageUrl, and imageAlt via props. Adjust the useTransform ranges ([0.1, 0.8] for x, [0.1, 0.25, 0.7, 0.8] for opacity) to change fly-through timing.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 59,
+ "tags": [
+  "hero-section",
+  "scroll-animation",
+  "parallax",
+  "framer-motion",
+  "sticky",
+  "fly-in",
+  "cinematic",
+  "landing-page",
+  "use-scroll",
+  "use-transform"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

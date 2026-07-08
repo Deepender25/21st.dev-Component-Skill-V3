@@ -1,0 +1,112 @@
+{
+ "uid": "diriktv/components/diriktv/confetti-background",
+ "name": "confetti-background",
+ "slug": "confetti-background",
+ "author": "diriktv",
+ "source_path": "components/diriktv/diriktv__confetti-background.tsx",
+ "url": "https://21st.dev/@diriktv/components/confetti-background",
+ "preview_url": "https://cdn.21st.dev/diriktv/confetti-background/default/preview.1748462159407.png",
+ "video_url": "https://cdn.21st.dev/diriktv/confetti-background/default/video.1748462159407.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 18,
+ "likes": 0,
+ "bookmarks": 102,
+ "created_at": "2025-05-28T19:55:59.283813",
+ "original_prompt": "An animated confetti background",
+ "what_it_does": "Renders a fixed, full-viewport canvas that simulates 180 confetti pieces drifting toward the viewer in faux-3D space. Each piece is one of four shapes (rectangle, circle, star, diamond) tinted in near-white shades, with sway/bob turbulence, perspective scaling, and a fade-out as it leaves the visible area before respawning at the back. The canvas is pointer-events-none and sits behind other content.",
+ "design_language": "Subtle celebratory ambient effect with an all-white palette (white, slate-100, slate-200, slate-300 at varying opacities). The 3D perspective math (z-depth of 800–2000, projected X/Y, shadow blur scaling) gives the impression of snowfall or party confetti approaching the camera. Pure canvas rendering with no DOM overhead.",
+ "aesthetic": "ambient confetti, winter snowfall, celebratory background effect",
+ "components_breakdown": [
+  "ConfettiBackground (default export): fixed-position full-screen canvas with animation loop",
+  "ConfettiPiece type: shape, color, 3D position/velocity, rotation, fade state",
+  "drawConfetti: per-shape renderer (rectangle, circle, six-point star, diamond) with perspective scale and depth shadow",
+  "updateConfetti: physics step with sway/bob turbulence, air resistance, gentle downward bias, and respawn logic"
+ ],
+ "key_features": [
+  "180 confetti particles with z-depth perspective projection",
+  "Four shape variants (rectangle, circle, six-pointed star, diamond)",
+  "Organic motion via sine-based sway and cosine-based bob plus random turbulence",
+  "Air resistance and gentle gravity for natural deceleration",
+  "Edge-aware fade-out and respawn from a wide top band",
+  "Responsive canvas resize on window resize",
+  "Pointer-events-none, z-0 — sits behind interactive content"
+ ],
+ "interactions": [
+  "Window resize: canvas dimensions update to fill viewport",
+  "Passive: no user interaction; purely decorative"
+ ],
+ "when_to_use": [
+  "Celebratory landing pages (launch, holidays, milestones)",
+  "Subtle ambient snowfall for winter-themed sites",
+  "Behind hero sections where a soft moving texture is desired",
+  "Marketing moments that need a quiet festive backdrop"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages — 180 particles per frame on a full-screen canvas can be heavy on low-end devices",
+  "Accessibility-critical contexts: there is no prefers-reduced-motion guard",
+  "Behind text-heavy content where motion would distract from reading"
+ ],
+ "accessibility_notes": "The canvas has no aria-hidden or role, but is purely decorative and pointer-events-none. There is no prefers-reduced-motion handling, so users with motion sensitivity will still see continuous animation.",
+ "customization_guide": "Color palette is the whiteColors array — swap to brighter colors for classic party confetti. Particle count (180), velocities, fade rate (0.02), and perspective constant (800) are all top-level constants in the effect. Shape mix is hard-coded to four types via random selection and would require editing the shape array to change.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 255,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "confetti",
+  "particle-system",
+  "3d-perspective",
+  "ambient-animation",
+  "celebration",
+  "decorative",
+  "requestanimationframe",
+  "snowfall",
+  "marketing"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "rgba(203,213,225,0.7)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(226,232,240,0.8)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(241,245,249,0.9)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(248,250,252,0.8)",
+    "format": "rgb",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 4
+ }
+}

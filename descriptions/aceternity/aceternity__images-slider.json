@@ -1,0 +1,90 @@
+{
+ "uid": "aceternity/aceternity/images-slider",
+ "name": "ImagesSlider",
+ "slug": "images-slider",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__images-slider.tsx",
+ "url": "https://21st.dev/@aceternity/components/images-slider",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/images-slider.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 167,
+ "likes": 12,
+ "bookmarks": 231,
+ "created_at": "2024-12-03T12:37:56.439515",
+ "original_prompt": "A full page slider with images that can be navigated with the keyboard.",
+ "what_it_does": "An image carousel that preloads all images via Promise.all (img.onload), then renders a single motion.img at a time with a 3D rotateX (45° → 0°) + scale (0 → 1) + opacity (0 → 1) entry animation. Optional autoplay every 5s, arrow-key navigation (Left/Right), optional black/60 overlay, and up/down exit variants.",
+ "design_language": "Cinematic image slider in the Aceternity dark hero style — full-bleed motion.img with object-cover, 3D rotateX (45° → 0°) entry, scale (0 → 1), and y-exit (±150% for up/down direction variants). The optional overlay (bg-black/60 z-40) sits above the image but below children.",
+ "aesthetic": "Cinematic image slider, hero showcase.",
+ "components_breakdown": [
+  "ImagesSlider — main component receiving images[], children, overlay, overlayClassName, className, autoplay (default true), direction ('up'|'down')",
+  "loadImages — Promise.all of new Image() onload, sets loadedImages state",
+  "Keyboard nav — ArrowLeft/ArrowRight handlers",
+  "Autoplay — setInterval 5000ms calling handleNext",
+  "slideVariants — initial (scale 0, rotateX 45, opacity 0), visible (scale 1, rotateX 0, opacity 1), upExit/downExit (y ±150%)",
+  "AnimatePresence — wraps the single motion.img keyed by currentIndex"
+ ],
+ "key_features": [
+  "Promise.all image preload before first render (loading state)",
+  "3D rotateX (45° → 0°) + scale (0 → 1) entry animation",
+  "Up/down exit variants (y ±150%) for direction-aware transitions",
+  "Optional autoplay every 5s",
+  "Arrow-key navigation (ArrowLeft/ArrowRight)",
+  "Optional black/60 overlay above image, below children",
+  "Perspective 1000px parent for real 3D rotation"
+ ],
+ "interactions": [
+  "Arrow Left/Right keys navigate images",
+  "Autoplay (if enabled) advances every 5s",
+  "Children render only after images are loaded"
+ ],
+ "when_to_use": [
+  "Hero image sliders with 3-5 fullscreen images",
+  "Product showcase carousels with cinematic transitions",
+  "Anywhere a 3D-rotate image slider fits"
+ ],
+ "when_not_to_use": [
+  "Carousels with many images (preload all is slow)",
+  "Mobile contexts where arrow keys don't exist (add swipe handlers)",
+  "Sections requiring reduced-motion (no guard)"
+ ],
+ "accessibility_notes": "Image is a real <img> with alt='' (empty — should have descriptive alt). No role='region' or aria-roledescription='carousel'. No aria-live on the changing image. No keyboard hint visible. The 5s autoplay may disorient users — add a pause control. Add aria-label and role='carousel' for full a11y.",
+ "customization_guide": "Pass images[] (URLs), children (overlay content), overlay (bool or ReactNode), autoplay (bool), direction ('up'|'down'). The 5s autoplay interval is in useEffect. The slideVariants (rotateX 45°, scale 0, y ±150%) are tunable. The black/60 overlay opacity and z-40 are adjustable. Add swipe handlers for mobile.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 151,
+ "tags": [
+  "carousel",
+  "image-slider",
+  "3d",
+  "autoplay",
+  "keyboard-nav",
+  "framer-motion",
+  "hero",
+  "marketing",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/carousel",
+  "aceternity/animated-testimonials",
+  "aceternity/parallax-scroll"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,96 @@
+{
+ "uid": "edwinvakayil/components/edwinvakayil/new-hover-card",
+ "name": "new-hover-card",
+ "slug": "new-hover-card",
+ "author": "edwinvakayil",
+ "source_path": "components/edwinvakayil/edwinvakayil__new-hover-card.tsx",
+ "url": "https://21st.dev/@edwinvakayil/components/new-hover-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-05T19:47:40.894812",
+ "original_prompt": "",
+ "what_it_does": "An accessible hover-card built on Radix Hover Card with custom hover/focus orchestration: opens after a configurable delay on pointer hover or immediately on focus, stays open while the cursor traverses a transparent bridge to the content, and animates the panel in/out with spring + blur + scale. Supports all four sides with collision-aware positioning.",
+ "design_language": "Floating popover panel with shadow-2xl, hairline border, rounded-lg, and a blur+scale entrance from the trigger side. The transparent hover-bridge eliminates flicker when moving between trigger and content; --hc-* tokens drive light/dark theming.",
+ "aesthetic": "Polished SaaS hover popover with springy entrance and persistent hover-bridge; refined and accessible.",
+ "components_breakdown": [
+  "HoverCard — root with open/close scheduling, focus management, and reduced-motion config",
+  "HoverCardTrigger — forwardRef trigger (button or asChild Slot) wiring pointer/focus handlers",
+  "HoverCardContent — animated motion.div portal content with side/align/collision props",
+  "HoverCardContentBody — internal body that runs the spring/blur/scale animations",
+  "HoverCardContext — context exposing open state and scheduling handlers",
+  "useHoverCard — context consumer with helpful error"
+ ],
+ "key_features": [
+  "Hover-bridge pseudo-element prevents panel close when moving cursor to content",
+  "Configurable openDelay (80ms) and closeDelay (120ms)",
+  "Focus opens the panel immediately; blur closes after contains-check",
+  "Spring + blur + scale entrance from the trigger side",
+  "Touch pointers are ignored (no hover on touch)",
+  "Reduced-motion aware via MotionConfig",
+  "Side/align/collisionPadding/sideOffset/alignOffset all configurable"
+ ],
+ "interactions": [
+  "Hover on trigger schedules open after delay",
+  "Focus on trigger opens immediately",
+  "Pointer enter on content cancels pending close",
+  "Pointer leave on content schedules close",
+  "Blur to outside closes the panel",
+  "Touch pointers are skipped"
+ ],
+ "when_to_use": [
+  "Profile or product previews triggered by hovering a link or avatar",
+  "Tooltip-like rich content cards that need to be hoverable themselves",
+  "Dashboard widgets revealing extra metadata on hover"
+ ],
+ "when_not_to_use": [
+  "Mobile-first UIs (touch has no hover; the component ignores touch pointers)",
+  "Critical information that must be reachable without hover (use a Dialog instead)",
+  "Dense lists where many hover cards could open simultaneously"
+ ],
+ "accessibility_notes": "Trigger uses aria-haspopup=dialog, aria-expanded, aria-controls, and the content is aria-labelledby the trigger id. Focus management keeps the panel reachable via keyboard. Reduced-motion users get the same logic with reduced animation intensity.",
+ "customization_guide": "Pass openDelay/closeDelay on the root; align/alignOffset/avoidCollisions/collisionPadding/side/sideOffset on Content. Override the --hc-* CSS variables for theming, or replace hoverCardPanelClassName for layout. The spring stiffness/damping/mass on Content are inline constants.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@radix-ui/hover-card-1",
+   "@radix-ui/react-slot"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 513,
+ "tags": [
+  "hover-card",
+  "popover",
+  "tooltip",
+  "radix-ui",
+  "framer-motion",
+  "accessible",
+  "focus-management",
+  "hover-bridge",
+  "spring-animation",
+  "saas",
+  "dashboard",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "edwinvakayil/tooltip",
+  "edwinvakayil/the-dialog"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

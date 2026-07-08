@@ -1,0 +1,322 @@
+{
+ "uid": "sean0205/components/sean0205/data-grid-table",
+ "name": "data-grid-table",
+ "slug": "data-grid-table",
+ "author": "sean0205",
+ "source_path": "components/sean0205/sean0205__data-grid-table.tsx",
+ "url": "https://21st.dev/@reui/components/data-grid-table",
+ "preview_url": "https://cdn.21st.dev/sean0205/data-grid-table/default/preview.1751434599072.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-07-02T05:37:27.763737",
+ "original_prompt": null,
+ "what_it_does": "A full-featured enterprise data grid built on TanStack Table v8 + @dnd-kit, exposing a composable slot architecture (DataGrid root, DataGridTable, DataGridTableBase/Head/Body/Row/Cell, DataGridPagination, DataGridColumnHeader, DataGridColumnFilter, DataGridColumnVisibility) plus drag-and-drop variants for rows and columns. The grid supports server-side pagination, sorting, filtering, column pinning, column resizing, column visibility toggles, expandable rows with custom expandedContent, row selection with select-all, sticky headers, skeleton loading states, and dense/striped/cell-border table layouts. A DataGridProvider context exposes table state and props to all child slots, while a useDataGrid hook gives consumers programmatic access.",
+ "design_language": "Enterprise SaaS design system on shadcn primitives — TanStack-driven table chrome with hairline borders, hover/selected row backgrounds, sortable header indicators (ArrowUp/ArrowDown/ChevronsUpDown), pinned columns with subtle shadow dividers, drag handles (GripVertical/GripHorizontal), and consistent text-sm density. Loading states use Skeleton rows with per-column skeleton ReactNode override via ColumnMeta.",
+ "aesthetic": "Linear/Notion-style enterprise data grid — dense, sortable, filterable, drag-and-drop.",
+ "components_breakdown": [
+  "DataGrid: root context provider accepting table, recordCount, isLoading, tableLayout, tableClassNames",
+  "DataGridProvider: context wrapper exposing table + props + recordCount + isLoading",
+  "useDataGrid: hook for child components to read context",
+  "DataGridContainer: scrollable outer container",
+  "DataGridTable: standard table layout that renders header + body using TanStack flexRender",
+  "DataGridTableBase: the <table> element with layout-aware classes",
+  "DataGridTableHead / DataGridTableHeadRow / DataGridTableHeadRowCell: header chrome with sort + resize + drag-handle slots",
+  "DataGridTableHeadRowCellResize: column resize handle",
+  "DataGridTableBody / DataGridTableBodyRow / DataGridTableBodyRowCell: body chrome with onRowClick, expandable state, pinned-cell classes",
+  "DataGridTableBodyRowExpandded: expanded content renderer (uses column meta expandedContent)",
+  "DataGridTableBodyRowSkeleton / SkeletonCell: loading-state row with per-column skeleton",
+  "DataGridTableEmpty: empty-state message",
+  "DataGridTableLoader: spinner/skeleton overlay loader",
+  "DataGridTableRowSelect / DataGridTableRowSelectAll: checkbox row-selection cells",
+  "DataGridTableRowSpacer: striped-table spacer row",
+  "DataGridPagination: footer with page-size Select, prev/next buttons, first/last shortcuts, and page indicator",
+  "DataGridColumnHeader: header cell with sort direction + filter dropdown + column menu",
+  "DataGridColumnFilter: column filter popover using Command search input",
+  "DataGridColumnVisibility: dropdown of checkbox toggles for show/hide columns",
+  "DataGridTableDnd: DnD-enabled variant wrapping the table in DndContext with horizontal/vertical strategies",
+  "DataGridTableDndRowHandle / DataGridTableDndRows: row drag handle + sortable rows wrapper"
+ ],
+ "key_features": [
+  "TanStack Table v8 core with flexRender-based cell rendering",
+  "Server-side pagination/sorting/filtering with DataGridApiFetchParams/Response types",
+  "Column pinning, column resizing, column visibility, column reordering all built-in",
+  "Row reordering via @dnd-kit with vertical/horizontal sorting strategies",
+  "Expandable rows using ColumnMeta.expandedContent callback",
+  "Row selection with select-all header checkbox",
+  "Sticky header support via headerSticky layout flag",
+  "Skeleton loading mode with per-column skeleton nodes",
+  "Dense mode, cell-border mode, striped mode, row-rounded mode all toggleable",
+  "Column filter popover using Command primitive for searchable filter values",
+  "Pagination footer with page-size Select and first/prev/next/last controls",
+  "Mouse/Touch/Keyboard sensors for cross-device drag support",
+  "restrictToParentElement and restrictToVerticalAxis dnd-kit modifiers"
+ ],
+ "interactions": [
+  "Click column header to toggle sort asc/desc/clear",
+  "Drag column resize handle to change width",
+  "Drag column header to reorder (with movableColumns layout)",
+  "Drag row handle to reorder rows (with rowsDraggable layout)",
+  "Click row checkbox to select; click header checkbox to select all",
+  "Click row to trigger onRowClick callback",
+  "Click expand chevron to reveal expandedContent",
+  "Open column visibility dropdown to toggle column show/hide",
+  "Open column filter popover to filter by value(s)",
+  "Change page-size Select to update pageSize",
+  "Click prev/next/first/last pagination buttons"
+ ],
+ "when_to_use": [
+  "Large admin dashboards with sortable/filterable data (users, orders, transactions)",
+  "CRM contact/deal lists with column pinning and row reordering",
+  "Back-office inventory or product grids",
+  "Analytics tables requiring expandable row detail views",
+  "Anywhere you need a TanStack-powered grid with shadcn styling and dnd-kit drag interactions"
+ ],
+ "when_not_to_use": [
+  "Simple read-only HTML tables (overkill — use plain <table>)",
+  "Marketing pricing tables (use Card layouts)",
+  "Mobile-first lists (use List/Card stacks instead)"
+ ],
+ "accessibility_notes": "Built on TanStack Table which provides proper ARIA grid roles; row selection uses native Checkbox primitives with aria-label support. Drag handles (GripVertical) need explicit aria-labels for screen-reader users. Keyboard sorting is supported through header focus + Enter. Filter and visibility popovers use Radix Command/Popover so they are keyboard-navigable.",
+ "customization_guide": "Drive layout via the tableLayout prop (dense, cellBorder, rowBorder, rowRounded, stripped, headerBackground, headerSticky, width, columnsVisibility, columnsResizable, columnsPinnable, columnsMovable, columnsDraggable, rowsDraggable). Override chrome per region using tableClassNames (base/header/headerRow/headerSticky/body/bodyRow/footer/edgeCell). Per-column metadata (headerTitle, headerClassName, cellClassName, skeleton, expandedContent) is set in the TanStack column definition's meta field. For server-side data, pass a manually constructed TanStack table and update recordCount + isLoading as requests resolve.",
+ "dependencies": {
+  "runtime": [
+   "@tanstack/react-table",
+   "@dnd-kit/core",
+   "@dnd-kit/modifiers",
+   "@dnd-kit/sortable",
+   "@dnd-kit/utilities",
+   "class-variance-authority",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 1625,
+ "tags": [
+  "data-grid",
+  "table",
+  "tanstack-table",
+  "dnd-kit",
+  "sortable",
+  "shadcn",
+  "enterprise",
+  "dashboard",
+  "pagination",
+  "filtering",
+  "sorting",
+  "column-pinning",
+  "row-selection",
+  "drag-and-drop"
+ ],
+ "similar_components": [
+  "sean0205/data-grid-table/draggable-rows-table",
+  "sean0205/data-grid-table/draggable-columns-table",
+  "sean0205/data-grid-table/expandable-row-table"
+ ],
+ "variants": [
+  {
+   "uid": "sean0205/sean0205__data-grid-table__column-visibility-table",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/column-visibility-table",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 8
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__light-table",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/light-table",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 6
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__card-container-table",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/card-container-table",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 6
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__dense-table",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/dense-table",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 5
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__column-controls",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/column-controls",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 5
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__table-loading-skeleton",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/table-loading-skeleton",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 5
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__movable-columns-table",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/movable-columns-table",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 4
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__pinnable-columns-table",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/pinnable-columns-table",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 4
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__striped-table",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/striped-table",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 3
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__sticky-header",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/sticky-header",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 3
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__auto-width-table",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/auto-width-table",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 2
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__cell-border-table",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/cell-border-table",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 2
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__draggable-rows-table",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/draggable-rows-table",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 2
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__resizable-columns-table",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/resizable-columns-table",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 2
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__columns-icon-table",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/columns-icon-table",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__row-selection-table",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/row-selection-table",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__sortable-columns-table",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/sortable-columns-table",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__draggable-columns-table",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/draggable-columns-table",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "sean0205/sean0205__data-grid-table__expandable-row-table",
+   "author": "sean0205",
+   "name": "data-grid-table",
+   "slug": "data-grid-table",
+   "url": "https://21st.dev/@reui/components/data-grid-table/expandable-row-table",
+   "downloads": 125,
+   "likes": 0,
+   "bookmarks": 0
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 20
+}

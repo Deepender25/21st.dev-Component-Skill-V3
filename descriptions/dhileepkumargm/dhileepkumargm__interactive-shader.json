@@ -1,0 +1,98 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/interactive-shader",
+ "name": "interactive-shader",
+ "slug": "interactive-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__interactive-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/interactive-shader",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/interactive-shader/default/preview.1756395751936.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/interactive-shader/default/video.1756395751936.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 41,
+ "created_at": "2025-08-28T15:42:31.937418",
+ "original_prompt": null,
+ "what_it_does": "A raw-WebGL2 interactive shader playground with four live-tunable sliders (Hue, Speed, Intensity, Complexity). The fragment shader uses HSV-to-RGB conversion, 2D value noise and fBm to produce a swirling colored cloud that warps toward the mouse cursor and fades via a radial vignette. A large 'Interactive Shader' headline sits over the canvas with mix-blend-overlay, and a glass control panel anchors at the bottom center.",
+ "design_language": "Generative-art lab aesthetic on a bg-gray-900 background: a glass control panel (bg-black/50, backdrop-blur-md, white/10 border) with cyan-accent sliders anchors the bottom, while a white mix-blend-overlay headline sits over the swirling shader canvas.",
+ "aesthetic": "WebGL shader playground / generative-art tool.",
+ "components_breakdown": [
+  "ShaderComponent (default): owns the four slider state values (hue, speed, intensity, complexity) and renders ShaderCanvas + headline + control panel",
+  "useShaderAnimation (hook): compiles fragment+vertex shaders, manages WebGL state, throttled mousemove and an animation loop",
+  "ShaderCanvas (memoized): canvas component that delegates to useShaderAnimation",
+  "ControlSlider (memoized): labeled range input with value badge",
+  "Inline GLSL: hsv2rgb(), random(), noise(), fbm() and mouse-distance warping + vignette"
+ ],
+ "key_features": [
+  "WebGL2 (with WebGL1 fallback) raw shader pipeline",
+  "Throttled mousemove (16ms) for performance",
+  "Four live-tunable uniforms (hue, speed, intensity, complexity)",
+  "HSV-to-RGB conversion + fBm noise for swirling clouds",
+  "Mouse-distance warping + radial vignette",
+  "Mix-blend-overlay headline for integration with the shader",
+  "Memoized slider components with useCallback handlers"
+ ],
+ "interactions": [
+  "Drag sliders to retune Hue, Speed, Intensity, Complexity in real time",
+  "Mouse move warps the cloud field toward the cursor",
+  "Window resize updates canvas size and u_resolution"
+ ],
+ "when_to_use": [
+  "Creative-tech / generative-art playgrounds",
+  "Educational demos of raw-WebGL shader pipelines",
+  "Backgrounds for portfolio or agency sites that want a 'live tool' feel"
+ ],
+ "when_not_to_use": [
+  "Production pages needing accessibility (sliders lack labelled units, canvas is decorative)",
+  "Mobile-first contexts where per-pixel fBm is costly",
+  "Pages where the mix-blend-overlay headline may be unreadable over certain shader states"
+ ],
+ "accessibility_notes": "Sliders use proper label/value pairing and are keyboard-operable. The canvas has no role or aria-label; the headline uses mix-blend-overlay which may reduce contrast over certain shader states.",
+ "customization_guide": "Swap the fragmentShader string for a different generative pattern while keeping the uniform names (u_hue, u_speed, u_intensity, u_complexity, u_time, u_mouse, u_resolution). Add or remove ControlSlider entries to match your uniform set.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 264,
+ "tags": [
+  "background-effect",
+  "shader",
+  "webgl",
+  "interactive",
+  "control-panel",
+  "generative-art",
+  "noise",
+  "glassmorphism",
+  "playground",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "dhileepkumargm/liquid-crystal",
+  "dhileepkumargm/ethereal-ink",
+  "dhileepkumargm/sdf-dreamscape"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props",
+   "tailwind-classes"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

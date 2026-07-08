@@ -1,0 +1,98 @@
+{
+ "uid": "xordev/components/xordev/gigabit",
+ "name": "gigabit",
+ "slug": "gigabit",
+ "author": "xordev",
+ "source_path": "components/xordev/xordev__gigabit.tsx",
+ "url": "https://21st.dev/@xordev/components/gigabit",
+ "preview_url": null,
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 9,
+ "likes": 0,
+ "bookmarks": 35,
+ "created_at": "2025-09-03T18:29:39.662954",
+ "original_prompt": "Here is Gigabit component",
+ "what_it_does": "A WebGL2 fullscreen raymarched 'Gigabit' shader — 80 iterations project a ray, rotate via reflection (`dot(v,p)*v + cross(v,p)` where v is a time-varying axis), then compute step length from `cos(p.z + t*10) * 0.1` (pulsing Z) and `length(cos(p.xy)) - 0.6` (XY cosine length). Color accumulates with cosine palette offset, tanh-compressed with `/300.0`.",
+ "design_language": "Black fullscreen canvas. Output is a 3D volumetric structure with pulsing Z (10× time speed) creating a 'gigabit'-like rapid fluttering effect. The reflection-rotation provides smooth morphing.",
+ "aesthetic": "raymarched volumetric shader with rapid Z-pulse, 80 iterations",
+ "components_breakdown": [
+  "Component (default) — fixed inset-0 container",
+  "ShaderCanvas (internal) — robust WebGL2 runner with safe helpers",
+  "SHADER_SRC — 80-iter raymarcher with reflection-rotation + Z-pulse SDF",
+  "VERT_SRC — fullscreen triangle"
+ ],
+ "key_features": [
+  "80-iter raymarcher with time-varying rotation axis (`cos(t*0.25 - z*0.1 + vec3(0,2,4))`)",
+  "Reflection-rotation: `dot(v,p)*v + cross(v,p)`",
+  "Z-pulse: `cos(p.z + t*10) * 0.1` (10× time multiplier for fast flutter)",
+  "XY cosine SDF: `length(cos(p.xy)) - 0.6`",
+  "Tanh tonemap with `/300.0` compression",
+  "Standard xordev runtime (mouse, context loss, ResizeObserver)"
+ ],
+ "interactions": [
+  "Auto-animates via iTime",
+  "Mouse tracked (unused)",
+  "Context loss/recovery handled"
+ ],
+ "when_to_use": [
+  "Showcase of fast-pulsing volumetric effects",
+  "Background art for tech/telecom themes (gigabit naming)",
+  "Reference for reflection-rotation raymarching"
+ ],
+ "when_not_to_use": [
+  "Mobile — 80 iterations is GPU-heavy",
+  "Where the rapid Z-pulse could trigger photosensitivity"
+ ],
+ "accessibility_notes": "Decorative canvas. No aria-hidden. No reduced-motion respect. The rapid Z-pulse (10× time) may be uncomfortable for photosensitive users.",
+ "customization_guide": "Edit SHADER_SRC. Reduce iteration count (80.0) for performance. The `t*10` multiplier controls pulse speed — lower for calmer effect.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 263,
+ "tags": [
+  "shader",
+  "webgl2",
+  "glsl",
+  "raymarching",
+  "gigabit",
+  "volumetric",
+  "shadertoy",
+  "fullscreen",
+  "animation",
+  "background"
+ ],
+ "similar_components": [
+  "xordev/phosphor-30",
+  "xordev/nucleus",
+  "xordev/geode"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.0,2.0,4.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

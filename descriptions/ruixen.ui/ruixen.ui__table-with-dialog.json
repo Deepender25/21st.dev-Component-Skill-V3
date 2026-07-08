@@ -1,0 +1,83 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/table-with-dialog",
+ "name": "table-with-dialog",
+ "slug": "table-with-dialog",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__table-with-dialog.tsx",
+ "url": "https://21st.dev/@ruixenui/components/table-with-dialog",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/table-with-dialog/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/table-with-dialog/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 16,
+ "likes": 0,
+ "bookmarks": 81,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A scrollable user table with a sticky header and footer. Each row has a checkbox, name, email, location, status badge, balance, and a 'View Details' button that opens a dialog with full user information.",
+ "what_it_does": "A bordered user table with a sticky header and sticky footer inside a max-h-400 scroll container. Each row has a checkbox, name, email, location, status badge, balance and a 'View Details' button that opens a shadcn Dialog showing the full record. The footer shows the total user count and the sum of balances. Status badges map to default/secondary/destructive variants.",
+ "design_language": "Standard shadcn table pattern with sticky header/footer for long lists, monochrome badge palette driven by status, and a contained dialog with bold labels for the detail view. Subtle shadow-sm on the header and shadow-inner on the footer separate them from the scrolling body.",
+ "aesthetic": "Admin dashboard data table with row detail dialog",
+ "components_breakdown": [
+  "TableWithDialog (default export): scrollable table container with sticky header and footer",
+  "Sticky TableHeader: checkbox + column headers",
+  "Scrollable TableBody: per-user rows with checkbox, name, email, location, status Badge, balance, View Details Button",
+  "Per-row Dialog: opens with user details (email, location, status badge, balance)",
+  "Sticky TableFooter: total user count and balance sum"
+ ],
+ "key_features": [
+  "Sticky header and footer with z-10 and shadow separators",
+  "Status badges mapped to shadcn variants (Active=default, Inactive=secondary, Suspended=destructive)",
+  "Per-row 'View Details' dialog with full record",
+  "Row and header checkboxes (selection not actually wired to state)",
+  "Scrollable body capped at max-h-400px",
+  "Five hardcoded sample users with name, email, location, status, balance"
+ ],
+ "interactions": [
+  "Scroll table body: header and footer stay pinned",
+  "Click View Details: opens the per-row Dialog with that user's details",
+  "Click checkboxes: visual only (no selection state)",
+  "Hover rows: muted background"
+ ],
+ "when_to_use": [
+  "Admin dashboards listing users/customers with per-row detail view",
+  "Tables where total counts and sums need to remain visible during scroll",
+  "Cases where opening a dialog is preferred over a detail panel route"
+ ],
+ "when_not_to_use": [
+  "Tables that need real multi-row selection (checkboxes are not wired)",
+  "Lists where in-line editing is preferred over dialog viewing",
+  "Datasets with many columns — the dialog layout doesn't scale horizontally"
+ ],
+ "accessibility_notes": "Uses semantic table elements and shadcn primitives, but the checkboxes have no label or aria-label, and clicking 'View Details' both sets state and opens the dialog — the state is set but never read, suggesting it was intended for a controlled flow that wasn't completed.",
+ "customization_guide": "Swap the hardcoded users array for your data; the table columns and dialog layout are static JSX so adding columns means editing the header, body and footer together. The status-to-variant mapping is a ternary inside the Badge and would need updating if statuses change.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 183,
+ "tags": [
+  "table",
+  "data-table",
+  "dialog",
+  "shadcn",
+  "admin",
+  "dashboard",
+  "sticky-header",
+  "sticky-footer",
+  "badges",
+  "user-list"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

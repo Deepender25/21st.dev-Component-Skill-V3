@@ -1,0 +1,100 @@
+{
+ "uid": "haydenbleasel/components/haydenbleasel/gantt",
+ "name": "useGanttDragging",
+ "slug": "useGanttDragging",
+ "author": "haydenbleasel",
+ "source_path": "components/haydenbleasel/haydenbleasel__gantt.tsx",
+ "url": "https://21st.dev/@haydenbleasel/components/useGanttDragging",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A full Gantt chart component with horizontally draggable feature bars (via @dnd-kit), a date-axis header that auto-scales per-day width based on viewport, sticky left feature labels, context-menu actions (delete, etc.), and Jotai atoms for tracking dragging state and horizontal scroll position. Features have startAt/endAt dates and a status (id/name/color); bars render with status color and can be dragged to extend or move.",
+ "design_language": "Shadcn-admin aesthetic — Card containers, context menu for actions, lucide icons (PlusIcon, TrashIcon), clean date-fns formatted axis labels. Sticky left column for feature names with right-aligned text. Bars colored by status.",
+ "aesthetic": "SaaS project-management Gantt chart",
+ "components_breakdown": [
+  "useGanttDragging / useGanttScrollX: Exported hooks backed by Jotai atoms (draggingAtom, scrollXAtom)",
+  "Gantt: Top-level component rendering the chart card with date axis and feature rows",
+  "GanttHeader: Date axis with day/month labels, scales per-day width to fill viewport",
+  "GanttRow: Single feature row with sticky left label and draggable bar",
+  "GanttBar: Draggable bar (useDraggable + restrictToHorizontalAxis) colored by status",
+  "GanttContext: React context providing statuses, features, and update callbacks",
+  "GanttStatus / GanttFeature: Type definitions for the data model"
+ ],
+ "key_features": [
+  "Draggable bars via @dnd-kit/core with restrictToHorizontalAxis modifier",
+  "MouseSensor with activation distance to prevent accidental drags",
+  "Per-day width auto-computed from viewport width and total days",
+  "Sticky left column for feature labels",
+  "Context menu (right-click) for per-row actions like delete",
+  "Jotai atoms for cross-component dragging/scroll state",
+  "useMouse, useThrottle, useWindowScroll from @uidotdev/usehooks for performance",
+  "Lodash throttle for scroll/resize handlers",
+  "date-fns for all date math (addDays, addMonths, differenceInDays, format, etc.)"
+ ],
+ "interactions": [
+  "Drag a bar horizontally to move/extend its date range",
+  "Right-click a row opens context menu with actions",
+  "Scroll horizontally to navigate the date range",
+  "Window scroll updates the scrollX atom",
+  "Plus/Trash icons for add/delete actions"
+ ],
+ "when_to_use": [
+  "Project management dashboards needing a Gantt view",
+  "SaaS apps with feature/roadmap timelines",
+  "Anywhere users need to visually drag-and-drop date ranges"
+ ],
+ "when_not_to_use": [
+  "Apps without jotai, @dnd-kit, @uidotdev/usehooks, lodash, date-fns — heavy dependency stack",
+  "Simple read-only timelines — this is interactive and complex",
+  "Mobile-first — drag interactions are mouse-optimized"
+ ],
+ "accessibility_notes": "Draggable bars use @dnd-kit which provides keyboard support via arrows. Context menu is from shadcn (Radix ContextMenu) so ARIA semantics are inherited. Sticky left labels are real text. Bar status color is the only indicator — colorblind users may need additional cues.",
+ "customization_guide": "Provide statuses (id/name/color) and features (id/name/startAt/endAt/statusId) via the Gantt context provider. Wire onFeatureUpdate and onFeatureDelete callbacks to persist changes. Adjust the per-day width calculation in GanttHeader for different zoom levels. Add more context menu items via ContextMenuItem.",
+ "dependencies": {
+  "runtime": [
+   "@dnd-kit/core",
+   "@dnd-kit/modifiers",
+   "@uidotdev/usehooks",
+   "date-fns",
+   "jotai",
+   "lodash.throttle",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 700,
+ "tags": [
+  "gantt",
+  "chart",
+  "drag-and-drop",
+  "dnd-kit",
+  "jotai",
+  "date-fns",
+  "shadcn",
+  "saas",
+  "project-management",
+  "timeline",
+  "scheduling"
+ ],
+ "similar_components": [
+  "haydenbleasel/kanban"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

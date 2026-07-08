@@ -1,0 +1,109 @@
+{
+ "uid": "shadcn/components/shadcn/sidebar",
+ "name": "Sidebar",
+ "slug": "sidebar",
+ "author": "shadcn",
+ "source_path": "components/shadcn/shadcn__sidebar.tsx",
+ "url": "https://21st.dev/@shadcn/components/sidebar",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2024-10-09T15:23:37.415379",
+ "original_prompt": null,
+ "what_it_does": "A 21-piece composable sidebar system with a React Context state manager. The Provider tracks open/collapsed/mobile state, persists desktop state to a cookie, and wires a Cmd+B keyboard shortcut. The Sidebar supports left/right placement, three variants (sidebar/floating/inset), three collapsible modes (offcanvas/icon/none), and renders as a Sheet on mobile. Subcomponents cover header, footer, content, groups, menus, sub-menus, badges, skeletons, separators, inputs, rails, triggers, insets, and a useSidebar hook.",
+ "design_language": "Flat shadcn sidebar — 16rem (mobile 18rem, icon 3rem) widths with bg-sidebar token. Slide animations use duration-200 ease-linear. The icon-collapsed mode shrinks menu buttons to 8x8 squares and hides labels, group labels, and sub-menus. Tooltips appear on hover when collapsed. Floating/inset variants add padding and rounded-lg shadows.",
+ "aesthetic": "SaaS app sidebar, minimalist, neutral-palette, dashboard.",
+ "components_breakdown": [
+  "SidebarProvider — context root with cookie persistence, mobile detection, Cmd+B shortcut",
+  "Sidebar — main panel with side/variant/collapsible props, renders as Sheet on mobile",
+  "SidebarTrigger — ghost icon Button with PanelLeft icon that calls toggleSidebar",
+  "SidebarRail — thin vertical bar with cursor resize hints for click-to-toggle",
+  "SidebarInset — main content area that responds to sidebar state via peer-data selectors",
+  "SidebarInput — compact Input (h-8) styled for sidebar context",
+  "SidebarHeader / SidebarFooter — flex-col gap-2 p-2 slots",
+  "SidebarContent — flex-1 overflow-auto region between header and footer",
+  "SidebarSeparator — muted-foreground divider with mx-2",
+  "SidebarGroup / SidebarGroupLabel / SidebarGroupAction / SidebarGroupContent — labeled section composition",
+  "SidebarMenu / SidebarMenuItem — list-based menu structure",
+  "SidebarMenuButton — cva-styled button with default/outline variants and default/sm/lg sizes, optional tooltip and isActive support",
+  "SidebarMenuAction — right-aligned action button with showOnHover option",
+  "SidebarMenuBadge — numeric badge positioned to match button size",
+  "SidebarMenuSkeleton — loading placeholder with random-width text bar and optional icon",
+  "SidebarMenuSub / SidebarMenuSubItem / SidebarMenuSubButton — nested sub-menu with left border indent",
+  "useSidebar — context hook (throws if used outside SidebarProvider)"
+ ],
+ "key_features": [
+  "Context-driven state with cookie persistence (sidebar_state, 7-day max-age)",
+  "Cmd+B / Ctrl+B keyboard shortcut to toggle the sidebar",
+  "Mobile detection via useIsMobile hook (768px breakpoint); renders as Sheet on mobile",
+  "Three variants: sidebar (full bleed), floating (rounded + shadow), inset (padded main)",
+  "Three collapsible modes: offcanvas (slides away), icon (shrinks to 3rem with icon-only buttons), none (static)",
+  "Tooltip auto-shown on SidebarMenuButton when sidebar is collapsed",
+  "Left/right placement via side prop",
+  "Icon-collapsed mode hides labels, group labels, sub-menus, and badges"
+ ],
+ "interactions": [
+  "Click SidebarTrigger or SidebarRail to toggle open/collapsed",
+  "Cmd+B / Ctrl+B keyboard shortcut toggles the sidebar",
+  "Hover on collapsed menu buttons shows tooltip",
+  "showOnHover on SidebarMenuAction reveals action on hover",
+  "Mobile: Sheet opens via state and slides from the configured side",
+  "Active menu items get bg-sidebar-accent + text-sidebar-accent-foreground"
+ ],
+ "when_to_use": [
+  "Dashboard applications with multi-level navigation",
+  "Admin panels with grouped menu sections and badges",
+  "Documentation sites with collapsible category trees",
+  "Apps that need a persistent sidebar on desktop and a Sheet drawer on mobile"
+ ],
+ "when_not_to_use": [
+  "Simple top-bar navbars — use NavigationMenu",
+  "Mobile-only apps where the sidebar is always a drawer — use Sheet directly",
+  "Marketing sites where the sidebar would compete with content"
+ ],
+ "accessibility_notes": "SidebarTrigger has an sr-only \"Toggle Sidebar\" label. SidebarRail has aria-label and title=\"Toggle Sidebar\". The Root sets role=\"region\" and aria-roledescription=\"carousel\"-equivalent semantics are not used here. Menu buttons support isActive for aria-current indication via data attributes; consumers should add aria-current=\"page\" for true active-page semantics.",
+ "customization_guide": "Tweak SIDEBAR_WIDTH, SIDEBAR_WIDTH_MOBILE, SIDEBAR_WIDTH_ICON constants at the top of the file. Add new sidebarMenuButtonVariants by extending the cva. Theme via --sidebar, --sidebar-foreground, --sidebar-accent, --sidebar-border CSS variables in globals.css. Use collapsible=\"icon\" for an icon-rail layout that stays visible when collapsed.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-slot",
+   "class-variance-authority",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 764,
+ "tags": [
+  "sidebar",
+  "shadcn",
+  "primitive",
+  "navigation",
+  "dashboard",
+  "tailwind",
+  "ui-primitive",
+  "minimalist",
+  "accessibility",
+  "context",
+  "responsive"
+ ],
+ "similar_components": [
+  "shadcn/components/shadcn/navigation-menu",
+  "shadcn/components/shadcn/sheet",
+  "shadcn/components/shadcn/use-mobile"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

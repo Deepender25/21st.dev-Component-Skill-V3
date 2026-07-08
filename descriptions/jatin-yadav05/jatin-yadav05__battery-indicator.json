@@ -1,0 +1,91 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/battery-indicator",
+ "name": "battery-indicator",
+ "slug": "battery-indicator",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__battery-indicator.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/battery-indicator",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an SVG battery indicator with body, terminal, fill (width proportional to level), optional charging bolt, and optional percentage text. Supports four themes (default/minimal/neon/glass), auto color scheme (green/amber/red/blue by level or charging), custom color maps, charging pulse, and low-battery pulse animations. Fill width animates smoothly via CSS transition.",
+ "design_language": "Clean SVG battery with theme variants — default (drop-shadow + 1.5 stroke), minimal (no filter + 1.5 stroke), neon (colored drop-shadow + 2 stroke), glass (subtle shadow + 1 stroke + glassmorphic fill with linear-gradient). Auto color scheme transitions through green (high/charging) → blue (medium) → amber (medium-low) → red (low) with hex codes.",
+ "aesthetic": "Versatile SVG battery indicator with themes and pulse animations.",
+ "components_breakdown": [
+  "Battery (named export): main SVG accepting level, size, isCharging, showPercentage, showBolt, theme, colorScheme, animation, className props",
+  "Battery body: rect with stroke and optional glass fill",
+  "Battery terminal: small rect on the right",
+  "Battery fill: rect with width = level% and color from getBatteryColor",
+  "Charging bolt: SVG path lightning bolt with chargePulse animation",
+  "Percentage text: SVG text with color based on theme/level",
+  "Pulse keyframes: chargePulse (2s scale 1→1.05) and lowBatteryPulse (1.5s opacity 1→0.4)"
+ ],
+ "key_features": [
+  "Four themes: default, minimal, neon (drop-shadow), glass (glassmorphic fill)",
+  "Auto color scheme: green (high/charging), blue (medium), amber (medium-low), red (low ≤15%)",
+  "Custom colorScheme: success/warning/danger/info or {level: color} map",
+  "Charging bolt with chargePulse animation (2s scale)",
+  "Low-battery pulse (1.5s opacity) when level ≤ 15% and not charging",
+  "Smooth fill width transition (800ms ease by default)",
+  "Configurable animation duration, delay, chargingPulse, lowBatteryPulse",
+  "Per-part className overrides (container/battery/fill/terminal/text/bolt)",
+  "Dark-mode-aware via currentColor for stroke/terminal"
+ ],
+ "interactions": [
+  "Level changes: fill width animates, color updates per scheme",
+  "Charging: bolt appears with pulse, fill turns green",
+  "Low battery (≤15%): pulse animation on container"
+ ],
+ "when_to_use": [
+  "Dashboard widgets showing device battery level",
+  "Mobile/PWA status indicators",
+  "IoT device monitoring UIs"
+ ],
+ "when_not_to_use": [
+  "Apps not needing battery status",
+  "Apps requiring very small inline indicators (default size is 100px)",
+  "Apps where the SVG complexity is overkill"
+ ],
+ "accessibility_notes": "Battery is an SVG without role='img' or aria-label — add these for SR access. The percentage text is inside the SVG but not always shown (hidden when charging). Color-only encoding (red/amber/green) may fail WCAG color-contrast for colorblind users — always pair with text or icon.",
+ "customization_guide": "Pass level (0-100), size, isCharging, showPercentage, showBolt, theme, colorScheme, animation via props. The battery dimensions (60x30 body, 4x12 terminal, 4 corner radius) are constants. Color hex codes (#10b981/#f59e0b/#ef4444/#3b82f6) are in getBatteryColor. Per-part className overrides allow deep customization.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 275,
+ "tags": [
+  "battery",
+  "indicator",
+  "svg",
+  "status",
+  "dashboard",
+  "themes",
+  "charging",
+  "pulse",
+  "widget",
+  "data-visualization"
+ ],
+ "similar_components": [
+  "jatin-yadav05/mini-chart",
+  "jatin-yadav05/progress-bar",
+  "jatin-yadav05/analytics-bento"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

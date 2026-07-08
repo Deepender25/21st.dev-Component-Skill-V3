@@ -1,0 +1,89 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/kinetic-log-stream",
+ "name": "kinetic-log-stream",
+ "slug": "kinetic-log-stream",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__kinetic-log-stream.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/kinetic-log-stream",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Simulated live log stream that appends a new entry every 1.5s with a random type (INFO/SUCCESS/WARNING/ERROR), icon, timestamp and message, keeping the latest 20 logs. Each log animates in from the left with a spring transition and exits to the right; a terminal-style chrome (traffic-light dots, /var/log/system.log header) wraps the stream.",
+ "design_language": "Developer console aesthetic with a 24px grid background, a black/50 backdrop-blur terminal panel, a slate-900/80 chrome header with traffic-light dots, and color-coded log types (blue/green/yellow/red) using lucide-react icons. Monospace body text and a bottom black/80 fade reinforce the live-feed feel.",
+ "aesthetic": "Live developer console log stream with spring-driven log entries.",
+ "components_breakdown": [
+  "KineticLogStream — top-level section with grid background, heading, terminal panel and the AnimatePresence log list",
+  "logTypes / logMessages — inline arrays defining the 4 log types and 10 sample messages"
+ ],
+ "key_features": [
+  "Setinterval-driven log generation every 1.5s with random type and message",
+  "Latest-20 rolling window via setLogs(prev => [newLog, ...prev.slice(0, 19)])",
+  "Spring entrance (stiffness 300, damping 20) and exit animation via AnimatePresence",
+  "Color-coded log types with lucide-react icons (Info/CheckCircle/AlertTriangle)",
+  "Terminal chrome with traffic-light dots and /var/log/system.log header",
+  "Auto-scroll reset to top on new logs",
+  "Grid background pattern via dual linear-gradients"
+ ],
+ "interactions": [
+  "New logs slide in from the left with a spring animation",
+  "Logs older than 20 entries exit to the right",
+  "Heading and panel fade up with staggered framer-motion delays"
+ ],
+ "when_to_use": [
+  "Dev-tool or infrastructure product heroes wanting a live-feed motif",
+  "Status page or monitoring dashboards showcasing real-time events",
+  "Marketing pages for observability or logging platforms",
+  "Conference demos that need a 'live system' visual"
+ ],
+ "when_not_to_use": [
+  "Production monitoring — the logs are random mock data, not real",
+  "Accessibility-critical contexts (the stream auto-updates without pause)",
+  "Pages where a terminal aesthetic clashes with the brand"
+ ],
+ "accessibility_notes": "Logs use semantic span elements with text content, but the auto-updating list is not announced to screen readers (no aria-live region). Add aria-live='polite' on the log container and aria-atomic='false' to announce new entries. Color is reinforced by icon + text label, which is good for colorblind users.",
+ "customization_guide": "Log types, messages and the 1.5s interval are inline constants — swap logMessages for real data and wire logTypes to your severity taxonomy. The terminal chrome (header text, traffic-light dots) and grid background are Tailwind classes easy to restyle. To stop the stream, clear the interval based on a paused prop.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 132,
+ "tags": [
+  "log-stream",
+  "terminal",
+  "developer",
+  "framer-motion",
+  "dark-mode",
+  "dashboard",
+  "saas",
+  "live-feed",
+  "lucide",
+  "marketing"
+ ],
+ "similar_components": [
+  "dhileepkumargm/analytics-dashboard",
+  "dhileepkumargm/sonic-waveform",
+  "dhileepkumargm/data-grid-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

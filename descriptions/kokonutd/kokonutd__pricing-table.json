@@ -1,0 +1,89 @@
+{
+ "uid": "kokonutd/components/kokonutd/pricing-table",
+ "name": "PricingTable",
+ "slug": "pricing-table",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__pricing-table.tsx",
+ "url": "https://21st.dev/@kokonutd/components/pricing-table",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/pricing-table.png",
+ "video_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/pricing-table.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 328,
+ "likes": 24,
+ "bookmarks": 276,
+ "created_at": "2025-01-09T14:19:26.481108",
+ "original_prompt": "A feature comparison pricing table component with animated pricing, interval switching, and plan selection.",
+ "what_it_does": "Renders a feature-comparison pricing table with a Monthly/Yearly toggle, plan selector buttons (with animated price via NumberFlow that morphs the currency value), and a comparison matrix where each row is a feature and each column is a plan. A shouldShowCheck helper resolves feature-inclusion by plan level (all > pro > starter). The selected plan's column is highlighted with a blue ring + blue-50 wash on included features, and a 'Get started with {Plan}' CTA at the bottom.",
+ "design_language": "Clean shadcn-style pricing table — zinc-200/zinc-800 hairline borders, blue-500 selection ring, blue-100/blue-900 popular badge, blue-50/blue-900/20 selected-column highlight, blue-500 CheckIcon vs zinc-300 dash. NumberFlow provides smooth numeric tweening when toggling intervals.",
+ "aesthetic": "Crisp shadcn pricing comparison table with animated NumberFlow prices.",
+ "components_breakdown": [
+  "PricingTable (named export) — accepts features/plans/onPlanSelect/defaultPlan/defaultInterval, manages isYearly + selectedPlan state, renders the toggle + plan selector cards + comparison matrix + CTA",
+  "shouldShowCheck (internal helper) — resolves feature inclusion by plan level (all > pro > starter)",
+  "PricingFeature (interface) — name + included: PlanLevel | null",
+  "PricingPlan (interface) — name + level + price{monthly,yearly} + popular?"
+ ],
+ "key_features": [
+  "Monthly/Yearly toggle with active state (bg-zinc-100 dark:bg-zinc-800)",
+  "Plan selector cards with blue-500 ring-2 on selected plan",
+  "NumberFlow animated price morphing (currency USD format, stripIfInteger)",
+  "Popular plan badge (blue-100/blue-900 text-blue-600/blue-300)",
+  "Comparison matrix: feature rows × plan columns, blue CheckIcon for included, zinc-300 dash otherwise",
+  "Selected plan column highlighted (font-medium + blue-50/blue-900/20 row wash on included features)",
+  "CTA button label dynamically reflects selected plan name",
+  "Horizontal scroll on the matrix (min-w-[640px])"
+ ],
+ "interactions": [
+  "Click Monthly/Yearly — toggles isYearly, prices morph via NumberFlow",
+  "Click a plan card — selects it (ring-2 highlight), updates matrix + CTA label",
+  "Hover matrix — selected-column rows get blue-50/blue-900/20 wash"
+ ],
+ "when_to_use": [
+  "SaaS pricing pages with feature-comparison matrices",
+  "Multi-tier plans where customers compare features side-by-side",
+  "Pages needing animated price transitions on billing toggle"
+ ],
+ "when_not_to_use": [
+  "Apps without @number-flow/react installed",
+  "Single-tier pricing (the table format is overkill for one plan)"
+ ],
+ "accessibility_notes": "Toggle and plan selector are real <button type='button'>. Matrix uses divs (not a real <table>), so screen readers won't announce it as a table — semantically weaker. No aria-pressed on the toggle. CheckIcon is decorative. Color contrast is good.",
+ "customization_guide": "Pass features: PricingFeature[] (name + included: PlanLevel | null) and plans: PricingPlan[] (name + level + price{monthly,yearly} + popular?). Optionally onPlanSelect(planLevel), defaultPlan, defaultInterval ('monthly'|'yearly'), containerClassName, buttonClassName. The plan-level hierarchy (all > pro > starter) is in shouldShowCheck — extend for additional tiers. NumberFlow format (USD, stripIfInteger) is inline. CTA color (blue-500) is in the Button className.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-icons",
+   "@number-flow/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 212,
+ "tags": [
+  "pricing",
+  "comparison-table",
+  "feature-matrix",
+  "number-flow",
+  "monthly-yearly",
+  "shadcn",
+  "tailwind",
+  "dark-mode",
+  "saas",
+  "plan-selector"
+ ],
+ "similar_components": [
+  "kokonutd/pricing-section",
+  "kokonutd/pricing-cards",
+  "kokonutd/modal-pricing"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

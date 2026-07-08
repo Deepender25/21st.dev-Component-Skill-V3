@@ -1,0 +1,97 @@
+{
+ "uid": "m.umairwaheedansari/components/m.umairwaheedansari/tunnel-hero",
+ "name": "tunnel-hero",
+ "slug": "tunnel-hero",
+ "author": "m.umairwaheedansari",
+ "source_path": "components/m.umairwaheedansari/m.umairwaheedansari__tunnel-hero.tsx",
+ "url": "https://21st.dev/@UmairXD/components/tunnel-hero",
+ "preview_url": "https://cdn.21st.dev/m.umairwaheedansari/tunnel-hero/default/preview.1755254863876.png",
+ "video_url": "https://cdn.21st.dev/m.umairwaheedansari/tunnel-hero/default/video.1755254863876.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 256,
+ "likes": 0,
+ "bookmarks": 412,
+ "created_at": "2025-08-15T10:48:00.394000",
+ "original_prompt": null,
+ "what_it_does": "Renders a fullscreen Three.js hero where a custom GLSL fragment shader draws an infinite point-cloud tunnel that twists and scrolls toward the camera over time. Overlaid headline text 'TUNNEL' pulses above the canvas, and the animation pauses when the tab is hidden. A second TunnelTheme export renders the same shader inside a fixed-height container.",
+ "design_language": "Cyberpunk / sci-fi hero: pure black background with monochrome white point lights travelling through a curved SDF tunnel. The overlay uses ultra-bold tracking-tighter gradient-clipped text and a thin gradient underline that pulses in sync.",
+ "aesthetic": "infinite point-cloud tunnel hero with monochrome cyberpunk type",
+ "components_breakdown": [
+  "useIsMobile — matchMedia-based hook returning whether the viewport is ≤768px",
+  "createThreeForCanvas / disposeThree — helpers to create and tear down a WebGLRenderer, scene, camera, shader material, and plane mesh",
+  "TunnelShowcase (default export) — fullscreen canvas + TUNNEL headline overlay with RAF loop, resize handler, and visibility pause",
+  "TunnelTheme — named export rendering the same shader inside a w-full h-96 container with ResizeObserver"
+ ],
+ "key_features": [
+  "Custom GLSL fragment shader with 96 tunnel layers, 128 ring points, and a curved tunnel path",
+  "Three.js WebGLRenderer with capped pixel ratio (max 2) for performance",
+  "RAF loop with delta-time speed multiplier (0.5x)",
+  "Pause on document.visibilitychange to save CPU when tab hidden",
+  "Responsive: matchMedia-driven text sizing for mobile vs desktop",
+  "Two layout variants: fullscreen hero and contained theme block"
+ ],
+ "interactions": [
+  "Scroll or move the mouse — purely visual (no pointer input wired to shader)",
+  "Tab visibility toggles animation pause/resume",
+  "Window resize debounced via rAF updates renderer size and iResolution uniform"
+ ],
+ "when_to_use": [
+  "Cyberpunk or sci-fi product launch heroes",
+  "Creative agency landing pages needing a striking background",
+  "Demos showcasing custom GLSL with Three.js",
+  "Tech or gaming brand reveal moments"
+ ],
+ "when_not_to_use": [
+  "Devices without WebGL support",
+  "Performance-critical mobile pages where a heavy shader hurts FPS",
+  "Sites where the headline must remain crisp above the animation"
+ ],
+ "accessibility_notes": "The canvas is decorative but has no aria-hidden attribute. The headline is real text and readable, but the shader has no reduced-motion fallback. Ensure content is duplicated as plain text elsewhere for screen readers.",
+ "customization_guide": "Tweak the shader by editing fragmentShader constants (TUNNEL_LAYERS, RING_POINTS, POINT_SIZE, SPEED, POINT_COLOR_A/B). The animate loop multiplies delta by 0.5 — adjust for speed. Use TunnelTheme for a contained block instead of fullscreen.",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 343,
+ "tags": [
+  "hero",
+  "three-js",
+  "webgl",
+  "glsl",
+  "shader",
+  "tunnel",
+  "cyberpunk",
+  "background-effect",
+  "animation",
+  "responsive",
+  "fullscreen"
+ ],
+ "similar_components": [
+  "m.umairwaheedansari/siri-orb",
+  "m.umairwaheedansari/particles-bg"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props",
+   "tailwind-classes"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

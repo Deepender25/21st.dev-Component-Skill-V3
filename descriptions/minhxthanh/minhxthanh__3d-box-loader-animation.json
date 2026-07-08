@@ -1,0 +1,82 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/3d-box-loader-animation",
+ "name": "3d-box-loader-animation",
+ "slug": "3d-box-loader-animation",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__3d-box-loader-animation.tsx",
+ "url": "https://21st.dev/@thanh/components/3d-box-loader-animation",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/3d-box-loader-animation/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/3d-box-loader-animation/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 425,
+ "likes": 0,
+ "bookmarks": 612,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a 3D box loader with 8 cubes that stack and drop into place on a 3D ground plane",
+ "what_it_does": "Renders a pure-CSS 3D loader: 8 cube boxes fly in from 8 different off-screen positions and stack on a 3D ground plane, then drop away — looping every 3s. The ground plane rotates with preserve-3d transform-style, and two mask panels (rotated ±20.5°) appear mid-cycle to hide the stack/unstack transition. Each cube has 3 visible faces (front, top, side) with brightness filters for shading. Mobile zooms to 0.44× at max-width: 480px.",
+ "design_language": "Pure-CSS 3D loader with black/dark-gray cubes on a transparent background, transform-style: preserve-3d, and per-cube keyframes for translate + rotateY/X/Z scale. The aesthetic is a refined 3D cube loader reminiscent of Dribbble shots. The mask panels must match the page background (#e5e7eb gray).",
+ "aesthetic": "Refined 3D cube loader with 8 boxes stacking on a rotated ground plane.",
+ "components_breakdown": [
+  "Loader (default export) — top-level wrapper rendering the .loader container with 8 .box children and a .ground div, plus a <style> block with all keyframes and CSS variables"
+ ],
+ "key_features": [
+  "8 cubes (.box0 through .box7) each with unique start position (--x, --y) and box-move/box-scale keyframes",
+  "Per-cube staggered animation: box0 at 12%, box1 at 16%, ... box7 at 40%",
+  "3D ground plane with rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) and preserve-3d",
+  "Two mask panels (.loader:before/after) rotated ±20.5° with translateZ(200px), background must match page (#e5e7eb)",
+  "Ground-shine pseudo-elements with linear-gradient and opacity pulse for specularity",
+  "Per-cube face brightness filters (--b: 1.2 / 1.4) for 3D shading illusion",
+  "Mobile zoom: 0.44 at max-width: 480px via @media query",
+  "Pure CSS — no JavaScript animation, just CSS keyframes",
+  "3s --duration variable controls the entire cycle"
+ ],
+ "interactions": [
+  "Animation loops automatically every 3s — no user interaction"
+ ],
+ "when_to_use": [
+  "App loading screens that want a distinctive 3D loader",
+  "Premium product launches where the loader reinforces quality",
+  "Anywhere a pure-CSS 3D loader is preferred over JS animation",
+  "Pages where the gray (#e5e7eb) background matches the surrounding"
+ ],
+ "when_not_to_use": [
+  "Pages with a non-gray background — the mask panels must match the page bg",
+  "Apps that need a smaller or larger cube count (this is hardcoded to 8)",
+  "Reduced-motion contexts — there's no pause for the 3s loop",
+  "Contexts where pure-CSS 3D transforms perform poorly (older mobile GPUs)"
+ ],
+ "accessibility_notes": "The loader is purely decorative and not marked aria-hidden. There's no text equivalent. No reduced-motion fallback exists — the 3s loop runs continuously. If used as a real loading indicator, an aria-live='polite' status message should accompany it.",
+ "customization_guide": "Tweak the --primary (rgba(0,0,0,1)) and --primary-light (#333333) CSS variables to retheme the cubes. Change --duration (3s) for slower/faster cycles. The mask panels' background (#e5e7eb) MUST match your page background — change it if your page uses a different color. Adjust the mobile zoom (0.44) in the @media query.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 173,
+ "tags": [
+  "loader",
+  "3d",
+  "css",
+  "animation",
+  "cube",
+  "stacking",
+  "keyframes",
+  "preserve-3d",
+  "minimalist"
+ ],
+ "similar_components": [
+  "minhxthanh/weave-spinner"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

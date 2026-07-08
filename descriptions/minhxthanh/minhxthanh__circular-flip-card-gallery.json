@@ -1,0 +1,91 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/circular-flip-card-gallery",
+ "name": "circular-flip-card-gallery",
+ "slug": "circular-flip-card-gallery",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__circular-flip-card-gallery.tsx",
+ "url": "https://21st.dev/@thanh/components/circular-flip-card-gallery",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/circular-flip-card-gallery/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/circular-flip-card-gallery/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 575,
+ "likes": 0,
+ "bookmarks": 869,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a circular gallery of 16 flip cards that slowly rotates; hover a card to flip it and reveal title + description",
+ "what_it_does": "Renders 16 flip cards arranged in a slowly rotating circle (0.00005 rad/frame). Each card has a front image side and a back side with title + description; hovering flips the card 180° via group-hover:rotateY(180deg) and scales it to 110%. A centered headline ('The Future is Built on Artificial Intelligence') with 'Hover to Explore' subtitle sits on top. The gallery uses ResizeObserver for responsive sizing and a 40% radius for the circle.",
+ "design_language": "Dark gallery aesthetic with #0A0A0A background, neutral-700 borders, neutral-900 card backs, and a centered white headline with text-shadow:0 4px 10px rgba(0,0,0,0.5). Cards use [perspective:1000px] and [transform-style:preserve-3d] for the flip. The 0.00005 rad/frame rotation creates an almost-imperceptible continuous spin.",
+ "aesthetic": "Dark circular flip-card gallery with 16 cards slowly rotating around a centered AI headline.",
+ "components_breakdown": [
+  "FlipCard — per-card component with front image, back title+description, hover-flip via group-hover:rotateY(180deg), and scale-110 on hover",
+  "CircularGallery (default export) — top-level main with galleryRef, size state, rotation state, ResizeObserver for sizing, and requestAnimationFrame rotation loop"
+ ],
+ "key_features": [
+  "16 flip cards positioned via cos/sin on a circle of radius = size * 0.4",
+  "Per-card angle: (index / 16) * 2π - π/2 + rotation",
+  "Continuous rotation at 0.00005 rad/frame via requestAnimationFrame",
+  "Each card rotates to face outward: transform includes rotate((angle + π/2) * (180/π)deg)",
+  "Hover flip via group-hover:[transform:rotateY(180deg)] with [transform-style:preserve-3d]",
+  "[backface-visibility:hidden] on both front and back for clean flip",
+  "Hover scale-110 and z-20 for raised card",
+  "Front: object-cover image with onError fallback to placehold.co",
+  "Back: bg-neutral-900 with title (xs/sm bold) and description (10px/xs)",
+  "ResizeObserver keeps size state synced to gallery width",
+  "Responsive max-widths: 340px → 500px → 650px across sm/md",
+  "Centered headline with text-shadow and uppercase tracking-widest 'Hover to Explore' subtitle"
+ ],
+ "interactions": [
+  "Hover a card — flips 180° to reveal title + description, scales to 110%, raises z-index to 20",
+  "Auto-rotation — the entire gallery rotates continuously at 0.00005 rad/frame",
+  "Window resize — ResizeObserver updates the gallery size and re-positions cards"
+ ],
+ "when_to_use": [
+  "Showcase galleries that want a distinctive circular layout with hover-reveal details",
+  "Portfolio or photography sites with 8-20 items",
+  "AI product marketing pages that want a memorable gallery moment",
+  "Anywhere a slow-rotating circular flip card composition fits"
+ ],
+ "when_not_to_use": [
+  "Touch-only contexts — hover-flip doesn't work on touch",
+  "Performance-critical mobile pages — 16 cards + 3D transforms + RAF rotation can jank",
+  "Pages where the 16-card count is too many/few (the array is hardcoded)",
+  "Accessibility-critical contexts — the flip has no keyboard equivalent"
+ ],
+ "accessibility_notes": "Images have alt text (good). Headline uses h1, subtitle uses p. However, the flip cards are bare <div>s without role/tabindex/aria-label — keyboard users cannot flip them. The continuous rotation has no reduced-motion fallback. The card titles/descriptions on the back are not reachable without hover.",
+ "customization_guide": "Edit the `cardData` array (image, title, description) for your own cards. Adjust the rotation speed (0.00005) and radius factor (size * 0.4) for different motion. The card sizes (w-24 h-32 md:w-28 md:h-36) can be tuned. The hover scale (110%) and flip duration (700ms) are in the className. Replace the centered headline ('The Future is Built on Artificial Intelligence') inline.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 210,
+ "tags": [
+  "gallery",
+  "flip-card",
+  "circular",
+  "rotation",
+  "hover-animation",
+  "showcase",
+  "marketing",
+  "tailwind",
+  "3d",
+  "interactive"
+ ],
+ "similar_components": [
+  "minhxthanh/arc-gallery-hero-component",
+  "minhxthanh/carousel-circular-image-gallery",
+  "minhxthanh/flip-gallery"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

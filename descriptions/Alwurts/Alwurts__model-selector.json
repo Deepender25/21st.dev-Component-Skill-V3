@@ -1,0 +1,86 @@
+{
+ "uid": "Alwurts/components/Alwurts/model-selector",
+ "name": "model-selector",
+ "slug": "model-selector",
+ "author": "Alwurts",
+ "source_path": "components/Alwurts/Alwurts__model-selector.tsx",
+ "url": "https://21st.dev/@Alwurts/components/model-selector",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A model-picker dropdown built on shadcn Select that lets users choose between six pre-defined LLM models (deepseek-chat, deepseek-r1-distill-llama-70b, llama-3.3-70b-versatile, llama-3.1-8b-instant, gpt-4o, gpt-4o-mini). Each option shows a brand SVG icon (DeepSeek, Groq, OpenAI) next to the model name. The `disabledModels` prop greys out specific entries. Typed via a `Model` union and an `onChange` callback that returns the selected Model.",
+ "design_language": "Standard shadcn Select styling with a `nodrag` class (suggesting use inside a react-flow or dnd context). Each option pairs a small 1em SVG logo with the model string for at-a-glance brand recognition. Brand colors are baked into the SVG paths (Groq's orange-red, DeepSeek's blue); OpenAI uses currentColor.",
+ "aesthetic": "AI playground model picker; developer-tooling dropdown.",
+ "components_breakdown": [
+  "ModelSelector — root Select wrapper with value/onChange/disabledModels props",
+  "MODELS — readonly array of supported model strings",
+  "Model — union type derived from MODELS",
+  "ModelIcons — record mapping each Model to its brand SVG component",
+  "Groq / OpenAI / DeepSeek — inline brand SVG icon components (sourced from svgl.app)"
+ ],
+ "key_features": [
+  "Six pre-defined LLM models with brand icons (DeepSeek, Groq, OpenAI)",
+  "Type-safe via Model union type derived from MODELS const array",
+  "disabledModels prop greys out specific entries",
+  "Built on shadcn Select (Radix UI) for keyboard and a11y support",
+  "Brand SVGs included inline — no external icon dependency",
+  "nodrag className for use inside drag-and-drop contexts"
+ ],
+ "interactions": [
+  "Click trigger — opens the dropdown",
+  "Click item — selects the model and closes",
+  "Keyboard — shadcn Select provides full arrow-key/Enter/Esc support"
+ ],
+ "when_to_use": [
+  "AI chat or playground UIs where users pick the LLM",
+  "Model comparison tools that need to disable certain models per scenario",
+  "Workflow builders where the selector lives inside a draggable node"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn Select installed",
+  "Cases needing a custom model list not covered by the six pre-defined entries — you'd have to extend MODELS and ModelIcons",
+  "Lightweight dropdowns where the brand icons are unnecessary"
+ ],
+ "accessibility_notes": "Built on Radix Select which provides robust keyboard navigation, focus management and ARIA. Each option's text is the model name (screen-reader friendly); the icon is decorative but lacks aria-hidden — minor issue.",
+ "customization_guide": "Extend the MODELS array and add a matching entry to ModelIcons to support new models. The SelectTrigger has `w-full` and `nodrag` — override via className. Brand SVGs are inline; replace by editing the icon components. The disabledModels prop is the only runtime filter.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-select"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 124,
+ "tags": [
+  "select",
+  "model-picker",
+  "dropdown",
+  "ai-chat",
+  "shadcn",
+  "radix-ui",
+  "brand-icons",
+  "developer-tooling",
+  "llm",
+  "playground"
+ ],
+ "similar_components": [
+  "Alwurts/chat-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

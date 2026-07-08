@@ -1,0 +1,125 @@
+{
+ "uid": "abdulali254/components/abdulali254/aurora-button/aurora-button",
+ "name": "AuroraButton",
+ "slug": "aurora-button",
+ "author": "abdulali254",
+ "source_path": "components/abdulali254/abdulali254__aurora-button__aurora-button.tsx",
+ "url": "https://21st.dev/@krittyz/components/aurora-button/aurora-button",
+ "preview_url": "https://cdn.21st.dev/user_2sL0eM87CfXisyj7dkJIIY1lpEQ/aurora-button/default/preview.1738226297855.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 106,
+ "likes": 7,
+ "bookmarks": 167,
+ "created_at": "2025-01-30T07:15:20.345561",
+ "original_prompt": "The AuroraButton is a customizable React component that creates a button with a beautiful, animated gradient border effect. When you hover over the button, the border glows with an aurora-like effect, using a blend of purple, cyan, and emerald colors. The button itself has a dark glass-like appearance with a transparent background, making it suitable for modern, elegant user interfaces.",
+ "what_it_does": "Renders a relative-positioned wrapper containing a blurred gradient glow (purple → cyan → emerald) absolutely positioned behind a dark slate-950 button. The glow sits at 75% opacity by default and intensifies to 100% with a wider blur-xl on parent group-hover. The button itself spreads to its own className and accepts any standard button props.",
+ "design_language": "Dark glassmorphism over an aurora gradient — a near-black button face with a -inset-[2px] blurred gradient ring that doubles as both border and halo. The hover transition is purely utility-driven (opacity-75 → 100, blur-lg → blur-xl) so the aurora 'breathes' outward on hover. Default colors (purple-500, cyan-300, emerald-400) evoke northern lights; the slate-950/90 face with a slate-800 hairline border keeps the core readable.",
+ "aesthetic": "Aurora / cyberpunk-tinge dark UI button with a soft glowing gradient ring.",
+ "components_breakdown": [
+  "AuroraButton (named export): accepts className, glowClassName, children, and all native button props; renders a relative wrapper div with the blurred gradient glow as a sibling behind the actual <button>",
+  "Gradient glow layer: absolute -inset-[2px] div with bg-gradient-to-r from-purple-500 via-cyan-300 to-emerald-400, blurred and opacity-toggled on group-hover",
+  "Inner <button>: relative rounded-lg slate-950/90 surface with slate-800 border, slate-100 text, shadow-xl, and hover bg shift to slate-950/70"
+ ],
+ "key_features": [
+  "Aurora gradient border via blurred sibling layer (purple-500 → cyan-300 → emerald-400)",
+  "Group-hover driven transition (no JS state, pure CSS via group + group-hover utilities)",
+  "Dark glass-like slate-950/90 button face",
+  "Forwardable props: spreads all React.ButtonHTMLAttributes through to the inner button",
+  "Composable className on both the button (className) and the glow (glowClassName)"
+ ],
+ "interactions": [
+  "Hover the button area → glow opacity goes 75 → 100 and blur expands lg → xl",
+  "Hover → button bg lightens from slate-950/90 to slate-950/70"
+ ],
+ "when_to_use": [
+  "Dark-mode marketing hero CTAs that want a premium glowing accent",
+  "Pricing-page upgrade buttons where the aurora glow signals 'highlight this'",
+  "Landing pages with an aurora / glassmorphism visual language",
+  "Anywhere a single accent button needs to stand out without animation libraries"
+ ],
+ "when_not_to_use": [
+  "Light-mode UIs — the slate-950 face assumes a dark surrounding surface",
+  "Forms or high-density toolbars where the blurred glow halo would clash with neighbors",
+  "Apps that can't ship a group-hover utility setup (the glow only triggers on a parent with the `group` class — the wrapper does not add `group` itself, so consumers must)"
+ ],
+ "accessibility_notes": "The inner element is a real <button> so it is focusable and keyboard-operable out of the box; however the wrapper div does not add the `group` class so the aurora hover effect won't trigger on focus alone, and there is no focus-visible ring defined on the button itself. Consumers should add `group` and a focus-visible:ring utility for full keyboard parity.",
+ "customization_guide": "Override the glow gradient by passing a glowClassName (e.g. 'from-pink-500 via-orange-300 to-yellow-400'); override the button surface by passing className. Because both are merged via cn(), existing utilities compose cleanly. To change the hover intensity, edit the group-hover:opacity and group-hover:blur utilities on the glow layer. Note: the parent must include the `group` class for the hover effect to fire — add it on whichever wrapper you place AuroraButton inside.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 46,
+ "tags": [
+  "button",
+  "aurora",
+  "gradient",
+  "glow",
+  "glassmorphism",
+  "dark-mode",
+  "hover-animation",
+  "group-hover",
+  "cta",
+  "minimalist",
+  "client-component",
+  "shadcn"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "bg-slate-950/70",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-slate-950/90",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "border-slate-800",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "from-purple-500",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "text-slate-100",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "to-emerald-400",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "via-cyan-300",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes"
+  ],
+  "customization_notes": "Uses Tailwind color classes (bg-slate-950/70, bg-slate-950/90, border-slate-800, from-purple-500, text-slate-100). Find/replace these strings in the source.",
+  "color_count_detected": 7
+ }
+}

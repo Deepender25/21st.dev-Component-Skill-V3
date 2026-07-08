@@ -1,0 +1,83 @@
+{
+ "uid": "dillionverma/components/dillionverma/number-ticker",
+ "name": "NumberTicker",
+ "slug": "number-ticker",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__number-ticker.tsx",
+ "url": "https://21st.dev/@dillionverma/components/number-ticker",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a `<span>` that animates from 0 (or `value` if `direction=\"down\"`) to the target `value` once it scrolls into view, using a Framer Motion spring (damping 60, stiffness 100) for a smooth ease-out count-up. The span's textContent is updated via `Intl.NumberFormat` with configurable decimal places, so values are localized and tabular-aligned.",
+ "design_language": "MagicUI count-up animation — minimal inline span with `tabular-nums` and `tracking-wider` for stable digit widths. Black in light mode, white in dark mode.",
+ "aesthetic": "magicui count-up stat-display",
+ "components_breakdown": [
+  "NumberTicker — span element driven by useMotionValue + useSpring that updates textContent on each change"
+ ],
+ "key_features": [
+  "Spring-based count-up via Framer Motion's useSpring (damping 60, stiffness 100)",
+  "Once-only inView trigger with configurable delay",
+  "Up or down direction (`value→0` or `0→value`)",
+  "Configurable decimalPlaces with Intl.NumberFormat localization",
+  "Tabular-nums for jitter-free digit transitions",
+  "Light/dark aware text color"
+ ],
+ "interactions": [
+  "Scroll into view — animates from start value to target value over the spring duration",
+  "No user-facing interaction beyond the scroll trigger"
+ ],
+ "when_to_use": [
+  "Hero stats sections (e.g. '10M+ users', '99.9% uptime')",
+  "Dashboard KPI tiles",
+  "Pricing page metric highlights",
+  "About pages emphasizing scale or traction"
+ ],
+ "when_not_to_use": [
+  "Values that change frequently in real time (not designed for live updates)",
+  "Negative numbers or currency formatting beyond en-US defaults",
+  "Sections above the fold where you want the value visible immediately"
+ ],
+ "accessibility_notes": "The span updates textContent live, but there's no `aria-live` announcement, so screen readers may not narrate the count. Consider setting the final value as an `aria-label` so AT users get the meaningful end state.",
+ "customization_guide": "Pass `value` (required), `direction` (up/down), `delay` (seconds), `decimalPlaces`. Override styling via `className`. Spring physics (damping 60, stiffness 100) are hardcoded — adjust in the source for a snappier or floatier feel.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 58,
+ "tags": [
+  "counter",
+  "count-up",
+  "framer-motion",
+  "magicui",
+  "stats",
+  "scroll-animation",
+  "spring",
+  "tabular-nums",
+  "marketing",
+  "dashboard"
+ ],
+ "similar_components": [
+  "dillionverma/animated-circular-progress-bar",
+  "dillionverma/hyper-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

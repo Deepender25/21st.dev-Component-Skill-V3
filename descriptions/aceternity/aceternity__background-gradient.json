@@ -1,0 +1,120 @@
+{
+ "uid": "aceternity/aceternity/background-gradient",
+ "name": "BackgroundGradient",
+ "slug": "background-gradient",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__background-gradient.tsx",
+ "url": "https://21st.dev/@aceternity/components/background-gradient",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/background-gradient.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/background-gradient.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 332,
+ "likes": 20,
+ "bookmarks": 204,
+ "created_at": "2024-12-03T19:31:29.741789",
+ "original_prompt": "An animated gradient that sits at the background of a card, button or anything.",
+ "what_it_does": "Wraps children in a 4px-padded relative container with two stacked motion.div layers (one blurred, one sharp) painting a 4-stop radial gradient (teal, violet, gold, blue) whose backgroundPosition animates from 0% 50% → 100% 50% → 0% 50% over 5s, repeated infinitely. Hover boosts the blurred layer opacity from 60% to 100%.",
+ "design_language": "Animated multi-radial gradient border wrapper in the Aceternity candy palette — 4-stop radial gradient (teal #00ccb1, violet #7b61ff, gold #ffc414, blue #1ca0fb) over a #141316 base, animated via backgroundPosition keyframes. The blurred layer (blur-xl) sits behind the sharp one for a soft glow.",
+ "aesthetic": "Animated gradient border wrapper, premium CTA.",
+ "components_breakdown": [
+  "BackgroundGradient — main component receiving children, className, containerClassName, animate (default true)",
+  "Blurred motion.div — absolute inset-0 z-[1] blur-xl opacity-60 group-hover:opacity-100",
+  "Sharp motion.div — absolute inset-0 z-[1] (no blur)",
+  "Both layers — same 4-stop radial-gradient bg, animated backgroundPosition with 400% 400% size",
+  "Children wrapper — relative z-10"
+ ],
+ "key_features": [
+  "Two stacked gradient layers (blurred + sharp) for depth",
+  "Animated backgroundPosition (0% 50% → 100% 50% → 0% 50%) over 5s, infinite reverse repeat",
+  "backgroundSize 400% 400% for smooth motion",
+  "4-stop radial gradient: teal, violet, gold, blue (corners) over #141316 base",
+  "Hover boosts blurred layer opacity 60% → 100%",
+  "Toggleable animate prop (default true) for static gradient"
+ ],
+ "interactions": [
+  "Continuous backgroundPosition animation (no user input)",
+  "Hover on the container boosts the blurred layer opacity"
+ ],
+ "when_to_use": [
+  "Premium CTA button wrappers wanting an animated gradient border",
+  "Card highlight wrappers for featured content",
+  "Anywhere a soft animated gradient frame adds polish"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages with many gradient wrappers (animation is GPU-heavy)",
+  "Sections requiring reduced-motion (no guard)",
+  "Apps wanting a static gradient (set animate=false but then the effect is lost)"
+ ],
+ "accessibility_notes": "Purely decorative gradient layers (absolute inset-0 z-[1]) — children rendered above at z-10 with full semantic HTML. No ARIA needed. No prefers-reduced-motion guard — animation runs regardless.",
+ "customization_guide": "Pass children to wrap. Set animate=false for a static gradient. The 4-stop radial gradient colors (teal, violet, gold, blue) are hardcoded in the bg-[radial-gradient(...)] class — replace for different palettes. The 5s duration and reverse repeat are tunable in the transition. The 4px padding (p-[4px]) controls border thickness.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 72,
+ "tags": [
+  "background-effect",
+  "gradient",
+  "border",
+  "animated",
+  "framer-motion",
+  "cta",
+  "wrapper",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/hover-border-gradient",
+  "aceternity/moving-border",
+  "aceternity/glowing-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#00ccb1",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#141316",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#1ca0fb",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#7b61ff",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ffc414",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "inline-hex"
+  ],
+  "customization_notes": "Contains inline hex colors (#00ccb1, #141316, #1ca0fb, #7b61ff, #ffc414). Find/replace in source.",
+  "color_count_detected": 5
+ }
+}

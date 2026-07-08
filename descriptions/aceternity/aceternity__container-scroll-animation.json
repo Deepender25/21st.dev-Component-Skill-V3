@@ -1,0 +1,84 @@
+{
+ "uid": "aceternity/aceternity/container-scroll-animation",
+ "name": "ContainerScroll",
+ "slug": "container-scroll-animation",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__container-scroll-animation.tsx",
+ "url": "https://21st.dev/@aceternity/components/container-scroll-animation",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/container-scroll-animation.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/container-scroll-animation.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 4044,
+ "likes": 116,
+ "bookmarks": 6982,
+ "created_at": "2024-12-03T10:52:57.192757",
+ "original_prompt": "A scroll animation that rotates in 3d on scroll. Perfect for hero or marketing sections.",
+ "what_it_does": "Renders a tall (60rem mobile / 80rem desktop) container whose child card rotates from 20° on the X-axis and scales from 1.05 down to 1 as the user scrolls through, with the title translating upward. Mobile breakpoints reduce the scale range to 0.7 → 0.9. The Card has a thick gray border and heavy box-shadow mimicking a physical monitor.",
+ "design_language": "Scroll-linked 3D product showcase using framer-motion useScroll + useTransform — the central card sits inside a perspective:1000px parent and tilts forward into view as the user scrolls. The bezel (#6C6C6C border-4) plus stacked box-shadow reads as a stylized monitor/hero card rather than a flat surface.",
+ "aesthetic": "Scroll-driven hero showcase, 3D card tilt.",
+ "components_breakdown": [
+  "ContainerScroll — top-level component holding refs, scroll progress, and mobile detection",
+  "Header — motion.div that translates Y based on scroll progress",
+  "Card — motion.div with rotateX + scale driven by MotionValues, styled as a bezeled monitor"
+ ],
+ "key_features": [
+  "useScroll + useTransform chain producing rotate, scale, and translate MotionValues",
+  "Responsive scale range (1.05→1 desktop, 0.7→0.9 mobile) via window width check",
+  "Perspective parent (1000px) for real 3D rotation",
+  "Layered box-shadow stack for monitor-style depth",
+  "Bezeled Card with bg-[#222222] body and rounded inner viewport"
+ ],
+ "interactions": [
+  "Scrolling the page drives the card tilt, scale, and header translate simultaneously",
+  "Resize listener re-evaluates isMobile to swap scale ranges"
+ ],
+ "when_to_use": [
+  "Product hero sections that should feel like a 3D monitor coming into view",
+  "Long landing pages needing a scroll-driven reveal of a dashboard screenshot",
+  "Marketing sections where the centerpiece is a single framed visual"
+ ],
+ "when_not_to_use": [
+  "Above-the-fold only sections — the effect requires scroll distance to play out",
+  "Pages with multiple competing scroll-linked animations (causes motion fatigue)",
+  "Mobile-only experiences where the 60rem height is excessive"
+ ],
+ "accessibility_notes": "The 3D transform and scale do not affect keyboard focus order, but the giant 60-80rem height is purely visual scaffolding. No prefers-reduced-motion guard — users who disable motion will still see the transform snap.",
+ "customization_guide": "Adjust the rotate range [20, 0], scale range, and translate range in the three useTransform calls. The Card border color (#6C6C6C) and bg-[#222222] can be themed. Reduce the outer container h-[60rem]/md:h-[80rem] if you want a shorter scroll runway.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 95,
+ "tags": [
+  "scroll-animation",
+  "3d-card",
+  "hero",
+  "showcase",
+  "framer-motion",
+  "marketing",
+  "perspective",
+  "scroll-linked",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/3d-card-effect",
+  "aceternity/hero-parallax",
+  "aceternity/3d-pin"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

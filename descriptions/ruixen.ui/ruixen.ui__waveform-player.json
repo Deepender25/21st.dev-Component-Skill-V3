@@ -1,0 +1,83 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/waveform-player",
+ "name": "waveform-player",
+ "slug": "waveform-player",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__waveform-player.tsx",
+ "url": "https://21st.dev/@ruixenui/components/waveform-player",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/waveform-player/default/preview.1757275090196.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-07T19:58:14.871885",
+ "original_prompt": null,
+ "what_it_does": "A simple audio player that renders 40 random-height bars as a fake waveform, a play/pause button, and a progress overlay that grows as the audio plays. Clicking anywhere on the waveform seeks to that position; the audio element is created once and reused.",
+ "design_language": "Minimalist waveform UI — black/white bars (depending on theme) inside a rounded-md box, with a solid progress overlay covering the played portion. A small outline Play/Pause button sits below. No frills, very compact.",
+ "aesthetic": "Audio player, voice-message / podcast player, minimal media control.",
+ "components_breakdown": [
+  "Waveform container — rounded-md clickable area with bars + progress overlay",
+  "Bars — 40 absolutely-spaced divs with random heights (10 to height-10)",
+  "Progress overlay — solid black/white div whose width tracks currentTime/duration",
+  "Play/Pause Button — outline variant, toggles label"
+ ],
+ "key_features": [
+  "HTML5 Audio element created once and reused",
+  "40 randomly-sized bars form a fake waveform (not real audio analysis)",
+  "Click-to-seek anywhere on the waveform",
+  "Progress overlay updates on timeupdate event",
+  "Configurable width, height, audioSrc and className"
+ ],
+ "interactions": [
+  "Click Play — audio plays, button becomes Pause",
+  "Click Pause — audio pauses, button becomes Play",
+  "Click anywhere on the waveform — seeks to that position",
+  "Audio playback updates the progress overlay continuously"
+ ],
+ "when_to_use": [
+  "Voice-message players in chat UIs",
+  "Podcast / audio preview cards",
+  "Anywhere a small audio player with progress visualization fits"
+ ],
+ "when_not_to_use": [
+  "Real waveform visualization (this uses random heights, not audio analysis)",
+  "Long-form audio needing scrubbing thumbnails, time labels or volume control"
+ ],
+ "accessibility_notes": "The Play/Pause button is a real shadcn Button but lacks an aria-label. The waveform click-to-seek has no keyboard equivalent and no progress announcement for screen readers — add aria-valuenow / role='slider' for a11y.",
+ "customization_guide": "Pass audioSrc to point to your audio file; the bar count (40) and random-height formula are in the Array.from map. For real waveforms, replace the random heights with peaks extracted from the audio file via a Web Audio API pre-process.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 88,
+ "tags": [
+  "audio",
+  "waveform",
+  "player",
+  "shadcn",
+  "tailwind",
+  "media",
+  "play",
+  "seek",
+  "voice-message",
+  "podcast"
+ ],
+ "similar_components": [
+  "ruixen.ui/voice-message-bubble",
+  "ruixen.ui/flip-clock"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

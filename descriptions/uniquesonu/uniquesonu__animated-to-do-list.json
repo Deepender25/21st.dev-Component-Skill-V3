@@ -1,0 +1,95 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/animated-to-do-list",
+ "name": "animated-to-do-list",
+ "slug": "animated-to-do-list",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__animated-to-do-list.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/animated-to-do-list",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/animated-to-do-list/default/preview.1755223435667.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 461,
+ "likes": 0,
+ "bookmarks": 272,
+ "created_at": "2025-08-14T13:23:55.621714",
+ "original_prompt": null,
+ "what_it_does": "A to-do list with a custom exit animation per item: when you check a todo, its text turns green (success) and it slides right; when you delete it, the text turns red (destructive) and it slides left. The exit animation uses usePresence + useAnimate to color the text, scale the card up 1.025x, then fade out and translate. A bottom-pinned plus button toggles a slide-up form with textarea + time input + mins/hrs unit toggle.",
+ "design_language": "Clean admin to-do aesthetic on a faint SVG grid background — hairline border cards on bg-card, muted-foreground timestamps in pill chips, destructive/20 background on the trash button, and an hsl(var(--success)) / hsl(var(--destructive)) color flash on exit. The form is a centered bottom-pinned card.",
+ "aesthetic": "Animated to-do list with custom check-green / delete-red exit animations.",
+ "components_breakdown": [
+  "VanishList — exported section, owns todos state and the SVG grid background",
+  "Header — 'Good morning! ☀️' greeting + subtext",
+  "Todos — AnimatePresence list of Todo items",
+  "Todo — uses usePresence + useAnimate; on exit: color text green (checked) or red (deleted), scale 1.025, then opacity 0 + x slide",
+  "Todo layout — checkbox + text + time pill + trash button",
+  "Form — fixed-bottom motion.form that slides up when visible, with textarea + time input + mins/hrs toggle + submit",
+  "Plus button — fixed-bottom circular button that toggles the form; rotates 45deg when open"
+ ],
+ "key_features": [
+  "Custom exit animation via usePresence + useAnimate",
+  "Checked todos flash green (hsl(--success)) and slide right on removal",
+  "Deleted todos flash red (hsl(--destructive)) and slide left on removal",
+  "framer-motion `layout` prop for smooth reflow when items are added/removed",
+  "AnimatePresence wraps the list so exits animate before unmount",
+  "Bottom-pinned plus button that rotates 45deg into an X when the form is open",
+  "Slide-up form with textarea, time number input, and mins/hrs unit toggle",
+  "Faint SVG grid background via inline data URL"
+ ],
+ "interactions": [
+  "Clicking a checkbox toggles the todo's checked state (no exit)",
+  "Clicking the trash button removes the todo with a red slide-left exit",
+  "Checking then deleting flashes green and slides right",
+  "Clicking the plus button reveals the form (rotates 45deg into X)",
+  "Submitting the form prepends a new todo with text + time + unit"
+ ],
+ "when_to_use": [
+  "Task or todo lists that want a rewarding exit animation on completion",
+  "Apps using framer-motion's usePresence + useAnimate for custom exits",
+  "Sections where the form appears on demand from a bottom-pinned button",
+  "Pages already using shadcn CSS variables (--success, --destructive, etc.)"
+ ],
+ "when_not_to_use": [
+  "Projects without framer-motion installed (usePresence/useAnimate are required)",
+  "Pages without shadcn CSS variables (--success, --destructive, --primary, etc.)",
+  "Lists where items should never be deleted (the trash button is always visible)"
+ ],
+ "accessibility_notes": "Checkboxes are real inputs, buttons are real buttons, and the form is a real form. The exit animation runs on a 0.75s delay which may delay screen-reader updates. The plus button has no aria-label and the form has no aria-expanded on its toggle.",
+ "customization_guide": "The exit animation timing (0.125s color, 0.125s scale, 0.75s delay before fade) is in the Todo useEffect. The success/destructive colors come from hsl(var(--success)) and hsl(var(--destructive)) — define these in your CSS. The form's time + unit pattern is hardcoded but easy to extend.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "react-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 263,
+ "tags": [
+  "todo-list",
+  "task-list",
+  "animation",
+  "framer-motion",
+  "use-presence",
+  "use-animate",
+  "exit-animation",
+  "form",
+  "shadcn"
+ ],
+ "similar_components": [
+  "uniquesonu/auto-resizing-ai-input",
+  "uniquesonu/advanced-file-upload",
+  "uniquesonu/animated-staggered-dropdown"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,94 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/interactive-string",
+ "name": "interactive-string",
+ "slug": "interactive-string",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__interactive-string.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/interactive-string",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-viewport canvas where 60 horizontal lines form an 'engraved' representation of provided text (rendered to an offscreen canvas and sampled by brightness into vertical offsets). Each line point has spring physics — points near the cursor (within 100px) are pushed away, then spring back to their base position. Plus signs are drawn at the four corners as registration marks. Foreground color is read from CSS variable --foreground with fallback to #ffdfc4.",
+ "design_language": "Generative engraved-text wave effect — text is rendered to a 120x50 offscreen canvas, sampled by brightness, and 60 horizontal lines of points are displaced vertically based on text brightness. Lines are drawn with quadraticCurveTo for smoothness, lineWidth 0.5, in foreground color. Plus signs at corners add a technical/CAD aesthetic.",
+ "aesthetic": "Generative engraved-text wave with cursor displacement and corner marks.",
+ "components_breakdown": [
+  "EngravedString (named export): main canvas component accepting text prop",
+  "drawWaveEffect: renders text to offscreen canvas, samples brightness into 60-line x cols point grid",
+  "updateLines: applies cursor displacement (100px radius, maxSpeed 10) + spring-back (0.1 factor) per point",
+  "drawLines: strokes each line via quadraticCurveTo with foreground color, lineWidth 0.5",
+  "drawPlusSigns: draws 4 plus signs at line grid corners",
+  "getForegroundColor: reads CSS --foreground variable with #ffdfc4 fallback",
+  "MutationObserver: re-reads foreground on theme/class change",
+  "RAF loop: continuously updates lines and redraws"
+ ],
+ "key_features": [
+  "Text rendered to offscreen canvas, sampled by brightness into vertical point offsets",
+  "60 horizontal lines, responsive column count based on width",
+  "Cursor displacement within 100px radius with maxSpeed 10",
+  "Spring physics (0.1 factor) returns points to base position",
+  "Lines drawn with quadraticCurveTo for smooth curves",
+  "4 plus signs at corners (PLUS_OFFSET 12, PLUS_SIZE 16)",
+  "DPR-aware canvas scaling",
+  "Theme-aware foreground color via MutationObserver on style/class",
+  "Responsive padding (3% mobile, 19.7% desktop)",
+  "Font loading wait via document.fonts.load"
+ ],
+ "interactions": [
+  "Move mouse: points within 100px are pushed away, then spring back",
+  "Touch move: same displacement effect",
+  "Window resize: redraws wave effect with new dimensions",
+  "Theme change: foreground color re-read"
+ ],
+ "when_to_use": [
+  "Hero sections wanting a generative text-as-lines effect",
+  "Creative agency sites with experimental typography",
+  "Portfolio pieces demonstrating canvas + spring physics"
+ ],
+ "when_not_to_use": [
+  "Apps where the text must be readable (the engraved effect is decorative)",
+  "Mobile contexts (continuous RAF + mouse tracking is heavy)",
+  "Accessibility-critical text (canvas content is not SR-accessible)"
+ ],
+ "accessibility_notes": "The text is rendered to canvas only — no SR-accessible text content. The canvas has no role or aria-label. Pair with a visually-hidden text alternative. Mouse/touch interactions are not keyboard-accessible. Continuous RAF may impact battery on mobile.",
+ "customization_guide": "Pass any text string via the text prop. The line count (60), cellWidth (5), displacement radius (100), maxSpeed (10), and spring factor (0.1) are constants — tune for different effects. Foreground color comes from --foreground CSS variable. The offscreen canvas size (120x50) and font (bold Arial) are in drawWaveEffect.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 372,
+ "tags": [
+  "canvas",
+  "text-effect",
+  "wave",
+  "engraved",
+  "spring-physics",
+  "interactive",
+  "cursor",
+  "generative",
+  "background-effect",
+  "premium"
+ ],
+ "similar_components": [
+  "jatin-yadav05/vapour-text-effect",
+  "jatin-yadav05/magic-text-reveal",
+  "jatin-yadav05/fluid-canvas"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

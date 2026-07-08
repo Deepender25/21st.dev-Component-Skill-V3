@@ -1,0 +1,88 @@
+{
+ "uid": "aayush-duhan/components/aayush-duhan/ink-reveal",
+ "name": "Ink Reveal",
+ "slug": "ink-reveal",
+ "author": "aayush-duhan",
+ "source_path": "components/aayush-duhan/aayush-duhan__ink-reveal.tsx",
+ "url": "https://21st.dev/@aayush-duhan/components/ink-reveal",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a canvas overlay (positioned absolute over its parent) filled with a configurable `maskColor`. As the user moves the mouse over the canvas, wobbly ink stamps are dropped along the cursor path and carved out of the mask using `destination-out` compositing — revealing whatever sits beneath the mask. Each stamp expands from `rStart` to its randomized max radius over `lifetime` ms and fades with a cubic ease. The render loop only runs while stamps are alive.",
+ "design_language": "Procedural ink-blot reveal — each stamp is a multi-segment wobbly circle (3 sine harmonics driven by a per-stamp seed) filled with a radial gradient that bleeds from a near-opaque center to transparent edge. The result reads as organic ink or watercolor erasure.",
+ "aesthetic": "Painterly ink-scratch reveal driven by mouse motion.",
+ "components_breakdown": [
+  "InkReveal (default export): canvas component with absolute positioning over its parent",
+  "Stamp interface: {x, y, born, seed, rmax} — one ink blot",
+  "carveInk: draws one wobbly radial-gradient stamp with `destination-out` compositing",
+  "addStamp / stampAlong: manages the stamp list and interpolates between cursor positions",
+  "loop: requestAnimationFrame loop that re-fills the mask and re-carves all live stamps",
+  "resize: handles DPR, parent-bounding-rect, and initial mask fill"
+ ],
+ "key_features": [
+  "Canvas mask reveal driven by mouse motion",
+  "Wobbly stamp shape via 3-harmonic sine deformation (segments, wobble[])",
+  "Per-stamp randomization (seed + rmax variation via rVary)",
+  "Configurable maskColor, brushSize, lifetime, rStart, rVary, stampStep, maxStamps, segments, wobble, gradientInnerRadius, gradientStops",
+  "DPR-aware (capped at 2) and parent-resize-aware",
+  "Render loop self-pauses when no stamps are alive"
+ ],
+ "interactions": [
+  "Mouse enter: starts a new stroke",
+  "Mouse move: stamps along the cursor path at `stampStep` intervals",
+  "Mouse leave: ends the stroke (lastPos cleared)"
+ ],
+ "when_to_use": [
+  "Hero sections where users scratch to reveal content beneath a colored overlay",
+  "Interactive marketing reveals (gift cards, scratch-to-win)",
+  "Editorial sites with a tactile reveal metaphor",
+  "Anywhere a 'wipe away to discover' affordance fits"
+ ],
+ "when_not_to_use": [
+  "Mobile-only contexts (no touch support — only mouse events)",
+  "Accessibility-strict contexts (the reveal is pointer-only and has no keyboard fallback)",
+  "Pages where the constant requestAnimationFrame loop is a battery concern"
+ ],
+ "accessibility_notes": "The canvas is purely decorative — it reveals content beneath but doesn't expose any semantics. The `cursor: none` style hides the cursor which can disorient keyboard-only users. There's no touch event support. Content beneath the mask should be accessible via other means.",
+ "customization_guide": "Set `maskColor` to match your page background; tune `brushSize` (px radius), `lifetime` (ms), and `stampStep` (px between stamps). The wobble harmonics can be tweaked for more or less organic shapes. Drop the canvas inside a `position: relative` parent containing the content to reveal.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 235,
+ "tags": [
+  "canvas",
+  "reveal",
+  "ink",
+  "mask",
+  "mouse-interaction",
+  "interactive",
+  "ui",
+  "procedural",
+  "mouse-trail",
+  "background-effect",
+  "experimental"
+ ],
+ "similar_components": [
+  "aayush-duhan/halftone-trail",
+  "aayush-duhan/liquid-gradient"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,89 @@
+{
+ "uid": "bucharitesh/components/bucharitesh/split-text-effect",
+ "name": "split-text-effect",
+ "slug": "split-text-effect",
+ "author": "bucharitesh",
+ "source_path": "components/bucharitesh/bucharitesh__split-text-effect.tsx",
+ "url": "https://21st.dev/@bucharitesh/components/split-text-effect",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a large text label with a horizontal divider line that splits the text into a top half (default color) and bottom half (accent color with stroke outline), and the split follows the cursor's vertical position when hovering. A second clipped copy of the text appears below the line, filled with an accent gradient and outlined with a text-shadow stroke for a layered, x-ray feel.",
+ "design_language": "Editorial reveal effect — corner crosshair marks anchor the container like a design-tool crop frame, while the smooth spring-driven line and gradient fill below create a topographic-map-meets-stencil aesthetic. The accent color drives the line, gradient, and stroke outline consistently.",
+ "aesthetic": "Crosshair-framed hover reveal text with split-fill accent",
+ "components_breakdown": [
+  "Component (default export, forwarded ref): container that tracks mouse position, holds the base text, the moving divider line, and the clipped accent overlay",
+  "Cross: small L-shaped corner marker rendered in four positions (top-left, top-right, bottom-left, bottom-right) for a crop-frame look",
+  "Base text layer: centered text in default foreground color",
+  "Divider motion.div: spring-driven horizontal line with a 2px accent bottom border",
+  "Accent overlay motion.div: clipped copy of the text with accent gradient fill and stroke text-shadow"
+ ],
+ "key_features": [
+  "Spring-smoothed divider line using framer-motion useSpring (stiffness 100, damping 20)",
+  "Cursor y position drives the split, clamped to 10%-90% of container height",
+  "Initial fill prop sets the resting split position (default 0.5)",
+  "Accent gradient overlay below the line with stroked text outline",
+  "Four decorative corner crosshairs for a design-tool aesthetic",
+  "Resets to initial fill on mouse leave"
+ ],
+ "interactions": [
+  "Mouse move inside container: divider follows cursor y position",
+  "Mouse leave: divider springs back to the initial fill position",
+  "Hover crosshairs: cursor changes to pointer (decorative, no click action)"
+ ],
+ "when_to_use": [
+  "Hero headlines or section titles that need a tactile reveal moment",
+  "Portfolio or agency sites with editorial typography",
+  "Product launch headers where a single word should feel interactive"
+ ],
+ "when_not_to_use": [
+  "Body copy or long sentences — the effect only shines on short labels",
+  "Touch-only contexts (no touch handler is wired up)",
+  "Accessibility-critical text where the duplicated overlay could confuse screen readers"
+ ],
+ "accessibility_notes": "The duplicated overlay text and decorative crosshairs are marked aria-hidden, so screen readers should only announce the base text once. The effect is mouse-only — keyboard and touch users get a static split at the fill position, which is a reasonable graceful degradation.",
+ "customization_guide": "Pass any string or ReactNode as text, set fill (0-1) for the resting split, and set accent for the line/gradient/stroke color. Padding (p-20) and text size (text-5xl) are Tailwind classes you can override via className. Adjusting spring stiffness/damping in useSpring changes how snappy the line feels.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 169,
+ "tags": [
+  "text-effect",
+  "hover",
+  "split",
+  "reveal",
+  "framer-motion",
+  "spring",
+  "editorial",
+  "crosshair",
+  "gradient",
+  "interactive",
+  "typography",
+  "accent"
+ ],
+ "similar_components": [
+  "bundui/text-gradient-scroll",
+  "magicui/text-reveal"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

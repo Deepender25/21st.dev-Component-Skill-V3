@@ -1,0 +1,87 @@
+{
+ "uid": "cult-ui/components/cult-ui/3d-carousel",
+ "name": "useIsomorphicLayoutEffect",
+ "slug": "3d-carousel",
+ "author": "cult-ui",
+ "source_path": "components/cult-ui/cult-ui__3d-carousel.tsx",
+ "url": "https://21st.dev/@cult-ui/components/3d-carousel",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a 3D cylindrical photo carousel where image cards are arranged around a virtual cylinder and rotated by horizontal dragging. Clicking a card expands it into a centered overlay with a layout-id shared element transition; closing returns it to its slot. The component also exposes useIsomorphicLayoutEffect and useMediaQuery utilities used to switch cylinder width on small screens.",
+ "design_language": "Perspective 3D photo wall with preserve-3d transforms, mauve-dark background, rounded cards, blur-in image loading, and shared-element layout transitions on selection. The aesthetic is gallery-like with motion-driven depth.",
+ "aesthetic": "immersive 3D photo gallery, drag-to-rotate carousel, macOS-Launchpad-style expansion.",
+ "components_breakdown": [
+  "ThreeDPhotoCarousel — top-level export managing selected image state and the overlay",
+  "Carousel — memoized 3D cylinder that arranges cards and handles drag rotation",
+  "useIsomorphicLayoutEffect — SSR-safe layout effect hook",
+  "useMediaQuery — reactive media-query hook used to swap cylinder width"
+ ],
+ "key_features": [
+  "Cylindrical 3D layout using rotateY + translateZ per card",
+  "Drag-to-rotate with velocity-based spring decay",
+  "Shared element transition via layoutId from card to overlay",
+  "Responsive cylinder width (1100px mobile, 1800px desktop)",
+  "Blur-in image loading transition",
+  "Click outside or click image to close overlay"
+ ],
+ "interactions": [
+  "Drag horizontally to rotate the cylinder",
+  "Drag velocity carries into a spring-damped release",
+  "Click a card to expand it into a centered overlay",
+  "Click the overlay or backdrop to close"
+ ],
+ "when_to_use": [
+  "Showcasing a portfolio of images in an immersive hero",
+  "Photo galleries that benefit from spatial browsing",
+  "Marketing pages that want a memorable interactive showcase"
+ ],
+ "when_not_to_use": [
+  "When you need simple grid-based image browsing",
+  "On devices where 3D transforms or drag gestures perform poorly",
+  "When accessibility for keyboard-only users is critical"
+ ],
+ "accessibility_notes": "The carousel relies entirely on mouse/touch drag and click; there is no keyboard navigation, no focus management on the overlay, and no aria roles for the dialog. Card images use generated alt text but the interaction model is not keyboard accessible.",
+ "customization_guide": "Replace the `keywords` array and picsum URL generator with your own image URLs. Adjust cylinderWidth constants for a tighter or wider carousel. The spring stiffness/damping on dragEnd control the inertia feel.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 243,
+ "tags": [
+  "carousel",
+  "3d",
+  "photo-gallery",
+  "drag-and-drop",
+  "framer-motion",
+  "perspective",
+  "cylinder",
+  "shared-element",
+  "overlay",
+  "interactive"
+ ],
+ "similar_components": [
+  "cult-ui/logo-carousel",
+  "cult-ui/feature-carousel"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

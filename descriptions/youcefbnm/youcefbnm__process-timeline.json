@@ -1,0 +1,88 @@
+{
+ "uid": "youcefbnm/components/youcefbnm/process-timeline",
+ "name": "ContainerScroll",
+ "slug": "process-timeline",
+ "author": "youcefbnm",
+ "source_path": "components/youcefbnm/youcefbnm__process-timeline.tsx",
+ "url": "https://21st.dev/@YoucefBnm/components/process-timeline",
+ "preview_url": "https://cdn.21st.dev/user_2sdAd21yCZlZRkVtZyf4K8ogkBh/process-timeline/process-timeline-section/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 100,
+ "likes": 0,
+ "bookmarks": 174,
+ "created_at": "2025-05-06T23:37:52.80869",
+ "original_prompt": "process section with scroll trigger animations showing process step depending on current scroll position",
+ "what_it_does": "Renders a horizontal-scroll-on-vertical-scroll process timeline: ContainerScroll owns the scrollYProgress via context, ContainerSticky pins the section, and each ProcessCard translates X based on its index-relative slice of the scroll (from off-screen right to a stacked position with 64px gap between cards). Cards come in two variants (indigo glassmorphic gradient, light shadow) and four widths (sm 25%, md 50%, lg 75%, xl 100%). ProcessCardTitle and ProcessCardBody provide semantic sub-layout.",
+ "design_language": "Premium horizontal process timeline with indigo glassmorphic cards (backdrop-blur, gradient from rgba(15,23,42,0.7) to #3730a3) and a sticky horizontal scroll. The aesthetic is closest to agency process sections with a horizontal pin.",
+ "aesthetic": "horizontal-scroll process timeline",
+ "components_breakdown": [
+  "ContainerScroll — context provider owning scrollYProgress",
+  "ContainerSticky — sticky full-width overflow-hidden viewport",
+  "ProcessCard — motion.div with scroll-mapped X translate per index, cva variants for variant and size",
+  "ProcessCardTitle — p-6 wrapper for the card title",
+  "ProcessCardBody — flex-col gap-8 p-6 wrapper for the card body"
+ ],
+ "key_features": [
+  "Per-card scroll slice (index/itemsLength to (index+1)/itemsLength) for sequential horizontal reveal",
+  "Scroll-mapped X translate from innerWidth to a stacked position with 64px gap",
+  "Two card variants (indigo glassmorphic gradient, light shadow) via cva",
+  "Four size variants (sm 25%, md 50%, lg 75%, xl 100%) via cva",
+  "useMeasure hook measures card width for the X translate calculation",
+  "First card (index 0) stays at x=0; subsequent cards slide in"
+ ],
+ "interactions": [
+  "Scroll vertically to translate each process card horizontally into a stacked timeline",
+  "No direct user input — pure scroll-driven reveal"
+ ],
+ "when_to_use": [
+  "Process / how-it-works section on a marketing page",
+  "Timeline or roadmap showcase with horizontal scroll",
+  "Case-study step-by-step reveal",
+  "Premium portfolio blocks with horizontal pin"
+ ],
+ "when_not_to_use": [
+  "Mobile-only contexts — horizontal-pin is janky on touch",
+  "Pages that must respect prefers-reduced-motion",
+  "Sections where a vertical timeline would communicate better"
+ ],
+ "accessibility_notes": "Pure layout/animation primitives. The horizontal translate has no prefers-reduced-motion fallback. The useMeasure hook and window.innerWidth access may cause SSR issues — guard accordingly.",
+ "customization_guide": "Pass itemsLength, index, variant and size props to each ProcessCard. The 64px gap and innerWidth-based X translate are constants inside ProcessCard — edit them to retune the stacking. Add ProcessCardTitle and ProcessCardBody children for content.",
+ "dependencies": {
+  "runtime": [
+   "class-variance-authority",
+   "motion",
+   "@uidotdev/usehooks"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 143,
+ "tags": [
+  "timeline",
+  "process",
+  "horizontal-pin",
+  "scroll-animation",
+  "motion",
+  "marketing",
+  "block",
+  "glassmorphism",
+  "indigo",
+  "ui"
+ ],
+ "similar_components": [
+  "youcefbnm/scroll-x-carousel"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

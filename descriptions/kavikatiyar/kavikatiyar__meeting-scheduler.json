@@ -1,0 +1,93 @@
+{
+ "uid": "kavikatiyar/components/kavikatiyar/meeting-scheduler",
+ "name": "meeting-scheduler",
+ "slug": "meeting-scheduler",
+ "author": "kavikatiyar",
+ "source_path": "components/kavikatiyar/kavikatiyar__meeting-scheduler.tsx",
+ "url": "https://21st.dev/@kavikatiyar/components/meeting-scheduler",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a two-column meeting scheduler card: a left calendar (month nav, weekday headers, day grid with click-to-select start/end range, in-range highlighting) and a right form (start/end date display, AI-notes toggle, event summary, and Schedule/Cancel buttons). Date selection supports range picking — first click sets start, second sets end, earlier click resets start.",
+ "design_language": "Clean scheduler card using shadcn Card/Button/Switch/Label primitives with theme tokens, backdrop-blur on the card, and a primary-tinted Clock icon container. AnimatePresence on month title and motion.button on day cells (whileHover scale 1.05, whileTap scale 0.95) give the calendar a tactile feel.",
+ "aesthetic": "SaaS meeting scheduler with calendar range picker and AI-notes toggle",
+ "components_breakdown": [
+  "MeetingScheduler — top-level Card with calendar (left) and form (right)",
+  "Calendar — month nav, weekday headers, day grid with range selection",
+  "handleDateClick — range selection logic (start, then end, then reset)",
+  "Right form — start/end date display, AI-notes Switch, event summary, action buttons"
+ ],
+ "key_features": [
+  "date-fns-powered month navigation and day grid",
+  "Range selection: click start, click end, click earlier to reset start",
+  "In-range highlighting with bg-primary/10 and rounded-none middle days",
+  "AnimatePresence on month title for smooth month transitions",
+  "AI-notes Switch with Label",
+  "Schedule button disabled until both start and end are set",
+  "onSchedule callback receives {startDate, endDate, aiNotes}"
+ ],
+ "interactions": [
+  "Click prev/next month buttons to navigate",
+  "Click day cell to set start date, then end date",
+  "Hover day scales 1.05; tap scales 0.95",
+  "Toggle AI-notes Switch",
+  "Click Schedule fires onSchedule (disabled without both dates)",
+  "Click Cancel fires onCancel"
+ ],
+ "when_to_use": [
+  "SaaS meeting/event scheduling interfaces",
+  "Calendar booking flows (Calendly-style)",
+  "Internal tools needing date-range selection",
+  "Anywhere a two-column calendar + form layout is needed"
+ ],
+ "when_not_to_use": [
+  "Apps without date-fns or shadcn Card/Button/Switch",
+  "Single-date pickers (overkill — use a simpler calendar)",
+  "Mobile-only contexts (the two-column layout is desktop-tuned)"
+ ],
+ "accessibility_notes": "Strong a11y: aria-label on prev/next month buttons, Label components tied to inputs via htmlFor, Switch with id, and motion.button for day cells. The day grid lacks role='grid' semantics — add for stricter screen-reader support. Schedule button is disabled until valid, preventing invalid submissions.",
+ "customization_guide": "Pass optional title, description, scheduleButtonText, cancelButtonText, initialStartDate, initialEndDate, and required onSchedule/onCancel callbacks. The calendar uses date-fns — adjust the weekday header array and grid-cols-7 for different locales. Add a time-picker input to make the times editable (currently times are display-only).",
+ "dependencies": {
+  "runtime": [
+   "date-fns",
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 221,
+ "tags": [
+  "scheduler",
+  "calendar",
+  "date-picker",
+  "meeting",
+  "saas",
+  "date-fns",
+  "framer-motion",
+  "shadcn",
+  "tailwind",
+  "lucide-react",
+  "range-selection"
+ ],
+ "similar_components": [
+  "kavikatiyar/date-picker"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

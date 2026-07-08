@@ -1,0 +1,85 @@
+{
+ "uid": "chetanverma16/components/chetanverma16/stacked-cards-interaction",
+ "name": "StackedCardsInteraction",
+ "slug": "stacked-cards-interaction",
+ "author": "chetanverma16",
+ "source_path": "components/chetanverma16/chetanverma16__stacked-cards-interaction.tsx",
+ "url": "https://21st.dev/@chetanverma16/components/stacked-cards-interaction",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders up to three stacked cards where hovering the top card fans the others out — the second card slides left and rotates negative, the third slides right and rotates positive — with spring physics and a per-card stagger delay. Each Card has a rounded image header and a content slot for title and description.",
+ "design_language": "Clean white card stack with hairline borders, soft shadows, and rounded-2xl corners. The fan-out reveal uses a small spreadDistance (40px) and rotationAngle (5deg) for a subtle, tactile shuffle rather than a dramatic spread.",
+ "aesthetic": "Subtle fan-out card stack on hover",
+ "components_breakdown": [
+  "StackedCardsInteraction (named export): container managing isHovering state and rendering up to 3 absolutely-positioned motion.div cards",
+  "Card (named export): reusable card with optional image header (rounded, shadowed) and children content slot",
+  "Internal offset logic: index 0 stays put, index 1 goes left with negative rotation, index 2 goes right with positive rotation"
+ ],
+ "key_features": [
+  "Limits to maximum 3 cards (silently slices the array)",
+  "Fan-out on hover with configurable spreadDistance (40px) and rotationAngle (5deg)",
+  "Spring-animated transitions with per-card stagger delay (0.1s)",
+  "First card stays z-10 on top; others z-0 beneath",
+  "Card component is exported separately for reuse",
+  "Configurable animationDelay, spreadDistance, rotationAngle"
+ ],
+ "interactions": [
+  "Hover first (top) card: others fan out to left and right with rotation",
+  "Mouse leave: cards spring back to stacked position",
+  "Click cards: no click handler (consumer-extensible)"
+ ],
+ "when_to_use": [
+  "Feature highlights showing 2-3 related items in a compact space",
+  "Portfolio or product cards that benefit from a reveal moment",
+  "Onboarding screens showing a small set of options"
+ ],
+ "when_not_to_use": [
+  "More than 3 cards — the component silently truncates",
+  "Mobile-only contexts (no touch handler for the fan-out)",
+  "Apps that need each card individually clickable for navigation"
+ ],
+ "accessibility_notes": "The cards are divs with cursor-pointer but no role, tabindex, or keyboard handler, so keyboard users can't trigger the fan-out. The hover-only interaction excludes touch devices entirely. Consider adding focus handlers that mirror the hover state.",
+ "customization_guide": "Pass a cards array of {image, title, description} and optional spreadDistance, rotationAngle, animationDelay. The Card component is exported separately for custom layouts. Card dimensions (350×400, image h-72) are hard-coded — edit the Card component to resize.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 120,
+ "tags": [
+  "cards",
+  "stack",
+  "hover",
+  "fan-out",
+  "framer-motion",
+  "spring",
+  "interactive",
+  "tailwind",
+  "reveal",
+  "micro-interaction"
+ ],
+ "similar_components": [
+  "aceternity/card-stack",
+  "magicui/card-stack"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

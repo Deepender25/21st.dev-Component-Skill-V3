@@ -1,0 +1,94 @@
+{
+ "uid": "kokonutd/components/kokonutd/interactive-checkout",
+ "name": "InteractiveCheckout",
+ "slug": "interactive-checkout",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__interactive-checkout.tsx",
+ "url": "https://21st.dev/@kokonutd/components/interactive-checkout",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/interactive-checkout/default/preview.1738000138226.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 134,
+ "likes": 14,
+ "bookmarks": 430,
+ "created_at": "2025-01-20T12:00:58.231954",
+ "original_prompt": "Interactive checkout when adding items to shopping cart.",
+ "what_it_does": "Renders a two-column interactive checkout: a left list of products (image + name + category chip + price + color + Add button) and a right sticky cart panel that animates items in/out via Framer Motion AnimatePresence + layout. Each cart line has Minus/Plus quantity steppers (with whileHover/whileTap scale), an X remove button, and a per-line subtotal. The cart total morphs via NumberFlow and a Checkout button sits at the bottom. Note: the `defaultProducts` prop default is referenced but never defined — would crash at runtime unless products are passed.",
+ "design_language": "Crisp shadcn e-commerce checkout — white/dark cards with hairline zinc borders, small image thumbnails (12×12 rounded-lg), category chips, Minus/Plus/X icon buttons with hover/tap scale animations, sticky cart panel with max-h-[32rem] scroll. NumberFlow animates the total. Reads like a Linear/Vercel-style checkout.",
+ "aesthetic": "Crisp shadcn e-commerce checkout with animated cart and morphing total.",
+ "components_breakdown": [
+  "InteractiveCheckout (named export) — manages cart state, renders the product list + sticky cart panel with Framer Motion AnimatePresence + layout animations",
+  "Product (exported interface) — id/name/price/category/image/color shape",
+  "CartItem (internal) — Product + quantity"
+ ],
+ "key_features": [
+  "Two-column layout: product list (left) + sticky cart panel (right, 80 wide, max-h-32rem scroll)",
+  "Add to cart increments existing item quantity or pushes new item",
+  "Per-item Minus/Plus quantity steppers and X remove (Framer Motion whileHover scale 1.1, whileTap 0.95)",
+  "AnimatePresence + layout animations on cart items (opacity + scale transitions)",
+  "NumberFlow morphs the cart total",
+  "Cart header shows total item count",
+  "Full light + dark mode + shadcn Button",
+  "BUG: `defaultProducts` is referenced as default prop but never defined — will throw ReferenceError unless products are passed"
+ ],
+ "interactions": [
+  "Click Add — adds product to cart (or increments quantity)",
+  "Click Minus — decrements quantity (min 1; doesn't remove)",
+  "Click Plus — increments quantity",
+  "Click X — removes item from cart",
+  "Hover Minus/Plus/X — scales 1.1×",
+  "Tap Minus/Plus/X — scales 0.95×"
+ ],
+ "when_to_use": [
+  "E-commerce product + cart checkout surfaces",
+  "Demo/showcase checkouts with animated cart updates",
+  "Shadcn-themed storefronts"
+ ],
+ "when_not_to_use": [
+  "Production as-is — the `defaultProducts` reference bug will crash unless you pass products",
+  "Apps without Framer Motion + NumberFlow + Next.js Image + shadcn Button + cn"
+ ],
+ "accessibility_notes": "Add/Minus/Plus/X are real <button> (some are motion.button). Product images have alt text. Cart heading uses h2/h3. No aria-label on the icon-only Minus/Plus/X buttons — screen readers won't know what they do. No aria-live on the cart total — NumberFlow morphing won't be announced.",
+ "customization_guide": "Pass a products: Product[] prop (id/name/price/category/image/color) — required since defaultProducts is undefined. The cart logic (add/remove/updateQuantity) is internal; wire your own persistence if needed. NumberFlow on the total is unconfigured (no currency format) — wrap with format options for currency. Sticky cart width (w-80) and max-height (max-h-[32rem]) are Tailwind utilities. Per-button whileHover/whileTap scales (1.1/0.95) are inline.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "next/image",
+   "@number-flow/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 283,
+ "tags": [
+  "checkout",
+  "ecommerce",
+  "cart",
+  "framer-motion",
+  "number-flow",
+  "shadcn",
+  "tailwind",
+  "dark-mode",
+  "sticky-panel",
+  "animated",
+  "nextjs"
+ ],
+ "similar_components": [
+  "kokonutd/pricing-table",
+  "kokonutd/pricing-cards",
+  "kokonutd/modal-pricing"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

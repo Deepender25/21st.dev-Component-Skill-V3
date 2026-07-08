@@ -1,0 +1,84 @@
+{
+ "uid": "mdafsarx/components/mdafsarx/tech-curosr",
+ "name": "tech-curosr",
+ "slug": "tech-curosr",
+ "author": "mdafsarx",
+ "source_path": "components/mdafsarx/mdafsarx__tech-curosr.tsx",
+ "url": "https://21st.dev/@mdafsarx/components/tech-curosr",
+ "preview_url": "https://cdn.21st.dev/mdafsarx/tech-curosr/default/preview.1755260280000.png",
+ "video_url": "https://cdn.21st.dev/mdafsarx/tech-curosr/default/video.1755260280000.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 145,
+ "likes": 0,
+ "bookmarks": 234,
+ "created_at": "2025-08-15T11:56:00.000000",
+ "original_prompt": null,
+ "what_it_does": "Renders a fixed full-screen canvas that emits tech-logo particles (JavaScript, TypeScript, React, Next.js, HTML, CSS) following the cursor. Each particle rises upward (y -= 0.4) and fades out (alpha -= 0.02) before being removed. Images are preloaded from Cloudinary before the animation loop starts.",
+ "design_language": "Tech-stack cursor trail: tiny (22–30px) tech logos drifting upward from the cursor on a transparent canvas. The fixed pointer-events-none overlay sits above all content (z-50).",
+ "aesthetic": "tech-logo particle cursor trail on a transparent canvas",
+ "components_breakdown": [
+  "TechCursor (default export) — fixed canvas that preloads 6 tech logos and emits particles on mousemove",
+  "Particle interface — x, y, alpha, image, size, update(), draw(ctx)",
+  "icons — array of 6 { name, src } with Cloudinary URLs"
+ ],
+ "key_features": [
+  "Preloads 6 tech logos (JS, TS, React, Next.js, HTML, CSS) before animating",
+  "Mousemove spawns a random-icon particle at the cursor",
+  "Particles rise upward (y -= 0.4) and fade (alpha -= 0.02)",
+  "Particle size randomised 22–30px",
+  "Canvas sized to window dimensions",
+  "Fixed pointer-events-none overlay (z-50)",
+  "requestAnimationFrame loop with cleanup"
+ ],
+ "interactions": [
+  "Move the mouse anywhere on the page to spawn tech-logo particles",
+  "Particles drift up and fade out over ~50 frames"
+ ],
+ "when_to_use": [
+  "Developer portfolio sites showcasing tech stack",
+  "Tech blog or tutorial sites wanting a playful cursor effect",
+  "Conference or hackathon landing pages",
+  "Anywhere a tech-themed cursor trail fits the brand"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages (RAF + image drawing on every mousemove)",
+  "Mobile pages (no mousemove)",
+  "Apps where the floating logos distract from content",
+  "Pages that can't load external Cloudinary images"
+ ],
+ "accessibility_notes": "The canvas is fixed pointer-events-none and z-50, so it doesn't block interaction. It's purely decorative with no role or aria-hidden — consider adding aria-hidden='true'. No reduced-motion fallback.",
+ "customization_guide": "Replace the icons array with your own { name, src } pairs (local or CDN-hosted images). Tune particle size (22–30px), upward speed (y -= 0.4), and fade rate (alpha -= 0.02) in the Particle object. The canvas is fixed full-screen — adjust the className for a contained effect.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 142,
+ "tags": [
+  "cursor-trail",
+  "canvas",
+  "particles",
+  "tech",
+  "logos",
+  "interactive",
+  "tailwind",
+  "mousemove",
+  "playful"
+ ],
+ "similar_components": [
+  "m.umairwaheedansari/image-cursor-trail",
+  "mathewsaju210/trail-grid"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

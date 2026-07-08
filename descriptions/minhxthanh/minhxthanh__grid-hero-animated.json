@@ -1,0 +1,93 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/grid-hero-animated",
+ "name": "grid-hero-animated",
+ "slug": "grid-hero-animated",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__grid-hero-animated.tsx",
+ "url": "https://21st.dev/@thanh/components/grid-hero-animated",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/grid-hero-animated/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/grid-hero-animated/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 560,
+ "likes": 0,
+ "bookmarks": 852,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a canvas hero with a wavy perspective grid and blue light particles that travel along horizontal/vertical lines",
+ "what_it_does": "Renders a full-screen canvas hero with a wavy perspective grid (40px spacing, sin-wave distortion based on distance from center) and randomly-spawned blue light particles that travel along horizontal or vertical grid lines until they reach the opposite edge. Particles have a radial-gradient glow (15px radius) and a 2px bright core. A centered '21st.dev' headline + subcopy sits above the canvas. Dark-mode-aware grid color (#333 vs #e5e7eb) and particle color (rgba(0,150,255) vs rgba(59,130,246)).",
+ "design_language": "Clean grid hero with a wavy perspective-distorted 40px grid and blue light particles. The grid uses sin(distanceFromCenter * 0.02) * 20 for wave displacement, with a perspective factor (1 - distance / (width × 0.8)) that fades the wave near edges. Particles use a 3-stop radial gradient (bright blue → mid blue → transparent) for a soft glow.",
+ "aesthetic": "Wavy perspective grid hero with blue light particles traveling along grid lines.",
+ "components_breakdown": [
+  "GridHero (named export) — top-level component with canvasRef, animationRef, LightParticle interface, and useEffect-driven canvas animation loop",
+  "createLight — spawns a light at random grid line (horizontal or vertical) with random speed (0.5-2.0) and brightness (0.8-1.0)",
+  "drawGrid — renders the wavy perspective grid with sin-wave displacement",
+  "drawLights — renders each light's radial-gradient glow + 2px core",
+  "animate — updates light progress, removes completed lights, spawns new (2% chance per frame), caps at 8 lights"
+ ],
+ "key_features": [
+  "Wavy perspective grid: 40px spacing, sin(distanceFromCenter * 0.02) * 20 displacement",
+  "Perspective factor: 1 - distance / (width × 0.8), faded near edges via Math.max(0, perspective)",
+  "Light particles spawn on horizontal or vertical grid lines with 50/50 chance",
+  "Per-light: speed (0.5-2.0), brightness (0.8-1.0), progress 0→1",
+  "Per-light radial gradient: 15px radius, 3-stop (bright blue → mid → transparent)",
+  "Per-light 2px bright core (white in dark mode, blue-700 in light mode)",
+  "Spawn rate: 2% chance per frame, max 8 lights (oldest shifted out)",
+  "devicePixelRatio-aware canvas sizing for crisp rendering",
+  "Dark-mode-aware: document.documentElement.classList.contains('dark') check",
+  "Resize listener re-initializes canvas dimensions",
+  "Centered '21st.dev' headline (6xl → 9xl bold) with subcopy"
+ ],
+ "interactions": [
+  "Animation runs continuously via requestAnimationFrame — no user interaction",
+  "Window resize — canvas re-sizes and re-scales",
+  "Dark mode toggle — grid color and particle color shift"
+ ],
+ "when_to_use": [
+  "Tech product hero sections that want a wavy grid + traveling light particles",
+  "AI / ML marketing pages with a futuristic feel",
+  "Anywhere a canvas-based grid hero with ambient motion fits",
+  "Pages that want dark-mode-aware canvas rendering"
+ ],
+ "when_not_to_use": [
+  "Performance-critical mobile pages — per-frame canvas drawing with multiple gradients is heavy",
+  "Reduced-motion contexts — the animation loops continuously with no pause",
+  "Apps that disallow direct DOM canvas manipulation",
+  "Pages where the wavy grid aesthetic clashes with brand"
+ ],
+ "accessibility_notes": "The canvas is decorative but not marked aria-hidden. The headline uses semantic h1 and the subcopy uses p. The canvas has no role='img' or aria-label. No reduced-motion fallback exists. The dark-mode check runs every frame (could be cached).",
+ "customization_guide": "Adjust the gridSize (40px), wave amplitude (sin × 20), and perspective factor (width × 0.8) for different grid looks. Tune the spawn rate (0.02), max lights (8), and per-light speed (0.5-2.0) for different particle density. The 3-stop gradient colors (rgba(0,150,255) dark / rgba(59,130,246) light) can be retuned. Replace the '21st.dev' headline and subcopy inline.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 234,
+ "tags": [
+  "hero",
+  "canvas",
+  "grid",
+  "particles",
+  "wave",
+  "dark-mode",
+  "marketing",
+  "tailwind",
+  "animated",
+  "tech"
+ ],
+ "similar_components": [
+  "minhxthanh/background-grid-beam",
+  "minhxthanh/animated-background-lines",
+  "minhxthanh/dynamic-wave-canvas-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

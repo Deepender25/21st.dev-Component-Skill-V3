@@ -1,0 +1,78 @@
+{
+ "uid": "designali-in/components/designali-in/animated-leaves",
+ "name": "animated-leaves",
+ "slug": "animated-leaves",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__animated-leaves.tsx",
+ "url": "https://21st.dev/@aliimam/components/animated-leaves",
+ "preview_url": "https://cdn.21st.dev/designali-in/animated-leaves/default/preview.1755236205909.png",
+ "video_url": "https://cdn.21st.dev/designali-in/animated-leaves/default/video.1755236205909.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 4,
+ "likes": 0,
+ "bookmarks": 16,
+ "created_at": "2025-08-15T05:36:52.236697",
+ "original_prompt": "The component creates that beautiful expanding leaf animation effect with the blur filters and color mixing",
+ "what_it_does": "Renders a full-screen expanding-leaves animation: 13 concentric rings of leaf-shaped divs (each subsequent ring adds 11 more leaves) are positioned radially via CSS calc on cos/sin of their angle, then animated outward via an @property --move that tweens from 0vmin to 22vmin. An SVG gooey filter (gaussian blur + color matrix) plus saturate/brightness adjustments blend the leaves into a soft, organic bloom. Each leaf uses a radial-gradient that mixes white with a hue-cycled primary color.",
+ "design_language": "Generative floral bloom aesthetic with a gooey SVG filter merging dozens of leaf-shaped divs into a soft, plasma-like ring expansion. HSL color cycling gives the rings a psychedelic rainbow edge.",
+ "aesthetic": "Generative floral bloom / plasma effect.",
+ "components_breakdown": [
+  "AnimatedLeaves: stateful component that builds the leaf array on mount via nested ring/leaf loops",
+  "SVG gooey filter: feGaussianBlur + feColorMatrix produce the soft metaball-style merging",
+  "Leaf divs: absolutely positioned, aspect-ratio 1/20, radial-gradient fill, animated via the leafMove keyframe",
+  "leafMove keyframe: @property --move tweens 0vmin → 22vmin with opacity staging"
+ ],
+ "key_features": [
+  "13 concentric rings with increasing leaf count (startCount + ringIndex × 11)",
+  "Radial positioning via CSS calc on cos/sin of angle",
+  "SVG gooey filter + saturate(1.5)/brightness(1.1) for plasma-like merging",
+  "@property --move typed custom property animates length for smooth expansion",
+  "Per-leaf random delay and hue-cycled color mix",
+  "Background blur circle adds an ambient glow"
+ ],
+ "interactions": [
+  "Auto-loops continuously; no user interaction"
+ ],
+ "when_to_use": [
+  "Hero backgrounds for creative or botanical-themed brands",
+  "Generative-art showcases",
+  "Festival or event landing pages that need a vibrant bloom"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices (hundreds of animated divs plus SVG filtering)",
+  "Sections that need a calm, restrained background"
+ ],
+ "accessibility_notes": "Purely decorative with no role or label; mark the container aria-hidden externally and gate under prefers-reduced-motion since the animation runs continuously.",
+ "customization_guide": "The ring count (13), start count (10), color-primary (#ee75d2), and --move target (22vmin) are hardcoded inside the component — edit them to retune. The leaf delay is randomized at 0.6 × ringIndex + 0.9 × Math.random().",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 138,
+ "tags": [
+  "background-effect",
+  "generative-art",
+  "leaves",
+  "gooey",
+  "plasma",
+  "animation",
+  "floral",
+  "hero",
+  "interactive",
+  "psychedelic"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

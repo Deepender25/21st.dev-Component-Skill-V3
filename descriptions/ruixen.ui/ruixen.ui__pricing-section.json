@@ -1,0 +1,86 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/pricing-section",
+ "name": "pricing-section",
+ "slug": "pricing-section",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__pricing-section.tsx",
+ "url": "https://21st.dev/@ruixenui/components/pricing-section",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/pricing-section/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/pricing-section/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 47,
+ "likes": 0,
+ "bookmarks": 178,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "PricingSection: A pricing page section with a monthly/annual billing toggle and a user count stepper. Displays a 5-column grid of plan cards (Free, Basic, Standard, Pro, Mastermind) with prices that scale by user count. Each plan card lists features with checkmarks and a 'Get Started' button. Annual prices are calculated at 80% of monthly. The Mastermind plan has a blue blurred glow behind it; the Standard plan is highlighted with an orange border and ring.",
+ "what_it_does": "A full pricing section with a monthly/annual pill toggle and a user-count stepper, both of which recompute the displayed price live. It renders a 5-column grid of plan cards (Free, Basic, Standard, Pro, Mastermind) where each card shows the price multiplied by user count, a 'Get Started' button, an animated billing-mode caption, and a checklist of features. Annual prices are pre-computed at 80% of monthly. The Mastermind card carries a blue blurred glow and the Standard card is highlighted with an orange border and ring.",
+ "design_language": "Modern SaaS pricing with rounded-2xl/3xl cards, accent rings on featured tiers, and a soft blurred glow behind the top tier. Light/dark mode is handled via dark: variants and neutral-950 backdrop. AnimatePresence is used to slide the billing-mode caption up/down on toggle. Checkmark icons in blue tie the feature list to the accent color.",
+ "aesthetic": "SaaS marketing pricing grid with animated billing toggle",
+ "components_breakdown": [
+  "PricingSection (default export): holds billing and users state, renders controls and plan grid",
+  "Billing toggle: pill switch between Annually (Save 20%) and Monthly",
+  "User stepper: minus/count/plus buttons that drive the price multiplier",
+  "PlanCard: per-tier card showing title, price*users, description, button, animated billing caption and feature checklist",
+  "Mastermind glow: absolute rotated blurred blue panel behind the top tier",
+  "Standard highlight: orange border + ring on the middle tier"
+ ],
+ "key_features": [
+  "Live price recompute as billing mode and user count change",
+  "Annual prices pre-computed at 80% of monthly",
+  "AnimatePresence slide animation on the billing-mode caption",
+  "Per-tier accent treatment (blue glow for Mastermind, orange ring for Standard)",
+  "5-tier plan data hardcoded with title, prices, description, features and button text"
+ ],
+ "interactions": [
+  "Click Annually/Monthly: switches billing mode and updates all prices + animated caption",
+  "Click minus/plus: changes user count (min 1) and recomputes prices",
+  "Click Get Started: standard shadcn Button, no callback wired"
+ ],
+ "when_to_use": [
+  "SaaS marketing pages with multiple pricing tiers",
+  "B2B pricing where per-seat pricing matters",
+  "Launch pages that want to highlight a recommended tier"
+ ],
+ "when_not_to_use": [
+  "Single-tier or contact-sales pricing pages",
+  "Apps that need server-side price validation — this is purely client-side",
+  "Use cases requiring currency selection or tax display"
+ ],
+ "accessibility_notes": "The billing toggle and stepper use native buttons, but the active state is conveyed only via color/background contrast — there is no aria-pressed or aria-current. The minus button does not disable at the minimum user count, so it just no-ops below 1.",
+ "customization_guide": "The plans array at the top is the single source of truth — edit tiers, prices, features and button text there. The accent treatments (blue glow, orange ring) are inline conditional className checks against plan.title, so renaming tiers requires updating those conditions. The 0.8 annual multiplier is hardcoded in the annual price pre-computation.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "clsx"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 202,
+ "tags": [
+  "pricing",
+  "marketing",
+  "saas",
+  "billing-toggle",
+  "stepper",
+  "plans",
+  "grid",
+  "framer-motion",
+  "shadcn",
+  "tier-comparison"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

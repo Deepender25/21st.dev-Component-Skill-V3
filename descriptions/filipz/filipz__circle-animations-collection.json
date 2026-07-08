@@ -1,0 +1,86 @@
+{
+ "uid": "filipz/components/filipz/circle-animations-collection",
+ "name": "circle-animations-collection",
+ "slug": "circle-animations-collection",
+ "author": "filipz",
+ "source_path": "components/filipz/filipz__circle-animations-collection.tsx",
+ "url": "https://21st.dev/@filipz/components/circle-animations-collection",
+ "preview_url": "https://cdn.21st.dev/larsen66/circle-animations-collection/default/preview.1753922965951.png",
+ "video_url": "https://cdn.21st.dev/larsen66/circle-animations-collection/default/video.1753922965951.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 40,
+ "likes": 0,
+ "bookmarks": 106,
+ "created_at": "2025-07-30T22:09:25.951508",
+ "original_prompt": "Here is Circle Animations",
+ "what_it_does": "Renders a CircleAnimationsGrid that lays out nine AnimationCard components, each mounting a 180x180 canvas running one of nine monochrome radial animations (pulseWave, pulseWaveShockwave, pulseWaveSpiral, pulseWaveBreathingGrid, flowingEnergyBands, pulseWaveStretched, interwovenRingPulses, spiralRadiatingPulse, radiatingLineScan). The animationLogic object holds setup functions that return a render callback driven by a requestAnimationFrame loop in the useCanvasAnimation hook. Each card has four plus-shaped corner decorations and a title.",
+ "design_language": "Strict monochrome dot-art gallery: pure white rgba fills over dark cards, with concentric rings, spirals, grids, and radiating line scans as the recurring motifs. Cards use external CSS classes (.animation-container, .corner, .circle-container) rather than Tailwind utilities, giving a more bespoke stylesheet-driven look. The visual language evokes radar displays, sonar scopes, and minimal scientific instruments.",
+ "aesthetic": "monochrome radar-and-scope gallery, generative dot animation showcase",
+ "components_breakdown": [
+  "Corner: SVG plus-icon decoration positioned at each card corner via CSS classes",
+  "AnimationCard: per-card wrapper that wires useCanvasAnimation to its own canvas",
+  "useCanvasAnimation: React hook that resolves the animationId, calls its setup function, and runs the returned render callback in an rAF loop with cleanup",
+  "animationLogic: registry of nine setup functions, each returning a per-frame draw callback",
+  "CircleAnimationsGrid: top-level grid that maps ANIMATIONS metadata into AnimationCard instances"
+ ],
+ "key_features": [
+  "Nine canvas animations sharing a common card shell",
+  "deltaTime-normalized animation speed for framerate independence",
+  "Reusable useCanvasAnimation hook centralizing rAF lifecycle",
+  "Pure CSS class styling (no Tailwind utilities in the markup)",
+  "requestAnimationFrame cleanup on unmount",
+  "Traveling-wave / shockwave / spiral effects driven by trigonometry on ring-arranged dots"
+ ],
+ "interactions": [
+  "Hover card: external CSS handles corner reveal and border state",
+  "Animations run continuously, no user input required"
+ ],
+ "when_to_use": [
+  "Decorative motion library page for a design system",
+  "Loading or ambient background grids for technical product sites",
+  "Reference grid of canvas-based radial/scope effects",
+  "Portfolio showcase of generative animation work"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical contexts where canvas conveys meaning",
+  "Pages without the accompanying external CSS stylesheet (markup relies on .animation-container, .corner, etc.)",
+  "Mobile pages with many simultaneously rendered cards"
+ ],
+ "accessibility_notes": "The canvas content is decorative and not exposed to assistive tech; only the title text is readable. No prefers-reduced-motion guard is provided.",
+ "customization_guide": "Styling lives in an external stylesheet referenced by class names (.animation-container, .corner, .circle-container, .animation-title, .animations-grid-container), so visual tweaks require editing that CSS. Add a new setup function to animationLogic and a matching entry in the ANIMATIONS array to introduce a new effect. The MONOCHROME_FILL helper can be swapped to recolor all dots.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 316,
+ "tags": [
+  "canvas",
+  "animation",
+  "dot-pattern",
+  "monochrome",
+  "radar",
+  "sonar",
+  "sci-fi",
+  "hud",
+  "background-effect",
+  "gallery"
+ ],
+ "similar_components": [
+  "filipz/circle-animations-collection-3",
+  "filipz/set-of-animations-4",
+  "filipz/menu-animations"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

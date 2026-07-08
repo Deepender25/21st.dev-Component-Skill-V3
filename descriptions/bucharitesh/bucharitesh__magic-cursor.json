@@ -1,0 +1,88 @@
+{
+ "uid": "bucharitesh/components/bucharitesh/magic-cursor",
+ "name": "magic-cursor",
+ "slug": "magic-cursor",
+ "author": "bucharitesh",
+ "source_path": "components/bucharitesh/bucharitesh__magic-cursor.tsx",
+ "url": "https://21st.dev/@bucharitesh/components/magic-cursor",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A global mouse-trail effect that spawns sparkle icons and a continuous glow trail as the user moves their cursor anywhere on the page. Stars only spawn when the cursor has moved far enough or enough time has elapsed, and each star is mounted via its own React root before being unmounted after its animation. It renders nothing itself — it only attaches global mousemove/touchmove listeners.",
+ "design_language": "Whimsical glitter trail with soft pink-and-white sparkles and a fading glow point cloud. The look is reminiscent of magic-wand cursors from Flash-era web toys, but implemented with React portals and CSS keyframe animations.",
+ "aesthetic": "Playful, fairy-dust cursor effect",
+ "components_breakdown": [
+  "Component (default export, forwarded ref): the effect controller — attaches listeners, manages spawn throttling, creates DOM nodes for stars and glow points",
+  "createStar: spawns a sparkle wrapper at a position, renders the icon via createRoot, and unmounts after the animation duration",
+  "createGlow / createGlowPoint: interpolates points between the previous and current mouse positions to draw a continuous glow trail",
+  "rand / selectRandom / calcDistance: small math helpers for randomness and distance",
+  "configRef / lastRef: mutable refs holding animation config and last spawn state"
+ ],
+ "key_features": [
+  "Throttles star spawning by both minimum distance and minimum time",
+  "Custom icon support via the icon prop (defaults to lucide Sparkle)",
+  "Configurable colors, sizes, animation duration, glow spacing",
+  "Touch support via touchmove listener mapped to the same handler",
+  "Cleans up DOM nodes and React roots after each star's lifetime"
+ ],
+ "interactions": [
+  "Mouse move: continuous glow trail plus occasional sparkle spawns",
+  "Touch move: same effect on touch devices",
+  "Mouse leaves body: resets last known position to avoid stale jumps"
+ ],
+ "when_to_use": [
+  "Playful landing pages, portfolios, or kids' products that want a delightful cursor",
+  "Celebratory micro-sites for launches or seasonal campaigns",
+  "Creative agency sites where the cursor itself is part of the brand"
+ ],
+ "when_not_to_use": [
+  "Business, finance, or healthcare sites where whimsy undermines trust",
+  "Performance-sensitive pages — spawning DOM nodes and React roots per star is expensive",
+  "Accessibility-focused apps where the cursor effect could distract from content"
+ ],
+ "accessibility_notes": "The effect is purely decorative and renders null in the React tree, so screen readers are unaffected. However, it does not respect prefers-reduced-motion, which could be a concern for users with vestibular sensitivities.",
+ "customization_guide": "Pass a custom icon node, color array, or size array via props to recolor or reshape the trail. Tune minimumTimeBetweenStars and minimumDistanceBetweenStars to control density. The actual keyframe animations (fall-1/2/3) need to be defined in your global CSS for the stars to animate.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "react-dom"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 229,
+ "tags": [
+  "cursor-effect",
+  "mouse-trail",
+  "sparkles",
+  "animation",
+  "playful",
+  "decoration",
+  "glow",
+  "client-side",
+  "react-portal",
+  "tailwind",
+  "lucide-react"
+ ],
+ "similar_components": [
+  "youssef-aasar/cursor-trail",
+  "magicui/magic-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

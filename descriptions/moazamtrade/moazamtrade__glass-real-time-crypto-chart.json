@@ -1,0 +1,95 @@
+{
+ "uid": "moazamtrade/components/moazamtrade/glass-real-time-crypto-chart",
+ "name": "glass-real-time-crypto-chart",
+ "slug": "glass-real-time-crypto-chart",
+ "author": "moazamtrade",
+ "source_path": "components/moazamtrade/moazamtrade__glass-real-time-crypto-chart.tsx",
+ "url": "https://21st.dev/@moazamtrade/components/glass-real-time-crypto-chart",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a glassmorphism real-time price chart for BTC/ETH/SOL/etc that subscribes to the Coinbase WebSocket ticker feed and falls back to CoinGecko polling if WS disconnects. Includes dark-mode toggle, live/pause toggle, line/area chart toggle, coin/fiat selectors, latest price with up/down arrow and percent change, WS status indicator, animated pulse dot on the newest data point, and Recharts rendering with custom tooltip.",
+ "design_language": "Glassmorphism dashboard card with bg-white/10 backdrop-blur-xl, emerald/cyan decorative glows in corners, white-alpha borders and a translucent chart container. Colors flip emerald (up) vs red (down) for stroke, fill, dot and price-change text. Premium fintech-dashboard feel with restrained typography.",
+ "aesthetic": "Real-time crypto trading dashboard with glassmorphism",
+ "components_breakdown": [
+  "RealTimeGlassChart (default export) — main component managing dark mode, running state, chart type, product (coin+fiat), data array and WS connection",
+  "Tabs (internal) — pill-style tab switcher for line/area",
+  "Switch (internal) — accessible toggle button with aria-pressed for dark mode and live",
+  "ChartTooltipContent (internal) — Recharts custom tooltip with time and price",
+  "CustomDot / CustomActiveDot — Recharts dot renderers that highlight the newest data point with pulse animation"
+ ],
+ "key_features": [
+  "Coinbase WebSocket ticker subscription with automatic reconnect logic",
+  "Fallback to CoinGecko polling every 2s when WS closes",
+  "20-point rolling window with isNew flag for pulse-dot rendering",
+  "Line and Area chart modes via Recharts",
+  "Dark mode toggle that adds 'dark' class to documentElement",
+  "Live/pause toggle that stops WS and polling",
+  "Coin selector (BTC/ETH/SOL/XRP/ADA/DOGE/LTC) and fiat selector (USD/EUR/GBP/JPY/AUD/CAD)",
+  "Latest price, change amount and percent with up/down arrow",
+  "WS status indicator: Connected / Connecting / Disconnected (polling)",
+  "Custom tooltip with time + price",
+  "Decorative emerald/cyan blurred glows in corners"
+ ],
+ "interactions": [
+  "Toggle Dark Mode -> adds/removes 'dark' class on root html",
+  "Toggle Live -> opens/closes WS and starts/stops polling",
+  "Switch Tabs (Line/Area) -> swaps Recharts chart type",
+  "Change Coin or Fiat -> resets data and re-subscribes WS",
+  "Hover chart -> tooltip shows time + price",
+  "New tick arrives -> pulse-animated dot on newest point"
+ ],
+ "when_to_use": [
+  "Crypto dashboards needing live ticker displays",
+  "Trading UIs with glassmorphism aesthetic",
+  "Educational real-time data demos",
+  "Fintech product pages showcasing live market data"
+ ],
+ "when_not_to_use": [
+  "Apps without network access (depends on Coinbase WS + CoinGecko fallback)",
+  "Performance-constrained pages (continuous WS updates + Recharts re-renders)",
+  "SSR-only deployments (uses useEffect for WS and document.documentElement)"
+ ],
+ "accessibility_notes": "Switches use aria-pressed and aria-label; the chart has no role/aria describing the data series. Selects have associated labels. Color alone signals up/down; the arrow glyph helps but screen-reader users get limited info. WS status is text-only, not aria-live.",
+ "customization_guide": "Extend COINGECKO_IDS map to support more coins. Tune the WS subscription message in ws.onopen. The 20-point rolling window size is hardcoded in pushPoint (slice length-19). The decorative glow colors (emerald-400/20, cyan-400/20) are inline classes.",
+ "dependencies": {
+  "runtime": [
+   "recharts"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 492,
+ "tags": [
+  "chart",
+  "crypto",
+  "real-time",
+  "websockets",
+  "recharts",
+  "glassmorphism",
+  "dashboard",
+  "fintech",
+  "dark-mode",
+  "trading",
+  "coingecko",
+  "coinbase"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,98 @@
+{
+ "uid": "niazmorshed2007/components/niazmorshed2007/tour",
+ "name": "TOUR_STEP_IDS",
+ "slug": "tour",
+ "author": "niazmorshed2007",
+ "source_path": "components/niazmorshed2007/niazmorshed2007__tour.tsx",
+ "url": "https://21st.dev/@niazmorshed2007/components/tour",
+ "preview_url": "https://cdn.21st.dev/niazmorshed2007/tour/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A React Context-driven product tour system with a TourProvider that renders an overlay with a CSS clip-path cutout around the targeted element, a highlighted border, and a positioned content card (top/bottom/left/right). Supports next/previous navigation, completion callback, click-within-area handlers, scroll/resize position tracking, and a welcome AlertDialog with animated Torus icon.",
+ "design_language": "Modern onboarding tour overlay with backdrop bg-black/50, clip-path cutout around target, border-2 primary highlight, and a rounded-lg shadow-lg content card. Welcome dialog features a rotating/floating Torus icon (lucide-react) with blur and y-bounce animation.",
+ "aesthetic": "polished product tour overlay with welcome dialog",
+ "components_breakdown": [
+  "TourProvider: Context provider managing steps[], currentStep, elementPosition, completion state, with window scroll/resize listeners",
+  "TOUR_STEP_IDS: constant object for known step IDs (TEAM_SWITCHER, WRITING_AREA, ASK_AI, FAVORITES)",
+  "TourStep type: {content, selectorId, width?, height?, onClickWithinArea?, position?}",
+  "TourContext + useTour hook: access currentStep, totalSteps, nextStep, previousStep, endTour, startTour, setSteps, isTourCompleted",
+  "TourAlertDialog: welcome dialog with animated Torus icon and Start Tour/Skip Tour buttons",
+  "calculateContentPosition: positions the content card at top/bottom/left/right of the element",
+  "getElementPosition: helper using getBoundingClientRect"
+ ],
+ "key_features": [
+  "CSS clip-path polygon cutout creates the 'spotlight' effect around target element",
+  "border-2 primary highlight box tracks element position on scroll/resize",
+  "Content card positions at top/bottom/left/right of target with PADDING=16",
+  "Welcome AlertDialog with floating Torus icon (y-bounce + 42-48deg rotate infinite)",
+  "Blur(4px) + scale(0.95) transition between steps",
+  "onClickWithinArea allows clicking target element during tour step",
+  "Completion tracking via isTourCompleted state and onComplete callback",
+  "Step counter 'N / total' display",
+  "Uses shadcn AlertDialog and Button primitives"
+ ],
+ "interactions": [
+  "Click Start Tour in dialog begins the tour (sets currentStep=0)",
+  "Click Skip Tour dismisses dialog without starting",
+  "Click Next/Previous buttons navigate steps",
+  "Click within highlighted area triggers step.onClickWithinArea",
+  "Window scroll/resize updates element position automatically",
+  "Finish button on last step completes tour and fires onComplete"
+ ],
+ "when_to_use": [
+  "SaaS onboarding flows highlighting key features",
+  "Product tours for new users after signup",
+  "Feature announcements guiding users through UI changes",
+  "Complex dashboards needing contextual help"
+ ],
+ "when_not_to_use": [
+  "Apps without motion/react, shadcn AlertDialog, and Button installed",
+  "Static marketing pages (overkill for non-interactive content)",
+  "Mobile apps where clip-path spotlight may not work consistently",
+  "Apps with frequently-changing layouts (positions tracked on scroll/resize but not on DOM mutations)"
+ ],
+ "accessibility_notes": "Buttons are native <button>. AlertDialog uses shadcn's accessible primitives. However, focus is not explicitly trapped within the tour card, and screen reader users won't get notified of element highlighting. The clip-path overlay may confuse screen magnifier users.",
+ "customization_guide": "Wrap your app in <TourProvider onComplete={fn} isTourCompleted={false}>. Define steps[] with {content, selectorId, position, onClickWithinArea} and pass via setSteps() or useTour(). Render <TourAlertDialog isOpen setIsOpen /> for the welcome dialog. Ensure target elements have matching id attributes.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 421,
+ "tags": [
+  "tour",
+  "onboarding",
+  "spotlight",
+  "context",
+  "framer-motion",
+  "shadcn",
+  "lucide-react",
+  "dark-mode",
+  "tailwind",
+  "interactive"
+ ],
+ "similar_components": [
+  "niazmorshed2007/tour",
+  "nextjsshop/step-breadcrumb"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

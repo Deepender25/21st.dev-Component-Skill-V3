@@ -1,0 +1,82 @@
+{
+ "uid": "youcefbnm/components/youcefbnm/infinite-scroll-container/infinite-scroll-container-demo",
+ "name": "InifniteScrollContainerCell",
+ "slug": "infinite-scroll-container",
+ "author": "youcefbnm",
+ "source_path": "components/youcefbnm/youcefbnm__infinite-scroll-container__infinite-scroll-container-demo.tsx",
+ "url": "https://21st.dev/@YoucefBnm/components/infinite-scroll-container/infinite-scroll-container-demo",
+ "preview_url": "https://cdn.21st.dev/user_2sdAd21yCZlZRkVtZyf4K8ogkBh/infinite-scroll-container/infinite-scroll-container-demo/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 6,
+ "likes": 1,
+ "bookmarks": 10,
+ "created_at": "2025-02-09T01:00:25.342943",
+ "original_prompt": "to used to manage large list and to automatically trigger next request when reaching the bottom of page",
+ "what_it_does": "Renders an infinite-scroll container that triggers a loadMore callback via an IntersectionObserver when the sentinel scrolls into view, plus a per-cell reveal wrapper that shows a Skeleton placeholder (circle + 2/3-width bar + full-width bar) until the cell is 30% in view (useInView once). A simple Spinner (border-spin) shows while isPending. The container tracks items.length vs itemsCount to know when all items are loaded.",
+ "design_language": "Utility infinite-scroll block with shadcn Skeleton placeholders and a minimal border-spin Spinner. The aesthetic is closest to a modern SaaS feed / list UI with graceful loading states.",
+ "aesthetic": "infinite-scroll list with skeleton loaders",
+ "components_breakdown": [
+  "InfiniteScrollContainer — main wrapper owning the IntersectionObserver, Spinner and sentinel ref",
+  "InifniteScrollContainerCell — per-cell wrapper with Skeleton placeholder until 30% in view, then reveals real children",
+  "Spinner — internal border-spin loader shown while isPending"
+ ],
+ "key_features": [
+  "IntersectionObserver triggers loadMore when the sentinel scrolls into view (threshold 1)",
+  "Stops observing when items.length === itemsCount (all loaded)",
+  "Per-cell Skeleton placeholder (avatar circle, title bar, content bar) until 30% in view",
+  "useInView once: true so each cell reveals once",
+  "Spinner (border-spin) shown while isPending and more items are expected",
+  "Configurable items, isPending, itemsCount and loadMore props"
+ ],
+ "interactions": [
+  "Scroll to the bottom to trigger loadMore via IntersectionObserver",
+  "Cells fade in their real content once they're 30% in view"
+ ],
+ "when_to_use": [
+  "Large feed / list UIs that need infinite scroll",
+  "Search results pages with pagination-via-scroll",
+  "Activity feeds / comment threads with lazy loading",
+  "Anywhere a paginated list should auto-load more on scroll"
+ ],
+ "when_not_to_use": [
+  "Short lists where pagination would be simpler",
+  "Apps without shadcn Skeleton installed",
+  "Sections where the IntersectionObserver re-creation every render (missing deps array) would cause issues"
+ ],
+ "accessibility_notes": "The IntersectionObserver effect is missing its dependency array, so it re-creates on every render — this is a bug worth fixing. The Spinner has no aria-label and the loading state isn't announced to AT. Adding aria-busy and role='feed' would significantly improve a11y.",
+ "customization_guide": "Pass items, isPending, itemsCount and loadMore props to InfiniteScrollContainer. Wrap each cell with InifniteScrollContainerCell for the skeleton-then-reveal pattern. The Skeleton layout (size-12 circle, h-10 w-2/3, h-48 w-full) is hard-coded — edit it to match your cell shape.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 101,
+ "tags": [
+  "infinite-scroll",
+  "pagination",
+  "skeleton",
+  "motion",
+  "shadcn",
+  "ui",
+  "loading",
+  "intersection-observer",
+  "list",
+  "lazy-load"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

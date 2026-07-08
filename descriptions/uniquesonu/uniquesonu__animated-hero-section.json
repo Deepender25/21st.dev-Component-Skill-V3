@@ -1,0 +1,91 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/animated-hero-section",
+ "name": "animated-hero-section",
+ "slug": "animated-hero-section",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__animated-hero-section.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/animated-hero-section",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/animated-hero-section/default/preview.1755223441915.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 461,
+ "likes": 0,
+ "bookmarks": 272,
+ "created_at": "2025-08-14T13:24:01.929912",
+ "original_prompt": null,
+ "what_it_does": "A fullscreen Canvas-driven Pong-style demo where the words 'PROMPTING IS ALL YOU NEED' are rendered as pixel blocks in the center of the screen, and an AI-controlled ball bounces off four paddles (one on each edge) and progressively erases the pixel letters on collision. The ball and paddles auto-track each other, so the demo runs forever, slowly eating away the typography.",
+ "design_language": "Minimalist monochrome black-and-white canvas demo with monospaced pixel typography. The pixel-map for each letter (P, R, O, M, T, I, N, G, S, A, L, Y, U, D, E) is hand-coded as a binary grid, giving the rendering a retro arcade feel.",
+ "aesthetic": "Retro arcade pixel-text Pong demo on fullscreen Canvas.",
+ "components_breakdown": [
+  "PromptingIsAllYouNeed — exported component, owns the canvas ref and the useEffect game loop",
+  "PIXEL_MAP — hand-coded 5-row binary pixel maps for each supported letter",
+  "initializeGame — computes pixel positions from the words, scales them to canvas width, and spawns the ball + four paddles",
+  "updateGame — moves the ball, bounces it off walls and paddles, and marks any pixel it hits as `hit` (turning it gray)",
+  "drawGame — clears the canvas, redraws pixels (white or hit-gray), the ball, and the paddles",
+  "gameLoop — RAF loop tying update + draw together",
+  "resizeCanvas — re-initializes the game on window resize to keep text centered"
+ ],
+ "key_features": [
+  "Fullscreen Canvas with requestAnimationFrame game loop",
+  "Hand-coded 5-row pixel bitmaps for 15 letters",
+  "AI paddles that smoothly track the ball's position (10% lerp per frame)",
+  "Ball collision against pixels toggles them to a 'hit' gray state",
+  "Auto-scales text to 80% of canvas width on resize",
+  "Four paddles (top, bottom, left, right) all auto-track the ball"
+ ],
+ "interactions": [
+  "No direct user input — the demo auto-runs",
+  "Ball bounces off walls and auto-tracking paddles",
+  "Pixels toggle to gray when the ball collides with them",
+  "Window resize re-initializes the layout"
+ ],
+ "when_to_use": [
+  "Creative-tech or AI-themed landing heroes that want a unique animated backdrop",
+  "Demo pages that showcase Canvas/game-programming chops",
+  "Pages where the headline is meant to be slowly destroyed as a visual metaphor",
+  "Portfolio pieces that benefit from a conversation-starting animation"
+ ],
+ "when_not_to_use": [
+  "Pages where the headline must remain readable",
+  "Performance-sensitive pages — RAF Canvas at full screen",
+  "Sections where accessibility requires stable text content",
+  "Sites targeting users who can't tolerate rapid motion"
+ ],
+ "accessibility_notes": "The canvas has an aria-label describing it, but the actual text content is rendered as pixels inside the canvas, so screen-reader users get a summary only. There's no pause control and the constant motion may be problematic for users with motion sensitivities.",
+ "customization_guide": "The `words` array controls the rendered text — but you must ensure every character exists in PIXEL_MAP or it'll be skipped. The COLORS at the top (background, ball, paddle, hit) are constants you can recolor. The BALL_SPEED and paddle lerp factor are tuneable inside initializeGame/updateGame.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 423,
+ "tags": [
+  "canvas",
+  "pixel-art",
+  "pong",
+  "retro",
+  "arcade",
+  "hero",
+  "animation",
+  "creative-coding",
+  "game",
+  "background-effect"
+ ],
+ "similar_components": [
+  "uniquesonu/animated-svg-background",
+  "uniquesonu/radial-animated-doodle",
+  "uniquesonu/pixel-art-image-component"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

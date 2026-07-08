@@ -1,0 +1,95 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/liquid-effect-animation",
+ "name": "liquid-effect-animation",
+ "slug": "liquid-effect-animation",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__liquid-effect-animation.tsx",
+ "url": "https://21st.dev/@thanh/components/liquid-effect-animation",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/liquid-effect-animation/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/liquid-effect-animation/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 472,
+ "likes": 0,
+ "bookmarks": 758,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a full-screen liquid metal effect using threejs-components LiquidBackground, loaded dynamically from CDN",
+ "what_it_does": "Renders a full-screen fixed-position canvas that hosts a liquid metal effect via the threejs-components LiquidBackground module, dynamically imported from jsdelivr CDN. On mount, an inline module script loads LiquidBackground, initializes it on the canvas, loads a hosted image as the displacement texture, and configures the liquid plane with metalness 0.75, roughness 0.25, and displacementScale 5. Cleanup disposes the app and removes the script.",
+ "design_language": "Pure full-screen liquid-metal backdrop with no foreground chrome. The threejs-components LiquidBackground produces a glossy, undulating metallic surface that displaces based on the loaded image. The Montserrat serif font family is declared but not used (no text in this component).",
+ "aesthetic": "Full-screen liquid-metal WebGL background via threejs-components LiquidBackground.",
+ "components_breakdown": [
+  "LiquidEffectAnimation (named export) — full-screen fixed canvas that injects a module script loading LiquidBackground from CDN and configuring the liquid plane"
+ ],
+ "key_features": [
+  "Dynamic ES module import from https://cdn.jsdelivr.net/npm/threejs-components@0.0.22/build/backgrounds/liquid1.min.js",
+  "LiquidBackground initialized on the canvas via document.getElementById('liquid-canvas')",
+  "Image loaded from a public.blob.vercel-storage.com URL as displacement texture",
+  "Liquid plane material tuned: metalness=0.75, roughness=0.25",
+  "displacementScale=5 for visible undulation",
+  "setRain(false) to disable particle rain",
+  "Cleanup disposes the app via window.__liquidApp.dispose() and removes the script",
+  "Canvas is fixed inset-0 w-full h-full with touch-none and overflow-hidden",
+  "Window global __liquidApp for imperative access"
+ ],
+ "interactions": [
+  "No direct interaction — the liquid surface animates automatically based on the threejs-components internal logic"
+ ],
+ "when_to_use": [
+  "Hero backgrounds for premium product launches that want a metallic liquid feel",
+  "Creative agency sites showcasing WebGL capabilities",
+  "Demo or launch pages where the liquid backdrop is itself the statement",
+  "Anywhere the threejs-components LiquidBackground module fits the brand"
+ ],
+ "when_not_to_use": [
+  "Apps that disallow dynamic CDN script injection (CSP)",
+  "Performance-critical mobile pages — WebGL liquid simulation is heavy",
+  "Production without a fallback for browsers that don't support ES modules or WebGL2",
+  "Pages where the 47-line component feels too thin to justify the CDN dependency"
+ ],
+ "accessibility_notes": "The canvas is purely decorative with no aria-hidden. There is no semantic content — the component is purely visual. No reduced-motion fallback exists. The fixed inset-0 positioning means content must explicitly sit above it (z-index > 0).",
+ "customization_guide": "Swap the loadImage URL for your own displacement texture. Adjust the liquid plane material props (metalness 0.75, roughness 0.25) and displacementScale (5) for different liquid looks. The threejs-components version (0.0.22) is hardcoded in the CDN URL — bump for newer versions. setRain(true) would enable particle rain.",
+ "dependencies": {
+  "runtime": [
+   "threejs-components"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "simple",
+ "lines_of_code": 47,
+ "tags": [
+  "background-effect",
+  "webgl",
+  "three-js",
+  "liquid",
+  "metal",
+  "shader",
+  "animated",
+  "marketing",
+  "hero",
+  "cdn"
+ ],
+ "similar_components": [
+  "minhxthanh/animated-shader-background",
+  "minhxthanh/interactive-neural-vortex-background",
+  "minhxthanh/black-hole-vortex-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

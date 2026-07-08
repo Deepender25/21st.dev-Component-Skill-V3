@@ -1,0 +1,82 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/otpinput",
+ "name": "otpinput",
+ "slug": "otpinput",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__otpinput.tsx",
+ "url": "https://21st.dev/@ruixenui/components/otpinput",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A one-time-passcode input rendering N (default 6) single-char digit cells with auto-advance on entry, backspace-to-previous focus, paste support that distributes characters across cells, and an optional MinusIcon separator in the middle. Fires onComplete with the joined string when all cells are filled.",
+ "design_language": "Clean OTP cell row with w-12 h-12 rounded-xl bordered boxes, primary-tinted border when filled, and a MinusIcon separator visually splitting the code in two halves. Subtle shadow-sm and focus ring-2 primary on the active cell.",
+ "aesthetic": "OTP verification input",
+ "components_breakdown": [
+  "OTPInput — default export with label, length, separator, onComplete props",
+  "OTPInputProps — configurable length (default 6) and separator toggle",
+  "Inline handlers — handleChange (auto-advance), handleKeyDown (backspace focus), handlePaste (distribute)"
+ ],
+ "key_features": [
+  "Single-digit cells with auto-advance on entry",
+  "Backspace focuses previous cell when current is empty",
+  "Paste distributes characters across cells and focuses next empty",
+  "Digit-only validation via /^[0-9]?$/ regex",
+  "Optional MinusIcon separator between halves",
+  "onComplete callback fires with joined string when all filled"
+ ],
+ "interactions": [
+  "Type a digit to fill a cell and auto-advance",
+  "Press Backspace on an empty cell to focus the previous one",
+  "Paste a multi-digit string to distribute across cells",
+  "Focus a cell to show primary ring"
+ ],
+ "when_to_use": [
+  "2FA / OTP verification forms",
+  "SMS or email code entry",
+  "Any numeric code input needing cell-by-cell UX"
+ ],
+ "when_not_to_use": [
+  "Alphanumeric codes (regex restricts to digits)",
+  "Forms where a single input with formatting is preferable"
+ ],
+ "accessibility_notes": "Each cell is a real <input> with inputMode=numeric and the row has an associated Label. The separator icon is aria-hidden. However, the cells lack aria-labels like \"Digit 1 of 6\", and screen readers may not announce the joined value as it fills. Adding role=\"group\" with aria-label would help.",
+ "customization_guide": "Pass length, toggle separator, and listen to onComplete for the joined OTP. The cell size (w-12 h-12) and digit-only regex are hardcoded; widen cells for letters by adjusting the regex. Adding resend-timer or error states requires wrapping in a parent component.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 93,
+ "tags": [
+  "otp",
+  "input",
+  "verification",
+  "2fa",
+  "shadcn",
+  "form",
+  "paste",
+  "auto-advance",
+  "saas",
+  "accessibility"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

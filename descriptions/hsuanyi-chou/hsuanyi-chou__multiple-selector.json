@@ -1,0 +1,94 @@
+{
+ "uid": "hsuanyi-chou/components/hsuanyi-chou/multiple-selector",
+ "name": "useDebounce",
+ "slug": "multiple-selector",
+ "author": "hsuanyi-chou",
+ "source_path": "components/hsuanyi-chou/hsuanyi-chou__multiple-selector.tsx",
+ "url": "https://21st.dev/@hsuanyi-chou/components/multiple-selector",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A multi-select combobox built on top of cmdk and shadcn's Command primitive. Users type to filter an option list, pick items into a chip badge row, remove chips via X buttons, and trigger async or sync search via debounced input. Supports fixed (non-removable) options, max-selected limits, creatable new options, groupBy grouping, hidePlaceholderWhenSelected, and an imperative handle exposing selectedValue, focus(), and reset(). The file also exports a small useDebounce hook used internally for the search debouncing.",
+ "design_language": "shadcn-flavoured minimal form control: rounded-md border, ring-offset-background focus ring, badges for selected items, and a clean popover list with grouped headings. Loading and empty states are slot-rendered so consumers can fully customise the indicator content.",
+ "aesthetic": "shadcn multi-select combobox with chip badges and async search",
+ "components_breakdown": [
+  "useDebounce<T>: generic value-debounce hook with configurable delay (default 500ms)",
+  "Option / GroupOption: types describing selectable items and grouped options",
+  "transToGroupOption / removePickedOption / isOptionsExist: helper functions for option grouping and dedupe",
+  "CommandEmpty: cmdk-aware empty state that only renders when filtered.count === 0",
+  "MultipleSelector: forwardRef multi-select combobox with badge row, async/sync search, creatable mode, max-selected limit, and imperative API"
+ ],
+ "key_features": [
+  "Built on cmdk + shadcn Command primitives for keyboard navigation and filtering",
+  "Both async (`onSearch` returns Promise<Option[]>) and sync (`onSearchSync`) search modes with debounce",
+  "triggerSearchOnFocus to fetch initial options when the input is focused",
+  "maxSelected limit with onMaxSelected callback",
+  "creatable mode that adds a 'Create \"<value>\"' CommandItem",
+  "groupBy prop groups options by any string key on the Option object",
+  "Fixed (non-removable) options via `fixed: true` on the Option",
+  "Imperative handle exposes selectedValue, input element, focus(), and reset()",
+  "hideClearAllButton and hidePlaceholderWhenSelected toggles for compactness",
+  "Click-outside and scrollbar-aware blur handling so list scroll doesn't close the menu"
+ ],
+ "interactions": [
+  "Click the input area focuses the input and opens the dropdown",
+  "Typing filters / searches the options (debounced)",
+  "Clicking a CommandItem selects it into the badge row",
+  "Clicking an X on a badge (or Backspace on empty input) removes the last selected",
+  "Clicking the clear-all button removes non-fixed selections",
+  "Escape blurs the input",
+  "Enter on a creatable row creates a new option"
+ ],
+ "when_to_use": [
+  "Tag pickers, recipient selectors, multi-category filters",
+  "Forms where users add free-form values (creatable mode) plus predefined options",
+  "Async search-backed selectors hitting an API endpoint with debounce",
+  "Settings screens with grouped multi-select (e.g. permissions, roles)"
+ ],
+ "when_not_to_use": [
+  "Single-select use cases (cmdk's Combobox is lighter)",
+  "Massive static option lists where virtualisation is required (none built in)",
+  "Forms that need server-driven validation of selections before submit"
+ ],
+ "accessibility_notes": "Built on cmdk primitives which provide roving tabindex and ARIA listbox semantics. The X remove button is keyboard-operable (Enter removes). The clear-all button is a plain <button> with no aria-label — consumers should add one for screen reader clarity.",
+ "customization_guide": "Pass custom `badgeClassName`, `className`, `commandProps`, and `inputProps` to theme the control. Provide `loadingIndicator` and `emptyIndicator` React nodes for slot-rendered states. Toggle features via the many boolean props (creatable, hideClearAllButton, hidePlaceholderWhenSelected, triggerSearchOnFocus, selectFirstItem). For new behaviour (e.g. async validation), you'd need to extend the select handler.",
+ "dependencies": {
+  "runtime": [
+   "cmdk",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 588,
+ "tags": [
+  "form",
+  "combobox",
+  "multi-select",
+  "cmdk",
+  "shadcn",
+  "badge",
+  "async-search",
+  "debounce",
+  "accessibility",
+  "filter"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

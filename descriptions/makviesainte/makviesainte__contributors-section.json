@@ -1,0 +1,92 @@
+{
+ "uid": "makviesainte/components/makviesainte/contributors-section",
+ "name": "contributors-section",
+ "slug": "contributors-section",
+ "author": "makviesainte",
+ "source_path": "components/makviesainte/makviesainte__contributors-section.tsx",
+ "url": "https://21st.dev/@makviesainte/components/contributors-section",
+ "preview_url": "https://cdn.21st.dev/makviesainte/contributors-section/default/preview.1755259460000.png",
+ "video_url": "https://cdn.21st.dev/makviesainte/contributors-section/default/video.1755259460000.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 112,
+ "likes": 0,
+ "bookmarks": 198,
+ "created_at": "2025-08-15T11:04:00.000000",
+ "original_prompt": null,
+ "what_it_does": "Renders an infinite-scrolling 3D-tilted wall of contributor avatars that drifts upward continuously, pausing on hover to show a tooltip with the username. Two stacked grid copies create a seamless loop, and avatars colorize on hover while a soft vignette masks the edges.",
+ "design_language": "Open-source / community showcase: dark or light wall background, perspective-tilted grid of square avatars in grayscale by default, full colour on hover, with a multi-layer radial + linear gradient vignette hiding the seam at the edges.",
+ "aesthetic": "infinite contributors wall with 3D tilt and hover tooltips",
+ "components_breakdown": [
+  "ContributorsWall (default export) — main section with title, subtitle, and the tilted scrolling avatar wall",
+  "padToGrid — helper that repeats avatars to fill the last row for a rectangular grid",
+  "renderGrid — internal renderer producing the grid of avatar tiles, optionally as <a> when profileUrl is set",
+  "Tooltip layer — pointer-events-none absolute tooltip with arrow showing the hovered username"
+ ],
+ "key_features": [
+  "Framer Motion useAnimationFrame drives continuous upward scroll",
+  "Two stacked grid copies wrap seamlessly based on measured blockHeight",
+  "Perspective + rotateX tilt for a 3D plane effect",
+  "Hover pauses the scroll and shows a tooltip with the username",
+  "Avatars in grayscale by default, colour on hover/focus-visible",
+  "Edge vignette via layered radial + linear gradients",
+  "Configurable columns, tilt, perspective, speed, and height",
+  "Optional profileUrl turns tile into <a target=_blank rel=noreferrer>"
+ ],
+ "interactions": [
+  "Wall auto-scrolls upward at configurable speed",
+  "Hover an avatar to pause scroll, colorize it, and show the username tooltip",
+  "Hover scales the avatar 1.28× via an inner span (cursor stays inside)",
+  "Mouse leave the wall to resume scrolling",
+  "Click an avatar with a profileUrl to open the contributor's profile"
+ ],
+ "when_to_use": [
+  "Open-source project landing pages crediting contributors",
+  "Community or Discord member showcases",
+  "Conference attendee or speaker walls",
+  "Hackathon or event participant galleries"
+ ],
+ "when_not_to_use": [
+  "Pages where every contributor must be reachable (only visible ones are clickable)",
+  "Performance-constrained mobile pages where RAF + many images is too heavy",
+  "Accessibility-critical contexts needing all names in the DOM text"
+ ],
+ "accessibility_notes": "Avatar tiles use aria-label with the username and the underlying <img> has alt text. focus-visible triggers the same hover colorize and scale, so keyboard users can navigate the wall. The tooltip is not announced to screen readers — consider adding aria-describedby or a separate list of contributor names.",
+ "customization_guide": "Pass contributors array of { username, avatarUrl, profileUrl? }, plus optional title, subtitle (ReactNode), totalCount, columns, tilt, perspective, speed, height, className. The CSS var --wall-bg controls the wall background colour for both light and dark themes.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 207,
+ "tags": [
+  "contributors",
+  "wall",
+  "marquee",
+  "infinite-scroll",
+  "3d-tilt",
+  "framer-motion",
+  "avatars",
+  "open-source",
+  "community",
+  "dark-mode",
+  "tailwind"
+ ],
+ "similar_components": [
+  "makviesainte/team-showcase",
+  "makviesainte/hover-brand-logo"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,100 @@
+{
+ "uid": "ridemountainpig/components/ridemountainpig/flightcn-flight-route",
+ "name": "FlightRoute",
+ "slug": "FlightRoute",
+ "author": "ridemountainpig",
+ "source_path": "components/ridemountainpig/ridemountainpig__flightcn-flight-route.tsx",
+ "url": "https://21st.dev/@ridemountainpig/components/FlightRoute",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A comprehensive flight-route map library built on MapLibre GL with Turf.js for great-circle geometry. In addition to all airport/marker/control primitives from FlightAirport, it exports FlightRoute, FlightRoutes (multiple routes), FlightMultiRoute (multi-stop), and DefaultAirplaneIcon. It generates arc geometries between airports using @turf/great-circle, computes haversine distances, resolves projection types, builds hover-tooltip HTML, interpolates positions along the route, and normalizes longitudes for wrap-around.",
+ "design_language": "Cartographic flight-map aesthetic with great-circle arcs in light (#0a0a0a) or dark (#e8e8e8) colors depending on theme, dashed arrays for different route styles, airplane icons, and hover tooltips with route metadata.",
+ "aesthetic": "Aviation route map with great-circle arcs and airplane markers.",
+ "components_breakdown": [
+  "FlightAirport: same airport-focused base map as the airport component.",
+  "generateArcGeometry / generateArcCoordinates: build great-circle arc geometry between two airports via @turf/great-circle.",
+  "unwrapArcCoordinates / resolveArcGeometryForProjection / getProjectionType: handle antimeridian wrapping and projection selection.",
+  "haversineDistance: great-circle distance between two [lng,lat] points.",
+  "resolveDashArray: pick dash pattern for route style.",
+  "computeRouteHoverInfo / buildRouteTooltipHTML: hover-state metadata + tooltip HTML.",
+  "FlightRoute: single-route renderer.",
+  "FlightRoutes: multiple-route renderer.",
+  "FlightMultiRoute: multi-stop route renderer.",
+  "DefaultAirplaneIcon: SVG airplane icon component.",
+  "interpolatePosition / normalizeLongitude: position helpers."
+ ],
+ "key_features": [
+  "Great-circle arc geometry via @turf/great-circle and @turf/bearing",
+  "Antimeridian-aware coordinate unwrapping for clean global routes",
+  "Multi-route and multi-stop variants (FlightRoutes, FlightMultiRoute)",
+  "Hover tooltips with computed route metadata",
+  "Haversine distance calculation",
+  "Theme-aware route colors (light/dark)",
+  "Custom dash patterns per route style",
+  "DefaultAirplaneIcon SVG marker"
+ ],
+ "interactions": [
+  "Hover route: shows tooltip with route metadata",
+  "Drag/pan/zoom map (MapLibre defaults)",
+  "Click airport markers: opens popups"
+ ],
+ "when_to_use": [
+  "Flight route visualisation dashboards",
+  "Airline booking flow previews",
+  "Aviation analytics with multi-leg journeys",
+  "Travel itineraries needing a route map"
+ ],
+ "when_not_to_use": [
+  "Apps without Turf.js or MapLibre dependencies",
+  "Static map contexts (this is heavily interactive)",
+  "Bundle-size-sensitive mobile pages"
+ ],
+ "accessibility_notes": "Same as FlightAirport: MapLibre canvas isn't keyboard-navigable by default. Route hover tooltips need ARIA live-region wiring. The DefaultAirplaneIcon SVG should have a <title> for screen readers.",
+ "customization_guide": "Pass routes as arrays of {from, to, stops, style} where from/to are airport refs. Override FLIGHT_ROUTE_COLOR_LIGHT/DARK constants for theming. The dash patterns are in resolveDashArray. The tooltip HTML template is in buildRouteTooltipHTML.",
+ "dependencies": {
+  "runtime": [
+   "maplibre-gl",
+   "lucide-react",
+   "@turf/great-circle",
+   "@turf/bearing"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 4749,
+ "tags": [
+  "map",
+  "maplibre",
+  "flight-route",
+  "great-circle",
+  "turf",
+  "aviation",
+  "interactive",
+  "data-visualization",
+  "geospatial",
+  "route"
+ ],
+ "similar_components": [
+  "ridemountainpig/flightcn-flight-airport",
+  "ridemountainpig/flightcn-flight-multi-route",
+  "ridemountainpig/flightcn-flight-routes"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,91 @@
+{
+ "uid": "shadcn/components/shadcn/chart",
+ "name": "Chart",
+ "slug": "chart",
+ "author": "shadcn",
+ "source_path": "components/shadcn/shadcn__chart.tsx",
+ "url": "https://21st.dev/@shadcn/components/chart",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2024-10-09T15:23:37.415379",
+ "original_prompt": null,
+ "what_it_does": "A six-piece chart primitive wrapping Recharts. ChartContainer provides a context for a ChartConfig and renders a ResponsiveContainer with a generated ChartStyle block that injects CSS variables for each config key (--color-<key>). ChartTooltip and ChartLegend re-export Recharts' equivalents, while ChartTooltipContent and ChartLegendContent are custom-styled tooltip/legend renderers that respect the config and support dot/line/dashed indicators.",
+ "design_language": "Flat shadcn chart — ResponsiveContainer wrapped in a flex aspect-video justify-center container with text-xs. The ChartStyle block injects per-chart CSS variables for theming (light + .dark). The tooltip surface is a small rounded-lg with hairline border, bg-background, and shadow-xl; legend is a centered gap-4 row.",
+ "aesthetic": "SaaS dashboard chart, minimalist, neutral-palette.",
+ "components_breakdown": [
+  "ChartContainer — forwardRef Root with ChartContext provider, ChartStyle injection, and ResponsiveContainer",
+  "ChartStyle — style element that emits --color-<key> CSS variables for each config entry across light/dark themes",
+  "ChartTooltip — re-export of Recharts Tooltip",
+  "ChartTooltipContent — custom tooltip body with dot/line/dashed indicators, labelKey/nameKey support, and per-item value formatting",
+  "ChartLegend — re-export of Recharts Legend",
+  "ChartLegendContent — custom legend body with icon-or-color-square indicators",
+  "useChart — context hook (throws if used outside ChartContainer)",
+  "ChartConfig — type for per-key config (label, icon, color or theme map)"
+ ],
+ "key_features": [
+  "Built on Recharts ResponsiveContainer for fluid chart sizing",
+  "ChartConfig-driven theming: each data key gets a --color-<key> CSS variable injected for both light and dark themes",
+  "ChartTooltipContent supports indicator prop (dot | line | dashed), hideLabel, hideIndicator, labelKey, nameKey, and custom formatter",
+  "ChartLegendContent supports hideIcon and nameKey",
+  "getPayloadConfigFromPayload helper extracts per-item config from Recharts payloads",
+  "Auto-generated unique chart ID via React.useId"
+ ],
+ "interactions": [
+  "Hover over chart elements shows the ChartTooltipContent with item values",
+  "Legend items display colored indicators",
+  "ResponsiveContainer re-renders the chart on viewport resize"
+ ],
+ "when_to_use": [
+  "Dashboard KPI charts (line, bar, area, pie)",
+  "Analytics panels with multiple data series",
+  "Anywhere Recharts is used and you want shadcn-consistent styling and theming",
+  "Light/dark theme-aware chart visualizations"
+ ],
+ "when_not_to_use": [
+  "3D or WebGL visualizations — use @react-three/fiber or D3 directly",
+  "Real-time streaming charts with high-frequency updates — Recharts re-renders can be slow",
+  "Simple sparklines — a custom SVG might be lighter"
+ ],
+ "accessibility_notes": "Recharts SVG output is largely decorative; the underlying data should be available in a screen-reader-accessible table or summary. The ChartTooltipContent is keyboard-inaccessible by default (hover-only); consider adding a data table fallback for keyboard users.",
+ "customization_guide": "Define a ChartConfig object mapping data keys to { label, color } or { label, theme: { light, dark } }. Place your Recharts chart (LineChart, BarChart, etc.) inside ChartContainer as children. Override container aspect ratio via className. Customize tooltip indicator style via the indicator prop (dot/line/dashed).",
+ "dependencies": {
+  "runtime": [
+   "recharts"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 366,
+ "tags": [
+  "chart",
+  "shadcn",
+  "primitive",
+  "recharts",
+  "data-viz",
+  "tailwind",
+  "ui-primitive",
+  "minimalist",
+  "dashboard",
+  "theming"
+ ],
+ "similar_components": [
+  "shadcn/components/shadcn/card",
+  "shadcn/components/shadcn/tabs/with-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

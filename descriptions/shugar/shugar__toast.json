@@ -1,0 +1,188 @@
+{
+ "uid": "shugar/components/shugar/toast",
+ "name": "toast",
+ "slug": "toast",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__toast.tsx",
+ "url": "https://21st.dev/@shugar/components/toast",
+ "preview_url": "https://cdn.21st.dev/shugar/toast/default/preview.1751968744644.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 198,
+ "likes": 0,
+ "bookmarks": 14,
+ "created_at": "2025-07-08T09:59:24.582725",
+ "original_prompt": "Show transient toast notifications.",
+ "what_it_does": "Exports a `useToasts` hook that returns four methods (message, success, warning, error) to push transient notifications into a singleton store. On first call a ToastContainer is mounted via createRoot into a fixed-position portal at bottom-right of the viewport, and toasts stack with a 3D-tilted, hover-to-expand card layout. Each non-preserved toast auto-dismisses after 3000ms, pauses on hover, and supports an action button, an undo button, and arbitrary React/JSX content.",
+ "design_language": "Vercel/Geist toast system — fixed 420px-wide cards anchored bottom-right with shadow-menu elevation, rounded-xl corners, and four semantic color modes (neutral gray, blue success, amber warning, red error). Stacked toasts use a translate3d + scale + z-offset transform to fan out behind the front card; on hover they spread vertically to reveal all entries.",
+ "aesthetic": "SaaS notification system, Vercel Geist style, 3D stacked.",
+ "components_breakdown": [
+  "useToasts — exported hook returning {message, success, warning, error}",
+  "ToastContainer — internal portal-mounted stack component",
+  "toastStore — singleton store with add/remove/subscribe/notify and per-toast pause/resume timers",
+  "CloseIcon / UndoIcon — inline 16x16 SVG icons",
+  "mountContainer — lazily creates a portal div + React root on first toast"
+ ],
+ "key_features": [
+  "Four semantic types: message, success, warning, error",
+  "Auto-dismiss after 3000ms (skipped when `preserve: true`)",
+  "Hover pauses all visible toast timers; leaving resumes them",
+  "Up to 3 visible at once, older toasts tilt back in 3D",
+  "Hover spreads the stack vertically to reveal all entries",
+  "Optional `action` label + onAction callback renders Dismiss + action buttons",
+  "Optional `onUndoAction` renders an undo icon button",
+  "Accepts string or ReactNode text (JSX content supported)",
+  "Singleton store with subscribe pattern — works across components"
+ ],
+ "interactions": [
+  "Click the X close button to dismiss immediately",
+  "Click the undo icon to fire onUndoAction then dismiss",
+  "Click Dismiss or the action button to trigger callbacks and dismiss",
+  "Mouse enter the stack to pause timers and spread cards",
+  "Mouse leave to resume timers and collapse"
+ ],
+ "when_to_use": [
+  "Transient success/error notifications after async actions",
+  "Undo prompts after destructive operations (delete, archive)",
+  "Confirmation flows with a primary action button (Retry, View, etc.)",
+  "Apps that need a global, framework-agnostic toast system"
+ ],
+ "when_not_to_use": [
+  "Critical errors that must persist — use a modal or banner instead",
+  "Mobile-only apps — the 420px fixed width will overflow narrow viewports",
+  "Apps with strict SSR — the component uses document/createRoot directly"
+ ],
+ "accessibility_notes": "Toasts are not in an aria-live region and are not announced to screen readers. The close button is keyboard-focusable but the toast stack lacks role=\"status\" or role=\"alert\" semantics. Add a visually-hidden aria-live sibling at the call site for full a11y.",
+ "customization_guide": "The 3000ms timeout is hard-coded in toastStore.add. To reposition the stack, edit the `fixed bottom-4 right-4` class on the container. Colors come from Tailwind utilities (blue-700, amber-800, red-800, gray-1000) and are easily swapped. The 3D stack math (translate3d + scale + z) lives in getFinalTransform and can be tuned for tighter or looser stacking.",
+ "dependencies": {
+  "runtime": [
+   "clsx"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 321,
+ "tags": [
+  "toast",
+  "notification",
+  "snackbar",
+  "portal",
+  "vercel-geist",
+  "monochrome",
+  "semantic-variants",
+  "tailwind",
+  "saas",
+  "design-system",
+  "3d-stack",
+  "shugar"
+ ],
+ "similar_components": [
+  "shadcn/sonner",
+  "magicui/toast",
+  "shugar/error",
+  "shugar/feedback"
+ ],
+ "variants": [
+  {
+   "uid": "shugar/shugar__toast__success",
+   "author": "shugar",
+   "name": "toast",
+   "slug": "toast",
+   "url": "https://21st.dev/@shugar/components/toast/success",
+   "downloads": 178,
+   "likes": 0,
+   "bookmarks": 44
+  },
+  {
+   "uid": "shugar/shugar__toast__multi-line",
+   "author": "shugar",
+   "name": "toast",
+   "slug": "toast",
+   "url": "https://21st.dev/@shugar/components/toast/multi-line",
+   "downloads": 178,
+   "likes": 0,
+   "bookmarks": 42
+  },
+  {
+   "uid": "shugar/shugar__toast__action",
+   "author": "shugar",
+   "name": "toast",
+   "slug": "toast",
+   "url": "https://21st.dev/@shugar/components/toast/action",
+   "downloads": 178,
+   "likes": 0,
+   "bookmarks": 30
+  },
+  {
+   "uid": "shugar/shugar__toast__warning",
+   "author": "shugar",
+   "name": "toast",
+   "slug": "toast",
+   "url": "https://21st.dev/@shugar/components/toast/warning",
+   "downloads": 178,
+   "likes": 0,
+   "bookmarks": 30
+  },
+  {
+   "uid": "shugar/shugar__toast__error",
+   "author": "shugar",
+   "name": "toast",
+   "slug": "toast",
+   "url": "https://21st.dev/@shugar/components/toast/error",
+   "downloads": 178,
+   "likes": 0,
+   "bookmarks": 26
+  },
+  {
+   "uid": "shugar/shugar__toast__preserve",
+   "author": "shugar",
+   "name": "toast",
+   "slug": "toast",
+   "url": "https://21st.dev/@shugar/components/toast/preserve",
+   "downloads": 178,
+   "likes": 0,
+   "bookmarks": 14
+  },
+  {
+   "uid": "shugar/shugar__toast__with-a-link",
+   "author": "shugar",
+   "name": "toast",
+   "slug": "toast",
+   "url": "https://21st.dev/@shugar/components/toast/with-a-link",
+   "downloads": 178,
+   "likes": 0,
+   "bookmarks": 13
+  },
+  {
+   "uid": "shugar/shugar__toast__with-jsx",
+   "author": "shugar",
+   "name": "toast",
+   "slug": "toast",
+   "url": "https://21st.dev/@shugar/components/toast/with-jsx",
+   "downloads": 178,
+   "likes": 0,
+   "bookmarks": 12
+  },
+  {
+   "uid": "shugar/shugar__toast__undo",
+   "author": "shugar",
+   "name": "toast",
+   "slug": "toast",
+   "url": "https://21st.dev/@shugar/components/toast/undo",
+   "downloads": 178,
+   "likes": 0,
+   "bookmarks": 8
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 10
+}

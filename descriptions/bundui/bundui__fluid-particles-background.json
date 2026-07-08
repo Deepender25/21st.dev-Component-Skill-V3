@@ -1,0 +1,95 @@
+{
+ "uid": "bundui/components/bundui/fluid-particles-background",
+ "name": "fluid-particles-background",
+ "slug": "fluid-particles-background",
+ "author": "bundui",
+ "source_path": "components/bundui/bundui__fluid-particles-background.tsx",
+ "url": "https://21st.dev/@bundui/components/fluid-particles-background",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A full-screen canvas background that simulates 2000 fluid particles drifting through a Perlin (simplex) noise field. Each particle's velocity direction is sampled from a 3D simplex noise function over time, producing organic flow lines, while a semi-transparent clear each frame leaves subtle trails. Colors adapt to light/dark mode automatically.",
+ "design_language": "Generative-art-meets-cyberpunk — a slow churning field of soft particles whose flow is dictated by noise. The radial color scheme (white on black, black on white) keeps the effect ambient rather than loud, and the trail decay gives it a liquid ink feel.",
+ "aesthetic": "Ambient noise-driven particle field with adaptive theming",
+ "components_breakdown": [
+  "FluidParticlesBackground (named export): outer relative h-screen container with canvas + centered children overlay",
+  "createNoise(): inline Perlin/simplex noise implementation with a fixed permutation table and simplex3 function",
+  "Particle interface: tracks x, y, size, velocity, life, maxLife per particle",
+  "COLOR_SCHEME: light/dark particle + background color constants",
+  "animate loop: per-frame particle update, noise-sampled velocity, wrap-around edges, sin-based opacity fade"
+ ],
+ "key_features": [
+  "2000 particles (configurable) flowing through a simplex noise field",
+  "Trail effect via semi-transparent canvas clear each frame",
+  "Sin-based life fade so particles pulse in and out of visibility",
+  "Light/dark mode detection via documentElement classList",
+  "Configurable particleCount, noiseIntensity, particleSize (min/max)",
+  "Edge wrapping so particles teleport to the other side seamlessly",
+  "Window resize listener keeps canvas fullscreen"
+ ],
+ "interactions": [
+  "No user interactions — purely an ambient background animation"
+ ],
+ "when_to_use": [
+  "Atmospheric hero backgrounds for creative or tech brands",
+  "Loading screens that should feel alive rather than static",
+  "Section dividers that benefit from organic motion"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages — 2000 particles at 60fps is heavy on low-end devices",
+  "Content-dense layouts where the background competes with foreground text",
+  "Apps that need prefers-reduced-motion support (this component ignores it)"
+ ],
+ "accessibility_notes": "The canvas is purely decorative but is not marked aria-hidden, so screen readers may announce it as an image without a label. Add aria-hidden='true' and respect prefers-reduced-motion by pausing the animation loop.",
+ "customization_guide": "Pass particleCount, noiseIntensity, and particleSize (min/max) to tune density and look. The COLOR_SCHEME constant controls light/dark colors — edit it for non-monochrome palettes. Children render in a centered z-10 overlay, so you can drop any hero content inside.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 237,
+ "tags": [
+  "background",
+  "canvas",
+  "particles",
+  "noise",
+  "perlin",
+  "simplex",
+  "fluid",
+  "generative",
+  "animation",
+  "atmospheric",
+  "tailwind",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "bundui/wavy",
+  "magicui/dot-pattern"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props",
+   "tailwind-classes"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

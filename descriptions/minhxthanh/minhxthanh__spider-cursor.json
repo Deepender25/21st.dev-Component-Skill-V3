@@ -1,0 +1,92 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/spider-cursor",
+ "name": "spider-cursor",
+ "slug": "spider-cursor",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__spider-cursor.tsx",
+ "url": "https://21st.dev/@thanh/components/spider-cursor",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/spider-cursor/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/spider-cursor/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 810,
+ "likes": 0,
+ "bookmarks": 1200,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a black canvas where two spider-like creatures with 9 legs follow your cursor, drawing noise-wobbled lines to 333 nearby points",
+ "what_it_does": "Renders a full-screen black canvas with two spider creatures that follow the cursor. Each spider has 9 legs arranged in a circle (cos/sin of i/9 × 2π) that draw noise-wobbled lines to up to 8 nearby points (out of 333 scattered dots). As a point gets closer than innerWidth/10, the spider's leg connection grows (len → 1) and the point's radius increases by 1.5×. The spiders also wander with their own cos/sin self-movement (radius 50px) layered on top of the cursor follow.",
+ "design_language": "Pure black canvas with white (#fff) spiders and points. The aesthetic is bio-mechanical — like a microscope view of cell filaments or a horror-movie spider den. The 100-step noise-wobbled line drawing (sine-based noise function) gives each leg an organic, trembling feel.",
+ "aesthetic": "Bio-mechanical spider-cursor canvas with 9-legged creatures drawing noise-wobbled filaments.",
+ "components_breakdown": [
+  "SpiderCursor (named export) — top-level component with canvas, 2 spiders, pointermove listener, and requestAnimationFrame loop",
+  "spawn() (closure inside useEffect) — creates a spider with 333 random points, 9 leg positions, walk radius, and tick(t) method that updates positions and paints points",
+  "noise(x, y, t) — sine-based pseudo-noise function (sum of two sin compositions) for line wobble",
+  "drawLine — draws a 100-step line from (x0,y0) to (x1,y1) with per-step noise offset"
+ ],
+ "key_features": [
+  "2 spiders that follow the cursor via pointermove event",
+  "Each spider has 9 legs (cos/sin of i/9 × 2π × radius)",
+  "Spider wander: cos(t * kx + seed) * walkRadius.x for self-movement layered on cursor follow",
+  "Spider velocity: x += min(innerWidth/100, (fx - x)/10) for smooth pursuit",
+  "333 random points per spider, up to 8 active connections at once (i++ < 8 guard)",
+  "Per-point radius scales with proximity: r = min(2, innerWidth/len/5), and 1.5× if within innerWidth/10",
+  "Per-point len grows by 0.1 if increasing, shrinks by 0.1 otherwise, clamped to [0, 1]",
+  "drawLine: 100-step interpolation with noise(x/5, y/5) * 2 wobble per step",
+  "noise: w0 = sin(0.3x + 1.4t + 2.0 + 2.5sin(0.4y - 1.3t + 1.0)), w1 = sin(0.2y + 1.5t + 2.8 + 2.3sin(0.5x - 1.2t + 0.5))",
+  "Canvas auto-resizes to window dimensions on each frame",
+  "Cleanup removes pointermove listener"
+ ],
+ "interactions": [
+  "Move the cursor — both spiders follow with smoothing + self-wander",
+  "Spiders connect to nearby points (within innerWidth/10) with noise-wobbled legs",
+  "Animation runs continuously via requestAnimationFrame"
+ ],
+ "when_to_use": [
+  "Creative agency or experimental portfolio sites that want a distinctive cursor effect",
+  "Horror, sci-fi, or bio-themed marketing pages",
+  "Anywhere an interactive canvas-based cursor effect fits the brand",
+  "Demo or art pieces showcasing canvas + math"
+ ],
+ "when_not_to_use": [
+  "Performance-critical mobile pages — 333 points × 2 spiders × 100-step line drawing per frame is heavy",
+  "Accessibility-critical contexts — the canvas has no semantic content or aria-hidden",
+  "Apps that disallow pointer event listeners on window",
+  "Reduced-motion contexts — the spiders move continuously"
+ ],
+ "accessibility_notes": "The canvas is purely decorative with no aria-hidden. There is no semantic content. The pointer-based interaction has no keyboard equivalent. No reduced-motion fallback exists. The 333 points per spider are purely visual.",
+ "customization_guide": "Adjust the spider count (currently 2) in `many(2, spawn)`. Tune the point count (333) and active-connection limit (8) in spawn(). Adjust the wander radius (50px) and pursuit smoothing (min(innerWidth/100, dx/10)) for different spider behavior. The noise function's amplitudes and frequencies can be tuned for different line wobble. The leg count (9) is in pts2.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 165,
+ "tags": [
+  "canvas",
+  "cursor",
+  "spider",
+  "interactive",
+  "mouse-tracking",
+  "noise",
+  "animation",
+  "marketing",
+  "hero",
+  "experimental"
+ ],
+ "similar_components": [
+  "minhxthanh/mouse-responsive-background",
+  "minhxthanh/interactive-particle-typography-1",
+  "minhxthanh/black-hole-vortex-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

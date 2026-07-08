@@ -1,0 +1,82 @@
+{
+ "uid": "vercel/components/vercel/message",
+ "name": "message",
+ "slug": "message",
+ "author": "vercel",
+ "source_path": "components/vercel/vercel__message.tsx",
+ "url": "https://21st.dev/@vercel/components/message",
+ "preview_url": "https://cdn.21st.dev/larsen66/message/default/preview.1755159694066.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 65,
+ "likes": 0,
+ "bookmarks": 7,
+ "created_at": "2025-08-14T08:21:37.350997",
+ "original_prompt": "Here is Message component",
+ "what_it_does": "A composable chat message primitive with three exports: Message (the row wrapper), MessageContent (the bubble), and MessageAvatar. The Message wrapper flips alignment via the `from` role prop — `user` aligns right with a primary background, `assistant` reverses the row with a secondary background. The avatar is a Radix-style Avatar with a ring and 2-letter fallback derived from a `name` prop.",
+ "design_language": "Minimal flat messaging UI built on Tailwind tokens — primary/secondary bubble backgrounds, hairline ring around avatars, rounded-lg bubbles with overflow-hidden content. Color contrast follows the design-system variables (foreground, primary, muted) for light and dark modes.",
+ "aesthetic": "clean SaaS chat primitive, Vercel AI SDK style",
+ "components_breakdown": [
+  "Message — flex row wrapper, swaps direction based on `from: 'user' | 'assistant'`",
+  "MessageContent — rounded bubble with primary bg for user, secondary for assistant",
+  "MessageAvatar — Avatar with image + 2-letter fallback, ring-1 ring-border"
+ ],
+ "key_features": [
+  "Composable subcomponent pattern with `cn()` className merging",
+  "Group-style selectors drive bubble color via parent `[.is-user]` / `[.is-assistant]` classes",
+  "Uses shadcn/ui Avatar primitives",
+  "Typed against `UIMessage['role']` from the `ai` SDK"
+ ],
+ "interactions": [
+  "Hover via Tailwind group-* utilities (no JS hover handlers)",
+  "Avatar fallback shows when image fails to load"
+ ],
+ "when_to_use": [
+  "Building a custom AI chat UI on top of the Vercel AI SDK",
+  "Replacing shadcn chat primitives with opinionated message bubbles",
+  "Assembling a conversation list with avatar + content per turn"
+ ],
+ "when_not_to_use": [
+  "If you need Markdown / streaming text rendering — pair it with a renderer",
+  "Standalone static layouts without a `from` role distinction"
+ ],
+ "accessibility_notes": "Avatar image uses empty alt text and a 2-character fallback; the wrapper itself has no semantic role, so consumers should add an ARIA live region or role='log' on the parent list.",
+ "customization_guide": "Tweak bubble colors by overriding the `group-[.is-user]` / `group-[.is-assistant]` Tailwind classes, or pass className to any subcomponent. Avatar size and ring color are one-line changes via className.",
+ "dependencies": {
+  "runtime": [
+   "ai"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 65,
+ "tags": [
+  "chat",
+  "message",
+  "avatar",
+  "ai-sdk",
+  "shadcn",
+  "bubble",
+  "conversation",
+  "minimalist",
+  "primitive",
+  "vercel"
+ ],
+ "similar_components": [
+  "vercel/conversation",
+  "vercel/suggestion",
+  "vercel/inline-citation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

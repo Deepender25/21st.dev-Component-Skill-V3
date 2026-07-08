@@ -1,0 +1,115 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/speed-lines-shader",
+ "name": "speed-lines-shader",
+ "slug": "speed-lines-shader",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__speed-lines-shader.tsx",
+ "url": "https://21st.dev/@erikx/components/speed-lines-shader",
+ "preview_url": "https://cdn.21st.dev/aghasisahakyan1/speed-lines-shader/default/preview.1756750621410.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 45,
+ "likes": 0,
+ "bookmarks": 82,
+ "created_at": "2025-09-01T18:17:17.311175",
+ "original_prompt": "Speed Lines Shader",
+ "what_it_does": "Renders a full-viewport Three.js shader background with a radial-layered speed-lines effect. The GLSL fragment shader uses multi-octave noise (4 layers with decreasing weight) sampled in polar coordinates to create radial streaks emanating from center. Colors mix blue → cyan → white → magenta based on intensity, with smoothstep falloff at the edges.",
+ "design_language": "Cinematic shader background — black bg with radial speed-line streaks in blue/cyan/white/magenta. Uses orthographic camera with planeGeometry(2,2) for full-screen shader pass. The shader employs mirrored noise function and multiple octaves for organic streaks.",
+ "aesthetic": "Cinematic radial speed-lines shader background.",
+ "components_breakdown": [
+  "FullscreenShader — internal component with shaderRef, uniforms, useFrame loop",
+  "Component — default export, renders Canvas with FullscreenShader"
+ ],
+ "key_features": [
+  "Custom GLSL fragment shader with 4-octave noise sampling",
+  "Radial polar-coordinate sampling for streaks from center",
+  "Mirrored noise function for seamless tiling",
+  "Time-animated noise offset (uTime * 0.07)",
+  "Color mixing: blue → cyan → white → magenta based on intensity",
+  "smoothstep falloff at center and edges for soft vignette",
+  "Orthographic Canvas with dpr=[1, 2] for retina",
+  "uResolution uniform updates on resize"
+ ],
+ "interactions": [
+  "Pure visual — animates continuously with uTime"
+ ],
+ "when_to_use": [
+  "Hero backgrounds needing cinematic speed-line effect",
+  "Gaming or racing product launches",
+  "Music/visualizer backdrops"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages (full-screen shader is expensive)",
+  "Apps needing reduced-motion fallback (none in code)",
+  "Light-themed sites (black bg is baked in)"
+ ],
+ "accessibility_notes": "Canvas has no role or label. The continuous animation has no prefers-reduced-motion guard. Consumers should add an accessible label around the canvas for screen reader users.",
+ "customization_guide": "The GLSL fragment shader is the main customization point — edit the radialLayer, applyColor, and renderMain functions for different effects. uTime speed (0.07) controls streak motion. Color mixing in applyColor can be tuned. The Canvas bg color (#000000) is set via <color attach='background'>.",
+ "dependencies": {
+  "runtime": [
+   "@/lib",
+   "@react-three/fiber",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "moderate",
+ "lines_of_code": 125,
+ "tags": [
+  "shader",
+  "three-js",
+  "react-three-fiber",
+  "glsl",
+  "background",
+  "speed-lines",
+  "radial",
+  "noise",
+  "cinematic",
+  "client-component"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/moving-circles-shader",
+  "aghasisahakyan1/waves-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.0,0.0,1.1)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.0,1.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,0.25,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,1.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 4
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "uid": "designali-in/components/designali-in/financial-score-cards",
+ "name": "financial-score-cards",
+ "slug": "financial-score-cards",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__financial-score-cards.tsx",
+ "url": "https://21st.dev/@aliimam/components/financial-score-cards",
+ "preview_url": "https://cdn.21st.dev/designali-in/financial-score-cards/default/preview.1758522672873.png",
+ "video_url": "https://cdn.21st.dev/designali-in/financial-score-cards/default/video.1758522675289.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 88,
+ "likes": 0,
+ "bookmarks": 371,
+ "created_at": "2025-08-31T16:00:13.742385",
+ "original_prompt": null,
+ "what_it_does": "Renders three glassmorphic 'financial score' cards, each with an animated half-circle gauge, a numeric readout, a strength badge (Weak/Moderate/Strong), a description and a CTA button. Clicking 'Calculate your score' when none exists generates a random 0-100 score; the gauge animates to fill along a gradient stroke and the badge updates accordingly. Cards stagger their entrance via CSS animations and a Counter context assigns each card a unique delay index.",
+ "design_language": "Liquid-glass dashboard cards — translucent LiquidCard shells over a background, big half-circle SVG gauges with red/amber/green gradient strokes keyed to score strength, and tasteful slide-in-from-bottom choreography. Very fintech-score-panel.",
+ "aesthetic": "Fintech wellness dashboard with liquid-glass cards and animated gauges.",
+ "components_breakdown": [
+  "FinancialScoreCards: exported wrapper rendering CounterProvider and three FinancialScore cards from sample data",
+  "FinancialScore: per-card state container managing score, strength, and the calculate handler",
+  "FinancialScoreCard: staggered-appearance wrapper using LiquidCard with index-based delay",
+  "FinancialScoreHalfCircle: SVG gauge with animated strokeDashoffset and strength-colored linear gradient",
+  "FinancialScoreDisplay: digit-by-digit slide-in numeric readout with 'out of N' label",
+  "FinancialScoreHeader: title + strength LiquidButton badge",
+  "FinancialScoreButton: full-width CTA LiquidButton",
+  "Utils: helper class for circumference, number formatting, strength classification, crypto-random hash/int",
+  "CounterProvider / useCounter: context handing each card a unique stagger index"
+ ],
+ "key_features": [
+  "Animated SVG half-circle gauge using Web Animations API",
+  "Score strength classification (Weak/Moderate/Strong) with HSL gradient stops",
+  "Digit-by-digit slide-in numeric counter",
+  "CSS animate-in staggered card entrance with index-based delay",
+  "Generates a crypto-random score on click when none exists",
+  "Built on custom liquid-glass Card and Button primitives"
+ ],
+ "interactions": [
+  "Click 'Calculate your score' to generate a random score and animate the gauge",
+  "After scoring, button label switches to 'Learn more'"
+ ],
+ "when_to_use": [
+  "Financial wellness dashboards or credit-score previews",
+  "Marketing pages illustrating a 'health score' concept",
+  "Onboarding flows that reveal a metric after a click"
+ ],
+ "when_not_to_use": [
+  "Apps without the liquid-glass-card and liquid-glass-button primitives installed",
+  "Static reports where animation isn't wanted",
+  "Cases needing real backend-driven scores rather than crypto-random values"
+ ],
+ "accessibility_notes": "SVG gauges are aria-hidden; the numeric value and label are visible text, but screen readers may not announce the animated transitions. Buttons use LiquidButton (assumed accessible). Consider adding an aria-live region when the score updates.",
+ "customization_guide": "Swap the `data` array to change card titles, descriptions and initial scores; adjust `max` (default 100) and strength thresholds in `Utils.getStrength`. Theme colors live in the `strengthColors` record. Replacing liquid-glass primitives with shadcn Card/Button would require updating imports and class props.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 359,
+ "tags": [
+  "card",
+  "dashboard",
+  "fintech",
+  "gauge",
+  "glassmorphism",
+  "animation",
+  "score",
+  "tailwind",
+  "shadcn",
+  "marketing"
+ ],
+ "similar_components": [
+  "designali-in/gauge-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

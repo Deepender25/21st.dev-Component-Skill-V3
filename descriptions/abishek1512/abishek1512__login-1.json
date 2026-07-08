@@ -1,0 +1,89 @@
+{
+ "uid": "abishek1512/components/abishek1512/login-1",
+ "name": "login-1",
+ "slug": "login-1",
+ "author": "abishek1512",
+ "source_path": "components/abishek1512/abishek1512__login-1.tsx",
+ "url": "https://21st.dev/@abishek1512/components/login-1",
+ "preview_url": "https://cdn.21st.dev/abishek1512/login-1/default/preview.1748278436511.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 321,
+ "likes": 0,
+ "bookmarks": 424,
+ "created_at": "2025-05-26T16:54:05.730947",
+ "original_prompt": "A SignIn card component featuring animated buttons, input fields, and social media icons, all enhanced with gradient effects for a modern visual appeal.",
+ "what_it_does": "Renders a split-screen Sign In card: the left panel holds a 'Sign in' heading, three social-login icon buttons (Instagram, LinkedIn, Facebook) with a hover fill-and-flip animation, two custom AppInput fields (Email, Password) with mouse-tracking top/bottom border highlights, and a Sign In button with a skewed shine sweep. The right panel shows a Pexels background image at 30% opacity. The left panel also has a mouse-following purple/blue/pink blurred radial-gradient blob.",
+ "design_language": "Glassmorphism-leaning auth card with a mouse-following aurora blob (purple/blue/pink at 30% opacity, blur-3xl). Inputs use CSS variable tokens (--color-border, --color-surface, --color-bg, --color-text-primary) for theming. Social icons animate via group-hover:scale-y-100 fill from bottom + group-hover:rotate-y-360 on the icon. The Sign In button uses a skew(-13deg) translateX sweep on hover.",
+ "aesthetic": "Modern gradient sign-in card with aurora cursor blob, shine-sweep CTA, and 3D-rotating social icons.",
+ "components_breakdown": [
+  "Page (default export): top-level split card — left panel with mouse-following blob + form, right panel with Pexels background image",
+  "AppInput: labeled input with mouse-tracking radial-gradient highlights on the top and bottom borders (only shown while isHovering); supports an optional right-side icon",
+  "socialIcons array: three SVG icons (Instagram, LinkedIn, Facebook) with bg-[var(--color-bg-2)] wrappers",
+  "Mouse-follow blob: 500×500 absolute radial gradient that translates to follow cursor coordinates (only opacity-100 when isHovering)"
+ ],
+ "key_features": [
+  "Mouse-tracking radial-gradient highlights on input top/bottom borders (30px circle, var(--color-text-primary))",
+  "Mouse-following aurora blob on the left panel (purple/blue/pink at 30%, blur-3xl, opacity-toggled)",
+  "Social icons with group-hover fill-from-bottom (scale-y-0 → 100) and 3D rotate-y-360 on the icon",
+  "Sign In button with skewed shine sweep (skew(-13deg) translateX -100% → 100% on hover)",
+  "CSS-variable-driven theming (--color-bg, --color-surface, --color-border, --color-text-primary, --color-bg-2)",
+  "Responsive: right image panel hidden below lg, left panel takes full width on smaller screens",
+  "Background image via next/image with custom loader bypassing Next's image optimization"
+ ],
+ "interactions": [
+  "Move mouse over left panel → aurora blob translates to follow cursor (200ms transform transition)",
+  "Hover an input → top/bottom border highlight with a 30px radial gradient that tracks cursor X",
+  "Hover a social icon → background fills from bottom (scale-y-0 → 100) and the icon rotates 360deg around the Y axis",
+  "Hover the Sign In button → skewed shine sweeps from left (-100%) to right (100%) over 1s, button scales 1.05 + gains a primary-color shadow"
+ ],
+ "when_to_use": [
+  "Sign-in / sign-up pages that want a premium gradient feel with mouse-driven micro-interactions",
+  "Auth flows where social login buttons deserve an eye-catching 3D rotation",
+  "Themed apps using CSS variables for color tokens (the component reads --color-* vars)",
+  "Marketing-style login screens where the right-side image panel sets the brand mood"
+ ],
+ "when_not_to_use": [
+  "Apps without the required CSS variable tokens defined — the component reads var(--color-bg), var(--color-surface), var(--color-border), var(--color-text-primary), var(--color-bg-2) which must exist or it falls back to nothing",
+  "Server-rendered auth pages: 'use client' is set, mouse-tracking state requires client rendering",
+  "Production apps where the form needs real submit handling — onSubmit calls `e.preventDefault()` but the form's onSubmit references an undefined `e` (would throw at runtime if ever triggered)",
+  "Apps that can't load remote images from Pexels — the right panel hard-codes a Pexels URL with a custom loader that bypasses Next's optimization"
+ ],
+ "accessibility_notes": "Inputs use placeholder text only — no <label> is associated via htmlFor/id, though an optional label prop exists (unused in the demo). The social icons are <a> tags with no aria-label, so screen readers will announce nothing meaningful. The form's onSubmit handler has a bug (references undefined `e`) that would prevent submission handling. No focus-visible ring styles are defined on inputs or the Sign In button.",
+ "customization_guide": "Theme by defining the --color-* CSS variables in your stylesheet. Swap the three socialIcons SVGs to change platforms. Replace the Pexels URL in next/image to use your own brand image. To make the form functional, fix the onSubmit handler (currently references an undefined `e`) and wire up your auth API. The aurora blob colors and the input border gradient color are driven by var(--color-text-primary) — override the variable to retheme without touching the JSX.",
+ "dependencies": {
+  "runtime": [
+   "next/image"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 197,
+ "tags": [
+  "login",
+  "auth",
+  "sign-in",
+  "card",
+  "gradient",
+  "aurora",
+  "social-login",
+  "input",
+  "mouse-tracking",
+  "shine-button",
+  "css-variables",
+  "client-component"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,88 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/triangles-falling",
+ "name": "triangles-falling",
+ "slug": "triangles-falling",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__triangles-falling.tsx",
+ "url": "https://21st.dev/@thanh/components/triangles-falling",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/triangles-falling/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/triangles-falling/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 491,
+ "likes": 0,
+ "bookmarks": 743,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "200 CSS triangles that fall outward from the center in 3D space with random sizes, rotations, hues, and per-triangle keyframes",
+ "what_it_does": "Renders 200 CSS triangle divs (created via border trick: borderTop hsla + transparent left/right borders) that start at the viewport center, fully transparent and scaled to 0 at translate3d(0,0,-1500px), then animate outward to random ±500px x/y at +1000px z with random rotation, opacity 1, and scale 1 — all over 10s with per-triangle staggered negative delays. The body bg is set to a radial-gradient (white center → #222 → black). 200 unique @keyframes blocks are generated and injected.",
+ "design_language": "Pure-CSS 3D particle explosion with 200 randomly-sized (0-50px), randomly-rotated (0-360°), randomly-hued (0-360° hsla) triangles bursting outward from center. The body background is overridden to a radial-gradient (white → #222 → black) for a vignette feel. The 3D perspective (800px) and preserve-3d transform-style give depth.",
+ "aesthetic": "3D triangle particle explosion with 200 hue-randomized triangles bursting outward.",
+ "components_breakdown": [
+  "Triangles (default export) — top-level component with 200 useMemo-generated triangle configs (size, rotate, hue, delaySec, tx, ty), an effect that overrides body styles, and a single <style> block injecting 200 unique @keyframes"
+ ],
+ "key_features": [
+  "200 triangles via Array.from with per-triangle randomization",
+  "Per-triangle: size (0-50px), rotate (0-360°), hue (0-359°), tx/ty (±500px)",
+  "Triangle via border trick: borderTop hsla(hue, 100%, 50%, 1) + transparent left/right borders",
+  "Initial state: opacity 0, transform rotate(${rotate}deg) translate3d(0,0,-1500px) scale(0)",
+  "Animation 0% keyframe: opacity 1, transform rotate(${rotate*1.5}deg) translate3d(${tx}px, ${ty}px, 1000px) scale(1)",
+  "Per-triangle @keyframes anim${idx} generated and injected via <style>",
+  "Per-triangle animation-delay: -(idx * (10/200))s for staggered start",
+  "perspective: 800px, transformStyle: preserve-3d on the container",
+  "Body style overrides: height 100%, margin 0, padding 0, bg radial-gradient(white → #222 → black), overflow hidden",
+  "grayscale filter on each triangle",
+  "10s infinite linear animation"
+ ],
+ "interactions": [
+  "On mount — 200 triangles burst outward from center with staggered delays, looping every 10s",
+  "Body background is overridden to a radial-gradient"
+ ],
+ "when_to_use": [
+  "Cinematic intro or transition effects for creative sites",
+  "Hero backgrounds that want a 3D particle explosion",
+  "Portfolio or agency sites showcasing CSS 3D + animation",
+  "Anywhere a 200-triangle burst fits the brand mood"
+ ],
+ "when_not_to_use": [
+  "Apps that disallow body-style overrides (the component modifies document.body directly)",
+  "Performance-critical contexts — 200 animated divs + 200 unique @keyframes is heavy",
+  "Reduced-motion contexts — the explosion loops infinitely with no pause",
+  "Pages where the body-style override would conflict with global CSS"
+ ],
+ "accessibility_notes": "The component is purely decorative with no semantic content or aria-hidden. The body-style overrides affect the entire document, which could conflict with other page styling. The 200 @keyframes blocks injected via <style> bloat the DOM. No reduced-motion fallback exists. The grayscale filter makes the hue animation less visible.",
+ "customization_guide": "Adjust the triangle count (200) in Array.from. Tune the size range (0-50px), rotation range (0-360°), hue range (0-359°), and tx/ty range (±500px) in the useMemo. The 10s animation duration and per-triangle delay formula can be adjusted. The body radial-gradient (white → #222 → black) can be retuned. The grayscale filter can be removed for full-color triangles. The perspective (800px) and translate3d z-values (-1500 → 1000) control depth.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 81,
+ "tags": [
+  "background-effect",
+  "particles",
+  "triangles",
+  "3d",
+  "css",
+  "animation",
+  "explosion",
+  "marketing",
+  "hero",
+  "generative"
+ ],
+ "similar_components": [
+  "minhxthanh/interactive-particle-typography-1",
+  "minhxthanh/black-hole-vortex-animation",
+  "minhxthanh/lightning-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

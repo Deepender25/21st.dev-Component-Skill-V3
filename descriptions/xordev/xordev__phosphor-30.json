@@ -1,0 +1,98 @@
+{
+ "uid": "xordev/components/xordev/phosphor-30",
+ "name": "phosphor-30",
+ "slug": "phosphor-30",
+ "author": "xordev",
+ "source_path": "components/xordev/xordev__phosphor-30.tsx",
+ "url": "https://21st.dev/@xordev/components/phosphor-30",
+ "preview_url": null,
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 22,
+ "likes": 0,
+ "bookmarks": 187,
+ "created_at": "2025-09-03T08:57:36.651408",
+ "original_prompt": "Here is Phosphor 3 component",
+ "what_it_does": "A WebGL2 fullscreen shader rendering an 80-iteration raymarched abstract sculpture. Each iteration projects a ray direction, rotates it via a time-varying axis (`normalize(cos(t*0.25 - z*0.1 + vec3(0,2,4)))`), then computes a step length from a pulsing Z component and the XY cosine length. Color accumulates with cosine palette offset by `i*0.1 + t`, tanh-compressed at the end.",
+ "design_language": "Black fullscreen canvas. Output is a flowing organic 3D structure with shifting hues driven by `i*0.1 + t + vec4(6,1,2,0)` cosine palette. The 80-iteration loop produces a detailed volumetric look.",
+ "aesthetic": "volumetric abstract sculpture, time-shifting palette",
+ "components_breakdown": [
+  "Component (default) — fixed inset-0 container",
+  "ShaderCanvas (internal) — robust WebGL2 runner with safe helpers + mouse + context loss",
+  "SHADER_SRC — 80-iteration raymarcher with rotation+projection per step",
+  "VERT_SRC — fullscreen triangle"
+ ],
+ "key_features": [
+  "80-iteration raymarcher (heavier than siblings)",
+  "Time-varying rotation axis: `normalize(cos(t*0.25 - z*0.1 + vec3(0,2,4)))`",
+  "Pulsing Z component via `cos(p.z + t*10) * 0.1`",
+  "Cosine palette offset by `i*0.1 + t + vec4(6,1,2,0)`",
+  "Tanh compression (`o / 300.0`)",
+  "Robust cleanup with flag-based event removal"
+ ],
+ "interactions": [
+  "Auto-animates via iTime",
+  "Mouse position tracked (unused)",
+  "Context loss/recovery handled"
+ ],
+ "when_to_use": [
+  "High-end desktop showcase pages",
+  "Volumetric abstract art backgrounds",
+  "Reference for 80-iter raymarching with rotation"
+ ],
+ "when_not_to_use": [
+  "Mobile — 80 iterations is very GPU-heavy",
+  "Where 60fps is required on mid-range hardware"
+ ],
+ "accessibility_notes": "Decorative canvas. No aria-hidden. No reduced-motion respect.",
+ "customization_guide": "Edit SHADER_SRC. Reduce iteration count (80.0) for performance. The rotation axis formula can be tweaked for different morphologies.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 288,
+ "tags": [
+  "shader",
+  "webgl2",
+  "glsl",
+  "raymarching",
+  "volumetric",
+  "shadertoy",
+  "fullscreen",
+  "animation",
+  "background",
+  "phosphor"
+ ],
+ "similar_components": [
+  "xordev/gigabit",
+  "xordev/nucleus",
+  "xordev/geode"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(5.0,0.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

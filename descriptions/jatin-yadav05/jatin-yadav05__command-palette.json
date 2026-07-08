@@ -1,0 +1,92 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/command-palette",
+ "name": "command-palette",
+ "slug": "command-palette",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__command-palette.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/command-palette",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a centered landing page demonstrating a command palette trigger button (with ⌘K kbd hint) and a modal that opens via Cmd/Ctrl+K or button click. The modal has a search input, ESC kbd hint, and a results area that shows 'Press Enter to search for X' when a query exists or 'Type to search...' otherwise. Pressing Enter fires onSearch and closes.",
+ "design_language": "Minimalist Linear/Raycast-style command palette — backdrop-blur overlay, top-1/4 positioned modal with rounded-lg border, hairline border-below input with Search icon and ESC kbd hint, and muted-foreground placeholder text. The trigger button uses kbd styling (border + bg-muted + mono font) for the shortcut hint.",
+ "aesthetic": "Minimalist Raycast-style command palette with keyboard shortcuts.",
+ "components_breakdown": [
+  "CommandPalette (named export): main component with isOpen, query state and placeholder, onSearch, className props",
+  "Trigger button: Search icon + 'Search...' text + ⌘K kbd hint",
+  "Modal overlay: fixed inset-0 bg-background/80 backdrop-blur-sm",
+  "Modal panel: fixed top-1/4 centered with rounded-lg border + shadow-2xl",
+  "Search form: Search icon + input + ESC kbd + border-below",
+  "Results area: max-h-80 scrollable with hint text"
+ ],
+ "key_features": [
+  "Cmd/Ctrl+K keyboard shortcut to open",
+  "Escape closes and clears query",
+  "Auto-focus input on open",
+  "Backdrop click closes modal",
+  "Enter submits search via onSearch callback",
+  "⌘K and ESC kbd hints styled with mono font",
+  "Hardcoded hint text ('Type to search...' / 'Press Enter to search for X')"
+ ],
+ "interactions": [
+  "Click trigger button: opens modal",
+  "Cmd/Ctrl+K: opens modal from anywhere",
+  "Escape: closes modal and clears query",
+  "Click backdrop: closes modal",
+  "Type query: updates hint text",
+  "Press Enter: fires onSearch, closes modal, clears query"
+ ],
+ "when_to_use": [
+  "App-level search or command execution UIs",
+  "Documentation sites needing quick navigation",
+  "Dashboards with action launchers"
+ ],
+ "when_not_to_use": [
+  "Production command palettes needing real result lists (results are hint text only)",
+  "Apps requiring arrow-key navigation through results",
+  "Apps without keyboard users (the value is in the shortcut)"
+ ],
+ "accessibility_notes": "Modal lacks focus trap — Tab can escape to background elements. No role='dialog' or aria-modal. Input has no label (placeholder only). ESC and Enter work as expected. Backdrop click is a real onClick. Consider adding role='dialog' aria-modal='true' and a focus trap for production.",
+ "customization_guide": "Pass placeholder, onSearch, className via props. The trigger button text ('Search...'), modal position (top-1/4), and max-width (max-w-lg) are inline. Extend the results area to render real search results. Add focus trap and role='dialog' for production a11y.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 146,
+ "tags": [
+  "command-palette",
+  "search",
+  "modal",
+  "keyboard-shortcut",
+  "cmd-k",
+  "minimalist",
+  "interactive",
+  "raycast",
+  "linear",
+  "accessibility"
+ ],
+ "similar_components": [
+  "jatin-yadav05/animated-ai-chat",
+  "jatin-yadav05/github-inline-diff"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

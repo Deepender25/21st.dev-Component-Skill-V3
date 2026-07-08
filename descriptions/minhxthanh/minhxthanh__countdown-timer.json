@@ -1,0 +1,82 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/countdown-timer",
+ "name": "countdown-timer",
+ "slug": "countdown-timer",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__countdown-timer.tsx",
+ "url": "https://21st.dev/@thanh/components/countdown-timer",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/countdown-timer/default/preview.1749003393329.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/countdown-timer/default/video.1749003393329.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 1064,
+ "likes": 0,
+ "bookmarks": 1305,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a live countdown timer with shifting digits that animate up and down",
+ "what_it_does": "Renders a centered four-unit countdown (Days, Hours, Minutes, Seconds) ticking down to a hardcoded target date (2026-10-01). Each unit's number animates with framer-motion's useAnimate: when the value changes, the old digit slides up and fades out, then the new digit slides up from below and fades in. Seconds are zero-padded; a hairline divider sits under each unit.",
+ "design_language": "Minimal Swiss-style numeric display with large mono digits (3xl–7xl), light gray labels, and a hairline gray-300/700 divider beneath each unit. The black/white palette flips cleanly in dark mode. No decoration — pure numerical countdown.",
+ "aesthetic": "Minimal mono numeric countdown timer with smooth digit shifts.",
+ "components_breakdown": [
+  "ShiftingCountdown (default export) — top-level section with four CountdownItem rows",
+  "CountdownItem — renders a single unit's digit + label + divider",
+  "useTimer — custom hook that uses framer-motion's useAnimate to animate the digit shift on value change"
+ ],
+ "key_features": [
+  "Counts down to a hardcoded ISO date (2026-10-01T00:00:00)",
+  "Per-second setInterval that recomputes each unit's value",
+  "Digit-shift animation via framer-motion useAnimate (y: 0→-50% opacity 1→0, then 50%→0 opacity 0→1)",
+  "Seconds zero-padded to 2 digits",
+  "Dark mode supported throughout (dark:bg-black, dark:text-white)",
+  "Responsive font sizes (3xl → 5xl → 7xl across sm/md/lg)"
+ ],
+ "interactions": [
+  "Auto-ticks every second; only re-animates when a unit's value actually changes",
+  "Background color transitions on dark mode toggle (500ms)"
+ ],
+ "when_to_use": [
+  "Launch countdowns for product drops or events",
+  "Sale / flash-deal countdowns on ecommerce sites",
+  "Webinar or conference registration deadlines",
+  "Anywhere a precise, animated countdown is desired"
+ ],
+ "when_not_to_use": [
+  "Static display contexts — the digit shift animation requires framer-motion",
+  "Use cases where the target date must be dynamic — COUNTDOWN_FROM is hardcoded",
+  "Server-side only — uses useAnimate which needs a client ref"
+ ],
+ "accessibility_notes": "The countdown values are in plain text and screen-reader accessible, but they update every second without an aria-live region, which could be noisy for screen-reader users. The animation has no reduced-motion fallback.",
+ "customization_guide": "Change the COUNTDOWN_FROM constant to your target ISO date. Adjust the digit-shift animation duration (0.35s) and y-keyframes (0%/-50% and 50%/0%) for different shift styles. The font sizes per breakpoint can be tuned in the className.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 101,
+ "tags": [
+  "countdown",
+  "timer",
+  "marketing",
+  "framer-motion",
+  "animation",
+  "tailwind",
+  "dark-mode",
+  "minimalist",
+  "numeric",
+  "mono"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

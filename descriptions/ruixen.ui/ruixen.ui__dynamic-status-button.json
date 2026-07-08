@@ -1,0 +1,87 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/dynamic-status-button",
+ "name": "dynamic-status-button",
+ "slug": "dynamic-status-button",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__dynamic-status-button.tsx",
+ "url": "https://21st.dev/@ruixenui/components/dynamic-status-button",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/dynamic-status-button/default/preview.1758446482275.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/dynamic-status-button/default/video.1758446482275.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-21T09:21:26.235752",
+ "original_prompt": null,
+ "what_it_does": "Renders a Button that cycles through a statuses array on click, animating label and icon transitions via AnimatePresence. Each status can define its own background color and text color, so the button visually changes per state. Calls onClick with the next status and its index.",
+ "design_language": "Single rounded Button with a fixed width (default 150) and dynamic backgroundColor from the active status. Status swaps use a y/opacity transition with mode='wait' for a tidy fade-swap.",
+ "aesthetic": "Stateful status toggle button, animated and color-coded.",
+ "components_breakdown": [
+  "DynamicStatusButton (default export) — Button owning activeIndex state",
+  "ButtonStatus (type) — label/icon/color?/textColor? shape",
+  "handleClick — advances activeIndex mod statuses.length and fires onClick",
+  "AnimatePresence motion.div — fades/slides status label+icon on change"
+ ],
+ "key_features": [
+  "Cycles through a statuses array on each click",
+  "Per-status background and text color",
+  "AnimatePresence mode='wait' for clean label/icon swaps",
+  "y/opacity transition (0.3s) between statuses",
+  "Configurable width (default 150) and currentIndex",
+  "onClick callback receives the next status and index",
+  "Default background #2563eb and text #ffffff"
+ ],
+ "interactions": [
+  "Click the button to advance to the next status",
+  "Label and icon animate out and in on each click",
+  "Background color transitions over 300ms"
+ ],
+ "when_to_use": [
+  "Status toggles (Pending → Active → Done) on cards",
+  "Approval or publish-state buttons cycling through stages",
+  "Task status pickers in project management UIs",
+  "Quick state-switching buttons in admin tables"
+ ],
+ "when_not_to_use": [
+  "Status pickers needing a dropdown of many options",
+  "Critical actions where accidental clicks would be harmful"
+ ],
+ "accessibility_notes": "Uses shadcn Button so it is keyboard-operable, but the status change is conveyed only visually — there is no aria-live region to announce the new status. Consider adding aria-label that includes the current status text.",
+ "customization_guide": "Pass a statuses array of {label, icon, color?, textColor?}. Tune width and currentIndex. The default colors apply if a status omits color/textColor. The transition duration (0.3s) is hardcoded but easy to change.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 69,
+ "tags": [
+  "button",
+  "status",
+  "toggle",
+  "animation",
+  "framer-motion",
+  "shadcn",
+  "tailwind",
+  "interactive",
+  "stateful"
+ ],
+ "similar_components": [
+  "ruixen.ui/icon-label-subtext-button",
+  "ruixen.ai/confirmation-button",
+  "ruixen.ai/dynamic-status-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

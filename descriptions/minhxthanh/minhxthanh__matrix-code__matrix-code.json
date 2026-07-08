@@ -1,0 +1,80 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/matrix-code/matrix-code",
+ "name": "matrix-code",
+ "slug": "matrix-code",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__matrix-code__matrix-code.tsx",
+ "url": "https://21st.dev/@thanh/components/matrix-code",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/matrix-code/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/matrix-code/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 782,
+ "likes": 0,
+ "bookmarks": 1100,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a Matrix-style digital rain canvas with configurable speed, color, characters, and fade opacity",
+ "what_it_does": "Renders a full-screen fixed-position canvas that draws Matrix-style digital rain. Each column has a drop that animates downward at a configurable speed; the column resets to the top with a 2.5% probability when it reaches the bottom. A semi-transparent black fill each frame creates the trailing fade effect. Props control fontSize (20), color (#00ff00), characters ('01' default), fadeOpacity (0.1), and speed (1×).",
+ "design_language": "Classic Matrix digital-rain aesthetic with monospace green characters on a near-black canvas. The fade trail (rgba(0,0,0,0.1) per frame) gives the iconic phosphor-decay look. No foreground chrome — purely a backdrop.",
+ "aesthetic": "Iconic Matrix digital rain backdrop with configurable color, speed, and characters.",
+ "components_breakdown": [
+  "MatrixRain (default export) — full-screen fixed canvas with per-column drops, configurable props, and a 33/speed ms setInterval render loop"
+ ],
+ "key_features": [
+  "Full-screen fixed canvas (z-index: 0) behind other content",
+  "Per-column drop array with random initial positions (Math.random() * -100)",
+  "Column count = floor(canvas.width / fontSize), auto-recomputes on resize",
+  "Drop reset: 2.5% probability when drop reaches canvas.height",
+  "Per-frame fade trail via ctx.fillStyle = rgba(0,0,0,fadeOpacity)",
+  "Configurable fontSize, color, characters string, fadeOpacity, and speed multiplier",
+  "Interval scales with speed: 33 / speed ms (faster speed = lower interval)",
+  "Window resize listener reinitializes canvas dimensions"
+ ],
+ "interactions": [
+  "No direct interaction — purely time-based animation",
+  "Window resize — canvas dimensions update"
+ ],
+ "when_to_use": [
+  "Hacker / cyberpunk themed landing pages",
+  "Developer tool or security product backgrounds",
+  "Movie or game promo pages that want a Matrix reference",
+  "Anywhere a nostalgic terminal aesthetic fits the brand"
+ ],
+ "when_not_to_use": [
+  "Performance-critical mobile pages — full-screen canvas at 30fps is moderate load",
+  "Content-heavy pages where the busy backdrop harms readability",
+  "Accessibility-critical contexts — the rain has no pause for reduced motion"
+ ],
+ "accessibility_notes": "The canvas is purely decorative with no aria-hidden. There's no prefers-reduced-motion fallback. The fixed z-index:0 means content must explicitly sit above it (z-index > 0).",
+ "customization_guide": "Pass props to retune: color (e.g. '#00ff00' green, '#00d0ff' cyan), characters (e.g. '01', 'アイウエオカキクケコ', 'matrix'), fontSize (default 20), fadeOpacity (default 0.1, higher = shorter trails), speed (default 1, higher = faster). To make it accessible, wrap in prefers-reduced-motion media query or accept a paused prop.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 83,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "matrix",
+  "digital-rain",
+  "cyberpunk",
+  "terminal",
+  "animated",
+  "marketing",
+  "configurable",
+  "retro"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

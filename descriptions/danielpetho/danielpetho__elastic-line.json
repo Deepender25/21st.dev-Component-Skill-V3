@@ -1,0 +1,82 @@
+{
+ "uid": "danielpetho/components/danielpetho/elastic-line",
+ "name": "ElasticLine",
+ "slug": "elastic-line",
+ "author": "danielpetho",
+ "source_path": "components/danielpetho/danielpetho__elastic-line.tsx",
+ "url": "https://21st.dev/@danielpetho/components/elastic-line",
+ "preview_url": "https://cdn.21st.dev/user_danielpetho/elastic-line/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-29T14:50:23.925651",
+ "original_prompt": null,
+ "what_it_does": "An SVG line that draws itself in on mount (pathLength 0→1) and then bows toward the cursor like a rubber band when grabbed. The control point of the quadratic Bézier curve follows an exaggerated mouse offset via useElasticLineEvents; when the cursor moves away, the line springs back to its midpoint with configurable spring physics.",
+ "design_language": "Pure SVG with stroke=currentColor and configurable strokeWidth — the line inherits text color. The viewBox is set dynamically from the container dimensions and preserveAspectRatio='none' so the line stretches to fill its parent. The initial draw uses a 0.3s ease-in-out animation, while the grab-and-snap-back uses a stiff spring (stiffness 400, damping 5).",
+ "aesthetic": "Interactive section divider with an elastic, cursor-reactive feel.",
+ "components_breakdown": [
+  "ElasticLine — SVG with a motion.path whose 'd' attribute is recomputed each frame based on the elastic control point"
+ ],
+ "key_features": [
+  "Self-drawing path on mount via pathLength animation",
+  "Cursor-reactive quadratic Bézier control point",
+  "Spring-back to midpoint when cursor releases",
+  "Configurable orientation (vertical or horizontal), grabThreshold, releaseThreshold, strokeWidth, and transitions",
+  "Uses useDimensions to size the viewBox and useElasticLineEvents for cursor logic"
+ ],
+ "interactions": [
+  "Cursor near the line grabs it and bows the curve",
+  "Cursor beyond releaseThreshold releases the line, which springs back",
+  "Path animates in on mount"
+ ],
+ "when_to_use": [
+  "Interactive section dividers that should respond to the cursor",
+  "Hero separators with an elastic, tactile feel",
+  "Anywhere a static line would benefit from cursor reactivity"
+ ],
+ "when_not_to_use": [
+  "Mobile-first pages (no cursor)",
+  "Accessibility-critical layouts where the motion would distract",
+  "Performance-sensitive pages with many SVG elements"
+ ],
+ "accessibility_notes": "The SVG has no role or aria-label by default; add an aria-hidden if it's purely decorative or a role='img' with aria-label if it conveys meaning.",
+ "customization_guide": "Pass isVertical, grabThreshold, releaseThreshold, strokeWidth, transition (snap-back spring), animateInTransition (draw-in), and className. The component fills its parent, so wrap it in a sized container.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 121,
+ "tags": [
+  "svg",
+  "elastic",
+  "interactive",
+  "cursor-reactive",
+  "framer-motion",
+  "spring-physics",
+  "section-divider",
+  "useAnimationFrame",
+  "bezier",
+  "physics-feel"
+ ],
+ "similar_components": [
+  "danielpetho/use-elastic-line-events",
+  "danielpetho/parallax-floating"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

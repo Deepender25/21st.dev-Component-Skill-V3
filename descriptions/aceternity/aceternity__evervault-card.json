@@ -1,0 +1,87 @@
+{
+ "uid": "aceternity/aceternity/evervault-card",
+ "name": "EvervaultCard",
+ "slug": "evervault-card",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__evervault-card.tsx",
+ "url": "https://21st.dev/@aceternity/components/evervault-card",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/evervault-card.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/evervault-card.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 472,
+ "likes": 52,
+ "bookmarks": 899,
+ "created_at": "2024-12-03T11:02:33.364273",
+ "original_prompt": "A cool card with amazing hover effect, reveals encrypted text and a mixed gradient.",
+ "what_it_does": "A square card with a mouse-tracked green→blue gradient mask reveal and a 1500-character random alphanumeric string overlay (regenerated on every mouse move) revealed via mix-blend-overlay. A central blurred white/black circle displays a text prop on top.",
+ "design_language": "Encryption/hacker aesthetic card — green-to-blue gradient reveal (from-green-500 to-blue-700) over a 1500-char random alphanumeric string in monospace, mixed via mix-blend-overlay. The central blurred circle (white/[0.8] dark:black/[0.8]) gives a 'decryption window' feel.",
+ "aesthetic": "Encryption-themed card, hacker/cyber.",
+ "components_breakdown": [
+  "EvervaultCard — main component receiving text and className",
+  "MouseMove handler — updates useMotionValue mouseX/mouseY and regenerates randomString (1500 chars)",
+  "CardPattern — motion.div with useMotionTemplate radial-gradient mask following cursor",
+  "Gradient layer — bg-gradient-to-r from-green-500 to-blue-700, group-hover opacity 100, backdrop-blur-xl",
+  "Random string layer — motion.div with mix-blend-overlay, 1500-char alphanumeric in font-mono font-bold",
+  "Central circle — h-44 w-44 rounded-full with white/dark blurred overlay + text prop"
+ ],
+ "key_features": [
+  "1500-character random alphanumeric string regenerated on every mouse move (generateRandomString)",
+  "useMotionValue + useMotionTemplate for cursor-following radial-gradient mask",
+  "Green→blue gradient reveal (from-green-500 to-blue-700) with backdrop-blur-xl",
+  "mix-blend-overlay on the random string layer for 'decryption' aesthetic",
+  "Central blurred circle (white/[0.8] dark:black/[0.8]) with text prop"
+ ],
+ "interactions": [
+  "Mouse move updates the mask position and regenerates the random string",
+  "Hover state reveals the gradient layer (opacity 0 → 100)"
+ ],
+ "when_to_use": [
+  "Encryption/security product cards (Evervault, Tutanota, ProtonMail)",
+  "Cyberpunk or hacker-themed hero sections",
+  "Anywhere a 'decryption' visual reinforces the product's security angle"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages — 1500-char string regenerated per mouse move is wasteful",
+  "Touch-only interfaces — mouse tracking has no touch equivalent",
+  "Sections needing readable text overlay (the random string distracts)"
+ ],
+ "accessibility_notes": "The random string is decorative (pointer-events-none). The text prop in the central circle is real semantic text. The mouse-tracked gradient layer is decorative. No keyboard interaction. No prefers-reduced-motion guard.",
+ "customization_guide": "Pass a text prop for the central circle label. Tune the randomString length (1500) in generateRandomString. Recolor the gradient (from-green-500 to-blue-700). The mask radius (250px) is in useMotionTemplate. The central circle size (h-44 w-44) and blur are tunable. To reduce CPU, debounce the randomString regeneration.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 107,
+ "tags": [
+  "card",
+  "encryption",
+  "mouse-tracking",
+  "gradient",
+  "random-string",
+  "hacker",
+  "cyberpunk",
+  "framer-motion",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/card-spotlight",
+  "aceternity/glowing-effect",
+  "aceternity/glare-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

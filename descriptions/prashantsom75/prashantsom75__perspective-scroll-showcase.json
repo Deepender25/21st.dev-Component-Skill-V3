@@ -1,0 +1,85 @@
+{
+ "uid": "prashantsom75/components/prashantsom75/perspective-scroll-showcase",
+ "name": "perspective-scroll-showcase",
+ "slug": "perspective-scroll-showcase",
+ "author": "prashantsom75",
+ "source_path": "components/prashantsom75/prashantsom75__perspective-scroll-showcase.tsx",
+ "url": "https://21st.dev/@prashantsom75/components/perspective-scroll-showcase",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a tall scroll-driven 3D carousel where project cards are arranged on a rotateX cube-like stack inside a perspective container. As the user scrolls, the stack rotates 180 degrees per card, each card becomes visible when its index is near the active scroll progress, and a giant background marquee text fades/scales per active project. Each card displays an image, a title, and tag pills over a dark gradient overlay.",
+ "design_language": "Editorial 3D card stack on a sticky full-screen stage with perspective 1200px, rotateX-based card visibility, mix-blend-overlay marquee background text (max 7.5vw, font-black uppercase), and glassy tag pills with white/10 backdrop-blur. Dark/light theme aware via Tailwind dark: variants.",
+ "aesthetic": "Editorial 3D scroll card showcase",
+ "components_breakdown": [
+  "PerspectiveScrollShowcase: default export using useScroll + useSpring to drive rotateX and normalizedProgress, renders BackgroundText per project and ProjectCard per project on a sticky stage",
+  "BackgroundText: motion.div with opacity/scaleY based on local progress (p - index), animating a marquee text from 0% to -50% linearly",
+  "ProjectCard: motion.div with rotateX index*180 and visibility gating, showing image, dark gradient overlay, title and tag pills"
+ ],
+ "key_features": [
+  "useScroll on containerRef drives spring-smoothed progress (stiffness 100, damping 30)",
+  "Total rotateX = (projects.length - 1) * 180 degrees, so each card lands face-front in turn",
+  "ProjectCard visibility toggles to 'visible' when abs(progress - index) <= 1.0",
+  "BackgroundText fades opacity [0,1,0] and scales Y [0,1,0] across localProgress [-0.5, 0, 0.5]",
+  "Marquee text: 4x repeated project.bgText animated from 0% to -50% linearly over 30s",
+  "Container height = projects.length * 100vh for scroll room; sticky inner stage is h-screen",
+  "Dark-mode aware via dark: variants on background, text and shadow classes"
+ ],
+ "interactions": [
+  "Scroll page rotates the 3D card stack and swaps active background text",
+  "Cursor grab affordance (cursor-grab active:cursor-grabbing) but no drag logic",
+  "No hover or click handlers on cards"
+ ],
+ "when_to_use": [
+  "Portfolio or case-study showcases with multiple full-bleed projects",
+  "Marketing pages wanting a scroll-driven 3D narrative",
+  "Anywhere a perspective card stack fits the brand"
+ ],
+ "when_not_to_use": [
+  "Mobile-only contexts (tall container + 3D transforms can be janky)",
+  "Accessibility-critical pages (no keyboard navigation between cards, scroll-jacking concerns)",
+  "Apps with strict reduced-motion requirements (no prefers-reduced-motion guard)"
+ ],
+ "accessibility_notes": "Cards are absolutely positioned divs without semantic article/heading roles tied to active state. The background marquee text is decorative. No aria-live region announces the active project. Consider adding sr-only headings and a focusable list for keyboard users.",
+ "customization_guide": "Pass projects as [{title, tags[], bgText, src}]. Container height multiplier (100vh per project) is hardcoded; adjust for slower/faster scroll feel. Marquee duration (30s) and repeat count (4) live in BackgroundText. Card aspect ratios (4/3 mobile, 16/9 desktop) and rounded corners (rounded-2xl / sm:rounded-[2rem]) are Tailwind classes.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 167,
+ "tags": [
+  "carousel",
+  "3d",
+  "perspective",
+  "scroll-animation",
+  "framer-motion",
+  "showcase",
+  "portfolio",
+  "marketing",
+  "editorial",
+  "card-stack"
+ ],
+ "similar_components": [
+  "prashantsom75/scroll-morph-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,80 @@
+{
+ "uid": "designali-in/components/designali-in/particle-canvas",
+ "name": "particle-canvas",
+ "slug": "particle-canvas",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__particle-canvas.tsx",
+ "url": "https://21st.dev/@aliimam/components/particle-canvas",
+ "preview_url": "https://cdn.21st.dev/designali-in/particle-canvas/default/preview.1757527094069.png",
+ "video_url": "https://cdn.21st.dev/designali-in/particle-canvas/default/video.1757527094069.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 10,
+ "likes": 0,
+ "bookmarks": 43,
+ "created_at": "2025-09-10T17:58:23.926172",
+ "original_prompt": "The component will use inline styles and include the canvas animation with customizable props.",
+ "what_it_does": "Renders a full-canvas particle system in which 200 particles orbit the canvas center at varying angular speeds while a 'Source' point orbits on its own path, brightening and growing particles that come near it. When the mouse enters the canvas the Source snaps to the cursor; on leave it resumes its orbital path. Particles are drawn additively with HSL colors driven by their angle and the tick count, producing a swirling comet-galaxy effect.",
+ "design_language": "Generative particle-galaxy aesthetic with additive HSL blending on a near-black background. The repaintColor leaves a subtle 0.1-alpha black wash each frame so the trails feel soft rather than crisp.",
+ "aesthetic": "Generative particle galaxy / orbital field.",
+ "components_breakdown": [
+  "ParticleCanvas: React component owning the canvas, the particle array, the Source, and the rAF loop",
+  "Particle (factory): orbits the center at a randomized distance and angular speed, sizes/colors based on proximity to the Source",
+  "Source (factory): orbits autonomously by default; switches to mouse control on mousemove, returns to orbit on mouseleave",
+  "opts: tuning object with particle counts, sizes, angular speeds, source distance, and color template"
+ ],
+ "key_features": [
+  "200 orbiting particles with per-particle angular speed variation",
+  "Source point orbits autonomously with sinusoidal distance modulation",
+  "Source follows the cursor on mousemove and resumes orbit on mouseleave",
+  "Particle size and lightness scale with proximity to the Source",
+  "Additive 'lighter' compositing with a 0.1-alpha black repaint for soft trails",
+  "Configurable pointerSize and pointerColor via props"
+ ],
+ "interactions": [
+  "Move the mouse to take control of the Source point",
+  "Leave the canvas to return the Source to its autonomous orbit",
+  "Auto-loops continuously otherwise"
+ ],
+ "when_to_use": [
+  "Hero backgrounds for creative or astronomy-themed brands",
+  "Interactive landing pages that reward cursor exploration",
+  "Generative-art showcases"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices (per-frame particle iteration with additive blending)",
+  "Pages where the fixed black canvas would clash with the design"
+ ],
+ "accessibility_notes": "Purely decorative canvas with no role or label. Mark the canvas aria-hidden and respect prefers-reduced-motion externally since the animation runs continuously.",
+ "customization_guide": "Adjust pointerSize and pointerColor via props. Particle count, sizes, angular speeds, and color template are hardcoded in the opts object inside the effect — edit those constants to retune the field.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 167,
+ "tags": [
+  "canvas",
+  "background-effect",
+  "particle-system",
+  "interactive",
+  "mouse-tracking",
+  "generative-art",
+  "animation",
+  "orbital",
+  "hero",
+  "additive-blending"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

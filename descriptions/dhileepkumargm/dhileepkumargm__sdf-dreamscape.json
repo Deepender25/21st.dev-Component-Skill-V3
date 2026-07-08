@@ -1,0 +1,118 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/sdf-dreamscape",
+ "name": "sdf-dreamscape",
+ "slug": "sdf-dreamscape",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__sdf-dreamscape.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/sdf-dreamscape",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/sdf-dreamscape/default/preview.1756396224464.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/sdf-dreamscape/default/video.1756396224464.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 44,
+ "created_at": "2025-08-28T15:50:24.464724",
+ "original_prompt": null,
+ "what_it_does": "A raw-WebGL2 shader playground with four live-tunable sliders (Hue, Speed, Iterations, Zoom). The fragment shader implements a Julia-set-style fractal SDF: a circle SDF combined with up to 8 iterations of abs(p)/dot(p,p) rotation driven by the mouse-x, animated rotation/scale, and colored with an Inigo-Quilez palette plus a glow term. A large 'SDF Dreamscape' headline sits over the canvas with mix-blend-overlay, and a glass control panel anchors at the bottom center.",
+ "design_language": "Fractal-dreamscape aesthetic on a bg-gray-900 background: a glass control panel (bg-black/50, backdrop-blur-md, white/10 border) with cyan-accent sliders anchors the bottom, while a white mix-blend-overlay headline sits over the fractal canvas.",
+ "aesthetic": "WebGL fractal playground / generative-art tool.",
+ "components_breakdown": [
+  "ShaderComponent (default): owns the four slider state values (hue, speed, intensity, complexity) and renders ShaderCanvas + headline + control panel",
+  "useShaderAnimation (hook): compiles fragment+vertex shaders, manages WebGL state, throttled mousemove and an animation loop",
+  "ShaderCanvas (memoized): canvas component that delegates to useShaderAnimation",
+  "ControlSlider (memoized): labeled range input with value badge",
+  "Inline GLSL: palette() (Inigo-Quilez), rotate2d(), sdCircle(), map() with 8-iteration fractal loop and glow term"
+ ],
+ "key_features": [
+  "WebGL2 (with WebGL1 fallback) raw shader pipeline",
+  "Julia-set-style fractal SDF with up to 8 iterations (u_intensity)",
+  "Mouse-x drives rotation per iteration (u_mouse.x * 2.0)",
+  "Time-animated rotation and scale (1.0 + sin(u_time*0.2)*0.1)",
+  "Inigo-Quilez palette with hue shift (sin(u_hue/360 * PI))",
+  "Glow term (pow(0.01 / abs(dist), 1.2)) and soft vignette"
+ ],
+ "interactions": [
+  "Drag sliders to retune Hue, Speed, Iterations (1-8), Zoom in real time",
+  "Mouse-x rotates each fractal iteration; mouse-y pans the UV",
+  "Window resize updates canvas size and u_resolution"
+ ],
+ "when_to_use": [
+  "Creative-tech / generative-art playgrounds",
+  "Educational demos of SDF fractals and Julia-set techniques",
+  "Backgrounds for sci-fi / cosmic-themed pages"
+ ],
+ "when_not_to_use": [
+  "Production pages needing accessibility (canvas is decorative, sliders lack labelled units)",
+  "Mobile-first contexts where 8-iteration fractal SDF per pixel is costly",
+  "Pages where the mix-blend-overlay headline may be unreadable over certain fractal states"
+ ],
+ "accessibility_notes": "Sliders use proper label/value pairing and are keyboard-operable. The canvas has no role or aria-label; the headline uses mix-blend-overlay which may reduce contrast over certain fractal states.",
+ "customization_guide": "Swap the fragmentShader string for a different generative pattern while keeping the uniform names (u_hue, u_speed, u_intensity, u_complexity, u_time, u_mouse, u_resolution). Adjust the iteration cap (8) or the SDF formula in map() for different fractal geometry.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 290,
+ "tags": [
+  "background-effect",
+  "shader",
+  "webgl",
+  "sdf",
+  "fractal",
+  "julia-set",
+  "interactive",
+  "control-panel",
+  "generative-art",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "dhileepkumargm/interactive-shader",
+  "dhileepkumargm/ethereal-ink",
+  "dhileepkumargm/liquid-metal-vortex"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.263,0.416,0.557)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.5,0.5,0.5)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.8,0.9,0.3)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,1.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 4
+ }
+}

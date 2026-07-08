@@ -1,0 +1,91 @@
+{
+ "uid": "larsen66/components/larsen66/basic-modal",
+ "name": "basic-modal",
+ "slug": "basic-modal",
+ "author": "larsen66",
+ "source_path": "components/larsen66/larsen66__basic-modal.tsx",
+ "url": "https://21st.dev/@reapollo/components/basic-modal",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 27,
+ "likes": 0,
+ "bookmarks": 53,
+ "created_at": "2025-09-12T14:10:10.468629",
+ "original_prompt": "Here is expand on hover ",
+ "what_it_does": "Renders a controlled modal dialog with five size variants (sm/md/lg/xl/full), a backdrop with bg-black/60 and backdrop-blur-sm, a centered panel that animates in with scale and y translate via Framer Motion springs, an optional title, a rotating close button (X icon), and a content slot for children. Closes on Escape key, overlay click and outside-click via useOnClickOutside.",
+ "design_language": "Dark zinc-900 dark-mode-first modal aesthetic: bg-zinc-900 panel with border-zinc-800, text-zinc-100, hover:bg-zinc-800 close button. Backdrop is bg-black/60 with backdrop-blur-sm. Spring-based scale+y entrance animation. The look is closer to Vercel/Linear modals than to shadcn defaults.",
+ "aesthetic": "Dark-mode-first animated modal with rotating close button.",
+ "components_breakdown": [
+  "BasicModal — default export with isOpen, onClose, title, children, size props",
+  "modalSizes — map of sm/md/lg/xl/full to max-w-* classes",
+  "Backdrop motion.div — bg-black/60 backdrop-blur-sm, fades in/out",
+  "Panel motion.div — centered, spring-animated scale+y entrance, with header and content slot",
+  "Close button — motion.button with X icon and whileHover rotate"
+ ],
+ "key_features": [
+  "Five size variants (sm/md/lg/xl/full)",
+  "Escape key to close (useEffect keydown listener)",
+  "Outside-click to close (useOnClickOutside from usehooks-ts)",
+  "Overlay click to close",
+  "Framer Motion AnimatePresence for mount/unmount animations",
+  "Spring-based entrance (damping 25, stiffness 300)",
+  "Rotating close button on hover",
+  "sr-only 'Close' label for screen readers"
+ ],
+ "interactions": [
+  "Click 'Show' (controlled by parent) to open the modal",
+  "Press Escape, click the overlay, or click outside the panel to close",
+  "Click the X button to close (rotates on hover)",
+  "Spring-animated scale+y entrance and exit"
+ ],
+ "when_to_use": [
+  "Custom modal dialogs in dark-mode-first apps",
+  "Anywhere you need a controlled modal with size variants",
+  "Apps already using framer-motion and usehooks-ts"
+ ],
+ "when_not_to_use": [
+  "Apps that want Radix Dialog's accessibility primitives (focus trap, aria-modal)",
+  "Light-mode apps (the panel is hard-coded dark)",
+  "Apps that want a single shared modal instance"
+ ],
+ "accessibility_notes": "The modal has a sr-only 'Close' label on the X button and closes on Escape, but it lacks focus trap, aria-modal, aria-labelledby, and focus restore — Radix Dialog would be more accessible. The overlay is a separate motion.div so overlay-click detection works via event.target comparison.",
+ "customization_guide": "Pass `isOpen`, `onClose`, optional `title`, `size` (sm/md/lg/xl/full) and `children`. The dark panel colors are hard-coded — swap the zinc-900/zinc-800 classes for light variants. The spring physics (damping 25, stiffness 300) can be tweaked.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "motion",
+   "usehooks-ts"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 112,
+ "tags": [
+  "modal",
+  "dialog",
+  "framer-motion",
+  "dark",
+  "animation",
+  "popover",
+  "usehooks-ts",
+  "controlled",
+  "accessible",
+  "form"
+ ],
+ "similar_components": [
+  "larsen66/dialog-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,88 @@
+{
+ "uid": "cult-ui/components/cult-ui/side-panel-video",
+ "name": "side-panel-video",
+ "slug": "side-panel-video",
+ "author": "cult-ui",
+ "source_path": "components/cult-ui/cult-ui__side-panel-video.tsx",
+ "url": "https://21st.dev/@cult-ui/components/side-panel-video",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a left-side collapsible panel (160px mobile / 260px desktop, rounded-r-[44px] right edge) that morphs open to 97% width on toggle, with a render-prop for the toggle button and a children slot for open content. An optional YoutubeVideo subcomponent plays a react-player video in a black rounded-2xl frame that scales in when videoOpen. Both panel and video use measured-spring height animations and motion variants.",
+ "design_language": "Apple-TV-control-center aesthetic: dark neutral-900 panel with a large 44px right-side rounded corner, spring-bounce height morphs, and a black 2xl-rounded video frame with aspect-video on desktop. Motion uses easeInOut with staggered children and a custom ease curve [0.04, 0.62, 0.23, 0.98] for the video.",
+ "aesthetic": "media-control side panel, dark UI, Apple-TV-style collapsible drawer.",
+ "components_breakdown": [
+  "Component (SidePanel) — collapsible left panel with render-prop toggle and measured height",
+  "ResizablePanelInternal — MotionConfig wrapper with overflow-hidden rounded container",
+  "YoutubeVideo — AnimatePresence-driven react-player frame that scales in when videoOpen",
+  "sectionVariants / videoVariants — motion variant definitions"
+ ],
+ "key_features": [
+  "Spring-bounce height animation via react-use-measure",
+  "Render-prop toggle button (renderButton)",
+  "Panel expands from 160/260px to 97% width",
+  "Optional inline video player via react-player/lazy",
+  "Staggered children transitions on panel open",
+  "Responsive sizing (mobile vs desktop)",
+  "AnimatePresence for content fade/scale"
+ ],
+ "interactions": [
+  "Click toggle button (provided via renderButton) to open/close panel",
+  "Set videoOpen to true to scale-in the video player",
+  "Video player has controls disabled (custom controls expected externally)"
+ ],
+ "when_to_use": [
+  "Media browsers with a collapsible side panel and inline video preview",
+  "Apple-TV-style control centers",
+  "Anywhere a left drawer with optional video playback is needed"
+ ],
+ "when_not_to_use": [
+  "When you need a full-screen video player",
+  "In contexts where react-player's bundle size is a concern",
+  "For right-side or top/bottom drawers (this is left-only)"
+ ],
+ "accessibility_notes": "The toggle is rendered via renderButton so a11y depends on the consumer. The video player has controls disabled, meaning keyboard users cannot play/pause without external controls. The panel has no aria-expanded or role on the container.",
+ "customization_guide": "Pass panelOpen, handlePanelOpen, renderButton, and children. For the video, use YoutubeVideo with videoOpen and a url. The 44px right corner and neutral-900 bg are Tailwind classes — override via className. The motion variants and spring bounce (0.02) are tunable constants.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "react-player",
+   "react-use-measure"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 162,
+ "tags": [
+  "side-panel",
+  "video",
+  "collapsible",
+  "motion",
+  "react-player",
+  "spring-animation",
+  "measured-layout",
+  "media",
+  "dark-mode",
+  "apple-tv"
+ ],
+ "similar_components": [
+  "cult-ui/floating-panel"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

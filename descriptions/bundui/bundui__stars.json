@@ -1,0 +1,93 @@
+{
+ "uid": "bundui/components/bundui/stars",
+ "name": "stars",
+ "slug": "stars",
+ "author": "bundui",
+ "source_path": "components/bundui/bundui__stars.tsx",
+ "url": "https://21st.dev/@bundui/components/stars",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a parallax starfield background with three layers of stars (1000 small, 400 medium, 200 large) that continuously drift upward at different speeds, with the whole field also responding to mouse movement via a spring-smoothed parallax offset. Stars are drawn as box-shadow points on tiny divs, and each layer is duplicated vertically to create a seamless infinite scroll.",
+ "design_language": "Deep-space backdrop — radial-gradient ellipse from #262626 to black at the bottom, with three depth layers of white star points drifting upward at staggered speeds. The mouse-driven parallax (factor 0.05) adds a subtle 3D tilt that makes the field feel volumetric.",
+ "aesthetic": "Cinematic starfield background with parallax drift",
+ "components_breakdown": [
+  "StarsBackground (named export): outer relative container with the radial-gradient background, mouse parallax handler, and three stacked StarLayer children",
+  "StarLayer (internal): motion.div that animates y from 0 to -2000px infinitely, containing two star-point divs (top and offset by 2000px) for seamless looping",
+  "generateStars (internal): builds a comma-separated box-shadow string of `Xpx Ypx color` triples with random positions in a 4000×4000 area",
+  "Mouse parallax: useMotionValue + useSpring on offsetX/Y driven by cursor distance from viewport center"
+ ],
+ "key_features": [
+  "Three parallax depth layers (1000 / 400 / 200 stars) drifting at speed × 1 / 2 / 3",
+  "Seamless vertical loop via duplicated 2000px-tall star divs",
+  "Mouse-driven parallax with configurable factor (default 0.05) and spring smoothing",
+  "Random star positions generated once on mount via box-shadow trick (single DOM node per layer)",
+  "Configurable starColor, speed, and transition spring"
+ ],
+ "interactions": [
+  "Mouse move: entire starfield springs slightly in the opposite direction for a parallax effect",
+  "No click interactions"
+ ],
+ "when_to_use": [
+  "Hero backgrounds for space-themed or sci-fi products",
+  "Night-sky sections in portfolio or creative agency sites",
+  "Loading screens or 404 pages that need atmospheric depth"
+ ],
+ "when_not_to_use": [
+  "Light-mode interfaces where a dark starfield clashes",
+  "Performance-constrained pages — three layers of 1000+ box-shadows can be heavy",
+  "Apps that need readable text over the background (low contrast for small text)"
+ ],
+ "accessibility_notes": "The starfield is purely decorative and ideally should be marked aria-hidden. The component does not respect prefers-reduced-motion, so users with vestibular sensitivities may find the drift uncomfortable.",
+ "customization_guide": "Pass factor (parallax strength), speed (drift duration in seconds), starColor, and transition spring props. Override the radial gradient by passing a className. To add more or fewer stars per layer, edit the count props on the StarLayer instances inside StarsBackground.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 150,
+ "tags": [
+  "background",
+  "starfield",
+  "parallax",
+  "space",
+  "motion",
+  "spring",
+  "box-shadow",
+  "infinite",
+  "drift",
+  "atmospheric",
+  "tailwind"
+ ],
+ "similar_components": [
+  "magicui/dot-pattern",
+  "aceternity/star-bg"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

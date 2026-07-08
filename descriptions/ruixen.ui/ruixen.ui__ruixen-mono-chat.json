@@ -1,0 +1,85 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/ruixen-mono-chat",
+ "name": "ruixen-mono-chat",
+ "slug": "ruixen-mono-chat",
+ "author": "ruixen.ui",
+ "url": "https://21st.dev/@ruixenui/components/ruixen-mono-chat",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/ruixen-mono-chat/default/preview.1763397815170.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 392,
+ "likes": 0,
+ "bookmarks": 1083,
+ "created_at": "2025-11-23T02:04:11.854426",
+ "original_prompt": null,
+ "what_it_does": "A monochrome team-chat Card (550px tall) with header (Users icon, chatName, italic subtitle, MoreHorizontal button), a left participants sidebar (avatar + name + online dot, click to filter messages), a messages section (avatar + name + timestamp + content + status icon + emoji reactions) and a footer composer (SmilePlus emoji button, text input, Send button). Default data has 2 sample messages with reactions and read/delivered status icons.",
+ "design_language": "Strictly monochrome chat UI with hairline gray borders, rounded-3xl container, gray-50/gray-900 sidebar and white/black messages panel. Online dot is the only green accent; status icons (CheckCheck for read, Check for delivered) are gray. Selected participant inverts to black bg / white text.",
+ "aesthetic": "Minimalist monochrome team chat, clean and editorial.",
+ "components_breakdown": [
+  "RuixenCard04 (default): top-level chat Card with header, body and footer",
+  "RuixenCard04Props: chatName and messages[] with sender/content/timestamp/status/reactions",
+  "Message type: id/content/sender{name,avatar,isOnline}/timestamp/status/reactions[]",
+  "uniqueSenders: derived list of senders for the participants sidebar",
+  "filteredMessages: filtered by selectedSender state"
+ ],
+ "key_features": [
+  "550px-tall chat Card with header/body/footer",
+  "Left participants sidebar with avatars, online dots and click-to-filter",
+  "Messages with avatar, name, timestamp, content, status icon (read/delivered) and reactions",
+  "Footer composer with emoji button, text input and Send button",
+  "Monochrome palette (only green online dot and check icons)",
+  "Empty state when no messages match filter"
+ ],
+ "interactions": [
+  "Click a participant to filter messages by that sender (click again to clear)",
+  "Click emoji/Send buttons (no handlers wired)",
+  "Hover participant buttons for bg tint"
+ ],
+ "when_to_use": [
+  "Team-chat UIs in dashboards or admin tools",
+  "Monochrome design systems wanting a chat component",
+  "Anywhere a participant-filterable message list fits"
+ ],
+ "when_not_to_use": [
+  "Production chat apps (no real-time, no send handler, no persistence)",
+  "Mobile-only contexts (550px fixed height + sidebar is desktop-oriented)",
+  "Pages needing many simultaneous participants (sidebar would scroll)"
+ ],
+ "accessibility_notes": "Buttons have aria-labels (More options, Add emoji, Send message). Inputs have placeholder. Avatars have alt text. However the participant filter buttons lack aria-pressed for selected state. No keyboard navigation for reactions.",
+ "customization_guide": "Pass chatName and messages[] via props. Each message needs id/content/sender/timestamp/status/reactions. Card height (h-[550px]) and sidebar width (w-56) are inline. Monochrome palette uses gray tokens throughout.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "next/image",
+   "@/lib/utils"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 245,
+ "tags": [
+  "chat",
+  "messaging",
+  "monochrome",
+  "team-chat",
+  "lucide-react",
+  "next-image",
+  "dark-mode",
+  "participants",
+  "reactions",
+  "dashboard"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

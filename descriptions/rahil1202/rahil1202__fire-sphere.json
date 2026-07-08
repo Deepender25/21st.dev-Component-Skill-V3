@@ -1,0 +1,100 @@
+{
+ "uid": "rahil1202/components/rahil1202/fire-sphere",
+ "name": "fire-sphere",
+ "slug": "fire-sphere",
+ "author": "rahil1202",
+ "source_path": "components/rahil1202/rahil1202__fire-sphere.tsx",
+ "url": "https://21st.dev/@rahil1202/components/fire-sphere",
+ "preview_url": "https://cdn.21st.dev/rahil1202/fire-sphere/default/preview.1782988323479.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 14,
+ "created_at": "2026-06-30T06:39:18.848391",
+ "original_prompt": "Pre-built 3D / Three.js components — FireSphere with custom FBM shader and UnrealBloom post-processing.",
+ "what_it_does": "A Three.js sphere (radius 1.7, 64x64 segments) rendered with a custom GLSL fragment shader using 5-octave fractal Brownian motion (fbm) noise to animate a fire-like surface. UnrealBloomPass post-processing adds glow. The sphere uses two layered colors (color0 = border, color1 = base, both RGB 0–255) and a time-animated UV shift. Camera is fixed at z=5. Bloom strength/radius/threshold, colors, and animation toggle are all configurable.",
+ "design_language": "Three.js fire-sphere aesthetic — black background, glowing animated FBM noise surface in orange/brown tones (default color0=[74,30,0], color1=[201,158,72]) with UnrealBloom for the glow. The shader computes a back-color and front-color layer and picks based on opacity threshold for a 'edge' effect.",
+ "aesthetic": "Three.js fire sphere with FBM noise shader and UnrealBloom glow.",
+ "components_breakdown": [
+  "FireSphere (named export) — full-screen div with Three.js canvas",
+  "vert / frag — inline GLSL shaders (fbm with 5 octaves, noise, rand)",
+  "EffectComposer + RenderPass + UnrealBloomPass — post-processing pipeline",
+  "Mount-once useEffect + prop-change effects that push to uniforms/bloomPass without rebuilding the scene"
+ ],
+ "key_features": [
+  "Three.js sphere (radius 1.7, 64x64 segments) with custom FBM noise shader",
+  "5-octave fractal Brownian motion (fbm) drives the fire-like surface",
+  "Two-layer color system: color0 (border) + color1 (base), both in RGB 0–255",
+  "UnrealBloomPass post-processing adds configurable glow (strength, radius, threshold)",
+  "Time-animated UV shift (uniforms.time.value = clock.getElapsedTime() * 1000)",
+  "Configurable: bloomStrength (default 1.7), bloomRadius (0.8), bloomThreshold (0), color0 ([74,30,0]), color1 ([201,158,72]), animate (default true), className",
+  "Prop changes pushed to GPU/bloomPass without re-creating the scene",
+  "Resize handler keeps camera aspect + renderer + composer in sync",
+  "Cleanup: cancels rAF, disposes geometry/material/composer/renderer, removes canvas"
+ ],
+ "interactions": [
+  "Sphere animates continuously (no pointer interaction by default)",
+  "Pass animate={false} to freeze the time uniform"
+ ],
+ "when_to_use": [
+  "Hero sections wanting a 3D fire / molten sphere centerpiece",
+  "Creative portfolios showcasing Three.js shader skills",
+  "Game or fantasy themed landings",
+  "Demo / showcase pages for shader art"
+ ],
+ "when_not_to_use": [
+  "Apps without three installed (imports THREE + EffectComposer/RenderPass/UnrealBloomPass from three/examples)",
+  "Performance-critical mobile pages (bloom + per-frame FBM is GPU-heavy)",
+  "Pages with many Three.js instances (each runs its own rAF + composer)"
+ ],
+ "accessibility_notes": "The Three.js canvas is not marked aria-hidden or role='img'. No aria-label. The fire sphere is purely decorative — ensure surrounding content conveys meaning to screen readers. No prefers-reduced-motion guard (use animate={false}).",
+ "customization_guide": "bloomStrength, bloomRadius, bloomThreshold, color0 (RGB 0–255 array), color1 (RGB 0–255 array), animate (bool), className are props. The vert/frag GLSL strings are constants — edit to change the shader. Default colors produce an orange/brown fire; pass color0=[0,30,80], color1=[100,150,255] for an ice sphere, etc.",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 226,
+ "tags": [
+  "three-js",
+  "shader",
+  "glsl",
+  "fbm",
+  "noise",
+  "fire",
+  "sphere",
+  "unreal-bloom",
+  "3d",
+  "background-effect",
+  "hero",
+  "creative"
+ ],
+ "similar_components": [
+  "rahil1202/star-shockwaves",
+  "rahil1202/scanner-card-stream",
+  "rahil1202/light-speed"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

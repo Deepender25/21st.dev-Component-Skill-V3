@@ -1,0 +1,81 @@
+{
+ "uid": "tigerabrodi/components/tigerabrodi/input-with-feedback",
+ "name": "InputWithFeedback",
+ "slug": "input-with-feedback",
+ "author": "tigerabrodi",
+ "source_path": "components/tigerabrodi/tigerabrodi__input-with-feedback.tsx",
+ "url": "https://21st.dev/@tigerabrodi/components/input-with-feedback",
+ "preview_url": "https://cdn.21st.dev/tigerabrodi/input-with-feedback/default/preview.1770206120889.png",
+ "video_url": "",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-02-04T22:08:40.896366",
+ "original_prompt": null,
+ "what_it_does": "Wraps the shadcn/ui Input in a relative container and renders either an error message (red, when `isError` is true and `errorMessage` is provided) or helper text (muted, when `isError` is false and `helperText` is provided) absolutely positioned 6 units below the input. The input itself gets destructive border and ring colors when in error state.",
+ "design_language": "Minimalist shadcn-style form input with inline feedback below the field. Error state uses the destructive token (red border + ring), helper state uses muted-foreground. Feedback text is absolutely positioned so it doesn't shift surrounding layout.",
+ "aesthetic": "minimalist shadcn input with inline validation feedback",
+ "components_breakdown": [
+  "InputWithFeedback — forwardRef component wrapping shadcn Input with absolute-positioned feedback text",
+  "Input (shadcn) — the underlying input primitive",
+  "feedback paragraph — absolutely positioned at -bottom-6, shows errorMessage (destructive) or helperText (muted-foreground)"
+ ],
+ "key_features": [
+  "Wraps shadcn/ui Input as a drop-in replacement",
+  "Error state: input gets destructive border + ring, errorMessage shows in red",
+  "Helper state: helperText shows in muted-foreground when not in error",
+  "Absolute-positioned feedback text (no layout shift when shown/hidden)",
+  "Forwards ref to the underlying input",
+  "Accepts all standard InputHTMLAttributes"
+ ],
+ "interactions": [
+  "Type/focus — inherits native input behavior",
+  "Error state is controlled by parent via `isError` prop"
+ ],
+ "when_to_use": [
+  "Forms requiring inline validation feedback (login, signup, contact forms)",
+  "shadcn-based design systems needing a richer Input with built-in feedback slot",
+  "Apps that want to display helper text below a field without layout shift"
+ ],
+ "when_not_to_use": [
+  "Forms where feedback should appear above the input or in a separate area",
+  "Apps that don't use shadcn/ui Input",
+  "Tight vertical layouts (the absolute -bottom-6 positioning may overlap the next field)"
+ ],
+ "accessibility_notes": "The error message is rendered as a plain <p> with no aria-live or aria-describedby association to the input. For full accessibility, link the input's aria-describedby to the feedback paragraph's id and use role='alert' on error messages. The component does not do this out of the box.",
+ "customization_guide": "Override error styling by editing the `isError && 'border-destructive focus-visible:ring-destructive'` className condition. Feedback position is fixed at `-bottom-6` — adjust for tighter/looser spacing. The component accepts all InputHTMLAttributes so placeholder, type, value, onChange, etc. all work via prop spread.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 43,
+ "tags": [
+  "input",
+  "form",
+  "validation",
+  "feedback",
+  "error",
+  "helper-text",
+  "shadcn",
+  "minimalist",
+  "drop-in-replacement"
+ ],
+ "similar_components": [
+  "theorcdev/8bit-input",
+  "tigerabrodi/smart-textbox"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,123 @@
+{
+ "uid": "lyanchouss/components/lyanchouss/asd",
+ "name": "asd",
+ "slug": "asd",
+ "author": "lyanchouss",
+ "source_path": "components/lyanchouss/lyanchouss__asd.tsx",
+ "url": "https://21st.dev/@lyanchouss/components/asd",
+ "preview_url": "https://cdn.21st.dev/lyanchouss/asd/default/preview.1756677967262.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-01T16:00:00.000000",
+ "original_prompt": null,
+ "what_it_does": "A full-screen WebGL2 fragment shader rendering a dark blue mesh-gradient background with an animated thin/major grid scrolling diagonally, ASCII glyphs that appear on major grid intersections, value-noise texture, Bayer 4×4 ordered dithering, and tanh tone mapping. The runtime handles WebGL2 context loss/restore, device pixel ratio clamping, ResizeObserver-driven resize, mouse tracking, and TDZ-safe cleanup.",
+ "design_language": "Dark navy mesh-gradient grid: deep navy → royal navy → abyss → cobalt four-point mesh, thin (light periwinkle) and major (near-white) grid lines scrolling diagonally, ASCII glyphs (dots, lines, diagonals, squares) appearing on major grid intersections, subtle value-noise texture, and Bayer 4×4 ordered dithering for a retro CRT feel.",
+ "aesthetic": "Dark navy mesh-gradient grid background with ASCII glyphs and dithering.",
+ "components_breakdown": [
+  "Component: default export rendering a fixed full-screen container with the ShaderCanvas",
+  "ShaderCanvas: internal component managing WebGL2 context, VAO/VBO, shader compile/link, uniforms, mouse, resize, and the rAF tick loop",
+  "SHADER_SRC: GLSL ES 3.00 fragment shader with gridLineAA, majorGridAA, meshGradient, asciiGlyph (8 SDFs), vnoise, bayer4 functions",
+  "VERT_SRC: fullscreen-triangle vertex shader",
+  "safeCompile/safeLink/drawError: no-throw helpers that log errors and clear to red on failure"
+ ],
+ "key_features": [
+  "WebGL2 fragment shader with mesh-gradient background (4 weighted color points)",
+  "Anti-aliased thin and major grid lines via fwidth-based smoothstep",
+  "ASCII glyphs (8 SDFs: dot, lines, diagonals, square, combined) appearing on major intersections",
+  "Value-noise texture overlay and Bayer 4×4 ordered dithering",
+  "Diagonal scroll animation (SCROLL_SPEED * t * normalize(1, -0.55))",
+  "Vignette and tanh tone mapping",
+  "Robust WebGL2 context-loss/restore handling",
+  "TDZ-safe cleanup with disposed flag",
+  "ResizeObserver-driven canvas sizing with DPR clamp",
+  "Mouse tracking via iMouse uniform"
+ ],
+ "interactions": [
+  "Mouse position passed as iMouse uniform (currently shader doesn't visibly react much)",
+  "Continuous diagonal scroll animation",
+  "ASCII glyphs cycle based on luma at major grid intersections"
+ ],
+ "when_to_use": [
+  "Dark tech / dev tool landing pages",
+  "Cyberpunk or terminal-aesthetic backgrounds",
+  "Award-style design portfolios showcasing WebGL2 shaders",
+  "Backgrounds for code editors or dev-themed SaaS"
+ ],
+ "when_not_to_use": [
+  "Light-theme contexts (palette is hard-coded dark navy)",
+  "Mobile pages without GPU fallback (heavy per-pixel shader)",
+  "Pages where text legibility is critical (the grid competes with content)"
+ ],
+ "accessibility_notes": "Canvas is decorative and not aria-hidden by default — recommend adding aria-hidden='true'. No reduced-motion guard; continuous scroll may cause discomfort. Foreground content (if any) would need to be added separately.",
+ "customization_guide": "Edit SHADER_SRC color vectors (c0-c3 for mesh gradient, lineThin/lineMajor for grid). Adjust GRID_SCALE, MAJOR_STEP, THIN_WIDTH, MAJOR_WIDTH, SCROLL_SPEED constants. ASCII_SCALE controls glyph size; ASCII_AMT controls intensity. The runtime is robust — you can replace SHADER_SRC with any GLSL ES 3.00 shader using iResolution/iTime/iFrame/iMouse uniforms.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 397,
+ "tags": [
+  "background-effect",
+  "webgl2",
+  "shader",
+  "glsl",
+  "mesh-gradient",
+  "grid",
+  "ascii",
+  "dithering",
+  "dark",
+  "cyberpunk",
+  "terminal",
+  "marketing"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.03,0.06,0.12)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.03,0.09,0.22)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.05,0.09,0.18)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.05,0.10,0.26)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.08,0.16,0.36)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 5
+ }
+}

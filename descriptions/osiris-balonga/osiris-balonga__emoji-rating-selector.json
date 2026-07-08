@@ -1,0 +1,85 @@
+{
+ "uid": "osiris-balonga/components/osiris-balonga/emoji-rating-selector",
+ "name": "emoji-rating-selector",
+ "slug": "emoji-rating-selector",
+ "author": "osiris-balonga",
+ "source_path": "components/osiris-balonga/osiris-balonga__emoji-rating-selector.tsx",
+ "url": "https://21st.dev/@osiris-balonga/@osiris-balonga/components/emoji-rating-selector",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an emoji-based rating widget where a large main emoji preview updates as the user hovers or selects smaller emoji options below. Hovering grayscale-to-colors an option with a layoutId-shared background pill that springs between options; selecting commits the value and shows a primary-tinted ring on the chosen option. A label under the preview also animates between option labels.",
+ "design_language": "Playful consumer-feedback widget using spring-physics layout animations and grayscale-to-saturated color swap to draw focus. Selection state uses bg-primary/20 with ring-primary/40, hover uses bg-muted; the main preview crossfades with scale 0.8 -> 1.",
+ "aesthetic": "Friendly survey and feedback rating",
+ "components_breakdown": [
+  "EmojiRatingSelector: forwardRef container with hovered/value display memo, three size presets (sm/md/lg), showLabel and disabled props",
+  "Main preview area: AnimatePresence crossfade of large emoji image plus animated label",
+  "Options row: list of buttons each rendering the shared layoutId='emoji-rating-bg' background pill and a transitioning emoji image"
+ ],
+ "key_features": [
+  "Hover preview: main emoji and label react to hovered option before commit",
+  "layoutId background pill springs between hovered/selected options",
+  "Grayscale + opacity dim on inactive options, color + scale on active",
+  "Three size presets scale main emoji, option button, gap and label font",
+  "Disabled state fades to 50% and disables pointer events",
+  "Default fallback emoji is the middle option when no value"
+ ],
+ "interactions": [
+  "Hover or focus an option to preview it in the main area",
+  "Mouse leave clears the hover preview",
+  "Click to commit selection (aria-pressed reflects state)",
+  "Active tap scales option 0.95"
+ ],
+ "when_to_use": [
+  "Post-purchase or post-session satisfaction surveys",
+  "App-store-style star ratings with emoji instead of stars",
+  "Feature feedback prompts where emotional nuance matters",
+  "Onboarding questions with playful tone"
+ ],
+ "when_not_to_use": [
+  "Strict numeric rating scales (1-10) where emoji lose precision",
+  "Compliance or accessibility audits that demand native radio semantics",
+  "Performance-constrained pages with many rating widgets animating simultaneously"
+ ],
+ "accessibility_notes": "Each option is a button with aria-label and aria-pressed, plus focus-visible ring. The widget is a div without radiogroup role, so screen-reader users do not get a grouped radio semantic; the main preview image is decorative and the label is duplicated on each option button.",
+ "customization_guide": "Pass options [{value, image, label}], value, onChange, defaultImage, defaultLabel, size, showLabel and disabled. Colors come from Tailwind tokens (primary, muted, foreground); sizeConfig drives dimensions and gaps. Swapping the grayscale/opacity transition for color filters is a one-class change per image.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 218,
+ "tags": [
+  "rating",
+  "emoji",
+  "feedback",
+  "survey",
+  "framer-motion",
+  "hover-animation",
+  "spring-physics",
+  "shadcn",
+  "interactive",
+  "consumer",
+  "playful"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

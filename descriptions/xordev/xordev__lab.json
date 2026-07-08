@@ -1,0 +1,92 @@
+{
+ "uid": "xordev/components/xordev/lab",
+ "name": "lab",
+ "slug": "lab",
+ "author": "xordev",
+ "source_path": "components/xordev/xordev__lab.tsx",
+ "url": "https://21st.dev/@xordev/components/lab",
+ "preview_url": null,
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 9,
+ "likes": 0,
+ "bookmarks": 67,
+ "created_at": "2025-09-03T18:40:37.462407",
+ "original_prompt": "Here is Lab component",
+ "what_it_does": "A WebGL2 fullscreen raymarched 'Lab' shader — 30 iterations cast a ray, scroll Z by `-t`, fold Y via `abs(mod(d - 2, 4) - 2)` (creating infinite mirrored layers), perturb by `0.03 * sin(c / 0.04) * abs(p.y - d)`, then step by `0.6 * dxz + 0.1 * dy` where dxz is `abs(length(cos(p.xz)) - 0.4)`. Color accumulates `(1.1 - sin(p)) / d`, tanh-compressed with `/400`.",
+ "design_language": "Black fullscreen canvas. Output is a layered lab-like structure with infinite mirrored Y folds, scrolling forward in Z. The `1.1 - sin(p)` palette creates subtle color shifts as the camera moves through layers.",
+ "aesthetic": "raymarched layered lab corridor with infinite Y-mirror",
+ "components_breakdown": [
+  "Component (default) — full-viewport canvas (100vw × 100vh, crosshair cursor)",
+  "Inline compile/link helpers (no safe wrappers)",
+  "SHADER_SRC — 30-iter raymarcher with Y-fold + Z-scroll + cos-grid SDF",
+  "VERT_SRC — fullscreen triangle"
+ ],
+ "key_features": [
+  "Y-fold via `abs(mod(d - 2, 4) - 2)` creates infinite mirrored layers",
+  "Z-scroll via `p.z -= t` for forward motion",
+  "Cos-grid SDF: `abs(length(cos(p.xz)) - 0.4)` for cell-based structure",
+  "30 iterations (lighter than siblings)",
+  "Tanh compression `/400`",
+  "Crosshair cursor"
+ ],
+ "interactions": [
+  "Auto-animates via iTime (forward Z-scroll)",
+  "Mouse tracked (unused)",
+  "Cursor: crosshair"
+ ],
+ "when_to_use": [
+  "Corridor/tunnel-themed backgrounds",
+  "Showcase of Y-fold + Z-scroll raymarching",
+  "Lighter alternative to the 80-iter+ siblings"
+ ],
+ "when_not_to_use": [
+  "Where the crosshair cursor implies interactivity (none here)",
+  "Production — contextmenu listener leak like nucleus"
+ ],
+ "accessibility_notes": "Decorative canvas. No aria-hidden. No reduced-motion respect. Crosshair cursor is misleading (no interactivity).",
+ "customization_guide": "Edit SHADER_SRC. The Y-fold period (4.0) controls layer spacing. The cos-grid frequency (0.4) controls cell size. The Z-scroll speed matches iTime directly.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 186,
+ "tags": [
+  "shader",
+  "webgl2",
+  "glsl",
+  "raymarching",
+  "lab",
+  "corridor",
+  "y-fold",
+  "shadertoy",
+  "fullscreen",
+  "background"
+ ],
+ "similar_components": [
+  "xordev/nucleus",
+  "xordev/cathedral",
+  "xordev/fireflies-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

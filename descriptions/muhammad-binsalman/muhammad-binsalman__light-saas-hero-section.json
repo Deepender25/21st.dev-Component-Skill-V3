@@ -1,0 +1,159 @@
+{
+ "uid": "muhammad-binsalman/components/muhammad-binsalman/light-saas-hero-section",
+ "name": "light-saas-hero-section",
+ "slug": "light-saas-hero-section",
+ "author": "muhammad-binsalman",
+ "source_path": "components/muhammad-binsalman/muhammad-binsalman__light-saas-hero-section.tsx",
+ "url": "https://21st.dev/@muhammad-binsalman/components/light-saas-hero-section",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders a light-themed SaaS hero with a WebGL plasma shader background (using the `ogl` library's Renderer/Program/Mesh/Triangle), driven by a GLSL fragment shader that renders an animated plasma effect with mouse interactivity. The hero overlays content on top of the plasma canvas with configurable color, speed, direction (forward/reverse/pingpong), scale, and opacity props.",
+ "design_language": "Light SaaS hero with a generative WebGL plasma background — the fragment shader computes a raymarched plasma with mouse-offset distortion, sanitized for NaN/Inf, and rendered via a fullscreen Triangle mesh. The hero overlay uses standard SaaS marketing conventions on top.",
+ "aesthetic": "Generative-plasma SaaS hero with WebGL shader background.",
+ "components_breakdown": [
+  "Plasma — WebGL component using ogl Renderer/Program/Mesh/Triangle with vertex+fragment shaders",
+  "vertex shader — #version 300 es, passes uv, sets gl_Position",
+  "fragment shader — #version 300 es, raymarched plasma with iTime, iResolution, uMouse, uCustomColor, uSpeed, uDirection, uScale, uOpacity uniforms",
+  "hexToRgb — color conversion helper",
+  "finite1/sanitize — NaN/Inf guards for shader output",
+  "Hero overlay — SaaS marketing content (headline, CTA, etc.)"
+ ],
+ "key_features": [
+  "WebGL plasma shader via ogl library (Renderer, Program, Mesh, Triangle)",
+  "GLSL #version 300 es fragment shader with 60-iteration raymarch loop",
+  "Mouse-interactive distortion (uMouse uniform with uMouseInteractive toggle)",
+  "Configurable color, speed, direction (forward/reverse/pingpong), scale, opacity",
+  "NaN/Inf sanitization for stable rendering",
+  "Hex-to-RGB color conversion helper",
+  "requestAnimationFrame render loop"
+ ],
+ "interactions": [
+  "Mouse move: distorts plasma center via uMouse uniform (when mouseInteractive=true)",
+  "Continuous plasma animation via iTime uniform"
+ ],
+ "when_to_use": [
+  "SaaS marketing heroes wanting a generative shader background",
+  "Light-themed product launches with WebGL motion",
+  "Demos of ogl + GLSL plasma techniques"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices (60-iteration raymarch is heavy)",
+  "Pages where WebGL isn't supported (no fallback)",
+  "Content-dense pages where the background would distract"
+ ],
+ "accessibility_notes": "The plasma canvas is decorative and should be aria-hidden; no prefers-reduced-motion guard on the shader animation. Hero content overlays should maintain proper contrast against the animated bg.",
+ "customization_guide": "Tune the Plasma props (color, speed, direction, scale, opacity, mouseInteractive). The fragment shader's #define constants (FLARE_HEIGHT, WISP settings, etc.) can be edited for different plasma aesthetics. The hero overlay content is standard SaaS marketing copy.",
+ "dependencies": {
+  "runtime": [
+   "ogl"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 418,
+ "tags": [
+  "hero",
+  "saas",
+  "webgl",
+  "glsl",
+  "shader",
+  "plasma",
+  "ogl",
+  "background-effect",
+  "marketing",
+  "light-mode"
+ ],
+ "similar_components": [
+  "muhammad-binsalman/ethereal-beams-hero",
+  "muhammad-binsalman/laser-focus-crypto-hero-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#4f46e5",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#6366f1",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#8b5cf6",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#a78bfa",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "bg-blue-200/40",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-indigo-100",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-indigo-200/40",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-indigo-600",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-indigo-700",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-purple-200/30",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "from-indigo-600",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "text-indigo-600",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses Tailwind color classes (bg-blue-200/40, bg-indigo-100, bg-indigo-200/40, bg-indigo-600, bg-indigo-700). Find/replace these strings in the source. Contains inline hex colors (#4f46e5, #6366f1, #8b5cf6, #a78bfa). Find/replace in source.",
+  "color_count_detected": 12
+ }
+}

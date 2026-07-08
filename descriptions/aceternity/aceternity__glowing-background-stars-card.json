@@ -1,0 +1,118 @@
+{
+ "uid": "aceternity/components/aceternity/glowing-background-stars-card",
+ "name": "GlowingStarsBackgroundCard",
+ "slug": "glowing-background-stars-card",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__glowing-stars.tsx",
+ "url": "https://21st.dev/@aceternity/components/glowing-background-stars-card",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/glowing-background-stars-card.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 144,
+ "likes": 7,
+ "bookmarks": 152,
+ "created_at": "2024-12-23T13:14:02.538003",
+ "original_prompt": "Card background stars that animate on hover and animate anyway",
+ "what_it_does": "A dark gradient card whose illustration is an 18-column × 6-row grid of 108 tiny dots that pulse and twinkle. On mount a setInterval picks 5 random stars every 3 seconds to glow white with a blue blur halo; on mouseEnter every star ignites in a staggered cascade using staticDelay. Companion Title and Description subcomponents slot text below the starfield.",
+ "design_language": "Dark-mode aurora card: a 110deg #333→#222 linear-gradient body with a #eaeaea hairline border, neutral-600 dark border. Stars use #666 idle, #fff glowing, with blue-500 blur halos for the constellation twinkle. The illustration grid sits in a 48px-tall band above the title/description slot.",
+ "aesthetic": "cosmic marketing card, ambient starfield",
+ "components_breakdown": [
+  "GlowingStarsBackgroundCard — outer card with mouse enter/leave state passed to Illustration",
+  "GlowingStarsTitle — h2 styled bold text-2xl text-[#eaeaea]",
+  "GlowingStarsDescription — p styled text-base text-white max-w-[16rem]",
+  "Illustration — 18×6 grid of Star+Glow pairs, picks 5 random stars every 3s",
+  "Star — motion.div that scales through [1, 1.2, 2.5, 2.2, 1.5] and shifts #666 → #fff when glowing",
+  "Glow — motion.div blue-500 blur-[1px] halo with shadow-blue-400"
+ ],
+ "key_features": [
+  "108-star grid in an 18-column CSS grid layout",
+  "Random twinkle selection every 3 seconds via setInterval",
+  "Hover triggers a per-star staticDelay stagger so the whole grid ignites in sequence",
+  "Framer Motion AnimatePresence for enter/exit glow halos",
+  "Compound component pattern with Title + Description slots"
+ ],
+ "interactions": [
+  "Mouse enter: every Star ignites with staticDelay (idx*0.01) stagger",
+  "Mouse leave: stars return to idle #666 with 2s easeInOut",
+  "Idle: 5 random stars glow every 3s even without hover"
+ ],
+ "when_to_use": [
+  "Cosmic or space-themed marketing cards",
+  "Pricing or feature highlights that benefit from ambient motion",
+  "Hero sections where the card itself is the centerpiece"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained pages — 108 motion.divs with infinite intervals is heavy",
+  "Content that must be read carefully (twinkling distracts)"
+ ],
+ "accessibility_notes": "The card uses native div/h2/p semantics; the starfield is decorative and could use aria-hidden. No keyboard interactions beyond what children provide.",
+ "customization_guide": "Adjust stars count (108) and columns (18) in the Illustration to scale the field. Swap blue-500 Glow color and #fff Star color for different constellations. The 3-second twinkle interval and 2-second Star transition are easy to tune for tempo.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 159,
+ "tags": [
+  "card",
+  "background-effect",
+  "stars",
+  "constellation",
+  "hover-animation",
+  "ambient",
+  "dark-mode",
+  "marketing",
+  "framer-motion",
+  "compound-component"
+ ],
+ "similar_components": [
+  "aceternity/glowing-stars",
+  "aceternity/radar-effect",
+  "aceternity/cover"
+ ],
+ "variants": [
+  {
+   "uid": "aceternity/aceternity__glowing-stars",
+   "author": "aceternity",
+   "name": "GlowingStarsBackgroundCard",
+   "slug": "glowing-stars",
+   "url": "https://21st.dev/@aceternity/components/glowing-stars",
+   "downloads": 85,
+   "likes": 5,
+   "bookmarks": 48
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#eaeaea",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "bg-blue-500",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes",
+   "inline-hex"
+  ],
+  "customization_notes": "Uses Tailwind color classes (bg-blue-500, border-neutral-600). Find/replace these strings in the source. Contains inline hex colors (#eaeaea). Find/replace in source.",
+  "color_count_detected": 2
+ }
+}

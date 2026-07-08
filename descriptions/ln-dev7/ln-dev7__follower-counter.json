@@ -1,0 +1,98 @@
+{
+ "uid": "ln-dev7/components/ln-dev7/follower-counter",
+ "name": "follower-counter",
+ "slug": "follower-counter",
+ "author": "ln-dev7",
+ "source_path": "components/ln-dev7/ln-dev7__follower-counter.tsx",
+ "url": "https://21st.dev/@ln-dev7/components/follower-counter",
+ "preview_url": "https://cdn.21st.dev/ln-dev7/follower-counter/default/preview.png",
+ "video_url": "",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 5,
+ "likes": 0,
+ "bookmarks": 19,
+ "created_at": "2025-06-08T22:41:25.025708",
+ "original_prompt": "Here is follower counter card",
+ "what_it_does": "A follower-milestone card that counts up to a targetCount using a per-digit slot-machine animation (each digit springs and slides through 0-9). Includes a header text, the counter, a footer text, and a 2-column grid of clickable photos that open in a modal lightbox with shared layoutId morph, backdrop blur, and a close button. Fires react-confetti when the count reaches the target.",
+ "design_language": "Celebratory milestone card — large 50px tabular-nums slot-machine counter on a white bg with a '+' prefix, flanked by header (left-aligned) and footer (right-aligned) text. The 2-column photo grid uses shared layoutId for a smooth morph into the modal lightbox. Backdrop blur (bg-black/50 backdrop-blur-md) and a zinc-900 circular close button. Framer Motion drives the count-up, photo entrance, and modal transitions.",
+ "aesthetic": "Celebratory follower-milestone card with slot-machine counter and photo lightbox",
+ "components_breakdown": [
+  "FollowerMilestone: forwardRef default-exported component managing count, showConfetti, and activePhoto state",
+  "Counter: internal component rendering the 4-digit slot-machine counter",
+  "Digit: internal component rendering a single digit column with 10 stacked Number components",
+  "Number: internal component using useTransform to slide to the correct digit offset",
+  "PhotoType: exported TypeScript type for photo shape (title, src)"
+ ],
+ "key_features": [
+  "Slot-machine count-up via per-digit useSpring + useTransform (4 digits: thousands/hundreds/tens/ones)",
+  "'+' prefix before the counter",
+  "Count triggers on 300ms delay after mount",
+  "react-confetti fires when count reaches targetCount",
+  "Header (left-aligned) and footer (right-aligned) text fade in from x:±20",
+  "2-column photo grid with staggered entrance (rotate 5 → 0)",
+  "Click a photo: opens modal lightbox with shared layoutId morph + backdrop blur",
+  "useOnClickOutside and Escape key close the modal",
+  "Close button with active:scale-90 tap feedback"
+ ],
+ "interactions": [
+  "Mount: count springs up from 0 to targetCount, header/footer slide in, photos stagger in",
+  "Count reaches target: confetti fires",
+  "Click a photo: morphs into modal lightbox with backdrop blur",
+  "Click outside / press Escape / click X: closes the lightbox"
+ ],
+ "when_to_use": [
+  "Follower or subscriber milestone celebrations",
+  "Marketing 'thank you' cards with photo galleries",
+  "Anywhere a celebratory count-up + photo lightbox fits",
+  "Achievement or growth-metric reveal cards"
+ ],
+ "when_not_to_use": [
+  "Quiet dashboards (confetti and slot-machine animation are loud)",
+  "Apps avoiding Framer Motion or react-confetti",
+  "Cases needing more than 4-digit counts (counter is fixed at 4 digits)"
+ ],
+ "accessibility_notes": "Modal close supports Escape and click-outside. Close button is a real button. Photos have alt text. No aria-live for the count-up. Modal lacks role='dialog' and aria-modal. No focus trap in the modal — focus isn't moved to the modal on open.",
+ "customization_guide": "targetCount, photos (PhotoType[]), headerText, footerText, and HTMLAttributes are props. The counter is fixed at 4 digits (place values 1000/100/100/10/1) — extend Digit rendering for more. Font size (50px), padding (15), and the 300ms count delay are constants at the top.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "react-confetti",
+   "usehooks-ts"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 224,
+ "tags": [
+  "counter",
+  "follower",
+  "milestone",
+  "slot-machine",
+  "count-up",
+  "framer-motion",
+  "tailwind",
+  "lucide-react",
+  "confetti",
+  "lightbox",
+  "celebration",
+  "marketing"
+ ],
+ "similar_components": [
+  "ln-dev7/visualize-booking",
+  "lavikatiyar/card-4",
+  "lavikatiyar/card-2"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,89 @@
+{
+ "uid": "tonyzebastian/components/tonyzebastian/image-tiles",
+ "name": "image-tiles",
+ "slug": "image-tiles",
+ "author": "tonyzebastian",
+ "source_path": "components/tonyzebastian/tonyzebastian__image-tiles.tsx",
+ "url": "https://21st.dev/@tonyzebastian/components/image-tiles",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-09T23:00:00",
+ "original_prompt": null,
+ "what_it_does": "Renders a stack of three absolutely-positioned image tiles (left, middle, right) that animate in from center on mount with a staggered spring transition — left tile slides left and rotates -8°, middle tile rotates 6°, right tile slides right and rotates -6°. Each tile has its own hover variant (slight position/rotation shift with stiffer spring). The tiles use z-index layering (left on top, right on bottom) for a stacked photo-card collage feel.",
+ "design_language": "Photo-card stack reveal — three 192px square tiles with rounded-xl corners, white background, p-2 padding, and shadow-lg. On mount they fan out from a center origin with spring physics (stiffness 120, damping 12). Hover applies a stiffer spring (200/15) for a subtle lift/rotation response. Each tile uses `origin-bottom-left` or `origin-bottom-right` for natural rotation pivot.",
+ "aesthetic": "photo card stack, spring reveal, collage",
+ "components_breakdown": [
+  "ImageReveal — main component accepting leftImage, middleImage, rightImage src props",
+  "containerVariants — staggers children reveal with 0.2s delay and 0.2s stagger",
+  "leftImageVariants — animate rotates -8° and slides x:-150; hover rotates 1° and slides further",
+  "middleImageVariants — animate rotates 6°; hover rotates 0° and lifts y:-10",
+  "rightImageVariants — animate rotates -6° and slides x:200; hover rotates 3° and lifts y:10"
+ ],
+ "key_features": [
+  "Three-image staggered spring reveal on mount",
+  "Per-image hover variants with stiffer spring (200/15)",
+  "Z-index layering (left:30, middle:20, right:10) for stack depth",
+  "Rounded-xl tiles with white padding and shadow-lg",
+  "Configurable via leftImage, middleImage, rightImage props",
+  "Spring physics (stiffness 120, damping 12 for mount; 200/15 for hover)"
+ ],
+ "interactions": [
+  "Mount: tiles fan out from center with staggered spring",
+  "Hover tile: subtle rotation and position shift with stiffer spring"
+ ],
+ "when_to_use": [
+  "Hero image collages on landing pages",
+  "Portfolio project previews with multiple screenshots",
+  "Product showcase sections wanting a dynamic photo-card feel",
+  "Marketing pages with stacked image reveals"
+ ],
+ "when_not_to_use": [
+  "Single-image showcases (component requires exactly 3)",
+  "Pages without framer-motion installed",
+  "Reduced-motion contexts without manual guards",
+  "Responsive layouts where fixed 192px tiles + x:200 offset breaks mobile"
+ ],
+ "accessibility_notes": "Images use `alt=\"Left/Middle/Right image\"` text — replace with descriptive alt for real content. The animation is decorative. No keyboard interaction is provided (hover-only).",
+ "customization_guide": "Pass `leftImage`, `middleImage`, `rightImage` src URLs. Tune the variant objects to change rotation, translation, and spring physics. The 192px tile size and 256px container are hardcoded — adjust the className for different sizes.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 151,
+ "tags": [
+  "image-stack",
+  "collage",
+  "spring",
+  "framer-motion",
+  "hover-animation",
+  "reveal",
+  "marketing",
+  "tailwind",
+  "photo-cards",
+  "interactive",
+  "showcase",
+  "staggered"
+ ],
+ "similar_components": [
+  "tonyzebastian/image-stack"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

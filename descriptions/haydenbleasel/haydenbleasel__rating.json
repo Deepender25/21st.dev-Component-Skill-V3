@@ -1,0 +1,89 @@
+{
+ "uid": "haydenbleasel/components/haydenbleasel/rating",
+ "name": "RatingButton",
+ "slug": "RatingButton",
+ "author": "haydenbleasel",
+ "source_path": "components/haydenbleasel/haydenbleasel__rating.tsx",
+ "url": "https://21st.dev/@haydenbleasel/components/RatingButton",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A star-rating component with full keyboard support: arrow keys increment/decrement (Shift/Cmd jumps to first/last), hover preview, focus tracking, and roving tabindex so only the active star is tabbable. RatingButton clones a lucide icon (default StarIcon) and toggles fill-current when active. Controlled or uncontrolled via useControllableState from Radix.",
+ "design_language": "Shadcn-minimal rating — inline-flex gap-0.5 container with role=radiogroup aria-label='Rating', small 0.5 padding around each star button, focus-visible ring-2 with offset, fill-current active state, transition-colors duration-200.",
+ "aesthetic": "SaaS / e-commerce star rating",
+ "components_breakdown": [
+  "Rating: Container with role=radiogroup, aria-label='Rating', manages value/hoverValue/focusedStar state and keyboard handler",
+  "RatingButton: Individual star button with optional icon prop (default StarIcon), clones icon with isActive fill-current",
+  "useRating: Hook to access RatingContext (value, hover, focus, handlers)",
+  "RatingContext: Internal context with value, readOnly, hoverValue, focusedStar, and handlers"
+ ],
+ "key_features": [
+  "Full keyboard support: ArrowLeft/Right to change, Shift/Cmd+Arrow jumps to first/last",
+  "Roving tabindex — only the active star is tabbable (tabIndex 0 for value-1, else -1)",
+  "Hover preview (hoverValue) takes precedence over focusedStar over value",
+  "Focus moves to the focused star button via useEffect",
+  "role=radiogroup with aria-label='Rating' on container",
+  "Icon prop customizable (any lucide icon, default StarIcon)",
+  "Controlled or uncontrolled via useControllableState",
+  "readOnly mode disables interaction and cursor"
+ ],
+ "interactions": [
+  "Click a star sets value",
+  "Hover a star previews (hoverValue)",
+  "Mouse leave clears hover",
+  "ArrowLeft/Right changes value by 1",
+  "Shift or Cmd + Arrow jumps to first/last star",
+  "Focus on a star updates focusedStar",
+  "Tab moves between rating and other focusables (roving tabindex)"
+ ],
+ "when_to_use": [
+  "Product/article rating UIs in e-commerce or content apps",
+  "Feedback forms needing accessible star ratings",
+  "Anywhere keyboard-accessible rating is required"
+ ],
+ "when_not_to_use": [
+  "Apps without @radix-ui/react-use-controllable-state",
+  "Apps needing half-star precision — this is integer-only"
+ ],
+ "accessibility_notes": "Excellent ARIA support: role=radiogroup with aria-label='Rating', roving tabindex, keyboard arrow navigation, focus management. Star icons are aria-hidden. readOnly mode disables buttons. Consider adding aria-valuenow/min/max on the radiogroup for fuller semantics.",
+ "customization_guide": "Compose <Rating value={...} onChange={(e, v) => ...}><RatingButton/><RatingButton/>...</Rating>. Pass icon prop to RatingButton for custom icons (any lucide icon). Set readOnly=true for display-only mode. Default value via defaultValue. Number of RatingButton children determines the max.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-use-controllable-state",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 223,
+ "tags": [
+  "rating",
+  "stars",
+  "form",
+  "shadcn",
+  "radix",
+  "keyboard",
+  "accessibility",
+  "controlled-component",
+  "roving-tabindex",
+  "saas"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

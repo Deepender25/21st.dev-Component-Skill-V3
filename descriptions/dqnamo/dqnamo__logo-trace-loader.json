@@ -1,0 +1,85 @@
+{
+ "uid": "dqnamo/components/dqnamo/logo-trace-loader",
+ "name": "logo-trace-loader",
+ "slug": "logo-trace-loader",
+ "author": "dqnamo",
+ "source_path": "components/dqnamo/dqnamo__logo-trace-loader.tsx",
+ "url": "https://21st.dev/@dqnamo/components/logo-trace-loader",
+ "preview_url": "https://cdn.21st.dev/larsen66/logo-trace-loader/default/preview.1783007406088.png",
+ "video_url": "https://cdn.21st.dev/larsen66/logo-trace-loader/default/video.1783007406088.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 8,
+ "created_at": "2026-07-02T15:23:08.189229",
+ "original_prompt": "A compact reveal pattern: a self-contained SVG loader traces your logo's outline while work is in progress, then resolves into the filled logo mark when loading completes. A short dashed segment loops around a single continuous contour; when isComplete (or loading turns false) it closes the outline and fades in the filled compound shapes, calling onDone exactly once. Configurable size, stroke width, loop and fill-fade durations; colors follow currentColor; respects reduced motion with timeout fallbacks and a stable footprint.",
+ "what_it_does": "Renders a compact SVG loader that traces a logo outline with a short dashed segment looping around the contour while work is in progress. When isComplete becomes true (or loading becomes false), it transitions through a closing-outline phase that completes the loop, then fades in the filled compound logo shapes, calling onDone exactly once. A faint base outline is always present so the logo footprint is stable from the first frame.",
+ "design_language": "Single-color line-art loader that resolves into a filled mark — uses currentColor so it adapts to any text color. The trace uses pathLength=1 normalization so stroke-dasharray values (0.16/0.84 for loop, 1 for close) are unitless. Three keyframes (loop, close, fill) drive the lifecycle. The default path is a three-triangle abstract logo (like a stylized 'A' or play mark).",
+ "aesthetic": "branded loading reveal, line-trace loader, SVG path animation",
+ "components_breakdown": [
+  "LogoTraceLoader (named + default export): SVG with faint base outline, animated trace, and filled paths",
+  "usePrefersReducedMotion hook: state-tracked matchMedia listener for reduced-motion",
+  "LoaderPhase type: 'loop' | 'closingOutline' | 'fadingFill' | 'done' state machine",
+  "Inline <style> block: keyframes for loop (stroke-dashoffset -1), close (offset 0), fill (opacity 0→1)"
+ ],
+ "key_features": [
+  "Three-phase reveal: looping dashed trace → closing outline → fading fill → done",
+  "Stable footprint from first frame (faint base outline always present at 0.18 opacity)",
+  "pathLength=1 normalization for unitless stroke-dasharray values",
+  "Calls onDone exactly once per resolution (guarded by doneCalled ref)",
+  "Timeout-based fallbacks so completion doesn't depend solely on animation events",
+  "Configurable size, strokeWidth, loopDurationSeconds, fillFadeSeconds, ariaLabel, className",
+  "Respects prefers-reduced-motion: jumps straight to 'done' phase and fires onDone",
+  "currentColor-driven so it inherits theme color"
+ ],
+ "interactions": [
+  "Loading=true: loops the dashed trace around the contour",
+  "isComplete=true OR loading=false: closes the outline (480ms) then fades in the fill (fillFadeSeconds)",
+  "prefers-reduced-motion: skips animations, immediately resolves to done state",
+  "onDone callback: fired exactly once when resolution completes"
+ ],
+ "when_to_use": [
+  "Branded loading states where you want to resolve into your actual logo",
+  "App boot sequences or route transitions with a logo reveal",
+  "Anywhere a line-trace loader feels more crafted than a spinner",
+  "Splash screens that should 'complete' into the brand mark"
+ ],
+ "when_not_to_use": [
+  "Indeterminate loading with no completion signal — the trace loop is fine, but the close/fill phases won't fire without a resolution trigger",
+  "Logos with many disjoint paths — the trace path is one continuous contour; complex logos would need restructuring",
+  "Tiny surfaces where the strokeWidth and size can't show detail"
+ ],
+ "accessibility_notes": "The SVG has role=status and aria-label (default 'Loading'), so screen readers will announce it as a status region. Reduced-motion users get an immediate static fill. The done state leaves the filled mark visible, which doubles as the resolved brand mark.",
+ "customization_guide": "Replace TRACE_PATH with your own single continuous contour and FILL_PATHS with your filled shapes — keep viewBox in sync. size, strokeWidth, loopDurationSeconds, and fillFadeSeconds are all props. Set loading=false or isComplete=true to trigger the resolution animation; onDone fires when complete. The default logo is an abstract three-triangle mark; swap paths to brand it.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 189,
+ "tags": [
+  "loader",
+  "svg",
+  "path-animation",
+  "stroke-dashoffset",
+  "brand-reveal",
+  "reduced-motion",
+  "currentcolor",
+  "line-art",
+  "phase-machine",
+  "micro-interaction"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

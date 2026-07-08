@@ -1,0 +1,95 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/interactive-pricing-component",
+ "name": "interactive-pricing-component",
+ "slug": "interactive-pricing-component",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__interactive-pricing-component.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/interactive-pricing-component",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/interactive-pricing-component/default/preview.1755223570436.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 311,
+ "likes": 0,
+ "bookmarks": 174,
+ "created_at": "2025-08-14T13:26:10.467970",
+ "original_prompt": null,
+ "what_it_does": "A typed, accessible pricing section with monthly/annual billing toggle, optional pricing-vs-comparison tab switch, and three pricing cards (or a full feature comparison table). Each card shows name, description, price (which swaps based on billing cycle), feature list with check/X icons, and a configurable Button. The 'Most Popular' card gets a scale-110 highlight and a 'Most Popular' badge.",
+ "design_language": "Professional monochrome SaaS pricing — shadcn Card/Badge/Button/Switch, hairline borders, primary-tinted popular card with scale-110 highlight, muted-foreground descriptions, and Check/X icons on features. Theme-aware via CSS variables.",
+ "aesthetic": "Accessible shadcn pricing section with billing toggle and optional comparison table.",
+ "components_breakdown": [
+  "PricingPlan / Feature — typed interfaces (id, name, description, monthlyPrice, annualPrice, features[], popular?, buttonText?, buttonVariant?)",
+  "PricingComponentProps — typed props (plans, onPlanSelect?, defaultBillingCycle?, currency?, annualDiscount?, className?, showComparison?)",
+  "PricingComponent — the component, owns billingCycle and activeTab state",
+  "Header — title + subtitle + Monthly/Switch/Annual toggle + optional 'Save up to N%' Badge",
+  "Tab nav — optional Pricing / Compare Features pill toggle (when showComparison is true)",
+  "PricingCards — responsive 1/2/3-col grid of Cards with popular highlight and feature list",
+  "ComparisonTable — semantic <table> with all features × all plans and Check/X icons",
+  "Footer — '14-day free trial' caption"
+ ],
+ "key_features": [
+  "Monthly/Annual billing toggle via shadcn Switch with aria-label",
+  "Optional pricing-vs-comparison tab switch (showComparison prop)",
+  "Per-plan popular flag with scale-110 highlight + 'Most Popular' Badge",
+  "Per-feature Check (included) / X (not included) icons with aria-label",
+  "Annual savings % computed per-plan from monthlyPrice × 12 vs annualPrice × 12",
+  "Configurable currency prefix and annualDiscount display",
+  "onPlanSelect callback receives (planId, billingCycle)",
+  "Comparison table uses semantic <table>/<thead>/<tbody> with aria-labels on icons",
+  "Responsive 1/2/3-col card grid"
+ ],
+ "interactions": [
+  "Toggling the Switch flips monthly/annual pricing across all cards",
+  "Clicking Pricing / Compare Features tabs swaps the view",
+  "Hovering a card adds shadow-lg",
+  "Clicking a plan's button calls onPlanSelect with planId + current billingCycle"
+ ],
+ "when_to_use": [
+  "SaaS pricing pages that need monthly/annual toggle and optional comparison table",
+  "Pages using shadcn Card/Badge/Button/Switch primitives",
+  "Sections where accessibility (aria-label, semantic table) matters",
+  "Apps that need a typed, reusable pricing component"
+ ],
+ "when_not_to_use": [
+  "Projects without shadcn/ui installed",
+  "Pricing pages that need custom card layouts (the grid is fixed at 1/2/3-col)",
+  "Sections that need per-feature descriptions (only name + included boolean are supported)"
+ ],
+ "accessibility_notes": "This is an explicitly accessible component — the Switch has aria-label='Toggle billing cycle', the comparison table uses semantic <table> markup, Check/X icons have aria-labels ('Included' / 'Not included'), and the popular card is visually distinguished. The tab nav buttons lack role=tab but are real buttons.",
+ "customization_guide": "Pass a plans array of PricingPlan objects; onPlanSelect, defaultBillingCycle, currency, annualDiscount, showComparison, and className are all optional. The example's customPlans shows the shape with two plans (Basic + Pro). The popular scale (1.10) and Badge are inline classes.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 386,
+ "tags": [
+  "pricing",
+  "shadcn",
+  "billing-toggle",
+  "comparison-table",
+  "accessible",
+  "aria",
+  "typed",
+  "saas",
+  "marketing"
+ ],
+ "similar_components": [
+  "uniquesonu/squishy-card-component",
+  "uniquesonu/feature-grid-enterprise-grade",
+  "uniquesonu/cuisine-selector-chips"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

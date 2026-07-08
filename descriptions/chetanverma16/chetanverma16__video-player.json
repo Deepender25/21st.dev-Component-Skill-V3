@@ -1,0 +1,93 @@
+{
+ "uid": "chetanverma16/components/chetanverma16/video-player",
+ "name": "video-player",
+ "slug": "video-player",
+ "author": "chetanverma16",
+ "source_path": "components/chetanverma16/chetanverma16__video-player.tsx",
+ "url": "https://21st.dev/@chetanverma16/components/video-player",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A custom HTML5 video player with a floating glassmorphic control bar that appears on hover. It includes play/pause, a spring-animated progress scrubber with formatted time readouts, mute toggle with three volume icons (muted / low / high), a volume slider, and four playback speed buttons (0.5x / 1x / 1.5x / 2x).",
+ "design_language": "Glassmorphic media player — translucent #11111198 panels with backdrop-blur-md, rounded-2xl corners, and soft 20px shadows. White text and icons on dark glass keep contrast strong, and the control bar animates in with a blur-to-clear spring for a premium feel.",
+ "aesthetic": "Premium glassmorphic video player with spring controls",
+ "components_breakdown": [
+  "VideoPlayer (default export): top-level component managing playing/volume/progress/muted/speed state and the underlying <video> element",
+  "CustomSlider (internal): spring-animated progress/volume bar with click-to-seek",
+  "formatTime (internal): converts seconds to m:ss display",
+  "Control bar (AnimatePresence): bottom-floating glass panel with play, mute, volume slider, time labels, and speed buttons"
+ ],
+ "key_features": [
+  "Hover-revealed control bar with blur-in spring animation",
+  "Spring-animated progress and volume sliders (stiffness 300, damping 30)",
+  "Click-to-seek on the progress bar with clamping",
+  "Three volume icon states (VolumeX / Volume1 / Volume2) based on level",
+  "Four playback speeds (0.5x, 1x, 1.5x, 2x) with active highlight",
+  "Formatted time readouts (m:ss) for current and duration",
+  "Glassmorphic translucent panels with backdrop-blur"
+ ],
+ "interactions": [
+  "Click video: toggles play/pause",
+  "Click play/pause button: toggles playback",
+  "Click mute button: toggles mute (and remembers volume)",
+  "Drag/click progress slider: seeks video",
+  "Drag/click volume slider: adjusts volume",
+  "Click speed button: changes playback rate",
+  "Hover player: shows controls; mouse leave: hides controls",
+  "Hover/tap buttons: scale 1.1 / 0.9 micro-interactions"
+ ],
+ "when_to_use": [
+  "Marketing sites with hero or testimonial videos",
+  "Course platforms needing a branded player",
+  "Product pages with demo videos that should match the design system"
+ ],
+ "when_not_to_use": [
+  "DRM-protected content (no support for protected streams)",
+  "Apps requiring captions, fullscreen, or PiP (not implemented)",
+  "Mobile-first contexts without testing touch on the sliders"
+ ],
+ "accessibility_notes": "Controls use shadcn Button primitives with proper roles, but the sliders are custom motion.divs without role='slider' or keyboard support. Screen readers won't announce progress or volume changes, and keyboard users can't seek without a real slider implementation.",
+ "customization_guide": "Pass a src string. The control bar styling (#11111198, backdrop-blur-md, rounded-2xl) is hard-coded — edit the className strings to retheme. The four playback speeds are an inline array; add or remove entries to change options. To add fullscreen or captions, extend the controls row with new Button components.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 236,
+ "tags": [
+  "video-player",
+  "media",
+  "glassmorphism",
+  "framer-motion",
+  "spring",
+  "controls",
+  "shadcn",
+  "backdrop-blur",
+  "interactive",
+  "tailwind"
+ ],
+ "similar_components": [
+  "shadcn/video",
+  "vidstack/react"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

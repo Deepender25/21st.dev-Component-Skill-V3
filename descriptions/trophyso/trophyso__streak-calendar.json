@@ -1,0 +1,95 @@
+{
+ "uid": "trophyso/components/trophyso/streak-calendar",
+ "name": "streak-calendar",
+ "slug": "streak-calendar",
+ "author": "trophyso",
+ "source_path": "components/trophyso/trophyso__streak-calendar.tsx",
+ "url": "https://21st.dev/@trophyso/components/streak-calendar",
+ "preview_url": "https://cdn.21st.dev/larsen66/streak-calendar/default/preview.1779991512290.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 7,
+ "likes": 0,
+ "bookmarks": 78,
+ "created_at": "2026-05-28T18:05:15.693199",
+ "original_prompt": "",
+ "what_it_does": "Renders a streak activity calendar in one of three views: a 7-day week strip of circular day cells with check/snowflake icons, a full month grid with weekday headers and click-disabled future days, or a GitHub-style year heatmap of 365 small cells with month labels and Radix tooltips. Each cell encodes active, freeze-used, today, and future states with distinct styling, and clicking a non-future day fires onDayClick with the date and active flag.",
+ "design_language": "Three-mode calendar built on semantic role=grid/rowgroup/gridcell markup with primary-color active cells, info-color freeze cells using CSS variables, and muted inactive cells. Week view uses large circular buttons with bordered rings; month view uses square aspect cells with weekday headers; year view mirrors GitHub's contribution-graph aesthetic with small rounded squares in a 7-row grid.",
+ "aesthetic": "Duolingo streak week, full-month habit tracker, GitHub-style contribution heatmap — versatile gamification calendar.",
+ "components_breakdown": [
+  "StreakCalendar (forwardRef) — multi-view calendar root",
+  "TooltipContent — Radix-based tooltip wrapper used in year view",
+  "Week view — 7 circular day buttons with check/snowflake icons",
+  "Month view — 7-column grid with weekday headers and leading empty cells",
+  "Year view — 365-cell contribution heatmap with month labels and tooltips",
+  "Helper functions — date formatting, period matching, freeze detection, git-cell layout"
+ ],
+ "key_features": [
+  "Three view modes: week, month, year",
+  "Configurable start of week (Sunday or Monday)",
+  "Freeze indicator (Snowflake icon) with info-color styling via CSS variables",
+  "Today highlighting with primary-foreground inset ring",
+  "Future days disabled with reduced opacity",
+  "GitHub-style year heatmap with month labels and Radix tooltips",
+  "onDayClick callback with date and wasActive payload",
+  "CSS-variable-based freeze colors for theme flexibility"
+ ],
+ "interactions": [
+  "Click non-future day cell → onDayClick callback",
+  "Hover year-view cell → Radix tooltip shows full date label",
+  "Future days are disabled and non-clickable",
+  "Today cell shows aria-current=date"
+ ],
+ "when_to_use": [
+  "Habit-tracking dashboards needing week, month, or year activity views",
+  "Fitness/learning apps showing streak history with freeze-day support",
+  "Anywhere a GitHub-style contribution heatmap fits",
+  "Onboarding flows that need to explain daily activity with a calendar"
+ ],
+ "when_not_to_use": [
+  "Date-picker use cases (no selection state, just display/click-report)",
+  "Scheduling apps with time slots — this is day-level only",
+  "Environments where freeze semantics don't apply (set showFreezes=false or ignore)"
+ ],
+ "accessibility_notes": "Comprehensive ARIA: role=grid with aria-label per view, role=columnheader for weekdays, role=gridcell with descriptive aria-labels including date and status (active/freeze/future/no activity), aria-current=date for today. Keyboard focus rings are visible. Tooltips in year view provide text alternatives.",
+ "customization_guide": "Tweak freeze colors via --freeze-color and --freeze-foreground-color CSS variables. View, startOfWeek, showFreezes, and referenceDate are runtime props. To change cell shapes or sizing you'd edit the per-view JSX. The StreakPeriod type expects periodStart/periodEnd as 'YYYY-MM-DD' strings and optional usedFreeze flag.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-tooltip",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 499,
+ "tags": [
+  "calendar",
+  "streak",
+  "gamification",
+  "heatmap",
+  "contribution-graph",
+  "radix-tooltip",
+  "habit-tracker",
+  "dashboard",
+  "trophyso",
+  "week-view",
+  "month-view",
+  "year-view"
+ ],
+ "similar_components": [
+  "trophyso/streak-card",
+  "trophyso/streak-badge"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

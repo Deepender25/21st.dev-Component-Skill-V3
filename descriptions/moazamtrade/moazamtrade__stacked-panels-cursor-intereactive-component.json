@@ -1,0 +1,86 @@
+{
+ "uid": "moazamtrade/components/moazamtrade/stacked-panels-cursor-intereactive-component",
+ "name": "stacked-panels-cursor-intereactive-component",
+ "slug": "stacked-panels-cursor-intereactive-component",
+ "author": "moazamtrade",
+ "source_path": "components/moazamtrade/moazamtrade__stacked-panels-cursor-intereactive-component.tsx",
+ "url": "https://21st.dev/@moazamtrade/components/stacked-panels-cursor-intereactive-component",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders 22 stacked image panels receding into 3D space (Z_SPREAD=42 between each) at a default scene rotation of rotY=-42, rotX=18. Moving the cursor across the container subtly tilts the whole scene and emits a Gaussian-weighted wave (sigma=2.8) of vertical displacement and scaleY compression across nearby panels, creating a 'touch ripple' through the stack.",
+ "design_language": "Cinematic stacked-cards-in-perspective aesthetic with 22 image panels at incrementing widths/heights and opacities (0.25 to 1.0), each overlaid with one of 22 unique colorful gradient overlays (purple/pink/cyan/blue/etc.) at mix-blend-multiply plus a dark vignette and white border glow. Cursor interaction ripples through the stack like a wave.",
+ "aesthetic": "Editorial 3D card-stack hero with cursor-driven wave",
+ "components_breakdown": [
+  "StackedPanels (default export) — container with perspective, manages rotY/rotX scene springs and per-panel wave/scale springs",
+  "Panel — single card with bg image, gradient overlay (mix-blend-multiply), vignette and white border glow, positioned via translateZ",
+  "handleMouseMove — computes cursor position, updates rotX/rotY and Gaussian-weighted wave/scaleY springs",
+  "handleMouseLeave — resets all springs to defaults"
+ ],
+ "key_features": [
+  "22 stacked panels with incremental width (200-280), height (280-400) and opacity (0.25-1.0)",
+  "Perspective 900px scene with preserve-3d transform style",
+  "Per-panel motion springs (stiffness 160, damping 22) for wave Y and scaleY",
+  "Gaussian-weighted cursor ripple (sigma=2.8) for natural wave decay",
+  "Scene-level spring tilt (rotX/rotY) responding to cursor",
+  "22 hardcoded Unsplash images and 22 unique gradient overlays",
+  "Per-panel border glow that strengthens with stack depth"
+ ],
+ "interactions": [
+  "Move cursor -> scene tilts (rotY -42±7, rotX 18±5) and nearby panels get pushed down (-70px) and squashed (0.35 scaleY) with Gaussian falloff",
+  "Mouse leave -> all springs reset to defaults"
+ ],
+ "when_to_use": [
+  "Hero sections that need a tactile, cinematic card-stack feel",
+  "Portfolio or showcase pieces where depth and motion are the hook",
+  "Editorial landing pages with photography",
+  "Anywhere a cursor-driven wave adds delight without distraction"
+ ],
+ "when_not_to_use": [
+  "Mobile-first pages (no touch equivalent for the cursor wave)",
+  "Reduced-motion contexts (springs animate continuously with cursor)",
+  "Pages where the panel count or image URLs need to be dynamic (hardcoded)"
+ ],
+ "accessibility_notes": "Panels are pointer-events-none and decorative; the entire scene is mouse-driven with no keyboard equivalent. Not usable by keyboard or touch-only users.",
+ "customization_guide": "Tune PANEL_COUNT, Z_SPREAD, SIGMA and the two spring configs (WAVE_SPRING, SCENE_SPRING) at the top of the file. Swap PANEL_IMAGES and GRADIENT_OVERLAYS arrays to change the visual palette. The default scene rotation (rotY=-42, rotX=18) sets the initial perspective.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 222,
+ "tags": [
+  "card-stack",
+  "3d",
+  "perspective",
+  "cursor-animation",
+  "spring-animation",
+  "motion",
+  "framer-motion",
+  "hero",
+  "editorial",
+  "gallery",
+  "wave-effect",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

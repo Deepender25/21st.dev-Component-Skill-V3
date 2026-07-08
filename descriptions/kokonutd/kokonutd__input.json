@@ -1,0 +1,87 @@
+{
+ "uid": "kokonutd/components/kokonutd/input",
+ "name": "Input",
+ "slug": "input",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__input.tsx",
+ "url": "https://21st.dev/@kokonutd/components/input",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/input.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 39,
+ "likes": 0,
+ "bookmarks": 4,
+ "created_at": "2025-01-08T15:13:36.869291",
+ "original_prompt": "A versatile input component with support for various states, clear functionality, and validation indicators. Built with shadcn/ui principles and modern design patterns.",
+ "what_it_does": "Renders a shadcn-style input with optional label, clear (X) button when there's a value, status indicator (X for error, Check for success) outside the right edge, and an error/success message below. Manages value internally + fires onChange/onFocus/onBlur. Clearing dispatches a synthetic 'change' event so parent onChange handlers fire. Border + ring color adapt to error/success/focused states using shadcn theme tokens (destructive, success, primary).",
+ "design_language": "Clean shadcn input — white/zinc-900 surface, hairline zinc-200/zinc-800 borders, rounded-lg, focus ring (primary/20 by default; destructive/20 or success/20 when error/success), X clear button on the right, X/Check status indicator at -right-6 (outside the input), error/success message below in destructive/success color.",
+ "aesthetic": "Clean shadcn input with clear button, status indicator, and validation message.",
+ "components_breakdown": [
+  "Input (named, forwardRef) — shadcn-style input with label/error/success/onClear props, manages value + isFocused state, renders clear button + status indicator + message",
+  "useImperativeHandle — forwards the internal inputRef to the parent ref",
+  "InputProps (exported interface) — extends React.InputHTMLAttributes with label?/error?/success?/onClear?"
+ ],
+ "key_features": [
+  "Configurable label (rendered as <label htmlFor> above the input)",
+  "Clear (X) button appears when there's a value; clears + focuses input + dispatches synthetic 'change' event",
+  "Status indicator (X for error in destructive, Check for success in success color) at -right-6 outside the input",
+  "Error/success message below the input in destructive/success color",
+  "Border + ring color adapt to error/success/focused states (border-destructive, border-success, border-primary)",
+  "useImperativeHandle forwards the internal inputRef",
+  "Full light + dark mode via shadcn theme tokens"
+ ],
+ "interactions": [
+  "Type — updates value + fires onChange",
+  "Focus — adds ring + border-primary (when no error/success)",
+  "Blur — removes ring",
+  "Click X clear button — clears value + focuses input + fires onChange (via synthetic event)"
+ ],
+ "when_to_use": [
+  "Form inputs needing clear + validation affordances",
+  "shadcn-themed forms with error/success states",
+  "Any text input where a clear button improves UX"
+ ],
+ "when_not_to_use": [
+  "Apps without the cn utility + shadcn theme tokens (destructive, success, primary, foreground, muted-foreground)",
+  "Note: the status indicator at -right-6 will overflow if the input is at the right edge of a container — needs padding"
+ ],
+ "accessibility_notes": "Input has a real <label> htmlFor={props.id}. Clear button is a real <button type='button'> but has no aria-label (screen readers won't know it clears). Status indicator icons are decorative. Error/success message is a <p> (good) but lacks aria-live. Focus ring is visible. Color alone doesn't convey state — the message text and icon do.",
+ "customization_guide": "Pass any React.InputHTMLAttributes (type, placeholder, value, defaultValue, id, etc.) plus label?, error?, success?, onClear?. The border/ring colors (destructive, success, primary) use shadcn theme tokens — recolor via your Tailwind config. The status indicator at -right-6 is intentional but may overflow tight containers — adjust the right offset. The clear button dispatches a synthetic 'change' event so parent onChange handlers fire — unusual pattern, may surprise consumers.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 128,
+ "tags": [
+  "input",
+  "form",
+  "shadcn",
+  "clear-button",
+  "validation",
+  "error-state",
+  "success-state",
+  "tailwind",
+  "dark-mode",
+  "accessible"
+ ],
+ "similar_components": [
+  "kokonutd/password-input",
+  "kokonutd/numeric-input",
+  "kokonutd/color-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,104 @@
+{
+ "uid": "extend-hq/components/extend-hq/file-system",
+ "name": "file-system",
+ "slug": "file-system",
+ "author": "extend-hq",
+ "source_path": "components/extend-hq/extend-hq__file-system.tsx",
+ "url": "https://21st.dev/@extend-hq/components/file-system",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A full Finder-style file system browser component supporting four view modes (icons, list, columns, gallery) with navigation history (back/forward), search, multi-criteria filtering (date created/modified, file type with operators), sorting (name/kind/size/createdAt/updatedAt asc/desc), folder lazy-loading via loadChildren, file preview thumbnails with on-demand page loading, and viewer dialogs for PDF/DOCX/XLSX/images (with a fallback panel when external viewer packages aren't installed). Built on @pierre/trees for the file tree and includes a custom folder SVG glyph.",
+ "design_language": "macOS-Finder-meets-shadcn aesthetic — themed tokens (background, popover, muted, accent), Hugeicons for actions (arrows, calendar, filter, grid, columns, list, gallery, search, tick), @pierre/trees FileTree for column view, custom gradient folder SVG glyph, glass-style toolbar with popover-driven search and filter UIs, and per-viewer-kind dialog sizing (PDF/DOCX 88vh x 68rem, image w-fit, XLSX 85vh x 100rem).",
+ "aesthetic": "enterprise file browser with Finder-like multi-view navigation",
+ "components_breakdown": [
+  "FileSystem — exported main component with full prop surface (items, view, defaultPath, callbacks, loadChildren, getFileUrl, renderFilePreview)",
+  "FileSystemProps — exported type with all configuration options",
+  "FileSystemItem, FileSystemFileItem, FileSystemFolderItem — exported item types",
+  "FileSystemView — exported type: 'icons' | 'list' | 'columns' | 'gallery'",
+  "FileSystemViewerKind — exported type: 'docx' | 'image' | 'pdf' | 'xlsx'",
+  "FileSystemSortKey, FileSystemFilterType — exported sort/filter types",
+  "FileSystemLoadChildrenArgs/Result — exported types for lazy folder loading",
+  "FileSystemDocumentPreviewFallback — internal fallback for missing viewer packages"
+ ],
+ "key_features": [
+  "Four view modes: icons, list, columns (Pierre FileTree), gallery",
+  "Navigation history with back/forward buttons",
+  "Search with expandable input and filtering by name",
+  "Multi-criteria filters: dateCreated/dateModified/fileType with operators and date presets",
+  "Sorting by name/kind/size/createdAt/updatedAt with asc/desc",
+  "Lazy folder loading via loadChildren callback with cursor pagination",
+  "File preview thumbnails with multi-page pager and loadPreviewImageUrl",
+  "Viewer dialogs for PDF/DOCX/XLSX/images (falls back when viewer packages not installed)",
+  "File URL resolution via getFileUrl (sync or async, e.g. presigned)",
+  "Custom SVG folder glyph with linear gradients",
+  "Path normalization and parent/child indexing",
+  "Responsive iPad-aware breakpoint at 768px"
+ ],
+ "interactions": [
+  "Click view tabs to switch icons/list/columns/gallery",
+  "Click back/forward to navigate history",
+  "Click folders to navigate, files to select, double-click to open",
+  "Type in search to filter by name",
+  "Apply filters and sort via dropdowns",
+  "Hover multi-page thumbnails to pager through preview images",
+  "Open viewer dialog for PDF/DOCX/XLSX/image files",
+  "Selection changes fire onSelectionChange; opens fire onFileOpen"
+ ],
+ "when_to_use": [
+  "Cloud storage UIs (S3/R2/etc.) needing a Finder-style browser",
+  "Document management apps with deep folder structures and previews",
+  "Apps needing multi-view (icons/list/columns/gallery) file exploration"
+ ],
+ "when_not_to_use": [
+  "Apps not wanting @pierre/trees or the heavy shadcn primitive surface",
+  "Simple file pickers (use a native input)",
+  "Apps without viewer packages for PDF/DOCX/XLSX (fallback panel only)"
+ ],
+ "accessibility_notes": "Uses shadcn primitives throughout (Button, Command, Dialog, DropdownMenu, FileThumbnail, Input, Popover, ScrollArea, Select, Spinner, Tabs) which provide keyboard navigation and ARIA. Column view inherits a11y from @pierre/trees. File thumbnails have aria-hidden decorative images. Selection state is not announced via aria-live.",
+ "customization_guide": "Pass a flat items array (folders optional — inferred from paths). Configure defaultView/defaultPath, view/onViewChange for controlled view mode. Provide loadChildren for lazy folders, getFileUrl for presigned URLs, renderFilePreview for custom previews, onFileOpen to override open behavior. Filter/sort state is internal but configurable via props. Install @extend/pdf-viewer, docx-viewer, xlsx-viewer packages for in-app document rendering.",
+ "dependencies": {
+  "runtime": [
+   "@pierre/trees",
+   "@pierre/trees/react",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 5178,
+ "tags": [
+  "file-system",
+  "file-browser",
+  "finder",
+  "shadcn",
+  "pierre-trees",
+  "hugeicons",
+  "tailwind",
+  "use-client",
+  "search",
+  "filter",
+  "sort",
+  "thumbnails",
+  "enterprise"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

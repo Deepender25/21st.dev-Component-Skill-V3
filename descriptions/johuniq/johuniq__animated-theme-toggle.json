@@ -1,0 +1,83 @@
+{
+ "uid": "johuniq/components/johuniq/animated-theme-toggle",
+ "name": "Animated Theme Toggle",
+ "slug": "animated-theme-toggle",
+ "author": "johuniq",
+ "source_path": "components/johuniq/johuniq__animated-theme-toggle.tsx",
+ "url": "https://21st.dev/@johuniq/components/animated-theme-toggle",
+ "preview_url": "https://cdn.21st.dev/user_2rOaJzeYmWcsYVMWFS0A1Jq23sQ/animated-theme-toggle/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A theme toggle button that uses next-themes' useTheme to switch between light and dark, with an animated SVG that morphs between a sun (rays + center circle) and a crescent moon. The sun's rays and the moon path animate pathLength and scale via motion values driven by the resolved theme. Renders a disabled placeholder before mount to avoid hydration mismatches.",
+ "design_language": "Outline icon aesthetic using currentColor stroke with strokeWidth 2 and round line caps — the same visual language as lucide icons but hand-built for animation. Button base is shadcn-derived (border-input, bg-background, hover:bg-accent) with a focus-visible ring. Animation duration is 0.7s for a smooth, deliberate transition.",
+ "aesthetic": "Polished light/dark theme toggle with solar-to-lunar SVG morph animation.",
+ "components_breakdown": [
+  "AnimatedThemeToggle — exported component that wires useTheme, mounts placeholder for SSR, and toggles between light/dark",
+  "SolarSwitch — internal component rendering the animated SVG with sun rays + moon path driven by motion values",
+  "Button — internal styled button wrapper with shadcn-like className composition"
+ ],
+ "key_features": [
+  "Uses next-themes useTheme for SSR-safe theme switching",
+  "Hydration-safe: renders disabled placeholder until mounted",
+  "Animated SVG sun with 8 rays + center circle, all sharing sunVariants scale animation",
+  "Animated crescent moon path with pathLength + scale motion values",
+  "Motion values (scaleMoon, scaleSun) drive pathLength transforms via useTransform",
+  "aria-label dynamically switches between 'Switch to light mode' and 'Switch to dark mode'"
+ ],
+ "interactions": [
+  "Click toggles between light and dark theme",
+  "SVG paths animate (scale + pathLength) over 0.7s on theme change"
+ ],
+ "when_to_use": [
+  "Next.js apps with next-themes dark mode",
+  "Site headers or settings panels needing a polished theme switcher",
+  "Portfolios and marketing sites wanting a memorable toggle animation",
+  "Anywhere SSR + theme switching must coexist without hydration errors"
+ ],
+ "when_not_to_use": [
+  "Apps not using next-themes (the useTheme import is required)",
+  "Server-only React without 'use client' capability — this is a client component",
+  "Tiny mobile toolbars where a 20×20 icon is too large"
+ ],
+ "accessibility_notes": "Provides dynamic aria-label based on current theme and focus-visible ring styling. The button is disabled during SSR placeholder to prevent interaction before mount. No aria-pressed is set, so the toggle state isn't formally announced as on/off.",
+ "customization_guide": "Adjust the duration constant (0.7s) to speed up or slow down the morph, and resize the SVG via the width/height attributes. The button styling can be tweaked via the className prop. Swapping to a different theme library requires replacing the useTheme hook call.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "next-themes"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 240,
+ "tags": [
+  "theme-toggle",
+  "dark-mode",
+  "next-themes",
+  "motion",
+  "svg-animation",
+  "sun-moon",
+  "ssr-safe",
+  "button",
+  "shadcn",
+  "accessibility"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

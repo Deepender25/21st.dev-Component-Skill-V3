@@ -1,0 +1,83 @@
+{
+ "uid": "hari/components/hari/scheduler",
+ "name": "scheduler",
+ "slug": "scheduler",
+ "author": "hari",
+ "source_path": "components/hari/hari__scheduler.tsx",
+ "url": "https://21st.dev/@hari/components/scheduler",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A repeating-schedule control with a peer-checked Switch toggle, a Daily/Weekly/Monthly repeat-interval select (disabled and dimmed when off), and a 7-day grid where each day is a SwapText that crossfades between an inactive (gray, opacity-50) and active (white background) appearance with a slow ease-slow transition. Default-selected days depend on isRepeating state.",
+ "design_language": "Clean white card with rounded-3xl border and shadow, custom peer-checked switch (gray → light green #95ef90), rounded-xl select, and a rounded-2xl gray-100 day grid container. Each day cell is a 37x37 rounded-lg tile.",
+ "aesthetic": "SaaS calendar / scheduler form",
+ "components_breakdown": [
+  "Component: Card with 'Is repeating' switch, repeat-interval select, and 7-day grid",
+  "Switch: Custom peer-checked toggle with sliding knob (h-8 w-[53px], knob translates 19px on check)",
+  "SwapText: Crossfading text component with initial/final states, supportsHover, click toggle, and check-driven auto-toggle"
+ ],
+ "key_features": [
+  "Custom peer-checked Switch toggle with smooth color/knob transitions",
+  "Repeat-interval select disables and dims (opacity-40) when not repeating",
+  "7-day grid using SwapText crossfades (initialText → finalText) per day",
+  "Selected days differ based on isRepeating state (Th/Fr/Su vs Mo/We/Sa)",
+  "SwapText supports hover and click toggling plus an auto-toggle via check prop",
+  "Long-word preservation via invisible span to prevent layout shift"
+ ],
+ "interactions": [
+  "Click switch toggles isRepeating (controlled by parent)",
+  "Change select updates repeatInterval (controlled by parent)",
+  "Click a day cell toggles its SwapText active state",
+  "Hover a day cell (when supportsHover=true) toggles SwapText"
+ ],
+ "when_to_use": [
+  "Scheduling forms (reminders, recurring events, classes)",
+  "SaaS calendar / planner UIs",
+  "Anywhere users pick days of week with a polished crossfade"
+ ],
+ "when_not_to_use": [
+  "Apps needing controlled multi-select state — selected days are hardcoded defaults, not real state",
+  "Apps not using Tailwind peer-checked pattern",
+  "Apps that need actual schedule persistence — this is purely presentational"
+ ],
+ "accessibility_notes": "Switch uses a real <input type=checkbox> with peer pattern — keyboard accessible. Select is a real <select> with disabled state. Day cells are divs with onClick — not keyboard accessible and no role=checkbox. The selected day state is not exposed via ARIA.",
+ "customization_guide": "All state (isRepeating, repeatInterval) is controlled by the parent — pass values and setters as props. The selectedDays set is computed from isRepeating inside the component — to make it real state, lift it up. Add more options to the select via <option> tags. SwapText is a reusable crossfade component that can be extracted.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 142,
+ "tags": [
+  "form",
+  "scheduler",
+  "calendar",
+  "switch",
+  "select",
+  "days-of-week",
+  "controlled-component",
+  "saas",
+  "scheduling",
+  "tailwind"
+ ],
+ "similar_components": [
+  "hardik0110/Calendar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

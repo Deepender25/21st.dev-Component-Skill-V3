@@ -1,0 +1,93 @@
+{
+ "uid": "moumensoliman/components/moumensoliman/interactive-logs-table-shadcnui",
+ "name": "Interactive Logs Table",
+ "slug": "interactive-logs-table-shadcnui",
+ "author": "moumensoliman",
+ "source_path": "components/moumensoliman/moumensoliman__interactive-logs-table-shadcnui.tsx",
+ "url": "https://21st.dev/@moumensoliman/components/interactive-logs-table-shadcnui",
+ "preview_url": "https://cdn.21st.dev/larsen66/interactive-logs-table-shadcnui/demos/default/preview.1773289980850.png",
+ "video_url": "https://cdn.21st.dev/larsen66/interactive-logs-table-shadcnui/demos/default/video.1773289980850.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 142,
+ "likes": 0,
+ "bookmarks": 593,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders an interactive observability-style logs viewer with sample service log entries. Users can full-text search by message or service name, toggle a slide-in filter panel for level/service/status facets, and click any row to expand an animated detail panel showing the full message, duration, ISO timestamp, and tag chips. Filtered results animate in/out with popLayout transitions and an empty state appears when no rows match.",
+ "design_language": "Modern dev-tool aesthetic in the Datadog/Grafana mold — monospace timestamps and durations, color-coded level badges (blue/yellow/red), and a quiet neutral card background. The filter panel slides in as a 280px column with hover-shifted filter chips and a primary-tinted selected state. Animations are tight (200ms) and use AnimatePresence for mount/unmount polish.",
+ "aesthetic": "Operations dashboard for SRE and platform engineering teams.",
+ "components_breakdown": [
+  "InteractiveLogsTable — top-level state holder for search, filters, expanded row, filter-panel visibility",
+  "LogRow — single expandable row with badge, timestamp, service, message, status, duration and an animated detail disclosure",
+  "FilterPanel — slide-in facet column with Level/Service/Status toggle buttons and a Clear control",
+  "filteredLogs memo — derives the visible logs from search query and active facets",
+  "Filter badge counter — destructive-badge overlay on the filter toggle showing active count"
+ ],
+ "key_features": [
+  "Real-time multi-facet filtering across level, service, and status dimensions",
+  "Full-text search against message and service fields",
+  "Expandable row detail with message, duration, timestamp, and tag chips",
+  "AnimatePresence-driven row enter/exit with staggered delay",
+  "Animated slide-in filter sidebar (width 0 to 280px)",
+  "Empty state shown when filters exclude all rows",
+  "Active-filter count badge on the filter toggle",
+  "Color-coded level and status text using Tailwind palette"
+ ],
+ "interactions": [
+  "Click row to expand/collapse detail panel (single-open accordion behavior)",
+  "Type in search to instantly filter rows",
+  "Click filter toggle to slide panel in/out",
+  "Click facet chips to multi-select filters per category",
+  "Click Clear to reset all filters"
+ ],
+ "when_to_use": [
+  "Internal observability dashboards showing service logs",
+  "Debugging consoles where users need to slice logs by level/service/status",
+  "Audit trail viewers with tag-based exploration",
+  "Product demos of SRE tooling"
+ ],
+ "when_not_to_use": [
+  "High-volume log streams where virtualization is required (no windowing here)",
+  "Public-facing marketing pages (this is a dense operator tool)"
+ ],
+ "accessibility_notes": "Filter buttons use aria-pressed to convey selected state; rows are motion.button elements but lack explicit role='row'/aria-expanded which would help screen-reader users understand the expandable list semantics.",
+ "customization_guide": "Replace SAMPLE_LOGS with your data source and adjust the Log type fields as needed; levelStyles and statusStyles maps control the per-level/per-status color treatment. Filter categories are auto-derived from unique values in the data, so adding new services or statuses works automatically.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 532,
+ "tags": [
+  "table",
+  "logs",
+  "dashboard",
+  "observability",
+  "filter",
+  "search",
+  "accordion",
+  "framer-motion",
+  "shadcn",
+  "badge",
+  "devtools",
+  "sre"
+ ],
+ "similar_components": [
+  "moumensoliman/n8n-workflow-block-shadcnui"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

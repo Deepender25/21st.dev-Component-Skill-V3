@@ -1,0 +1,133 @@
+{
+ "uid": "lovesickfromthe6ix/components/lovesickfromthe6ix/volumetric-beams",
+ "name": "volumetric-beams",
+ "slug": "volumetric-beams",
+ "author": "lovesickfromthe6ix",
+ "source_path": "components/lovesickfromthe6ix/lovesickfromthe6ix__volumetric-beams.tsx",
+ "url": "https://21st.dev/@Scottclayton3d/components/volumetric-beams",
+ "preview_url": "https://cdn.21st.dev/lovesickfromthe6ix/volumetric-beams/default/preview.1756677787262.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 53,
+ "likes": 0,
+ "bookmarks": 215,
+ "created_at": "2025-08-31T14:44:22.929444",
+ "original_prompt": null,
+ "what_it_does": "A React Three Fiber shader background that raymarches a volumetric light cone: 4 angular beams with configurable width/edge softness/twist, Henyey-Greenstein forward scattering, Beer-Lambert transmittance, striated ribbing parallel to each beam axis, orbit camera with auto-yaw + mouse look, film grain, vignette, ACES tonemap, and gamma. Overlaid heading/subtitle text use Tailwind gradient text.",
+ "design_language": "Volumetric god-rays through particulate medium: cool light-blue beams (default lightColor [0.64, 0.74, 1.0]) with deep purple-blue background, soft radial falloff from origin, and per-beam striations. Heading uses indigo→blue gradient text with a soft drop-shadow glow.",
+ "aesthetic": "Cinematic volumetric god-rays background with orbit camera and grain.",
+ "components_breakdown": [
+  "VolumetricBeamsFullScreen: default export mounting the R3F Canvas and heading overlay",
+  "VolumetricBeamsShader: R3F mesh with custom ShaderMaterial, ~30 uniforms, and useFrame-driven time/mouse/resolution updates",
+  "vertexShader: fullscreen-quad passthrough",
+  "fragmentShader: beamAxis, beamMask, hg (Henyey-Greenstein), mediumDensity, volumetric raymarch with adaptive steps and early termination"
+ ],
+ "key_features": [
+  "Full volumetric raymarcher with adaptive step size and Beer-Lambert transmittance",
+  "Henyey-Greenstein phase function for forward-scattering anisotropy",
+  "Configurable beam count, half-angle, edge softness, rotation, and depth twist",
+  "Per-beam striated ribbing parallel to the beam axis with jitter",
+  "Orbit camera with auto-yaw and mouse-look (configurable influence)",
+  "Film grain, vignette, ACES tonemap, gamma in-shader",
+  "Smoothed mouse via lerp in useFrame",
+  "Responsive canvas with DPR clamping",
+  "Heading overlay with gradient text and drop-shadow glow"
+ ],
+ "interactions": [
+  "Mouse movement influences camera azimuth/elevation (configurable mouseInfluence)",
+  "Auto-rotation provides ambient motion when no input",
+  "All ~30 uniforms are reactive to prop changes via useEffect"
+ ],
+ "when_to_use": [
+  "Cinematic background for sci-fi or fantasy landing pages",
+  "Award-style hero visuals for design portfolios",
+  "Product launches wanting a sacred/cinematic light atmosphere",
+  "Music or film promo sites"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained mobile (110 raymarch steps per pixel)",
+  "Accessibility-critical pages (intense motion, no reduced-motion)",
+  "Pages where the background competes with foreground content"
+ ],
+ "accessibility_notes": "Heading is real text in the DOM with aria-none on the canvas. No reduced-motion guard; auto-rotation may cause discomfort. The canvas is decorative and pointer-events follow R3F defaults.",
+ "customization_guide": "Tweak ~30 props: beamCount, beamHalfAngle, beamEdgeSoft, density, falloff, anisotropy, lightIntensity, lightColor (RGB array), tint, stripeFreq/amp/sharp/speed/jitter, volSteps, exposure, gamma, grainAmount, vignette, bgColor. Swap title/subtitle strings. Adjust mouseInfluence and autoRotateSpeed for camera behavior.",
+ "dependencies": {
+  "runtime": [
+   "@react-three/fiber",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 425,
+ "tags": [
+  "background-effect",
+  "volumetric",
+  "god-rays",
+  "shader",
+  "glsl",
+  "raymarch",
+  "three-js",
+  "react-three-fiber",
+  "cinematic",
+  "henyey-greenstein",
+  "atmospheric",
+  "marketing"
+ ],
+ "similar_components": [
+  "lovesickfromthe6ix/aurora-flow"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "rgba(64,128,255,0.35)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "from-indigo-200/90",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "text-slate-200/70",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "to-indigo-200/90",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "via-blue-300",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(0.0,1.0,0.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses Tailwind color classes (from-indigo-200/90, text-slate-200/70, to-indigo-200/90, via-blue-300). Find/replace these strings in the source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 6
+ }
+}

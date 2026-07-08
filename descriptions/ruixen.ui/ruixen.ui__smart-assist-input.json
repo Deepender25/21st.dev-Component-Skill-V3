@@ -1,0 +1,81 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/smart-assist-input",
+ "name": "smart-assist-input",
+ "slug": "smart-assist-input",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__smart-assist-input.tsx",
+ "url": "https://21st.dev/@ruixenui/components/smart-assist-input",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A text input with built-in copy and clear actions, optional inline validation, and a localStorage-backed history dropdown that surfaces previous values on focus. History is capped at 5 unique entries and keyed by the input's useId. Validation runs through a user-supplied validate callback that returns an error string or null.",
+ "design_language": "Compact shadcn input with inline icon buttons (Copy, Clear) docked to the right edge and a dropdown history list styled like a search autocomplete. Error text uses red-500; muted-foreground is used for chrome text.",
+ "aesthetic": "Smart form input",
+ "components_breakdown": [
+  "SmartAssistInput — default export rendering the labeled input, action buttons, error, and history dropdown",
+  "SmartAssistInputProps — label, placeholder, type, rememberHistory, validate callback"
+ ],
+ "key_features": [
+  "localStorage-backed history (max 5 unique entries) keyed by input id",
+  "Inline Copy and Clear action buttons revealed when value is non-empty",
+  "Optional validate callback with inline error rendering",
+  "History dropdown opens on focus and closes on blur (with delay)",
+  "Configurable type across text/email/password/search"
+ ],
+ "interactions": [
+  "Focus opens the history dropdown if entries exist",
+  "Click a history item to populate the input",
+  "Click Copy to write value to clipboard",
+  "Click Clear to empty the field and refocus",
+  "Typing triggers validation and persists to history"
+ ],
+ "when_to_use": [
+  "Search bars where users repeat queries",
+  "Form fields with reusable values (tags, slugs)",
+  "Internal tools where copy/clear shortcuts speed entry"
+ ],
+ "when_not_to_use": [
+  "Sensitive fields where storing history is a privacy risk (passwords)",
+  "Single-use inputs with no repetition expected"
+ ],
+ "accessibility_notes": "Action buttons have aria-labels (\"Copy input\", \"Clear input\") and the input has an associated Label. The history dropdown is custom-built (not a combobox primitive), so screen-reader users may not get expanded/collapsed semantics — consider adding role=\"listbox\" and aria-expanded.",
+ "customization_guide": "Pass a validate function for inline errors, disable history with rememberHistory={false}, and adjust the history cap by editing the slice(0, 5) call. The dropdown styling is fully className-driven; adding keyboard navigation to history items would require new keydown logic.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 120,
+ "tags": [
+  "input",
+  "form",
+  "history",
+  "validation",
+  "shadcn",
+  "localStorage",
+  "autocomplete",
+  "copy",
+  "clear",
+  "saas"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,134 @@
+{
+ "uid": "moazamtrade/components/moazamtrade/hero-section-with-smooth-bg-shader",
+ "name": "hero-section-with-smooth-bg-shader",
+ "slug": "hero-section-with-smooth-bg-shader",
+ "author": "moazamtrade",
+ "source_path": "components/moazamtrade/moazamtrade__hero-section-with-smooth-bg-shader.tsx",
+ "url": "https://21st.dev/@moazamtrade/components/hero-section-with-smooth-bg-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen hero section whose background is a `MeshGradient` shader from @paper-design/shaders-react, sized to the live window dimensions and overlaid with a translucent veil for legibility. On top sits a centered title with a highlighted phrase, a description and a rounded CTA button. Mounting is gated behind a `mounted` flag to avoid SSR mismatch on window dimensions.",
+ "design_language": "Soft mesh-gradient shader background (teal/peach/sage palette) with a faint white/black veil for contrast. Typography uses Satoshi, font-weight 500, with the highlight word in `text-primary`. The CTA is a thick-bordered, dark-filled rounded-full button — a contemporary SaaS-marketing hero with shader-driven atmosphere.",
+ "aesthetic": "AI/SaaS marketing hero with animated mesh-gradient shader",
+ "components_breakdown": [
+  "HeroSection (named export) — props for all copy, colors, shader params and class overrides; manages dimensions + mounted state",
+  "MeshGradient (external) — paper-design shader filling the fixed background",
+  "CTA button — rounded-full dark button with hover transition"
+ ],
+ "key_features": [
+  "MeshGradient shader background with distortion, swirl, speed and offsetX controls",
+  "Customizable color palette (default 6-color teal/peach/sage set)",
+  "Responsive — tracks window.innerWidth/innerHeight and updates on resize",
+  "SSR-safe via mounted gate",
+  "Veil overlay for text legibility (bg-white/20 dark:bg-black/25)",
+  "Fully configurable copy, font, max-width and class overrides via props"
+ ],
+ "interactions": [
+  "Hover CTA -> background-color transitions to a slightly transparent variant",
+  "Click CTA -> calls onButtonClick callback",
+  "Window resize -> shader dimensions update"
+ ],
+ "when_to_use": [
+  "AI/SaaS product landing hero that needs motion without video",
+  "Waitlist signup pages with a single bold CTA",
+  "Portfolio sites with an atmospheric shader aesthetic",
+  "Brand-launch announcements"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained pages (WebGL shader runs continuously)",
+  "SSR-only deployments without a mounted guard (handled here but worth noting)",
+  "Hero sections that need to compose with arbitrary nested layout"
+ ],
+ "accessibility_notes": "Title, description and button use semantic h1/p/button tags, but text color contrast against a moving shader background depends on the chosen palette and veil opacity. No reduced-motion fallback is provided for the shader.",
+ "customization_guide": "Every text string, the highlight color, the shader palette and all shader parameters are props. The veil opacity and font family/weight are also configurable. For deeper structural changes you would restructure the JSX layout in the component body.",
+ "dependencies": {
+  "runtime": [
+   "@paper-design/shaders-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 108,
+ "tags": [
+  "hero",
+  "shader",
+  "mesh-gradient",
+  "marketing",
+  "saas",
+  "landing-page",
+  "paper-design",
+  "background-effect",
+  "cta",
+  "gradient",
+  "responsive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#72b9bb",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#8cc5b8",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#b5d9d9",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#dbf4a4",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ffd1bd",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ffebe0",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(63,63,63,0.9)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(63,63,63,1)",
+    "format": "rgb",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes",
+   "inline-hex"
+  ],
+  "customization_notes": "Contains inline hex colors (#72b9bb, #8cc5b8, #b5d9d9, #dbf4a4, #ffd1bd). Find/replace in source.",
+  "color_count_detected": 8
+ }
+}

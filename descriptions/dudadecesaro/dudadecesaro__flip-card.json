@@ -1,0 +1,92 @@
+{
+ "uid": "dudadecesaro/components/dudadecesaro/flip-card",
+ "name": "flip-card",
+ "slug": "flip-card",
+ "author": "dudadecesaro",
+ "source_path": "components/dudadecesaro/dudadecesaro__flip-card.tsx",
+ "url": "https://21st.dev/@cesaroeduardo/components/flip-card",
+ "preview_url": "https://cdn.21st.dev/dudadecesaro/flip-card/default/preview.1778599393578.png",
+ "video_url": "https://cdn.21st.dev/dudadecesaro/flip-card/default/video.1778599393578.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 9,
+ "created_at": "2026-05-12T15:23:19.845324",
+ "original_prompt": "An interactive 3D flip card component with hover tilt, front and back content, image support, and controlled flip state.",
+ "what_it_does": "Renders a 3D flip card with a front face (card number, logo) and a back face (image, title, content) that flips on click or Enter/Space. The card also tilts toward the cursor on mouse move (rotateX/rotateY based on pointer position within the card). Supports controlled (isFlipped) or uncontrolled (defaultFlipped) flip state, an onFlipChange callback, a canFlip guard, and works with either a logoSrc image, a custom logo ReactNode, or a built-in hexagonal default logo.",
+ "design_language": "Trading-card / collector's-card aesthetic — portrait-oriented card (185px mobile, 224px desktop) with rounded-lg borders, subtle drop shadow, and corner card numbers (font-mono). Front face is centered with a single logo; back face has a top image (16:9 region) with a 'No image' fallback and centered title/content below. Uses Tailwind theme tokens (card, card-foreground, border, background, foreground, ring, muted) so it adapts to your design system.",
+ "aesthetic": "interactive trading card, 3D flip with cursor tilt, collector's-card UI",
+ "components_breakdown": [
+  "FlipCard (named + default export): main card with controlled/uncontrolled flip state and 3D tilt",
+  "DefaultLogo: built-in SVG hexagonal logo (concentric hexagons) used when no logo is provided",
+  "Front face: absolute-positioned panel with corner card numbers and centered logo",
+  "Back face: absolute-positioned panel with image (or 'No image' fallback) and centered title/content",
+  "mapRange helper: linear interpolation from pointer coords to rotation degrees",
+  "cn helper: simple join filter for conditional classes"
+ ],
+ "key_features": [
+  "Controlled (isFlipped) or uncontrolled (defaultFlipped) flip state",
+  "onFlipChange callback fires with (cardNumber, isFlipped) on every flip",
+  "canFlip guard to disable interaction (cursor-not-allowed, opacity-70)",
+  "Cursor-driven 3D tilt (rotateX ±15°, rotateY ±15°) on mouse move",
+  "Tilt resets when pointer leaves the card",
+  "Flip on click, Enter, or Space (keyboard accessible)",
+  "Logo support: logoSrc image, custom logo ReactNode, or built-in DefaultLogo SVG",
+  "Back face supports image with alt text, or 'No image' fallback",
+  "Uses CSS perspective (1000px) and preserve-3d / backface-visibility",
+  "Tailwind theme-token-driven (card, border, ring, muted) for design-system integration",
+  "Focus-visible ring for keyboard users"
+ ],
+ "interactions": [
+  "Mouse enter/move: card tilts toward cursor (rotateX/rotateY based on pointer position)",
+  "Mouse leave: tilt resets to flat",
+  "Click: toggles flip state (front ↔ back) unless canFlip is false",
+  "Enter or Space (keyboard): toggles flip state",
+  "Focus: visible ring (ring-2, ring-offset-2) for keyboard users"
+ ],
+ "when_to_use": [
+  "Flashcard / quiz UIs where content reveals on flip",
+  "Trading-card or collectible showcases (sports cards, NFTs, character cards)",
+  "Product cards that show a summary on the front and details on the back",
+  "Team member cards with photo front and bio back"
+ ],
+ "when_not_to_use": [
+  "Tiny surfaces — the card has a fixed minimum height (300px) and width (185px+)",
+  "Lists of many cards — pointer-event tilt handlers fire on every card and may feel heavy",
+  "Apps that need flip-via-swipe on touch (only click/Enter/Space supported)"
+ ],
+ "accessibility_notes": "The card has role=button, tabIndex=0 (or -1 when !canFlip), aria-pressed={flipped}, and aria-disabled={!canFlip}. Enter and Space toggle the flip. Focus-visible ring is provided. Back face image uses the provided backImageAlt text. The corner card numbers and decorative SVG are aria-hidden where appropriate.",
+ "customization_guide": "Pass cardNumber, backTitle, backContent, backImage, backImageAlt for back-face content; logoSrc/logoAlt/logo for front-face branding. Use isFlipped for controlled state or defaultFlipped for uncontrolled. Set canFlip=false to disable interaction. Override className for sizing, borders, or shadow. The tilt magnitude (±15°) and transition durations are Tailwind utilities in the className — adjust to taste.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 282,
+ "tags": [
+  "card",
+  "flip-card",
+  "3d",
+  "tilt",
+  "hover-animation",
+  "controlled-state",
+  "keyboard-accessible",
+  "tailwind",
+  "trading-card",
+  "interactive",
+  "image"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

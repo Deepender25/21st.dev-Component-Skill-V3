@@ -1,0 +1,86 @@
+{
+ "uid": "designali-in/components/designali-in/pixel-animation",
+ "name": "pixel-animation",
+ "slug": "pixel-animation",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__pixel-animation.tsx",
+ "url": "https://21st.dev/@aliimam/components/pixel-animation",
+ "preview_url": "https://cdn.21st.dev/designali-in/pixel-animation/default/preview.1755259463916.png",
+ "video_url": "https://cdn.21st.dev/designali-in/pixel-animation/default/video.1755259463916.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 25,
+ "likes": 0,
+ "bookmarks": 118,
+ "created_at": "2025-08-15T12:04:30.123468",
+ "original_prompt": "You can now customize container size, background color, pixel spacing, animation speed, color palette, pixel size, animation duration, and hint text.",
+ "what_it_does": "Renders a canvas-based pixel-grid animation that grows colored squares outward from a center point, flickers at max size, then shrinks back to nothing — looping indefinitely. Each pixel has randomized delay (distance-based), color (5-stop HSL palette in a hue range), speed and max size. Click anywhere to regenerate colors and restart the cycle. Container size, background, gap, speed, hue range, max pixel size, duration and hint text are all configurable.",
+ "design_language": "Generative pixel-bloom — colored squares on a dark #1D1E22 background, growing/shrinking in a radial wave from center. The look is retro-pixelart-meets-generative-bloom.",
+ "aesthetic": "Generative pixel-bloom canvas with click-to-regenerate.",
+ "components_breakdown": [
+  "PixelAnimation: exported component with many props (containerWidth/Height, backgroundColor, pixelGap, animationSpeed, colorHueStart/Range, maxPixelSize, animationDuration, showHint, hintText)",
+  "Pixel class: per-pixel state (size, speed, delay, isHidden, isFlicking) with show/hide/flicking/draw methods",
+  "initPixels: builds the Pixel array across the canvas, picking colors from a randomized HSL palette and computing distance-based delay",
+  "animate: 60fps-capped rAF loop toggling show/hide direction when ticker hits max/0",
+  "resize: re-initializes on container ResizeObserver changes",
+  "handleClick: regenerates the pixel field on click"
+ ],
+ "key_features": [
+  "Configurable container size, background, pixel gap, speed, hue range, max pixel size, duration, hint text",
+  "5-stop HSL color palette randomized within hue range",
+  "Distance-based delays create radial wave growth",
+  "Flicker phase at max size, then shrink-to-hidden, then regrow",
+  "60fps cap via interval check",
+  "ResizeObserver triggers rebuild",
+  "Click to regenerate colors and restart"
+ ],
+ "interactions": [
+  "Click anywhere to regenerate the pixel field",
+  "Purely ambient otherwise"
+ ],
+ "when_to_use": [
+  "Hero backgrounds wanting a generative pixel-bloom moment",
+  "Creative portfolio sections that reward click",
+  "Loading or splash screens with a techy feel"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical pages without reduced-motion guard",
+  "Performance-tight pages — many pixels × per-frame size math",
+  "Cases needing static imagery rather than animation"
+ ],
+ "accessibility_notes": "Decorative canvas with no aria-hidden or role. No prefers-reduced-motion guard. The click-to-regenerate hint text is shown but not announced.",
+ "customization_guide": "Tune containerWidth/Height, pixelGap, animationSpeed, colorHueStart/Range, maxPixelSize, animationDuration and hintText via props. Edit the Pixel class show/hide/flicking logic for different per-pixel behavior. The 5-color palette length is hardcoded — extend the colorsLen constant for more variety.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 338,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "pixel",
+  "generative",
+  "animation",
+  "interactive",
+  "client-only",
+  "retro"
+ ],
+ "similar_components": [
+  "designali-in/animated-tiles",
+  "designali-in/animated-dots"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

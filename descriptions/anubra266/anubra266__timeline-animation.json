@@ -1,0 +1,87 @@
+{
+ "uid": "anubra266/timeline-animation",
+ "name": "timeline-animation",
+ "slug": "timeline-animation",
+ "author": "anubra266",
+ "source_path": "components/anubra266/anubra266__timeline-animation.tsx",
+ "url": "https://21st.dev/@anubra266/components/timeline-animation",
+ "preview_url": "https://cdn.21st.dev/uilayout.contact/timeline-animation/default/preview.1756232580408.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 37,
+ "likes": 0,
+ "bookmarks": 40,
+ "created_at": "2025-08-26T18:23:09.711079",
+ "original_prompt": "A timeline animation using Framer Motion that animates items one by one as you reach each specific section",
+ "what_it_does": "A reusable TimelineContent component built on framer-motion (motion/react). Animates its children into view with a staggered blur-and-fade-up sequence tied to a parent timeline ref crossing the viewport via useInView, with support for customVariants, polymorphic 'as' tag, and one-shot or repeating reveal.",
+ "design_language": "Headless animation utility — no visual styling of its own, only motion behavior. Default sequence uses blur(20px) → blur(0px), opacity 0 → 1, and a per-item 0.5s delay staircase, so consumers wrap arbitrary content (cards, text, images) and inherit a cohesive timeline reveal.",
+ "aesthetic": "Editorial scroll-driven timeline reveal — soft blur-in stagger.",
+ "components_breakdown": [
+  "TimelineContent<T> (named export) — generic motion wrapper",
+  "defaultSequenceVariants — visible/hidden variants with blur+y+opacity",
+  "useInView hook usage — tracks scroll-into-view against timelineRef",
+  "MotionComponent — polymorphic motion[as || 'div'] element"
+ ],
+ "key_features": [
+  "Polymorphic 'as' prop renders motion.div / motion.span / motion.li etc.",
+  "Stagger via custom={animationNum} × delay in variants",
+  "useInView once-toggle for one-shot reveals",
+  "customVariants override for bespoke animation per slot",
+  "TypeScript generics over HTMLElementTagNameMap",
+  "Spreads HTMLMotionProps through to underlying element"
+ ],
+ "interactions": [
+  "Scroll the page → useInView triggers 'visible' state on the timeline",
+  "Each TimelineContent animates in with its own staggered delay",
+  "Re-renders reset to 'hidden' unless once=true"
+ ],
+ "when_to_use": [
+  "Scrolling 'about us' or company-history timelines",
+  "Editorial storytelling with milestone reveals",
+  "Long-form landing pages with sequential content drops",
+  "Anywhere you want a cohesive staggered blur-in across many blocks"
+ ],
+ "when_not_to_use": [
+  "When the children must be visible immediately (no scroll trigger)",
+  "When SSR is critical without client-only motion (no 'use client' directive set)",
+  "When you only need a single reveal — a plain motion.div is simpler"
+ ],
+ "accessibility_notes": "Animation is purely decorative; reduced-motion users will still see content appear via opacity, though blur may be jarring — pair with a prefers-reduced-motion guard at the consumer level for full accessibility.",
+ "customization_guide": "Pass customVariants to override the default blur+y+opacity sequence, set once=true for a one-shot reveal, choose the tag via 'as', and tune the stagger by adjusting the delay multiplier inside your customVariants.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 62,
+ "tags": [
+  "timeline",
+  "scroll-animation",
+  "framer-motion",
+  "motion",
+  "reveal",
+  "blur-in",
+  "stagger",
+  "use-in-view",
+  "polymorphic",
+  "react"
+ ],
+ "similar_components": [
+  "21stdev/spiral-loader",
+  "anubra266/steps"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

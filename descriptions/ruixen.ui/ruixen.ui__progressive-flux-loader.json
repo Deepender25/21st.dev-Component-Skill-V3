@@ -1,0 +1,89 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/progressive-flux-loader",
+ "name": "progressive-flux-loader",
+ "slug": "progressive-flux-loader",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__progressive-flux-loader.tsx",
+ "url": "https://21st.dev/@ruixenui/components/progressive-flux-loader",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/progressive-flux-loader/default/preview.1757275090196.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-07T19:58:14.871885",
+ "original_prompt": null,
+ "what_it_does": "A progress bar with a vivid blue→cyan flux gradient, an animated white sheen sweep, and a 3D fly-in phase label that updates as progress crosses thresholds (e.g. 'starting up' → 'loading assets' → 'almost there' → 'all done'). Supports controlled (pass value 0-100) and uncontrolled (auto-sweep with optional loop) modes and fires onComplete when reaching 100%.",
+ "design_language": "Premium loader — flux gradient fill (CSS-variable-driven --flux-from / --flux-to with color-mix), layered glow + inset shadow for depth, white screen-blend sheen sweeping infinitely. The label uses preserve-3d perspective with a four-stage z+scale+blur animation per character for a cinematic fly-in.",
+ "aesthetic": "Cinematic loading screen, premium SaaS startup, generative-loader vibe.",
+ "components_breakdown": [
+  "ProgressiveFluxLoader — main component with controlled/uncontrolled logic",
+  "FluxLabel — 3D fly-in label that swaps per phase (with per-letter stagger)",
+  "Bar track — role='progressbar' with aria-valuenow / aria-valuetext",
+  "Bar fill — motion.div with flux gradient + box-shadow",
+  "Sheen — motion.span sweeping across the fill with screen blend"
+ ],
+ "key_features": [
+  "Controlled (value prop) or uncontrolled (auto-sweep) modes",
+  "Phase thresholds drive a label change (default: 0/25/55/80/100)",
+  "3D fly-in label animation with per-letter stagger and blur",
+  "Infinite white sheen sweep over the fill",
+  "CSS-variable theming (--flux-from / --flux-to) with sensible defaults",
+  "Honors useReducedMotion (static label, instant bar transitions)",
+  "aria-valuetext combines percentage and phase label for screen readers",
+  "onComplete callback fires once when reaching 100%"
+ ],
+ "interactions": [
+  "Bar fills smoothly toward the target value",
+  "Sheen sweeps across the fill continuously",
+  "Label flies in 3D when phase threshold is crossed",
+  "Loop restarts from 0 after reaching 100 (uncontrolled + loop=true)"
+ ],
+ "when_to_use": [
+  "App loading screens needing a premium feel",
+  "Long-running operations (builds, uploads, AI jobs) with progress + status text",
+  "Onboarding flows that want cinematic phase transitions"
+ ],
+ "when_not_to_use": [
+  "Quick spinners where 300+ lines of loader code is overkill",
+  "Pages where the 3D fly-in motion is distracting"
+ ],
+ "accessibility_notes": "Excellent a11y: role='progressbar' with aria-valuemin/max/now/text, aria-label='Loading', and full useReducedMotion support that flattens the label to static text and disables animations. The label itself is aria-hidden since the progressbar conveys status.",
+ "customization_guide": "Pass value (0-100) for controlled mode or omit for auto-sweep; tune phases, duration, loop, gradient (or CSS variables), and onComplete. Custom className / barClassName / textClassName let you override wrapper, track and label styling.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 316,
+ "tags": [
+  "loader",
+  "progress-bar",
+  "framer-motion",
+  "animation",
+  "gradient",
+  "3d",
+  "shadcn",
+  "tailwind",
+  "phases",
+  "cinematic"
+ ],
+ "similar_components": [
+  "ruixen.ui/worm-loader",
+  "ruixen.ui/flip-clock"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

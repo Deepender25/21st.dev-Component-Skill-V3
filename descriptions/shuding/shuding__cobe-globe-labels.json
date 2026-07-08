@@ -1,0 +1,98 @@
+{
+ "uid": "shuding/cobe-globe-labels",
+ "name": "Globe Labels",
+ "slug": "cobe-globe-labels",
+ "author": "shuding",
+ "source_path": "components/shuding/shuding__cobe-globe-labels.tsx",
+ "url": "https://21st.dev/@shuding/components/cobe-globe-labels",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": "A WebGL globe with colorful rotated text labels anchored to locations. Each label has a candy-like glossy style.",
+ "what_it_does": "Renders a WebGL globe via the cobe library with drag-to-rotate, auto-rotation when not dragging, and per-marker HTML overlays anchored via CSS Anchor Positioning (--cobe-{id} positionAnchor). This variant ('cobe-globe-labels') places rotated colored candy-glossy text labels with a top-half white gradient highlight for a 3D candy feel. Overlays fade and blur based on the --cobe-visible-{id} custom property set by cobe as markers rotate in and out of view.",
+ "design_language": "Dark globe. The marker overlays use CSS Anchor Positioning to pin to globe marker positions, with opacity and blur driven by --cobe-visible-{id} so they fade gracefully as the globe rotates. Canvas has a 1.2s opacity transition for a smooth load-in and touchAction: none for clean dragging.",
+ "aesthetic": "dark WebGL globe with candy-glossy rotated text labels",
+ "components_breakdown": [
+  "CobeGlobeLabels — named-export globe composing the cobe canvas and per-marker HTML overlays",
+  "Pointer drag handlers (inline) — pointerdown/up/move tracking phi/theta offsets via refs",
+  "Cobe init effect (inline) — ResizeObserver-gated createGlobe call with rAF animation loop"
+ ],
+ "key_features": [
+  "cobe-powered WebGL globe with 16000 map samples",
+  "Drag-to-rotate via pointer events with phi/theta offset tracking",
+  "Auto-rotation when not dragging (speed prop, default 0.003)",
+  "ResizeObserver gates createGlobe until canvas has nonzero width",
+  "CSS Anchor Positioning pins overlays to marker locations (--cobe-{id} positionAnchor)",
+  "Opacity and blur fade tied to --cobe-visible-{id} custom property",
+  "Cursor swaps grab → grabbing during drag",
+  "1.2s canvas opacity transition for smooth load-in",
+  "touchAction: none on canvas for clean touch dragging",
+  "Rounded text labels in per-marker colors (m.color)",
+  "Per-marker rotation (m.rotate deg)",
+  "Top-half white gradient highlight (linear-gradient 0.35 → 0.1 → transparent) for candy gloss",
+  "Multi-layer boxShadow for depth + textShadow for engraved text",
+  "ui-rounded / SF Pro Rounded font for a friendly feel",
+  "Configurable markers, className and speed props"
+ ],
+ "interactions": [
+  "Drag the globe to rotate it (cursor: grab → grabbing); auto-rotation pauses during drag and resumes on pointer up",
+  "Marker overlays fade in/out with blur as they rotate into and out of view",
+  "No click handlers — overlays are pointer-events: none (display only)"
+ ],
+ "when_to_use": [
+  "Brand or product maps where colorful labels mark office or store locations",
+  "Global marketing or about-us sections wanting an interactive 3D globe",
+  "Dashboards visualizing geographic data with marker overlays"
+ ],
+ "when_not_to_use": [
+  "Apps that don't want the cobe runtime dependency",
+  "Mobile-first contexts where WebGL may be heavy and drag conflicts with page scroll",
+  "Browsers without CSS Anchor Positioning support — overlays rely on it"
+ ],
+ "accessibility_notes": "The globe is a canvas with no role or alt text — consider adding role='img' with an aria-label. Marker overlays are divs/spans; in the interactive variant they're clickable but lack keyboard support. CSS Anchor Positioning is cutting-edge and not universally supported. Drag interaction is mouse/touch only with no keyboard equivalent.",
+ "customization_guide": "Pass markers (array with location, id and variant-specific fields), className and speed (default 0.003). Marker-specific fields (delay, rotate, image, caption, emoji, color, label, value, etc.) vary per variant. The globe's appearance (baseColor, markerColor, glowColor, dark) is configured in the createGlobe call inside the init function. The 16000 mapSamples value can be tuned for performance vs detail.",
+ "dependencies": {
+  "runtime": [
+   "cobe",
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 183,
+ "tags": [
+  "globe",
+  "webgl",
+  "cobe",
+  "3d",
+  "interactive",
+  "drag",
+  "css-anchor-positioning",
+  "labels",
+  "candy-gloss",
+  "rotated",
+  "colorful"
+ ],
+ "similar_components": [
+  "shuding/cobe-globe-analytics",
+  "shuding/cobe-globe-bars",
+  "shuding/cobe-globe-flights",
+  "shuding/cobe-globe-interactive"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

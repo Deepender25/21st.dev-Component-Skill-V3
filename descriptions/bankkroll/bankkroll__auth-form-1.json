@@ -1,0 +1,98 @@
+{
+ "uid": "bankkroll/components/bankkroll/auth-form-1",
+ "name": "auth-form-1",
+ "slug": "auth-form-1",
+ "author": "bankkroll",
+ "source_path": "components/bankkroll/bankkroll__auth-form-1.tsx",
+ "url": "https://21st.dev/@bankkroll/components/auth-form-1",
+ "preview_url": "https://cdn.21st.dev/bankkroll/auth-form-1/default/preview.1748668358788.png",
+ "video_url": "https://cdn.21st.dev/bankkroll/auth-form-1/default/video.1748668358788.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-31T05:12:39.926537",
+ "original_prompt": "Auth Form 1",
+ "what_it_does": "Renders a multi-view authentication card (sign-in, sign-up, forgot-password, reset-success) with view transitions animated via framer-motion AnimatePresence. Each form is powered by react-hook-form + zod schemas with show-password toggle, loading state with spinner, error banner, social Google button, and a separator. The reset-success view shows a MailCheck icon and confirmation copy.",
+ "design_language": "Glassy auth card with backdrop-blur, primary/5 to secondary/5 gradient overlay, rounded-xl border, and shadow-xl. Forms use shadcn Input/Label/Button/Checkbox/Separator. Errors are styled with destructive/20 borders and text. Animations are subtle 0.3s easeInOut opacity+y transitions.",
+ "aesthetic": "Glassmorphism multi-view auth card with zod-validated forms.",
+ "components_breakdown": [
+  "Auth - top-level component managing view state",
+  "AuthSignIn - email+password form with forgot-password link and sign-up switch",
+  "AuthSignUp - name+email+password+terms form with checkbox agreement",
+  "AuthForgotPassword - email-only form with back button and success callback",
+  "AuthResetSuccess - confirmation view with MailCheck icon",
+  "AuthForm/AuthError/AuthSocialButtons/AuthSeparator - shared subcomponents"
+ ],
+ "key_features": [
+  "Four views (sign-in, sign-up, forgot-password, reset-success) via AuthView enum",
+  "react-hook-form + zodResolver for typed validation",
+  "Show/hide password toggle per form",
+  "Loading state with Loader2 spinner and disabled inputs",
+  "Error banner with destructive styling",
+  "Social Google sign-in button (visual only)",
+  "Animated view transitions via AnimatePresence (mode=wait)"
+ ],
+ "interactions": [
+  "Submit sign-in/sign-up/forgot-password forms (simulated 1.5s API call)",
+  "Toggle password visibility via Eye/EyeOff icon button",
+  "Switch between sign-in and sign-up views",
+  "Forgot password flow transitions to reset-success view",
+  "Click Google button (no handler)"
+ ],
+ "when_to_use": [
+  "SaaS app authentication pages",
+  "Marketing site login/signup modals",
+  "Password reset flows with email confirmation",
+  "Onboarding flows requiring terms acceptance"
+ ],
+ "when_not_to_use": [
+  "Production apps without wiring real auth (the onSubmit is simulated)",
+  "Apps without react-hook-form or zod installed",
+  "Mobile-only contexts where the max-w-md card may feel cramped"
+ ],
+ "accessibility_notes": "All inputs have associated Label htmlFor. Password toggle button has no aria-label (should add). Error messages are rendered as <p> text below inputs. Back button has sr-only 'Back' text. Terms checkbox is a real Checkbox with associated label. No aria-live for error banner.",
+ "customization_guide": "Wire the onSubmit handlers to your real auth API. Customize the zod schemas (signInSchema/signUpSchema/forgotPasswordSchema) for your validation rules. The simulated 1.5s delay and hard-coded error messages should be replaced with real API responses. The Google SVG is inline and can be swapped for other providers.",
+ "dependencies": {
+  "runtime": [
+   "react-hook-form",
+   "@hookform/resolvers/zod",
+   "zod",
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 660,
+ "tags": [
+  "auth",
+  "form",
+  "login",
+  "signup",
+  "forgot-password",
+  "react-hook-form",
+  "zod",
+  "framer-motion",
+  "shadcn",
+  "dark-mode",
+  "glassmorphism",
+  "saas"
+ ],
+ "similar_components": [
+  "bankkroll/cookie-consent",
+  "bankkroll/PricingCard"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

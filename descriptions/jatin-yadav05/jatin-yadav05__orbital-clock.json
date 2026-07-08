@@ -1,0 +1,89 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/orbital-clock",
+ "name": "orbital-clock",
+ "slug": "orbital-clock",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__orbital-clock.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/orbital-clock",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an analog clock with 12 hour markers, hour/minute/second hands, and a center dot that updates every 50ms for smooth second-hand motion. The active hour marker glows blue. Hovering the clock tilts it in 3D toward the cursor (rotateX/rotateY based on mouse position), reveals an outer glow ring, brightens the inner ring, and reveals the formatted date below.",
+ "design_language": "Refined analog clock with white/dark card face, hairline borders, slate-colored hands (hour darker, minute lighter, second blue), and 12 hour markers (every 3rd stronger, active hour glows blue via color-mix). CSS variables (--orb-primary, --orb-marker-strong/weak, --orb-center, --orb-date) drive theming with dark-mode overrides.",
+ "aesthetic": "Refined analog clock with 3D tilt on hover and date reveal.",
+ "components_breakdown": [
+  "OrbitalClock (named export): main clock with time state updating every 50ms",
+  "Outer glow ring: radial-gradient that scales 1.3x on hover",
+  "Clock face: white/dark card with inner hairline ring",
+  "Hour markers x12: positioned via trigonometry, every 3rd stronger, active hour glows blue",
+  "Hour/Minute/Second hands: absolute-positioned divs rotated by computed degrees",
+  "Center dot: 2.5x2.5 circle that glows on hover",
+  "Date reveal: absolute -bottom-8 monospace date that fades in on hover"
+ ],
+ "key_features": [
+  "50ms interval for smooth second-hand motion (includes milliseconds)",
+  "3D tilt toward cursor via rotateX/rotateY (perspective: 600px)",
+  "Active hour marker glows blue with boxShadow",
+  "Outer glow ring scales 1.3x on hover",
+  "Inner ring brightens blue on hover",
+  "Center dot glows blue on hover",
+  "Date reveal (weekday/month/day) slides up on hover",
+  "Dark-mode-aware CSS variables for theming"
+ ],
+ "interactions": [
+  "Hover clock: 3D tilt toward cursor, glow ring appears, inner ring brightens, center glows, date reveals",
+  "Mouse leave: tilt resets to 0, glow fades, date hides",
+  "Time auto-updates every 50ms"
+ ],
+ "when_to_use": [
+  "Dashboard widgets showing live time",
+  "Portfolio or about sections with a refined timepiece",
+  "Apps wanting a tasteful analog clock with interactivity"
+ ],
+ "when_not_to_use": [
+  "Apps needing digital time display only",
+  "Performance-sensitive contexts (50ms interval runs continuously)",
+  "Mobile contexts (3D tilt is mouse-only)"
+ ],
+ "accessibility_notes": "Clock uses semantic divs but no role='timer' or aria-label announcing the time. The 50ms update interval may cause excessive screen reader announcements if any text content changes. Hover interactions are mouse-only. Consider providing a visually-hidden text alternative with the current time.",
+ "customization_guide": "The clock size (w-52 h-52) is inline. The blue primary color (--orb-primary: rgb(59,130,246)) and slate marker colors are CSS variables — override at the root. The 50ms interval and 8deg tilt multiplier are in the code. Date format is en-US weekday/month/day.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 196,
+ "tags": [
+  "clock",
+  "analog",
+  "time",
+  "3d-tilt",
+  "hover-animation",
+  "interactive",
+  "minimalist",
+  "dashboard",
+  "widget",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "jatin-yadav05/radial-orbital-timeline",
+  "jatin-yadav05/battery-indicator"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

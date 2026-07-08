@@ -1,0 +1,87 @@
+{
+ "uid": "tom_ui/components/tom_ui/gradient-wave-text",
+ "name": "gradient-wave-text",
+ "slug": "gradient-wave-text",
+ "author": "tom_ui",
+ "source_path": "components/tom_ui/tom_ui__gradient-wave-text.tsx",
+ "url": "https://21st.dev/@tom_ui/components/gradient-wave-text",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-09T23:00:00",
+ "original_prompt": null,
+ "what_it_does": "Animates a multi-color gradient mask sweeping vertically through text via a requestAnimationFrame loop, with bands of color rising from the bottom and fading back to the base color. Supports radial or linear gradient shape, configurable speed/delay/pause/repeat, optional viewport-triggered playback, and custom color arrays. The gradient offset (`--gi`) is updated each frame as a CSS custom property.",
+ "design_language": "Editorial 'aurora text' effect using `background-clip: text` with a multi-stop radial or linear gradient whose position is animated via a CSS variable. The base color (dark on light, light on dark) frames the colored bands so the wave appears to emerge and recede. Anti-aliasing and backface-visibility tweaks ensure crisp edges.",
+ "aesthetic": "aurora text, gradient wave, editorial accent",
+ "components_breakdown": [
+  "GradientWaveText — main component with RAF loop updating `--gi` CSS variable",
+  "defaultColors — internal palette of muted earthy tones",
+  "stops / gradient — memoized gradient string built from band count and colors"
+ ],
+ "key_features": [
+  "RAF-driven gradient offset animation with delta-time clamping",
+  "Radial (default) or linear gradient shape",
+  "Configurable speed, delay, pause, repeat, and one-shot playback",
+  "Optional viewport trigger via IntersectionObserver with `once` toggle",
+  "Custom color array support with band count and band gap tuning",
+  "Dark-mode aware base color via CSS variable"
+ ],
+ "interactions": [
+  "Idle: continuous or one-shot gradient wave animation",
+  "Viewport enter: optionally triggers animation",
+  "Mouse enter/leave/click: pass-through handlers exposed"
+ ],
+ "when_to_use": [
+  "Hero headlines with an aurora or waveform accent",
+  "Editorial portfolios wanting a sophisticated text effect",
+  "Brand launches with custom color palettes",
+  "Newsletter signup or pricing section headlines"
+ ],
+ "when_not_to_use": [
+  "Body copy (animation is distracting)",
+  "Pages requiring reduced motion (no built-in guard)",
+  "Mobile pages sensitive to RAF battery drain"
+ ],
+ "accessibility_notes": "If `ariaLabel` is provided, the wrapper gets `role=\"img\"`; otherwise the text content is read normally. The animation runs continuously when not paused, which can be problematic for motion-sensitive users — no `prefers-reduced-motion` guard is implemented.",
+ "customization_guide": "Pass `customColors` for a bespoke palette, tune `bandCount`/`bandGap` for density, and toggle `radial` for shape. Set `repeat: true` for looping or `repeat: false` for one-shot. The `speed` multiplier scales the RAF increment.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 272,
+ "tags": [
+  "text-effect",
+  "gradient",
+  "aurora",
+  "animation",
+  "raf",
+  "css-variables",
+  "tailwind",
+  "editorial",
+  "headline",
+  "wave",
+  "background-clip",
+  "in-view"
+ ],
+ "similar_components": [
+  "tom_ui/shimmer-text",
+  "tom_ui/highlighted-text",
+  "tom_ui/special-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

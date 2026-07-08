@@ -1,0 +1,162 @@
+{
+ "uid": "shugar/components/shugar/calendar",
+ "name": "calendar",
+ "slug": "calendar",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__calendar.tsx",
+ "url": "https://21st.dev/@shugar/components/calendar",
+ "preview_url": "https://cdn.21st.dev/shugar/calendar/default/preview.1751968744644.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 217,
+ "likes": 0,
+ "bookmarks": 12,
+ "created_at": "2025-07-08T09:59:24.582725",
+ "original_prompt": "A calendar component for selecting date ranges.",
+ "what_it_does": "Renders a date-range picker triggered by a secondary Button showing the current range or 'Select Date Range'. The popover (wrapped in shugar's Material surface) contains a month grid with prev/next navigation, hover-and-click range selection, an inline start/end date+time input pair, a timezone selector (UTC / Local), an Apply button, and optional relative/fixed-time preset chips. Supports min/max date bounds, clear button, compact/stacked/horizontal layouts, and a `presets` map for named ranges.",
+ "design_language": "Vercel/Geist calendar aesthetic — flat background-100 popover with hairline gray-alpha borders, blue-900 today indicator, gray-1000 selected range, and a soft shadow-focus-calendar-date hover ring. Typography mixes sans-serif labels with monospace preset chips, keeping the dashboard feel consistent with shugar's other primitives.",
+ "aesthetic": "SaaS analytics date-range picker, Vercel Geist style.",
+ "components_breakdown": [
+  "Calendar — exported range-picker component",
+  "ClockIcon / ArrowBottomIcon / ArrowLeftIcon / ArrowRightIcon / CalendarIcon / ClearIcon — inline 16x16 SVG icons",
+  "parseRelativeDate / parseFixedRange / parseExactDate — helpers that parse natural-language date inputs ('2 weeks', 'Jan – Feb', etc.)",
+  "Preset panel — relative-times and fixed-times chips rendered when `presets` is provided"
+ ],
+ "key_features": [
+  "Click-and-hover range selection with live in-range highlighting",
+  "Start/end date inputs with optional time inputs and validation errors",
+  "Timezone selector (UTC / Local) using date-fns-tz formatInTimeZone / fromZonedTime",
+  "Optional `presets` map with relative ('2 days') and fixed ('Jan – Feb') time chips",
+  "minValue / maxValue bounds disable out-of-range dates",
+  "Layout modes: compact (narrow), stacked (presets below input), horizontalLayout (presets beside calendar)",
+  "popoverAlignment (start/center/end) controls popover horizontal position",
+  "allowClear renders an X clear button overlay",
+  "Click-outside dismissal via shugar's useClickOutside hook"
+ ],
+ "interactions": [
+  "Click the trigger Button to open the popover",
+  "Click a date to set range start; hover to preview end; click again to confirm",
+  "Click prev/next month arrows to navigate",
+  "Type in start/end date or time inputs to manually set the range",
+  "Click a preset chip to apply a named range",
+  "Click the X clear button (when allowClear is set) to reset",
+  "Click outside to close the popover"
+ ],
+ "when_to_use": [
+  "Analytics dashboards needing date-range filtering",
+  "Booking/reporting flows with named time presets (last 7 days, this month, etc.)",
+  "Forms that need timezone-aware range selection"
+ ],
+ "when_not_to_use": [
+  "Single-date pickers — this component is range-only",
+  "Mobile-only apps — the popover layout is desktop-first (280-462px wide)",
+  "Apps without date-fns, date-fns-tz, and tailwind-merge dependencies"
+ ],
+ "accessibility_notes": "Date cells are divs with onClick but no role/aria — keyboard users cannot navigate the calendar grid. The trigger Button is keyboard-accessible. The clear button has an aria-label but the calendar grid itself lacks gridcell roles and arrow-key navigation.",
+ "customization_guide": "Most behavior is controlled via props (compact, stacked, horizontalLayout, presets, minValue, maxValue, popoverAlignment, showTimeInput). The three parser helpers can be extended to accept more natural-language formats. The hardcoded enUS locale can be swapped by importing a different date-fns locale.",
+ "dependencies": {
+  "runtime": [
+   "date-fns",
+   "date-fns-tz",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 881,
+ "tags": [
+  "calendar",
+  "date-range-picker",
+  "popover",
+  "vercel-geist",
+  "monochrome",
+  "timezone",
+  "tailwind",
+  "saas",
+  "dashboard",
+  "analytics",
+  "date-fns",
+  "design-system",
+  "shugar"
+ ],
+ "similar_components": [
+  "shadcn/calendar",
+  "shugar/input",
+  "shugar/select-1",
+  "shugar/material-1"
+ ],
+ "variants": [
+  {
+   "uid": "shugar/shugar__calendar__horizontal-layout",
+   "author": "shugar",
+   "name": "calendar",
+   "slug": "calendar",
+   "url": "https://21st.dev/@shugar/components/calendar/horizontal-layout",
+   "downloads": 260,
+   "likes": 0,
+   "bookmarks": 47
+  },
+  {
+   "uid": "shugar/shugar__calendar__compact",
+   "author": "shugar",
+   "name": "calendar",
+   "slug": "calendar",
+   "url": "https://21st.dev/@shugar/components/calendar/compact",
+   "downloads": 260,
+   "likes": 0,
+   "bookmarks": 26
+  },
+  {
+   "uid": "shugar/shugar__calendar__presets",
+   "author": "shugar",
+   "name": "calendar",
+   "slug": "calendar",
+   "url": "https://21st.dev/@shugar/components/calendar/presets",
+   "downloads": 260,
+   "likes": 0,
+   "bookmarks": 24
+  },
+  {
+   "uid": "shugar/shugar__calendar__min-and-max-dates",
+   "author": "shugar",
+   "name": "calendar",
+   "slug": "calendar",
+   "url": "https://21st.dev/@shugar/components/calendar/min-and-max-dates",
+   "downloads": 260,
+   "likes": 0,
+   "bookmarks": 21
+  },
+  {
+   "uid": "shugar/shugar__calendar__stacked",
+   "author": "shugar",
+   "name": "calendar",
+   "slug": "calendar",
+   "url": "https://21st.dev/@shugar/components/calendar/stacked",
+   "downloads": 260,
+   "likes": 0,
+   "bookmarks": 16
+  },
+  {
+   "uid": "shugar/shugar__calendar__presets-with-default-value",
+   "author": "shugar",
+   "name": "calendar",
+   "slug": "calendar",
+   "url": "https://21st.dev/@shugar/components/calendar/presets-with-default-value",
+   "downloads": 260,
+   "likes": 0,
+   "bookmarks": 1
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 7
+}

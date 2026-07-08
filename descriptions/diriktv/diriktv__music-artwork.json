@@ -1,0 +1,86 @@
+{
+ "uid": "diriktv/components/diriktv/music-artwork",
+ "name": "music-artwork",
+ "slug": "music-artwork",
+ "author": "diriktv",
+ "source_path": "components/diriktv/diriktv__music-artwork.tsx",
+ "url": "https://21st.dev/@diriktv/components/music-artwork",
+ "preview_url": "https://cdn.21st.dev/diriktv/music-artwork/default/preview.1748476058019.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 95,
+ "likes": 0,
+ "bookmarks": 341,
+ "created_at": "2025-05-28T23:47:39.580705",
+ "original_prompt": "A music artwork that has a background vinyl animation. ",
+ "what_it_does": "Renders a square album artwork card with a spinning vinyl record that slides out from behind it on hover. Clicking the artwork toggles a play/pause state, and the vinyl spins at different speeds for songs (0.75 rev/s) versus albums (0.55 rev/s) while pausing preserves the current rotation angle. A cursor-following tooltip displays the artist and track name on desktop, while a mobile-only inline caption appears when hovered.",
+ "design_language": "Music-player skeuomorphism with a real vinyl record image peeking out from the album sleeve. Soft drop shadows, neutral-toned backdrops, and a hover scale-105 lift give the card a tactile feel. The tooltip uses dark glassmorphism (backdrop-blur-md over neutral-900/90) with a subtle border, while loading states use neutral skeleton pulses.",
+ "aesthetic": "vintage music player, vinyl-jockey hover detail, streaming-app card",
+ "components_breakdown": [
+  "MusicArtwork (default export): album art card with hover tooltip, vinyl animation, and play/pause toggle",
+  "Inline loading skeleton: pulse-animated neutral placeholder when isLoading is true",
+  "Vinyl record layer: absolutely-positioned Image with CSS keyframe spin, rotation-preserving pause/resume"
+ ],
+ "key_features": [
+  "Rotation-preserving play/pause using DOMMatrix to read the computed transform angle",
+  "Different spin speeds for songs vs albums (1/0.75s vs 1/0.55s per revolution)",
+  "Cursor-following tooltip with viewport-edge clamping (right/top/bottom collision)",
+  "Loading skeleton state and image error fallback",
+  "Mobile-only inline caption that swaps in for the desktop tooltip",
+  "Responsive sizing (w-48/h-48 on mobile, w-64/h-64 on desktop)"
+ ],
+ "interactions": [
+  "Hover: slides vinyl in from left, reveals play/pause button, shows cursor-following tooltip",
+  "Click: toggles play/pause and starts or stops the vinyl spin animation",
+  "Mouse move (when hovered): updates tooltip position via requestAnimationFrame",
+  "Image load/error: flips imageLoaded state to remove skeleton"
+ ],
+ "when_to_use": [
+  "Music streaming UIs that want a tactile album card",
+  "Artist/track hover previews in playlists or search results",
+  "Vinyl-themed marketing pages for music releases",
+  "Portfolio pieces showing music-cover interactions"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical contexts needing keyboard-only control (no keyboard handler here)",
+  "Pages with many simultaneous album cards — the global mousemove listener and 3D transforms could feel heavy",
+  "Apps that need a real audio player (this only animates the vinyl, no audio)"
+ ],
+ "accessibility_notes": "The play/pause control is a div with onClick and no keyboard handler or role, so it is not operable via keyboard or screen reader. The tooltip is decorative and hidden on mobile, and images have alt text.",
+ "customization_guide": "Props (artist, music, albumArt, isSong, isLoading) drive all content and behavior; tweak spin speeds via the spinDuration constants and tooltip dimensions via the inline numeric constants. Colors, border radius, and shadow are Tailwind utilities that can be swapped, but the vinyl image URL is hard-coded to pngimg.com so it would need to be replaced for production.",
+ "dependencies": {
+  "runtime": [
+   "next/image"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 235,
+ "tags": [
+  "music-player",
+  "card",
+  "vinyl-animation",
+  "hover-animation",
+  "tooltip",
+  "skeleton-loading",
+  "skeuomorphic",
+  "image",
+  "next-image",
+  "play-pause",
+  "responsive",
+  "marketing"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

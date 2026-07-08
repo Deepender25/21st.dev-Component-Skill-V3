@@ -1,0 +1,91 @@
+{
+ "uid": "user_hardp/components/user_hardp/user-avatars",
+ "name": "user-avatars",
+ "slug": "user-avatars",
+ "author": "user_hardp",
+ "source_path": "components/user_hardp/user_hardp__user-avatars.tsx",
+ "url": "https://21st.dev/@user_hardp/components/user-avatars",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "Renders a horizontally stacked list of overlapping circular user avatars with a `+N` overflow bubble when the user count exceeds `maxVisible`. On hover/focus of an avatar, that avatar scales up (default 1.2×) and adjacent avatars shift outward to make room — a 'fan out' effect. A tooltip with the user's name appears above or below the hovered avatar. Supports right-to-left ordering and an 'overlap only' mode that disables the shift.",
+ "design_language": "Clean shadcn-influenced avatar stack — white border, shadow-md, rounded-full bubbles with object-cover images. Tooltip is a black pill (rounded-md) with white text. Animation is spring physics via framer-motion (stiffness 200, damping 20).",
+ "aesthetic": "SaaS dashboard avatar stack with spring-physics hover fan-out.",
+ "components_breakdown": [
+  "UserAvatars: main component accepting users[], size, maxVisible, overlap, focusScale, isRightToLeft, isOverlapOnly, tooltipPlacement",
+  "Avatar motion.div: per-user bubble that scales on hover and shifts siblings outward",
+  "Overflow bubble: rendered when users.length > maxVisible, showing +N count",
+  "Tooltip motion.div: AnimatePresence-driven tooltip with user.name"
+ ],
+ "key_features": [
+  "Overlapping avatar stack with configurable overlap percentage (default 60%)",
+  "Hover/focus scales the avatar (focusScale, default 1.2) and shifts neighbors outward",
+  "Overflow `+N` bubble when users exceed maxVisible (default 7)",
+  "Optional right-to-left ordering",
+  "Optional 'overlap only' mode that suppresses the shift",
+  "Tooltip with user.name, top or bottom placement",
+  "Spring physics (stiffness 200, damping 20) for tactile feel"
+ ],
+ "interactions": [
+  "Hover: scales the avatar up, shifts adjacent avatars outward, shows tooltip",
+  "Focus: same as hover (keyboard accessible via tabIndex=0)",
+  "Enter/Space keydown: triggers hover state for keyboard users",
+  "Mouse leave / blur: returns to rest"
+ ],
+ "when_to_use": [
+  "Comment threads, reaction lists, and participant rosters",
+  "Project dashboards showing team members",
+  "Anywhere a list of users needs to fit in limited horizontal space"
+ ],
+ "when_not_to_use": [
+  "When users need to be individually clickable for navigation (no onClick handler)",
+  "In dense data tables where the hover scale is distracting",
+  "When the user list is small enough to show all avatars without overlap"
+ ],
+ "accessibility_notes": "Each avatar has `role=\"img\"`, `aria-label` with user.name, `tabIndex=0`, and focus-ring styling. Tooltip has `role=\"tooltip\"`. Enter/Space keydown triggers the hover state for keyboard users. Good keyboard support overall.",
+ "customization_guide": "Pass `users` (array of { id, name, image }), `size` (px, default 56), `maxVisible` (default 7), `overlap` (0-100, default 60), `focusScale` (default 1.2), `isRightToLeft`, `isOverlapOnly`, `tooltipPlacement` ('top'|'bottom'). Override container styling via `className`.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 159,
+ "tags": [
+  "avatar",
+  "avatar-stack",
+  "user-list",
+  "framer-motion",
+  "tailwind",
+  "shadcn",
+  "spring-physics",
+  "hover-animation",
+  "tooltip",
+  "overflow",
+  "saas",
+  "design-system",
+  "accessibility"
+ ],
+ "similar_components": [
+  "user_hardp/sparkle-card",
+  "user_hardp/interactive-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

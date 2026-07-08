@@ -1,0 +1,143 @@
+{
+ "uid": "aceternity/aceternity/background-gradient-animation",
+ "name": "BackgroundGradientAnimation",
+ "slug": "background-gradient-animation",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__background-gradient-animation.tsx",
+ "url": "https://21st.dev/@aceternity/components/background-gradient-animation",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/background-gradient-animation.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 1666,
+ "likes": 53,
+ "bookmarks": 1094,
+ "created_at": "2024-12-23T13:16:21.399443",
+ "original_prompt": "A smooth and elegant background gradient animation that changes the gradient position over time.",
+ "what_it_does": "Fills the viewport with five large radial-gradient blobs (each with its own keyframe animation and transform-origin) blended in hard-light mode over a CSS-var linear-gradient backdrop. An optional pointer-following blob tracks the cursor with easing, and an SVG gooey filter (feGaussianBlur + feColorMatrix) blends the blobs in non-Safari browsers.",
+ "design_language": "Aurora/liquid-blob background in saturated neon (blue, magenta, cyan, red, gold) over a purple-to-navy gradient base. The SVG gooey filter gives the blobs a 'metaball' quality in Chrome/Firefox; Safari falls back to a plain blur-2xl. The interactive pointer blob adds a sixth radial that follows the cursor with a 1/20 lerp.",
+ "aesthetic": "Liquid metaball gradient background, vivid neon.",
+ "components_breakdown": [
+  "BackgroundGradientAnimation — main component with all props (colors, size, blending, interactive)",
+  "SVG filter — hidden <svg> defining #blurMe (feGaussianBlur + feColorMatrix gooey)",
+  "Five animated blob divs — radial-gradient circles with animate-first through animate-fifth keyframes",
+  "Interactive pointer blob — tracks mouse with lerp via curX/curY/tgX/tgY state",
+  "Children wrapper — content rendered above the gradients"
+ ],
+ "key_features": [
+  "Five animated radial-gradient blobs with hard-light blend mode",
+  "SVG gooey filter (feGaussianBlur stdDeviation=10 + feColorMatrix values=18) for metaball look",
+  "Pointer-following blob with 1/20 lerp easing (toggleable via interactive prop)",
+  "Safari detection (userAgent) to fall back from SVG filter to blur-2xl",
+  "All colors driven by CSS variables (--first-color through --fifth-color, --pointer-color) set on document.body"
+ ],
+ "interactions": [
+  "Mouse move over the interactive blob updates target X/Y; rAF-like lerp animates the cursor blob",
+  "Blobs continuously animate via CSS keyframes (animate-first/second/third/fourth/fifth)"
+ ],
+ "when_to_use": [
+  "Hero backgrounds needing vivid, organic motion (gradient mesh aesthetic)",
+  "Creative landing pages where the background is part of the brand",
+  "Sections that should feel 'alive' without imagery"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages — 5 animated blobs + SVG filter is GPU-heavy",
+  "Light-mode pages — the dark gradient base and saturated blobs assume dark canvas",
+  "Sections with text overlay requiring high contrast — blobs reduce readability"
+ ],
+ "accessibility_notes": "Purely decorative — blobs are pointer-events-none except the interactive one (which is also pointer-events-none for actual interaction, it just tracks). The SVG gooey filter is hidden. No prefers-reduced-motion guard.",
+ "customization_guide": "Override the five color props (firstColor through fifthColor), gradientBackgroundStart/End, pointerColor, size, and blendingValue (try 'screen', 'overlay', 'soft-light'). Set interactive=false to disable the pointer blob. The animation speed is governed by the animate-first/second/etc. keyframes in your Tailwind config.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 181,
+ "tags": [
+  "background-effect",
+  "gradient",
+  "blob",
+  "metaball",
+  "gooey-filter",
+  "interactive",
+  "neon",
+  "dark-mode",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/aurora-background",
+  "aceternity/wavy-background",
+  "aceternity/vortex"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "rgb(0,17,82)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "rgb(108,0,162)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "--fifth-color",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--first-color",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--fourth-color",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--gradient-background-end",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--gradient-background-start",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--pointer-color",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--second-color",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--third-color",
+    "format": "css-var",
+    "role": "theme-token"
+   }
+  ],
+  "customizable_via": [
+   "css-variables"
+  ],
+  "customization_notes": "Uses CSS variables (--fifth-color, --first-color, --fourth-color, --gradient-background-end, --gradient-background-start). Override these in your globals.css to recolor.",
+  "color_count_detected": 10
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "uid": "isaiahbjork/components/isaiahbjork/animated-status-badge",
+ "name": "animated-status-badge",
+ "slug": "animated-status-badge",
+ "author": "isaiahbjork",
+ "source_path": "components/isaiahbjork/isaiahbjork__animated-status-badge.tsx",
+ "url": "https://21st.dev/@isaiahbjork/components/animated-status-badge",
+ "preview_url": "https://cdn.21st.dev/isaiahbjork/animated-status-badge/default/preview.png?v=1",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-31T20:14:19.590506",
+ "original_prompt": null,
+ "what_it_does": "A controlled status badge triggered by a boolean prop that runs a two-phase animation: a yellow 'Running' badge with a spinning Loader2 icon slides up and holds for 3 seconds, then exits and after a 300ms delay a green 'Completed' badge with a Check icon slides up, holds for 3 seconds, and disappears. onAnimationComplete fires after the full cycle.",
+ "design_language": "Tiny pill badges with semantic colors (yellow running, green completed), subtle borders, soft shadow, and monospace icon-plus-text layout. The slide-up-and-out motion is consistent across both phases.",
+ "aesthetic": "compact status indicator, async task feedback",
+ "components_breakdown": [
+  "AnimatedStatusBadge (named export): absolutely positioned badge that toggles between Running and Completed",
+  "Running badge: yellow pill with Loader2 spin and 'Running' label",
+  "Completed badge: green pill with Check icon and 'Completed' label",
+  "Sequence controller: setTimeout chain driving isAnimating then isCompleted then hide"
+ ],
+ "key_features": [
+  "Two-phase animation: Running (3s) then Completed (3s)",
+  "Slide-up entrance, slide-up-then-down exit with scale-down",
+  "Spinning Loader2 icon during Running phase",
+  "300ms delay between Running exit and Completed entrance",
+  "Controlled via trigger boolean prop",
+  "onAnimationComplete callback when full cycle ends"
+ ],
+ "interactions": [
+  "Parent sets trigger=true to start the sequence",
+  "Sequence auto-advances and self-clears",
+  "onAnimationComplete fires when done"
+ ],
+ "when_to_use": [
+  "Inline async task feedback (save, sync, deploy) on cards or buttons",
+  "Compact status indicator next to a label or in a header",
+  "Confirmation animations after a user action",
+  "List item status that needs to feel alive"
+ ],
+ "when_not_to_use": [
+  "Persistent status displays (this auto-dismisses after 6+ seconds)",
+  "Critical error states needing user acknowledgement",
+  "Apps requiring reduced-motion handling (the spin has no fallback)"
+ ],
+ "accessibility_notes": "The badge is purely visual with no role='status' or aria-live, so screen readers won't announce the running/completed transitions. The Loader2 spin has no reduced-motion guard.",
+ "customization_guide": "Drive via the trigger prop; onAnimationComplete fires when done. The 3-second phase durations are hardcoded in setTimeout calls — adjust for shorter or longer cycles. Colors and labels are hardcoded Tailwind classes per phase.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 99,
+ "tags": [
+  "status-badge",
+  "animation",
+  "framer-motion",
+  "lucide-react",
+  "spinner",
+  "confirmation",
+  "async",
+  "feedback",
+  "compact",
+  "interactive",
+  "controlled"
+ ],
+ "similar_components": [
+  "isaiahbjork/card-status-list",
+  "isaiahbjork/animated-download"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

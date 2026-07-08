@@ -1,0 +1,77 @@
+{
+ "uid": "designali-in/components/designali-in/vector-field",
+ "name": "vector-field",
+ "slug": "vector-field",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__vector-field.tsx",
+ "url": "https://21st.dev/@aliimam/components/vector-field",
+ "preview_url": "https://cdn.21st.dev/designali-in/vector-field/default/preview.1760760492713.png",
+ "video_url": "https://cdn.21st.dev/designali-in/vector-field/default/video.1760760492713.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 4,
+ "likes": 0,
+ "bookmarks": 39,
+ "created_at": "2025-10-18T04:08:25.05911",
+ "original_prompt": "Vector Field with color props",
+ "what_it_does": "Renders a full-viewport canvas covered by a grid of short line segments ('vectors') that always point away from the cursor. Each frame, every grid point computes a heading from a fixed calcVec function (atan2 of (-x-y, y-x)) based on its offset from the cursor, then draws a line of length vectorSize in that direction. The background can be transparent or theme-aware (prefers-color-scheme), and the grid rebuilds on resize.",
+ "design_language": "Minimalist generative vector-field aesthetic with monochrome blue lines on a transparent or theme-aware background. The math-driven heading produces a smooth rotational flow around the cursor.",
+ "aesthetic": "Interactive generative vector-field background.",
+ "components_breakdown": [
+  "VectorField: stateful canvas component owning the vector grid, mouse position, and rAF loop",
+  "initializeVectors: builds a grid of {x, y} points spaced by the proximity prop",
+  "calcVec: fixed math function returning atan2(-x-y, y-x) for the heading",
+  "animate: per-frame clears (or fills) the canvas and strokes a line at each grid point"
+ ],
+ "key_features": [
+  "Grid of vectors spaced by the configurable proximity prop",
+  "Per-vector heading derived from a fixed calcVec function of cursor offset",
+  "Transparent background by default; optional theme-aware fill via prefers-color-scheme",
+  "Configurable lineColor, lineWeight, vectorSize, fullHeight, and transparent via props",
+  "Rebuilds the grid on window resize"
+ ],
+ "interactions": [
+  "Move the mouse to redirect every vector on the canvas"
+ ],
+ "when_to_use": [
+  "Hero backgrounds that need an interactive flow-field",
+  "Generative-art showcases",
+  "Tech or data-viz brand sites"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices (full-viewport rAF with many strokes)",
+  "Sections where the fixed overlay would intercept content"
+ ],
+ "accessibility_notes": "Purely decorative canvas with no role or label. Mark aria-hidden externally and respect prefers-reduced-motion.",
+ "customization_guide": "Tune backgroundColor, lineColor, lineWeight, proximity, vectorSize, fullHeight, and transparent via props. The calcVec heading function is hardcoded — edit it to change the field's flow pattern.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 122,
+ "tags": [
+  "canvas",
+  "background-effect",
+  "vector-field",
+  "interactive",
+  "mouse-tracking",
+  "generative-art",
+  "animation",
+  "minimalist",
+  "hero",
+  "flow-field"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,79 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/image-comparison-slider",
+ "name": "image-comparison-slider",
+ "slug": "image-comparison-slider",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__image-comparison-slider.tsx",
+ "url": "https://21st.dev/@thanh/components/image-comparison-slider",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/image-comparison-slider/default/preview.1749003393329.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/image-comparison-slider/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 833,
+ "likes": 0,
+ "bookmarks": 1185,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "an image comparison slider with a draggable before/after handle",
+ "what_it_does": "Renders a before/after image comparison slider where two images are stacked, with the top (after) image revealed via a clip-path inset that's driven by sliderPosition state (0-100%). A draggable vertical handle with a circular grip lets the user scrub between the two images via mouse or touch. The handle scales up to 110% with a stronger shadow while dragging.",
+ "design_language": "Clean utility-first image comparison with rounded-xl corners, shadow-2xl container, white/80 handle bar, and a white rounded-full grip with a chevron icon. The aesthetic is minimal SaaS — no decorative elements, just the comparison content.",
+ "aesthetic": "Minimal before/after image comparison slider for product showcases.",
+ "components_breakdown": [
+  "ImageComparison (named export) — top-level container holding before/after images + slider handle, with mouse and touch drag handlers"
+ ],
+ "key_features": [
+  "Dual-image layering with clip-path inset driven by sliderPosition (0-100%)",
+  "Mouse drag (mousedown/mousemove/mouseup) and touch drag (touchstart/touchmove/touchend) support",
+  "Global window mouseup listener ensures drag stops even when cursor leaves the component",
+  "Position clamping between 0 and 100 to keep the handle in bounds",
+  "Drag-active visual state: handle scales to 110% with shadow-xl",
+  "Images are draggable=false to prevent native image drag"
+ ],
+ "interactions": [
+  "Drag the handle horizontally to reveal more of the after image",
+  "Touch-and-drag works on mobile via touch events",
+  "Releasing the mouse or finishing touch ends the drag state"
+ ],
+ "when_to_use": [
+  "Portfolio sites showcasing before/after retouching or design work",
+  "Product pages comparing old vs new versions or features",
+  "Photo editing or AI tool landing pages demonstrating transformations",
+  "Anywhere a visual A/B comparison strengthens the message"
+ ],
+ "when_not_to_use": [
+  "Keyboard-only contexts — there's no keyboard slider support (no role='slider', no arrow keys)",
+  "Pages where the two images don't share aspect ratios — object-cover will crop differently",
+  "Apps that need screen-reader announcements of the comparison state"
+ ],
+ "accessibility_notes": "The slider handle is a plain div with no role='slider', no tabindex, no aria-label, and no keyboard handler — keyboard and screen-reader users cannot operate it. Images have alt text, which is good. Adding role='slider' with aria-valuenow/min/max and arrow-key handlers would make this accessible.",
+ "customization_guide": "Pass beforeImage and afterImage URLs plus optional altBefore/altAfter strings. The container is max-w-4xl — adjust in the className for different widths. The handle styling (white/80, w-1.5, grip h-12 w-12) is in the JSX. To make it accessible, add role='slider', aria-valuenow={Math.round(sliderPosition)}, aria-valuemin={0}, aria-valuemax={100}, tabIndex={0}, and onKeyDown for arrow keys.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 95,
+ "tags": [
+  "image",
+  "slider",
+  "comparison",
+  "before-after",
+  "drag-and-drop",
+  "touch",
+  "marketing",
+  "showcase",
+  "tailwind",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

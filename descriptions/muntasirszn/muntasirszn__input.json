@@ -1,0 +1,92 @@
+{
+ "uid": "muntasirszn/components/muntasirszn/input",
+ "name": "input",
+ "slug": "input",
+ "author": "muntasirszn",
+ "source_path": "components/muntasirszn/muntasirszn__input.tsx",
+ "url": "https://21st.dev/@muntasirszn/components/input",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders a text input with a GSAP-animated radial gradient that follows the cursor on hover, creating a spotlight effect on the input border. The gradient (blue #3b82f6) grows from 0px to 100px radius on mouse enter, follows the mouse on move, and shrinks back to 0px on leave. The input itself has dark-mode-aware styling with focus-visible ring.",
+ "design_language": "Minimalist input with mouse-reactive gradient border — bg-gray-50 (dark: bg-zinc-800), no native border, 2px focus-visible ring, and a p-[2px] container that holds the animated radial-gradient overlay. The spotlight uses #3b82f6 (blue-500) fading to transparent at 80%.",
+ "aesthetic": "Spotlight input for forms wanting subtle mouse-reactive accents.",
+ "components_breakdown": [
+  "Input — function component accepting ref, className, type, and standard input props",
+  "containerRef — wraps the input in a relative p-[2px] div",
+  "gradientRef — absolute inset-0 div that holds the GSAP-animated radial gradient",
+  "handleMouseMove — updates gradient to follow cursor at 100px radius (0.1s duration)",
+  "handleMouseEnter — grows gradient from 0 to 100px (0.3s duration)",
+  "handleMouseLeave — shrinks gradient back to 0px (0.3s duration)",
+  "useGSAP — scopes gsap.set and gsap.to calls to the container"
+ ],
+ "key_features": [
+  "GSAP-animated radial gradient that follows the cursor",
+  "100px spotlight radius (configurable via radius constant)",
+  "Smooth enter (0.3s) / move (0.1s) / leave (0.3s) durations",
+  "useGSAP scope for cleanup",
+  "Dark-mode-aware input styling (bg-gray-50 / bg-zinc-800)",
+  "2px focus-visible ring (neutral-400 / neutral-600)",
+  "Disabled state with opacity-50 and cursor-not-allowed",
+  "File input styling (file:border-0, file:bg-transparent)"
+ ],
+ "interactions": [
+  "Mouse enter: gradient grows from 0 to 100px at cursor position",
+  "Mouse move: gradient follows cursor (100px radius)",
+  "Mouse leave: gradient shrinks back to 0px",
+  "Focus: 2px neutral ring appears"
+ ],
+ "when_to_use": [
+  "Form inputs wanting a subtle mouse-reactive spotlight",
+  "Auth forms (login/signup) with premium feel",
+  "Search bars with hover affordance",
+  "Anywhere GSAP is already in the bundle"
+ ],
+ "when_not_to_use": [
+  "Apps without GSAP installed (heavyweight dep for a single input)",
+  "Mobile-first forms (hover doesn't apply on touch)",
+  "Forms with many inputs (each instance runs its own GSAP scope)"
+ ],
+ "accessibility_notes": "Real <input> with standard props spread, focus-visible ring, and disabled support. The gradient overlay is decorative (aria-hidden implicitly via no content).",
+ "customization_guide": "Change the radius constant (100) for a wider/narrower spotlight. Swap #3b82f6 for any color in the gsap background strings. The input styling (bg-gray-50, ring color) is tunable in the cn() className.",
+ "dependencies": {
+  "runtime": [
+   "gsap",
+   "@gsap/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 90,
+ "tags": [
+  "input",
+  "form",
+  "gsap",
+  "spotlight",
+  "mouse-reactive",
+  "gradient",
+  "hover-animation",
+  "primitive"
+ ],
+ "similar_components": [
+  "moumensoliman/expanding-search-dock-shadcnui",
+  "moumensoliman/volume-component-shadcnui"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,92 @@
+{
+ "uid": "ayushmxxn/components/ayushmxxn/3d-book-testimonial",
+ "name": "3d-book-testimonial",
+ "slug": "3d-book-testimonial",
+ "author": "ayushmxxn",
+ "source_path": "components/ayushmxxn/ayushmxxn__3d-book-testimonial.tsx",
+ "url": "https://21st.dev/@ayushmxxn/components/3d-book-testimonial",
+ "preview_url": "https://cdn.21st.dev/larsen66/3d-book-testimonial/default/preview.1750533934264.png",
+ "video_url": "https://cdn.21st.dev/larsen66/3d-book-testimonial/default/video.1750533934264.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 53,
+ "likes": 0,
+ "bookmarks": 101,
+ "created_at": "2025-06-21T19:25:39.673438",
+ "original_prompt": "Here is 3d book testimonial",
+ "what_it_does": "Renders a flip-through virtual book (using react-pageflip HTMLFlipBook) with a black cover page (Serenity UI logo + tagline), an index page listing all testimonials with their page numbers, one testimonial page per entry (avatar, name, job title, quote, gold/grey star rating), and a final 'Thank You' back cover. Clicking an index entry calls book.pageFlip().flip(pageNum) to jump straight to that testimonial. Portrait mode is enabled on screens smaller than 640px.",
+ "design_language": "Editorial book metaphor: 300x450 fixed-size pages with showCover, drawShadow, and a 1000ms flippingTime. Cover and back cover are bg-black with white serif text (font-serif) and a white divider rule; interior pages are bg-gray-200 / bg-zinc-200 with gray-400 page-number labels in the corner and a centered testimonial card layout. Star ratings are inline SVG paths filled #FFA800 (gold) or #CBD5E1 (empty).",
+ "aesthetic": "Skeuomorphic flipbook testimonial showcase, editorial / product-launch feel.",
+ "components_breakdown": [
+  "Component (named export): composes the HTMLFlipBook with cover, index, testimonial pages, and back cover; holds the book ref and exposes handleFlip(pageNum) for index navigation"
+ ],
+ "key_features": [
+  "react-pageflip HTMLFlipBook with realistic page-turning physics, showCover, and drawShadow",
+  "Index page lists each testimonial with name, avatar, and page number; click jumps to that page via pageFlip().flip(pageNum) + flipNext()",
+  "Per-testimonial page: avatar, name, job title, quote, and gold/grey star rating rendered via SVG paths",
+  "Responsive: usePortrait enabled when screen < 640px via @react-hook/media-query",
+  "Configurable flippingTime (1000ms), showPageCorners, mobileScrollSupport, clickEventForward",
+  "Cover and back cover are branded 'Serenity UI' pages with serif typography"
+ ],
+ "interactions": [
+  "Click an index entry: book flips to that testimonial page",
+  "Drag / click page corners: HTMLFlipBook performs the page-flip animation",
+  "Swipe on mobile: mobileScrollSupport + portrait mode",
+  "Page-flip and state-change events fire onFlip and onChangeState (currently just console.log)"
+ ],
+ "when_to_use": [
+  "Launch pages that want a memorable, skeuomorphic testimonial showcase",
+  "Product pages where reading endorsements as a 'book' reinforces the brand narrative",
+  "Marketing surfaces on desktop with a mobile fallback",
+  "Portfolios that benefit from an unusual, tactile content browser"
+ ],
+ "when_not_to_use": [
+  "Apps that need to surface all testimonials at once (book shows one page spread at a time)",
+  "Accessibility-critical flows (page-flip is mouse/touch driven and not keyboard-operable)",
+  "Bundles that can't ship react-pageflip and its DOM weight",
+  "Surfaces needing inline star ratings only (the book is the whole point)"
+ ],
+ "accessibility_notes": "The flipbook is gesture-driven with no keyboard path; the index entries are <li> with onClick and no role/tabindex. Screen readers will see the page content but cannot navigate via the index. Add role='button' tabIndex={0} onKeyDown to the index entries, and consider an aria-live announcement on flip events.",
+ "customization_guide": "Pass testimonials: {image?, text, name, jobtitle, rating}[]. The cover logo currently points at a placeholder imgur URL (SerenityLogoPlaceholder.png) — replace with your own asset. Page dimensions (300x450), flippingTime (1000ms), and usePortrait breakpoint (640px) are all in the JSX props. The index link -> handleFlip(index + 2) mapping assumes the cover and index take pages 0 and 1.",
+ "dependencies": {
+  "runtime": [
+   "react-pageflip",
+   "@react-hook/media-query",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 129,
+ "tags": [
+  "testimonial",
+  "book",
+  "page-flip",
+  "react-pageflip",
+  "interactive",
+  "marketing",
+  "social-proof",
+  "star-rating",
+  "next-image",
+  "responsive",
+  "skeuomorphic",
+  "ui"
+ ],
+ "similar_components": [
+  "ayushmxxn/typewriter-testimonial",
+  "ayushmxxn/voice-testimonial",
+  "ayushmxxn/testimonials",
+  "ayushmxxn/3d-flip-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

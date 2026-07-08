@@ -1,0 +1,91 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/animated-shader-background",
+ "name": "animated-shader-background",
+ "slug": "animated-shader-background",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__animated-shader-background.tsx",
+ "url": "https://21st.dev/@thanh/components/animated-shader-background",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/animated-shader-background/default/preview.1749003393329.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/animated-shader-background/default/video.1749003393329.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 1814,
+ "likes": 0,
+ "bookmarks": 1705,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a real-time animated shader background built with Three.js and GLSL",
+ "what_it_does": "Renders a full-viewport animated aurora-like shader background using Three.js with a custom GLSL fragment shader. The shader layers fractional Brownian motion noise across 35 iterations, producing flowing multi-hued ribbons that shift and pulse over time. It auto-resizes to the window and cleans up its WebGL context on unmount.",
+ "design_language": "Cyberpunk-leaning generative art with no UI chrome, leaning entirely on shader-driven color washes. The aesthetic is non-representational and ambient, with a near-black base pierced by saturated blue, violet, and magenta aurora streaks. No layout, no typography — purely a painterly backdrop.",
+ "aesthetic": "Trippy shader-driven aurora background for hero sections and creative landing pages.",
+ "components_breakdown": [
+  "AnoAI (default export) — mounts a full-screen Three.js canvas running a custom ShaderMaterial with an iTime-driven fragment shader"
+ ],
+ "key_features": [
+  "Custom GLSL fragment shader with FBM noise and 35-iteration aurora accumulation loop",
+  "OrthographicCamera + PlaneGeometry full-screen quad setup",
+  "Auto-resize via window resize listener with iResolution uniform updates",
+  "Proper cleanup of geometry, material, renderer, and animation frame on unmount"
+ ],
+ "interactions": [
+  "No direct user interaction — purely time-based animation that runs continuously",
+  "Window resize updates the canvas and shader resolution uniform"
+ ],
+ "when_to_use": [
+  "Hero section background for creative agencies or AI product launches",
+  "Ambient backdrop for portfolios that want a distinctive, generative feel",
+  "Marketing pages that benefit from motion without distracting foreground content",
+  "Demo/showcase sites where the background is itself the product"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices — 35-iteration fragment loops are GPU-heavy",
+  "Content-heavy pages where the moving background harms readability",
+  "Accessibility-sensitive contexts that need reduced motion"
+ ],
+ "accessibility_notes": "The shader is purely decorative and never pauses for prefers-reduced-motion, which can be problematic for motion-sensitive users. It contains no focusable or semantic elements.",
+ "customization_guide": "Tweak the aurora colors inside the `auroraColors` vec4 expression in the fragment shader, or change iteration count (35.0) and noise octaves (NUM_OCTAVES) for performance vs detail tradeoffs. The mat2 warp matrix `mat2(6.0, -4.0, 4.0, 6.0)` controls ribbon direction and density.",
+ "dependencies": {
+  "runtime": [
+   "three",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 123,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "glsl",
+  "aurora",
+  "hero",
+  "marketing",
+  "generative-art",
+  "webgl",
+  "animated"
+ ],
+ "similar_components": [
+  "minhxthanh/shader-background",
+  "minhxthanh/animated-infinity-background",
+  "minhxthanh/black-hole-vortex-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

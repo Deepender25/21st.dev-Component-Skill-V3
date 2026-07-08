@@ -1,0 +1,88 @@
+{
+ "uid": "arhamkhnz/components/arhamkhnz/radial-intro",
+ "name": "radial-intro",
+ "slug": "radial-intro",
+ "author": "arhamkhnz",
+ "source_path": "components/arhamkhnz/arhamkhnz__radial-intro.tsx",
+ "url": "https://21st.dev/@arhamkhnz/components/radial-intro",
+ "preview_url": "https://cdn.21st.dev/arhamkhnz/radial-intro/default/preview.1762882208925.png",
+ "video_url": "https://cdn.21st.dev/arhamkhnz/radial-intro/default/video.1762882208925.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 43,
+ "likes": 0,
+ "bookmarks": 216,
+ "created_at": "2025-11-11T17:30:14.20182",
+ "original_prompt": "A circular intro animation component that arranges elements in a radial layout, smoothly transitioning them into orbit with looping motion.",
+ "what_it_does": "Renders an intro animation that lifts N images into a stage, places them at evenly-spaced angles around the center, then starts a continuous clockwise orbit of the arms while each image counter-rotates to stay upright. The choreography is sequenced with delays: image lift-in at 250ms, orbit placement at 700ms, continuous spin at 1300ms. Built on motion/react's useAnimate with imperative animation sequences.",
+ "design_language": "Clean orbital-system aesthetic with rounded-full square images rotating around an invisible center. The spring-based placement (stiffness 300, damping 35) gives a settled, weighted feel; the 30-second linear spin is slow and ambient. No background or chrome — just the orbiting images.",
+ "aesthetic": "ambient orbiting image constellation",
+ "components_breakdown": [
+  "qsa / angleOf / armOfImg — DOM query helpers for reading data-angle and walking to parent arms",
+  "Component (named export) — uses motion/react's useAnimate + delay to choreograph a lift-in → place → spin sequence across arm and image elements"
+ ],
+ "key_features": [
+  "N images placed at evenly-spaced 360/N degree angles around a center",
+  "Three-phase choreography: lift-in (250ms), placement (700ms), continuous spin (1300ms)",
+  "Arms rotate clockwise while images counter-rotate to stay upright",
+  "Slow 30-second linear continuous spin",
+  "Spring-based placement transition (stiffness 300, damping 35)",
+  "Configurable stageSize and imageSize",
+  "LayoutGroup + layoutId for smooth element identity across phases"
+ ],
+ "interactions": [
+  "On mount images lift in from below",
+  "Arms spring to their target angles around the center",
+  "After placement, arms and images begin a continuous 30s rotation",
+  "No user interaction — purely an ambient intro animation"
+ ],
+ "when_to_use": [
+  "App or website intro/load animations showcasing a set of logos or avatars",
+  "Team or partner constellation visuals on about pages",
+  "Hero section ambient motion behind a central headline",
+  "Onboarding screens revealing feature icons"
+ ],
+ "when_not_to_use": [
+  "Pages where continuous motion would distract from reading",
+  "Performance-sensitive mobile contexts (multiple infinite animations)",
+  "Accessibility-strict contexts (no reduced-motion guard, decorative-only)",
+  "Anywhere you need user control over the orbit"
+ ],
+ "accessibility_notes": "Images use the item.name as alt text, so they're labeled for screen readers. The continuous orbit is purely decorative with no reduced-motion guard. No role or aria-label is set on the stage container.",
+ "customization_guide": "Pass `orbitItems` as an array of {id, name, src} and optionally tune `stageSize` (default 320) and `imageSize` (default 60). The choreography timings (250ms/700ms/1300ms) and spring constants are hardcoded in the useEffect — edit those to change the intro pace. The spin duration (30s) is in `spinConfig`.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 143,
+ "tags": [
+  "intro",
+  "orbit",
+  "radial",
+  "constellation",
+  "motion",
+  "spring",
+  "animation",
+  "marketing",
+  "hero",
+  "ambient"
+ ],
+ "similar_components": [
+  "arhamkhnz/radial-menu",
+  "anurag-mishra22/circular-reveal-heading"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

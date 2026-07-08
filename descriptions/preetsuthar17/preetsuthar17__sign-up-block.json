@@ -1,0 +1,96 @@
+{
+ "uid": "preetsuthar17/components/preetsuthar17/sign-up-block",
+ "name": "sign-up-block",
+ "slug": "sign-up-block",
+ "author": "preetsuthar17",
+ "source_path": "components/preetsuthar17/preetsuthar17__sign-up-block.tsx",
+ "url": "https://21st.dev/@hextaui/components/sign-up-block",
+ "preview_url": "https://cdn.21st.dev/preetsuthar17/sign-up-block/default/preview.1758425095009.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 59,
+ "likes": 0,
+ "bookmarks": 31,
+ "created_at": "2025-09-21T03:25:00.320614",
+ "original_prompt": "A complete sign-up form with validation, password strength requirements, and terms acceptance.",
+ "what_it_does": "A shadcn/ui-based sign-up form with six fields: first name, last name, email, password, confirm password, and an accept-terms checkbox. Validation requires all name fields, valid email regex, password ≥8 chars with uppercase+lowercase+number, matching confirm password, and accepted terms. On submit, simulates a 2-second loading state then shows a success card ('Account Created Successfully') with a button to sign up another account. Fields use the shadcn Input with leftIcon adornments and the shadcn Checkbox with label/description/error props.",
+ "design_language": "Clean shadcn-aligned auth card: CardHeader centered with title + description, CardContent with grid-cols-2 first/last name row and stacked remaining fields, CardFooter with full-width primary button + sign-in link. Error messages in text-sm text-red-600. Inputs use leftIcon (User, Mail, Lock) adornments.",
+ "aesthetic": "Modern SaaS sign-up form — clean, validated, with loading and success states.",
+ "components_breakdown": [
+  "SignUpBlock — default exported component with formData, errors, isLoading, isSuccess, showPassword, showConfirmPassword state",
+  "validateForm — checks all six fields with specific rules",
+  "handleInputChange — updates formData and clears field-specific errors",
+  "handleSubmit — validates, sets loading, awaits 2s, sets isSuccess, resets form",
+  "Success card — alternate render showing 'Account Created Successfully' with 'Sign Up Another Account' button",
+  "Form layout — CardHeader (title), CardContent (inputs), CardFooter (submit + sign-in link)"
+ ],
+ "key_features": [
+  "Six-field sign-up form with full validation",
+  "Password strength: ≥8 chars + uppercase + lowercase + number",
+  "Confirm password must match",
+  "Accept-terms checkbox required",
+  "Loading state on submit button (2-second simulated delay)",
+  "Success state with alternate card view",
+  "Field-level error display in red-600",
+  "shadcn/ui primitives (Card, Input, Label, Checkbox, Button)",
+  "Sign-in link in footer via next/link"
+ ],
+ "interactions": [
+  "Type in fields updates formData and clears errors",
+  "Click submit triggers validation → loading state → success card",
+  "Click 'Sign Up Another Account' returns to form"
+ ],
+ "when_to_use": [
+  "SaaS apps needing a complete sign-up form",
+  "Apps using shadcn/ui design pattern",
+  "Auth flows requiring strong password validation",
+  "Demo sign-up pages for design showcases"
+ ],
+ "when_not_to_use": [
+  "Production auth without wiring up real account creation",
+  "Apps needing OAuth providers (no social login buttons)",
+  "Apps not using next/link",
+  "Apps requiring email verification flow before success"
+ ],
+ "accessibility_notes": "Uses shadcn Label with htmlFor/id pairing for all fields. Inputs use leftIcon adornments (decorative). Error messages are text-sm red-600 but not linked via aria-describedby. The loading state disables the submit button. The success card has proper heading hierarchy. Note: the email regex in source has a typo (missing backslashes) — `^[^s@]+@[^s@]+.[^s@]+$` which may not match valid emails correctly.",
+ "customization_guide": "Wire handleSubmit to your real sign-up API (replace the setTimeout simulation). Fix the email regex (add backslashes: `^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$`). Adjust password strength rules in validateForm. Replace the success alert with a redirect or email-verification flow. Recolor via shadcn tokens.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "next",
+   "class-variance-authority"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 318,
+ "tags": [
+  "auth",
+  "sign-up",
+  "form",
+  "shadcn",
+  "validation",
+  "password-strength",
+  "loading-state",
+  "success-state",
+  "saas",
+  "ui-kit"
+ ],
+ "similar_components": [
+  "preetsuthar17/sign-in-block",
+  "preetsuthar17/full-screen-signup",
+  "preetsuthar17/checkout-block"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,82 @@
+{
+ "uid": "yashvw25/components/yashvw25/neon-flow",
+ "name": "neon-flow",
+ "slug": "neon-flow",
+ "author": "yashvw25",
+ "source_path": "components/yashvw25/yashvw25__neon-flow.tsx",
+ "url": "https://21st.dev/@yashvw25/components/neon-flow",
+ "preview_url": "https://cdn.21st.dev/yashvw25/neon-flow/default/preview.1768146697312.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 254,
+ "likes": 0,
+ "bookmarks": 850,
+ "created_at": "2026-01-11T15:51:43.116",
+ "original_prompt": "",
+ "what_it_does": "Renders a full-bleed Three.js canvas background of animated neon 'tubes' by dynamically importing the threejs-components TubesCursor module from a CDN at runtime. Tubes use a preset palette (pink, green, purple) with point lights in complementary colors, and clicking anywhere on the container randomizes the tube and light colors. Children passed to the component render in a pointer-events-none overlay above the canvas.",
+ "design_language": "Cyberpunk neon tubes background with bright point lights (intensity 200) and saturated pinks / greens / purples. The aesthetic is closest to a synthwave / Y2K rave visual — high-energy, full-bleed, decorative.",
+ "aesthetic": "synthwave neon tubes background",
+ "components_breakdown": [
+  "TubesBackground — React component that mounts a canvas, dynamically imports the TubesCursor module, manages initialization and exposes a click-to-randomize-colors handler"
+ ],
+ "key_features": [
+  "Runtime dynamic import of threejs-components TubesCursor from jsdelivr CDN",
+  "Preset tube colors (#f967fb, #53bc28, #6958d5) and 4 point-light colors",
+  "Click anywhere to randomize tube and light colors via setColors/setLightsColors",
+  "Accepts children that render in a pointer-events-none overlay",
+  "isLoaded state for downstream loading UI",
+  "Configurable enableClickInteraction flag"
+ ],
+ "interactions": [
+  "Click randomizes tube colors and light colors",
+  "Window resize handler (currently a no-op stub)",
+  "Pointer-events disabled on the overlay so clicks reach the canvas"
+ ],
+ "when_to_use": [
+  "Hero background for a synthwave / cyberpunk brand",
+  "Event or music landing pages",
+  "Generative-art showpiece",
+  "Anywhere a high-energy full-bleed visual is appropriate"
+ ],
+ "when_not_to_use": [
+  "Production sites that shouldn't depend on a CDN runtime import",
+  "Mobile-first contexts — Three.js + many point lights is GPU-heavy",
+  "Pages that must respect prefers-reduced-motion",
+  "Apps with strict CSP that blocks external script imports"
+ ],
+ "accessibility_notes": "Pure decorative canvas with no semantic content. No aria-label, no reduced-motion fallback. The dynamic CDN import may fail under strict CSP and the component swallows errors with console.error only.",
+ "customization_guide": "Pass children to overlay content above the canvas. Edit the tubes.colors and tubes.lights.colors arrays in the initTubes call to change the default palette. The CDN-pinned version (threejs-components@0.0.19) is hard-coded — bumping it requires updating the import URL.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 116,
+ "tags": [
+  "background-effect",
+  "neon",
+  "tubes",
+  "three-js",
+  "cyberpunk",
+  "synthwave",
+  "interactive",
+  "cdn-import",
+  "dynamic-import",
+  "full-bleed"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

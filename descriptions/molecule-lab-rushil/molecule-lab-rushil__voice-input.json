@@ -1,0 +1,86 @@
+{
+ "uid": "molecule-lab-rushil/components/molecule-lab-rushil/voice-input",
+ "name": "voice-input",
+ "slug": "voice-input",
+ "author": "molecule-lab-rushil",
+ "source_path": "components/molecule-lab-rushil/molecule-lab-rushil__voice-input.tsx",
+ "url": "https://21st.dev/@molecule-lab-rushil/components/voice-input",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a pill-shaped voice input button that toggles between a Mic icon (idle) and a rotating square (listening). When listening, an AnimatePresence-driven expansion reveals 12 vertical frequency bars that randomly jitter in height plus an MM:SS timer that increments every second. onStart/onStop callbacks fire when listening state changes.",
+ "design_language": "Clean voice-input pill with a Mic lucide icon that morphs into a rotating square while listening. The expanded state shows a 12-bar frequency visualizer with random heights and a small muted-foreground timer. Built on motion/react with layout animations for the pill expansion.",
+ "aesthetic": "Voice input pill with frequency visualizer and timer",
+ "components_breakdown": [
+  "VoiceInput (named export) — pill container with layout animation, listening state, timer",
+  "Mic icon (lucide) — idle state icon",
+  "Rotating square — motion.div shown while listening",
+  "Frequency bars — 12 motion.div vertical bars with random heights",
+  "Timer — text-xs muted-foreground formatted MM:SS"
+ ],
+ "key_features": [
+  "Layout-animated pill that expands when listening",
+  "12-bar frequency visualizer with per-bar random heights and staggered delay",
+  "MM:SS timer that increments every second while listening",
+  "onStart/onStop callbacks fired on listening state change",
+  "Mic lucide icon in idle, rotating square in listening",
+  "AnimatePresence mode='wait' for clean state transitions"
+ ],
+ "interactions": [
+  "Click pill -> toggles listening state",
+  "Listening starts -> onStart fires, timer begins, frequency bars animate",
+  "Listening stops -> onStop fires, timer resets to 0, frequency bars hidden"
+ ],
+ "when_to_use": [
+  "Voice-message recording UIs in chat apps",
+  "Voice search inputs",
+  "Anywhere a tactile mic-toggle with visual feedback fits",
+  "Apps using motion/react for layout animations"
+ ],
+ "when_not_to_use": [
+  "Apps without motion/react (layout animation is integral)",
+  "Production voice capture (this is a UI shell — no actual audio recording)",
+  "Reduced-motion contexts (no fallback for the frequency animation)"
+ ],
+ "accessibility_notes": "The pill is a clickable motion.div without a button role, tabIndex, or keyboard handler. The frequency bars are decorative but not aria-hidden. No aria-pressed/aria-label for the mic toggle. Keyboard users cannot operate this component as-is.",
+ "customization_guide": "Pass onStart and onStop callbacks. The pill border and primary colors come from Tailwind defaults. The 12-bar count and animation timing (1s, 0.05s stagger) are inline in the map. Wire up actual MediaRecorder/Web Speech API in onStart/onStop for real voice capture.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 119,
+ "tags": [
+  "voice-input",
+  "mic",
+  "frequency-visualizer",
+  "framer-motion",
+  "motion",
+  "lucide-react",
+  "pill",
+  "audio",
+  "form",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

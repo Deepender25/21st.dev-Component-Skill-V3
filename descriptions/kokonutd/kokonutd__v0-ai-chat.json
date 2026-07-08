@@ -1,0 +1,89 @@
+{
+ "uid": "kokonutd/components/kokonutd/v0-ai-chat",
+ "name": "VercelV0Chat",
+ "slug": "v0-ai-chat",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__v0-ai-chat.tsx",
+ "url": "https://21st.dev/@kokonutd/components/v0-ai-chat",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/v0-ai-chat/default/preview.png?v=1",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 1374,
+ "likes": 14,
+ "bookmarks": 944,
+ "created_at": "2025-02-15T10:28:44.28935",
+ "original_prompt": "Design of the v0 AI Chat",
+ "what_it_does": "Renders a v0-style AI chat prompt UI: a heading 'What can I help you ship?', a dark rounded input box with an auto-resizing Textarea (60–200px), an Attach (Paperclip) button on the left, and a Project picker + ArrowUpIcon submit button on the right. Submit button turns white-on-black when there's input. Below the input sits a row of 5 ActionButton chips (Clone a Screenshot, Import from Figma, Upload a Project, Landing Page, Sign Up Form). Enter submits, Shift+Enter for newline.",
+ "design_language": "Vercel v0 dark-mode product UI — neutral-900 input box with neutral-800 border, zinc-400 secondary text, white-on-black active submit, dashed-border Project chip, and pill-shaped action chips below. Tight typographic hierarchy with hidden-until-hover labels.",
+ "aesthetic": "Vercel v0-inspired AI prompt composer with action chips.",
+ "components_breakdown": [
+  "useAutoResizeTextarea (internal hook) — manages a textarea ref + adjustHeight(reset?) callback that clamps height between minHeight and maxHeight, re-runs on window resize",
+  "VercelV0Chat (named export) — composes the heading, auto-resizing Textarea, Attach + Project + Send buttons, and a row of 5 ActionButtons",
+  "ActionButton (internal) — pill chip with icon + label"
+ ],
+ "key_features": [
+  "Auto-resizing textarea (min 60px, max 200px) via custom useAutoResizeTextarea hook",
+  "Enter to submit, Shift+Enter for newline (clears value + resets height on submit)",
+  "Submit button conditionally styles white-on-black when value.trim() is non-empty",
+  "5 action chips below the input (Screenshot/Figma/Upload/Landing/Signup)",
+  "Attach (Paperclip) button reveals 'Attach' label on hover",
+  "Dashed-border Project picker chip",
+  "shadcn Textarea primitive + cn utility"
+ ],
+ "interactions": [
+  "Enter — submits + clears input + resets textarea height",
+  "Shift+Enter — inserts newline",
+  "Type — textarea auto-resizes up to 200px",
+  "Hover Attach button — reveals 'Attach' label",
+  "Hover any chip — bg lightens from neutral-900 to neutral-800"
+ ],
+ "when_to_use": [
+  "AI chat / prompt composer UI",
+  "Vercel-v0-style product surfaces",
+  "Any input that needs auto-resize + submit-on-Enter + attachment affordances"
+ ],
+ "when_not_to_use": [
+  "Light-mode apps (palette is hard-coded dark)",
+  "Forms needing real attachment upload (button is decorative)"
+ ],
+ "accessibility_notes": "Submit button has sr-only 'Send' text. Buttons are real <button type='button'>. Textarea has a placeholder. No aria-label on the Paperclip icon button (just sr-only span on Send). Focus rings are explicitly disabled (focus-visible:ring-0) which is a regression for keyboard users.",
+ "customization_guide": "Pass minHeight/maxHeight to useAutoResizeTextarea to change resize bounds. Action chip labels and icons (ImageIcon, Figma, FileUp, MonitorIcon, CircleUserRound from lucide-react) are hard-coded — edit the ActionButton rows. Submit behaviour (clear + reset height) is in handleKeyDown; wire it to your onSubmit callback. Heading copy is inline.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 214,
+ "tags": [
+  "ai-input",
+  "chat",
+  "v0",
+  "vercel",
+  "textarea",
+  "auto-resize",
+  "dark-mode",
+  "shadcn",
+  "tailwind",
+  "prompt-composer",
+  "action-chips"
+ ],
+ "similar_components": [
+  "kokonutd/ai-input",
+  "kokonutd/ai-input-with-search",
+  "kokonutd/ai-input-with-loading"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

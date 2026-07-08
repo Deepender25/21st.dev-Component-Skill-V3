@@ -1,0 +1,88 @@
+{
+ "uid": "ayushmxxn/components/ayushmxxn/newsletter",
+ "name": "newsletter",
+ "slug": "newsletter",
+ "author": "ayushmxxn",
+ "source_path": "components/ayushmxxn/ayushmxxn__newsletter.tsx",
+ "url": "https://21st.dev/@ayushmxxn/components/newsletter",
+ "preview_url": "https://cdn.21st.dev/larsen66/newsletter/default/preview.1750533319436.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 12,
+ "likes": 0,
+ "bookmarks": 11,
+ "created_at": "2025-06-21T19:15:23.959579",
+ "original_prompt": "Here is Newsletter component",
+ "what_it_does": "Renders a 96x80 newsletter signup card with an overlapping stack of five circular avatar thumbnails (z-indices 5..1) for social proof, a heading and supporting copy, an email input inside a pill with an envelope SVG icon, and a Subscribe button. On subscribe (any non-empty email), the form crossfades into a thank-you state with a large envelope SVG, 'Email Sent!' heading, and confirmation message. Light/dark mode is driven by a mode prop.",
+ "design_language": "Conversion-card with avatar social proof: five 40x40 rounded-full next/image avatars stacked with -10px left margins and explicit z-indices (5,4,3,2,1). The email pill is a rounded-full bordered container with a left-positioned envelope SVG (inline path) and a transparent input. The Subscribe button is a flat w-80 black (light) or white (dark) bar. Thank-you envelope is a 60x60 inline SVG. AnimatePresence handles the form <-> thank-you crossfade.",
+ "aesthetic": "Friendly newsletter signup with social proof, light/dark SaaS marketing card.",
+ "components_breakdown": [
+  "Component (named export): holds email + subscribed state, defines the avatar image URLs inline, swaps form/thank-you via AnimatePresence, applies light/dark classes from mode prop"
+ ],
+ "key_features": [
+  "Five-avatar social-proof stack with explicit z-indices and -10px overlap",
+  "Email input wrapped in a pill container with an inline envelope SVG icon",
+  "Light/dark mode via mode prop (bg-white/black, text-black/white, gray-300/400 copy)",
+  "framer-motion AnimatePresence crossfade: form exits with scale 0.8, thank-you enters with scale 0.8 -> 1",
+  "Hardcoded avatar image URLs (5 Unsplash portraits)",
+  "Inline SVG envelope + 'Email Sent!' confirmation state with no real backend call"
+ ],
+ "interactions": [
+  "Type email into the input",
+  "Click Subscribe: if email is non-empty, switches to thank-you state",
+  "AnimatePresence animates the form out and the thank-you in"
+ ],
+ "when_to_use": [
+  "Newsletter signup sections on marketing pages",
+  "Lead-capture cards where avatar social proof boosts conversion",
+  "Light/dark-aware landing pages",
+  "Anywhere a self-contained two-state signup card fits"
+ ],
+ "when_not_to_use": [
+  "Real signup flows needing email validation, double opt-in, or backend persistence (this only checks non-empty)",
+  "Apps without next/image (the avatars use next/image)",
+  "Surfaces where the hardcoded Unsplash avatar URLs are inappropriate — replace with your own",
+  "Bundles without framer-motion"
+ ],
+ "accessibility_notes": "The email input has name and id attributes but no <label> element — only a placeholder. The Subscribe button is a real <button>. No form element wraps the input + button, so Enter-to-submit is not wired. Add a visually-hidden label and wrap in a <form onSubmit> for proper a11y and keyboard submit.",
+ "customization_guide": "Pass mode: 'light' | 'dark'. Replace the imageUrls array with your own avatars or accept them as a prop. The copy ('Subscribe to our newsletter', 'Email Sent!') is hardcoded — edit directly. Add real validation and a form onSubmit to make it production-ready. The card width (w-96) and height (h-80) are easily retuned.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 106,
+ "tags": [
+  "newsletter",
+  "email-capture",
+  "marketing",
+  "framer-motion",
+  "animate-presence",
+  "light-dark",
+  "conversion",
+  "social-proof",
+  "avatars",
+  "next-image",
+  "ui"
+ ],
+ "similar_components": [
+  "ayushmxxn/waitlist",
+  "ayushmxxn/pricing-section",
+  "axorax/cta-card-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

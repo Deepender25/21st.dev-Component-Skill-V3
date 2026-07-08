@@ -1,0 +1,84 @@
+{
+ "uid": "designali-in/components/designali-in/glowing-shadow",
+ "name": "glowing-shadow",
+ "slug": "glowing-shadow",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__glowing-shadow.tsx",
+ "url": "https://21st.dev/@aliimam/components/glowing-shadow",
+ "preview_url": "https://cdn.21st.dev/designali-in/glowing-shadow/default/preview.1755486352930.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 1920,
+ "likes": 0,
+ "bookmarks": 2210,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "Renders a square card with a rotating radial-gradient background spotlight that traces the four corners (0→100%→100%→0), a glowing blurred blob that orbits and tilts above the card, and a hue-cycling animation that drives all HSL-derived colors. On hover, the inner content darkens, the glow grows, the spotlight pauses, and a pulsing white shadow envelope appears.",
+ "design_language": "Pure CSS @property-driven chromatic glow art. The card sits on a black background; a multi-stop radial gradient cycles through hue 0→360 while orbiting the corners of the card. A separate rotating glow element adds a directional light source. Strongly evokes Brutalist-toy-meets-Vercel polished aesthetic.",
+ "aesthetic": "Animated chromatic glow card — colorful, kinetic, premium.",
+ "components_breakdown": [
+  "GlowingShadow: client component wrapping children with role='button'.",
+  "styled-jsx block: declares 10 @property typed custom properties (hue, rotate, bg-x, bg-y, glow-translate-y, bg-size, glow-opacity, glow-blur, glow-scale, glow-radius, white-shadow).",
+  ".glow-container: 480px-ish square flex container with rounded corners.",
+  ".glow-content: inner card with overlay radial gradient that orbits corners via rotate-bg keyframes.",
+  ".glow: spinning glow blob whose filter:blur creates the directional light.",
+  "@keyframes shadow-pulse, rotate-bg, rotate, hue-animation: combined animations."
+ ],
+ "key_features": [
+  "10 CSS @property typed custom properties for smooth interpolations",
+  "HSL hue cycling 0→360° drives the entire color palette",
+  "Corner-orbiting radial gradient via rotate-bg keyframes",
+  "Hover triggers: paused bg animation, glow expand (scale 1.5→2.5), pulsing white shadow envelope",
+  "All effects driven by styled-jsx (Next.js required)"
+ ],
+ "interactions": [
+  "Hover: glow-content mix-blend-mode darken, white-shadow envelope pulses via shadow-pulse keyframes, glow blob pauses",
+  "Role='button' but no onClick handler exposed"
+ ],
+ "when_to_use": [
+  "Hero or feature card on a dark-themed landing page",
+  "Showcase widget for a single product or CTA",
+  "Generative-art card showcase"
+ ],
+ "when_not_to_use": [
+  "Apps without styled-jsx support",
+  "Light-themed pages — the black card background clashes",
+  "Cards with text-heavy content; the moving glow competes with readability"
+ ],
+ "accessibility_notes": "Container has role='button' but no onClick or keyboard handler — incomplete a11y. Inner content readable but the chromatic animation may be problematic for users with motion sensitivity. Wrap with prefers-reduced-motion guards.",
+ "customization_guide": "CSS variables in .glow-container (--card-color, --text-color, --card-radius, --card-width, --animation-speed, --interaction-speed, --hue-speed) are the primary tuning surface. Hue speed and animation speed control color cycling. Hover state glow values (--glow-scale: 2.5, --glow-blur: 1.5, --rotate: 900) shape the interaction.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 293,
+ "tags": [
+  "card",
+  "glow",
+  "css-property",
+  "hue-cycle",
+  "radial-gradient",
+  "hover-animation",
+  "styled-jsx",
+  "premium",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/shiny-button",
+  "designali-in/liquid-glass-card",
+  "designali-in/blobs"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

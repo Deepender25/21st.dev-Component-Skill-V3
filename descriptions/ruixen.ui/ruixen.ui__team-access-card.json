@@ -1,0 +1,88 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/team-access-card",
+ "name": "team-access-card",
+ "slug": "team-access-card",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__team-access-card.tsx",
+ "url": "https://21st.dev/@ruixenui/components/team-access-card",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/team-access-card/default/preview.1757275090196.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-07T19:58:14.871885",
+ "original_prompt": null,
+ "what_it_does": "A team-members card with a list of members (avatar, name, email, role Select dropdown, delete button) and an 'Invite Member' button that opens a bottom Drawer with email + role Select + Send Invite button. Member rows stagger in via AnimatePresence variants; role changes and deletes fire parent callbacks.",
+ "design_language": "Clean SaaS team card — max-w-lg Card with header (title + description), divided member rows with avatar + info on the left and role Select + trash button on the right. Drawer is full-width bottom sheet for the invite form. Stagger animation (delay i*0.05) on members, exit slide-up on delete.",
+ "aesthetic": "Team / access management card, SaaS settings panel, member list.",
+ "components_breakdown": [
+  "Card header — title + description",
+  "Member rows — avatar + name/email + role Select + delete button (stagger animation)",
+  "Invite trigger — full-width outline '+ Invite Member' button",
+  "Drawer — bottom sheet with email Input + role Select + Send Invite button"
+ ],
+ "key_features": [
+  "Stagger animation on member enter (delay i*0.05)",
+  "Exit animation (slide up + fade) on member removal",
+  "Per-member role Select (Admin/Editor/Viewer)",
+  "Per-member delete with aria-label 'Remove {name}'",
+  "Bottom Drawer for invite form (email + role)",
+  "Fully callback-driven: onInvite, onRoleChange, onDelete"
+ ],
+ "interactions": [
+  "Change a member's role via the Select dropdown — fires onRoleChange",
+  "Click the trash icon to remove a member — fires onDelete",
+  "Click '+ Invite Member' to open the bottom Drawer",
+  "Type an email + pick role + click 'Send Invite' — fires onInvite and closes"
+ ],
+ "when_to_use": [
+  "Team / workspace settings cards in SaaS apps",
+  "Access management UIs needing role assignment + invites",
+  "Anywhere a compact member list with invite flow fits"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn Drawer primitive (would need swap)",
+  "Large organisations needing pagination or search (not built)"
+ ],
+ "accessibility_notes": "Built on Radix Dialog (Drawer) and Radix Select so focus trap, escape and ARIA are handled. The delete button has aria-label='Remove {name}'. The Select triggers have associated labels via the rendered value. Member rows use semantic structure with the avatar's alt text from member name.",
+ "customization_guide": "Pass title, description, members array and onInvite/onRoleChange/onDelete callbacks. The Member type has id/name/email/avatar?/role; extend with more fields as needed. The stagger delay (0.05) and exit transition are in the variants object — tunable.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 192,
+ "tags": [
+  "team",
+  "access",
+  "card",
+  "drawer",
+  "shadcn",
+  "tailwind",
+  "framer-motion",
+  "lucide-react",
+  "members",
+  "settings"
+ ],
+ "similar_components": [
+  "ruixen.ui/ruixen-dialog",
+  "ruixen.ui/avatar-smart-group",
+  "ruixen.ui/contributors-overview-table"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

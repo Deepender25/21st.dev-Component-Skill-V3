@@ -1,0 +1,97 @@
+{
+ "uid": "kurket21/components/kurket21/progressive-hero",
+ "name": "progressive-hero",
+ "slug": "progressive-hero",
+ "author": "kurket21",
+ "source_path": "components/kurket21/kurket21__progressive-hero.tsx",
+ "url": "https://21st.dev/@kurket21/components/progressive-hero",
+ "preview_url": "https://cdn.21st.dev/kurket21/progressive-hero/default/preview.1747357451432.png",
+ "video_url": "https://cdn.21st.dev/kurket21/progressive-hero/default/video.1747357451432.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 23,
+ "likes": 0,
+ "bookmarks": 121,
+ "created_at": "2025-05-16T01:04:19.742201",
+ "original_prompt": "here is progressive hero",
+ "what_it_does": "A full-screen landing page hero for a 'VividCore' product. A muted looping Pexels background video sits behind an 80% black overlay, with a top secondary button (Explore VividCore vision + MoveRight icon), an animated headline that cycles through the words 'vivid', 'progressive', 'limitless' every 2 seconds with vertical spring transitions, a red-tinted description paragraph, and a large outline CTA button with a PhoneCall icon.",
+ "design_language": "Dark cinematic hero with a red-and-orange accent palette, drop-shadow text glows (rgba red), and a fully self-contained shadcn-style Button component (cva variants: default, secondary, outline; sizes: default, sm, lg, icon) using @radix-ui/react-slot for asChild support. Background video + heavy black overlay keep contrast high for the red-400/500 headline text.",
+ "aesthetic": "Dramatic product launch hero for a tech/energy brand with a cyberpunk-red mood.",
+ "components_breakdown": [
+  "DarkProjectHero component (named export): the main hero with titleNumber state cycling through 3 words",
+  "Button component (inlined): forwardRef button with cva variants (default red-700, secondary black/red, outline red-700 border) and asChild slot support",
+  "buttonVariants: cva definition with focus-visible ring-red-700, ring-offset-background",
+  "titles array: useMemo'd ['vivid', 'progressive', 'limitless']",
+  "useEffect title cycler: setTimeout every 2000ms increments titleNumber or resets",
+  "Background video: muted, autoPlay, loop, playsInline Pexels URL",
+  "Overlay + content layer: bg-black/80 plus z-20 flex column",
+  "Animated headline motion.spans: per-word spring transitions with y offset based on titleNumber vs index",
+  "CTA buttons: secondary 'Explore VividCore vision' (MoveRight) and outline 'Request a VividCore' (PhoneCall)"
+ ],
+ "key_features": [
+  "Auto-cycling animated headline with 3 rotating words (2s interval)",
+  "Spring-based vertical word transitions (stiffness 50)",
+  "Muted autoplay looping background video with 80% black scrim",
+  "Self-contained shadcn-style Button with 3 variants and 4 sizes",
+  "Radix Slot support for asChild composition",
+  "Red-themed drop-shadow text glow on headline and description",
+  "Two CTAs: secondary explore button + outline request button"
+ ],
+ "interactions": [
+  "Auto: headline word changes every 2 seconds with spring animation",
+  "Click 'Explore VividCore vision' button: no handler (decorative)",
+  "Click 'Request a VividCore' button: no handler (decorative)",
+  "Background video: loops silently, no user controls"
+ ],
+ "when_to_use": [
+  "Product launch landing pages with a strong visual hook",
+  "Marketing hero sections for tech or energy brands wanting a dramatic mood",
+  "Demo or showcase blocks where animated headline cycling adds energy"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages (large background video + framer-motion animations)",
+  "Accessibility-critical marketing (autoplaying video and decorative buttons need real handlers and reduced-motion guards)",
+  "Brands whose identity is not red/orange (the palette is hard-coded)"
+ ],
+ "accessibility_notes": "The background video is muted and decorative but lacks aria-hidden or a reduced-motion alternative. The CTA buttons have no onClick handlers and the headline animations are purely visual. Screen readers will read all three stacked headline words since they are not aria-hidden when off-screen. Focus-visible rings are styled on the Button.",
+ "customization_guide": "Swap the titles array for your own rotating words, replace the video src with your own background footage, and retheme by editing the red-700/red-800/red-900 classes in buttonVariants and the red-400/red-500/red-200 text colors in the hero. The animation timing (2000ms) and spring stiffness (50) are easy to tune. The component renders fixed inset-0 so it expects to be the only on-screen element.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "@radix-ui/react-slot",
+   "class-variance-authority",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 154,
+ "tags": [
+  "hero",
+  "landing-page",
+  "marketing",
+  "background-video",
+  "framer-motion",
+  "shadcn",
+  "cva",
+  "radix-ui",
+  "animated-headline",
+  "dark-mode",
+  "red-theme",
+  "cta"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

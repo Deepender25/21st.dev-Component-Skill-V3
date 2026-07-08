@@ -1,0 +1,88 @@
+{
+ "uid": "ncdai/components/ncdai/theme-switcher-1",
+ "name": "theme-switcher-1",
+ "slug": "theme-switcher-1",
+ "author": "ncdai",
+ "source_path": "components/ncdai/ncdai__theme-switcher-1.tsx",
+ "url": "https://21st.dev/@ncdai/components/theme-switcher-1",
+ "preview_url": "https://cdn.21st.dev/ncdai/theme-switcher-1/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A three-option theme switcher (system/light/dark) using next-themes, rendered as a pill with radio-style buttons and an animated selection ring that smoothly slides between active options via motion layoutId. Includes a hydration-safe mount check that renders a placeholder until mounted.",
+ "design_language": "Minimalist pill-shaped radiogroup with ring-1 zinc-200 inset border, rounded-full, and a sliding border highlight. Icons (MonitorIcon/SunIcon/MoonStarIcon) are 4-sized lucide-react. Active option gets full text color; inactive options are muted.",
+ "aesthetic": "minimalist sliding theme switcher with system/light/dark",
+ "components_breakdown": [
+  "ThemeOption: button with role='radio', aria-checked, motion.div layoutId ring when active",
+  "ThemeSwitcher (default export): pill container with role='radiogroup', maps THEME_OPTIONS, uses useTheme from next-themes",
+  "Mount guard returns placeholder div until isMounted (hydration safety)"
+ ],
+ "key_features": [
+  "Three options: system, light, dark (MonitorIcon/SunIcon/MoonStarIcon)",
+  "Sliding selection ring via motion layoutId='theme-option' with spring (bounce 0.3, duration 0.6)",
+  "Hydration-safe: renders 8x24 placeholder until isMounted",
+  "role='radiogroup' parent, role='radio' children with aria-checked",
+  "aria-label='Switch to {value} theme' on each option",
+  "Light/dark mode aware styling (zinc-950/zinc-50 text, zinc-200/zinc-700 ring)"
+ ],
+ "interactions": [
+  "Click option calls setTheme from next-themes",
+  "Active option's ring smoothly slides via layoutId animation",
+  "Hover on inactive option transitions text color"
+ ],
+ "when_to_use": [
+  "Site headers/footers needing theme control",
+  "Apps already using next-themes for SSR-safe theming",
+  "Settings pages with system/light/dark preference",
+  "Dashboards where users switch themes frequently"
+ ],
+ "when_not_to_use": [
+  "Apps not using next-themes (would need rewiring to your theme system)",
+  "Next.js App Router without 'use client' context (component is client-only)",
+  "Mobile-only UIs where pill width may overflow"
+ ],
+ "accessibility_notes": "Proper radiogroup/radio semantics with aria-checked. aria-label per option. Hydration-safe via isMounted guard. Keyboard navigation works natively via <button> role='radio' (though arrow-key nav between radios isn't implemented — Tab works).",
+ "customization_guide": "Requires next-themes provider in app root. Override colors via className on ThemeSwitcher. Add more options by extending THEME_OPTIONS array. Replace icons via the icon field. The layoutId 'theme-option' must remain unique on the page.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "motion",
+   "next-themes"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 99,
+ "tags": [
+  "theme-switcher",
+  "dark-mode",
+  "next-themes",
+  "radio-group",
+  "framer-motion",
+  "accessible",
+  "shadcn",
+  "minimalist",
+  "tailwind",
+  "sliding-indicator"
+ ],
+ "similar_components": [
+  "n38693842/hero-section-1",
+  "oldkong88/light-pull-theme-switcher__pull-down-to-change-theme"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

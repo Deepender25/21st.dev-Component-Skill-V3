@@ -1,0 +1,86 @@
+{
+ "uid": "arlanoska/components/arlanoska/vector-editor",
+ "name": "vector-editor",
+ "slug": "vector-editor",
+ "author": "arlanoska",
+ "source_path": "components/arlanoska/arlanoska__vector-editor.tsx",
+ "url": "https://21st.dev/@arlanoska/components/vector-editor",
+ "preview_url": "https://cdn.21st.dev/larsen66/vector-editor/default/preview.1783012679824.png",
+ "video_url": "https://cdn.21st.dev/larsen66/vector-editor/default/video.1783012679824.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-07-02T16:36:30.629588",
+ "original_prompt": "Figma vector editor — the \"selected layer\" chrome (FigmaFrame) plus a live SVG bezier point editor (VectorEditor), self-contained.",
+ "what_it_does": "Renders a Figma-style vector editor: a FigmaFrame 'selected layer' chrome (thin accent border, corner handles, live W×H badge) plus a live SVG bezier point editor (VectorEditor) with draggable anchors and mirrored bezier handles. The editor parses an SVG path d string into a flat multi-subpath anchor model (M/L/H/V/C/S/Q/T/Z; arcs rejected), lets you drag anchors and handles with the pointer (Alt = corner handle, mirrored/angle-length/none modes), and serializes back losslessly. Pure pointer math; screen → SVG user space via the live CTM.",
+ "design_language": "Figma editor chrome — thin accent border, white square corner handles, live W×H badge near the top-right of the selection. VectorEditor uses small diamond handles for bezier tangents, circles for anchors, thin arm lines, and a transparent fat hit-target under each anchor so the grab radius is forgiving.",
+ "aesthetic": "design-tool vector editor, Figma-style bezier point editor, precise chrome",
+ "components_breakdown": [
+  "FigmaFrame — 'selected layer' chrome with corner handles and live W×H badge",
+  "VectorEditor — live SVG bezier point editor with draggable anchors and handles",
+  "parsePath / serializePath — SVG path d ⇄ editable anchor model",
+  "Diamond — internal handle shape (bezier control points)",
+  "Vec / Anchor / VectorPath types — the editable vector model (anchors + handles + subpaths)"
+ ],
+ "key_features": [
+  "Parses SVG path d (M/L/H/V/C/S/Q/T/Z, absolute + relative); arcs rejected",
+  "Multi-subpath support with per-subpath close flag",
+  "Draggable anchors with mirrored / angle-length / none handle modes",
+  "Alt-drag a handle to make it a corner (breaks mirroring)",
+  "Live W×H badge and corner handles via FigmaFrame",
+  "Pointer coalescing via requestAnimationFrame for smooth drags",
+  "Pure pointer math; screen → SVG user space via the live CTM"
+ ],
+ "interactions": [
+  "Drag an anchor to move it (both adjacent handles follow)",
+  "Drag a diamond handle to shape the bezier tangent",
+  "Alt-drag a handle to break mirroring (corner point)",
+  "Release pointer to commit the new path via onChange"
+ ],
+ "when_to_use": [
+  "In-app vector editing experiences modelled on Figma's selection chrome",
+  "Design tools that need editable bezier paths in React",
+  "Educational demos of SVG path math"
+ ],
+ "when_not_to_use": [
+  "Read-only icon viewers (overkill)",
+  "Apps that need full SVG path support including arcs (rejected by parser)"
+ ],
+ "accessibility_notes": "The editor is pointer-driven and not keyboard-accessible. Anchors and handles are SVG shapes without ARIA roles; consider adding labels and keyboard shortcuts for production use.",
+ "customization_guide": "Pass a `path` (VectorPath), `onChange`, and a `style` object (accent, fill, stroke, showRig, handleR, anchorR). Use parsePath/serializePath to convert from/to SVG d strings. Tune the FigmaFrame props for border, corner handle size, and badge formatting.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 732,
+ "tags": [
+  "vector-editor",
+  "bezier",
+  "svg",
+  "figma",
+  "design-tool",
+  "drag-and-drop",
+  "path",
+  "anchors",
+  "handles",
+  "chrome"
+ ],
+ "similar_components": [
+  "arlanoska/ghosty-reveal",
+  "arlanoska/symbols-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

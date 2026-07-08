@@ -1,0 +1,79 @@
+{
+ "uid": "designali-in/components/designali-in/particle-canvas-2",
+ "name": "particle-canvas-2",
+ "slug": "particle-canvas-2",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__particle-canvas-2.tsx",
+ "url": "https://21st.dev/@aliimam/components/particle-canvas-2",
+ "preview_url": "https://cdn.21st.dev/designali-in/particle-canvas-2/default/preview.1760364840371.png",
+ "video_url": "https://cdn.21st.dev/designali-in/particle-canvas-2/default/video.1760364840371.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 8,
+ "likes": 0,
+ "bookmarks": 35,
+ "created_at": "2025-10-13T14:14:08.253791",
+ "original_prompt": "Particle canvas with colors",
+ "what_it_does": "Renders a particle emitter canvas that spawns particles off-screen (top-left), moves them across the canvas with configurable horizontal/vertical velocity and optional downward direction, and removes them when they leave the canvas. Each particle is drawn as a radial-gradient circle and the canvas uses an additive 'lighter' blend mode by default. The component is devicePixelRatio-aware, sizes itself to its parent, and exposes many tuning props (max/initial/per-frame counts, size and velocity ranges, colors, opacity, blend mode, direction).",
+ "design_language": "Soft additive-blend particle field with default pink translucent radial gradients. Designed to be embedded as a background layer (aria-hidden wrapper) and tuned via props for different moods.",
+ "aesthetic": "Ambient particle field background.",
+ "components_breakdown": [
+  "ParticleCanvas: stateful component owning the canvas, particle array, and rAF loop",
+  "resizeCanvas: sets canvas dimensions with devicePixelRatio scaling and updates the 2D context transform",
+  "generateParticle: pushes a new particle with random color, size, and velocity off-screen",
+  "draw: per-frame renders all live particles as radial-gradient circles, updates positions, marks dead particles for removal"
+ ],
+ "key_features": [
+  "devicePixelRatio-aware canvas sizing for crisp rendering",
+  "Configurable maxParticles, initialParticles, particlesPerFrame",
+  "Configurable sizeRange, velocityRange, colors, opacity, and blend mode",
+  "Optional downward direction (gravity-style) vs upward drift",
+  "Transparent background support and additive 'lighter' compositing default",
+  "Particles spawn off-screen and are removed when they exit the canvas",
+  "Wrapper div marked aria-hidden so the effect is non-interactive"
+ ],
+ "interactions": [
+  "Auto-loops continuously; no user interaction"
+ ],
+ "when_to_use": [
+  "Ambient hero backgrounds that need drifting color blobs",
+  "Marketing pages with a soft, ambient feel",
+  "Decorative sections where the user shouldn't interact with the canvas"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices (per-frame particle generation)",
+  "Sections that need the particles to react to the cursor (no mouse handling here)"
+ ],
+ "accessibility_notes": "The wrapper div is marked aria-hidden='true', which is good practice for a decorative effect. The component respects prefers-reduced-motion only if the parent gates rendering.",
+ "customization_guide": "Tune background, maxParticles, initialParticles, particlesPerFrame, colors, sizeRange, velocityRange, downward, opacity, and blendMode via props. The canvas fills its parent — set the parent's dimensions to control size.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 184,
+ "tags": [
+  "canvas",
+  "background-effect",
+  "particle-system",
+  "animation",
+  "additive-blending",
+  "gradient",
+  "ambient",
+  "hero",
+  "decorative",
+  "customizable"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

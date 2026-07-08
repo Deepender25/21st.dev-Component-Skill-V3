@@ -1,0 +1,92 @@
+{
+ "uid": "xordev/components/xordev/launch",
+ "name": "launch",
+ "slug": "launch",
+ "author": "xordev",
+ "source_path": "components/xordev/xordev__launch.tsx",
+ "url": "https://21st.dev/@xordev/components/launch",
+ "preview_url": null,
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 12,
+ "likes": 0,
+ "bookmarks": 42,
+ "created_at": "2025-09-03T08:26:47.470430",
+ "original_prompt": "Here is Launch shader",
+ "what_it_does": "A WebGL2 fullscreen shader rendering a 100-iteration raymarched abstract structure. Each iteration projects a ray, flattens Y by 0.3, then runs an inner 8-iteration loop perturbing the position by `sin((a.zxy + t*v + d) * d) * p.y / d`. The step length is the min of two SDF candidates (`-p.y` and `length(a) - 2.`) divided by 8. Color accumulates `vec4(3, 1, d, z/f) / z` then tanh-compressed.",
+ "design_language": "Black fullscreen canvas. Output is a layered architectural structure with horizontal emphasis (Y flattened by 0.3) — the shader's name 'Launch' suggests an ascending/launching visual feel.",
+ "aesthetic": "raymarched architectural launch structure, 100 iterations",
+ "components_breakdown": [
+  "Component (default) — fixed inset-0 container",
+  "ShaderCanvas (internal) — robust WebGL2 runner",
+  "SHADER_SRC — 100-iter raymarcher with inner 8-iter perturbation loop",
+  "VERT_SRC — fullscreen triangle"
+ ],
+ "key_features": [
+  "100-iter outer + 8-iter inner loop (heaviest of the family)",
+  "Y-axis flattening (a.y *= 0.3) for horizontal/architectural feel",
+  "Nested sin perturbation: `sin((a.zxy + t*v + d) * d) * p.y / d`",
+  "Min-of-two SDF step: `min(max(-p.y, length(a) - 2.), f = ...)`",
+  "Tanh compression with alpha-weighted color: `tanh(o * o.a / 1e3)`",
+  "Standard xordev runtime (mouse, context loss, ResizeObserver)"
+ ],
+ "interactions": [
+  "Auto-animates via iTime",
+  "Mouse tracked (unused)",
+  "Context loss/recovery handled"
+ ],
+ "when_to_use": [
+  "High-end desktop art showcase",
+  "Reference for nested-loop raymarching",
+  "Where a horizontal/architectural shader aesthetic fits"
+ ],
+ "when_not_to_use": [
+  "Mobile or low-end GPUs — 100×8 = 800 effective iterations per pixel",
+  "Pages requiring 60fps on integrated graphics"
+ ],
+ "accessibility_notes": "Decorative canvas. No aria-hidden. No reduced-motion respect.",
+ "customization_guide": "Edit SHADER_SRC. Reduce outer loop (1e2 = 100) or inner loop (9.0) for performance. The Y-flatten multiplier (0.3) controls architectural vs organic feel.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 254,
+ "tags": [
+  "shader",
+  "webgl2",
+  "glsl",
+  "raymarching",
+  "architectural",
+  "shadertoy",
+  "fullscreen",
+  "animation",
+  "background",
+  "xordev"
+ ],
+ "similar_components": [
+  "xordev/phosphor-30",
+  "xordev/nucleus",
+  "xordev/cathedral"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

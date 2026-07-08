@@ -1,0 +1,104 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/aurora-borealis-shader",
+ "name": "aurora-borealis-shader",
+ "slug": "aurora-borealis-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__aurora-borealis-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/aurora-borealis-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Fixed full-viewport Three.js background with a fragment shader that renders a 5-octave FBM aurora curtain drifting upward, plus a cursor-following white flare that brightens the curtain near the mouse. A 20px cursor-light div also follows the mouse in screen space for a layered glow effect.",
+ "design_language": "Northern-lights aesthetic with a green-to-magenta curtain (c1=vec3(0.1,0.8,0.5), c2=vec3(0.8,0.2,0.8)) mixed by y-position, an FBM-driven smoothstep threshold, and a white flare added where the cursor hovers. The curtain rises over time via p.y + t and fades with (1.0 - p.y) toward the top.",
+ "aesthetic": "Aurora borealis shader curtain with a cursor-following white flare.",
+ "components_breakdown": [
+  "AuroraBorealisShader — full-viewport Three.js plane with an FBM curtain fragment shader, mouse flare, optional cursor-light div, and full cleanup on unmount"
+ ],
+ "key_features": [
+  "5-octave FBM noise driving an upward-drifting curtain",
+  "Green-to-magenta palette mixed by y-position",
+  "Cursor-following white flare via smoothstep(0.3, 0.0, distance)",
+  "Layered 20px cursor-light div in screen space (white/50)",
+  "Proper Three.js disposal (renderer, material, geometry, animation loop)"
+ ],
+ "interactions": [
+  "Mousemove updates the iMouse uniform (flare center) and the cursor-light div position",
+  "Window resize updates renderer size and iResolution uniform"
+ ],
+ "when_to_use": [
+  "Northern-lights or winter-themed hero backdrops",
+  "Meditation or wellness apps wanting a calm, drifting aurora",
+  "Sci-fi product heroes with a cosmic curtain motif",
+  "Portfolio pieces showcasing FBM shader craft"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices where 5-octave FBM is too costly",
+  "Light or editorial sites that clash with the green-magenta palette",
+  "Accessibility-critical contexts (no pause control)"
+ ],
+ "accessibility_notes": "The container carries aria-label='Aurora Borealis animated background' and pointerEvents:none, and the cursor-light is also pointerEvents:none. The animation cannot be paused and prefers-reduced-motion is not honored.",
+ "customization_guide": "Curtain colors (green c1, magenta c2), FBM octave count (5), flare radius (0.3) and time multiplier (0.2) are inline constants in the fragmentShader string. The cursor-light size (20px) and opacity (0.5) live in the inline style. The container is fixed full-viewport with zIndex:-1.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 175,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "webgl",
+  "aurora",
+  "fbm-noise",
+  "interactive",
+  "dark-mode",
+  "generative",
+  "cursor"
+ ],
+ "similar_components": [
+  "dhileepkumargm/aurora-shader",
+  "dhileepkumargm/aurora-background",
+  "dhileepkumargm/digital-aurora"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.1,0.8,0.5)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.8,0.2,0.8)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 2
+ }
+}

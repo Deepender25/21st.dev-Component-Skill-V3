@@ -1,0 +1,91 @@
+{
+ "uid": "andrewlu0/components/andrewlu0/pdf-viewer",
+ "name": "pdf-viewer",
+ "slug": "pdf-viewer",
+ "author": "andrewlu0",
+ "source_path": "components/andrewlu0/andrewlu0__pdf-viewer.tsx",
+ "url": "https://21st.dev/@andrewlu0/components/pdf-viewer",
+ "preview_url": "https://cdn.21st.dev/andrewlu0/pdf-viewer/default/preview.1747235833531.png",
+ "video_url": "",
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 75,
+ "likes": 0,
+ "bookmarks": 92,
+ "created_at": "2025-05-14T15:17:17.773203",
+ "original_prompt": "A basic PDF viewer, using shadcn components + react-pdf",
+ "what_it_does": "Renders a full PDF viewer using react-pdf with a thumbnail sidebar, page viewport with zoom controls (0.25x to 8x), rotation (±90°), in-document text search with <mark> highlighting, and IntersectionObserver-driven current page detection. Built on shadcn/ui Sidebar + ScrollArea + Select.",
+ "design_language": "Clean utility-focused PDF reader — thumbnail sidebar with hover/active states, top toolbar with icon buttons (RotateCcw/RotateCw/CircleMinus/CirclePlus/Search), zoom percentage select, and a scrollable page viewport with shadow-xs borders per page.",
+ "aesthetic": "production-grade PDF viewer with thumbnail sidebar.",
+ "components_breakdown": [
+  "Component (root SidebarProvider + Document)",
+  "Sidebar + SidebarContent (thumbnail list)",
+  "Thumbnail (per page, react-pdf)",
+  "Toolbar (SidebarTrigger + page count + rotation + zoom + search)",
+  "Page viewport (ScrollArea + react-pdf Page with customTextRenderer)",
+  "IntersectionObserver (current page detection)"
+ ],
+ "key_features": [
+  "react-pdf integration (Document, Page, Thumbnail, pdfjs worker via unpkg)",
+  "zoom 0.25x to 8x (10 steps)",
+  "rotation ±90°",
+  "in-document text search with <mark> highlighting (customTextRenderer)",
+  "IntersectionObserver + MutationObserver for current page tracking",
+  "thumbnail sidebar with active highlight"
+ ],
+ "interactions": [
+  "click thumbnail scrolls to page",
+  "click rotate buttons rotate all pages ±90°",
+  "click zoom buttons or select zoom level",
+  "type in search popover highlights matches with <mark>"
+ ],
+ "when_to_use": [
+  "PDF viewer applications",
+  "document management systems",
+  "online PDF readers with search"
+ ],
+ "when_not_to_use": [
+  "non-PDF documents",
+  "mobile (UI not mobile-optimized)",
+  "accessibility-critical (PDF content not screen-reader accessible)"
+ ],
+ "accessibility_notes": "Toolbar buttons are shadcn/ui Button (keyboard accessible). Search input has placeholder but no label. PDF page content is rendered as canvas/image — not screen-reader accessible. Thumbnail sidebar lacks aria-label. Page navigation via thumbnail click has no keyboard equivalent.",
+ "customization_guide": "Pass url prop (PDF URL). ZOOM_OPTIONS array controls available zoom levels. highlightPattern function wraps matches in <mark id='search-result-${itemIndex}'> for scroll targeting. pdfjs worker is loaded from unpkg CDN — pin to a specific version for production.",
+ "dependencies": {
+  "runtime": [
+   "react-pdf",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 263,
+ "tags": [
+  "pdf-viewer",
+  "document",
+  "react-pdf",
+  "shadcn",
+  "tailwind",
+  "interactive",
+  "search",
+  "zoom",
+  "toolbar",
+  "ui-primitive"
+ ],
+ "similar_components": [
+  "andrewlu0/sidebar",
+  "andrewlu0/filters",
+  "andrewlu0/3d-icon-tabs-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

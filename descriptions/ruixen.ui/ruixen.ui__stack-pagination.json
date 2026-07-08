@@ -1,0 +1,90 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/stack-pagination",
+ "name": "stack-pagination",
+ "slug": "stack-pagination",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__stack-pagination.tsx",
+ "url": "https://21st.dev/@ruixenui/components/stack-pagination",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/stack-pagination/default/preview.1758446482275.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/stack-pagination/default/video.1758446482275.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-21T09:21:26.235752",
+ "original_prompt": null,
+ "what_it_does": "Renders pagination as a 3D stack of card pages with perspective and rotateY flip animations. Visible pages are computed with first/ellipsis/window/ellipsis/last logic; clicking a card flips it to reveal a 'Page / Content' back, and a second click on the front sets it as active. Prev/Next buttons step the active page.",
+ "design_language": "3D card-stack pagination with preserve-3d, backface-hidden and per-card z-offset based on stack position. Active card has primary border and shadow; inactive cards recede in z. Spring physics drive the flip animation.",
+ "aesthetic": "Tactile 3D pagination, flip-card stack.",
+ "components_breakdown": [
+  "StackPagination (default export) — owns activePage and flipped state, renders card stack + controls",
+  "getVisiblePages — produces first/ellipsis/window/ellipsis/last array",
+  "Front Card — page number, primary border when active",
+  "Back Card — 'Page / Content' placeholder, rotate-y-180",
+  "Prev/Next Buttons — outline buttons with disabled state at bounds"
+ ],
+ "key_features": [
+  "3D perspective container with preserve-3d cards",
+  "Per-card z-offset by stack position (-i * 5)",
+  "Active card lifted to z=30 with primary border",
+  "Click to flip card revealing back face (rotateY 180)",
+  "Click front face to set as active page",
+  "Ellipsis collapsing for large totalPages",
+  "Spring physics (stiffness 200, damping 20) on flip",
+  "Prev/Next controls with disabled bounds"
+ ],
+ "interactions": [
+  "Click a card to flip it to its back",
+  "Click the front of a card to set it active",
+  "Click Prev/Next to step the active page",
+  "Hover lifts a card via z=40"
+ ],
+ "when_to_use": [
+  "Showcase or portfolio pagination wanting a tactile 3D feel",
+  "Card-deck style navigation in creative apps",
+  "Marketing widgets where pagination is also a visual moment",
+  "Dashboard pagination needing a memorable interaction"
+ ],
+ "when_not_to_use": [
+  "Functional data tables where users need fast numeric paging",
+  "Accessibility-critical contexts (the flip interaction is not keyboard-accessible)"
+ ],
+ "accessibility_notes": "Cards are motion.divs with onClick rather than buttons, so keyboard users cannot flip or activate them. The ellipsis is a plain div. Authors should add role='button' tabIndex=0 and keyboard handlers, plus aria-current for the active page.",
+ "customization_guide": "Adjust totalPages and visibleCount to control the window. Tune spring stiffness/damping and z offsets for different feel. The back card content is a placeholder — replace with real per-page previews. Perspective depth is set on the container via perspective-[1200px].",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 139,
+ "tags": [
+  "pagination",
+  "3d",
+  "flip-card",
+  "stack",
+  "framer-motion",
+  "tailwind",
+  "shadcn",
+  "interactive",
+  "spring-physics"
+ ],
+ "similar_components": [
+  "ruixen.ui/icon-pagination",
+  "ruixen.ui/scroll-pagination",
+  "ruixen.ai/wheel-pagination"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,80 @@
+{
+ "uid": "jakapatb/components/jakapatb/7-segment-number",
+ "name": "SevenSegmentNumber",
+ "slug": "7-segment-number",
+ "author": "jakapatb",
+ "source_path": "components/jakapatb/jakapatb__7-segment-number.tsx",
+ "url": "https://21st.dev/@jakapatb/components/7-segment-number",
+ "preview_url": "https://cdn.21st.dev/user_2x7kMlHfq3teBhhFd9FAXtjXXcZ/7-segment-number/7-segment-number/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 37,
+ "created_at": "2025-05-15T09:49:19.984604",
+ "original_prompt": "7 segment number",
+ "what_it_does": "Renders a single digit (0–9) as a classic seven-segment display using an inline SVG with seven hard-coded hexagonal-segment paths. A digitPatterns lookup table maps each digit to a 7-bit array indicating which segments light up; segments that are off use offColor (default transparent) while on segments use onColor (default currentColor). The SVG uses a fixed 88x160 viewBox that scales to the supplied width/height props.",
+ "design_language": "Pure hardware-display fidelity — six-sided polygonal segment paths modeled after real LED/LCD seven-segment displays, with no decorative chrome, gradients, or shadows. The look is dictated entirely by onColor and offColor, so the visual can range from glowing LED to flat outline depending on the parent's currentColor.",
+ "aesthetic": "Retro electronics / clock-display aesthetic.",
+ "components_breakdown": [
+  "SevenSegmentNumber — exported React.FC that renders one digit as an SVG seven-segment display",
+  "digitPatterns — internal 10x7 lookup table mapping digits 0–9 to on/off segments A–G",
+  "segmentPaths — internal array of 7 SVG path strings for segments A (top) through G (middle)"
+ ],
+ "key_features": [
+  "Renders any single digit 0–9 as a true seven-segment SVG display",
+  "Configurable onColor (default currentColor) and offColor (default transparent)",
+  "Fixed 88x160 viewBox scales to supplied width/height",
+  "Pure SVG with no dependencies — works in any React project",
+  "Falls back to all-off when given a value outside 0–9"
+ ],
+ "interactions": [
+  "No internal interactions — purely presentational",
+  "Re-renders when the value prop changes"
+ ],
+ "when_to_use": [
+  "Dashboard widgets showing numeric metrics in a retro style",
+  "Clock, timer, or scoreboard UIs needing LED/LCD-style digits",
+  "Anywhere a single-digit counter or measurement should feel hardware-inspired"
+ ],
+ "when_not_to_use": [
+  "Multi-digit numbers (component renders a single digit; you must compose multiples)",
+  "Text or alphanumeric displays (only digits 0–9 are supported)",
+  "Scenes where a styled <span> with tabular-nums would be simpler"
+ ],
+ "accessibility_notes": "The SVG has no role, aria-label, or title, so screen readers will not announce the digit. Authors should wrap it in a labelled container or add a visually-hidden caption to convey the value.",
+ "customization_guide": "Swap onColor and offColor props for different palettes (e.g., red LED onColor and dim red offColor). The segmentPaths array is hand-authored for the 88x160 viewBox, so resizing the segment geometry requires editing those path strings. For multi-digit displays, render several SevenSegmentNumber instances in a row.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 75,
+ "tags": [
+  "seven-segment",
+  "display",
+  "digit",
+  "svg",
+  "retro",
+  "clock",
+  "led",
+  "counter",
+  "hardware",
+  "ui-primitive",
+  "client-component",
+  "minimalist"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,119 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/psychedelic-vortex-hero",
+ "name": "psychedelic-vortex-hero",
+ "slug": "psychedelic-vortex-hero",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__psychedelic-vortex-hero.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/psychedelic-vortex-hero",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/psychedelic-vortex-hero/default/preview.1758730964150.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/psychedelic-vortex-hero/default/video.1758730964150.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 75,
+ "created_at": "2025-09-24T15:49:42.755659",
+ "original_prompt": "A psychedelic vortex hero with a customizable WebGL2 shader and six built-in presets.",
+ "what_it_does": "A props-driven WebGL2 shader hero that paints a rotating psychedelic vortex: polar coordinates drive rotation, concentric pulsating bands, radial spokes, an Inigo-Quilez color palette and a vignette. The component accepts shaderParams (Partial<ShaderParams>), quality ('high'|'balanced'|'low'), animated boolean, fallback, onReady/onError callbacks and children. Six built-in presets (classic, intense, calm, neon, ocean, fire) are exported from VORTEX_PRESETS.",
+ "design_language": "Psychedelic-vortex aesthetic with a configurable IQ color palette (paletteA/B/C/D), pulsating concentric bands, radial spokes and a vignette. The component wraps a <section role=banner aria-label='Psychedelic vortex hero section'> and overlays children at z-10.",
+ "aesthetic": "Psychedelic / generative-art hero with preset-driven theming.",
+ "components_breakdown": [
+  "PsychedelicVortexHero (default): props-driven section with WebGL2 canvas + children overlay",
+  "createFragmentShader(params): generates an ES 3.00 fragment shader string from ShaderParams",
+  "Renderer class: WebGL2 program init with error handling, resize(w,h,quality) with DPR clamping, render(timeMs) and dispose()",
+  "ShaderParams interface: 14 tunable parameters (paletteA/B/C/D, rotationSpeed, bandFrequency, bandSpeed, glowSoftness, spokeCount, glowMix, contrast, colorCycleSpeed, depthFrequency, vignetteStrength)",
+  "VORTEX_PRESETS: 6 named presets (classic, intense, calm, neon, ocean, fire)"
+ ],
+ "key_features": [
+  "WebGL2 with fallback gradient when unsupported",
+  "14 tunable shader parameters via shaderParams prop",
+  "6 built-in presets (classic, intense, calm, neon, ocean, fire)",
+  "Quality modes ('high'|'balanced'|'low') with DPR clamping",
+  "ResizeObserver-driven responsive canvas",
+  "onReady / onError callbacks for integration",
+  "animated prop to freeze the animation"
+ ],
+ "interactions": [
+  "Vortex continuously rotates and pulses; no direct mouse interaction",
+  "Prop changes (shaderParams, quality, animated) re-initialize the renderer",
+  "ResizeObserver updates canvas size with DPR clamping by quality"
+ ],
+ "when_to_use": [
+  "Generative-art / music / festival product heroes",
+  "Templates wanting preset-driven shader theming",
+  "Showcases of professional WebGL2 component architecture"
+ ],
+ "when_not_to_use": [
+  "Browsers without WebGL2 (a fallback gradient is shown but loses the effect)",
+  "Reading-focused pages where continuous motion distracts",
+  "Mobile contexts where the band/spoke work is costly"
+ ],
+ "accessibility_notes": "Section has role=banner and aria-label, and the canvas is aria-hidden. A fallback gradient with children is rendered when WebGL2 is unavailable. Continuous motion should be paused via animated=false under prefers-reduced-motion.",
+ "customization_guide": "Pass shaderParams (Partial<ShaderParams>) or use VORTEX_PRESETS.neon / .fire / .ocean / etc. Set quality='low' for mobile, animated=false to freeze. Provide fallback ReactNode for the no-WebGL2 case. Edit createFragmentShader() to inject your own shader code.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 524,
+ "tags": [
+  "hero",
+  "shader",
+  "webgl2",
+  "vortex",
+  "psychedelic",
+  "presets",
+  "interactive",
+  "generative-art",
+  "props-driven",
+  "marketing"
+ ],
+ "similar_components": [
+  "dhileepkumargm/liquid-metal-vortex",
+  "dhileepkumargm/sdf-dreamscape",
+  "dhileepkumargm/interactive-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "from-purple-600",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "to-blue-600",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "via-pink-500",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(0,1,2)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses Tailwind color classes (from-purple-600, to-blue-600, via-pink-500). Find/replace these strings in the source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 4
+ }
+}

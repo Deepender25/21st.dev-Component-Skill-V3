@@ -1,0 +1,90 @@
+{
+ "uid": "omrohilla6/components/omrohilla6/cinematic-theme-switcher",
+ "name": "cinematic-theme-switcher",
+ "slug": "cinematic-theme-switcher",
+ "author": "omrohilla6",
+ "source_path": "components/omrohilla6/omrohilla6__cinematic-theme-switcher.tsx",
+ "url": "https://21st.dev/@rhll_om/components/cinematic-theme-switcher",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": "",
+ "what_it_does": "Renders a 64×104px pill toggle that flips between light and dark themes via next-themes, with a circular thumb that springs horizontally between two positions. Clicking the toggle spawns three staggered expanding-particle rings (gold for light, blue for dark) layered with an SVG fractal-noise grain texture. Sun and Moon icons sit at the ends of the track, and the active icon is mirrored in the thumb.",
+ "design_language": "Cinematic neumorphic-meets-skeuomorphic toggle with deep multi-layer inset shadows, radial-gradient track backgrounds (white→slate in light, slate-900→black in dark), glossy overlay highlights and an SVG feTurbulence film-grain filter blended in overlay mode. The thumb itself is a small 3D orb with its own inset shadows and a top-down gloss streak.",
+ "aesthetic": "cinematic photoreal 3D theme toggle with particle burst",
+ "components_breakdown": [
+  "Component — default export managing mounted state, particle generation, theme toggle and rendering",
+  "SVG filter defs (inline) — grain-light and grain-dark feTurbulence filters for film-grain overlay",
+  "Track (motion.button) — pill-shaped toggle with role=switch and theme-aware shadows",
+  "Thumb (motion.div) — circular orb that springs x position and houses the active icon",
+  "Particle layer (inline) — three staggered radial-gradient circles with grain overlay"
+ ],
+ "key_features": [
+  "next-themes integration with hydration-safe mounted gate",
+  "Spring-animated thumb translation (stiffness 300, damping 20) for a bouncy feel",
+  "Three staggered expanding particle rings on every toggle, auto-cleared after 1s",
+  "Inline SVG feTurbulence filters producing film-grain texture for both modes",
+  "Theme-aware multi-layer inset/outer box-shadows for photoreal depth",
+  "Background Sun/Moon icons plus a foreground active icon in the thumb",
+  "role=switch with aria-checked and aria-label"
+ ],
+ "interactions": [
+  "Click toggles between dark and light themes",
+  "Thumb springs to its new position with slight overshoot",
+  "Three expanding grainy particle rings emanate from the thumb center",
+  "whileTap scales the whole button to 0.98 for tactile feedback"
+ ],
+ "when_to_use": [
+  "Portfolio or product hero where the theme toggle is a showcase piece",
+  "Sites that already use next-themes and want a cinematic control",
+  "Demos celebrating photoreal UI materials and particle effects"
+ ],
+ "when_not_to_use": [
+  "Apps that need a quiet, minimal theme toggle",
+  "Projects without next-themes (would need rewiring to local state)",
+  "Performance-sensitive pages — many layered shadows and SVG filters per render"
+ ],
+ "accessibility_notes": "Uses role='switch' with aria-checked and an aria-label announcing the target theme, which is good. Hydration placeholder prevents mismatch. The toggle is a real <button> with focus-outline disabled (focus:outline-none) and no visible focus ring replacement, which is a keyboard accessibility concern.",
+ "customization_guide": "Swap next-themes for any theme state by replacing the useTheme hook calls. Tune the particle count, delays and durations in generateParticles. The huge shadow strings are the main 3D lever — adjust alphas to soften the look. Colors (slate, amber, sky) are hard-coded inline; theming would require conditional palette swaps.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "next-themes",
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 305,
+ "tags": [
+  "theme-switcher",
+  "toggle",
+  "dark-mode",
+  "neumorphism",
+  "skeuomorphic",
+  "framer-motion",
+  "next-themes",
+  "particle-effect",
+  "film-grain",
+  "cinematic",
+  "spring-animation"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

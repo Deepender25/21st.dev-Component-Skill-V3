@@ -1,0 +1,86 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/animated-text-with-staggered-effect",
+ "name": "animated-text-with-staggered-effect",
+ "slug": "animated-text-with-staggered-effect",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__animated-text-with-staggered-effect.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/animated-text-with-staggered-effect",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/animated-text-with-staggered-effect/default/preview.1755223438278.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 461,
+ "likes": 0,
+ "bookmarks": 272,
+ "created_at": "2025-08-14T13:23:58.401856",
+ "original_prompt": null,
+ "what_it_does": "An animated '1300 Followers / On Threads' text display that overlays two font variants (Londrina Solid orange + Londrina Sketch gray) of the same text, with each character running infinite CSS skew (2s) and scale (1s) animations on a staggered delay. The 'On Threads' caption is positioned absolutely with responsive translate values.",
+ "design_language": "Bold display-font aesthetic — oversized 6xl/8xl/15vmin text in two overlapping Londrina variants (Solid orange-600 + Sketch gray-900), with a smaller 3xl/4xl/8vmin 'On Threads' caption offset to the bottom-right. The per-character CSS keyframe skew + scale creates a constant playful wobble.",
+ "aesthetic": "Dual-font staggered wobble text with Londrina Solid + Sketch overlay.",
+ "components_breakdown": [
+  "AnimatedFollowerCount — default export, renders two layered AnimatedText instances + the 'On Threads' caption",
+  "AnimatedText — accepts text, className, baseDelay, spaceClassName; renders each character in a span with animation-delay",
+  "getAnimationDelay — non-linear delay function: subtracts 1000ms every 7th char, 500ms every 5th, 250ms every 3rd",
+  "Per-character span — inline animation: fontSkew 2000ms steps(1,end) infinite + fontScale 1000ms steps(1,end) infinite",
+  "Space spacer — responsive mx-2 sm:mx-3 lg:mx-[1.5vmin] span for spaces"
+ ],
+ "key_features": [
+  "Two layered font variants of the same text (Londrina Solid + Sketch)",
+  "Per-character fontSkew (2s) and fontScale (1s) CSS animations, both steps(1,end) infinite",
+  "Non-linear staggered animation-delay (subtracts 250/500/1000ms every 3rd/5th/7th char)",
+  "Responsive type scale (6xl / 8xl / 15vmin)",
+  "Responsive space spacers between words",
+  "Absolute-positioned 'On Threads' caption with responsive translate values"
+ ],
+ "interactions": [
+  "Each character constantly wobbles via skew + scale CSS animations",
+  "The two layers (orange Solid + gray Sketch) animate in sync with offset baseDelay (200ms vs 0)",
+  "No user input — purely decorative"
+ ],
+ "when_to_use": [
+  "Bold display headlines that want a constant playful wobble",
+  "Social-media-style follower count displays",
+  "Sections already loading the Londrina font family",
+  "Pages where the dual-font overlay fits the brand"
+ ],
+ "when_not_to_use": [
+  "Pages without the Londrina Solid + Sketch fonts loaded (they're referenced via font-[])",
+  "Sections where readability matters (the constant wobble is distracting)",
+  "Accessibility-critical text — the animation may be problematic for motion-sensitive users",
+  "Sites that don't define the fontSkew / fontScale keyframes globally"
+ ],
+ "accessibility_notes": "The text is real DOM text so screen readers can access it, but the constant skew + scale animation may be disorienting for motion-sensitive users. There's no reduced-motion fallback. The two overlapping layers may cause double-reading by screen readers.",
+ "customization_guide": "Swap mainText ('1300 Followers') and threadsText ('On Threads') for your copy. The baseDelay (200/0) controls the offset between the two layers. The getAnimationDelay non-linear function (every 3rd/5th/7th char) controls the wobble rhythm. The fontSkew / fontScale keyframes must be defined globally.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 72,
+ "tags": [
+  "text-animation",
+  "staggered",
+  "css-animation",
+  "display-font",
+  "dual-layer",
+  "wobble",
+  "social",
+  "typography"
+ ],
+ "similar_components": [
+  "uniquesonu/modern-animated-multi-words",
+  "uniquesonu/hover-text-effect",
+  "uniquesonu/modern-animated-hero-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

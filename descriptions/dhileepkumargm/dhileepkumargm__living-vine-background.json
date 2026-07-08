@@ -1,0 +1,116 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/living-vine-background",
+ "name": "living-vine-background",
+ "slug": "living-vine-background",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__living-vine-background.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/living-vine-background",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/living-vine-background/default/preview.1756396321564.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/living-vine-background/default/video.1756396321564.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 45,
+ "created_at": "2025-08-28T15:52:01.564318",
+ "original_prompt": null,
+ "what_it_does": "A full-screen canvas background that draws a continuous mouse-trail 'vine' (last 100 mouse positions connected as a stroke) and randomly spawns short-lived branches that wander from the cursor with random angle/speed. The trail and branches fade via a translucent dark fill each frame, giving the impression of a living vine growing behind the cursor. Children render centered on top.",
+ "design_language": "Bioluminescent-vine aesthetic on a #00050a near-black background: the main vine uses a configurable vineColor (default rgba(45,255,190,0.8)) and branches fade from full to zero life. The fade alpha (0.1) gives a soft glowing trail.",
+ "aesthetic": "Generative / organic cursor-trail background.",
+ "components_breakdown": [
+  "LivingVineBackground (default): full-screen div with canvas + centered children slot",
+  "Branch (internal class): owns a points array, life, angle, speed; update() wanders with random angle delta; draw() strokes the branch with life-scaled alpha"
+ ],
+ "key_features": [
+  "Mouse-trail vine (last 100 positions) drawn as a continuous stroke",
+  "Random branch spawning (5% chance per mousemove) from cursor position",
+  "Per-branch wandering angle and speed for organic growth",
+  "Life-based alpha fade on branches",
+  "Configurable vineColor, branchColor and maxBranchLength props",
+  "Trail decay via rgba(0,5,10,0.1) fill each frame"
+ ],
+ "interactions": [
+  "Mouse move extends the vine trail and may spawn a new branch",
+  "Branches continuously wander and fade until life reaches zero",
+  "Window resize updates canvas dimensions"
+ ],
+ "when_to_use": [
+  "Generative-art or interactive landing backgrounds",
+  "Nature / biotech / eco-themed pages wanting an organic cursor motif",
+  "Showcase pieces where the cursor leaves a memorable trace"
+ ],
+ "when_not_to_use": [
+  "Mobile-only contexts where mouse tracking is moot",
+  "Reading-focused pages where continuous motion distracts",
+  "Accessibility-critical contexts (canvas is decorative, motion is continuous)"
+ ],
+ "accessibility_notes": "The canvas has no role or aria-label; treat as decorative and add aria-hidden at integration. Continuous motion is not reduced-motion aware.",
+ "customization_guide": "Pass vineColor, branchColor (CSS color strings) and maxBranchLength props. Adjust the branch spawn probability (Math.random() > 0.95) for more/fewer branches, or the pathHistory cap (100) for a longer/shorter vine trail.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 121,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "mouse-tracking",
+  "vine",
+  "organic",
+  "generative-art",
+  "interactive",
+  "dark-mode",
+  "animated",
+  "marketing"
+ ],
+ "similar_components": [
+  "dhileepkumargm/crystal-cursor",
+  "dhileepkumargm/glitch-cursor",
+  "dhileepkumargm/digital-loom-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#00050a",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(0,5,10,0.1)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(45,255,190,0.6)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(45,255,190,0.8)",
+    "format": "rgb",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#00050a). Find/replace in source.",
+  "color_count_detected": 4
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "uid": "isaiahbjork/components/isaiahbjork/system-monitor",
+ "name": "system-monitor",
+ "slug": "system-monitor",
+ "author": "isaiahbjork",
+ "source_path": "components/isaiahbjork/isaiahbjork__system-monitor.tsx",
+ "url": "https://21st.dev/@isaiahbjork/components/system-monitor",
+ "preview_url": "https://cdn.21st.dev/isaiahbjork/system-monitor/default/preview.png?v=1",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-31T20:14:19.590506",
+ "original_prompt": null,
+ "what_it_does": "A floating fixed-position system monitor widget showing live CPU, GPU, VRAM, Network, and Memory utilization as animated SVG sparklines that update every second with random spikes. Collapsing/expanding the card reveals per-agent memory usage. When any metric spikes, the Activity icon rotates, a red 'Spike' badge appears, and affected sparklines turn red.",
+ "design_language": "Compact devtools/HUD floating card with backdrop blur, monospace numeric readouts, and gradient-filled sparklines. Color-coded per resource (blue CPU, green GPU, amber VRAM, purple Network, red Memory) with red overrides on spikes.",
+ "aesthetic": "devtools system monitor, floating HUD widget",
+ "components_breakdown": [
+  "SystemMonitor (default export): floating card with header, resource grid, and expandable agent memory",
+  "Sparkline: SVG area+line chart with pathLength animation and per-point spike circles",
+  "ResourceCard: icon, label, current value, and sparkline for one resource",
+  "AgentMemoryCard: agent name, current MB, and compact sparkline",
+  "Header: Activity icon (rotates on spike), title, Spike badge, expand chevron"
+ ],
+ "key_features": [
+  "Per-second data simulation with random spikes",
+  "SVG sparklines with gradient fill and animated pathLength draw",
+  "Per-point spike indicators as red circles",
+  "Spike badge and rotating Activity icon when any spike occurs",
+  "Expandable per-agent memory section with 4 simulated agents",
+  "Hover scale on resource and agent cards",
+  "Uses shadcn Card and Badge primitives"
+ ],
+ "interactions": [
+  "Click header to expand/collapse the agent memory section",
+  "Hover resource or agent cards for icon scale",
+  "Watch live-updating sparklines every second"
+ ],
+ "when_to_use": [
+  "Developer tools or agent runner UIs needing live resource monitoring",
+  "AI/LLM product dashboards tracking per-agent memory",
+  "Internal admin panels showing system health",
+  "Floating status widgets over a primary dashboard"
+ ],
+ "when_not_to_use": [
+  "Public-facing pages where a floating widget would obstruct content",
+  "Performance-critical pages — 1-second interval plus SVG re-render is wasteful",
+  "Mobile layouts where the 384px card overflows"
+ ],
+ "accessibility_notes": "The expand/collapse header is a div with onClick and no role or aria-expanded. Live updating values are not announced to screen readers (no aria-live). Color alone signals spikes; the Spike badge helps but the icon rotation is decorative.",
+ "customization_guide": "The component is uncontrolled — replace the generateDataPoint interval with real telemetry from your backend. Agent list and base memory values are constants in useState initializers. Colors per resource are passed as props to ResourceCard.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 381,
+ "tags": [
+  "system-monitor",
+  "sparkline",
+  "svg",
+  "dashboard",
+  "devtools",
+  "hud",
+  "framer-motion",
+  "live-data",
+  "shadcn",
+  "floating",
+  "agent",
+  "data-viz"
+ ],
+ "similar_components": [
+  "isaiahbjork/animated-dashboard-card",
+  "isaiahbjork/weekly-kpi-chart",
+  "isaiahbjork/hud-area-chart-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

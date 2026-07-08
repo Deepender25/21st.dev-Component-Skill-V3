@@ -1,0 +1,111 @@
+{
+ "uid": "xubohuah/components/xubohuah/geometric-blur-mesh",
+ "name": "geometric-blur-mesh",
+ "slug": "geometric-blur-mesh",
+ "author": "xubohuah",
+ "source_path": "components/xubohuah/xubohuah__geometric-blur-mesh.tsx",
+ "url": "https://21st.dev/@Kain0127/components/geometric-blur-mesh",
+ "preview_url": "https://cdn.21st.dev/xubohuah/geometric-blur-mesh/default/preview.1754904015104.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 51,
+ "likes": 0,
+ "bookmarks": 313,
+ "created_at": "2025-08-11T09:20:21.63423",
+ "original_prompt": "Minimalist 3D wireframe shapes with mouse-controlled blur effect",
+ "what_it_does": "Renders a full-screen WebGL canvas that draws a wireframe 3D shape (cube, tetrahedron, octahedron, icosahedron, pyramid, diamond, hexagonal prism, or morphing) using a custom fragment shader with rotation matrices, perspective projection and signed-distance field geometry. The mouse position drives a uniform that smears the wireframe with a directional blur, and clicking cycles through shapes while number keys 1-8 jump directly. The animation loop runs at the device frame rate with damped mouse smoothing.",
+ "design_language": "Minimalist generative WebGL on pure black with thin white wireframes and a soft motion-blur halo around the cursor. The aesthetic is closest to demoscene / shader-art pieces — no chrome, just the geometry and the cursor's smear.",
+ "aesthetic": "minimalist shader-art wireframe",
+ "components_breakdown": [
+  "GeometricBlurMesh — default export owning the WebGL context, shader program, uniforms and animation loop",
+  "Component — thin re-export wrapper"
+ ],
+ "key_features": [
+  "8 selectable wireframe shapes via fragment-shader SDFs",
+  "3D rotation matrices (rotateX/Y/Z) and perspective projection in the fragment shader",
+  "Mouse-driven blur uniform with per-frame damped smoothing",
+  "Click to cycle shapes; number keys 1-8 to jump directly",
+  "DPR-capped pixel ratio and time-based uniform updates",
+  "Overlay label showing the current shape name"
+ ],
+ "interactions": [
+  "Mouse move smears the wireframe with directional blur",
+  "Click cycles to the next shape",
+  "Number keys 1-8 select a shape directly"
+ ],
+ "when_to_use": [
+  "Hero centerpiece for a creative tech or design studio",
+  "Generative-art installation background",
+  "Product launch pages that want a shader-art wow moment",
+  "Portfolio sections showcasing WebGL craft"
+ ],
+ "when_not_to_use": [
+  "Mobile-first contexts — raw WebGL performance and shader complexity are heavy",
+  "Accessibility-critical pages — no semantic content and no reduced-motion support",
+  "Sites without WebGL2 / fragment-shader support"
+ ],
+ "accessibility_notes": "Pure decorative canvas with no semantic content, no keyboard affordance beyond shape switching, and no prefers-reduced-motion guard. The visible shape name is a low-contrast label that may fail WCAG AA.",
+ "customization_guide": "Add or rename shapes in the shapes array — you'll also need matching SDF logic in the fragment shader. The blur intensity and mouse damping factor (8) are constants in the animate loop. Background color is set via gl.clearColor.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 813,
+ "tags": [
+  "background-effect",
+  "webgl",
+  "shader",
+  "wireframe",
+  "3d",
+  "minimalist",
+  "generative-art",
+  "mouse-blur",
+  "sdf",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.0,0.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.0,1.0,0.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.9,0.95,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,0.0,0.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 4
+ }
+}

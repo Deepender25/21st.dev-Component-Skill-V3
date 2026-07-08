@@ -1,0 +1,131 @@
+{
+ "uid": "moazamtrade/components/moazamtrade/neon-dither",
+ "name": "neon-dither",
+ "slug": "neon-dither",
+ "author": "moazamtrade",
+ "source_path": "components/moazamtrade/moazamtrade__neon-dither.tsx",
+ "url": "https://21st.dev/@moazamtrade/components/neon-dither",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a fixed full-viewport background component combining a `Dithering` shader (wave shape, 4x4 type) with theme-aware intensity, color tinting, optional mouse parallax, a soft radial glow, vignette, SVG film grain, and a top shine sweep. ThemeMode can be 'light', 'dark', or 'system' (synced to OS preference and toggling the Tailwind dark class on documentElement).",
+ "design_language": "Premium cinematic background system — warm cyber-gold (#614B00→#A87C00) in dark mode, cool skylight blue (#3956A3→#7FA4FF) in light mode, layered with glow, vignette, film grain (SVG fractalNoise) and a top shine sweep. Mix-blend modes flip between screen (dark) and multiply (light) for coherent theme rendering.",
+ "aesthetic": "Atmospheric theme-aware dithered background system",
+ "components_breakdown": [
+  "PaperDesignBackground (named export) — fixed full-screen pointer-events-none background with Dithering shader + 4 overlay layers",
+  "Dithering shader (external) — paper-design wave/4x4 dithering with theme-driven colors and speed",
+  "Theme manager (useEffect) — toggles Tailwind dark class on documentElement, syncs to OS preference when themeMode='system'",
+  "Mouse parallax (useEffect) — translates the root element by ±8px based on cursor (only if parallax=true)",
+  "Overlay layers — soft radial glow, vignette, SVG film grain, top shine sweep"
+ ],
+ "key_features": [
+  "Three theme modes: light, dark, system (OS-synced via matchMedia)",
+  "Intensity prop (0..1) drives shader color mix, speed, pxSize and scale",
+  "Optional mouse parallax (±8px translate via CSS custom properties)",
+  "Color utility: linear RGB mix() between two hex colors",
+  "Four stacked overlay layers: glow, vignette, film grain, top shine",
+  "Mix-blend-mode flips between screen (dark) and multiply (light)",
+  "pointer-events-none so it never blocks underlying UI"
+ ],
+ "interactions": [
+  "OS theme change (system mode) -> shader re-tints and dark class toggles",
+  "Mouse move (parallax=true) -> background translates ±8px with cursor"
+ ],
+ "when_to_use": [
+  "App-wide atmospheric background that adapts to user theme preference",
+  "Landing pages wanting a cinematic shader ambience without distraction",
+  "Sites needing theme-aware color treatment with film-grain texture",
+  "Premium product pages where background polish matters"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages (shader + 4 overlay layers + parallax)",
+  "Reduced-motion contexts (no fallback; shader animates continuously)",
+  "Pages where the background must be printable or static"
+ ],
+ "accessibility_notes": "The component is aria-hidden decorative and pointer-events-none, which is correct for a background. The shader has no reduced-motion fallback, so users with vestibular sensitivities cannot opt out. Foreground content must supply its own semantic structure.",
+ "customization_guide": "Tune themeMode, intensity (0..1) and parallax via props. Swap the warm-gold/skylight-blue palettes inside the `config` useMemo. Adjust the four overlay layer opacities and blend modes inline. The mix() utility can be reused for other color pairs.",
+ "dependencies": {
+  "runtime": [
+   "@paper-design/shaders-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 202,
+ "tags": [
+  "background-effect",
+  "shader",
+  "dithering",
+  "paper-design",
+  "theme",
+  "dark-mode",
+  "parallax",
+  "film-grain",
+  "vignette",
+  "atmospheric",
+  "responsive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#3956a3",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#614b00",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#7fa4ff",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#a87c00",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#f7faff",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(120,165,255,0.10)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(255,210,90,0.10)",
+    "format": "rgb",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#3956a3, #614b00, #7fa4ff, #a87c00, #f7faff). Find/replace in source.",
+  "color_count_detected": 7
+ }
+}

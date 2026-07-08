@@ -1,0 +1,93 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/radio-button",
+ "name": "radio-button",
+ "slug": "radio-button",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__radio-button.tsx",
+ "url": "https://21st.dev/@thanh/components/radio-button",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/radio-button/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/radio-button/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 525,
+ "likes": 0,
+ "bookmarks": 793,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a radio group with 3 color-themed options where the selected option shows an animated spinning ring around a custom dot",
+ "what_it_does": "Renders a centered glass card with 3 color-themed radio options (Helios Blue, Cygnus Magenta, Orion Lime). Each option has a custom radio button (sr-only real input + visual div) with a colored dot that scales in when selected, plus an animated spinning ring (borderTopColor: currentColor, 2s linear infinite) that appears around selected options. The label text turns bold and dark on selection. Keyboard support via Enter/Space.",
+ "design_language": "Glassmorphism radio card with backdrop-blur-xl, bg-white/10 dark:bg-zinc-900, border-white/5, rounded-3xl. Per-option color theming: blue-400, fuchsia-400, emerald-400 (border, dot, glow shadow). Selected state scales the radio to 90%, shows a 2.5×2.5 colored dot, and reveals a 9×9 spinning ring with the option's color as borderTopColor. Hover scales the radio to 110%.",
+ "aesthetic": "Glassmorphism radio group with 3 color-themed options and spinning ring on selection.",
+ "components_breakdown": [
+  "Radio (default export) — top-level card with selectedValue state, role='radiogroup', and 3 RadioOption labels",
+  "Per-option label — wraps a sr-only <input type='radio'>, a custom visual radio (border + dot + spinning ring), and the label text"
+ ],
+ "key_features": [
+  "3 default options (Helios Blue, Cygnus Magenta, Orion Lime) with per-option color theming (border/dot/glow/shadow)",
+  "Real <input type='radio'> with sr-only for accessibility + custom visual div",
+  "Custom radio: 6×6 rounded-full border-2, scales to 90% on select, 110% on hover",
+  "Inner dot: 2.5×2.5 rounded-full, scales from 0 to 100 on select with option.color.dot bg",
+  "Animated spinning ring: 9×9 rounded-full border-2 with borderTopColor: currentColor, animation: spin 2s linear infinite (only when selected)",
+  "Per-option glow: shadow-lg + option.color.glow (e.g. shadow-blue-400/50)",
+  "Label text: gray-600 dark:slate-300 → gray-900 dark:white font-bold on select",
+  "role='radiogroup' aria-label='Color theme selection'",
+  "aria-describedby linking each input to its label id",
+  "Enter/Space keyboard support via handleKeyDown",
+  "500ms ease-out transition-all on the custom radio",
+  "300ms transition-colors on the label text",
+  "Configurable options, name, defaultValue, onChange, className props",
+  "Dark mode supported throughout"
+ ],
+ "interactions": [
+  "Click an option — selects it, scales radio to 90%, shows colored dot, reveals spinning ring",
+  "Hover an option — scales radio to 110%, darkens border",
+  "Keyboard: Tab to focus, Enter/Space to select",
+  "Spinning ring rotates continuously at 2s linear infinite while selected"
+ ],
+ "when_to_use": [
+  "Color or theme pickers where visual feedback matters",
+  "Settings pages with radio-group selectors",
+  "Anywhere a glassmorphism radio with animated selection fits",
+  "Apps wanting native radio semantics with custom visuals"
+ ],
+ "when_not_to_use": [
+  "Apps without @/lib/utils (cn) installed",
+  "Use cases needing more than 3 options (override via options prop)",
+  "Pages where the spinning ring animation would feel distracting",
+  "Reduced-motion contexts — the ring spins continuously when selected"
+ ],
+ "accessibility_notes": "Excellent a11y: real <input type='radio'> with sr-only, role='radiogroup' aria-label, aria-describedby linking input to label, htmlFor/id association, Enter/Space keyboard support. The visual radio is decorative and properly hidden from SR. The spinning ring is decorative. This is a model implementation. Could add aria-checked on the visual div for extra clarity.",
+ "customization_guide": "Pass `options` (array of {id, label, value, color: {border, dot, glow, shadow}}) to override the 3 defaults. Set `name` (default 'radio-group'), `defaultValue`, and `onChange` callback. Adjust the per-option color classes (border-blue-400, bg-blue-400, shadow-blue-400/50) for different palettes. The spinning ring duration (2s) is in the inline style. The dot scale transition (300ms) and radio scale transition (500ms) can be tuned.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 165,
+ "tags": [
+  "radio",
+  "form",
+  "color-picker",
+  "glassmorphism",
+  "animation",
+  "tailwind",
+  "dark-mode",
+  "accessibility",
+  "interactive",
+  "shadcn"
+ ],
+ "similar_components": [
+  "minhxthanh/payment-option",
+  "minhxthanh/theme-toggle-buttons"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

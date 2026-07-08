@@ -1,0 +1,92 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/analog-clock-component",
+ "name": "analog-clock-component",
+ "slug": "analog-clock-component",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__analog-clock-component.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/analog-clock-component",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/analog-clock-component/default/preview.1755223426767.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 461,
+ "likes": 0,
+ "bookmarks": 272,
+ "created_at": "2025-08-14T13:23:46.807064",
+ "original_prompt": null,
+ "what_it_does": "A live analog clock on a slate-800 face with emerald-400 hour numbers (1-12), 60 minute markers (longer at hours), three hands (hour, minute, second) all rotating from the center, a center dot, and a digital time display below. The clock updates every second via setInterval and computes hand angles from hours/minutes/seconds.",
+ "design_language": "Dark slate-800 clock face with emerald-400 (green) accents — bold hour numbers, rounded minute markers, emerald hands with red-400 second hand, and a slate-800 digital time pill below. The second hand has a 75ms transition for a smoother sweep.",
+ "aesthetic": "Live analog clock with emerald accents and digital readout.",
+ "components_breakdown": [
+  "AnalogClock — default export, owns time state and a 1s setInterval",
+  "Hour numbers — 12 absolute-positioned divs computed via cos/sin at radius 120px",
+  "Minute markers — 60 absolute-positioned dots (w-1 h-4 at hours, w-0.5 h-2 between) at radius 140/145px",
+  "Hour hand — w-1 h-70px emerald-400 bar rotating from origin-bottom",
+  "Minute hand — w-0.5 h-90px emerald-400 bar",
+  "Second hand — w-0.5 h-100px red-400 bar with 75ms transition",
+  "Center dot — w-4 h-4 emerald-400 rounded-full",
+  "Digital time — slate-800 pill with emerald-400 monospace time.toLocaleTimeString()"
+ ],
+ "key_features": [
+  "1-second setInterval updates the time state",
+  "Hour angle = (hours * 30) + (minutes * 0.5) for smooth hour hand drift",
+  "Minute angle = minutes * 6, second angle = seconds * 6",
+  "12 hour numbers positioned via cos/sin at radius 120px from center",
+  "60 minute markers (longer every 5th) at radius 140/145px",
+  "Three hands with origin-bottom for center rotation",
+  "75ms transition on the second hand for smoother sweep",
+  "Digital time display below the clock",
+  "All-emerald-400 accent with red-400 second hand for contrast"
+ ],
+ "interactions": [
+  "Clock hands update every second",
+  "Hour hand drifts smoothly between hours based on minutes",
+  "Second hand sweeps with a 75ms transition",
+  "Digital time updates in sync"
+ ],
+ "when_to_use": [
+  "Dashboard widgets that need a live analog clock",
+  "Pages with a dark slate theme where emerald accents fit",
+  "Sections that want a digital + analog time display",
+  "Apps that need a self-contained clock without external dependencies"
+ ],
+ "when_not_to_use": [
+  "Light-themed pages (the slate-800 face is dark)",
+  "Pages where the 1s setInterval could be wasteful (e.g., many instances)",
+  "Apps needing timezone selection (this uses local time only)"
+ ],
+ "accessibility_notes": "The digital time is real text in a screen-reader-accessible div. The analog face is decorative and lacks aria-label, but the digital readout compensates. The clock updates silently every second without announcing changes.",
+ "customization_guide": "The clock size (w-80 h-80) is in the className. The accent color (emerald-400, red-400 for second hand) can be swapped via find-and-replace. The radius values (120/140/145) and hand heights (70/90/100) are tuned for the 80x80 size — adjust together if resizing.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 132,
+ "tags": [
+  "clock",
+  "analog",
+  "time",
+  "live",
+  "slate",
+  "emerald",
+  "widget",
+  "dashboard"
+ ],
+ "similar_components": [
+  "uniquesonu/loading-indicator",
+  "uniquesonu/morphing-loader",
+  "uniquesonu/unique-loader-components"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

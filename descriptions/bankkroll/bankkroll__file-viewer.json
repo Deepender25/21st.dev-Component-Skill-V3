@@ -1,0 +1,99 @@
+{
+ "uid": "bankkroll/components/bankkroll/file-viewer",
+ "name": "file-viewer",
+ "slug": "file-viewer",
+ "author": "bankkroll",
+ "source_path": "components/bankkroll/bankkroll__file-viewer.tsx",
+ "url": "https://21st.dev/@bankkroll/components/file-viewer",
+ "preview_url": "https://cdn.21st.dev/bankkroll/file-viewer/default/preview.1748668129831.png",
+ "video_url": "https://cdn.21st.dev/bankkroll/file-viewer/default/video.1748668129831.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-31T05:08:50.320608",
+ "original_prompt": "File Viewer",
+ "what_it_does": "Renders a resizable two-panel code viewer: a left file tree (built from a flat list of file paths) and a right Shiki-highlighted code panel with file header, copy button, external link, and line numbers. Clicking a file in the tree selects it; the code panel highlights via Shiki (github-dark/light themes) with a loading state and graceful fallback. The tree supports folder expand/collapse using Radix Accordion primitives.",
+ "design_language": "IDE-style code viewer with shadcn-flavored panels, hairline borders, badge file-type chips, and a custom-styled Shiki pre with line-number gutter. Resizable panels via shadcn ResizablePanelGroup. ScrollArea for both tree and code. Dark-mode aware via next-themes resolvedTheme.",
+ "aesthetic": "Mini IDE with file tree, Shiki syntax highlighting and copy actions.",
+ "components_breakdown": [
+  "ComponentFileViewer (default export) - top-level resizable panel group",
+  "FileTree - left panel with Tree of Folder/File items",
+  "Tree/Folder/File/TreeItem - Radix Accordion-based tree primitives",
+  "TreeContext - shared tree state (selectedId, expandedItems, direction)",
+  "FileHeader - file path, type badge, copy and external link buttons",
+  "ShikiViewer - async Shiki highlighter with line numbers and theme switching"
+ ],
+ "key_features": [
+  "Builds a nested file tree from a flat list of {path, content} files",
+  "Shiki syntax highlighting (github-dark/light) with theme switching",
+  "Optional line numbers gutter with right-aligned numbers",
+  "Copy-to-clipboard with toast feedback (sonner)",
+  "External link to 21st.dev source",
+  "Resizable panels (left 25%, right 75%, min/max sizes)",
+  "Folder expand/collapse via Radix Accordion",
+  "LTR/RTL direction support"
+ ],
+ "interactions": [
+  "Click a file in the tree to load it in the code panel",
+  "Click a folder to expand/collapse",
+  "Click copy to copy the file content (with toast)",
+  "Drag the resizable handle to resize panels",
+  "Theme switching re-highlights via Shiki"
+ ],
+ "when_to_use": [
+  "Component or library documentation sites showing source files",
+  "Code playgrounds and snippet browsers",
+  "Marketing pages for developer tools that want to show real source",
+  "Internal code review viewers"
+ ],
+ "when_not_to_use": [
+  "Pages without Shiki installed (the import is commented out and must be enabled)",
+  "Mobile-only contexts where two resizable panels won't fit",
+  "Performance-sensitive pages with many large files (Shiki loads async per file)"
+ ],
+ "accessibility_notes": "Tree uses Radix Accordion primitives with proper ARIA roles. File buttons are real <button> elements. Copy button has a title attribute. The external link opens in a new tab with rel=noopener noreferrer. No aria-live for the loading state.",
+ "customization_guide": "Pass an ApiComponent {name, version, files: [{path, content}]} prop. Uncomment the shiki import at the top to enable highlighting. The Shiki language list and themes are hard-coded in the ShikiViewer effect. The 21st.dev external link URL is hard-coded in FileHeader.",
+ "dependencies": {
+  "runtime": [
+   "shiki",
+   "@radix-ui/react-accordion",
+   "lucide-react",
+   "next-themes",
+   "sonner"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 605,
+ "tags": [
+  "code-viewer",
+  "file-tree",
+  "shiki",
+  "ide",
+  "syntax-highlighting",
+  "radix",
+  "resizable",
+  "shadcn",
+  "dark-mode",
+  "developer-tool",
+  "documentation",
+  "copy"
+ ],
+ "similar_components": [
+  "bankkroll/code-editor-sheet",
+  "bankkroll/file-upload-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

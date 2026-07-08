@@ -1,0 +1,85 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/particle-text-canvas",
+ "name": "particle-text-canvas",
+ "slug": "particle-text-canvas",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__particle-text-canvas.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/particle-text-canvas",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Full-viewport 2D canvas that samples pixels from a 200px 'Vibe' text rendered with a blue-to-cyan linear gradient, then spawns a particle at every 4th pixel of the text. Particles repel from the cursor within a 150px radius and spring back to their origin when the cursor leaves, creating an interactive particle-text effect.",
+ "design_language": "Generative particle-text aesthetic with a deep navy (#0a0f18) backdrop, a bold Arial Black display text sampled at 200px, and a 3-stop blue-to-cyan gradient (41d1ff -> 41a9ff -> 61dafb). The particle field inherits each pixel's color, so the assembled text appears as a colored particle cloud that scatters under the cursor.",
+ "aesthetic": "Interactive particle-text cloud that scatters under the cursor.",
+ "components_breakdown": [
+  "Particle (class) — canvas particle with position, color, base origin, random density, mouse-repulsion update and arc-draw method",
+  "ParticleText — top-level component that samples text pixels, spawns particles, runs the animation loop, and handles mouse/resize"
+ ],
+ "key_features": [
+  "Text-to-particle conversion via getImageData pixel sampling every 4px",
+  "3-stop blue-to-cyan linear gradient applied to the source text",
+  "Per-particle random density (5-45) modulating repulsion strength",
+  "Cursor repulsion within 150px radius with spring-back to origin",
+  "Responsive resize that reinitializes the particle field"
+ ],
+ "interactions": [
+  "Mousemove updates the repulsion source; particles flee within 150px",
+  "Outside the radius, particles spring back to their original position",
+  "Window resize re-renders the text and re-seeds particles"
+ ],
+ "when_to_use": [
+  "Hero sections wanting an interactive particle-text brand reveal",
+  "Creative agency or portfolio landing pieces",
+  "Conference or product launch heroes with a 'Vibe'-style wordmark",
+  "Showcases demonstrating canvas text-to-particle craft"
+ ],
+ "when_not_to_use": [
+  "Mobile or low-end devices — getImageData + per-particle physics is expensive",
+  "Accessibility-critical contexts (no text alternative for screen readers)",
+  "Pages requiring static, screenshot-friendly text"
+ ],
+ "accessibility_notes": "The 'Vibe' text is rendered to canvas only, so screen readers see nothing. Consumers should add visually-hidden HTML text matching the canvas content. The animation cannot be paused and prefers-reduced-motion is not honored.",
+ "customization_guide": "The text ('Vibe'), font size (200px), gradient stops and sample stride (4px) are inline constants in init(). Mouse radius (150) and spring divisor (10) live in the Particle class. Swap the text and gradient colors to rebrand; for accessibility, render the same text in a visually-hidden span.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 140,
+ "tags": [
+  "canvas",
+  "particle-text",
+  "interactive",
+  "blue",
+  "gradient",
+  "dark-mode",
+  "hero",
+  "marketing",
+  "background-effect",
+  "generative"
+ ],
+ "similar_components": [
+  "dhileepkumargm/aether-flow-hero",
+  "dhileepkumargm/text-effect",
+  "dhileepkumargm/celestial-sphere"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

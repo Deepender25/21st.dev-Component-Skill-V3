@@ -1,0 +1,89 @@
+{
+ "uid": "designali-in/components/designali-in/svg-follower",
+ "name": "svg-follower",
+ "slug": "svg-follower",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__svg-follower.tsx",
+ "url": "https://21st.dev/@aliimam/components/svg-follower",
+ "preview_url": "https://cdn.21st.dev/designali-in/svg-follower/default/preview.1757225741920.png",
+ "video_url": "https://cdn.21st.dev/designali-in/svg-follower/default/video.1757225741920.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 25,
+ "likes": 0,
+ "bookmarks": 148,
+ "created_at": "2025-09-07T06:15:51.502678",
+ "original_prompt": "the SVG Follower component to the main page with a nice centered layout and updated the color palette to use modern hex colors.",
+ "what_it_does": "Renders an SVG canvas where multiple colored 'follower' paths trail the cursor, drawing organic curves with drift and aging. Each follower occasionally spawns a circle, square or triangle shape that animates outward and fades. Mouse/touch down starts recording the path as percentage coordinates; release stops and console.logs the recording. The follower paths are trimmed by removeDelay.",
+ "design_language": "Generative ink-trail playground — multiple SVG paths drawn with drift and direction-based perpendicular offsets, plus sporadic SVG shapes that translate + scale-to-zero + rotate over 500ms. The look is creative-coding calligraphy.",
+ "aesthetic": "Multi-color SVG cursor-trail with shape bursts.",
+ "components_breakdown": [
+  "SVGFollower: exported component with width, height, colors (default red/blue/green/yellow/white), removeDelay, autoPlay, className props",
+  "Follower class: per-color trail of Points; add() pushes points with direction and drift; trim() removes old points and re-renders the path",
+  "createLine: builds an SVG path string with perpendicular offsets and age-scaled drift",
+  "makeCircle / makeSquare / makeTriangle: 10% chance each to spawn a shape at the new point",
+  "moveShape: appends shape to stage, transitions transform to drift+scale(0)+rotate over 500ms, then removes",
+  "handleMouseMove / handleTouchMove: feed positions to all followers and (if recording) push to recordingRef",
+  "startRecording / stopRecording: toggle isRecording and console.log the recorded path",
+  "animate: rAF loop trimming all followers"
+ ],
+ "key_features": [
+  "Multiple colored follower trails (default 5)",
+  "Per-point drift, direction and aging for organic curves",
+  "Random shape bursts (circle/square/triangle) at 30% of points",
+  "Mouse + touch support",
+  "Press-and-hold to record path as % coordinates (console.log on release)",
+  "Configurable width, height, colors, removeDelay",
+  "Per-shape 500ms scale-to-zero + rotate-out animation"
+ ],
+ "interactions": [
+  "Mousemove / touchmove draws trailing paths",
+  "Mousedown/touchstart starts recording path",
+  "Mouseup/touchend stops and console.logs the recording"
+ ],
+ "when_to_use": [
+  "Creative hero backgrounds that reward cursor movement",
+  "Signature/calligraphy-style interaction demos",
+  "Playful portfolio sections that record user paths"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical pages without reduced-motion guard",
+  "Apps that don't want a console.log of recorded paths in production",
+  "Pages where cursor-trail effects would distract from content"
+ ],
+ "accessibility_notes": "Decorative SVG canvas with no aria-hidden or role. The recording feature console.logs path data rather than surfacing it; consider exposing it via a callback prop. No keyboard equivalent for path drawing.",
+ "customization_guide": "Tune `colors`, `removeDelay`, `width`, `height` via props. Adjust shape burst chances (`chance = 0.1`) and shape sizing multipliers in makeCircle/Square/Triangle. The recording path is currently console.log only — expose via an onRecordComplete callback for production use.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 270,
+ "tags": [
+  "background-effect",
+  "svg",
+  "cursor-trail",
+  "interactive",
+  "mouse-tracking",
+  "generative",
+  "shapes",
+  "client-only"
+ ],
+ "similar_components": [
+  "designali-in/custom-cursor",
+  "designali-in/spark-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

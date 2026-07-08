@@ -1,0 +1,111 @@
+{
+ "uid": "designali-in/components/designali-in/gradient-mesh",
+ "name": "gradient-mesh",
+ "slug": "gradient-mesh",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__gradient-mesh.tsx",
+ "url": "https://21st.dev/@aliimam/components/gradient-mesh",
+ "preview_url": null,
+ "video_url": "https://cdn.21st.dev/designali-in/gradient-mesh/default/video.1760071672976.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 71,
+ "likes": 0,
+ "bookmarks": 168,
+ "created_at": "2025-10-10T04:31:52.12816",
+ "original_prompt": "Gradient Mesh waith noise background animation",
+ "what_it_does": "Renders a full-bleed animated gradient background using WebGL via the ogl library and a custom fragment shader. The shader swirls, rotates and warps three blendable colors over time while overlaying a procedural grain via color-dodge blending. Props expose distortion, swirl, speed, scale, offset, rotation, wave parameters, grain and three hex colors for live retuning.",
+ "design_language": "Abstract liquid-aurora aesthetic driven entirely by GLSL math rather than DOM layers. The palette leans moody (default indigo, lavender, hot pink) with grain that gives it a filmic, analog texture. No UI chrome, no edges — pure generative fill.",
+ "aesthetic": "Generative-art background, vaporwave-adjacent gradient field.",
+ "components_breakdown": [
+  "GradientMesh: main exported React component that mounts an ogl Renderer into a positioned div and runs a requestAnimationFrame loop",
+  "vert: minimal passthrough vertex shader",
+  "frag(distortion): parameterized fragment shader implementing wave displacement, swirl, color mixing and grain",
+  "hexToRgb: helper converting hex strings to normalized RGB triples for shader uniforms"
+ ],
+ "key_features": [
+  "WebGL rendering via ogl with a single Triangle geometry",
+  "Twelve tunable uniforms (colors, distortion, swirl, speed, scale, offsets, rotation, wave params, grain)",
+  "Per-frame grain using pseudo-random hash and color-dodge blend",
+  "Auto-resize to container with window resize listener",
+  "Cleanup cancels animation frame and loses WebGL context on unmount"
+ ],
+ "interactions": [
+  "No direct user interaction — purely ambient animation",
+  "Responds indirectly to prop changes via useEffect dependency array"
+ ],
+ "when_to_use": [
+  "Full-screen ambient hero background for marketing or product launch pages",
+  "Backdrop for creative-agency or music/portfolio sites that want a generative vibe",
+  "Loading state behind a centered splash screen",
+  "Anywhere a video loop would be too heavy but motion is still desired"
+ ],
+ "when_not_to_use": [
+  "Behind dense text content — the swirl and grain reduce legibility",
+  "On low-end mobile where continuous WebGL drains battery",
+  "Accessibility-critical pages where motion must be disabled"
+ ],
+ "accessibility_notes": "The canvas is purely decorative with no ARIA labeling or role; it should be marked aria-hidden when used as a background. No prefers-reduced-motion guard is implemented.",
+ "customization_guide": "All visual tuning is via props — pass `colors` (up to three hex strings), and tweak `distortion`, `swirl`, `waveAmp`, `waveFreq`, `grain` for different looks. Restructuring the shader itself is required for behaviors beyond swirling gradient noise (e.g. particles, image displacement).",
+ "dependencies": {
+  "runtime": [
+   "ogl",
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 228,
+ "tags": [
+  "background-effect",
+  "webgl",
+  "ogl",
+  "shader",
+  "gradient",
+  "aurora",
+  "grain",
+  "ambient-animation",
+  "hero",
+  "generative-art"
+ ],
+ "similar_components": [
+  "designali-in/graaadeints",
+  "designali-in/thermal-shader",
+  "designali-in/fluid-particle"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#3b2a8d",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#aaa7d7",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#f75092",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "inline-hex"
+  ],
+  "customization_notes": "Contains inline hex colors (#3b2a8d, #aaa7d7, #f75092). Find/replace in source.",
+  "color_count_detected": 3
+ }
+}

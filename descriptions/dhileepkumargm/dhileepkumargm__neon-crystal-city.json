@@ -1,0 +1,111 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/neon-crystal-city",
+ "name": "neon-crystal-city",
+ "slug": "neon-crystal-city",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__neon-crystal-city.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/neon-crystal-city",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/neon-crystal-city/default/preview.1756396505177.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/neon-crystal-city/default/video.1756396505177.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 49,
+ "created_at": "2025-08-28T15:55:05.517738",
+ "original_prompt": null,
+ "what_it_does": "A WebGL2 raymarched background that flies the camera forward through an infinite procedurally-generated crystal city: each tile contains a box building of random height, occasionally topped with a sphere via smooth-union; the surface is shaded with vertical-line glow colored by an Inigo-Quilez palette and a depth fog. Mouse position drives camera look. Props expose cameraSpeed, tileSize, unionK, maxSteps, maxDist, surfDist and ariaLabel; an error overlay is shown if WebGL is unsupported.",
+ "design_language": "Neon-crystal-city aesthetic on a near-black background (vec3(0,0,0.05) fog): infinite tiled city blocks with vertical-line glow colored by an Inigo-Quilez palette (n + u_time*0.1). The look is reminiscent of Tron / synthwave city flythroughs.",
+ "aesthetic": "Synthwave / sci-fi city flythrough shader background.",
+ "components_breakdown": [
+  "NeonCrystalCity (default): canvas + error overlay wrapper with role=region and aria-label",
+  "Inline GLSL ES 3.00 fragment shader: sdBox(), opSmoothUnion(), getDist() (tiled buildings + occasional spheres), rayMarch(), getNormal(), palette() and vertical-line glow + fog"
+ ],
+ "key_features": [
+  "WebGL2 with graceful error message overlay",
+  "Infinite tiled city via floor(p.xz / u_tileSize) + mod()",
+  "Smooth-union of box + sphere for ~20% of tiles",
+  "Mouse-look via rotX/rotY matrices",
+  "Vertical-line glow (pow(0.01/lines, 1.5)) colored by IQ palette",
+  "Depth fog (smoothstep to vec3(0,0,0.05))",
+  "Configurable cameraSpeed, tileSize, unionK, maxSteps, maxDist, surfDist props"
+ ],
+ "interactions": [
+  "Camera continuously flies forward (z = u_time * u_cameraSpeed)",
+  "Mouse position drives camera look (rotX + rotY matrices)",
+  "Window resize updates canvas dimensions, DPR and viewport"
+ ],
+ "when_to_use": [
+  "Synthwave / sci-fi product heroes wanting a city flythrough",
+  "Background plates behind dark-themed landing pages",
+  "Showcases of WebGL2 raymarching with smooth-union SDFs"
+ ],
+ "when_not_to_use": [
+  "Browsers without WebGL2 (fallback is a static error overlay)",
+  "Reading-focused pages where continuous motion distracts",
+  "Mobile contexts where 100-step raymarching per pixel is costly"
+ ],
+ "accessibility_notes": "The container has role=region and a configurable ariaLabel, and an error overlay is shown when WebGL2 is unavailable. Continuous motion should be paused under prefers-reduced-motion at the integration layer.",
+ "customization_guide": "Pass cameraSpeed, tileSize, unionK, maxSteps, maxDist, surfDist and ariaLabel as props. Recolor the city by editing the IQ palette() a/b/c/d vectors. Adjust the tile-to-sphere probability (n > 0.8) for more/fewer spheres.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 310,
+ "tags": [
+  "background-effect",
+  "shader",
+  "webgl2",
+  "raymarching",
+  "sdf",
+  "city",
+  "synthwave",
+  "neon",
+  "interactive",
+  "mouse-tracking"
+ ],
+ "similar_components": [
+  "dhileepkumargm/infinite-plane",
+  "dhileepkumargm/fire-nightmare-shader",
+  "dhileepkumargm/crystalline-cube"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.0,0.0,0.05)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.8,0.9,0.3)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,1.0,0.5)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 3
+ }
+}

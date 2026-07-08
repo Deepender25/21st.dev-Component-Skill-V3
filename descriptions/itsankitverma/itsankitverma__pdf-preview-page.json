@@ -1,0 +1,94 @@
+{
+ "uid": "itsankitverma/components/itsankitverma/pdf-preview-page",
+ "name": "pdf-preview-page",
+ "slug": "pdf-preview-page",
+ "author": "itsankitverma",
+ "source_path": "components/itsankitverma/itsankitverma__pdf-preview-page.tsx",
+ "url": "https://21st.dev/@itsankitverma/components/pdf-preview-page",
+ "preview_url": "https://cdn.21st.dev/itsankitverma/pdf-preview-page/default/preview.png?v=1",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-31T20:14:19.590506",
+ "original_prompt": null,
+ "what_it_does": "A PDF upload and preview widget using shadcn Card, Button, and Alert. Users click or drop a PDF (the parent wires pdf-lib), and the component renders a two-column layout: left side has a yellow-accented upload dropzone with rotating icon badge, Select File and Clear All buttons, and a file metadata card; right side has a scrollable list of page screenshots with page-number badges. A processing overlay shows a spinner during PDF rendering, and errors surface in a destructive Alert.",
+ "design_language": "Playful but professional upload card with yellow accent corners, a rotated yellow icon tile, dashed-border dropzone, white file metadata card, and clean page preview thumbnails with page-number pills. Uses shadcn primitives throughout.",
+ "aesthetic": "PDF upload and preview widget, document tool UI",
+ "components_breakdown": [
+  "FileUpload (named export): full upload + preview card",
+  "Dropzone: dashed-border clickable area with rotating yellow icon badge",
+  "File metadata card: PDF icon, filename, size, page count",
+  "Action buttons: Select File (black) and Clear All (outline) using shadcn Button",
+  "Page preview grid: scrollable list of page screenshots with page-number badges",
+  "Processing overlay: backdrop-blur with spinner and 'Processing PDF pages...' text",
+  "Error Alert: shadcn Alert with destructive variant"
+ ],
+ "key_features": [
+  "Click-to-upload dropzone with hidden file input (accept=.pdf)",
+  "Rotating yellow icon badge that straightens on hover",
+  "File metadata card with name, size (MB), and page count",
+  "Scrollable page preview grid with page-number badges",
+  "Processing overlay with spinner during PDF rendering",
+  "Error display via shadcn Alert (destructive variant)",
+  "pdfLibLoaded gate prevents upload before library is ready",
+  "Responsive: single column empty, two-column when screenshots exist"
+ ],
+ "interactions": [
+  "Click the dropzone or Select File button to open the file picker",
+  "Click Clear All to remove all screenshots and reset",
+  "Watch the processing overlay during PDF page rendering",
+  "Scroll the page preview grid to see all pages"
+ ],
+ "when_to_use": [
+  "PDF upload and preview flows in document tools",
+  "Invoice or contract review UIs needing page-level preview",
+  "Onboarding flows where users upload a PDF document",
+  "Admin tools processing PDFs into page images"
+ ],
+ "when_not_to_use": [
+  "Apps without pdf-lib integration (the parent must wire onFileUpload, onClear, isProcessing, pdfLibLoaded, error, file, screenshots)",
+  "Mobile-only contexts where the two-column layout collapses awkwardly",
+  "Apps needing PDF text extraction (this is image preview only)"
+ ],
+ "accessibility_notes": "The dropzone is a div with onClick but no role, tabindex, or keyboard handler — keyboard users cannot trigger the file picker. Buttons are real with disabled states. Page images have alt='Page N'. The hidden file input is properly sr-only.",
+ "customization_guide": "This is a controlled component — pass onFileUpload, onClear, isProcessing, pdfLibLoaded, error, file, screenshots via props. The parent owns the PDF processing logic. Yellow accent colors are hardcoded in className — adjust for theming.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 213,
+ "tags": [
+  "pdf",
+  "upload",
+  "preview",
+  "dropzone",
+  "shadcn",
+  "document",
+  "tool",
+  "file-input",
+  "controlled",
+  "interactive",
+  "page-render",
+  "yellow-accent"
+ ],
+ "similar_components": [
+  "isaiahbjork/video-upload-card",
+  "isaiahbjork/audio-upload-card",
+  "itsankitverma/file-uploader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

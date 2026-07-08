@@ -1,0 +1,92 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/mouse-responsive-background",
+ "name": "mouse-responsive-background",
+ "slug": "mouse-responsive-background",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__mouse-responsive-background.tsx",
+ "url": "https://21st.dev/@thanh/components/mouse-responsive-background",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/mouse-responsive-background/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/mouse-responsive-background/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 590,
+ "likes": 0,
+ "bookmarks": 882,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a full-bleed Unsplash photo background that parallax-shifts based on cursor position, with a centered 'Hover me' lobster-style title",
+ "what_it_does": "Renders a full-screen Unsplash photo background (110% × 110% size) that parallax-shifts via translate3d based on cursor position (mouseX/5, mouseY/5 as percentage offsets). A centered 'Hover me' headline in Lobster Two cursive italic 100px white sits on top with pointer-events-none. Moving the mouse moves the background opposite to the cursor for a subtle parallax depth effect.",
+ "design_language": "Cinematic parallax hero with a single Unsplash photo (110% oversize for parallax headroom) and a bold Lobster Two cursive italic 100px white headline. The aesthetic is romantic/playful — the Lobster Two font and 'Hover me' copy suggest a wedding or personal portfolio.",
+ "aesthetic": "Cinematic parallax photo background with cursor-driven translate3d and a Lobster Two 'Hover me' headline.",
+ "components_breakdown": [
+  "ParallaxBackground (default export) — top-level full-screen hero with bgRef, mousemove listener, Unsplash background image, and centered 'Hover me' headline"
+ ],
+ "key_features": [
+  "Full-screen Unsplash background image at 110% × 110% for parallax headroom",
+  "Mouse-driven translate3d: bg.style.transform = translate3d(-mouseX%, -mouseY%, 0)",
+  "Mouse position normalized: e.clientX / (innerWidth/5), e.clientY / (innerHeight/5) for subtle 0-5% shift",
+  "Centered 'Hover me' headline: Lobster Two cursive italic 100px white, pointer-events-none, z-[9]",
+  "Background image via inline style backgroundImage URL",
+  "Window mousemove listener with cleanup on unmount",
+  "transform: translate3d(0,0,0) initial state",
+  "overflow-hidden on the outer container"
+ ],
+ "interactions": [
+  "Move the mouse — background parallax-shifts opposite to cursor (max 5% offset)",
+  "Headline stays centered and is non-interactive (pointer-events-none)"
+ ],
+ "when_to_use": [
+  "Hero sections for personal portfolios, weddings, or romantic brands",
+  "Anywhere a subtle cursor-driven parallax background fits",
+  "Pages with a single full-bleed photo and minimal copy",
+  "Lightweight parallax (no scroll, just mouse) for premium feel"
+ ],
+ "when_not_to_use": [
+  "Touch-only devices — there's no parallax without mouse",
+  "Apps where the Lobster Two Google Font isn't loaded (the font-family is referenced but not @imported)",
+  "Performance-critical contexts — direct DOM style manipulation per mousemove is anti-pattern in React",
+  "Pages where the Unsplash image dependency is a reliability risk"
+ ],
+ "accessibility_notes": "The headline uses semantic h1 (good). The background image is decorative but has no role='img' or aria-label. The mouse-driven parallax has no keyboard equivalent. No reduced-motion fallback exists. The Lobster Two font must be loaded externally (not @imported in this file).",
+ "customization_guide": "Swap the Unsplash URL for your own background image. Replace the 'Hover me' copy inline. Adjust the parallax divisor (5) for stronger/weaker shift — lower numbers = more shift. The headline font (Lobster Two), size (100px), and color (white) can be tuned in the className. To make it accessible, add prefers-reduced-motion media query to disable the transform, and ensure the Lobster Two font is loaded via @import or <link>.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 51,
+ "tags": [
+  "background-effect",
+  "parallax",
+  "mouse-tracking",
+  "hero",
+  "marketing",
+  "tailwind",
+  "interactive",
+  "image",
+  "minimalist"
+ ],
+ "similar_components": [
+  "minhxthanh/digital-serenity-animated-landing-page",
+  "minhxthanh/parallax-scrolling-effect",
+  "minhxthanh/spider-cursor"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "tailwind-classes"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

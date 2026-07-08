@@ -1,0 +1,104 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/lining-waves-shader",
+ "name": "lining-waves-shader",
+ "slug": "lining-waves-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__lining-waves-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/lining-waves-shader",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/lining-waves-shader/default/preview.1756395091842.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/lining-waves-shader/default/video.1756395091842.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 33,
+ "created_at": "2025-08-28T15:31:31.840957",
+ "original_prompt": null,
+ "what_it_does": "A fixed full-viewport Three.js shader background that paints animated wavy lines distorted by 2D fBm noise. State-driven uniforms (hasActiveReminders, hasUpcomingReminders, disableCenterDimming) switch the line color between blue, green and white, and toggle a radial center dimming effect for legibility behind overlaid content.",
+ "design_language": "Topographic-line aesthetic: thin fBm-distorted horizontal lines on a CSS-variable background, with a center radial dimming that vignettes toward the edges. The color palette is state-driven (blue for active, green for upcoming, white for idle).",
+ "aesthetic": "Atmospheric reminder / status-aware shader background.",
+ "components_breakdown": [
+  "LiningWavesShader (default): fixed full-viewport container that hosts the renderer and exposes three state props",
+  "Inline GLSL: hash(), noise(), fbm(), lines() (smoothstep-thickness pattern), mainImage() with state-driven color and center-dim logic"
+ ],
+ "key_features": [
+  "State-driven base color (blue for active, green for upcoming, white otherwise)",
+  "Optional center dimming (smoothstep radius) for legibility behind content",
+  "fBm-noise distortion of horizontal lines over time",
+  "Props sync into bool uniforms via a dedicated useEffect",
+  "renderer.setAnimationLoop with full cleanup"
+ ],
+ "interactions": [
+  "Lines continuously animate; no direct user interaction",
+  "Prop changes (hasActiveReminders/hasUpcomingReminders/disableCenterDimming) update uniforms live",
+  "Window resize updates iResolution and renderer size"
+ ],
+ "when_to_use": [
+  "Reminder / calendar / productivity app backgrounds that signal state with color",
+  "Atmospheric marketing pages wanting a topographic-line motif",
+  "Backgrounds that need to dim behind centered content"
+ ],
+ "when_not_to_use": [
+  "Light-themed pages (background is dark and lines are bright)",
+  "Reading-focused pages where continuous motion distracts",
+  "Pages where state-driven color clashes with brand"
+ ],
+ "accessibility_notes": "Container has aria-label='Interactive lining-waves shader' but the continuous motion is not reduced-motion aware. Color-as-state may require a non-color cue for colorblind users at the integration layer.",
+ "customization_guide": "Pass hasActiveReminders, hasUpcomingReminders and disableCenterDimming as boolean props to retune color and dimming. Edit the vec3 baseColor cases in the shader to retheme the state palette, or change the lines() thickness (0.02) for finer/coarser lines.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 197,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "waves",
+  "lines",
+  "noise",
+  "state-aware",
+  "dark-mode",
+  "generative-art",
+  "interactive"
+ ],
+ "similar_components": [
+  "dhileepkumargm/aurora-flow-shader",
+  "dhileepkumargm/molten-core-shader",
+  "dhileepkumargm/interactive-waves"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.2,0.4,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.2,1.0,0.4)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 2
+ }
+}

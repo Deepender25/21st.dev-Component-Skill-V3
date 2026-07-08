@@ -1,0 +1,117 @@
+{
+ "uid": "21stdev/21stdev/agent-chat",
+ "name": "AgentChat",
+ "slug": "agent-chat",
+ "author": "21stdev",
+ "source_path": "components/21stdev/21stdev__agent-chat.tsx",
+ "url": "https://21st.dev/@21st.dev/components/agent-chat",
+ "preview_url": "https://cdn.21st.dev/21st.dev/agent-chat/default/preview.1777455058428.png",
+ "video_url": "https://cdn.21st.dev/21st.dev/agent-chat/default/video.1777455058428.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 71,
+ "created_at": "2026-04-29T09:30:56.926835",
+ "original_prompt": "Drop-in chat shell composing a scrollable message list with an input composer at the bottom. Supports user/assistant text bubbles, error states, attachment chips, and a centered empty state. Self-contained port from 21st.dev Agent Elements.",
+ "what_it_does": "Drop-in chat shell: a vertical flex container with a scrollable message list (max 640px wide) and an inline InputBar at the bottom. Renders user bubbles (right-aligned, neutral-100/800 pill) and assistant text (left-aligned, unadorned), plus red-tinted error bubbles. Supports an empty state that can be centered (input floats in the middle) or default (input at bottom). Wires attachments, controlled draft, onSend/onStop, and an optional error prop that auto-appends an ErrorBubble to the list.",
+ "design_language": "Vercel AI SDK / 21st.dev Agent Elements idiom: max-w-640 centered column, neutral-100/800 user bubbles with 2xl corners, no bubbles for assistant (plain text), red-tinted error bubbles with 30% opacity borders. The composer is the same InputBar as the standalone component.",
+ "aesthetic": "Minimal AI-agent chat shell, bubble-free assistant side.",
+ "components_breakdown": [
+  "AgentChat: top-level shell composing MessageList + InputBar",
+  "MessageList: scrollable max-w-640 column rendering each message's parts",
+  "UserBubble: right-aligned neutral pill bubble for user text",
+  "AssistantText: left-aligned unadorned text for assistant parts",
+  "ErrorBubble: red-tinted card with title and message",
+  "ImageChip / FileChip: attachment preview chips in the composer",
+  "InputBar: inline composer with auto-resize, send/stop, attachments"
+ ],
+ "key_features": [
+  "Composable chat shell with message list + composer in one component",
+  "User/assistant/error bubble variants driven by message.parts",
+  "Centered or bottom-anchored empty state via emptyStatePosition",
+  "Optional error prop auto-appends an error bubble",
+  "Attachment chips with hover-reveal remove buttons",
+  "Auto-resizing textarea capped at 120px",
+  "Send/stop button morphing, Enter to send, Shift+Enter newline",
+  "Dark mode via Tailwind dark: variants"
+ ],
+ "interactions": [
+  "Type and Enter to send (Shift+Enter for newline)",
+  "Click send button to submit, or click stop while streaming",
+  "Click paperclip to attach; hover chips to remove",
+  "Scroll the message list when content overflows"
+ ],
+ "when_to_use": [
+  "Stand-alone AI chat widget or full-page agent UI",
+  "Apps that want a drop-in chat shell without building their own InputBar",
+  "Demos needing centered empty state with a floating composer"
+ ],
+ "when_not_to_use": [
+  "Heavily customized chat layouts (use InputBar + your own list instead)",
+  "Chat with markdown rendering, tool cards, or rich parts (compose manually)",
+  "Apps not using Tailwind"
+ ],
+ "accessibility_notes": "Send/attach buttons have aria-labels, but remove buttons are hover-reveal only (no keyboard path). The message list has no aria-live region, so new messages may not be announced to screen readers.",
+ "customization_guide": "Pass messages (with parts: text/error), onSend, onStop, status, error, and an attachments config object. Toggle emptyStatePosition between \"default\" and \"center\". To extend message types (markdown, tool cards) you'd need to fork MessageList since it only handles text and error parts.",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 491,
+ "tags": [
+  "chat",
+  "ai-agent",
+  "message-list",
+  "input-bar",
+  "bubbles",
+  "streaming",
+  "error-state",
+  "empty-state",
+  "tailwind",
+  "dark-mode",
+  "attachments",
+  "minimalist"
+ ],
+ "similar_components": [
+  "21stdev/input-bar",
+  "21stdev/user-message",
+  "21stdev/markdown"
+ ],
+ "variants": [
+  {
+   "uid": "21stdev/21stdev__agent-chat__error",
+   "author": "21stdev",
+   "name": "AgentChat",
+   "slug": "agent-chat",
+   "url": "https://21st.dev/@21st.dev/components/agent-chat/error",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 10
+  },
+  {
+   "uid": "21stdev/21stdev__agent-chat__empty-centered",
+   "author": "21stdev",
+   "name": "AgentChat",
+   "slug": "agent-chat",
+   "url": "https://21st.dev/@21st.dev/components/agent-chat/empty-centered",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 1
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

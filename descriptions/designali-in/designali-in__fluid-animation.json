@@ -1,0 +1,89 @@
+{
+ "uid": "designali-in/components/designali-in/fluid-animation",
+ "name": "fluid-animation",
+ "slug": "fluid-animation",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__fluid-animation.tsx",
+ "url": "https://21st.dev/@aliimam/components/fluid-animation",
+ "preview_url": "https://cdn.21st.dev/designali-in/fluid-animation/default/preview.1757311285221.png",
+ "video_url": "https://cdn.21st.dev/designali-in/fluid-animation/default/video.1757311285221.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 3,
+ "likes": 0,
+ "bookmarks": 43,
+ "created_at": "2025-09-08T06:01:34.426506",
+ "original_prompt": "it's a WebGL-based fluid simulation with interactive mouse/touch controls and morphing effects.",
+ "what_it_does": "Renders a full-viewport WebGL fluid animation driven by a custom fragment shader that layers sine/cosine noise fields with mouse offset and a morph uniform. Mouse and touch input flow through a Pointer class that emits pressing/postpressing/pressingEnd custom events with a pressure value; sustained presses accumulate morphAmount to morph the shader over time. The shader uses GLSL noise/random helpers and supports many tuning props (complexity, mouseSpeed, fixedOffset, fluidSpeed, baseColor, blur, morphSpeed).",
+ "design_language": "Generative plasma/shader aesthetic with mouse-reactive noise fields and pressure-driven morphing. Deep black background with sin-driven RGB coloring produces a psychedelic lava-lamp feel.",
+ "aesthetic": "Psychedelic WebGL fluid shader.",
+ "components_breakdown": [
+  "FluidAnimation: React component owning the WebGL context, the Pointer instance, and the rAF render loop",
+  "Pointer: class that handles mouse/touch input, scaling, and pressure with custom-event dispatch (pressing, postpressing, pressingEnd)",
+  "Vector2 / clamp: math helpers used by the Pointer class",
+  "Fragment shader: GLSL program with noise/random functions, layered sin/cos loops, mouse uniform, and morph uniform",
+  "Optional author overlay: blurred bottom-right credit that un-blurs on hover"
+ ],
+ "key_features": [
+  "WebGL fragment shader with layered sin/cos noise loops",
+  "Mouse and touch input via a Pointer class with pressure simulation",
+  "Sustained presses accumulate morphAmount to morph the shader over time",
+  "Configurable complexity, mouseSpeed, fixedOffset, fluidSpeed, baseColor, blur, morphSpeed, seed via props",
+  "Optional author credit overlay with hover-to-reveal interaction",
+  "Proper WebGL cleanup (program, shaders, buffer) on unmount"
+ ],
+ "interactions": [
+  "Move the mouse/touch to displace the shader field via the uMouse uniform",
+  "Press and hold to accumulate morphAmount via pressure events",
+  "Hover the optional author overlay to un-blur and reveal a link"
+ ],
+ "when_to_use": [
+  "Hero sections for creative or experimental brands",
+  "Generative-art showcases with mouse-driven shaders",
+  "Demo screens for WebGL fluid effects"
+ ],
+ "when_not_to_use": [
+  "Devices without WebGL support (component logs an error and returns)",
+  "Performance-sensitive pages (heavy per-frame shader work)"
+ ],
+ "accessibility_notes": "Purely decorative canvas with no role or label. Mark aria-hidden externally and respect prefers-reduced-motion since the animation runs continuously.",
+ "customization_guide": "Tune width, height, backgroundColor, seed, complexity, mouseSpeed, fixedOffset, fluidSpeed, baseColor, blur, morphSpeed, and the author overlay via props. The shader source is built inline with template strings — edit the GLSL to change the field math.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 460,
+ "tags": [
+  "webgl",
+  "shader",
+  "background-effect",
+  "fluid",
+  "interactive",
+  "mouse-tracking",
+  "generative-art",
+  "psychedelic",
+  "animation",
+  "hero"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

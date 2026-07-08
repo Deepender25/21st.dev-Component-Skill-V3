@@ -1,0 +1,93 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/delete-button",
+ "name": "delete-button",
+ "slug": "delete-button",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__delete-button.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/delete-button",
+ "preview_url": "https://cdn.21st.dev/larsen66/delete-button/default/preview.1773296291853.png",
+ "video_url": "https://cdn.21st.dev/larsen66/delete-button/demos/default/video-smart.1773300291342.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 9,
+ "likes": 0,
+ "bookmarks": 88,
+ "created_at": "2026-03-11T23:45:25.703861",
+ "original_prompt": "An animated delete button with swipe-to-delete interaction.",
+ "what_it_does": "A two-state destructive-action button. State A is a red pill labeled 'Delete Account' with per-letter entrance animation. Clicking it morphs into State B: a pale pink pill containing an undo icon, the text 'Cancel Deletion' (also per-letter animated), and a red countdown badge that ticks down from 10 to 0 over 10 seconds. Clicking State B cancels and reverts to State A; the layoutId 'deleteButton' and 'buttonText' enable the morph.",
+ "design_language": "Destructive-action UI with red (#FE322A) primary, pale-pink (#FFEDF1) cancel background, and white text. Per-letter character animations (y-translate, scale, opacity) give a typewriter feel. The countdown badge uses a popLayout AnimatePresence to swap digits with y-axis slide. Layout morph between states via shared layoutId — a hallmark of polished Vercel / Linear destructive flows.",
+ "aesthetic": "Two-state destructive button with countdown undo window.",
+ "components_breakdown": [
+  "DeleteButton: default export; manages isDeleting, count, isAnimating",
+  "State A: motion.button with layoutId 'deleteButton' showing 'Delete Account'",
+  "State B: motion.button with layoutId 'deleteButton' showing undo icon, cancel text, countdown badge",
+  "useEffect: countdown timer that decrements count every 1 second when deleting"
+ ],
+ "key_features": [
+  "Two-state morph via shared layoutId 'deleteButton' (background) and 'buttonText' (text)",
+  "Per-letter character animation on both 'Delete Account' and 'Cancel Deletion'",
+  "10-second countdown badge with popLayout digit swap",
+  "Animation lock (isAnimating) prevents rapid-clicking during morph",
+  "Background color morphs between red (#FE322A) and pale pink (#FFEDF1)",
+  "Filter blur (1px) transitions during morph for soft edges",
+  "whileTap scale 0.95 on both states"
+ ],
+ "interactions": [
+  "Click 'Delete Account': morphs to countdown state, starts 10s timer",
+  "Click 'Cancel Deletion': morphs back to delete state, cancels timer",
+  "Countdown ticks from 10 to 0 (no auto-action on reaching 0 — just stops)"
+ ],
+ "when_to_use": [
+  "Account deletion or irreversible action confirmation",
+  "Anywhere a destructive action needs an undo window",
+  "Component showcases for shared-element morphs with per-letter text",
+  "Flows where a countdown badge reinforces urgency"
+ ],
+ "when_not_to_use": [
+  "Apps needing actual deletion on countdown completion (the timer just stops, no callback)",
+  "Forms with multiple destructive actions (only one button)",
+  "Mobile UIs where the morph width change would shift surrounding layout"
+ ],
+ "accessibility_notes": "Both states are real motion.button elements, but the per-letter animation could disorient screen reader users (each letter is a motion.span). No aria-live for the countdown. No keyboard shortcut to cancel. The animation lock prevents rapid clicking but doesn't communicate disabled state to assistive tech.",
+ "customization_guide": "Edit deleteText and cancelText constants to change labels. The countdown starts at 10 (setCount(10)) and ticks every 1000ms — adjust either. Colors are hard-coded (#FE322A, #FFEDF1, white). The per-letter delay (i * 0.005s for delete, i * 0.006s for cancel) controls typewriter speed. The layout morph uses shared layoutId — preserve 'deleteButton' and 'buttonText' if restructuring.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 198,
+ "tags": [
+  "button",
+  "delete-button",
+  "destructive-action",
+  "countdown",
+  "morph",
+  "framer-motion",
+  "layout-animation",
+  "spring",
+  "shared-element",
+  "hugeicons",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/discover-button",
+  "0xUrvish/inline-edit",
+  "0xUrvish/smooth-dropdown"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

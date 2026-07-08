@@ -1,0 +1,82 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/flip-clock",
+ "name": "flip-clock",
+ "slug": "flip-clock",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__flip-clock.tsx",
+ "url": "https://21st.dev/@ruixenui/components/flip-clock",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/flip-clock/default/preview.1757275090196.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-07T19:58:14.871885",
+ "original_prompt": null,
+ "what_it_does": "Renders a digital flip clock that updates every second and animates each digit rolling in from above when it changes. Six dark zinc-900 digit tiles (HH:MM:SS) sit centered on a full-height layout, separated by static colon characters; AnimatePresence with popLayout swaps digits with a vertical slide.",
+ "design_language": "Minimal monochrome flip clock — small rounded-md dark tiles, bold mono font, white digits on zinc-900. Each digit is a self-contained motion unit that slides in from -40px and exits to +40px, mimicking a physical flip mechanism.",
+ "aesthetic": "Retro digital clock, flip-digit display, full-screen centred timer.",
+ "components_breakdown": [
+  "Digit — single-tile component with AnimatePresence popLayout swap",
+  "FlipClock — main component that splits current time into HH/MM/SS digits",
+  "Colon separators — static zinc-500 bold colons between digit pairs"
+ ],
+ "key_features": [
+  "Per-second update via setInterval",
+  "Each digit transitions in/out with vertical slide (y -40 → 0 → 40) and opacity fade",
+  "AnimatePresence mode='popLayout' for smooth digit swap",
+  "Two-digit hours, minutes and seconds with padStart",
+  "Fixed tile dimensions (w-10 h-14) for consistent grid"
+ ],
+ "interactions": [
+  "Watches the clock and re-renders every second",
+  "Each digit change triggers a 0.3s vertical flip animation"
+ ],
+ "when_to_use": [
+  "Landing pages needing a live countdown or timer aesthetic",
+  "Event / launch pages displaying current time",
+  "Demo dashboards wanting a hero time display"
+ ],
+ "when_not_to_use": [
+  "Production time-critical apps (no timezone handling, no formatting options)",
+  "Performance-sensitive pages where a 1s interval and motion per digit is wasteful"
+ ],
+ "accessibility_notes": "The clock is purely decorative — there is no aria-live announcement of the time, and the colon separators are bare spans. Add aria-label='Current time HH:MM:SS' to the container for screen-reader support.",
+ "customization_guide": "The tile size, colour and font are Tailwind utilities on the Digit component — easy to retheme. To add a 12-hour format or timezone, transform the Date before splitting; the animation duration (0.3s) is in the transition prop.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 52,
+ "tags": [
+  "clock",
+  "timer",
+  "flip-clock",
+  "framer-motion",
+  "tailwind",
+  "animation",
+  "time",
+  "digital",
+  "minimalist",
+  "realtime"
+ ],
+ "similar_components": [
+  "ruixen.ui/progressive-flux-loader",
+  "ruixen.ui/worm-loader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

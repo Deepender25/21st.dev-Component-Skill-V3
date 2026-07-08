@@ -1,0 +1,92 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/file-tree",
+ "name": "file-tree",
+ "slug": "file-tree",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__file-tree.tsx",
+ "url": "https://21st.dev/@ruixenui/components/file-tree",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/file-tree/default/preview.1757275090196.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-07T19:58:14.871885",
+ "original_prompt": null,
+ "what_it_does": "A recursive file-tree explorer with expand/collapse folders, per-node select, rename (currently disabled), delete, and add file/folder at root or inside selected folder. Drag handles are absent — interaction is by clicking chevrons to expand and the row itself to select. A bottom toolbar shows the selected node and offers quick actions (add file in selected, collapse all).",
+ "design_language": "VSCode-style file explorer — small chevron toggle for folders, Folder/FileIcon glyphs, hover-revealed Edit2 + Trash2 action buttons, muted-50 selected row highlight, recursive indentation by level*12px. Card-wrapped with header and Separator-divided footer.",
+ "aesthetic": "Code editor file tree, IDE sidebar, project explorer.",
+ "components_breakdown": [
+  "Add file/folder input row — Input + Add File + Add Folder buttons",
+  "Recursive renderNodes — folder (chevron + Folder icon) or file (FileIcon)",
+  "Per-row actions — Edit2 (rename) + Trash2 (delete) with tooltips, visible on hover",
+  "Footer — selected node display + 'Add file in selected' + 'Collapse all' buttons"
+ ],
+ "key_features": [
+  "Recursive tree renderer with level-based indentation",
+  "Add file or folder at root or inside any selected folder",
+  "Delete nodes with deep tree traversal",
+  "Expand/collapse folders with chevron toggle (independent of selection)",
+  "Hover-revealed action buttons with tooltips",
+  "Selected node highlighted in muted-50",
+  "Collapse-all quick action",
+  "Initial seed tree (src/, public/, package.json)"
+ ],
+ "interactions": [
+  "Click a folder row to select it AND toggle its expand state",
+  "Click the chevron to toggle expand without selecting",
+  "Click a file row to select it",
+  "Click Edit2 (rename) — tooltip says Rename (handler not wired)",
+  "Click Trash2 to delete the node (recursive)",
+  "Type a name + click Add File / Add Folder to add at root",
+  "Click 'Add file in selected' to add inside the selected folder",
+  "Click 'Collapse all' to reset expanded state"
+ ],
+ "when_to_use": [
+  "File / resource explorer sidebars in IDE-like UIs",
+  "Folder browsers in CMS or DAM tools",
+  "Demo components showcasing recursive tree state management"
+ ],
+ "when_not_to_use": [
+  "Production IDEs needing drag-to-reorder, multi-select, or rename-in-place (not built)",
+  "Apps without the TooltipProvider dependency"
+ ],
+ "accessibility_notes": "Tree rows use role='treeitem' with aria-expanded for folders and the container has role='tree', giving screen readers tree semantics. However, keyboard arrow navigation is not implemented — only Tab/Enter work. Rename button has no handler and is essentially decorative.",
+ "customization_guide": "Replace the initialTree seed data with your own FileNode[] structure; the mutateTree helper deep-clones via JSON so no immutability libraries are needed. Wire handleRename to a prompt or inline-edit UI; the findNodeById helper makes parent lookup easy.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 264,
+ "tags": [
+  "file-tree",
+  "tree",
+  "explorer",
+  "shadcn",
+  "tailwind",
+  "lucide-react",
+  "recursive",
+  "ide",
+  "filesystem",
+  "card"
+ ],
+ "similar_components": [
+  "ruixen.ui/reorderable-table",
+  "ruixen.ui/three-dwall-calendar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

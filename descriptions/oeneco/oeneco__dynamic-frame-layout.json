@@ -1,0 +1,91 @@
+{
+ "uid": "oeneco/components/oeneco/dynamic-frame-layout",
+ "name": "DynamicFrameLayout",
+ "slug": "dynamic-frame-layout",
+ "author": "oeneco",
+ "source_path": "components/oeneco/oeneco__dynamic-frame-layout.tsx",
+ "url": "https://21st.dev/@oeneco/components/dynamic-frame-layout",
+ "preview_url": "https://cdn.21st.dev/oeneco/dynamic-frame-layout/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A 3x3 grid of video frames where hovering a row+column expands that row and column to a larger flex ratio (default 6fr) while shrinking others, plays the hovered video, and optionally renders decorative corner/edge frame images around each video. Frames transition smoothly via CSS grid-template-rows/columns transitions.",
+ "design_language": "Pinterest-style bento grid with video hover-expand behavior. Each frame can show ornamental corner/edge PNG frames (supplied per-frame). Hovered video scales via mediaSize transform. Grid uses fr units with smooth 0.4s ease transition on row/col templates.",
+ "aesthetic": "interactive 3x3 video grid with hover-expand and ornamental frames",
+ "components_breakdown": [
+  "DynamicFrameLayout (default export): grid container with hover-driven row/col sizing, maps frames[] to motion.div cells",
+  "FrameComponent: per-frame renderer with video, optional ornamental frame (corner + edge images), mediaSize transform, hover-driven play/pause",
+  "Frame interface: {id, video, defaultPos{x,y,w,h}, corner, edgeHorizontal, edgeVertical, mediaSize, borderThickness, borderSize, isHovered}"
+ ],
+ "key_features": [
+  "3x3 grid (12-col / 12-row logical grid via defaultPos.y/4 and .x/4)",
+  "Hover expands target row + column to hoverSize (default 6fr) while others share remaining 6fr",
+  "Hovered video plays via videoRef.current?.play(), non-hovered pause",
+  "Optional ornamental frame: 4 corner images + 4 edge images (repeat-x/y) with mirror/scale transforms",
+  "Per-frame mediaSize transform scales the video (e.g., 0.9 for letterbox)",
+  "Per-frame borderThickness + borderSize control inner padding/sizing when frame is shown",
+  "Smooth CSS transitions: grid-template-rows/columns 0.4s ease, video scale 0.3s ease",
+  "showFrames prop toggles ornamental frame overlay globally",
+  "gapSize prop controls grid gap (default 4px)"
+ ],
+ "interactions": [
+  "Hover frame expands its row and column, plays the video",
+  "Mouse leave resets grid to equal 4fr 4fr 4fr and pauses video",
+  "Frame overlay (corners + edges) shows when showFrames=true",
+  "Video scales to mediaSize factor (e.g., 0.9) inside the frame border"
+ ],
+ "when_to_use": [
+  "Creative agency portfolio video grids",
+  "Product showcase pages with multiple video tiles",
+  "Video gallery landing pages with bento layout",
+  "Art/photography portfolio reels"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion installed (uses motion.div)",
+  "Performance-sensitive pages (9 simultaneous videos is heavy)",
+  "Mobile interfaces (hover-driven grid expansion conflicts with touch)",
+  "Apps not supplying corner/edge frame PNG assets"
+ ],
+ "accessibility_notes": "Videos are muted + loop + playsInline (autoplay-friendly) but lack captions/transcripts. No aria-labels on video elements. Hover behavior is mouse-only — keyboard users can't expand tiles. Should add focus handlers.",
+ "customization_guide": "Pass frames[] with {id, video (URL), defaultPos{x,y,w,h}, corner, edgeHorizontal, edgeVertical, mediaSize, borderThickness, borderSize}. Set showFrames=true to render ornamental frames. Tune hoverSize (default 6) for stronger/weaker expansion, gapSize (default 4) for grid gap. Adjust transition durations via the inline style strings.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 243,
+ "tags": [
+  "grid",
+  "video",
+  "bento",
+  "hover-animation",
+  "framer-motion",
+  "interactive",
+  "tailwind",
+  "gallery",
+  "creative",
+  "showcase"
+ ],
+ "similar_components": [
+  "n38693842/gallery-animation",
+  "n38693842/hover-card-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

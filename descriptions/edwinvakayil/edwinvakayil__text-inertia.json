@@ -1,0 +1,89 @@
+{
+ "uid": "edwinvakayil/components/edwinvakayil/text-inertia",
+ "name": "text-inertia",
+ "slug": "text-inertia",
+ "author": "edwinvakayil",
+ "source_path": "components/edwinvakayil/edwinvakayil__text-inertia.tsx",
+ "url": "https://21st.dev/@edwinvakayil/components/text-inertia",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-05T19:47:40.894812",
+ "original_prompt": "",
+ "what_it_does": "Renders text split into words where each word springs away from the cursor based on pointer velocity when hovered, then settles back after 150ms. Tracks pointer velocity across the container and applies per-word x/y/rotate kicks clamped to max 46px translate and 18deg rotation, with alternating directions per word index.",
+ "design_language": "Kinetic typography that responds to cursor momentum — words wobble away from a fast-moving pointer with spring physics (stiffness 58, damping 16, mass 1.35) for a tactile, inertia-like feel. Reduced-motion users see static text.",
+ "aesthetic": "Playful interactive hero headline; reactive, springy, modern.",
+ "components_breakdown": [
+  "TextInertia — default export; tracks pointer velocity and renders word spans",
+  "InertiaWord — per-word span with x/y/rotate spring targets driven by pointer velocity",
+  "clamp / withFallback — helpers for clamping kicks and substituting defaults for low velocities"
+ ],
+ "key_features": [
+  "Per-word spring reaction to pointer velocity",
+  "Alternating direction per word index (even/odd)",
+  "Clamped translate (46px) and rotation (18deg)",
+  "Pointer velocity tracked across the container",
+  "150ms reset delay before words settle back",
+  "Configurable intensity multiplier",
+  "Reduced-motion fallback renders static text",
+  "sr-only span exposes the full text to screen readers"
+ ],
+ "interactions": [
+  "Pointer move over container updates velocity",
+  "Pointer enter on a word triggers x/y/rotate kick based on current velocity",
+  "150ms after entering, the word springs back to origin",
+  "Pointer leave resets velocity tracking"
+ ],
+ "when_to_use": [
+  "Interactive hero headlines that reward cursor exploration",
+  "Marketing landing pages wanting a tactile text moment",
+  "Anywhere a playful, motion-rich headline fits the brand"
+ ],
+ "when_not_to_use": [
+  "Body copy or long passages (the wobble is distracting)",
+  "Accessibility-critical text (motion can be disorienting)",
+  "Performance-sensitive pages with many instances (per-word springs add up)"
+ ],
+ "accessibility_notes": "Provides an sr-only span with the full text so screen readers announce it. The visible word spans are aria-hidden. Reduced-motion users get static text with no interaction. The motion is purely decorative.",
+ "customization_guide": "Pass text (string), intensity (default 1), wordClassName, and className. The MAX_TRANSLATE (46), MAX_ROTATION (18), RESET_DELAY (150), and INERTIA_SPRING constants tune the feel; edit them for stiffer/softer/louder reactions.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 248,
+ "tags": [
+  "text-effect",
+  "kinetic-typography",
+  "inertia",
+  "pointer-velocity",
+  "spring",
+  "framer-motion",
+  "hero",
+  "marketing",
+  "playful",
+  "reduced-motion",
+  "interactive"
+ ],
+ "similar_components": [
+  "edwinvakayil/dia-text",
+  "edwinvakayil/shimmer-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,84 @@
+{
+ "uid": "kokonutd/components/kokonutd/ai-input-with-loading",
+ "name": "AIInputWithLoading",
+ "slug": "ai-input-with-loading",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__ai-input-with-loading.tsx",
+ "url": "https://21st.dev/@kokonutd/components/ai-input-with-loading",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/ai-input-with-loading.png",
+ "video_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/ai-input-with-loading.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 482,
+ "likes": 38,
+ "bookmarks": 421,
+ "created_at": "2025-01-08T11:47:19.508317",
+ "original_prompt": "A chat input component with a loading state animation featuring an auto-resizing textarea, loading spinner, and status message.",
+ "what_it_does": "Renders a pill-shaped AI prompt input (shadcn Textarea, auto-resize 56–200px) with a CornerRightUp submit button at right that swaps to a 3s-spinning square during the loading state. After submit, the textarea is disabled, the spinner spins for loadingDuration (default 3000ms), and a status label flips from 'Ready to submit!' to 'AI is thinking...'. An autoAnimate prop cycles the loading state forever for demo purposes.",
+ "design_language": "Minimal pill composer with a loading state — bg-black/5 dark:bg-white/5 fill, rounded-3xl, no border, hidden resizer, mono-feeling CornerRightUp icon that swaps to a small spinning black/white square during loading. Status text below in muted black/70 dark:white/70.",
+ "aesthetic": "Pill AI prompt input with a spinning-square loading state and status message.",
+ "components_breakdown": [
+  "AIInputWithLoading (named export) — manages inputValue/submitted/isAnimating state, auto-resizing Textarea, CornerRightUp↔spinner submit button, and status text; supports autoAnimate demo cycling"
+ ],
+ "key_features": [
+  "Auto-resizing Textarea (56–200px) via useAutoResizeTextarea hook",
+  "Submit swaps CornerRightUp → 3s-spinning black/white square; textarea disabled during loading",
+  "Status label flips 'Ready to submit!' → 'AI is thinking...' during loading",
+  "Configurable loadingDuration (default 3000ms) and thinkingDuration (default 1000ms)",
+  "autoAnimate prop cycles the loading state forever for demo",
+  "Enter submits (await onSubmit); Shift+Enter for newline",
+  "Async onSubmit callback supported"
+ ],
+ "interactions": [
+  "Type — textarea auto-resizes",
+  "Enter (or click submit) — fires onSubmit(value), clears input, resets height, enters loading for loadingDuration",
+  "Loading state — textarea disabled, spinner spins, status label updates"
+ ],
+ "when_to_use": [
+  "AI chat composers needing a visible 'thinking' state",
+  "Prompt inputs with async submission + loading affordance",
+  "Demo previews (use autoAnimate)"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn Textarea + cn + use-auto-resize-textarea hook",
+  "Light-mode-only contexts where the soft translucent fill won't read"
+ ],
+ "accessibility_notes": "Textarea has id + placeholder + disabled state (good). Submit button is a real <button type='button'> with disabled. No aria-label on the submit button. No aria-live on the status text — screen readers won't announce the loading state change. Focus-visible rings are explicitly disabled (focus-visible:ring-0) on the textarea — a keyboard regression.",
+ "customization_guide": "Pass id, placeholder, minHeight, maxHeight, loadingDuration, thinkingDuration, onSubmit (async), autoAnimate, className. The spinner duration (3s) is inline animationDuration. Status text copy ('Ready to submit!' / 'AI is thinking...') is inline — swap to localize. Pill shape (rounded-3xl) and fill (bg-black/5 dark:bg-white/5) are Tailwind utilities.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 131,
+ "tags": [
+  "ai-input",
+  "loading-state",
+  "spinner",
+  "textarea",
+  "auto-resize",
+  "shadcn",
+  "tailwind",
+  "dark-mode",
+  "chat",
+  "async-submit"
+ ],
+ "similar_components": [
+  "kokonutd/ai-input",
+  "kokonutd/ai-input-with-search",
+  "kokonutd/ai-voice-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

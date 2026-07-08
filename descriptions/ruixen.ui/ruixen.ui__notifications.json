@@ -1,0 +1,84 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/notifications",
+ "name": "notifications",
+ "slug": "notifications",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__notifications.tsx",
+ "url": "https://21st.dev/@ruixenui/components/notifications",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/notifications/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/notifications/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 10,
+ "likes": 0,
+ "bookmarks": 46,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A bell-trigger dropdown of notifications with type-based icons (message/alert/success), unread count badge in red on the trigger, divide-y rows with icon + message + timestamp, and an empty state. Supports custom trigger icon and configurable max-height.",
+ "what_it_does": "A bell-trigger dropdown of notifications built on shadcn DropdownMenu. The trigger is a round bordered button with a BellRing icon (overridable via the icon prop) and a red unread-count badge when there are unread items. Each notification has a type (message/alert/success) that maps to a MessageCircle/AlertTriangle/CheckCircle icon, plus message text and an optional timestamp. Read items render at opacity-70; unread are font-medium. Empty state shows 'No notifications'. The content is w-96 with divide-y rows and a configurable max-height (default 64).",
+ "design_language": "Light-gray desktop-style dropdown with w-96 content, divide-gray-100 row separators, gray-50 hover and gray-400 timestamps. The red-500 unread badge is bold and tiny. Icons are muted at w-5 h-5. Custom maxHeight prop drives the overflow-y-auto container via a template string class.",
+ "aesthetic": "Bell dropdown with type-based icons and unread count badge",
+ "components_breakdown": [
+  "Notifications (default export): DropdownMenu host with notifications array",
+  "Trigger: round bordered button with BellRing (or custom icon) + red unread badge",
+  "getIcon helper: maps type → MessageCircle/AlertTriangle/CheckCircle/BellRing",
+  "DropdownMenuContent: w-96 divide-y list with overflow-y-auto",
+  "Notification item: icon + message + timestamp, opacity-70 if read",
+  "Empty state: 'No notifications' gray-400 item"
+ ],
+ "key_features": [
+  "Type-based icons (message/alert/success/default)",
+  "Unread count badge (red-500) on trigger",
+  "Read vs unread visual distinction (opacity-70 vs font-medium)",
+  "Configurable max-height via maxHeight prop (default '64')",
+  "Custom trigger icon via icon prop",
+  "Empty state handling",
+  "Three default sample notifications"
+ ],
+ "interactions": [
+  "Click trigger: opens dropdown",
+  "Hover items: gray-50 background"
+ ],
+ "when_to_use": [
+  "App headers needing a typed notification dropdown",
+  "Admin panels where message/alert/success distinction matters",
+  "Cases wanting a red unread counter on the bell"
+ ],
+ "when_not_to_use": [
+  "Dark-mode apps — colors are hardcoded to gray/white/red",
+  "Cases needing per-item actions (mark read, dismiss)",
+  "Mobile layouts — the w-96 dropdown is wide"
+ ],
+ "accessibility_notes": "Built on shadcn DropdownMenu (Radix) so keyboard navigation is handled. The trigger has no aria-label beyond the icon. The unread count badge is decorative without aria-label. Note: the maxHeight prop is interpolated into a Tailwind class (max-h-${maxHeight}) which requires that class to exist in the Tailwind safelist — arbitrary values won't work.",
+ "customization_guide": "Pass notifications (array of { id, type, message, timestamp?, read? }), an optional icon, and a maxHeight string. The type-to-icon mapping is in getIcon — extend the switch for more types. The unread count is computed from items where read is falsy. Be aware the maxHeight interpolation requires Tailwind safelisting.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 93,
+ "tags": [
+  "notifications",
+  "dropdown",
+  "bell",
+  "shadcn",
+  "type-icons",
+  "unread-badge",
+  "header",
+  "admin",
+  "saas"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

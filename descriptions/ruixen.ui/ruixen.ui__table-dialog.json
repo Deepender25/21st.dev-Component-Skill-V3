@@ -1,0 +1,90 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/table-dialog",
+ "name": "table-dialog",
+ "slug": "table-dialog",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__table-dialog.tsx",
+ "url": "https://21st.dev/@ruixenui/components/table-dialog",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/table-dialog/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/table-dialog/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 91,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A user management table with multi-select checkboxes (including a select-all header checkbox), a per-row kebab menu with Edit/Delete actions, a sticky footer showing selection count and total balance, and an Edit dialog that lets you modify name/email/role/status/balance in place.",
+ "what_it_does": "A user management table with full CRUD-ish interactions. The header has a select-all Checkbox that selects/deselects every row; each row has its own Checkbox and a kebab DropdownMenu with Edit and Delete items. The footer shows the selection count and a hardcoded total balance. Clicking Edit opens a Dialog with Inputs for name/email/role, a Select for status (Active/Inactive) and an Input for balance; saving patches the row in state. Delete is wired in the menu but currently a no-op.",
+ "design_language": "Standard admin data-table pattern with sticky header/footer inside a max-h-400 scroll container, ghost kebab triggers, and a sm:max-w-lg edit dialog with a grid gap-4 form. Status badges use default/secondary shadcn variants. Selection state is reflected in the footer.",
+ "aesthetic": "Admin user management table with inline edit dialog",
+ "components_breakdown": [
+  "Component (default export): stateful table host with users, selected, editingUser, editData state",
+  "Sticky TableHeader: select-all Checkbox + column headers",
+  "TableBody: per-user rows with row Checkbox, name, email, role, status Badge, balance, kebab DropdownMenu",
+  "DropdownMenu: Edit and Delete (text-destructive) items",
+  "Sticky TableFooter: selection count + total balance",
+  "Edit Dialog: Inputs for name/email/role, Select for status, Input for balance, Cancel/Save buttons"
+ ],
+ "key_features": [
+  "Select-all header checkbox tied to selected.length",
+  "Per-row toggleSelect",
+  "Edit dialog patches the user in state via Partial merge",
+  "Status select restricted to Active/Inactive",
+  "Sticky footer with live selection count",
+  "Four hardcoded sample users",
+  "Delete menu item present but not wired to a handler"
+ ],
+ "interactions": [
+  "Click select-all: selects or clears all rows",
+  "Click row checkbox: toggles that row in selected array",
+  "Click kebab → Edit: opens dialog pre-filled with user data",
+  "Edit fields: updates editData state",
+  "Click Save: merges editData into the user and closes dialog",
+  "Click Cancel: closes dialog without saving",
+  "Click kebab → Delete: no-op (item has no onClick)"
+ ],
+ "when_to_use": [
+  "Admin panels managing users/team members with inline editing",
+  "Tables where multi-select and bulk action count are needed",
+  "CRUD demos showing shadcn Table + Dialog + DropdownMenu composition"
+ ],
+ "when_not_to_use": [
+  "Cases needing actual delete functionality — the Delete menu item is a no-op",
+  "Tables with sorting, filtering or pagination — not implemented",
+  "Forms requiring validation — the edit dialog inputs accept any value"
+ ],
+ "accessibility_notes": "Uses semantic table elements and shadcn primitives which are keyboard accessible. The kebab trigger Button has no aria-label, and the Delete menu item has no onClick so it's effectively dead. The select-all checkbox relies on the `checked` prop without an indeterminate state when partially selected.",
+ "customization_guide": "Replace the initialUsers array with your data. Wire a delete handler in the DropdownMenuItem onClick. The total balance ($2,500.00) is hardcoded in the footer — make it dynamic with a sum over users. The edit fields are explicit Inputs; adding fields means editing the dialog and the User type together.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 200,
+ "tags": [
+  "table",
+  "data-table",
+  "crud",
+  "shadcn",
+  "admin",
+  "checkbox",
+  "dropdown-menu",
+  "edit-dialog",
+  "user-management",
+  "bulk-select"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

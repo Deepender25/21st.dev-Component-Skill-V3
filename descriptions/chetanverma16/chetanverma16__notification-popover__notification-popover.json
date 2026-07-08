@@ -1,0 +1,92 @@
+{
+ "uid": "chetanverma16/components/chetanverma16/notification-popover/notification-popover",
+ "name": "NotificationPopover",
+ "slug": "notification-popover",
+ "author": "chetanverma16",
+ "source_path": "components/chetanverma16/chetanverma16__notification-popover__notification-popover.tsx",
+ "url": "https://21st.dev/@chetanverma16/components/notification-popover",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A bell-icon notification popover with an unread-count badge, a header with 'Mark all as read' action, and a scrollable list of notification items. Each item shows a small unread dot, title, timestamp, and description, and clicking an item marks it as read. The popover springs in on open with a blur-in list stagger.",
+ "design_language": "Glassmorphic notification dropdown — translucent #11111198 panel with backdrop-blur-sm, rounded-xl corners, and 20px shadows. The bell button has a black unread-count badge in the top-right corner, and items use a small white dot for unread state with hover background fade.",
+ "aesthetic": "Glassmorphic notification popover with unread badges and mark-as-read",
+ "components_breakdown": [
+  "NotificationPopover (named export): top-level component managing isOpen and notifications state, rendering the bell button + AnimatePresence popover",
+  "NotificationItem (internal): single notification with blur-in animation, unread dot, title, timestamp, description, and click-to-mark-as-read",
+  "NotificationList (internal): divided list of NotificationItem components",
+  "Notification type: id, title, description, timestamp (Date), read (boolean)",
+  "dummyNotifications: three sample notifications for default rendering"
+ ],
+ "key_features": [
+  "Unread-count badge on the bell button (auto-calculated)",
+  "Mark all as read action in the header",
+  "Per-item click-to-mark-as-read",
+  "Staggered blur-in item reveal (0.1s per item)",
+  "Spring-animated popover open/close (0.2s)",
+  "Configurable text colors, hover backgrounds, divider colors, header border",
+  "Scrollable list (max-h-400px) for many notifications",
+  "onNotificationsChange callback for parent coordination"
+ ],
+ "interactions": [
+  "Click bell: opens/closes the popover",
+  "Click notification item: marks that item as read (dot disappears)",
+  "Click 'Mark all as read': marks every item as read",
+  "Hover item: subtle background fade"
+ ],
+ "when_to_use": [
+  "App headers needing a notification dropdown",
+  "Inbox-style widgets showing recent activity",
+  "Admin dashboards with system alerts"
+ ],
+ "when_not_to_use": [
+  "Apps that need real-time push (no WebSocket integration)",
+  "Mobile drawers — this is a desktop-oriented right-aligned popover",
+  "Contexts where notifications need rich media (images, actions) — items are text-only"
+ ],
+ "accessibility_notes": "The bell button uses shadcn Button with proper roles, but the popover lacks role='dialog' or aria-expanded, and the items are divs without role='button' or keyboard handlers. Screen readers won't announce the unread count or item clicks. Significant a11y gaps before production use.",
+ "customization_guide": "Pass a notifications array (or use the dummy defaults) and optional className/color props. The onNotificationsChange callback lets the parent sync state. The bell button and popover styles are heavily configurable via buttonClassName, popoverClassName, textColor, hoverBgColor, dividerColor, and headerBorderColor props.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 214,
+ "tags": [
+  "notification",
+  "popover",
+  "bell",
+  "glassmorphism",
+  "framer-motion",
+  "stagger",
+  "shadcn",
+  "backdrop-blur",
+  "interactive",
+  "tailwind",
+  "header"
+ ],
+ "similar_components": [
+  "shadcn/popover",
+  "shadcn/notification"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

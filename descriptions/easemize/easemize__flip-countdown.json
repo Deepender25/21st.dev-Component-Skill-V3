@@ -1,0 +1,93 @@
+{
+ "uid": "easemize/components/easemize/flip-countdown",
+ "name": "flip-countdown",
+ "slug": "flip-countdown",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__flip-countdown.tsx",
+ "url": "https://21st.dev/@easemize/components/flip-countdown",
+ "preview_url": "https://cdn.21st.dev/easemize/flip-countdown/default/preview.1751900339619.png",
+ "video_url": "https://cdn.21st.dev/easemize/flip-countdown/default/video.1751900339619.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 61,
+ "likes": 0,
+ "bookmarks": 48,
+ "created_at": "2025-07-07T14:58:59.119971",
+ "original_prompt": "Create a stunning, retro-style animated counter for your React applications with the FlipCountdown component. This component mimics the classic split-flap display of old-school clocks and airport departure boards, providing a visually engaging way to display numbers.\nBuilt for ultimate flexibility, FlipCountdown can handle both counting down and counting up between any two numbers, no matter how large, thanks to its use of BigInt. It's perfect for launch pages, event timers, displaying real-time statistics, or adding a dynamic flair to any dashboard. The component is fully responsive and allows for easy customization of the card and text colors to perfectly match your theme. Simply set the countFrom and countTo props and watch the numbers flip!",
+ "what_it_does": "A retro flip-clock countdown that renders each digit as a FlipUnit with top/bottom cards and an animated flipper layer. Counts down (or up) from countFrom to countTo every second using BigInt for safe handling of arbitrarily large numbers. Digits are zero-padded to the largest number's length so the display width stays stable.",
+ "design_language": "Classic split-flap (departure-board) aesthetic — each digit has a top and bottom card showing current/previous values, plus a 'flipper' overlay that animates between them. Visual styling (colors, dimensions, flip animation) is delegated to external CSS classes (.flip-unit, .flip-card, .flipper, .is-flipping).",
+ "aesthetic": "Retro airport-board flip counter with per-digit animation.",
+ "components_breakdown": [
+  "FlipCountdown — exported component managing BigInt count state and setInterval",
+  "FlipUnit — inner component per digit with currentDigit/previousDigit/isFlipping state",
+  "paddedCount — useMemo that zero-pads to the max digit count",
+  "cardStyle — CSS variable injection for --flip-card-bg and --flip-card-text"
+ ],
+ "key_features": [
+  "BigInt-safe counting (supports arbitrarily large numbers)",
+  "Count up or down based on countFrom vs countTo",
+  "Per-digit flip animation driven by isFlipping state",
+  "Zero-padding to max digit count for stable width",
+  "Configurable cardBgColor and textColor via CSS variables",
+  "Stops the interval when target is reached"
+ ],
+ "interactions": [
+  "Watches digit prop changes to trigger flip animation",
+  "onAnimationEnd resets isFlipping and syncs previousDigit"
+ ],
+ "when_to_use": [
+  "Retro flip-clock countdown timers for launches or events",
+  "Big-number counters needing safe BigInt handling",
+  "Visual counters where per-digit animation adds character"
+ ],
+ "when_not_to_use": [
+  "Apps without the companion .flip-* CSS (visual styling is external)",
+  "Precision timers needing millisecond accuracy (1s interval only)",
+  "Surfaces requiring built-in pause/resume controls (not exposed)"
+ ],
+ "accessibility_notes": "The display is purely visual; provide an aria-live='polite' region with the current count for screen reader users. The flip animation relies on CSS and may not respect prefers-reduced-motion without external CSS rules.",
+ "customization_guide": "Pass countFrom and countTo (number, string, or bigint) plus optional className, cardBgColor, textColor. Tune the 1000ms interval inside useEffect. All visual styling lives in external .flip-* CSS classes.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 104,
+ "tags": [
+  "countdown",
+  "flip-clock",
+  "retro",
+  "bigint",
+  "animated",
+  "counter",
+  "split-flap",
+  "css-driven",
+  "timer",
+  "minimal"
+ ],
+ "similar_components": [
+  "easemize/flip-countdown__plain"
+ ],
+ "variants": [
+  {
+   "uid": "easemize/easemize__flip-countdown__plain",
+   "author": "easemize",
+   "name": "flip-countdown",
+   "slug": "flip-countdown",
+   "url": "https://21st.dev/@easemize/components/flip-countdown/plain",
+   "downloads": 61,
+   "likes": 0,
+   "bookmarks": 15
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

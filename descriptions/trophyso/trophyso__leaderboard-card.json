@@ -1,0 +1,91 @@
+{
+ "uid": "trophyso/components/trophyso/leaderboard-card",
+ "name": "leaderboard-card",
+ "slug": "leaderboard-card",
+ "author": "trophyso",
+ "source_path": "components/trophyso/trophyso__leaderboard-card.tsx",
+ "url": "https://21st.dev/@trophyso/components/leaderboard-card",
+ "preview_url": "https://cdn.21st.dev/larsen66/leaderboard-card/default/preview.1779976435096.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 15,
+ "likes": 0,
+ "bookmarks": 173,
+ "created_at": "2026-05-28T13:53:59.291612",
+ "original_prompt": "",
+ "what_it_does": "Composite leaderboard widget that wraps a LeaderboardPodium and a paginated LeaderboardRankings inside a single rounded card, with a header showing title, formatted date range, and an optional run-selector dropdown (controlled or uncontrolled). Designed as the all-in-one leaderboard view for a competition run.",
+ "design_language": "Cohesive shadcn card container (rounded-2xl, border, shadow-sm) housing two specialized child components with consistent card/surface tokens. Header uses simple flex layout with title hierarchy and a bordered select. Spacing is generous (mb-6 between sections) to give the podium breathing room.",
+ "aesthetic": "Competition dashboard widget, fitness-app weekly standings.",
+ "components_breakdown": [
+  "LeaderboardCard (forwardRef) — composite wrapper card",
+  "formatRangeDate — formats Date or ISO string to 'Mon DD, YYYY'",
+  "Internal run selector — controlled (onRunChange) or uncontrolled (local state)",
+  "Header section — title, date range, optional select",
+  "LeaderboardPodium child — top-3 visualization",
+  "LeaderboardRankings child — paginated rankings list"
+ ],
+ "key_features": [
+  "Composes podium + rankings in one card",
+  "Date range header with localized date formatting",
+  "Run selector dropdown supports both controlled (onRunChange) and uncontrolled modes",
+  "Pagination enabled by default with page size 10",
+  "Forwards ref to the outer card div",
+  "Custom title prop with 'Leaderboard' default"
+ ],
+ "interactions": [
+  "Change run selector → onRunChange callback or local state update",
+  "All child interactions (row click, pagination) are inherited from LeaderboardRankings"
+ ],
+ "when_to_use": [
+  "Single-screen weekly competition view with both podium and full standings",
+  "Multi-run leaderboards where users switch between time periods",
+  "Marketing pages showing a leaderboard preview without bespoke layout work",
+  "Fitness/learning app dashboards"
+ ],
+ "when_not_to_use": [
+  "When you only need a podium (use leaderboard-podium directly)",
+  "When you need fine-grained layout control — this is a fixed composition",
+  "Highly custom leaderboards with non-standard date or run UI"
+ ],
+ "accessibility_notes": "Select has aria-label='Select leaderboard run'. Child components carry their own ARIA semantics (role=list/listitem). No additional focus management beyond what children provide.",
+ "customization_guide": "Title and date range are top-level props; the run selector only renders if runOptions is provided. To change podium or rankings appearance, configure their child components directly via props. Restructuring the card layout would require editing this wrapper.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "@radix-ui/react-slot"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 126,
+ "tags": [
+  "leaderboard",
+  "card",
+  "composite",
+  "gamification",
+  "dashboard",
+  "competition",
+  "shadcn",
+  "trophyso",
+  "podium",
+  "pagination"
+ ],
+ "similar_components": [
+  "trophyso/leaderboard-rankings",
+  "trophyso/leaderboard-podium",
+  "trophyso/streak-card",
+  "trophyso/achievement-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

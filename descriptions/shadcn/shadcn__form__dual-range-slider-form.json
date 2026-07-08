@@ -1,0 +1,152 @@
+{
+ "uid": "shadcn/components/shadcn/form/dual-range-slider-form",
+ "name": "useFormField",
+ "slug": "form",
+ "author": "shadcn",
+ "source_path": "components/shadcn/shadcn__form.tsx",
+ "url": "https://21st.dev/@shadcn/components/form/dual-range-slider-form",
+ "preview_url": "https://cdn.21st.dev/user_shadcn/form.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Exports the shadcn form primitive set (Form, FormField, FormItem, FormLabel, FormControl, FormDescription, FormMessage, useFormField) that wires `react-hook-form` field state to accessible shadcn UI. `useFormField` is a hook that exposes the field id, name, and field state; `FormLabel` turns destructive-red on error; `FormControl` injects `aria-describedby` and `aria-invalid`; `FormMessage` renders the validation message only when there is one. The dual-range-slider composition lives in the preview demo; this source contains only the primitives.",
+ "design_language": "shadcn flat form fields — `space-y-2` vertical rhythm, muted-foreground description, destructive-foreground error message. All wiring is behavioral (ARIA + react-hook-form context); visual styling comes from the underlying Label/Input components.",
+ "aesthetic": "Clean SaaS form scaffolding with native error-state styling.",
+ "components_breakdown": [
+  "Form: alias for react-hook-form's FormProvider",
+  "FormField: Controller wrapper that pushes field name into a React context",
+  "FormItem: div with `space-y-2` that generates a useId and exposes it via context",
+  "FormLabel: shadcn Label that turns destructive-red when the field has an error",
+  "FormControl: Radix Slot that injects id/aria-describedby/aria-invalid onto the input",
+  "FormDescription: muted-foreground small text linked via aria-describedby",
+  "FormMessage: destructive-foreground message that renders the error or children",
+  "useFormField: hook returning id, name, formItemId, formDescriptionId, formMessageId, and field state"
+ ],
+ "key_features": [
+  "Deep integration with react-hook-form's Controller + useFormContext",
+  "Auto-generated stable IDs wired via aria-describedby for screen readers",
+  "Label, Control, and Message auto-style based on field error state",
+  "FormMessage renders nothing when there's no error and no children",
+  "Fully typed via FieldValues/FieldPath generics on FormField",
+  "Uses React.useId() for SSR-safe unique IDs"
+ ],
+ "interactions": [
+  "Validation errors from react-hook-form automatically flow into FormMessage",
+  "Label turns red when the field is invalid",
+  "FormControl input gets aria-invalid=true on error"
+ ],
+ "when_to_use": [
+  "Forms with complex validation (dual-range sliders, inputs, selects)",
+  "Anywhere react-hook-form is the form state library of choice",
+  "Multi-field forms where accessible error messaging matters"
+ ],
+ "when_not_to_use": [
+  "Simple single-input forms that don't need react-hook-form overhead",
+  "Forms using Formik or a custom form state — these primitives are RHF-specific"
+ ],
+ "accessibility_notes": "FormControl injects `aria-describedby` pointing to both description and message IDs, and `aria-invalid` when the field is in error. FormLabel uses `htmlFor` to bind to the control's id.",
+ "customization_guide": "Spacing, error color, and description color are Tailwind classes on each primitive and easy to tweak. The field-state wiring is structural and shouldn't need editing for typical use.",
+ "dependencies": {
+  "runtime": [
+   "react-hook-form",
+   "@radix-ui/react-label",
+   "@radix-ui/react-slot"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 178,
+ "tags": [
+  "form",
+  "react-hook-form",
+  "validation",
+  "accessible",
+  "shadcn",
+  "radix-ui",
+  "tailwind",
+  "ui-primitive",
+  "input",
+  "error-state"
+ ],
+ "similar_components": [
+  "shadcn/label",
+  "shadcn/input"
+ ],
+ "variants": [
+  {
+   "uid": "shadcn/shadcn__form",
+   "author": "shadcn",
+   "name": "useFormField",
+   "slug": "form",
+   "url": "https://21st.dev/@shadcn/components/form",
+   "downloads": 234,
+   "likes": 3,
+   "bookmarks": 11
+  },
+  {
+   "uid": "shadcn/shadcn__form__tag-input-form",
+   "author": "shadcn",
+   "name": "useFormField",
+   "slug": "form",
+   "url": "https://21st.dev/@shadcn/components/form/tag-input-form",
+   "downloads": 234,
+   "likes": 3,
+   "bookmarks": 11
+  },
+  {
+   "uid": "shadcn/shadcn__form__calendar-form",
+   "author": "shadcn",
+   "name": "useFormField",
+   "slug": "form",
+   "url": "https://21st.dev/@shadcn/components/form/calendar-form",
+   "downloads": 234,
+   "likes": 3,
+   "bookmarks": 9
+  },
+  {
+   "uid": "shadcn/shadcn__form__multiselect-form",
+   "author": "shadcn",
+   "name": "useFormField",
+   "slug": "form",
+   "url": "https://21st.dev/@shadcn/components/form/multiselect-form",
+   "downloads": 234,
+   "likes": 3,
+   "bookmarks": 9
+  },
+  {
+   "uid": "shadcn/shadcn__form__select-form",
+   "author": "shadcn",
+   "name": "useFormField",
+   "slug": "form",
+   "url": "https://21st.dev/@shadcn/components/form/select-form",
+   "downloads": 234,
+   "likes": 3,
+   "bookmarks": 4
+  },
+  {
+   "uid": "shadcn/shadcn__form__input-form",
+   "author": "shadcn",
+   "name": "useFormField",
+   "slug": "form",
+   "url": "https://21st.dev/@shadcn/components/form/input-form",
+   "downloads": 234,
+   "likes": 3,
+   "bookmarks": 3
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 7
+}

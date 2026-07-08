@@ -1,0 +1,94 @@
+{
+ "uid": "rahil1202/components/rahil1202/credit-card-form",
+ "name": "credit-card-form",
+ "slug": "credit-card-form",
+ "author": "rahil1202",
+ "source_path": "components/rahil1202/rahil1202__credit-card-form.tsx",
+ "url": "https://21st.dev/@rahil1202/components/credit-card-form",
+ "preview_url": "https://cdn.21st.dev/rahil1202/credit-card-form/default/preview.1782988323255.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 14,
+ "created_at": "2026-06-30T06:39:18.797917",
+ "original_prompt": "Pre-built credit card form components — interactive flip card with Luhn validation and gradient accent rings.",
+ "what_it_does": "A credit card input form that renders a 3D-flipping card preview alongside the form fields. The card shows the number (with middle digits masked when maskMiddle is on), holder name (uppercase), expiry (MM/YY), and CVV. Focusing the CVV field flips the card to its back side. Number is validated via Luhn + length ≥13; holder ≥2 chars; month 01–12; year ≥ current year; CVV 3–4 digits. The card has two gradient accent rings (ring1, ring2) glow behind it.",
+ "design_language": "Premium fintech credit-card form — 3D flip card with two configurable gradient accent rings (default pink #ff6be7 + blue #7288ff) glowing behind it, the card surface uses CSS pseudo-elements for chip and brand. Form inputs are minimal underlined fields. Card text is uppercase monospace for the number.",
+ "aesthetic": "Interactive 3D-flip credit card form with Luhn validation and gradient accent rings.",
+ "components_breakdown": [
+  "CreditCardForm (default export) — card preview + form with state and validation",
+  "CardState type — number, holder, month, year, cvv",
+  "CardValidity type — per-field + allValid booleans",
+  "formatNumberSpaces / clampDigits — input formatting helpers",
+  "Luhn validation logic + month/year/cvv validators"
+ ],
+ "key_features": [
+  "3D-flip card preview (front → back when CVV field is focused)",
+  "Live card preview updates as user types: number, holder (uppercase), expiry, CVV",
+  "Optional maskMiddle: digits 5–12 replaced with * on the card front",
+  "Luhn algorithm validation for card number; length ≥13 required",
+  "Holder ≥2 chars; month 01–12; year ≥ current year; CVV 3–4 digits",
+  "Two configurable gradient accent rings (ring1/ring2, default pink + blue) glow behind the card",
+  "showSubmit button (default on) calls onSubmit with state + validity",
+  "onChange callback fires with state + validity on every change",
+  "Year dropdown generated from current year forward"
+ ],
+ "interactions": [
+  "Type card number → formatted with spaces, live on card front",
+  "Type holder name → uppercased on card",
+  "Select month/year → shown as MM/YY on card",
+  "Focus CVV field → card flips to back side",
+  "Type CVV → appears on back of card",
+  "Submit button (when allValid) → fires onSubmit"
+ ],
+ "when_to_use": [
+  "Checkout / payment forms needing a premium card-input experience",
+  "SaaS subscription upgrade flows",
+  "Fintech apps where the visual card preview builds user confidence"
+ ],
+ "when_not_to_use": [
+  "Apps that need PCI-compliant field tokenization (this is UI only — wire to Stripe/Braintree)",
+  "Mobile UIs where the 3D flip may disorient",
+  "Apps without CSS 3D transform support"
+ ],
+ "accessibility_notes": "Form fields are real <input>s with associated <label>s (assumed from pattern). Focus on CVV triggers the flip — keyboard users get the same experience. No aria-live for validation errors. The card preview is decorative; ensure screen-reader users can perceive validation feedback separately.",
+ "customization_guide": "Props: defaultNumber/Holder/Month/Year/CVV, maskMiddle (default true), ring1/ring2 (default pink/blue), showSubmit (default true), onChange, onSubmit, className. The two ring colors are CSS-driven — pass hex strings. Year dropdown is generated from current year forward (no explicit prop). The CSS for the card (front/back/chip/brand) is in a <style> tag inside the component — edit there for card design changes.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 650,
+ "tags": [
+  "credit-card",
+  "form",
+  "fintech",
+  "checkout",
+  "3d-flip",
+  "luhn",
+  "validation",
+  "payment",
+  "gradient",
+  "rings",
+  "interactive",
+  "animated"
+ ],
+ "similar_components": [
+  "rafa-porto/sign-in",
+  "pulseawan/modern-login-signup",
+  "rahil1202/metallic-business-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

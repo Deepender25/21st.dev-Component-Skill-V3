@@ -1,0 +1,112 @@
+{
+ "uid": "designali-in/components/designali-in/floating-particles",
+ "name": "floating-particles",
+ "slug": "floating-particles",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__floating-particles.tsx",
+ "url": "https://21st.dev/@aliimam/components/floating-particles",
+ "preview_url": "https://cdn.21st.dev/designali-in/floating-particles/default/preview.1756051461017.png",
+ "video_url": "https://cdn.21st.dev/designali-in/floating-particles/default/video.1756051461018.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 26,
+ "likes": 0,
+ "bookmarks": 82,
+ "created_at": "2025-08-24T16:04:31.052345",
+ "original_prompt": "The component creates floating particles that move upward with physics simulation, automatic camera rotation, and dual-color particle systems.",
+ "what_it_does": "Renders a Three.js scene of up to 10,000 dual-color particles (two THREE.Points clouds with additive blending) that float upward under an antigravity force. Particles are activated in batches (activationRate per 10ms) and respawn at a new random ground position once they exceed y=1000. The camera slowly orbits the scene at rotationSpeed degrees per frame. A radial-gradient canvas texture produces soft circular particles.",
+ "design_language": "Generative Three.js particle field — soft additive-blended points with fog (800-1600) for depth, hemisphere lighting, and a slowly rotating perspective camera. Dual-color (yellow + mint by default) creates a layered aurora effect.",
+ "aesthetic": "Three.js dual-color particle storm with rotating camera.",
+ "components_breakdown": [
+  "FloatingParticles: exported component with particleCount, particleColor1/2, cameraDistance, rotationSpeed, particleSize, antigravityForce, activationRate, className props",
+  "Mover class: per-particle physics with position, velocity, acceleration, anchor, mass, is_active and applyForce/updateVelocity/updatePosition",
+  "createParticleTexture: draws a radial-gradient circle to a canvas and returns a THREE.Texture",
+  "Two THREE.Points clouds with additive-blended PointsMaterial",
+  "activateMovers: every 10ms activates `activationRate` inactive movers with downward initial velocity",
+  "updateParticles: applies antigravity, updates velocity/position, respawns particles above y=1000",
+  "rotateCamera: orbits cameraRad2 around the origin",
+  "animate: rAF loop updating particles, rotating camera, rendering",
+  "Cleanup: cancels rAF, removes canvas, disposes renderer/geometries/materials/texture"
+ ],
+ "key_features": [
+  "Up to 10,000 dual-color particles across two Points clouds",
+  "Additive blending with custom radial-gradient particle texture",
+  "Per-particle physics (mass, velocity, antigravity force)",
+  "Batched activation (activationRate per 10ms) for staggered spawn",
+  "Automatic particle respawn when exceeding y=1000",
+  "Slowly orbiting perspective camera with Fog for depth",
+  "Hemisphere lighting",
+  "Full disposal on unmount"
+ ],
+ "interactions": [
+  "Purely ambient — no direct user interaction"
+ ],
+ "when_to_use": [
+  "Hero backgrounds needing a cinematic particle storm",
+  "Event or music-release pages wanting atmospheric motion",
+  "Premium product pages comfortable with Three.js"
+ ],
+ "when_not_to_use": [
+  "Apps without three installed",
+  "Mobile-first pages — 10,000 particles is GPU-heavy",
+  "Accessibility-critical contexts (no reduced-motion guard)"
+ ],
+ "accessibility_notes": "Decorative canvas with no aria-hidden or role. No prefers-reduced-motion guard. Mark aria-hidden when used as a background.",
+ "customization_guide": "Tune particleCount, particleColor1/2, particleSize, antigravityForce, activationRate, rotationSpeed and cameraDistance via props. Edit the createParticleTexture gradient for different particle softness. The activation logic (respawn at y>1000) is hardcoded — adjust for different scene heights.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 331,
+ "tags": [
+  "background-effect",
+  "three-js",
+  "particle",
+  "webgl",
+  "additive-blending",
+  "physics",
+  "ambient",
+  "advanced",
+  "client-only"
+ ],
+ "similar_components": [
+  "designali-in/particle-animation",
+  "designali-in/dot-sphere",
+  "designali-in/spark-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#99ffcc",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ffff50",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#99ffcc, #ffff50). Find/replace in source.",
+  "color_count_detected": 2
+ }
+}

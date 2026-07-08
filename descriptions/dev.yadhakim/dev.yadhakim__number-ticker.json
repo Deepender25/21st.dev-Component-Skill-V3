@@ -1,0 +1,87 @@
+{
+ "uid": "dev.yadhakim/components/dev.yadhakim/number-ticker",
+ "name": "number-ticker",
+ "slug": "number-ticker",
+ "author": "dev.yadhakim",
+ "source_path": "components/dev.yadhakim/dev.yadhakim__number-ticker.tsx",
+ "url": "https://21st.dev/@YadHakim/components/number-ticker",
+ "preview_url": "https://cdn.21st.dev/dev.yadhakim/number-ticker/default/preview.1771996252986.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 2,
+ "created_at": "2026-02-25T05:10:55.851006",
+ "original_prompt": "Mechanical odometer-style animated counter. Each digit rolls independently with spring physics — the thousands digit starts first, ones digit resolves last, creating a satisfying cascade. Supports commas, decimals, prefixes ($, +), suffixes (%, M, ms), and scroll-triggered viewport entry. One line: <NumberTicker value={12480} suffix=\"+\" />",
+ "what_it_does": "A mechanical odometer-style animated counter where each digit rolls independently with spring physics — leftmost (thousands) digit starts first, rightmost (ones) digit resolves last, creating a staggered cascade. Supports comma thousands separators, decimals, prefixes ($/+), suffixes (%, M, ms), and scroll-triggered viewport entry via useInView. Non-digit characters (commas, periods) are rendered statically.",
+ "design_language": "Mechanical odometer aesthetic — each digit lives in an overflow-hidden span with a vertical column of 0-9, spring-driven y-translate moves the column to the right position. tabular-nums + tracking-tight + font-bold ensure consistent digit width and visual weight.",
+ "aesthetic": "Mechanical odometer counter, modern SaaS stats number.",
+ "components_breakdown": [
+  "Component — exported NumberTicker with value/prefix/suffix/decimals/duration/direction/delay/className props",
+  "Digit — subcomponent rendering one odometer digit with spring physics + staggered delay",
+  "StaticChar — renders non-digit characters (commas, periods) without animation",
+  "useInView — framer-motion hook gating animation to viewport entry (once, -50px margin)"
+ ],
+ "key_features": [
+  "Per-digit spring physics (stiffness 60, damping 20, mass 0.8)",
+  "Staggered digit delays — leftmost resolves first, rightmost last",
+  "Comma thousands separators + decimal support via toFixed + regex",
+  "Optional prefix/suffix (e.g. $, +, %, M, ms)",
+  "Scroll-triggered via useInView (once: true, -50px margin)",
+  "Direction 'up' (default) or 'down' for countdown support",
+  "tabular-nums for consistent digit width",
+  "Placeholder '0' (up) or actual digit (down) before in-view"
+ ],
+ "interactions": [
+  "Scroll into viewport triggers staggered digit spring",
+  "Each digit rolls through intermediate numbers via spring y-translate",
+  "No user input — purely scroll-driven"
+ ],
+ "when_to_use": [
+  "Stats rows in marketing heroes (e.g. '10,000+ developers')",
+  "Pricing pages showing numerical savings or limits",
+  "Dashboard KPI cards animating on first view",
+  "Impact metric sections (customers served, uptime %, etc.)"
+ ],
+ "when_not_to_use": [
+  "Real-time updating numbers (counter designed for one-shot reveal, not live updates)",
+  "Tiny inline numbers where the odometer effect is overkill",
+  "Apps that must respect prefers-reduced-motion (no guard — digits would still spring)"
+ ],
+ "accessibility_notes": "The final value is rendered as plain text so screen readers announce it correctly once animation completes. During animation, intermediate values may be confusing — consider aria-label with the final value on the wrapper for in-flight announcements.",
+ "customization_guide": "Pass value (number), prefix, suffix, decimals, duration, direction, delay, and className. The spring physics are hardcoded in Digit (stiffness 60, damping 20, mass 0.8) — tuning requires editing the useSpring options. The 0.6em digit width is fixed in the Digit span style.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 131,
+ "tags": [
+  "counter",
+  "odometer",
+  "number",
+  "animation",
+  "spring-physics",
+  "scroll-trigger",
+  "framer-motion",
+  "stats",
+  "marketing",
+  "saas",
+  "dashboard"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

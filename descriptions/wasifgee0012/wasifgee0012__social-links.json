@@ -1,0 +1,88 @@
+{
+ "uid": "wasifgee0012/components/wasifgee0012/social-links",
+ "name": "social-links",
+ "slug": "social-links",
+ "author": "wasifgee0012",
+ "source_path": "components/wasifgee0012/wasifgee0012__social-links.tsx",
+ "url": "https://21st.dev/@wasifgee0012/components/social-links",
+ "preview_url": "https://cdn.21st.dev/0a0b8d76-9c4f-4e5f-bb71-d8da0e6b5f6c/default/preview/1737405176162.png",
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 196,
+ "likes": 9,
+ "bookmarks": 18,
+ "created_at": "2025-01-20T17:12:56.164131",
+ "original_prompt": "Social links with mobile dock",
+ "what_it_does": "A dual-mode social links component: on desktop, vertical tabs on the left side of the viewport slide out on hover (ml-[-120px] → ml-[-10px]) revealing brand-colored gradient tabs with label + icon. On mobile, a floating Share2 button (bottom-right) opens a dock of circular gradient social icon buttons with tooltips.",
+ "design_language": "Brand-colored social tabs — each platform has a unique gradient (e.g., LinkedIn blue-600→blue-400, Instagram pink→purple→orange, GitHub zinc). Desktop tabs are 11rem wide × 3.5rem tall, rounded-r-xl with shadow-md→lg on hover. Mobile dock uses 14×14 rounded-full buttons with shadow-lg.",
+ "aesthetic": "floating social tabs (desktop) + FAB dock (mobile)",
+ "components_breakdown": [
+  "SocialLinks (named export + default) — renders both desktop tabs and mobile dock",
+  "PLATFORM_STYLES — record mapping platform → {label, icon, gradient, hoverGradient}",
+  "Desktop view — fixed top-35% left-0, vertical list of hover-reveal tabs",
+  "Mobile view — fixed bottom-right FAB with expandable dock + tooltip + backdrop",
+  "Floating dock icons — circular gradient buttons with staggered transition delays"
+ ],
+ "key_features": [
+  "8 platforms: linkedin, instagram, github, mail, facebook, x, dribbble, website",
+  "Desktop: tabs slide out on hover with tracking-widest label animation",
+  "Mobile: FAB toggles dock with backdrop blur + staggered icon appearance (50ms per icon)",
+  "Tooltips on mobile dock icons with arrow",
+  "Configurable floatingButtonColor (default bg-muted)",
+  "Uses react-icons/fa6 for brand-accurate logos"
+ ],
+ "interactions": [
+  "Hover desktop tab — slides right to reveal full label",
+  "Click mobile FAB — opens dock with staggered fade-in + backdrop blur",
+  "Click backdrop — closes dock",
+  "Hover mobile icon — tooltip appears"
+ ],
+ "when_to_use": [
+  "Portfolio sites wanting always-visible social links",
+  "Marketing pages with brand-heavy social presence",
+  "Anywhere you want both desktop sidebar tabs and mobile FAB dock"
+ ],
+ "when_not_to_use": [
+  "Apps with strict viewport real-estate — the desktop tabs overlay content",
+  "Where react-icons isn't already a dep — adds bundle weight"
+ ],
+ "accessibility_notes": "Mobile FAB has `aria-label='Toggle social links'`. Links use `target=_blank rel='noreferrer'`. Desktop tabs lack keyboard-equivalent hover reveal — focus doesn't trigger the slide. Consider `:focus-within` on the parent.",
+ "customization_guide": "Pass `links` array of `{platform, href}`. Override `floatingButtonColor` for the mobile FAB. Add new platforms by extending the `Platform` type and `PLATFORM_STYLES` record. Adjust desktop breakpoint via the `showOnMobile` prop.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "react-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 248,
+ "tags": [
+  "social-links",
+  "tabs",
+  "fab",
+  "dock",
+  "mobile",
+  "desktop",
+  "gradient",
+  "brand-icons",
+  "marketing",
+  "responsive"
+ ],
+ "similar_components": [
+  "waleedkibhen/spotlight-button",
+  "voxlet-ui/tube-light-navbar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

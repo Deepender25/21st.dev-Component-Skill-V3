@@ -1,0 +1,90 @@
+{
+ "uid": "aayush-duhan/components/aayush-duhan/card-fan-carousel",
+ "name": "Card Fan Carousel",
+ "slug": "card-fan-carousel",
+ "author": "aayush-duhan",
+ "source_path": "components/aayush-duhan/aayush-duhan__card-fan-carousel.tsx",
+ "url": "https://21st.dev/@aayush-duhan/components/card-fan-carousel",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a fanned-out image carousel where up to 7 cards display at once in an arc — center card at full scale, neighbors progressively rotated, scaled down, and offset. For more than 7 cards, pagination cycles the visible window with directional enter/exit animations. Hovering a card lifts it, pushes neighbors outward, and tweaks their rotation. The carousel is fully responsive via width- and height-based multipliers and uses GSAP for all motion.",
+ "design_language": "Premium editorial carousel — minimal dark/light aware UI with frosted-glass arrow buttons (backdrop-blur-[16px]), dot pagination indicators, and elastic GSAP tweens. Cards are pure images with no chrome.",
+ "aesthetic": "Tactile fan-style image carousel with elastic motion and hover-push.",
+ "components_breakdown": [
+  "SocialCards (default export): main component receiving a `cards` array of {imgUrl, alt?, linkUrl?}",
+  "getSlotConfig: computes per-slot rotation/scale/x/y/zIndex for any fan position",
+  "getResponsiveMultiplier / getHeightMultiplier: scale x/y offsets by viewport width and height",
+  "FAN_POSITIONS: 7-entry lookup table for the maximum-visible fan layout",
+  "updateHoverLayout: per-hover repositioning of cards (lift hovered, push neighbors)"
+ ],
+ "key_features": [
+  "Up to 7 visible cards fanned in an arc (rotation ±21°, scale 0.78 → 1.0)",
+  "Pagination cycles through more than 7 cards with directional enter/exit tweens",
+  "Hover lifts the hovered card (y -2.5rem, scale ×1.08) and pushes neighbors outward",
+  "Responsive multipliers at 480/640/768/1024px breakpoints",
+  "Height multiplier scales y-offsets when viewport is too short",
+  "Cards can be links (anchor with target=_blank) or plain divs",
+  "GSAP elastic.out and power2 easing for tactile motion",
+  "Dot pagination indicators with scale-[1.3] on active"
+ ],
+ "interactions": [
+  "Click left/right arrow: cycles center index by ±1 (mod total)",
+  "Hover card: lifts it, pushes neighbors outward with elastic tween",
+  "Mouse leave container: cards return to fan layout",
+  "Window resize: layout recalculates"
+ ],
+ "when_to_use": [
+  "Portfolio or product image showcases needing a tactile premium feel",
+  "Hero sections with multiple featured images",
+  "Team or character card displays",
+  "Anywhere a fan-style carousel beats a flat slider"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive mobile pages (many simultaneous GSAP tweens on hover)",
+  "Accessibility-strict contexts (hover interactions lack keyboard fallback)",
+  "Apps without GSAP installed"
+ ],
+ "accessibility_notes": "Arrow buttons have aria-label='Previous'/'Next', and images have alt text (or fallback 'Card N'). The hover-driven repositioning has no keyboard equivalent, and card focus order doesn't follow the visual fan layout. No role='region' or aria-roledescription='carousel'.",
+ "customization_guide": "Pass `cards=[{imgUrl, alt, linkUrl}]` — images render with object-cover. Tune the fan arc by editing FAN_POSITIONS or the `getSlotConfig` math. Adjust responsive breakpoints in `getResponsiveMultiplier`/`getHeightMultiplier`. The hover push strength is hardcoded at `8 * (1 - |normalized|) * (1 + 0.2 * max(0, 3 - distance))` — tune in `updateHoverLayout`.",
+ "dependencies": {
+  "runtime": [
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 296,
+ "tags": [
+  "carousel",
+  "fan",
+  "image",
+  "gsap",
+  "hover-animation",
+  "responsive",
+  "editorial",
+  "portfolio",
+  "ui",
+  "interactive",
+  "elastic",
+  "pagination"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

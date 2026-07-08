@@ -1,0 +1,89 @@
+{
+ "uid": "dqnamo/components/dqnamo/animated-banner",
+ "name": "animated-banner",
+ "slug": "animated-banner",
+ "author": "dqnamo",
+ "source_path": "components/dqnamo/dqnamo__animated-banner.tsx",
+ "url": "https://21st.dev/@dqnamo/components/animated-banner",
+ "preview_url": "https://cdn.21st.dev/larsen66/animated-banner/default/preview.1782934396390.png",
+ "video_url": "https://cdn.21st.dev/larsen66/animated-banner/default/video.1782934396390.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 74,
+ "created_at": "2026-07-01T19:30:09.066369",
+ "original_prompt": "A reusable animated banner pattern built from a short muted video loop with a poster fallback, a gradient overlay that fades from a solid color on the text side to transparent over the image, an extra hover/focus depth overlay, and a compact content layer with a title, balanced subtitle, call to action, and a live DD:HH:MM:SS countdown. Fully prop-driven (video, poster, title, subtitle, CTA, deadline, overlay color) and dependency-free.",
+ "what_it_does": "Renders a clickable banner card (5:2 aspect) built from a looping muted background video, a left-side gradient overlay that fades from a solid color to transparent, and a content layer with a balanced title, subtitle, CTA, and an optional live DD:HH:MM:SS countdown. Hovering or keyboard-focusing the banner strengthens the text-side overlay for extra depth, and the CTA arrow nudges slightly to the right.",
+ "design_language": "Cinematic marketing banner with a video background and a strong directional gradient overlay (oklch solid color on the text side, transparent on the image side). Typography uses text-balance for the heading and text-pretty for the subtitle; the CTA is a small inline-flex label with an arrow SVG. The countdown uses monospace tabular-nums in semi-transparent rounded boxes.",
+ "aesthetic": "cinematic marketing banner, video hero with countdown, promotional CTA card",
+ "components_breakdown": [
+  "AnimatedBanner (named + default export): anchor-wrapped banner with video, overlays, content, and optional countdown",
+  "Countdown: internal component that ticks every second and renders DD:HH:MM:SS in tabular-nums boxes (aria-hidden)",
+  "Background video: autoPlay, loop, muted, playsInline, with poster fallback",
+  "Base gradient overlay: from-[var(--banner-overlay)] via-…/70 to-transparent",
+  "Hover/focus depth overlay: strengthens text-side gradient on group-hover and group-focus-visible",
+  "CTA arrow: inline SVG that nudges gap from 1 to 1.5 on hover"
+ ],
+ "key_features": [
+  "Muted, looping, autoplay video background with poster fallback",
+  "Directional gradient overlay (solid on text side, transparent on image side)",
+  "Extra hover/focus-visible overlay for depth",
+  "Optional live DD:HH:MM:SS countdown driven by deadline prop (Date, number, or ISO string)",
+  "Countdown uses tabular-nums and monospace for stable digit widths",
+  "Configurable overlay color via overlayColor prop (default oklch(0.15 0 0))",
+  "CTA arrow nudges on group-hover for affordance",
+  "5:2 aspect ratio with responsive content padding",
+  "Dependency-free (only React)"
+ ],
+ "interactions": [
+  "Hover: depth overlay opacity 0→40%, CTA arrow nudges right",
+  "Keyboard focus-visible: same depth overlay strengthening as hover",
+  "Click anywhere on banner: navigates to href (default '#')",
+  "Countdown ticks every second via setInterval, clamped to 0 when deadline passes"
+ ],
+ "when_to_use": [
+  "Promotional landing banners with a deadline (product launches, sales, events)",
+  "Hero sections with looping background video and a CTA",
+  "Marketing cards where a countdown creates urgency",
+  "Anywhere a video-backed banner with overlaid copy is needed"
+ ],
+ "when_not_to_use": [
+  "Pages where autoplay video would be a performance or data concern (no lazy loading here)",
+  "Critical CTAs needing more than one action — this is a single-link banner",
+  "Accessibility-critical contexts where video motion must be disabled (no prefers-reduced-motion guard)"
+ ],
+ "accessibility_notes": "The banner is an <a> element so it's keyboard-focusable and announced as a link. The video, overlays, and countdown are aria-hidden. The title is a real <h3> and the CTA label is visible text. There is no prefers-reduced-motion guard on the video or countdown, so motion-sensitive users will still see them.",
+ "customization_guide": "All content is prop-driven: title, subtitle, ctaLabel, href, videoSrc, posterSrc, deadline, overlayColor. Swap overlayColor to match your brand (any CSS color, oklch, hex, or rgb). The 5:2 aspect ratio and rounded-2xl are Tailwind utilities that can be overridden via className. The countdown only appears when deadline is provided.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 147,
+ "tags": [
+  "banner",
+  "video-background",
+  "countdown",
+  "marketing",
+  "hero",
+  "cta",
+  "gradient-overlay",
+  "tailwind",
+  "responsive",
+  "promotional",
+  "deadline"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

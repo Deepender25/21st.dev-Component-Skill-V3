@@ -1,0 +1,94 @@
+{
+ "uid": "shugar/components/shugar/command-menu",
+ "name": "command-menu",
+ "slug": "command-menu",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__command-menu.tsx",
+ "url": "https://21st.dev/@shugar/components/command-menu",
+ "preview_url": "https://cdn.21st.dev/shugar/command-menu/default/preview.1752154497273.png",
+ "video_url": "https://cdn.21st.dev/shugar/command-menu/default/video.1752154497273.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 24,
+ "likes": 0,
+ "bookmarks": 31,
+ "created_at": "2025-07-10T13:35:00.368745",
+ "original_prompt": "Launch a set of actions as a full-screen overlay.",
+ "what_it_does": "Renders a modal command palette in the style of Vercel's cmd+k — composed of Root, Input, List, Item, and Group subcomponents shared via a Context. Typing in the input filters items by their text content (case-insensitive substring match); groups with no matching items are hidden entirely. Selecting an item closes the menu and fires the item's callback. Shows a 'No results found' empty state when nothing matches.",
+ "design_language": "Geist command palette — minimal modal with a hairline gray-alpha border under the input, 18px input text, 14px item labels, soft hover background (gray-alpha-100). The Esc button on the right of the input is a tiny 5px-tall ghost button with shadow-border. Group headings render at 13px gray-900.",
+ "aesthetic": "command palette, cmd+k launcher, SaaS power-user UI",
+ "components_breakdown": [
+  "CommandMenu.Root — wraps children in Modal with open state and shared context",
+  "CommandMenu.Input — search field with auto-focus on open, Esc-to-close button",
+  "CommandMenu.List — filters its children (Item or Group) by the input value",
+  "CommandMenu.Item — single clickable action with optional callback",
+  "CommandMenu.Group — heading + items, hidden entirely when no items match",
+  "CommandMenuContext — internal context sharing open state and input value"
+ ],
+ "key_features": [
+  "Composable Root/Input/List/Item/Group API via CommandMenu object",
+  "Auto-focus input on open via useEffect",
+  "Case-insensitive substring filtering of items",
+  "Group filtering — groups with zero matching items are hidden",
+  "Esc button to close (and Modal's outside-click also closes)",
+  "Empty state with 'No results found for \"<query>\"' message",
+  "Item click closes menu and fires optional callback"
+ ],
+ "interactions": [
+  "Type in input → list filters live by substring match",
+  "Click an item → closes menu and fires item.callback",
+  "Click Esc button or outside modal → closes menu",
+  "Modal opens → input auto-focuses"
+ ],
+ "when_to_use": [
+  "App-wide cmd+k command palette",
+  "Quick action launchers in SaaS dashboards",
+  "Search-as-you-type navigation for power users",
+  "Anywhere you need to expose many actions in a single keyboard-driven surface"
+ ],
+ "when_not_to_use": [
+  "Simple menus with <10 items (overkill — use a dropdown)",
+  "Forms with structured fields (use a real form)",
+  "Mobile UIs (command palettes are desktop-first)"
+ ],
+ "accessibility_notes": "Input auto-focuses on open which is good, but item navigation is mouse-only — there's no keyboard arrow-key navigation, Enter-to-select, or proper listbox/option ARIA roles. Adding roving tabindex and role='listbox' would be needed for keyboard a11y.",
+ "customization_guide": "Compose CommandMenu.Root with Input, List, Group, and Item children to build the menu structure. Each Item takes a callback that runs on click. Group filtering is automatic based on input text. Modal styling is inherited from the @/components/ui/modal dependency.",
+ "dependencies": {
+  "runtime": [
+   "@/components/ui/modal"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 165,
+ "tags": [
+  "command-menu",
+  "command-palette",
+  "cmdk",
+  "modal",
+  "search",
+  "filter",
+  "tailwind",
+  "vercel",
+  "design-system",
+  "ui",
+  "shadcn",
+  "power-user"
+ ],
+ "similar_components": [
+  "shugar/snippet",
+  "shugar/context-card-1",
+  "shugar/tabs-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

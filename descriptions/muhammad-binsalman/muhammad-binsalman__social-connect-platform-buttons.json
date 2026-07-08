@@ -1,0 +1,93 @@
+{
+ "uid": "muhammad-binsalman/components/muhammad-binsalman/social-connect-platform-buttons",
+ "name": "social-connect-platform-buttons",
+ "slug": "social-connect-platform-buttons",
+ "author": "muhammad-binsalman",
+ "source_path": "components/muhammad-binsalman/muhammad-binsalman__social-connect-platform-buttons.tsx",
+ "url": "https://21st.dev/@muhammad-binsalman/components/social-connect-platform-buttons",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders three large platform-connect buttons (Discord, Slack, Reddit) with a 3-state connection flow: 'disconnected' → 'connecting' (2s simulated delay) → 'connected'. Each button has per-platform gradient bg (indigo/purple/orange), platform SVG icon, shimmer-sweep hover, and dynamic status text/subtext. When connected, the button turns green with a checkmark and becomes disabled.",
+ "design_language": "Glassmorphic dark connect buttons — backdrop-blur-xl, gradient bg (from-{color}-900/40 via-black/60 to-black/80), 2px colored border that intensifies on hover, shadow-2xl, and a shimmer-sweep on hover (translate -full → full, 1000ms). Connected state swaps to green-900/40 bg with green-500 border. Platform icons are SVG paths with colored gradients.",
+ "aesthetic": "Community-connect buttons for SaaS onboarding flows.",
+ "components_breakdown": [
+  "SocialConnectButtons — root owning connectionStatus state for discord/slack/reddit",
+  "handleConnect — sets 'connecting' then 'connected' after 2s setTimeout",
+  "getButtonClass — per-platform + per-status class composer",
+  "getStatusText / getSubText — dynamic status labels ('Join Discord' → 'Connecting...' → 'Connected!')",
+  "getIconColor / getIconBg / getTextColor / getSubTextColor — per-platform color helpers",
+  "Platform buttons — Discord (indigo), Slack (purple), Reddit (orange) with SVG icons",
+  "Shimmer overlay — absolute gradient that sweeps on group-hover",
+  "Connected checkmark — appears when status='connected'"
+ ],
+ "key_features": [
+  "3-state connection flow (disconnected → connecting → connected) with 2s delay",
+  "Per-platform color theming (Discord indigo, Slack purple, Reddit orange)",
+  "Connected state turns green with checkmark and disables button",
+  "Shimmer-sweep on hover (1000ms ease-out)",
+  "Backdrop-blur-xl glass with gradient bg and 2px colored border",
+  "Dynamic status text and subtext per state",
+  "Per-platform SVG icons (Discord, Slack, Reddit)",
+  "Hover scale-[1.02] + -translate-y-1 + colored shadow"
+ ],
+ "interactions": [
+  "Click disconnected button: starts 2s connecting flow",
+  "Connecting: button opacity-80, cursor-not-allowed, 'Connecting...' text",
+  "Connected: button turns green with checkmark, disabled, 'Connected!' text",
+  "Hover (disconnected): shimmer sweeps, scale-1.02, lifts -1px, colored shadow"
+ ],
+ "when_to_use": [
+  "SaaS onboarding flows inviting users to join communities",
+  "Settings pages for connecting social accounts",
+  "Marketing pages with community-build CTAs"
+ ],
+ "when_not_to_use": [
+  "Light themes (the dark gradient bg is dark-only)",
+  "Production flows needing real OAuth (this is a simulated 2s delay)"
+ ],
+ "accessibility_notes": "Buttons are real <button> with disabled state during connecting/connected. No aria-live to announce status changes; screen readers won't know when connection completes. Add aria-live='polite' on the status text.",
+ "customization_guide": "Add platforms by extending the connectionStatus state and the getButtonClass/getIconColor/etc. helpers. Replace the 2s setTimeout with real OAuth flow. The per-platform colors (indigo/purple/orange) and gradients are tunable in the platformClass maps.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 345,
+ "tags": [
+  "social",
+  "connect",
+  "buttons",
+  "onboarding",
+  "glassmorphism",
+  "shimmer",
+  "gradient",
+  "dark-mode",
+  "saas",
+  "community",
+  "discord",
+  "slack",
+  "reddit"
+ ],
+ "similar_components": [
+  "muhammad-binsalman/connect-with-us",
+  "moumensoliman/floating-chat-widget-shadcnui"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

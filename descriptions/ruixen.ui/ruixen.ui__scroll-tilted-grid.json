@@ -1,0 +1,86 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/scroll-tilted-grid",
+ "name": "scroll-tilted-grid",
+ "slug": "scroll-tilted-grid",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__scroll-tilted-grid.tsx",
+ "url": "https://21st.dev/@ruixenui/components/scroll-tilted-grid",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/scroll-tilted-grid/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/scroll-tilted-grid/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 29,
+ "likes": 1,
+ "bookmarks": 138,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "An editorial scroll-driven tilted image grid. Pairs of images rise from below tipped forward, settle into focus, then tilt back over the top edge as they exit. Each tile scrolls with translate/rotate/skew/blur/contrast driven by useScroll progress. Left tiles skew one way, right tiles the other. Optional infinite loop via IntersectionObserver. Respects prefers-reduced-motion.",
+ "what_it_does": "A two-column editorial image grid where each tile scrolls through a 3D pose sequence driven by framer-motion's useScroll: rising from below with translate Y/Z, rotateX tilt, skewX, blur, brightness and contrast — peaking at clean focus mid-viewport, then tilting back over the top on exit. Left and right tiles skew in opposite directions for a parallelogram rhythm. An optional loop mode uses an IntersectionObserver on a sentinel to append more cycled images infinitely. Honors prefers-reduced-motion by rendering static tiles.",
+ "design_language": "Cinematic editorial collage with custom cubic-bezier eases (focus-in 0.22,1,0.36,1 and focus-out 0,0,0.58,1) and a default 3/4 portrait aspect. Heavy use of will-change and perspective (900px default) for smoothness. Default tile set is a curated 12 portrait images from Pinterest's CDN. Rounded corners (0.375rem default) clip the masked backgrounds.",
+ "aesthetic": "Editorial scroll-driven 3D tilted image grid with reduced-motion fallback",
+ "components_breakdown": [
+  "ScrollTiltedGrid (named export): grid host with optional loop IntersectionObserver",
+  "Tile (internal): per-tile motion.figure using useScroll + 9 useTransform motion values",
+  "DEFAULT_GRID_IMAGES: exported curated 12-portrait default set",
+  "Token maps: MaxWidthToken and GapToken for type-safe Tailwind class lookup",
+  "Sentinel: 1px div observed for infinite-loop append"
+ ],
+ "key_features": [
+  "Scroll-driven per-tile pose: translate Y/Z/X, rotate, rotateX, skewX, blur, brightness, contrast",
+  "Inner image scaleY motion (1.8 → 1) for a zoom-through feel",
+  "Left/right tiles skew in opposite directions",
+  "Optional infinite loop via IntersectionObserver (rootMargin 1500px)",
+  "prefers-reduced-motion static fallback",
+  "Type-safe maxWidth (sm/md/lg/xl/2xl/3xl/none) and gap (4–14) tokens",
+  "Custom cubic-bezier eases for focus-in and focus-out",
+  "Configurable aspectRatio, perspective, maxTilt, maxBlur, rounded"
+ ],
+ "interactions": [
+  "Scroll vertically: each tile runs through its pose sequence based on its viewport progress",
+  "Loop mode: approaching the bottom appends two more cycles of images",
+  "Reduced motion: tiles render static with no transforms"
+ ],
+ "when_to_use": [
+  "Editorial portfolio or lookbook pages that want a cinematic scroll",
+  "Long-form storytelling with portrait imagery",
+  "Hero/feature sections where scroll-driven motion fits the brand"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages on low-end devices — heavy transform/filter per tile",
+  "Mobile contexts where the 3D tilt could disorient",
+  "Cases needing clickable tiles — the tiles are non-interactive figures"
+ ],
+ "accessibility_notes": "Honors prefers-reduced-motion by rendering static tiles. Tiles are <figure> elements with background images (not <img>) so they have no alt text — add aria-label or caption text for screen readers if the images convey content. The infinite-loop sentinel is aria-hidden.",
+ "customization_guide": "Pass an images array, plus loop, initialCycles, aspectRatio, maxWidth, gap, perspective, maxTilt, maxBlur, rounded and className props. The 9 useTransform ranges per tile are the main tuning surface — edit in the Tile component. The default images point to Pinterest's CDN; replace with your own assets in production.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 277,
+ "tags": [
+  "image-grid",
+  "scroll-animation",
+  "3d-tilt",
+  "framer-motion",
+  "editorial",
+  "parallax",
+  "reduced-motion",
+  "infinite-scroll",
+  "portfolio",
+  "cinematic"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

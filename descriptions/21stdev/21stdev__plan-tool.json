@@ -1,0 +1,109 @@
+{
+ "uid": "21stdev/21stdev/plan-tool",
+ "name": "PlanTool",
+ "slug": "plan-tool",
+ "author": "21stdev",
+ "source_path": "components/21stdev/21stdev__plan-tool.tsx",
+ "url": "https://21st.dev/@21st.dev/components/plan-tool",
+ "preview_url": "https://cdn.21st.dev/21st.dev/plan-tool/default/preview.1777403550498.png",
+ "video_url": "https://cdn.21st.dev/21st.dev/plan-tool/default/video.1777403550498.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 47,
+ "created_at": "2026-04-28T19:12:29.394268",
+ "original_prompt": "Display a plan title and summary with expand/collapse and an Approve action. State-driven (idle / pending). Self-contained port from 21st.dev Agent Elements without the Markdown dep — summary renders as plain prose.",
+ "what_it_does": "Renders a plan card with a header showing a file icon (or spinner when pending) and a generated plan filename (e.g., \"plan-working.md\"), a title, an expandable summary section (truncated to 94px with a gradient fade and \"Read detailed plan\" / \"Approve\" buttons), and an expand/collapse toggle. Approve button locks to \"Approved\" state locally and fires onApprove. When there's no summary, shows a fallback \"No plan summary provided.\" message.",
+ "design_language": "Compact plan card in the agent-trace idiom: neutral-100/900 outer with hairline border, 28px header bar, white/neutral-950 body. The summary section uses a gradient fade (transparent → white/neutral-950) over the truncated text. Approve button is a tiny blue-500 primary (h-5, 4px radius). Spinner is a 12px circular stroke-dash SVG.",
+ "aesthetic": "Compact plan card with gradient-fade summary and approve action.",
+ "components_breakdown": [
+  "PlanTool: stateful plan card (idle/pending) with expand and approve",
+  "getPlanFileName: derives a .md filename from plan.id",
+  "Spinner: 12px circular stroke-dash spinner"
+ ],
+ "key_features": [
+  "Two states: idle (file icon) and pending (spinner)",
+  "Expandable summary with gradient fade when collapsed",
+  "Local \"Approved\" state locks the approve button",
+  "Generated plan filename (\"plan-<id>.md\" or \"plan-working.md\")",
+  "Fallback message when no summary provided",
+  "Active scale-[0.98] press feedback on approve",
+  "Dark-mode aware"
+ ],
+ "interactions": [
+  "Click chevron to expand/collapse the summary",
+  "Click \"Read detailed plan\" to expand",
+  "Click \"Approve\" to fire onApprove and lock to \"Approved\""
+ ],
+ "when_to_use": [
+  "Displaying an agent-generated plan in a chat transcript",
+  "Anywhere you need a compact plan card with approve UX",
+  "Visualizing the lifecycle of a plan (pending approval → approved)"
+ ],
+ "when_not_to_use": [
+  "Editing plan content (this is read-only display)",
+  "Apps that don't need approval UX",
+  "Apps not using Tailwind or Tabler icons"
+ ],
+ "accessibility_notes": "Expand and approve buttons are real <button>s with aria-labels (\"Expand plan\"/\"Collapse plan\"). The approve button has no aria-pressed for its toggled state. Spinner is aria-hidden via SVG.",
+ "customization_guide": "Pass state (\"idle\"/\"pending\"), plan ({ id?, title, summary? }), approved boolean, approveLabel, and onApprove callback. To rebrand the approve color, edit the blue-500 utility classes. The 94px collapse height and gradient fade are hardcoded.",
+ "dependencies": {
+  "runtime": [
+   "@tabler/icons-react",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 188,
+ "tags": [
+  "tool-card",
+  "plan",
+  "approval",
+  "expand-collapse",
+  "ai-agent",
+  "tabler-icons",
+  "tailwind",
+  "dark-mode",
+  "minimalist"
+ ],
+ "similar_components": [
+  "21stdev/todo-tool",
+  "21stdev/bash-tool",
+  "21stdev/edit-tool"
+ ],
+ "variants": [
+  {
+   "uid": "21stdev/21stdev__plan-tool__pending-update",
+   "author": "21stdev",
+   "name": "PlanTool",
+   "slug": "plan-tool",
+   "url": "https://21st.dev/@21st.dev/components/plan-tool/pending-update",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 6
+  },
+  {
+   "uid": "21stdev/21stdev__plan-tool__approved",
+   "author": "21stdev",
+   "name": "PlanTool",
+   "slug": "plan-tool",
+   "url": "https://21st.dev/@21st.dev/components/plan-tool/approved",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 4
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

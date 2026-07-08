@@ -1,0 +1,96 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/modern-hero",
+ "name": "modern-hero",
+ "slug": "modern-hero",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__modern-hero.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/modern-hero",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/modern-hero/default/preview.1755224539581.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 816,
+ "likes": 0,
+ "bookmarks": 440,
+ "created_at": "2025-08-14T13:42:19.622666",
+ "original_prompt": null,
+ "what_it_does": "A cinematic SpaceX-style launch landing page with smooth-scroll-driven parallax. A fixed SpaceX wordmark nav sits over a hero whose center image is clipped via a polygon that closes as you scroll, while four parallax photos translate at different rates around it. Below the hero, a 'Launch Schedule' section lists upcoming missions with location pins, each revealed via whileInView.",
+ "design_language": "Cinematic aerospace editorial — zinc-950 background, monochrome photography, mix-blend-difference logo, uppercase zinc-400 typography, and hairline zinc-800 borders. The clip-path-on-scroll image and translated parallax plates create a high-end product-launch brochure feel.",
+ "aesthetic": "Aerospace launch site hero with scroll-driven parallax and clip-path.",
+ "components_breakdown": [
+  "SmoothScrollHero — top-level export that mounts Nav, Hero, and Schedule",
+  "Nav — fixed top nav with mix-blend-difference SpaceX logo and a 'LAUNCH SCHEDULE' anchor button",
+  "Hero — 1500px-tall sticky hero container holding CenterImage + ParallaxImages + a bottom fade-to-zinc-950",
+  "CenterImage — sticky full-screen image whose clipPath polygon closes from 25%/75% to 0%/100% as you scroll, with backgroundSize shrinking from 170% to 100%",
+  "ParallaxImages — container of four ParallaxImg elements with different start/end offsets",
+  "ParallaxImg — generic motion.img whose y and scale are mapped to its own scrollYProgress",
+  "Schedule — list section rendering seven ScheduleItems with whileInView reveals",
+  "ScheduleItem — row with title, date, location, and a map-pin icon"
+ ],
+ "key_features": [
+  "ReactLenis-powered smooth scrolling wrapper (lenis/dist/lenis-react)",
+  "Scroll-driven clip-path polygon animation on the center image",
+  "Four independently offset parallax images that translate and scale with scroll",
+  "Background-size shrinks from 170% to 100% on the center image across the scroll range",
+  "whileInView reveals on the schedule heading and each schedule row",
+  "Mix-blend-difference logo that adapts to light/dark imagery underneath"
+ ],
+ "interactions": [
+  "Scrolling the hero closes the center image's clip-path polygon",
+  "Scrolling translates each parallax image by its own start->end range",
+  "Parallax images fade and shrink (1 -> 0.85) as they exit the viewport",
+  "Clicking 'LAUNCH SCHEDULE' scrolls smoothly to the schedule section",
+  "Each schedule row fades up 48px when scrolled into view"
+ ],
+ "when_to_use": [
+  "Aerospace or tech product launch pages that want a cinematic scroll story",
+  "Editorial photography showcases where parallax depth sells the brand",
+  "Hero sections where the imagery is the message and copy is sparse",
+  "Pages already using lenis for smooth scroll"
+ ],
+ "when_not_to_use": [
+  "Sites that can't install lenis + framer-motion",
+  "Mobile pages where scroll-jacking hurts UX",
+  "Content-heavy pages where the parallax competes with text"
+ ],
+ "accessibility_notes": "The hero image is a CSS background-image with no alt text, and the schedule rows use <div> instead of semantic list markup. The launch-schedule button calls scrollIntoView without a fallback anchor href.",
+ "customization_guide": "Swap the four ParallaxImg srcs and the CenterImage backgroundImage for your photos; the start/end offsets in each ParallaxImg control travel distance. SECTION_HEIGHT (1500) controls hero scroll length — lowering it shortens the parallax window. Replace the cards array of schedule items with your data.",
+ "dependencies": {
+  "runtime": [
+   "lenis",
+   "framer-motion",
+   "react-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 197,
+ "tags": [
+  "hero",
+  "parallax",
+  "scroll-animation",
+  "aerospace",
+  "cinematic",
+  "framer-motion",
+  "lenis",
+  "smooth-scroll",
+  "editorial",
+  "marketing"
+ ],
+ "similar_components": [
+  "uniquesonu/text-parallax-content-scroll",
+  "uniquesonu/animated-hero-section",
+  "uniquesonu/futurastic-hero-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

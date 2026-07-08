@@ -1,0 +1,179 @@
+{
+ "uid": "dqnamo/components/dqnamo/dynamic-button",
+ "name": "dynamic-button",
+ "slug": "dynamic-button",
+ "author": "dqnamo",
+ "source_path": "components/dqnamo/dqnamo__dynamic-button.tsx",
+ "url": "https://21st.dev/@dqnamo/components/dynamic-button",
+ "preview_url": "https://cdn.21st.dev/larsen66/dynamic-button/default/preview.1782928203077.png",
+ "video_url": "https://cdn.21st.dev/larsen66/dynamic-button/default/video.1782928203077.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 2,
+ "likes": 0,
+ "bookmarks": 9,
+ "created_at": "2026-07-01T14:46:57.07722",
+ "original_prompt": "An animated button that smoothly resizes its width to fit new content and crossfades its label and icon whenever the action or state changes. Built with motion/react, it uses a spring width transition, a coordinated vertical fade for content swaps, and an active-press scale. Supports primary and secondary variants, an optional icon, content or full width, and respects reduced-motion preferences.",
+ "what_it_does": "A forwardRef button that smoothly animates between content states — when its children string or icon changes, the old content slides out (translateY -8px, fade) and the new content slides in from +8px while the button width springs to fit the new content. It ships in primary (black) and secondary (white) variants, supports a content-sized or full-width mode, and respects prefers-reduced-motion by collapsing animations to opacity-only fades.",
+ "design_language": "Minimalist SaaS button system in the Linear/Vercel mold — small (h-7) rounded-lg borders, neutral-950 fills for primary, white with neutral-200 borders for secondary. The width transitions use a spring (0.26s, bounce 0) and content uses an ease-out cubic-bezier. Tailwind utility-driven theming with overflow-hidden so the animated content never escapes the rounded corners.",
+ "aesthetic": "refined SaaS micro-interaction button, content-aware morphing control",
+ "components_breakdown": [
+  "DynamicButton (default export, forwardRef): primary button component with measured content width",
+  "Hidden measure span: absolutely-positioned, opacity-0 mirror of content used to compute target width without reflow flashes",
+  "Animated icon slot: inline-grid size-15px container with AnimatePresence popLayout exit/enter",
+  "Animated label slot: inline-grid overflow-hidden container with AnimatePresence popLayout for the text"
+ ],
+ "key_features": [
+  "Content-driven width spring (measures scrollWidth + padding + borders, animates via motion)",
+  "Per-slot AnimatePresence with popLayout mode for icon and label",
+  "ResizeObserver + window resize listener to keep width in sync on container changes",
+  "Reduced-motion branch collapses all transforms to opacity fades and skips the width spring",
+  "Primary and secondary variants with hover/active color transitions",
+  "active:scale-[0.97] press feedback",
+  "Accepts HTMLMotionProps so any motion/button prop is forwarded"
+ ],
+ "interactions": [
+  "Hover: bg/border color transitions (primary darkens, secondary lightens)",
+  "Press: active:scale-[0.97] tactile feedback",
+  "Content change (children/icon/stateKey): old content exits up/fades, new content enters from below/fades in, button width springs",
+  "Keyboard: standard button behavior (no custom key handlers)"
+ ],
+ "when_to_use": [
+  "Action buttons whose label or icon changes after click (e.g., 'Save' → 'Saved', 'Copy' → 'Copied', 'Submit' → spinner)",
+  "SaaS toolbars and command palettes where multiple button states need a smooth morph",
+  "Anywhere you want to convey state change without a layout jump",
+  "Full-width CTAs in forms (set width=\"full\")"
+ ],
+ "when_not_to_use": [
+  "Static buttons with never-changing labels — the measurement machinery is overkill",
+  "Buttons with rich/non-string children (children is typed as string)",
+  "Cases where width morphing would be confusing rather than delightful"
+ ],
+ "accessibility_notes": "Renders a real motion.button with proper type=button default, forwards ref and props including aria attributes. AnimatePresence popLayout keeps the live content readable; reduced-motion users get opacity-only transitions. No aria-live region, so screen readers may not announce state changes — pair with a separate status region if needed.",
+ "customization_guide": "The buttonClasses record controls the primary/secondary palettes — swap the neutral-950/neutral-200 utilities to retheme. Pass a stateKey (Key) to force re-mount of the icon even when children is identical. The width prop toggles between content-sized spring animation and full-width static. Adding new variants means extending DynamicButtonVariant and the buttonClasses map.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 235,
+ "tags": [
+  "button",
+  "animation",
+  "framer-motion",
+  "motion-react",
+  "micro-interaction",
+  "content-morph",
+  "spring",
+  "reduced-motion",
+  "tailwind",
+  "saas",
+  "state-transition",
+  "forwardref"
+ ],
+ "similar_components": [],
+ "variants": [
+  {
+   "uid": "dqnamo/dqnamo__dynamic-button__open-command-palette-primary",
+   "author": "dqnamo",
+   "name": "dynamic-button",
+   "slug": "dynamic-button",
+   "url": "https://21st.dev/@dqnamo/components/dynamic-button/open-command-palette-primary",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 2
+  },
+  {
+   "uid": "dqnamo/dqnamo__dynamic-button__copy-primary",
+   "author": "dqnamo",
+   "name": "dynamic-button",
+   "slug": "dynamic-button",
+   "url": "https://21st.dev/@dqnamo/components/dynamic-button/copy-primary",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "dqnamo/dqnamo__dynamic-button__copy-secondary",
+   "author": "dqnamo",
+   "name": "dynamic-button",
+   "slug": "dynamic-button",
+   "url": "https://21st.dev/@dqnamo/components/dynamic-button/copy-secondary",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "dqnamo/dqnamo__dynamic-button__processing-primary",
+   "author": "dqnamo",
+   "name": "dynamic-button",
+   "slug": "dynamic-button",
+   "url": "https://21st.dev/@dqnamo/components/dynamic-button/processing-primary",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "dqnamo/dqnamo__dynamic-button__processing-secondary",
+   "author": "dqnamo",
+   "name": "dynamic-button",
+   "slug": "dynamic-button",
+   "url": "https://21st.dev/@dqnamo/components/dynamic-button/processing-secondary",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "dqnamo/dqnamo__dynamic-button__invite-teammates-primary",
+   "author": "dqnamo",
+   "name": "dynamic-button",
+   "slug": "dynamic-button",
+   "url": "https://21st.dev/@dqnamo/components/dynamic-button/invite-teammates-primary",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "dqnamo/dqnamo__dynamic-button__save-secondary",
+   "author": "dqnamo",
+   "name": "dynamic-button",
+   "slug": "dynamic-button",
+   "url": "https://21st.dev/@dqnamo/components/dynamic-button/save-secondary",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "dqnamo/dqnamo__dynamic-button__invite-teammates-secondary",
+   "author": "dqnamo",
+   "name": "dynamic-button",
+   "slug": "dynamic-button",
+   "url": "https://21st.dev/@dqnamo/components/dynamic-button/invite-teammates-secondary",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "dqnamo/dqnamo__dynamic-button__open-command-palette-secondary",
+   "author": "dqnamo",
+   "name": "dynamic-button",
+   "slug": "dynamic-button",
+   "url": "https://21st.dev/@dqnamo/components/dynamic-button/open-command-palette-secondary",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 0
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 10
+}

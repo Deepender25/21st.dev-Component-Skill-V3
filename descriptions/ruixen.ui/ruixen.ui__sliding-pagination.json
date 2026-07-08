@@ -1,0 +1,83 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/sliding-pagination",
+ "name": "sliding-pagination",
+ "slug": "sliding-pagination",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__sliding-pagination.tsx",
+ "url": "https://21st.dev/@ruixenui/components/sliding-pagination",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/sliding-pagination/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/sliding-pagination/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 14,
+ "likes": 0,
+ "bookmarks": 62,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A pagination control where a primary underline slides between page buttons with a spring animation. Shows page numbers with ellipsis truncation when total exceeds maxVisiblePages (default 7). Controlled via currentPage + onPageChange. Underline position measured from button refs and updated in a useEffect.",
+ "what_it_does": "A pagination control where a primary-colored underline slides between page buttons with a framer-motion spring (stiffness 300, damping 25). Generates a page list with ellipsis truncation when totalPages exceeds maxVisiblePages (default 7), keeping the first and last pages always visible and a window around the current page. The underline position is measured from each Button's getBoundingClientRect relative to its parent in a useEffect on currentPage/totalPages, then animated via motion.div layout + animate left/width. Current page is bolded; ellipsis shows '…'.",
+ "design_language": "Minimal pill-pagination with ghost buttons and a sliding 0.5px-tall primary underline at the bottom. Ellipsis in gray-400. Active page distinguished by font-semibold + the sliding underline. Compact px-4 py-2 sm text sizing.",
+ "aesthetic": "Pagination with spring-sliding underline and ellipsis truncation",
+ "components_breakdown": [
+  "SlidingPagination (default export): controlled pagination with underline measurement",
+  "Page Button: shadcn ghost Button, ref stored for measurement",
+  "Ellipsis: gray-400 '…' span when truncated",
+  "Sliding underline: motion.div (layout + animate left/width) spring-animated"
+ ],
+ "key_features": [
+  "Spring-animated sliding underline (stiffness 300, damping 25)",
+  "Ellipsis truncation when totalPages > maxVisiblePages (default 7)",
+  "First and last pages always visible",
+  "Window of middle pages around currentPage",
+  "Controlled via totalPages, currentPage, onPageChange",
+  "Underline position measured via getBoundingClientRect in useEffect",
+  "Current page bolded"
+ ],
+ "interactions": [
+  "Click page button: fires onPageChange with that page number",
+  "Page change: underline springs to the new button's position"
+ ],
+ "when_to_use": [
+  "List/table pagination with a tactile sliding indicator",
+  "Cases needing ellipsis truncation for many pages",
+  "Modern SaaS UIs wanting a non-standard pagination feel"
+ ],
+ "when_not_to_use": [
+  "Apps needing Prev/Next buttons — this is page-number-only",
+  "Cases where the sliding animation could feel slow (spring at 300/25 is moderate)",
+  "Mobile layouts with very wide page ranges — the buttons could overflow"
+ ],
+ "accessibility_notes": "Page buttons are shadcn ghost Buttons so keyboard accessible, but the current page is conveyed only by font-semibold and the underline — there is no aria-current='page'. Consider adding aria-current to the active button and aria-label to ellipsis spans.",
+ "customization_guide": "Pass totalPages, currentPage, onPageChange, optional className and maxVisiblePages (default 7). The underline spring (stiffness 300, damping 25) and color (bg-primary) are in the motion.div. The truncation logic in generatePages controls which pages show — adjust maxVisiblePages or the sideCount/middleCount math for different layouts.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 109,
+ "tags": [
+  "pagination",
+  "sliding-underline",
+  "framer-motion",
+  "shadcn",
+  "ellipsis",
+  "controlled",
+  "spring",
+  "navigation",
+  "list",
+  "ui"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

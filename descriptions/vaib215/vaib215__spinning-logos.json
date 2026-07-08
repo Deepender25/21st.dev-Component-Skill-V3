@@ -1,0 +1,86 @@
+{
+ "uid": "vaib215/components/vaib215/spinning-logos",
+ "name": "spinning-logos",
+ "slug": "spinning-logos",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__spinning-logos.tsx",
+ "url": "https://21st.dev/@vaib215/components/spinning-logos",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "Renders a circular arrangement of seven brand logo icons (VSCode, Adobe, Reddit, Coinbase, PlayStation, Facebook, YouTube) that spins slowly around a central 'YOUR LOGO' label. The outer ring rotates clockwise via `animate-spin-slow`; each logo counter-rotates via `animate-spin-reverse` so the icons always stay upright. Logos are positioned around the circle using sin/cos math with a 180px radius.",
+ "design_language": "Centered circular logo cloud with bg-muted/50 ring + border-border. Each logo is a 60px colored circle (bg-purple-600, bg-red-600, etc.) with a white lucide icon, a 2px white/dark-gray border, and shadow-md. The center 3/5-size circle is bg-background with border-border and 'YOUR LOGO' text-2xl/3xl bold.",
+ "aesthetic": "Logo cloud / 'trusted by' carousel with counter-rotating icons — playful and dynamic.",
+ "components_breakdown": [
+  "SpinningLogos: main component with radiusToCenterOfIcons (180), iconWrapperWidth (60), ringPadding (40) constants",
+  "toRadians: degree→radian helper",
+  "logos array: 7 lucide icons with bg-color classes and brand names",
+  "Per-logo positioning: top/left calc using 50% offset + radius * sin/cos(angle)",
+  "Outer ring: animate-spin-slow (assumes Tailwind plugin or custom CSS)",
+  "Per-logo: animate-spin-reverse (counter-rotation to keep icons upright)"
+ ],
+ "key_features": [
+  "7 logos positioned around a 180px-radius circle via sin/cos math",
+  "Outer ring rotates clockwise (animate-spin-slow)",
+  "Each logo counter-rotates (animate-spin-reverse) to stay upright",
+  "Central 'YOUR LOGO' label in a 3/5-size bg-background circle",
+  "Each logo is a colored 60px circle with white lucide icon and 2px border",
+  "Centered on min-h-screen bg-background"
+ ],
+ "interactions": [
+  "Continuous: outer ring spins, logos counter-rotate (no user interaction)"
+ ],
+ "when_to_use": [
+  "'Trusted by' logo clouds on marketing pages",
+  "Tech stack showcases (the logos are dev tools)",
+  "Hero or about sections wanting a dynamic logo display"
+ ],
+ "when_not_to_use": [
+  "Without `animate-spin-slow` and `animate-spin-reverse` Tailwind utilities defined (these aren't default)",
+  "For accessibility-critical content (the motion may be distracting)",
+  "When more than 7-8 logos are needed (the circle gets crowded)"
+ ],
+ "accessibility_notes": "Each logo div has `aria-label='${name} logo'` — good. The continuous spin may be problematic for motion-sensitive users; consider gating behind prefers-reduced-motion. The center 'YOUR LOGO' is plain text.",
+ "customization_guide": "Edit the `logos` array to use your own lucide icons, bg-color classes, and brand names. Adjust `radiusToCenterOfIcons` to change the circle size. Replace 'YOUR LOGO' text in the center. Define `animate-spin-slow` and `animate-spin-reverse` in your Tailwind config (or replace with framer-motion).",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 74,
+ "tags": [
+  "logo-cloud",
+  "spinning",
+  "counter-rotation",
+  "lucide",
+  "tailwind",
+  "shadcn",
+  "marketing",
+  "trusted-by",
+  "carousel",
+  "design-system"
+ ],
+ "similar_components": [
+  "vaib215/logo-particles",
+  "vaib215/velocity-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

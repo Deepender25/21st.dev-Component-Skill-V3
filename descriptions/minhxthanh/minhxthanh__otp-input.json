@@ -1,0 +1,101 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/otp-input",
+ "name": "otp-input",
+ "slug": "otp-input",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__otp-input.tsx",
+ "url": "https://21st.dev/@thanh/components/otp-input",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/otp-input/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/otp-input/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 540,
+ "likes": 0,
+ "bookmarks": 838,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "an OTP verification card with 4 animated inputs that slide together on success, shake on error, and a 60s resend countdown",
+ "what_it_does": "Renders a centered OTP verification card with a Giphy-hosted background GIF and white/80 dark:bg-card/97 overlay. Four 14×16px input boxes accept single digits with auto-advance, arrow-key navigation, and paste handling. Entering '1234' triggers success (inputs slide together into a checkmark + 'OTP Verified!' message); any other 4-digit code triggers an error shake. A 60-second resend countdown starts on mount.",
+ "design_language": "Glassmorphism OTP card with Giphy background, white/80 dark overlay, ring-2 input borders (gray-200 idle, red-400 error, green-500 success), and framer-motion spring animations (stiffness 700, damping 20 for input entry; stiffness 300, damping 30 for success slide-together). The header logo is a black circle with three RGB dots.",
+ "aesthetic": "Glassmorphism OTP card with framer-motion success slide-together and error shake.",
+ "components_breakdown": [
+  "OTPVerification (named export) — top-level card with state (idle/success/error), 60s countdown, Giphy background, and AnimatePresence-driven success vs form modes",
+  "OTPInputBox — per-input component with framer-motion controls, focus/blur lift, auto-advance, arrow-key nav, paste handler, and success slide-together animation",
+  "OTPSuccess — green checkmark + 'OTP Verified!' message with spring entrance",
+  "OTPError — 'Invalid OTP. Please try again.' text with fade-in/out",
+  "CheckIcon — inline SVG checkmark path"
+ ],
+ "key_features": [
+  "4 single-digit inputs with inputMode='numeric' and maxLength=1",
+  "Auto-advance on digit input, Backspace rewinds to previous input",
+  "ArrowLeft/ArrowRight keyboard navigation between inputs",
+  "Paste handler: distributes pasted digits across inputs (max 4) and focuses the next empty input",
+  "verifyOTP() checks for hardcoded '1234' → success state, else error shake",
+  "Error animation: x: [0, 5, -5, 5, -5, 0] over 0.3s shake",
+  "Success animation: each input translates x: -index*68px with slow spring (stiffness 300, damping 30)",
+  "60-second resend countdown via setInterval, disables Resend button until 0",
+  "Giphy-hosted background GIF with bg-white/80 dark:bg-card/97 overlay",
+  "Per-input spring entrance: stiffness 700, damping 20, delay: index*0.05",
+  "Focus lift: input translates y: -5 with noDelaySpringTransition",
+  "Dark mode supported throughout (dark:bg-card/97, dark:text-white, dark:ring-gray-500, etc.)",
+  "AnimatePresence mode='wait' for success vs form transitions"
+ ],
+ "interactions": [
+  "Type a digit — focuses next input automatically",
+  "Backspace on empty — rewinds to previous input",
+  "ArrowLeft / ArrowRight — navigates between inputs",
+  "Paste a 4-digit code — distributes across inputs and verifies",
+  "Enter '1234' — triggers success: inputs slide together, checkmark + 'OTP Verified!' appear",
+  "Enter any other 4-digit code — triggers error: red rings + shake animation",
+  "Wait 60s — Resend button enables; click to reset countdown",
+  "Focus an input — lifts up 5px"
+ ],
+ "when_to_use": [
+  "Two-factor authentication flows with delightful success/error micro-interactions",
+  "Email or SMS verification screens during sign-up",
+  "Anywhere a framer-motion-driven OTP card with paste support fits",
+  "Apps that want a memorable verify moment (slide-together success)"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion installed",
+  "Production without replacing the hardcoded '1234' success code with real verification",
+  "Apps where the Giphy-hosted background GIF dependency is a reliability risk",
+  "Mobile contexts where the 14×16px inputs are too small for touch"
+ ],
+ "accessibility_notes": "Inputs have id attributes (input-0 through input-3) for label association, but no actual <label> elements. The verify state is announced visually but not via aria-live. The error message has no role='alert'. The Resend button has focus:ring-gray-400. Substantial a11y work needed: add aria-label per input ('Digit 1 of 4'), role='alert' on error, aria-live='polite' on success message.",
+ "customization_guide": "Replace the hardcoded '1234' success code in verifyOTP() with real API verification. Swap the Giphy URL for your own background. Adjust the success slide-together offset (index * 68px) to match your input width + gap. The 60s countdown duration is in the setCountdown(60) call. The error shake keyframes [0, 5, -5, 5, -5, 0] and 0.3s duration can be tuned. The input count (4) is hardcoded in multiple places — make it a constant for easy adjustment.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 345,
+ "tags": [
+  "otp",
+  "auth",
+  "verification",
+  "form",
+  "framer-motion",
+  "glassmorphism",
+  "shake",
+  "success-animation",
+  "tailwind",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "minhxthanh/otp-verify",
+  "minhxthanh/login-form"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

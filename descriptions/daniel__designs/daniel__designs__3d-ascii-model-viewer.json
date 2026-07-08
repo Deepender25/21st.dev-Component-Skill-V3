@@ -1,0 +1,99 @@
+{
+ "uid": "daniel__designs/components/daniel__designs/3d-ascii-model-viewer",
+ "name": "3d-ascii-model-viewer",
+ "slug": "3d-ascii-model-viewer",
+ "author": "daniel__designs",
+ "source_path": "components/daniel__designs/daniel__designs__3d-ascii-model-viewer.tsx",
+ "url": "https://21st.dev/@daniel__designs/components/3d-ascii-model-viewer",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A full-screen 3D ASCII model viewer using R3F + drei's AsciiRenderer. Users can switch between 5 GLB models (Logo, Computer, Plant, Shiba, Crystal), adjust ASCII resolution (0.05-0.5), scale (0.1-3), character set (presets or custom), invert colors, and reset. OrbitControls auto-rotate the model. A Credits dialog lists model attributions. The ASCII renderer converts the 3D scene to text characters in real time.",
+ "design_language": "Retro-terminal aesthetic: full-screen Canvas with AsciiRenderer (default white-on-blue #007BE5), DM Mono font throughout, white/20 button backgrounds with white/30 borders, and a model selector list on the left. The 3D scene uses ambient + directional + point lights, studio environment preset, and OrbitControls auto-rotate at speed 2. Custom CSS forces white slider thumbs.",
+ "aesthetic": "retro-terminal 3D ASCII viewer, monospace DM Mono, blue-on-white default.",
+ "components_breakdown": [
+  "App (default export) — top-level viewer with model selector, ASCII controls, and credits dialog",
+  "Model — useGLTF loader that renders the selected GLB with scale/rotation/position",
+  "models — array of 5 GLB configurations (name, url, baseScale, position)"
+ ],
+ "key_features": [
+  "5 preloaded GLB models (Logo, Computer, Plant, Shiba, Crystal) from S3",
+  "drei AsciiRenderer with configurable resolution, characters, fgColor, bgColor, invert",
+  "OrbitControls with autoRotate (speed 2), pan, zoom, rotate",
+  "Studio environment preset for lighting",
+  "2 ASCII character presets (.:-=+*#%@ and .-+*#)",
+  "Resolution slider (0.05-0.5, step 0.01)",
+  "Scale slider (0.1-3, step 0.1) applied on top of base scale",
+  "Invert colors checkbox",
+  "Reset button restores defaults",
+  "Credits dialog with model attributions",
+  "useGLTF.clear() on model switch to prevent cache issues",
+  "Custom CSS for white slider thumbs",
+  "preserveDrawingBuffer for screenshot capability"
+ ],
+ "interactions": [
+  "Click model name (left panel) to switch GLB",
+  "Drag to rotate, scroll to zoom, right-drag to pan",
+  "Auto-rotate continuously at speed 2",
+  "Adjust resolution slider to change ASCII density",
+  "Adjust scale slider to resize model",
+  "Click preset to change character set",
+  "Toggle invert checkbox to swap fg/bg colors",
+  "Click Reset to restore defaults",
+  "Click Credits to open attribution dialog"
+ ],
+ "when_to_use": [
+  "Showcase pieces for 3D models with a retro/terminal aesthetic",
+  "Creative portfolios wanting a unique model viewer",
+  "Demos of AsciiRenderer and R3F capabilities"
+ ],
+ "when_not_to_use": [
+  "On low-end devices where ASCII rendering + 3D may lag",
+  "When WebGL is unavailable",
+  "For production e-commerce product viewers (overly stylized)"
+ ],
+ "accessibility_notes": "Sliders use shadcn Slider (Radix) with proper ARIA. Checkbox has associated Label. Model selector buttons are native <button> with text labels. Credits dialog uses shadcn Dialog (Radix) with focus trap. OrbitControls are mouse/touch only — no keyboard 3D navigation. Color contrast (white on blue) is strong.",
+ "customization_guide": "Add your own models to the models array (name, url, baseScale, position). Adjust ASCII defaults in asciiSettings state. The character presets, slider ranges, and colors are all configurable. The S3 URLs are hardcoded — replace with your own GLB hosting.",
+ "dependencies": {
+  "runtime": [
+   "three",
+   "@react-three/fiber",
+   "@react-three/drei"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 385,
+ "tags": [
+  "3d-viewer",
+  "ascii",
+  "three-js",
+  "r3f",
+  "drei",
+  "gltf",
+  "orbit-controls",
+  "retro",
+  "terminal",
+  "shadcn"
+ ],
+ "similar_components": [
+  "daniel__designs/gradient-shader-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

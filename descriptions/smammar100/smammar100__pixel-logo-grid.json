@@ -1,0 +1,84 @@
+{
+ "uid": "smammar100/components/smammar100/pixel-logo-grid",
+ "name": "pixel-logo-grid",
+ "slug": "pixel-logo-grid",
+ "author": "smammar100",
+ "source_path": "components/smammar100/smammar100__pixel-logo-grid.tsx",
+ "url": "https://21st.dev/@smammar100/components/pixel-logo-grid",
+ "preview_url": "https://cdn.21st.dev/smammar100/pixel-logo-grid/default/preview.1779388114946.png",
+ "video_url": "https://cdn.21st.dev/smammar100/pixel-logo-grid/default/video.1779916815417.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 18,
+ "likes": 0,
+ "bookmarks": 598,
+ "created_at": "2026-05-21T18:28:41.266804",
+ "original_prompt": "A \"trusted by\" showcase with character. 14 brand logos arranged in a 5-column grid with a centered headline. Each card runs a canvas-driven pixel shimmer in the brand's actual signature color on hover ,  Slack purple, Stripe violet, Spotify green. Muted at rest, full color on touch. Tailwind 4 + shadcn tokens, light & dark mode out of the box.",
+ "what_it_does": "A 'trusted by' / client showcase grid of 14 brand SVG logos (Slack, Stripe, Spotify, Google, Microsoft, Netflix, etc.) arranged in a 5-column grid with a centered text block spanning the middle. Each card hosts a canvas-based pixel shimmer that ripples outward from the center on hover using the brand's signature pixel colors; at rest mono logos are muted-foreground/60 and multicolor logos are grayscale+opacity-50 (or white silhouettes in dark mode), restoring full brand color on hover with a brand-tinted shadow + outline glow.",
+ "design_language": "Modern bento-grid 'trusted by' section: 5-col CSS grid, each card is bg-card place-items-center with isolate. Theme-aware brand colors via CSS vars [--brand:var(--brand-light)] dark:[--brand:var(--brand-dark)]. Hover applies a brand-tinted shadow via color-mix in srgb and a 1px brand-tinted outline glow. Manrope typeface.",
+ "aesthetic": "Pixel-shimmer brand logo grid with on-hover color reveal, modern bento marketing.",
+ "components_breakdown": [
+  "Pixel type + createPixel — per-pixel factory with appear/disappear/shimmer animation states and a delay equal to the pixel's distance from canvas center",
+  "PixelCanvas — canvas component that initializes the pixel grid, animates appear on hover and disappear on leave via requestAnimationFrame, respects prefers-reduced-motion",
+  "LogoCard — per-logo card combining PixelCanvas + brand SVG, applying grayscale/muted at rest and full color + brand glow on hover",
+  "logos array — 14 brand configs with name, brandLight, brandDark, height, multicolor, pixelColors, grid row/col, and inline SVG component",
+  "Component — exported root rendering the section, badge, heading, and the 5-col grid of LogoCards + a centered text block"
+ ],
+ "key_features": [
+  "Canvas-driven pixel shimmer rippling outward from the center on hover (delay = pixel distance)",
+  "Per-brand pixel color palettes (Slack purple, Stripe violet, Spotify green, Google multicolor, etc.)",
+  "Theme-aware brand colors via CSS vars: var(--brand-light) in light, var(--brand-dark) in dark",
+  "Multicolor logos: grayscale+opacity-50 (light) / brightness-0+invert (dark) at rest → full color on hover",
+  "Mono logos: muted-foreground/60 at rest → var(--brand) on hover",
+  "Brand-tinted shadow + 1px outline glow via color-mix(in srgb, var(--brand) 25%/40%)",
+  "prefers-reduced-motion: pixels initialize at full size with no shimmer",
+  "On-hover scale 1.06 of the SVG and z-[2] elevation"
+ ],
+ "interactions": [
+  "Hover a logo card — pixel shimmer ripples outward from center in brand colors, logo restores full color, card gains brand glow",
+  "Leave the card — pixels disappear outward in reverse, logo returns to muted state",
+  "Reduced-motion users — pixels render statically without animation"
+ ],
+ "when_to_use": [
+  "'Trusted by' / client showcase sections on landing pages",
+  "Brand walls for design-system or agency sites wanting a memorable hover effect",
+  "Marketing sections where each brand's signature color should surface on touch"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained pages — each card runs its own canvas + rAF loop on hover",
+  "Sites without dark mode — the multicolor dark-state logic assumes a .dark ancestor",
+  "Static SSR pages where the canvas won't hydrate (needs 'use client')"
+ ],
+ "accessibility_notes": "Logos are decorative SVGs without explicit alt text or aria-labels; the surrounding heading and badge carry the semantic meaning. The hover-only color reveal is unavailable to keyboard and touch users. Consider providing always-on brand color in reduced-motion mode.",
+ "customization_guide": "Replace the logos array with your own brand entries (name, brandLight, brandDark, height, multicolor, pixelColors, row, col, Svg). Tune the pixel density via gap (default 5) and the shimmer speed via speed (default 30). Edit the badge and heading props on the Component.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 672,
+ "tags": [
+  "logo-grid",
+  "trusted-by",
+  "canvas",
+  "pixel-shimmer",
+  "hover-animation",
+  "bento",
+  "marketing",
+  "brand",
+  "dark-mode",
+  "tailwind"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

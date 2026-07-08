@@ -1,0 +1,95 @@
+{
+ "uid": "bankkroll/components/bankkroll/number-pad",
+ "name": "number-pad",
+ "slug": "number-pad",
+ "author": "bankkroll",
+ "source_path": "components/bankkroll/bankkroll__number-pad.tsx",
+ "url": "https://21st.dev/@bankkroll/components/number-pad",
+ "preview_url": "https://cdn.21st.dev/bankkroll/number-pad/default/preview.1748670316992.png",
+ "video_url": "https://cdn.21st.dev/bankkroll/number-pad/default/video.1748670316992.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-31T05:45:18.317086",
+ "original_prompt": "Number Pad",
+ "what_it_does": "Renders a numeric keypad inside a Dialog (desktop) or Drawer (mobile) with eight input types (currency, phone, decimal, integer, percentage, pin, time, custom). Each type applies its own formatter (Intl.NumberFormat for currency/decimal, custom for phone/time/pin/percentage), enforces maxLength and pattern, and supports keyboard input (0-9, decimal, Backspace, Enter, Escape). Confirm fires onValueChange with the raw value.",
+ "design_language": "shadcn-flavored numeric keypad with muted/50 display, font-mono for the value, Badges for currency/phone/percentage metadata, and 3-column grid of outline buttons with active:scale-95 press feedback. Backspace button hover-destructive. Confirm/Clear row at the bottom.",
+ "aesthetic": "Numeric keypad dialog/drawer with type-aware formatting.",
+ "components_breakdown": [
+  "NumberPad - top-level component with mobile detection (Drawer) vs desktop (Dialog)",
+  "NumberPadContent - the keypad UI shared between Drawer and Dialog",
+  "formatters - object with currency/phone/percentage/pin/time/decimal formatters",
+  "Display - muted/50 box showing formatted value + metadata badge",
+  "Keypad grid - 3-col grid of 0-9, decimal, backspace buttons",
+  "Confirm/Clear row - two-button row at bottom"
+ ],
+ "key_features": [
+  "Eight input types: currency, phone, decimal, integer, percentage, pin, time, custom",
+  "Type-aware formatters (Intl.NumberFormat for currency/decimal)",
+  "Mobile (Drawer) vs desktop (Dialog) responsive rendering",
+  "Keyboard input (0-9, decimal, Backspace, Enter, Escape)",
+  "Configurable maxLength, currency, locale, countryCode, maskInput",
+  "Custom pattern (RegExp) and customFormatter function support",
+  "active:scale-95 press feedback on buttons"
+ ],
+ "interactions": [
+  "Click number buttons to append digits (respecting maxLength)",
+  "Click decimal to append a decimal point (type-dependent)",
+  "Click backspace to remove the last digit",
+  "Click Clear to reset the value",
+  "Click Confirm to fire onValueChange and close",
+  "Keyboard: 0-9, decimal, Backspace, Enter, Escape work when focused"
+ ],
+ "when_to_use": [
+  "POS or payment flows requiring currency input",
+  "Phone number entry on touch devices",
+  "PIN entry screens with optional masking",
+  "Time entry without a native time picker"
+ ],
+ "when_not_to_use": [
+  "Desktop-first forms where a native input is simpler",
+  "Apps without shadcn Dialog/Drawer installed",
+  "Long-form numeric entry (the keypad is for short values)"
+ ],
+ "accessibility_notes": "Dialog and Drawer use shadcn primitives (Radix-based) with proper ARIA. Buttons have aria-labels where needed. Keyboard input is captured when the content is focused (tabIndex=-1 with delayed focus). No aria-live for the display value changes.",
+ "customization_guide": "Pass title, onValueChange(value), type, maxLength, currency, locale, countryCode, maskInput, customPattern, customFormatter, placeholder and children (trigger). The mobile breakpoint is window.innerWidth < 768. The formatters object is exported and can be used standalone.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 348,
+ "tags": [
+  "number-pad",
+  "keypad",
+  "input",
+  "currency",
+  "phone",
+  "pin",
+  "dialog",
+  "drawer",
+  "shadcn",
+  "dark-mode",
+  "responsive",
+  "form"
+ ],
+ "similar_components": [
+  "bankkroll/emoji-picker",
+  "bankkroll/auth-form-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

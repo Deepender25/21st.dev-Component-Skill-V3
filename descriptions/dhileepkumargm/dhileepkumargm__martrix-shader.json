@@ -1,0 +1,105 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/martrix-shader",
+ "name": "martrix-shader",
+ "slug": "martrix-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__martrix-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/martrix-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Fixed full-viewport Three.js background with a fragment shader that renders a falling 'Matrix rain' grid of pseudo-random characters, each cell tinted blue or green per cell-id. The cursor warps space around its position, pushing grid cells outward within a 0.5 radius. Includes a WebGL-unsupported fallback message.",
+ "design_language": "Cyberpunk Matrix-rain aesthetic with a 30x30 grid of falling glyphs, blue-to-green per-cell color jitter, and a cursor-warp that distorts the grid like a gravity well. The shader uses normalized UVs, fract/floor for grid cells, and a step(0.95) threshold for character visibility, evoking classic digital rain with a celestial-blue tint.",
+ "aesthetic": "Matrix digital-rain shader with a cursor gravity-warp.",
+ "components_breakdown": [
+  "CelestialMatrixShader — full-viewport Three.js plane with a fragment shader rendering falling grid characters, cursor-warp and per-cell blue/green color mix; WebGL-unsupported fallback; full cleanup on unmount"
+ ],
+ "key_features": [
+  "30x30 grid of falling characters driven by fract(gridId.y * 0.1 - t * rainSpeed + random)",
+  "Per-cell random character threshold (step(0.95, random)) for sparse glyph visibility",
+  "Cursor warp via normalize(uv - mouse) * smoothstep(0.5, 0.0, dist) * 0.2",
+  "Per-cell blue-to-green color mix (color1 = vec3(0.1,0.3,0.9), color2 = vec3(0.1,0.8,0.5))",
+  "WebGL-unsupported fallback injecting a user-facing message",
+  "Proper Three.js disposal (renderer, material, geometry, animation loop)"
+ ],
+ "interactions": [
+  "Mousemove updates the iMouse uniform, warping the grid around the cursor",
+  "Window resize updates renderer size and iResolution uniform"
+ ],
+ "when_to_use": [
+  "Cyberpunk or hacker-themed hero backgrounds",
+  "Developer tool or security product backdrops",
+  "Synthwave / retro-futurist marketing sites",
+  "Section backdrops wanting a classic 'digital rain' motif"
+ ],
+ "when_not_to_use": [
+  "Light or editorial sites that clash with the cyberpunk palette",
+  "Performance-constrained devices where continuous shader work is too costly",
+  "Accessibility-critical contexts (no pause control)"
+ ],
+ "accessibility_notes": "The container carries aria-label='Celestial Matrix animated background' and pointerEvents:none, and the component gracefully falls back to a text message if WebGL is unsupported. The animation cannot be paused and prefers-reduced-motion is not honored.",
+ "customization_guide": "Grid size (30.0), rain speed (0.5), character threshold (0.95) and color1/color2 are inline constants in the fragmentShader string. The container is fixed full-viewport with zIndex:-1; change those style values to embed it inline rather than as a fixed backdrop.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 151,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "webgl",
+  "matrix-rain",
+  "cyberpunk",
+  "grid",
+  "interactive",
+  "dark-mode",
+  "generative"
+ ],
+ "similar_components": [
+  "dhileepkumargm/cybernetic-grid-shader",
+  "dhileepkumargm/grid-glow-background",
+  "dhileepkumargm/data-grid-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.1,0.3,0.9)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.1,0.8,0.5)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 2
+ }
+}

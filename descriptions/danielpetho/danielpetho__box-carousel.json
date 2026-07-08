@@ -1,0 +1,90 @@
+{
+ "uid": "danielpetho/components/danielpetho/box-carousel",
+ "name": "box-carousel",
+ "slug": "box-carousel",
+ "author": "danielpetho",
+ "source_path": "components/danielpetho/danielpetho__box-carousel.tsx",
+ "url": "https://21st.dev/@danielpetho/components/box-carousel",
+ "preview_url": "https://cdn.21st.dev/user_danielpetho/box-carousel/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-29T14:50:23.925651",
+ "original_prompt": null,
+ "what_it_does": "A 3D cube carousel that displays four faces of media (image or video) at a time and rotates around an X or Y axis to reveal adjacent items. Supports drag (mouse and touch), keyboard arrows, autoplay, and imperative next/prev/getCurrentItemIndex via ref. Drag rotation snaps to the nearest 90° increment and triggers an index change if the user crossed a step boundary.",
+ "design_language": "CSS 3D transforms with preserve-3d, configurable perspective (default 600px), and four cube faces positioned via rotateX/rotateY/translateZ. Spring physics (default stiffness 200, damping 30) smooth the drag; a snap transition (spring, damping 30, stiffness 200) handles release. Honors prefers-reduced-motion by setting transition duration to 0.",
+ "aesthetic": "Playful 3D carousel for image/video galleries with a tactile, drag-driven cube feel.",
+ "components_breakdown": [
+  "BoxCarousel (forwardRef) — main component managing rotation, drag, autoplay, and the four visible face indices",
+  "CubeFace (memoized) — single absolutely-positioned face with 3D transform",
+  "MediaRenderer (memoized) — renders image or video (with poster, muted, loop, autoPlay) or a debug placeholder",
+  "BoxCarouselRef — imperative handle exposing next/prev/getCurrentItemIndex"
+ ],
+ "key_features": [
+  "Four-direction rotation (top, bottom, left, right) for X or Y axis cube rotation",
+  "Mouse and touch drag with snap to 90° increments",
+  "Keyboard arrow navigation (axis-aware)",
+  "Autoplay with configurable interval",
+  "Spring-smoothed drag and snap transitions",
+  "Honors prefers-reduced-motion (durations set to 0)",
+  "Debug mode overlays colored face backgrounds and IDs"
+ ],
+ "interactions": [
+  "Drag rotates the cube; release snaps to nearest 90° and updates index if crossed",
+  "Arrow keys navigate in the active axis direction",
+  "Autoplay calls next on an interval",
+  "Imperative next/prev/getCurrentItemIndex via ref"
+ ],
+ "when_to_use": [
+  "Image/video galleries that want a tactile 3D feel",
+  "Portfolio pieces with a playful carousel",
+  "Product showcases that benefit from drag interaction"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical content where 3D rotation would confuse screen readers",
+  "Mobile-first pages where the 3D transforms are costly",
+  "Server components (declares \"use client\")"
+ ],
+ "accessibility_notes": "The container has tabIndex=0, role implied via aria-label='3D carousel with N items', aria-live='polite' on a status region, and a sr-only live region announcing the current item. Keyboard arrow navigation is supported. Still requires manual testing for screen-reader users because the 3D rotation can be disorienting.",
+ "customization_guide": "Pass items (array of {id, type, src, alt?, poster?}), width, height, perspective, direction, transition, snapTransition, dragSpring, autoPlay, autoPlayInterval, enableDrag, dragSensitivity, and onIndexChange. Use the imperative ref for external next/prev controls.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 778,
+ "tags": [
+  "carousel",
+  "3d",
+  "cube",
+  "drag-and-drop",
+  "motion",
+  "spring-physics",
+  "keyboard-navigation",
+  "autoplay",
+  "accessibility",
+  "image-gallery",
+  "video-gallery",
+  "reduced-motion"
+ ],
+ "similar_components": [
+  "danielpetho/gravity",
+  "danielpetho/image-trail"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

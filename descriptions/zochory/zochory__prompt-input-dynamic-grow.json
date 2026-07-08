@@ -1,0 +1,106 @@
+{
+ "uid": "zochory/components/zochory/prompt-input-dynamic-grow",
+ "name": "prompt-input-dynamic-grow",
+ "slug": "prompt-input-dynamic-grow",
+ "author": "zochory",
+ "source_path": "components/zochory/zochory__prompt-input-dynamic-grow.tsx",
+ "url": "https://21st.dev/@qredence/components/prompt-input-dynamic-grow",
+ "preview_url": "https://cdn.21st.dev/zochory/prompt-input-dynamic-grow/default/preview.1761169709563.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 136,
+ "likes": 0,
+ "bookmarks": 274,
+ "created_at": "2025-10-22T21:48:32.286759",
+ "original_prompt": "A prompt input that grow on click, with subtle glow, and a onFocus on click ripple effect. shrink when not anymore inFocus",
+ "what_it_does": "A polished chat-style prompt input that expands from a narrow pill to a wide rounded bar when focused, with a plus-button dropdown for selecting mode tags (Auto, Max, Search, Plan). It tracks the cursor to drive a multi-color radial glow, spawns purple-pink-blue ripple bursts on click, and auto-resizes its textarea up to four lines before scrolling. Submitting on Enter (without Shift) calls the onSubmit handler, clears the field, and the input collapses back when it loses focus.",
+ "design_language": "Liquid-glass aesthetic with backdrop-blur translucent surfaces, layered multi-stop box-shadows in purple/pink/blue, and a cursor-following radial gradient spotlight. The component uses rounded-3xl pills, subtle shimmer overlays, and animated ping ripples reminiscent of macOS Sonoma vibrancy crossed with a cyberpunk HUD. Inter font with tight negative tracking keeps the text crisp inside the frosted container.",
+ "aesthetic": "Premium AI chat composer with frosted-glass aurora glow and tactile ripple feedback.",
+ "components_breakdown": [
+  "ChatGPTInput (default export) — top-level form, owns all state (value, menu, selectedOptions, ripples, mousePosition) and composes children via a ChatInputContext provider",
+  "ChatInputContext / useChatInputContext — context bridge exposing mouse/ripple/animation config to descendants",
+  "GlowEffects — memoized overlay layer rendering liquid-glass backdrop, dual border glows, cursor-follow radial, shimmer trail and gradient wash",
+  "RippleEffects — renders up to 5 ping-animated gradient circles spawned at click coordinates",
+  "InputArea — auto-resizing textarea with Enter-to-submit, renders the SendButton inline",
+  "SendButton — circular submit affordance with up-arrow SVG, disabled state styling",
+  "MenuButton — Plus icon button that toggles the OptionsMenu dropdown",
+  "OptionsMenu — absolute dropdown listing selectable MenuOption items",
+  "SelectedOptions / OptionTag — wraps and renders removable mode-tag chips below the input"
+ ],
+ "key_features": [
+  "Focus-driven width expansion (w-56 → w-96) with configurable animationDuration",
+  "Cursor-tracked radial glow with throttled mousemove (50ms) for performance",
+  "Click-driven ripple bursts capped at 5 simultaneous ripples, auto-cleaned after 600ms",
+  "Auto-resizing textarea capped at 4 lines with internal scroll",
+  "Plus-button dropdown to attach mode tags (Auto / Max / Search / Plan) as removable chips",
+  "Click-outside detection to dismiss the options menu",
+  "Configurable glowIntensity, backgroundOpacity, textColor, showEffects and animationDuration props",
+  "Heavy memoization (memo, useCallback, useMemo) across all subcomponents"
+ ],
+ "interactions": [
+  "Focus the input — container expands from 224px to 384px width",
+  "Click anywhere on the container — spawns a 50px ping-animated ripple at the click point",
+  "Move mouse over the container — radial spotlight follows the cursor through the frosted glass",
+  "Hover the container — border glow, shimmer trail and gradient wash fade in",
+  "Click the Plus button — opens the mode-tag dropdown; click an option to add it as a chip",
+  "Click the X on a chip — removes that mode tag",
+  "Press Enter — submits the value and clears the input; Shift+Enter inserts a newline",
+  "Click outside the menu — dismisses the dropdown"
+ ],
+ "when_to_use": [
+  "AI assistant or chat composer where you want a premium, glowing prompt bar",
+  "Tools that let users attach processing modes (e.g. search, plan, auto) as tags",
+  "Marketing landing hero that needs a striking, animated input call-to-action",
+  "Apps that want a tactile, ripple-rich interaction without pulling in framer-motion"
+ ],
+ "when_not_to_use": [
+  "Forms inside strict enterprise UIs that demand flat, minimal styling",
+  "Accessibility-critical contexts needing high contrast — the translucent background and glow reduce legibility",
+  "Performance-sensitive lists where many instances would each run throttled mouse tracking",
+  "Projects that ban arbitrary CSS-in-JS string interpolation (the component relies on dynamic Tailwind class strings like text-[${textColor}])"
+ ],
+ "accessibility_notes": "The textarea exposes aria-label=\"Message Input\", the send button has aria-label=\"Send message\", and the menu button has aria-label=\"Menu options\", but the dropdown items are not keyboard-navigable (no role=menu, no arrow-key handling) and ripples are purely decorative. Dynamic Tailwind classes built with template strings may not be picked up by Tailwind's content scanner, risking unstyled output in production builds.",
+ "customization_guide": "Tweak the most visible bits through props — glowIntensity, animationDuration, textColor, backgroundOpacity, placeholder, menuOptions and showEffects. The purple/pink/blue palette is hardcoded in the box-shadow strings inside GlowEffects; changing the brand color requires editing those CSS values. The width expansion values (w-56 / w-96) and the max-height of 4 lines are constants in the main component and would need source edits to change.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "figma:react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 657,
+ "tags": [
+  "prompt-input",
+  "chat-input",
+  "form",
+  "glow",
+  "ripple",
+  "glassmorphism",
+  "aurora",
+  "hover-animation",
+  "focus-animation",
+  "dropdown",
+  "tags-input",
+  "ai-chat",
+  "lucide-react",
+  "tailwind",
+  "premium"
+ ],
+ "similar_components": [
+  "21st-dev/@qredence/components/prompt-input-dynamic-grow",
+  "shadcn/prompt-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

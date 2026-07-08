@@ -1,0 +1,85 @@
+{
+ "uid": "ibelick/components/ibelick/response-stream",
+ "name": "ResponseStream",
+ "slug": "response-stream",
+ "author": "ibelick",
+ "source_path": "components/ibelick/ibelick__response-stream.tsx",
+ "url": "https://21st.dev/@motion-primitives/components/response-stream",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2024-10-24T19:06:40.065218",
+ "original_prompt": null,
+ "what_it_does": "Renders streaming text in either typewriter mode (chunk-by-chunk reveal driven by requestAnimationFrame) or fade mode (per-word fade-in using Intl.Segmenter with fallback to whitespace splitting). Accepts a plain string or an AsyncIterable<string> for true streaming sources, exposes pause/resume/reset/startStreaming via the useTextStream hook, and calls onComplete when the stream finishes.",
+ "design_language": "Headless text-streaming utility — polymorphic `as` prop for the container, no styling of its own beyond a className passthrough. Fade mode injects a <style> tag with a fadeIn keyframe and per-segment animation-delay. The typewriter chunk size and processing delay are derived from a 1-100 speed parameter via square-root scaling.",
+ "aesthetic": "Chat-streaming reveal, AI-assistant vibe.",
+ "components_breakdown": [
+  "ResponseStream: container that streams text in typewriter or fade mode",
+  "useTextStream: hook exposing displayedText, isComplete, segments, pause/resume/reset/startStreaming, and timing getters"
+ ],
+ "key_features": [
+  "Two modes: typewriter (chunk reveal) and fade (per-word fade-in)",
+  "Accepts string or AsyncIterable<string> for real streaming",
+  "Pause/resume/reset/startStreaming controls via useTextStream",
+  "Speed 1-100 scales chunk size, processing delay, fade duration, and segment delay",
+  "Intl.Segmenter for word-level fade (with whitespace-split fallback)",
+  "onComplete callback fires when stream finishes",
+  "Polymorphic `as` prop for container element",
+  "AbortController support for async iterable cleanup"
+ ],
+ "interactions": [
+  "Auto-starts streaming on mount",
+  "External code can pause/resume/reset via useTextStream controls"
+ ],
+ "when_to_use": [
+  "ChatGPT/Claude-style AI response rendering",
+  "Typewriter-style marketing reveals",
+  "Streaming log or terminal-style output",
+  "Anywhere text should appear progressively"
+ ],
+ "when_not_to_use": [
+  "Static text — overkill vs plain rendering",
+  "Performance-tight pages with many simultaneous streams",
+  "Browsers without Intl.Segmenter (fade falls back to whitespace split, but quality drops)"
+ ],
+ "accessibility_notes": "Screen readers will read progressively as the text appears; consider providing an aria-live region and a 'stream complete' announcement. The animation is purely visual.",
+ "customization_guide": "Pick mode (typewriter/fade), set speed 1-100, pass a string or AsyncIterable, and choose container element via `as`. Override fadeDuration, segmentDelay, and characterChunkSize for fine-grained timing. Use useTextStream directly for fully custom rendering.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 394,
+ "tags": [
+  "streaming",
+  "typewriter",
+  "fade",
+  "ai",
+  "chat",
+  "text-animation",
+  "motion-primitive",
+  "tailwind",
+  "async-iterable",
+  "response"
+ ],
+ "similar_components": [
+  "ibelick/text-effect",
+  "ibelick/text-scramble",
+  "ibelick/prompt-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

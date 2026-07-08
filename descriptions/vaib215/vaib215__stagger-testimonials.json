@@ -1,0 +1,91 @@
+{
+ "uid": "vaib215/components/vaib215/stagger-testimonials",
+ "name": "stagger-testimonials",
+ "slug": "stagger-testimonials",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__stagger-testimonials.tsx",
+ "url": "https://21st.dev/@vaib215/components/stagger-testimonials",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "Renders a centered, staggered stack of testimonial cards with an octagonal clip-path shape. The center card lifts up, scales to primary color, and gets a solid drop-shadow; sibling cards fan out left and right with alternating ±2.5° rotation and ±15px vertical offset. Clicking any side card shifts the array so that card moves to center; prev/next chevron buttons rotate by one. Responsive: card size shrinks from 365 to 290px below 640px width.",
+ "design_language": "Brutalist/Swiss-style testimonial carousel — octagonal clip-path polygons, hard 2px borders, drop-shadow `0px 8px 0px 4px hsl(var(--border))` (no blur), and a small diagonal accent line at the right edge. Center card uses bg-primary text-primary-foreground; siblings use bg-card text-card-foreground with hover:border-primary/50.",
+ "aesthetic": "Editorial/brutalist testimonial carousel — sharp polygons, hard shadows, retro-rotating.",
+ "components_breakdown": [
+  "StaggerTestimonials: main orchestrator holding the testimonialsList state and rendering all cards positioned by their index",
+  "TestimonialCard: per-card component with absolute positioning, transform calculation, and octagonal clip-path",
+  "handleMove: shifts array elements (front pop to back for forward, back shift to front for backward) and re-keys with random tempId",
+  "testimonials: 20 hardcoded sample testimonials with avatar images from i.pravatar.cc"
+ ],
+ "key_features": [
+  "Octagonal clip-path card shape (cut-corner polygon)",
+  "Stagger layout: center card lifts (-65px) and uses bg-primary, siblings fan out at ±2.5° rotation and ±15px vertical offset",
+  "Hard drop-shadow on center card (`0px 8px 0px 4px hsl(var(--border))`)",
+  "Click any card to move it to center; prev/next chevron buttons for one-step rotation",
+  "Responsive card size: 365px on desktop, 290px below 640px",
+  "Re-keys testimonial items with Math.random() on move so transitions re-trigger"
+ ],
+ "interactions": [
+  "Click side card: rotates the array so that card becomes center",
+  "Click prev (ChevronLeft): shifts last item to front",
+  "Click next (ChevronRight): shifts first item to back",
+  "transition-all duration-500 ease-in-out for transform animation",
+  "Hover side card: border-primary/50"
+ ],
+ "when_to_use": [
+  "Marketing pages showcasing customer testimonials with editorial polish",
+  "Hero sections where a featured quote should rotate",
+  "Anywhere a tactile, swiss-design carousel fits the brand"
+ ],
+ "when_not_to_use": [
+  "When you need keyboard-accessible carousel navigation (no keyboard support beyond the chevron buttons)",
+  "For more than ~20 testimonials — the staggering becomes crowded",
+  "Where clip-path octagons clash with the rest of the design"
+ ],
+ "accessibility_notes": "Chevron buttons have aria-labels ('Previous testimonial', 'Next testimonial') and focus-visible:ring. The clickable cards themselves have no role or aria-label — adding aria-label with the testimonial author would improve screen reader UX.",
+ "customization_guide": "Replace the `testimonials` array with your own data ({ testimonial, by, imgSrc }). Adjust card size via the matchMedia breakpoint or the cardSize state. To change the rotation/offset, edit the transform template string in TestimonialCard.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 279,
+ "tags": [
+  "testimonial",
+  "carousel",
+  "stagger",
+  "clip-path",
+  "brutalist",
+  "swiss-design",
+  "tailwind",
+  "shadcn",
+  "marketing",
+  "editorial",
+  "interactive",
+  "octagon",
+  "design-system"
+ ],
+ "similar_components": [
+  "vaib215/testimonial-cards",
+  "vaib215/hover-testimonial-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

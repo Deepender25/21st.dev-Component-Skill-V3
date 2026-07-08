@@ -1,0 +1,88 @@
+{
+ "uid": "aceternity/aceternity/glare-card",
+ "name": "GlareCard",
+ "slug": "glare-card",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__glare-card.tsx",
+ "url": "https://21st.dev/@aceternity/components/glare-card",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/glare-card.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/glare-card.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 482,
+ "likes": 46,
+ "bookmarks": 702,
+ "created_at": "2024-12-03T12:07:23.839283",
+ "original_prompt": "A glare effect that happens on hover, as seen on Linear's website",
+ "what_it_does": "A 320px-wide 17:21 aspect-ratio card with pointer-tracked 3D rotation (perspective 600px, rotateX/rotateY from cursor position) and a multi-layer glare effect: a soft-light white radial glare plus a 'foil' layer combining repeating-rainbow + diagonal + shade gradients with mix-blend-mode hue/overlay/exclusion for a holographic card aesthetic.",
+ "design_language": "Holographic foil trading-card aesthetic — black slate-950 base with pointer-tracked 3D rotation, a soft-light white radial glare following the cursor, and a 'foil' layer that mixes repeating-rainbow gradient, diagonal hatched pattern, and shade radial via background-blend-mode hue/hue/hue/overlay. The foil layer has mix-blend-color-dodge for the holographic shine.",
+ "aesthetic": "Holographic foil 3D card, premium collectible.",
+ "components_breakdown": [
+  "GlareCard — main component with pointer event handlers and CSS var state",
+  "Container div — perspective 600px, contain layout_style, transition-transform",
+  "Inner transform div — rotateY(var(--r-x)) rotateX(var(--r-y)) with rounded-[48px] border",
+  "Background layer — slate-950 fill, mix-blend-soft-light, clip-path rounded",
+  "Glare layer — radial-gradient white following cursor, mix-blend-soft-light, opacity var(--opacity)",
+  "Foil layer — pattern + rainbow + diagonal + shade gradients with mix-blend-color-dodge + ::after exclusion"
+ ],
+ "key_features": [
+  "Pointer-tracked 3D rotation (rotateX/rotateY) with rotateFactor 0.4 dampening",
+  "Soft-light white radial glare following cursor",
+  "Multi-layer foil: SVG pattern + repeating-rainbow + diagonal hatch + radial shade",
+  "backgroundBlendMode: hue/hue/hue/overlay for the foil layer",
+  "mix-blend-color-dodge on the foil layer, mix-blend-exclusion on ::after",
+  "Transition: 300ms ease on enter, 0s during pointer move (instant follow)",
+  "Hover state: opacity 0.6, 200ms linear easing"
+ ],
+ "interactions": [
+  "Pointer move rotates the card 3D and moves the glare + foil backgrounds",
+  "Pointer enter sets a 300ms transition then switches to 0s for instant follow",
+  "Pointer leave resets rotation to 0deg with 300ms transition"
+ ],
+ "when_to_use": [
+  "Premium product cards (e.g., trading cards, NFTs, premium memberships)",
+  "Hero feature tiles wanting a holographic foil treatment",
+  "Collectible or rarity-driven card UIs"
+ ],
+ "when_not_to_use": [
+  "Touch-only interfaces — pointer events fire but 3D rotation needs mouse",
+  "Lists with many cards (3D + multi-layer blend is GPU-heavy per card)",
+  "Sections needing strict reduced-motion (no guard)"
+ ],
+ "accessibility_notes": "Card content is rendered as normal children (semantic HTML preserved). The 3D rotation and foil are decorative. No keyboard handler — rotation only happens on pointer move. The mix-blend modes may reduce text contrast on the foil layer.",
+ "customization_guide": "Tune the rotateFactor (0.4) for stronger/weaker tilt. The --radius (48px), --duration (300ms), --foil-size (100%), and --opacity (0) CSS vars are all tunable via the containerStyle object. The foil SVG (foil-svg), rainbow gradient, and diagonal pattern are defined in backgroundStyle — replace for different foil patterns. The card is fixed at w-[320px] [aspect-ratio:17/21] — override via className.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 133,
+ "tags": [
+  "card",
+  "3d-card",
+  "glare",
+  "holographic",
+  "foil",
+  "pointer-tracking",
+  "mix-blend",
+  "premium",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/3d-card-effect",
+  "aceternity/glowing-effect",
+  "aceternity/card-spotlight"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

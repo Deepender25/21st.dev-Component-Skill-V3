@@ -1,0 +1,82 @@
+{
+ "uid": "Codehagen/components/Codehagen/action-button",
+ "name": "ActionButton",
+ "slug": "action-button",
+ "author": "Codehagen",
+ "source_path": "components/Codehagen/Codehagen__action-button.tsx",
+ "url": "https://21st.dev/@Codehagen/components/action-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A submit button that swaps its content for a spinning LoaderCircle icon when `isPending` is true. Uses a CSS grid `[grid-template-areas:'stack']` trick so the label and spinner occupy the same cell — the button keeps a stable width during the loading swap. Built on shadcn Button with full variant/size support.",
+ "design_language": "Standard shadcn Button styling with a stacked grid layout that prevents layout shift during the loading transition. The spinner is a 20px (size-5) lucide LoaderCircle with animate-spin. The transition between label and spinner is instant (visibility toggle, not a fade).",
+ "aesthetic": "SaaS form submit button;loading-state micro-pattern.",
+ "components_breakdown": [
+  "ActionButton — default export, wraps shadcn Button with isPending state",
+  "props — extends ButtonHTMLAttributes and VariantProps<typeof buttonVariants>, requires isPending boolean and children"
+ ],
+ "key_features": [
+  "Built on shadcn Button — inherits all variants and sizes",
+  "Stable width during loading via CSS grid stack layout",
+  "LoaderCircle spinner (lucide-react) with animate-spin",
+  "aria-label='Submitting' on the spinner for screen readers",
+  "type='submit' by default — works inside a form",
+  "disabled when isPending to prevent double-submission",
+  "Optional onClick that preventDefaults before firing"
+ ],
+ "interactions": [
+  "Click — calls onClick (after preventDefault) when not pending",
+  "Pending state — disables the button and shows a spinner"
+ ],
+ "when_to_use": [
+  "Form submit buttons that need a loading state (login, signup, checkout)",
+  "Async action buttons where preventing double-clicks matters",
+  "Any shadcn-based form that wants a built-in loading spinner"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn Button installed",
+  "Buttons that need a fade transition between label and spinner — this uses instant visibility toggle",
+  "Cases needing a custom spinner design — the spinner is hard-coded to LoaderCircle"
+ ],
+ "accessibility_notes": "The button is disabled when pending so it can't be re-clicked. The spinner has aria-label='Submitting' but the button's disabled state may not communicate the pending reason to screen readers — consider adding aria-busy='true' or an aria-live region for clearer status.",
+ "customization_guide": "Pass any shadcn Button variant/size via props. The label and spinner sizes are fixed (size-5 spinner, gap-2 label) — override via className. The spinner icon (LoaderCircle) is hard-coded; swap by editing the import. The grid-stack layout keeps width stable — if you change to flex, you'll lose that property.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "class-variance-authority"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 61,
+ "tags": [
+  "button",
+  "submit-button",
+  "loading-state",
+  "spinner",
+  "shadcn",
+  "lucide-react",
+  "form",
+  "cva",
+  "stable-width",
+  "saas"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

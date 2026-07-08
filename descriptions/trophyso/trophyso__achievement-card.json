@@ -1,0 +1,89 @@
+{
+ "uid": "trophyso/components/trophyso/achievement-card",
+ "name": "achievement-card",
+ "slug": "achievement-card",
+ "author": "trophyso",
+ "source_path": "components/trophyso/trophyso__achievement-card.tsx",
+ "url": "https://21st.dev/@trophyso/components/achievement-card",
+ "preview_url": "https://cdn.21st.dev/larsen66/achievement-card/default/preview.1779970734613.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 4,
+ "likes": 0,
+ "bookmarks": 65,
+ "created_at": "2026-05-28T12:18:58.550936",
+ "original_prompt": "",
+ "what_it_does": "Composite achievement showcase card with a giant unlocked-count headline at the top, a row of up to three highlighted AchievementBadge children arranged in a staggered podium-like layout (middle one translated up), a 'See all' link, and an embedded AchievementList of all achievements below. Forwards click handling and locked-style props down to child badges and list.",
+ "design_language": "Stat-hero card pattern with a massive display number (text-7xl/8xl) anchoring the top, staggered badge row creating visual rhythm, and a clean AchievementList below. Uses shadcn card tokens (rounded-2xl, border, shadow-sm) and primary-color accent on the section heading. Highlighted badges are de-bordered and shadow-stripped to feel like floating icons.",
+ "aesthetic": "Gamification profile centerpiece, trophy cabinet with progress preview.",
+ "components_breakdown": [
+  "AchievementCard (forwardRef) — composite card wrapper",
+  "Headline section — giant unlocked count + 'Badges Unlocked' subtitle",
+  "Highlighted badges row — up to 3 AchievementBadge children with staggered translate-y",
+  "All Achievements section header — 'See all' Button link",
+  "AchievementList child — full list of all achievements"
+ ],
+ "key_features": [
+  "Giant display-number headline (text-7xl, sm:text-8xl) for unlocked count",
+  "Staggered badge row: middle badge translate-y-2 up, side badges translate-y-1 down",
+  "Composes AchievementBadge (sm size, transparent background) and AchievementList",
+  "Pass-through lockedStyle and onAchievementClick to both children",
+  "'See all' Button with no-op handler placeholder"
+ ],
+ "interactions": [
+  "Inherited click on highlighted badges and list items via onAchievementClick",
+  "Click 'See all' Button — currently no-op (placeholder onClick={})"
+ ],
+ "when_to_use": [
+  "Profile pages highlighting a user's achievement count and recent unlocks",
+  "Gamification dashboards where the total count is the headline metric",
+  "Marketing surfaces celebrating milestone unlocks",
+  "Anywhere you want a self-contained achievements summary widget"
+ ],
+ "when_not_to_use": [
+  "When you only need a list (use achievement-list directly)",
+  "When you only need a grid (use achievement-grid directly)",
+  "When 'See all' needs to actually navigate — wire up the onClick before shipping"
+ ],
+ "accessibility_notes": "No additional ARIA on the card itself; child components carry their own semantics (role=list/listitem/button). The 'See all' button has no aria-label and no functional handler — wire it up before production use.",
+ "customization_guide": "Top-level props (achievements, highlightedAchievements, badgeSize, lockedStyle, onAchievementClick) pass through to children. The giant count is computed from achievedAt !== null. To restructure the layout you'd need to edit the JSX. The 'See all' Button is a placeholder — replace onClick with navigation logic.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "@radix-ui/react-slot"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 102,
+ "tags": [
+  "achievement",
+  "card",
+  "composite",
+  "gamification",
+  "trophy",
+  "dashboard",
+  "shadcn",
+  "trophyso",
+  "stat-hero",
+  "showcase"
+ ],
+ "similar_components": [
+  "trophyso/achievement-list",
+  "trophyso/achievement-grid",
+  "trophyso/achievement-badge",
+  "trophyso/streak-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

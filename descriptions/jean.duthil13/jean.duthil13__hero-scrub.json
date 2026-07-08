@@ -1,0 +1,87 @@
+{
+ "uid": "jean.duthil13/components/jean.duthil13/hero-scrub",
+ "name": "hero-scrub",
+ "slug": "hero-scrub",
+ "author": "jean.duthil13",
+ "source_path": "components/jean.duthil13/jean.duthil13__hero-scrub.tsx",
+ "url": "https://21st.dev/@jean.duthil13/components/hero-scrub",
+ "preview_url": "https://cdn.21st.dev/user_2rOaJzeYmWcsYVMWFS0A1Jq23sQ/hero-scrub/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A scroll-scrubbed cinematic hero section that preloads a sequence of image frames and renders them onto a <canvas> synced to scroll progress via GSAP ScrollTrigger. As the user scrolls through a tall section, an inner sticky stage scales a card up to 'immerse' the viewer, slides two huge title words off-screen, then snaps them back into place. Includes a prefers-reduced-motion fallback, progressive image loading with priority hints, and a graceful fallback if frames fail to load.",
+ "design_language": "Cinematic editorial — pure-black background with a configurable accent radial wash, layered vignettes (top radial highlight + center darkening), and a razor-thin white ring around the immersive card. Typography uses font-black uppercase clamp() headlines with tight -0.04em letter-spacing that animate via letterSpacing during the scrub. The card casts a deep 0_20px_80px shadow for a floating, photographed feel.",
+ "aesthetic": "Apple-keynote-style scroll-driven hero with bold typographic choreography and frame-by-frame video-like playback.",
+ "components_breakdown": [
+  "HeroScrub — main exported component that orchestrates preload, scroll choreography, and canvas rendering",
+  "usePrefersReducedMotion — internal hook that tracks the OS reduced-motion media query and disables animations accordingly"
+ ],
+ "key_features": [
+  "Scroll-scrubbed frame sequence rendered to <canvas> via GSAP ScrollTrigger (scrub: 0.4)",
+  "Sticky inner stage replaces ScrollTrigger pin to avoid pin-spacer issues",
+  "Progressive image loading with fetchPriority=high on the first 4 frames and batched subsequent loads",
+  "Three-phase choreography: enter & scale-up → immerse to full-bleed → snap-back to start",
+  "Responsive card sizing using aspect ratio and viewport math",
+  "Graceful framesOk fallback disables animation if 5+ frames fail",
+  "prefers-reduced-motion fully respected — returns bare section with no canvas or scroll work"
+ ],
+ "interactions": [
+  "Scroll progress drives frame index, card scale, and title slide/opacity",
+  "Entry animation fades in background, card, and titles with staggered timing",
+  "Titles slide off-screen on scrub and snap back at 78% progress",
+  "Card scales from startScale (0.6 desktop / 0.82 mobile) → 1 → immerse (~1.04×) → back to startScale"
+ ],
+ "when_to_use": [
+  "Product launch or hero reveal where you have an exported image sequence",
+  "Editorial landing pages wanting an Apple-style scroll narrative",
+  "Brand storytelling sections that benefit from a cinematic 'reveal' moment",
+  "Marketing pages with budget for a 100+ frame image sequence hosted on a CDN"
+ ],
+ "when_not_to_use": [
+  "Sites without CDN bandwidth for hundreds of KB per frame",
+  "Mobile-first pages where scroll-jacking hurts UX",
+  "Accessibility-critical contexts where reduced-motion users should still get all content (the canvas is aria-hidden)",
+  "Any layout where you need real text content in the hero — the titles are decorative"
+ ],
+ "accessibility_notes": "All visual elements including titles and canvas are marked aria-hidden; only the section carries an aria-label of 'Cinematic scroll-scrubbed hero'. Reduced-motion users see a static version with no scroll choreography, but meaningful content must be supplied elsewhere since the hero is decorative.",
+ "customization_guide": "Provide frameCount and a frameUrl(i) function returning your image URLs, set titleTop/titleBottom strings, and tweak accentHex + bgClassName for theming. The pin height (PIN_VH_MULTIPLE), scale factors, and choreography timings are constants at the top of the file — change them to retune the feel. Heavy restructuring would be needed to swap the canvas for a video element or to add real text content into the stage.",
+ "dependencies": {
+  "runtime": [
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 278,
+ "tags": [
+  "hero",
+  "scroll-animation",
+  "canvas",
+  "gsap",
+  "scrolltrigger",
+  "frame-sequence",
+  "cinematic",
+  "marketing",
+  "reduced-motion",
+  "apple-keynote"
+ ],
+ "similar_components": [
+  "jean.duthil13/mac-book-neo-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

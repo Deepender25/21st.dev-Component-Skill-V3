@@ -1,0 +1,86 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/team-section",
+ "name": "team-section",
+ "slug": "team-section",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__team-section.tsx",
+ "url": "https://21st.dev/@ravikatiyar/team-section",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-07-18T08:39:24.159896",
+ "original_prompt": null,
+ "what_it_does": "A forwardRef AnimatedTeamSection that arranges member avatars in a fanned arc when scrolled into view. Each card's position is calculated by getCardState based on its distance from the center index — cards spread horizontally (90px per step), lift vertically (-30px per step from center), and rotate (12deg per step). On scroll-into-view, cards animate from center (scale 0.5) to their fanned positions with spring physics (stiffness 120, damping 12) and staggered 0.1s delays.",
+ "design_language": "shadcn/ui-flavored team section with a curved fan of avatar cards over a centered title+description header. The fan math (x = distance * 90, y = abs(distance) * -30, rotate = distance * 12) creates a smooth arc reminiscent of a hand of playing cards. Card sizes scale responsively (w-28/h-28 mobile, w-44/h-44 lg) and z-index is highest at the center.",
+ "aesthetic": "fanned team avatar arc, scroll-triggered card spread, shadcn about section",
+ "components_breakdown": [
+  "AnimatedTeamSection — forwardRef main section with header and fanned avatar container",
+  "TeamMember — interface for {name, image}",
+  "getCardState — helper computing x/y/rotate transforms based on card index and total count",
+  "useInView + useAnimation — scroll-triggered animation via react-intersection-observer",
+  "containerVariants / itemVariants — framer-motion variants with staggerChildren 0.1s and per-card custom index"
+ ],
+ "key_features": [
+  "Scroll-into-view trigger via react-intersection-observer (threshold 0.2, triggerOnce)",
+  "Per-card position calculated by getCardState: x = distance * 90, y = abs(distance) * -30, rotate = distance * 12",
+  "Cards start at center (scale 0.5) and spring to fanned positions (stiffness 120, damping 12)",
+  "z-index highest at center, decreasing toward edges",
+  "Responsive card sizes: w-28/h-28 mobile -> w-44/h-44 lg",
+  "Hover scales card 1.1x and raises z-index to 99 (spring stiffness 300, damping 20)"
+ ],
+ "interactions": [
+  "Scroll into view triggers staggered spring fan-out of avatar cards",
+  "Hover a card to scale it 1.1x and bring it to front (z-99)"
+ ],
+ "when_to_use": [
+  "Team or about pages wanting a tactile fan-of-cards reveal",
+  "Portfolio sections where scroll-triggered motion reinforces craft",
+  "Marketing pages with 3-7 team members to display"
+ ],
+ "when_not_to_use": [
+  "Pages without framer-motion or react-intersection-observer installed",
+  "Accessibility-strict contexts — scroll-triggered fan has no reduced-motion fallback",
+  "Teams with many members (>7) — the fan math gets cramped"
+ ],
+ "accessibility_notes": "Avatars have alt text from member.name. The scroll-triggered fan animation has no prefers-reduced-motion guard. The section uses a real h2 title for screen-reader navigation.",
+ "customization_guide": "Pass title, description, and members[{name, image}] via props. Adjust the getCardState constants (90, -30, 12) to change spread, lift, and rotation; edit the useInView threshold to change when the animation triggers.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion",
+   "react-intersection-observer"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 133,
+ "tags": [
+  "team-section",
+  "fanned-cards",
+  "scroll-animation",
+  "framer-motion",
+  "intersection-observer",
+  "spring",
+  "stagger-animation",
+  "shadcn",
+  "about-page",
+  "hover-animation",
+  "portrait-cards"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

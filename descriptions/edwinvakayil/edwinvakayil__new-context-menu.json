@@ -1,0 +1,92 @@
+{
+ "uid": "edwinvakayil/components/edwinvakayil/new-context-menu",
+ "name": "new-context-menu",
+ "slug": "new-context-menu",
+ "author": "edwinvakayil",
+ "source_path": "components/edwinvakayil/edwinvakayil__new-context-menu.tsx",
+ "url": "https://21st.dev/@edwinvakayil/components/new-context-menu",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-05T19:47:40.894812",
+ "original_prompt": "",
+ "what_it_does": "An animated right-click context menu built on Radix Context Menu with items carrying label, optional icon, shortcut, destructive flag, disabled flag, and separatorAfter. Opens via right-click or keyboard (ContextMenu key / Shift+F10), animates in with scale+y, and uses a shared layoutId highlight that springs between hovered/focused items.",
+ "design_language": "Polished macOS-inspired context menu with rounded-lg panel, hairline border, shadow-2xl, spring-driven active highlight that morphs between items via layoutId, and tracking-widest shortcut hints. Full light/dark via --background/--foreground tokens.",
+ "aesthetic": "Refined SaaS context menu; springy, keyboard-accessible, theme-aware.",
+ "components_breakdown": [
+  "ContextMenu — root with open state, active index tracking, keyboard shortcut dispatch, animated content",
+  "MenuItemRow — renders icon, label, shortcut, and the layoutId active highlight",
+  "isContextMenuKeyboardShortcut — detects ContextMenu key or Shift+F10",
+  "dispatchContextMenuFromKeyboard — synthesizes a contextmenu MouseEvent at the target",
+  "getFirstEnabledIndex — finds the first non-disabled item for initial focus"
+ ],
+ "key_features": [
+  "Right-click and keyboard (ContextMenu key, Shift+F10) activation",
+  "Per-item icon, shortcut, destructive flag, disabled flag, separatorAfter",
+  "Spring-driven active highlight shared via layoutId across items",
+  "Animated entrance (scale+y) and exit",
+  "Auto-focuses first enabled item on open",
+  "Reduced-motion aware via MotionConfig",
+  "Collision-aware positioning via Radix collisionPadding"
+ ],
+ "interactions": [
+  "Right-click on trigger opens the menu",
+  "ContextMenu key or Shift+F10 opens the menu from keyboard",
+  "Hover or focus an item moves the spring highlight",
+  "Click an item triggers onSelect and closes",
+  "Arrow keys navigate via Radix's built-in handling"
+ ],
+ "when_to_use": [
+  "Data tables, file lists, or canvases where right-click actions are expected",
+  "Apps wanting a polished alternative to native context menus",
+  "Anywhere keyboard users need a way to invoke context actions"
+ ],
+ "when_not_to_use": [
+  "Touch-only UIs (right-click and Shift+F10 are awkward on touch)",
+  "Critical actions that should be reachable without right-click (use a visible menu)",
+  "Cases needing nested submenus (no SubContent is wired up)"
+ ],
+ "accessibility_notes": "Built on Radix ContextMenu which provides role=menu, menuitem, aria-disabled, and roving keyboard focus. The trigger div has focus-visible ring and synthesizes a contextmenu event on Shift+F10 / ContextMenu key for keyboard parity. Items use aria-disabled when disabled.",
+ "customization_guide": "Pass items (array of ContextMenuItem) and children (the trigger content). Override className on the trigger and menuClassName on the panel. The MENU_WIDTH (232) and ITEM_HEIGHT (44) constants tune layout; spring stiffness/damping on the active highlight are inline.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@radix-ui/react-context-menu"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 259,
+ "tags": [
+  "context-menu",
+  "right-click",
+  "radix-ui",
+  "framer-motion",
+  "spring",
+  "accessible",
+  "keyboard",
+  "saas",
+  "dark-mode",
+  "destructive-action",
+  "menu"
+ ],
+ "similar_components": [
+  "edwinvakayil/the-dialog",
+  "edwinvakayil/new-hover-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

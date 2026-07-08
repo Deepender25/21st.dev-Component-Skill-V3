@@ -1,0 +1,92 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/carousel-circular-image-gallery",
+ "name": "carousel-circular-image-gallery",
+ "slug": "carousel-circular-image-gallery",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__carousel-circular-image-gallery.tsx",
+ "url": "https://21st.dev/@thanh/components/carousel-circular-image-gallery",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/carousel-circular-image-gallery/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/carousel-circular-image-gallery/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 533,
+ "likes": 0,
+ "bookmarks": 801,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "an image carousel where the active image expands as a circle while others shrink to dots, animated with GSAP MotionPathPlugin",
+ "what_it_does": "Renders an image carousel inside a 80vmin square container. Six images live as SVG clip-paths; the active image expands into a large center circle while inactive ones shrink to small dots at the bottom. Clicking a thumbnail or using prev/next arrows triggers a GSAP timeline animation that morphs circle radius and position via MotionPathPlugin, with a 4.5s autoplay interval. Clicks are disabled during transitions.",
+ "design_language": "Premium gallery aesthetic with a shadow-laden rounded container, glass prev/next buttons (white/95 + backdrop-blur), and bottom-row thumbnail dots that scale into the center image. The aesthetic is reminiscent of award-winning agency portfolios. SVG clipPath circles morph via GSAP timelines with power3.inOut and bounce.out easing.",
+ "aesthetic": "Premium circular-clip image carousel with GSAP MotionPathPlugin animations.",
+ "components_breakdown": [
+  "ImageGallery (named export) — top-level gallery with opened/inPlace state, GSAP script loading from CDN, autoplay timer, prev/next buttons, and Tabs row",
+  "GalleryImage — per-image SVG with clipPath circle that animates between small / center / large positions",
+  "Tabs — bottom-row SVG thumbnail circles with click-to-select handlers"
+ ],
+ "key_features": [
+  "Six images with SVG clipPath circles (circleRadius=7, scale=700 for bigSize)",
+  "GSAP + MotionPathPlugin loaded dynamically from cdnjs.cloudflare.com",
+  "Per-image timeline: small → center → end positions with power3.inOut / power4.in / bounce.out easing",
+  "Active image expands to circleRadius*7 at center; inactive shrink to small dots",
+  "Prev/Next buttons with hover scale-110, focus-visible ring, and disabled state during transitions",
+  "4.5s autoplay via setInterval, reset on each opened change",
+  "Clicks disabled during transitions (disabled state tied to opened/inPlace)",
+  "aria-label on prev/next buttons ('Previous Image' / 'Next Image')",
+  "Per-image staggered transitions via delay and firstLoad flag"
+ ],
+ "interactions": [
+  "Click a thumbnail dot — sets opened index, triggers GSAP morph timeline",
+  "Click Prev/Next — decrements/increments opened index (wraps around)",
+  "Autoplay advances every 4.5s",
+  "Clicks are disabled during the transition (disabled state)"
+ ],
+ "when_to_use": [
+  "Premium portfolio or photography galleries that want a distinctive carousel",
+  "Award-style agency sites showcasing project imagery",
+  "Product galleries where the morphing-circle reveal fits the brand",
+  "Anywhere GSAP-driven animations are acceptable"
+ ],
+ "when_not_to_use": [
+  "Apps that disallow CDN script loading (the GSAP script is injected at runtime)",
+  "Performance-critical mobile pages — GSAP + SVG morphing is heavy",
+  "Contexts where autoplay is undesirable",
+  "Apps without reliable internet access (GSAP loads from cdnjs)"
+ ],
+ "accessibility_notes": "Prev/Next buttons have aria-labels and focus-visible rings. The thumbnail dots are SVG circles with onClick — they lack role='button', tabindex, and aria-label. Images use SVG <image> elements without alt text. The autoplay has no pause control. Substantial a11y work would be needed for production.",
+ "customization_guide": "Edit the `images` array (title, url) for your own images. The animation constants (gap=10, circleRadius=7, scale=700, duration=0.4) can be tuned for different morph speeds and sizes. The autoplay interval (4500ms) is in the useEffect. The GSAP CDN URLs can be swapped for local bundles if your CSP disallows CDN scripts.",
+ "dependencies": {
+  "runtime": [
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 358,
+ "tags": [
+  "carousel",
+  "image-gallery",
+  "gsap",
+  "svg",
+  "clip-path",
+  "circle",
+  "animation",
+  "showcase",
+  "portfolio",
+  "interactive"
+ ],
+ "similar_components": [
+  "minhxthanh/arc-gallery-hero-component",
+  "minhxthanh/flip-gallery",
+  "minhxthanh/circular-flip-card-gallery"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

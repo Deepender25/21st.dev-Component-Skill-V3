@@ -1,0 +1,91 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/vapour-text-effect",
+ "name": "vapour-text-effect",
+ "slug": "vapour-text-effect",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__vapour-text-effect.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/vapour-text-effect",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Cycles through an array of strings and renders each as a canvas-based particle field where text pixels are sampled into individual particles, then 'vaporized' left-to-right (or right-to-left) with physics-based velocity, damping, and fade. When all particles have dissipated, the next text in the cycle fades in and the process repeats.",
+ "design_language": "Pure black canvas with white particle text — a minimalist, science-demo aesthetic where typography dissolves into smoke. The particle engine uses raw Canvas 2D fillRect calls per pixel, producing a high-density pointillist texture with subtle DPR-aware scaling.",
+ "aesthetic": "Generative text-disintegration effect on a black void.",
+ "components_breakdown": [
+  "Component (named export): demo wrapper rendering VaporizeTextCycle with default config",
+  "VaporizeTextCycle: main canvas component managing text cycling, particle sampling, RAF loop",
+  "Tag enum: H1/H2/H3/P selector for semantic wrapper element",
+  "Particle type: per-particle physics state (position, velocity, opacity, fade flag)",
+  "sampleTextToParticles: draws text to offscreen canvas, reads pixel alpha, builds particle array",
+  "updateParticles / renderParticles / resetParticles: animation pipeline helpers",
+  "calculateVaporizeSpread: linear interpolation of spread vs font size"
+ ],
+ "key_features": [
+  "Pixel-sampled particle text from offscreen canvas",
+  "Left-to-right or right-to-left vaporize wave with configurable speed",
+  "Per-particle physics: angle, velocity, damping, max-velocity cap, random spread",
+  "Density-controlled dual fade (quick fade vs animated fade) per particle",
+  "Configurable vaporizeDuration, fadeInDuration, waitDuration",
+  "DPR-aware canvas scaling for crisp rendering",
+  "Linear-interpolated spread auto-scaled to font size"
+ ],
+ "interactions": [
+  "Purely ambient — runs on a continuous RAF loop with no user input"
+ ],
+ "when_to_use": [
+  "Hero sections that want a dramatic text-to-smoke transition",
+  "Brand or product reveals where each word morphs into the next",
+  "Landing-page preloaders or intro animations",
+  "Portfolio pieces demonstrating canvas particle engineering"
+ ],
+ "when_not_to_use": [
+  "Sections where the text must remain readable for accessibility",
+  "Low-end devices where per-pixel canvas work may jank",
+  "Apps that need to respect prefers-reduced-motion (no opt-out built in)"
+ ],
+ "accessibility_notes": "The component renders text inside a canvas, so screen readers cannot access it — the underlying semantic tag (h1/h2/p) is not used to wrap real text content. Pair with a visually-hidden text alternative or aria-label for any meaningful copy.",
+ "customization_guide": "Pass texts[], font, color, spread, density, animation timings, direction, alignment, and tag props to VaporizeTextCycle. The spread-vs-fontSize interpolation table is hardcoded but easy to extend. Color is parsed from rgb/rgba strings only — hex or named colors require extending parseColor.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 854,
+ "tags": [
+  "text-effect",
+  "canvas",
+  "particles",
+  "vaporize",
+  "animation",
+  "background-effect",
+  "hero",
+  "minimalist",
+  "generative",
+  "smoke-effect",
+  "scroll-animation",
+  "marketing",
+  "loop"
+ ],
+ "similar_components": [
+  "jatin-yadav05/text-scramble",
+  "jatin-yadav05/reveal-text",
+  "jatin-yadav05/magic-text-reveal"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

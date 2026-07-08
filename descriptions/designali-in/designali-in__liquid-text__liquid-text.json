@@ -1,0 +1,84 @@
+{
+ "uid": "designali-in/components/designali-in/liquid-text/liquid-text",
+ "name": "MorphingText",
+ "slug": "liquid-text",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__liquid-text__liquid-text.tsx",
+ "url": "https://21st.dev/@aliimam/components/liquid-text",
+ "preview_url": "https://cdn.21st.dev/designali-in/liquid-text/default/preview.1755486352939.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2890,
+ "likes": 0,
+ "bookmarks": 3260,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "Cycles through an array of strings, morphing between consecutive words by cross-blurring two stacked <span> elements. The custom useMorphingText hook advances a morph fraction over 1.5s, applies opacity (pow 0.4) and dynamic blur (8/fraction - 8, clamped to 100) to both spans, then enters a 0.5s cooldown before the next morph. An SVG feColorMatrix threshold filter is included but not applied by default.",
+ "design_language": "Liquid morphing text — large bold font (40pt mobile, 6rem desktop) with cross-blur transitions between words. The included threshold SVG filter is scaffolding for a gooey look but the default filter is just blur(0.6px).",
+ "aesthetic": "Liquid / morphing hero text — kinetic typography.",
+ "components_breakdown": [
+  "MorphingText: exported component accepting texts array and className.",
+  "useMorphingText: custom hook managing morphRef, cooldownRef, textIndexRef, timeRef, and text1Ref/text2Ref.",
+  "setStyles(fraction): applies blur + opacity to both spans and updates textContent.",
+  "doMorph / doCooldown: animation phases that advance morph or reset.",
+  "animate: requestAnimationFrame loop computing dt from Date.now() deltas.",
+  "Texts: renders two stacked absolute <span>s with refs.",
+  "SvgFilters: hidden SVG with #threshold feColorMatrix (scaffold for gooey effect)."
+ ],
+ "key_features": [
+  "Custom rAF loop with dt-based morph progression",
+  "Cross-blur opacity tween between consecutive texts",
+  "Blur intensity scales as 8/fraction - 8 (peaks at fraction extremes)",
+  "Opacity curve via Math.pow(fraction, 0.4) for non-linear fade",
+  "1.5s morph + 0.5s cooldown cycle",
+  "Optional threshold SVG filter available via url(#threshold)"
+ ],
+ "interactions": [
+  "Passive — morphs through texts array automatically"
+ ],
+ "when_to_use": [
+  "Hero headlines cycling through value propositions",
+  "Status indicators that morph between states",
+  "Landing pages with kinetic typography"
+ ],
+ "when_not_to_use": [
+  "Body text or headings that need to remain static for readability",
+  "Apps sensitive to rAF loops running indefinitely",
+  "Sections where the blur transition would trigger vestibular issues"
+ ],
+ "accessibility_notes": "Text is in the DOM but constantly changing — screen readers may announce each transition. Consider aria-live='off' or providing a static sr-only alternative. The morph animation respects prefers-reduced-motion? No — it does not. Add a guard.",
+ "customization_guide": "Pass the texts array via props. morphTime (1.5s) and cooldownTime (0.5s) are module-level constants — change for faster/slower cycles. The blur/opacity math (8/fraction - 8 and Math.pow(fraction, 0.4)) can be tuned for different visual character. Apply the #threshold filter to the container for a gooey look.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 143,
+ "tags": [
+  "text-effect",
+  "morphing",
+  "liquid",
+  "kinetic-typography",
+  "blur",
+  "request-animation-frame",
+  "hero",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/gradient-text",
+  "designali-in/typewriter",
+  "designali-in/text-color"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

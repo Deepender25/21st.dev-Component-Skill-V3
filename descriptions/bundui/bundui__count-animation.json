@@ -1,0 +1,82 @@
+{
+ "uid": "bundui/components/bundui/count-animation",
+ "name": "CountAnimation",
+ "slug": "count-animation",
+ "author": "bundui",
+ "source_path": "components/bundui/bundui__count-animation.tsx",
+ "url": "https://21st.dev/@bundui/components/count-animation",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an h1 that animates from 0 to the target number over 2 seconds using framer-motion's animate(). The motion value is rounded via useTransform so the displayed text always shows an integer, and the animation runs once on mount.",
+ "design_language": "Single-purpose numeric count-up component with no visual styling beyond the consumer-passed className. The output is an h1 so it carries heading semantics by default.",
+ "aesthetic": "Plain count-up number with motion-driven rounding",
+ "components_breakdown": [
+  "CountAnimation (named export): motion.h1 that displays a rounded motion value",
+  "Internal useMotionValue(0): the source of truth for the current count",
+  "Internal useTransform(count, Math.round): rounds the live value to an integer",
+  "Internal animate(count, number, { duration: 2 }): the count-up animation, started in useEffect"
+ ],
+ "key_features": [
+  "2-second count-up from 0 to target on mount",
+  "Always displays an integer via Math.round transform",
+  "Accepts any className for sizing and color",
+  "Cleanup stops the animation on unmount"
+ ],
+ "interactions": [
+  "No user interactions — purely a mount-triggered animation"
+ ],
+ "when_to_use": [
+  "Stats sections that should highlight a number on scroll-in",
+  "Pricing or impact numbers that benefit from a count-up moment",
+  "Dashboards where a value should animate from 0 on first paint"
+ ],
+ "when_not_to_use": [
+  "When you need to animate from a previous value to a new one (only animates from 0)",
+  "When you need scroll-triggered start (it animates immediately on mount)",
+  "Decimals or currency formatting — Math.round strips both"
+ ],
+ "accessibility_notes": "The h1 is a heading, so it contributes to document outline — be mindful of nesting. The rapidly changing number is not announced by screen readers during animation; consider an aria-live region with the final value for accessibility.",
+ "customization_guide": "Pass number and className. The 2-second duration is hard-coded in the animate() call — edit it for faster or slower count-ups. To trigger on scroll, wrap with framer-motion's whileInView or move the animate call into an IntersectionObserver effect.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 27,
+ "tags": [
+  "counter",
+  "number",
+  "animation",
+  "framer-motion",
+  "count-up",
+  "stats",
+  "dashboard",
+  "marketing",
+  "minimal",
+  "tailwind"
+ ],
+ "similar_components": [
+  "builduilabs/animated-counter",
+  "magicui/number-ticker"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,86 @@
+{
+ "uid": "educlopez/components/educlopez/contribution-graph",
+ "name": "contribution-graph",
+ "slug": "contribution-graph",
+ "author": "educlopez",
+ "source_path": "components/educlopez/educlopez__contribution-graph.tsx",
+ "url": "https://21st.dev/@educalvolpz/components/contribution-graph",
+ "preview_url": "https://cdn.21st.dev/larsen66/contribution-graph/default/preview.1760170135094.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 37,
+ "likes": 0,
+ "bookmarks": 92,
+ "created_at": "2025-10-11T08:08:58.126419",
+ "original_prompt": "Here is Contribution Graph component",
+ "what_it_does": "A GitHub-style contribution heatmap that renders a full year (53 weeks × 7 days) as a table with month headers (colspan-aligned) and day labels. Each day cell is colored by contribution level (0-4) using brand-color opacity steps. Hovering a day shows a framer-motion tooltip with the formatted date and contribution count. Includes a 'Less/More' legend with the five level swatches.",
+ "design_language": "GitHub-style heatmap with shadcn tokens — bg-primary for level 0, bg-brand at 25/50/75/100% opacity for levels 1-4. Cells are 10×10px (h-2.5 w-2.5) with rounded-sm. Month headers use colspan for proper alignment; day labels show every other day to avoid crowding.",
+ "aesthetic": "Clean GitHub-inspired contribution graph with hover tooltips.",
+ "components_breakdown": [
+  "ContributionGraph — exported component owning hoveredDay and tooltipPosition state",
+  "yearData useMemo — generates 53×7 days with proper year-boundary handling",
+  "monthHeaders useMemo — calculates colspan and startWeek for each month header",
+  "Tooltip — motion.div showing contribution count and formatted date at cursor",
+  "Legend — Less/More swatches using the five level colors"
+ ],
+ "key_features": [
+  "Full-year (53 weeks × 7 days) heatmap with proper year-boundary handling",
+  "Month headers with colspan alignment",
+  "Day labels shown every other day (Mon/Wed/Fri pattern)",
+  "Five contribution levels with brand-color opacity steps",
+  "framer-motion tooltip on hover with formatted date and count",
+  "Optional legend (showLegend) and tooltips (showTooltips)",
+  "Configurable year (defaults to current year)",
+  "title attribute on each cell for native tooltip fallback"
+ ],
+ "interactions": [
+  "Hover a day to show a framer-motion tooltip with date and contribution count",
+  "Mouse leave hides the tooltip",
+  "Each cell has a hover:ring-2 background ring"
+ ],
+ "when_to_use": [
+  "User activity dashboards showing daily contributions",
+  "Open-source profile pages wanting GitHub-style heatmaps",
+  "Habit-tracking apps with daily streaks"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn brand-color tokens (bg-brand won't resolve)",
+  "Mobile-only contexts (the table requires horizontal scroll)",
+  "Surfaces needing sub-day granularity (this is day-level only)"
+ ],
+ "accessibility_notes": "Uses <caption> with sr-only for screen readers, <table> semantics for the grid, and title attributes on each cell for native tooltips. The motion tooltip lacks role='tooltip' association; consider aria-describedby for stronger a11y.",
+ "customization_guide": "Pass data[] (array of {date, count, level}) and year. Toggle showLegend and showTooltips. The five level colors are constants (CONTRIBUTION_COLORS) — swap to restyle. Month header colspan logic auto-handles year boundaries.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 316,
+ "tags": [
+  "contribution-graph",
+  "heatmap",
+  "github-style",
+  "calendar",
+  "tailwind",
+  "shadcn",
+  "framer-motion",
+  "tooltip",
+  "dashboard",
+  "data-visualization"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

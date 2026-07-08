@@ -1,0 +1,103 @@
+{
+ "uid": "rahil1202/components/rahil1202/light-speed",
+ "name": "light-speed",
+ "slug": "light-speed",
+ "author": "rahil1202",
+ "source_path": "components/rahil1202/rahil1202__light-speed.tsx",
+ "url": "https://21st.dev/@rahil1202/components/light-speed",
+ "preview_url": "https://cdn.21st.dev/rahil1202/light-speed/default/preview.1782988323311.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 14,
+ "created_at": "2026-06-30T06:39:18.810534",
+ "original_prompt": "Pre-built shader background components — LightSpeed WebGL2 fragment shader (attributed to Matthias Hurrle @atzedent).",
+ "what_it_does": "A WebGL2 fragment shader background that renders an animated 'light speed' pattern: 20 random points pulse outward over time with hue-cycled color contributions, modulated by a polar tan transformation. The shader is Matthias Hurrle's (@atzedent) original. DPR-aware (cap 2), ResizeObserver-driven, with pause/speed props. Falls back to a 'WebGL not supported' message if context creation fails.",
+ "design_language": "Pure shader art — black background, additive light points cycling through hue() palette (.6 + .6*cos(6.3*a + vec3(0,83,21))). The pattern combines polar-coordinate warp with 20-iteration point accumulation for a starburst/light-speed feel. Original shader by Matthias Hurrle.",
+ "aesthetic": "Light-speed WebGL2 shader background with hue-cycled starburst.",
+ "components_breakdown": [
+  "LightSpeed (named export) — wrapper div with canvas + fallback message",
+  "DEFAULT_FRAG — inline GLSL fragment shader (Matthias Hurrle's @atzedent original)",
+  "DEFAULT_VERT — passthrough vertex shader",
+  "compile / link — GL helpers with fallback to default fragment on custom-shader error"
+ ],
+ "key_features": [
+  "WebGL2 fragment shader with 20-iteration point accumulation + polar tan warp",
+  "Hue-cycled color palette: .6 + .6*cos(6.3*a + vec3(0,83,21))",
+  "DPR-aware canvas sizing capped at 2",
+  "ResizeObserver + window resize listener keep resolution in sync",
+  "Configurable: className, paused (bool), speed (multiplier, default 1), fragmentSource (override), onShaderError",
+  "Falls back to 'WebGL not supported' message if context creation fails",
+  "Custom fragment shader failures fall back to DEFAULT_FRAG, then to the unsupported message"
+ ],
+ "interactions": [
+  "Shader animates continuously (no pointer interaction)",
+  "Pass paused={true} to freeze the animation",
+  "Adjust speed prop to multiply time delta"
+ ],
+ "when_to_use": [
+  "Background-effect sections needing a 'warp speed' visual",
+  "Creative landing pages with shader art",
+  "Apps that want a shader playground (pass your own fragmentSource)"
+ ],
+ "when_not_to_use": [
+  "Apps without WebGL2 support (fallback message is unstyled)",
+  "Performance-critical pages (fragment shader runs every frame at 20 iterations)",
+  "Apps that need pointer interactivity in the background"
+ ],
+ "accessibility_notes": "Canvas is decorative but lacks aria-hidden or role='img'. No aria-label. The fallback message uses an h2 + p. No prefers-reduced-motion guard (use paused prop).",
+ "customization_guide": "className (default 'relative w-screen h-screen bg-black overflow-hidden'), paused (default false), speed (default 1), fragmentSource (override the shader), onShaderError are props. DEFAULT_FRAG is a string constant — replace with your own GLSL. The fallback UI is a centered div with an h2 + p.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 231,
+ "tags": [
+  "background-effect",
+  "shader",
+  "glsl",
+  "webgl",
+  "lightspeed",
+  "creative",
+  "animated",
+  "tailwind",
+  "hero",
+  "marketing",
+  "shader-art",
+  "atzedent"
+ ],
+ "similar_components": [
+  "rahil1202/aether-hero",
+  "rahil1202/aurora-flux",
+  "rahil1202/fire-sphere"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0,83,21)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses Tailwind color classes (text-neutral-200). Find/replace these strings in the source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

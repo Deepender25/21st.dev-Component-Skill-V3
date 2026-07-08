@@ -1,0 +1,93 @@
+{
+ "uid": "vaib215/components/vaib215/stack-overflow-q-a-interface",
+ "name": "stack-overflow-q-a-interface",
+ "slug": "stack-overflow-q-a-interface",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__stack-overflow-q-a-interface.tsx",
+ "url": "https://21st.dev/@vaib215/components/stack-overflow-q-a-interface",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A Stack Overflow-style Q&A interface with a question display (title, content, tags, votes, views, bookmark, share), a list of answers (with accepted-answer highlighting), and a markdown-powered answer editor with toolbar (Bold/Italic/Link/List/Quote/Hash/Code/Image). The MarkdownRenderer dynamically loads the `marked` library from cdnjs and applies custom renderers for code blocks, links, and images. Vote buttons allow up/down toggle; the accepted answer gets a green check.",
+ "design_language": "Shadcn/ui Cards with Stack Overflow flavor — left-side vote column with chevron up/down + score + bookmark + flag + share icons. Tags are badges. Author block shows avatar + name + reputation + gold/silver/bronze badge counts. Markdown editor has a horizontal toolbar of icon buttons above a Textarea. Code blocks render as bg-slate-900 dark:bg-slate-800 with monospace.",
+ "aesthetic": "Stack Overflow-inspired Q&A interface with markdown rendering — dense, dev-focused, shadcn-styled.",
+ "components_breakdown": [
+  "QuestionType + AnswerType + Author interfaces: typed data shapes",
+  "MarkdownRenderer: dynamically loads marked@4.3.0 from cdnjs, applies custom code/link/image renderers, escapes HTML",
+  "Question card: title, content (markdown), tags, vote column, views, timestamp, author block",
+  "Answer card: content (markdown), vote column with accepted-answer check, author block",
+  "Answer editor: markdown toolbar (Bold/Italic/Link/List/Quote/Hash/Code/Image) + Textarea + submit button",
+  "Tabs: switch between viewing the question and writing an answer"
+ ],
+ "key_features": [
+  "Stack Overflow-style Q&A layout with question + answers + editor",
+  "Dynamic marked library loading from cdnjs (no npm dependency)",
+  "Custom markdown renderers for code blocks, links, images",
+  "Vote up/down with toggle state and net score",
+  "Accepted answer highlighting (green check)",
+  "Author reputation + gold/silver/bronze badge counts",
+  "Markdown editor toolbar with 8 formatting buttons",
+  "Bookmark, flag, share, edit actions on questions"
+ ],
+ "interactions": [
+  "Click vote up/down: toggles userVote, updates score",
+  "Click bookmark: toggles bookmarked state",
+  "Click answer tab: switches to answer editor",
+  "Click markdown toolbar buttons: (likely inserts syntax — would need handlers)",
+  "Submit answer: adds to answer list"
+ ],
+ "when_to_use": [
+  "Developer community / forum products",
+  "Documentation sites with Q&A sections",
+  "Internal knowledge bases with markdown answers"
+ ],
+ "when_not_to_use": [
+  "Without a shadcn/ui setup (Card, Avatar, Badge, Textarea, Tabs, Button all required)",
+  "For non-technical audiences (the markdown editor is dev-focused)",
+  "Where CDN loading of marked is forbidden (e.g., strict CSP)"
+ ],
+ "accessibility_notes": "Vote buttons need aria-labels (currently icon-only). Bookmark/flag/share/edit buttons similarly need labels. The markdown editor toolbar buttons have no aria-labels or tooltips. The MarkdownRenderer injects HTML via dangerouslySetInnerHTML after escaping — XSS risk if marked renderer is bypassed.",
+ "customization_guide": "Pass `QuestionType` and `AnswerType[]` data. The Author type includes name, reputation, and gold/silver/bronze badge counts. Wire vote/answer-submit handlers to your backend. Adjust the markdown toolbar by editing the icon-button array. Customize code block styling via the renderer.code function.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 361,
+ "tags": [
+  "qa",
+  "stack-overflow",
+  "forum",
+  "markdown",
+  "shadcn",
+  "tailwind",
+  "lucide",
+  "voting",
+  "developer",
+  "community",
+  "design-system"
+ ],
+ "similar_components": [
+  "vaib215/reddit-nested-thread-reply",
+  "vaib215/faq-tabs"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

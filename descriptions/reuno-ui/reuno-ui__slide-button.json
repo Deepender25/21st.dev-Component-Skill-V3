@@ -1,0 +1,89 @@
+{
+ "uid": "reuno-ui/components/reuno-ui/slide-button",
+ "name": "slide-button",
+ "slug": "slide-button",
+ "author": "reuno-ui",
+ "source_path": "components/reuno-ui/reuno-ui__slide-button.tsx",
+ "url": "https://21st.dev/@reuno-ui/components/slide-button",
+ "preview_url": "https://cdn.21st.dev/muhammadnadeemmn9485134/slide-button/default/preview.1755945799770.png",
+ "video_url": "https://cdn.21st.dev/muhammadnadeemmn9485134/slide-button/default/video.1755945799779.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 1259,
+ "likes": 0,
+ "bookmarks": 2663,
+ "created_at": "2025-08-23T09:53:11.718849",
+ "original_prompt": "Drag-to-submit slide button with loading/success/error states",
+ "what_it_does": "A forwardRef SlideButton that the user drags horizontally from left to right to trigger a submit. Drag progress is spring-smoothed and fills a colored accent bar; on passing 90% threshold it locks in, fires a fake 2-second loading state via useButtonStatus, then morphs the button into a smaller rounded pill showing a loading spinner, success check, or error X via AnimatePresence. The SendHorizontal icon sits on the draggable handle.",
+ "design_language": "Modern shadcn-style slide-to-confirm with rounded-full pill, inset shadow and a colored accent fill. Status icons animate in/out with scale and opacity. The look is mobile-friendly and fintech-confirm-flavored.",
+ "aesthetic": "Fintech-style slide-to-confirm button with status morph.",
+ "components_breakdown": [
+  "SlideButton (forwardRef): container motion.div with animated width and accent fill.",
+  "StatusIcon: renders Loader2/Check/X based on status prop with enter/exit animation.",
+  "useButtonStatus: hook that toggles idle -> loading -> success/error with a 2s timer.",
+  "Drag handle: motion.div with drag='x', spring-smoothed, with SendHorizontal icon Button."
+ ],
+ "key_features": [
+  "Drag-to-confirm interaction with 0.9 progress threshold",
+  "Spring-smoothed drag position via useSpring/useMotionValue",
+  "Animated button width morphs from 12rem to 8rem on completion",
+  "Loading -> success/error state machine with AnimatePresence transitions",
+  "Configurable resolveTo prop for success/error outcome",
+  "Built on shadcn Button primitive"
+ ],
+ "interactions": [
+  "Drag handle horizontally to fill the accent bar",
+  "Release below threshold: springs back to start",
+  "Release above threshold: locks, shows loading spinner, then success/error icon",
+  "Disabled state during loading"
+ ],
+ "when_to_use": [
+  "Confirming destructive or financial actions",
+  "Form submit buttons where intentional confirmation matters",
+  "Mobile checkout flows with slide-to-pay patterns",
+  "Onboarding step completion gates"
+ ],
+ "when_not_to_use": [
+  "Frequently-clicked buttons (drag friction hurts UX)",
+  "Keyboard-only contexts (drag needs pointer/touch)",
+  "Pages where a plain submit button is sufficient"
+ ],
+ "accessibility_notes": "Built on a real Button element with disabled state during loading, but the primary interaction is pointer drag with no keyboard equivalent wired in. aria-label is not provided and the drag handle is a div, so screen reader users cannot trigger the slide gesture.",
+ "customization_guide": "Pass resolveTo='success'|'error' to control the outcome. Adjust DRAG_CONSTRAINTS.right (155px) and DRAG_THRESHOLD (0.9) for different slide distances and sensitivities. The accent color comes from the bg-accent class; override via className or theme.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 203,
+ "tags": [
+  "button",
+  "drag-and-drop",
+  "slide-to-confirm",
+  "framer-motion",
+  "shadcn",
+  "fintech",
+  "loading-state",
+  "animation",
+  "form",
+  "interactive"
+ ],
+ "similar_components": [
+  "reuno-ui/share-button",
+  "reuno-ui/apple-play-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

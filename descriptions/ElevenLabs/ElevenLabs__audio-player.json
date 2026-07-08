@@ -1,0 +1,98 @@
+{
+ "uid": "ElevenLabs/components/ElevenLabs/audio-player",
+ "name": "audio-player",
+ "slug": "audio-player",
+ "author": "ElevenLabs",
+ "source_path": "components/ElevenLabs/ElevenLabs__audio-player.tsx",
+ "url": "https://21st.dev/@ElevenLabs/components/audio-player",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "Provides a React context-based audio player system built on a single hidden `<audio>` element. The provider exposes play, pause, seek, setPlaybackRate, and item management through a `useAudioPlayer` hook, and ships ready-made UI subcomponents for play buttons, progress sliders, time/duration labels, and playback-speed pickers.",
+ "design_language": "Functional shadcn-style UI primitives composed with Radix Slider, Dropdown Menu, and Button. Visual styling uses muted foreground for secondary text, tabular-nums for stable time formatting, and subtle hover/focus affordances — calm and consistent with the rest of the shadcn ecosystem.",
+ "aesthetic": "Production-grade shadcn-style audio player scaffold for podcast / TTS preview UIs.",
+ "components_breakdown": [
+  "AudioPlayerProvider — context provider that owns the hidden <audio> element and exposes the player API",
+  "useAudioPlayer / useAudioPlayerTime — hooks for consuming player state and current time",
+  "AudioPlayerProgress — Radix Slider-based scrubber that pauses on pointer-down and resumes on pointer-up",
+  "AudioPlayerTime / AudioPlayerDuration — formatted mm:ss / h:mm:ss time spans",
+  "AudioPlayerButton — play/pause button with buffering spinner overlay; accepts an optional `item` to play a specific track",
+  "AudioPlayerSpeed — dropdown menu for selecting playback rate (0.25x–2x)",
+  "AudioPlayerSpeedButtonGroup — inline button group for switching between preset speeds",
+  "PlayButton / Spinner — internal helpers",
+  "exampleTracks — sample ElevenLabs-hosted mp3 tracks for demos"
+ ],
+ "key_features": [
+  "Single shared <audio> element with full lifecycle management (load, play, pause, seek)",
+  "Play-promise handling to avoid race conditions when toggling rapidly",
+  "Per-frame state sync via requestAnimationFrame (readyState, networkState, time, duration, error)",
+  "Buffering detection (readyState < HAVE_FUTURE_DATA && network loading)",
+  "Active item management with `isItemActive` and per-item play",
+  "Spacebar keyboard shortcut on the progress slider to toggle play/pause",
+  "Scrubbing preserves play state (pauses on pointer-down, resumes on pointer-up if was playing)",
+  "Configurable playback speed via dropdown or button group",
+  "Cross-origin audio with `crossOrigin=\"anonymous\"` for analyser-friendly playback"
+ ],
+ "interactions": [
+  "Click play button to start/pause; spinner shows while buffering",
+  "Drag progress slider to seek; play state preserved across scrub",
+  "Press Space on the slider to toggle play/pause",
+  "Open speed dropdown to choose from 0.25× to 2× playback rates"
+ ],
+ "when_to_use": [
+  "Audio preview lists (e.g. TTS voice previews, podcast episode lists)",
+  "Anywhere multiple audio tracks need to share a single playback queue",
+  "Audio settings panels with playback speed control",
+  "Apps already using shadcn/ui Button, Slider, DropdownMenu"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn/ui or Radix UI installed",
+  "Pages that only need a single, simple `<audio controls>` element",
+  "Use cases requiring waveform visualisation beyond a basic scrubber (pair with Waveform instead)"
+ ],
+ "accessibility_notes": "Play buttons expose `aria-label=\"Play\" / \"Pause\"`, the progress slider is keyboard-focusable with Space toggling play, and the speed dropdown uses Radix DropdownMenu semantics. The hidden audio element itself remains the canonical a11y surface for the audio content.",
+ "customization_guide": "Subcomponents accept standard shadcn Button / Slider props plus className overrides — color and sizing inherit from your theme tokens. To add a custom control, consume `useAudioPlayer()` and read `isPlaying`, `duration`, etc. The PLAYBACK_SPEEDS constant and exampleTracks array are easy starting points for customization.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-slider",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 655,
+ "tags": [
+  "audio-player",
+  "shadcn",
+  "radix",
+  "media",
+  "context",
+  "play-button",
+  "slider",
+  "scrubber",
+  "playback-speed",
+  "podcast",
+  "tts-preview"
+ ],
+ "similar_components": [
+  "ElevenLabs/voice-picker",
+  "ElevenLabs/waveform"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

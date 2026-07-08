@@ -1,0 +1,92 @@
+{
+ "uid": "easemize/components/easemize/isometric-wave-grid-background",
+ "name": "isometric-wave-grid-background",
+ "slug": "isometric-wave-grid-background",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__isometric-wave-grid-background.tsx",
+ "url": "https://21st.dev/@easemize/components/isometric-wave-grid-background",
+ "preview_url": "https://cdn.21st.dev/easemize/isometric-wave-grid-background/default/preview.1769607241147.png",
+ "video_url": "https://cdn.21st.dev/easemize/isometric-wave-grid-background/default/video.1769607241148.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 80,
+ "likes": 0,
+ "bookmarks": 295,
+ "created_at": "2026-01-28T13:34:07.835719",
+ "original_prompt": "\"Retro-futuristic isometric wave grid with real-time mouse distortion physics and ambient breathing animation. Features canvas-based rendering with gradient fade effects, smooth bezier interpolation, and vignette depth overlay. Mouse-reactive repulsion field creates dynamic 3D-depth illusion with non-linear force falloff. Customizable color (RGB), speed multiplier, and grid density. Zero-dependency, single-file portable. Built for shadcn/ui with TypeScript type safety. Ideal for hero sections, sci-fi dashboards, and cyberpunk interfaces.\"",
+ "what_it_does": "A canvas grid background that draws horizontal wavy lines (sin/cos breathing) whose vertices are pushed upward when the mouse cursor approaches within 300px, creating a topographic 'Z-push' distortion. Mouse position is smoothed via lerp(0.1) for fluid lag. The lines are stroked with a linear gradient that fades at top-left and bottom-right corners, and a radial vignette overlay deepens the edges.",
+ "design_language": "Retro-futuristic topographic grid on pure black — sky-500 (#0ea5e9) default line color, single-pixel stroke with a diagonal linear-gradient fade, and a radial vignette mask. The wave physics uses sin(x*0.2+t)*cos(y*0.2+t) for ambient breathing plus a non-linear (force²) falloff for mouse repulsion.",
+ "aesthetic": "Sci-fi topographic wave grid that bulges under the cursor.",
+ "components_breakdown": [
+  "IsoLevelWarp — exported canvas component with mouse tracking and wave physics",
+  "draw() — per-frame loop that recalculates grid vertices with wave + mouse distortion",
+  "smoothMix — linear interpolation helper for smoothed mouse follow",
+  "Radial vignette overlay — pure CSS radial-gradient on top of the canvas"
+ ],
+ "key_features": [
+  "Configurable grid density (default 40px cells)",
+  "Ambient wave breathing via sin/cos of x/y + time",
+  "Mouse Z-push within 300px radius with non-linear (force²) falloff",
+  "Smoothed mouse follow via lerp 0.1",
+  "Linear-gradient stroke fade at corners",
+  "Configurable color (RGB triple), speed, density"
+ ],
+ "interactions": [
+  "Move the mouse to push nearby grid vertices upward",
+  "Mouse leave parks the cursor off-screen so the grid settles"
+ ],
+ "when_to_use": [
+  "Sci-fi or cyberpunk hero backgrounds",
+  "Product pages wanting a topographic / wireframe aesthetic",
+  "Dark-mode portfolios with a tech vibe"
+ ],
+ "when_not_to_use": [
+  "Light-mode designs (assumes pure black bg)",
+  "Performance-tight pages (continuous canvas redraw)",
+  "Accessibility-critical surfaces where motion must be pausable"
+ ],
+ "accessibility_notes": "Purely decorative canvas — add aria-hidden='true' and respect prefers-reduced-motion. The vignette overlay is also decorative.",
+ "customization_guide": "Pass color (RGB triple string), speed (multiplier), density (px per cell). Tune the 300px interaction radius and 80px Z-push magnitude inside the draw loop. The vignette opacity (0.8) is set on the overlay div className.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 176,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "grid",
+  "wave",
+  "topographic",
+  "retro-futuristic",
+  "pointer-tracking",
+  "dark-mode",
+  "interactive",
+  "sci-fi"
+ ],
+ "similar_components": [
+  "easemize/interactive-thermodynamic-grid",
+  "easemize/flow-field-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props",
+   "tailwind-classes"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

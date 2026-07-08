@@ -1,0 +1,85 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/loading-animation",
+ "name": "loading-animation",
+ "slug": "loading-animation",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__loading-animation.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/loading-animation",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Kinetic typography loader that cycles through three words (LOADING, ASSEMBLING, FINALIZING), each character flying in from random 3D offsets via CSS keyframes (fly-in), holding 2.5s, then flying out to new random offsets before cycling. Per-character staggered animation delays (0.05s) create a wave effect.",
+ "design_language": "Bold kinetic-typography loader with extralarge extrabold white text (text-4xl to text-8xl responsive) on a loader-container backdrop. Per-character 3D transforms (translate3d + rotateX + rotateY) with random offsets of ±400px and ±180deg create a chaotic-but-controlled fly-in/fly-out motion. The actual fly-in/fly-out keyframes and easing live in external CSS.",
+ "aesthetic": "Kinetic 3D-fly loader cycling through LOADING / ASSEMBLING / FINALIZING.",
+ "components_breakdown": [
+  "KineticTypographyLoader — component that cycles through three words, spawns per-character spans with random --transform-from/--transform-to CSS vars, and drives fly-in/fly-out animation via animationName swaps"
+ ],
+ "key_features": [
+  "Three-word cycle (LOADING, ASSEMBLING, FINALIZING) with 3.5s per word",
+  "Per-character fly-in from random 3D offsets (±400px translate3d, ±180deg rotateX/rotateY)",
+  "Per-character staggered animation delays (index * 0.05s) for wave effect",
+  "Reverse-staggered fly-out (chars.length - index) * 0.05s for outward wave",
+  "Random --transform-from and --transform-to CSS vars per character per cycle",
+  "Timeout cleanup on unmount"
+ ],
+ "interactions": [
+  "Characters fly in from random 3D positions on word start",
+  "After 2.5s, characters fly out to new random 3D positions",
+  "After 3.5s total, the next word begins"
+ ],
+ "when_to_use": [
+  "App loading screens wanting a kinetic 3D typography effect",
+  "Onboarding or first-paint placeholders with a premium feel",
+  "Game or creative-tool loaders where motion is on-brand",
+  "Templates that already ship the matching fly-in/fly-out CSS keyframes"
+ ],
+ "when_not_to_use": [
+  "Pages without the required external CSS keyframes — characters won't animate",
+  "Accessibility-critical contexts — no role='status' or aria-live announcement",
+  "Performance-sensitive loading states needing a lightweight spinner"
+ ],
+ "accessibility_notes": "The loader has no role, aria-label or live-region announcement, so screen-reader users get no 'loading' state. Add role='status' and aria-live='polite' on the container, and ensure prefers-reduced-motion is honored in the CSS keyframes.",
+ "customization_guide": "The three words (LOADING, ASSEMBLING, FINALIZING), fly-in hold (2500ms), word cycle (3500ms) and per-character delay (0.05s) are inline constants. The random offset ranges (±400px, ±180deg) live in the animateWord function. The actual fly-in/fly-out keyframes must be defined in external CSS targeting .char with the --transform-from/--transform-to vars.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 75,
+ "tags": [
+  "loader",
+  "kinetic-typography",
+  "3d",
+  "css-animation",
+  "loading",
+  "dark-mode",
+  "marketing",
+  "playful",
+  "wave",
+  "fly-in"
+ ],
+ "similar_components": [
+  "dhileepkumargm/rocket-loader",
+  "dhileepkumargm/text-effect",
+  "dhileepkumargm/magnetic-dock"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

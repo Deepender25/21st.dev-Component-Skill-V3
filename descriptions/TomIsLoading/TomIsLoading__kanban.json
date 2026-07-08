@@ -1,0 +1,93 @@
+{
+ "uid": "TomIsLoading/components/TomIsLoading/kanban",
+ "name": "Kanban",
+ "slug": "kanban",
+ "author": "TomIsLoading",
+ "source_path": "components/TomIsLoading/TomIsLoading__kanban.tsx",
+ "url": "https://21st.dev/@TomIsLoading/components/kanban",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen dark kanban board with four columns (Backlog, TODO, In progress, Complete) plus a Burn Barrel trash zone. Cards can be dragged between columns and reordered within a column via HTML5 drag-and-drop with a violet drop-indicator line showing the insertion point. Each column has an inline 'Add card' composer (textarea + Add/Close buttons) and the Burn Barrel deletes dragged cards with a bouncing fire icon when active.",
+ "design_language": "Dark neutral-900 board with neutral-800 cards and a violet-400 accent for drop indicators and the add-card composer. Column headings use semantic color tints (neutral-500, yellow-200, blue-200, emerald-200). Uses Framer Motion `layout` for smooth card reflow.",
+ "aesthetic": "Tactical dev-team kanban with a destructive burn-barrel affordance.",
+ "components_breakdown": [
+  "Kanban (default export): full-screen dark shell rendering Board",
+  "Board: stateful container managing cards array and rendering four Columns + BurnBarrel",
+  "Column: droppable column with drag-start/end/over/leave handlers, drop indicators, AddCard composer",
+  "Card: draggable motion.div with layout animation for reflow",
+  "DropIndicator: violet hairline div with data-before/data-column attributes for hit detection",
+  "BurnBarrel: droppable trash zone that removes cards on drop, shows FaFire when active",
+  "AddCard: inline composer with textarea + Add/Close buttons",
+  "DEFAULT_CARDS: ten demo cards across the four columns"
+ ],
+ "key_features": [
+  "HTML5 drag-and-drop between columns and within a column",
+  "Per-column drop indicators with nearest-indicator hit detection (50px offset)",
+  "Add-card composer per column with random-id generation",
+  "Burn Barrel destructive drop zone with active-state fire icon",
+  "Framer Motion layout animations for smooth card reflow",
+  "Semantic per-column heading colors"
+ ],
+ "interactions": [
+  "Drag card: violet drop indicators appear at valid insertion points",
+  "Drop card: moves to new column/position, indicators clear",
+  "Drop card on Burn Barrel: card is deleted",
+  "Click 'Add card': reveals textarea composer",
+  "Submit composer: appends new card to that column"
+ ],
+ "when_to_use": [
+  "Internal dev-team task boards",
+  "Project management dashboards needing a kanban view",
+  "Demo of drag-and-drop UI patterns",
+  "Anywhere a Trello-style board with delete-via-drag fits"
+ ],
+ "when_not_to_use": [
+  "Production apps needing persistence (state is in-memory only)",
+  "Mobile-first contexts (HTML5 DnD has poor mobile support)",
+  "Accessibility-strict contexts (drag interactions lack keyboard fallback)"
+ ],
+ "accessibility_notes": "Cards are draggable divs with no keyboard equivalent for reordering or moving between columns. The Add-card composer is keyboard-accessible (form with submit). Column headings are real `<h3>` elements. No aria-live region announces card moves.",
+ "customization_guide": "Replace `DEFAULT_CARDS` with your own card data; wire `setCards` to a persistence layer (localStorage, API). Adjust column titles, colors, and the BurnBarrel visibility by editing the Board component. The drag logic is column-key based (`backlog`/`todo`/`doing`/`done`) — extend the `ColumnType` to add more.",
+ "dependencies": {
+  "runtime": [
+   "react-icons",
+   "framer-motion",
+   "@/lib/utils"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 380,
+ "tags": [
+  "kanban",
+  "drag-and-drop",
+  "board",
+  "saas",
+  "task-management",
+  "framer-motion",
+  "dark-mode",
+  "violet",
+  "ui",
+  "interactive",
+  "productivity"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

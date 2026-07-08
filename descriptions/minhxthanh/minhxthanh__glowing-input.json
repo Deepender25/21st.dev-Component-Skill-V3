@@ -1,0 +1,100 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/glowing-input",
+ "name": "glowing-input",
+ "slug": "glowing-input",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__glowing-input.tsx",
+ "url": "https://21st.dev/@thanh/components/glowing-input",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/glowing-input/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/glowing-input/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 678,
+ "likes": 0,
+ "bookmarks": 1018,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "an AI prompt input pill with amber light trails on both sides, a Sparkles icon, focus-driven glow intensification, and an ArrowRight button that runs while typing",
+ "what_it_does": "Renders a centered AI prompt input pill (760px wide) with a Sparkles icon on the left, a text input, and a circular amber-to-rose Generate button on the right. Two amber light trails flank the pill on left/right (-80px offset, blur-2xl), brightening from 0.45 to 0.85 opacity on focus. The pill's box-shadow grows from 90px to 140px on focus. While typing, the ArrowRight icon 'runs' right (x: 0 → 6 → 12) in an infinite 0.8s loop. Enter or button click submits.",
+ "design_language": "Premium AI-prompt pill with slate-950→slate-900 gradient bg, ring-1 ring-white/10, amber accent palette (#fb923c, amber-300/400, rose-400), and framer-motion spring animations (stiffness 80 for trails, 260 for button). The pill has a 100px amber box-shadow glow that intensifies to 140px on focus. The Generate button has a 4px ring-amber-400/20 halo and a white/30 inner rim.",
+ "aesthetic": "Premium AI prompt input pill with amber light trails, focus-driven glow, and running ArrowRight button.",
+ "components_breakdown": [
+  "GlowingInput (named export) — top-level component accepting placeholder and onSubmit props, holding value/isFocused/isTyping state",
+  "Two motion.div light trails (left/right) with amber linear-gradient and blur-2xl",
+  "Pill container (motion.div) with focus-driven box-shadow animation",
+  "Sparkles icon chip (motion.div) with focus-driven scale + drop-shadow",
+  "Real <input> with autoComplete='off', spellCheck={false}, and Enter-to-submit",
+  "Generate button (motion.button) with whileHover scale 1.06, whileTap scale 0.96, and running ArrowRight animation"
+ ],
+ "key_features": [
+  "Two amber light trails (left/right) at -80px offset with blur-2xl, opacity 0.45 → 0.85 on focus",
+  "Pill box-shadow: 90px → 140px glow on focus, spring (stiffness 80, damping 20)",
+  "Sparkles icon chip scales 1.05 on focus with amber drop-shadow",
+  "Real <input> with sr-only <label htmlFor='ai-prompt'>Prompt</label> for a11y",
+  "Generate button: amber-400 → rose-400 gradient, ring-4 ring-amber-400/20, disabled when empty",
+  "ArrowRight runs while typing: x: [0, 6, 12] over 0.8s infinite easeIn",
+  "Button hover: scale 1.06, tap: scale 0.96, both spring (stiffness 260, damping 16)",
+  "Two end hot-spots: 12×12 amber blur-xl circles that brighten on focus",
+  "Inner edge ring-1 ring-white/5 and top highlight (amber-300/60 h-px gradient)",
+  "700ms typing-timeout resets isTyping state",
+  "Submit via Enter key or button click; falls back to console.log if onSubmit not provided"
+ ],
+ "interactions": [
+  "Focus the input — trails brighten, pill glows, Sparkles chip scales",
+  "Type — ArrowRight runs right (0 → 6 → 12) in 0.8s loop, isTyping stays true for 700ms after last key",
+  "Hover the pill — scales to 1.01",
+  "Hover the Generate button (when enabled) — scales to 1.06",
+  "Tap the Generate button — scales to 0.96",
+  "Press Enter or click Generate — submits the trimmed value (or console.logs if no onSubmit)"
+ ],
+ "when_to_use": [
+  "AI prompt input bars on AI product landing pages",
+  "Hero search or generate experiences that want a premium amber glow",
+  "Anywhere a distinctive AI prompt pill with light trails fits the brand",
+  "Apps that want a memorable prompt-submit micro-interaction"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion and lucide-react installed",
+  "Mobile-only contexts where the 760px width + side trails would overflow (max-w-[92vw] helps but trails still extend)",
+  "Pages where the amber/rose palette clashes with brand",
+  "Production without wiring onSubmit to a real API"
+ ],
+ "accessibility_notes": "The input has a sr-only <label htmlFor='ai-prompt'>Prompt</label> (good). The Generate button has aria-label='Generate'. Decorative elements use aria-hidden. The button is disabled when canSubmit is false. Focus state is visible via box-shadow. The Enter-to-submit is a nice keyboard affordance. Overall solid a11y.",
+ "customization_guide": "Pass `placeholder` (default 'Make a country song about ....') and `onSubmit` callback props. Adjust the amber palette (#fb923c, amber-300/400, rose-400) for different glow colors. The pill width (760px), trail offset (-80px), and box-shadow values (90px → 140px) can be tuned. The ArrowRight run animation keyframes [0, 6, 12] and 0.8s duration are in the motion.span animate prop. The typing-timeout (700ms) resets isTyping.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 165,
+ "tags": [
+  "input",
+  "ai",
+  "prompt",
+  "glow",
+  "amber",
+  "framer-motion",
+  "marketing",
+  "tailwind",
+  "interactive",
+  "premium"
+ ],
+ "similar_components": [
+  "minhxthanh/animated-glowing-search-bar",
+  "minhxthanh/animated-input",
+  "minhxthanh/simple-ui"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

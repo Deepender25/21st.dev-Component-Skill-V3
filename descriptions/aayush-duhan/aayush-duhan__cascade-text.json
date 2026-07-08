@@ -1,0 +1,83 @@
+{
+ "uid": "aayush-duhan/components/aayush-duhan/cascade-text",
+ "name": "Cascade Text",
+ "slug": "cascade-text",
+ "author": "aayush-duhan",
+ "source_path": "components/aayush-duhan/aayush-duhan__cascade-text.tsx",
+ "url": "https://21st.dev/@aayush-duhan/components/cascade-text",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a polymorphic text element (default `<a>`) where each character is wrapped in an inline-block span with a text-shadow clone positioned one em above or below. On hover each character translates by ±1em with a per-character stagger delay, creating a vertical-flip cascade. Supports `direction` (up/down), configurable stagger, duration, easing, color, hoverColor, and grapheme-aware splitting via `Intl.Segmenter`.",
+ "design_language": "Bold display typography — uppercase, font-extrabold, tracking-tight, with a `text-shadow` clone offset by one em to create the flip illusion. Inline-block per-character spans with `will-change-transform`. Color transition on hover (default to a yellowish #b2c73a).",
+ "aesthetic": "Per-character vertical-flip cascade on hover with grapheme-aware splitting.",
+ "components_breakdown": [
+  "TextReveal (React.memo, default + named export): polymorphic text element that splits text into graphemes and animates each with a staggered translateY flip"
+ ],
+ "key_features": [
+  "Polymorphic `as` prop (default `<a>`) — render as any element type",
+  "Grapheme-aware splitting via Intl.Segmenter with array-spread fallback",
+  "Per-character stagger delay (default 25ms)",
+  "Configurable direction ('up' or 'down') — flips the translateY sign",
+  "Color and hoverColor props with 0.35s color transition",
+  "Configurable fontSize (default 3rem), duration (default 250ms), easing (default ease-in-out)",
+  "aria-label set to the full text; character spans are aria-hidden",
+  "Anchor mode adds rel='noopener noreferrer' when target='_blank'"
+ ],
+ "interactions": [
+  "Hover: each character flips up (or down) with a staggered delay",
+  "Hover leave: characters return to baseline with the same stagger"
+ ],
+ "when_to_use": [
+  "Hero headlines needing a memorable per-character hover",
+  "Portfolio navigation links",
+  "Editorial display text where the flip-flop motion fits the brand",
+  "Anywhere a per-letter reveal elevates the typography"
+ ],
+ "when_not_to_use": [
+  "Body copy where the flip harms readability",
+  "Accessibility-strict contexts (no reduced-motion fallback)",
+  "Long strings — the per-character stagger becomes tedious"
+ ],
+ "accessibility_notes": "Sets `aria-label` to the full text and `aria-hidden` on the character spans so screen readers pronounce the text naturally. No reduced-motion fallback for the transform animation. The polymorphic `as` defaults to `<a>` with `href='#'` — consumers should pass a real href or change `as`.",
+ "customization_guide": "Pass `text`, `as`, `href`, `target`, `fontSize`, `staggerDelay`, `duration`, `easing`, `color`, `hoverColor`, `direction`, `className`, `style`, and `onClick`. The 1em translate distance is hardcoded in the transform — fork to change. The text-shadow clone trick is what creates the 'duplicate flipping in' effect.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 101,
+ "tags": [
+  "text-animation",
+  "typography",
+  "hover-animation",
+  "cascade",
+  "per-character",
+  "polymorphic",
+  "ui",
+  "interactive",
+  "staggered",
+  "grapheme"
+ ],
+ "similar_components": [
+  "TomIsLoading/reveal-links",
+  "Shatlyk1011/typing-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,111 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/anomalous-matter-hero",
+ "name": "anomalous-matter-hero",
+ "slug": "anomalous-matter-hero",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__anomalous-matter-hero.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/anomalous-matter-hero",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/anomalous-matter-hero/default/preview.1759377025250.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/anomalous-matter-hero/default/video.1759377025250.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Full-screen hero section with a Three.js WebGL canvas that renders a high-resolution wireframe icosahedron deformed by simplex noise over time, lit by a point light that follows the cursor. Overlay copy (title, subtitle, description) is layered above the canvas with a fade-from-bottom gradient for legibility.",
+ "design_language": "Scientific-cyberpunk aesthetic with monospace uppercase tracking, sky-300 accent color, and HSL CSS-variable theming. The generative mesh uses a Fresnel-driven shader for an inner glow, while the overlay typography mixes a small mono kicker with a bold display headline. Background-to-foreground depth is achieved through layered gradients.",
+ "aesthetic": "Sci-fi observation-log hero with a morphing wireframe artifact.",
+ "components_breakdown": [
+  "GenerativeArtScene — Three.js canvas with a noise-displaced icosahedron, mouse-tracked point light, and a Fresnel/wireframe shader",
+  "AnomalousMatterHero — section wrapper that composes the scene with title/subtitle/description overlay copy and a gradient scrim"
+ ],
+ "key_features": [
+  "GLSL vertex shader with simplex-noise displacement animated by a time uniform",
+  "Fragment shader combining diffuse lighting and Fresnel rim glow",
+  "Mouse position unprojected to drive a moving point light in 3D space",
+  "Suspense fallback and proper resize/cleanup handlers",
+  "Theming via hsl(var(--background)) / hsl(var(--sky-300)) CSS variables"
+ ],
+ "interactions": [
+  "Mousemove moves the point light across the icosahedron, shifting highlights",
+  "Window resize updates camera aspect and renderer size"
+ ],
+ "when_to_use": [
+  "Creative agency or R&D landing pages that want a generative 3D centerpiece",
+  "Product launches themed around AI/data/anomaly detection",
+  "Portfolio hero sections showcasing shader or WebGL expertise",
+  "Storytelling sites that need a moody, animated backdrop"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive mobile contexts where heavy WebGL is risky",
+  "Pages that must work without JavaScript or WebGL enabled",
+  "Brands needing photographic imagery instead of abstract 3D"
+ ],
+ "accessibility_notes": "The hero uses role='banner' and semantic headings, but the canvas provides no text alternative and the decorative animation cannot be paused by users. Color contrast depends on the gradient scrim being dark enough behind overlay copy.",
+ "customization_guide": "Title, subtitle and description are props with sensible defaults. The shader color, geometry detail (subdivision 64), and rotation speeds live inside GenerativeArtScene and can be edited by tweaking uniforms or the animate() loop. Theming flows from CSS variables (--background, --foreground, --sky-300).",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 191,
+ "tags": [
+  "hero",
+  "three-js",
+  "webgl",
+  "shader",
+  "noise",
+  "fresnel",
+  "cyberpunk",
+  "background-effect",
+  "marketing",
+  "interactive"
+ ],
+ "similar_components": [
+  "dhileepkumargm/mountain-scene",
+  "dhileepkumargm/celestial-sphere",
+  "dhileepkumargm/living-nebula"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "--background",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--foreground",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "vec3(0.0,0.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "css-variables",
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses CSS variables (--background, --foreground). Override these in your globals.css to recolor. Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 3
+ }
+}

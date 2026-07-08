@@ -1,0 +1,88 @@
+{
+ "uid": "kokonutd/components/kokonutd/modal-pricing",
+ "name": "ModalPricing",
+ "slug": "modal-pricing",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__modal-pricing.tsx",
+ "url": "https://21st.dev/@kokonutd/components/modal-pricing",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/modal-pricing/default/preview.1738070756820.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 127,
+ "likes": 12,
+ "bookmarks": 453,
+ "created_at": "2025-01-28T13:13:03.192098",
+ "original_prompt": "A modal to choose between two pricing. ",
+ "what_it_does": "Renders an 'Upgrade Plan' button (Sparkles icon) that opens a shadcn Dialog modal with a Zap-titled 'Choose Your Plan' header, a RadioGroup of plan cards (Basic $9, Pro $19 by default), each showing name, description, price, and a Check-list of features. Selecting a plan highlights its border + adds a small Check badge in the top-right. The selected plan defaults to 'pro'. Footer has Confirm Selection (primary) and Cancel (ghost) buttons that close the modal.",
+ "design_language": "Crisp shadcn pricing modal — Dialog sm:max-w-[425px], zinc-900/white primary buttons, hairline zinc-200/zinc-800 borders, selected plan card gets zinc-900/zinc-50 border highlight + a small Check badge in the top-right corner. Tight consistent spacing.",
+ "aesthetic": "Shadcn pricing modal with radio-select plan cards and a confirm/cancel footer.",
+ "components_breakdown": [
+  "ModalPricing (named export) — manages isOpen + selectedPlan state, renders the trigger Button + shadcn Dialog with header + RadioGroup of plan cards + footer",
+  "PlanOption (exported interface) — id/name/price/description/features[]",
+  "plansSample (internal) — Basic $9 and Pro $19 default plans"
+ ],
+ "key_features": [
+  "shadcn Dialog modal triggered by an 'Upgrade Plan' button (Sparkles icon)",
+  "RadioGroup of plan cards with sr-only RadioGroupItem (the visible card is the label)",
+  "Selected plan: border-zinc-900/zinc-50 highlight + small Check badge top-right",
+  "Per-plan Check list of features (zinc-900/white Check icons)",
+  "Footer: Confirm Selection (primary, closes modal) + Cancel (ghost, closes modal)",
+  "Defaults: Basic $9, Pro $19 (selected by default)",
+  "Full light + dark mode"
+ ],
+ "interactions": [
+  "Click 'Upgrade Plan' — opens the Dialog",
+  "Click a plan card — selects it (RadioGroup onValueChange)",
+  "Click Confirm Selection — closes the modal (selectedPlan state is preserved)",
+  "Click Cancel — closes the modal",
+  "Press ESC or click outside — closes via shadcn Dialog default"
+ ],
+ "when_to_use": [
+  "Upgrade-plan CTAs that open a focused pricing modal",
+  "In-app upsell surfaces",
+  "Plan-switcher modals with 2 options"
+ ],
+ "when_not_to_use": [
+  "Pages wanting inline pricing (use PricingCards/PricingSection instead)",
+  "Apps without shadcn Dialog + RadioGroup + Button + cn utility"
+ ],
+ "accessibility_notes": "shadcn Dialog is built on Radix — proper focus trap, ESC to close, aria-labelledby, return focus on close are inherited. RadioGroup is also Radix — arrow-key navigation works. The visible plan card is a <label> wrapping the sr-only RadioGroupItem — clicking the card toggles the radio (good). Plan name uses h3. No aria-live on selection change but the radio's checked state is announced.",
+ "customization_guide": "Pass a plans: PlanOption[] prop (id/name/price/description/features[]) to swap the plan list. The default selectedPlan is 'pro' — change the useState initial value. Dialog max width (sm:max-w-[425px]) is a Tailwind utility. Selected plan border color (zinc-900/zinc-50) and Check badge are inline — swap to recolor. The Confirm/Cancel buttons both just close the modal — wire to your actual upgrade API.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 159,
+ "tags": [
+  "pricing",
+  "modal",
+  "dialog",
+  "shadcn",
+  "radio-group",
+  "upgrade",
+  "tailwind",
+  "dark-mode",
+  "saas",
+  "plan-picker"
+ ],
+ "similar_components": [
+  "kokonutd/pricing-section",
+  "kokonutd/pricing-cards",
+  "kokonutd/pricing-table"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

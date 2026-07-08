@@ -1,0 +1,88 @@
+{
+ "uid": "moumensoliman/components/moumensoliman/volume-component-shadcnui",
+ "name": "volume-component-shadcnui",
+ "slug": "volume-component-shadcnui",
+ "author": "moumensoliman",
+ "source_path": "components/moumensoliman/moumensoliman__volume-component-shadcnui.tsx",
+ "url": "https://21st.dev/@moumensoliman/components/volume-component-shadcnui",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders a horizontal volume slider with a label, current value badge, draggable knob, and min/max labels. The knob can be dragged along the track or the track can be clicked to spring-animate the knob to that position. A tooltip showing the current value floats above the knob while dragging. The fill width is bound to the knob's x motion value.",
+ "design_language": "Compact form-control slider — secondary rounded track with primary fill, a circular knob with border-primary and shadow, and a monospace value badge in a muted pill. Tooltip uses popover bg/border tokens. Spring animation on track click for smooth snapping.",
+ "aesthetic": "Media-player or settings-panel volume slider.",
+ "components_breakdown": [
+  "VolumeComponent — root slider owning value, isDragging state, and motion values",
+  "valueToPosition / positionToValue — bi-directional value↔pixel conversion with step rounding",
+  "Track — clickable div with bg-secondary track and motion.div primary fill",
+  "Drag handle — motion.div with drag='x' constrained to the track",
+  "Tooltip — popover positioned -30px above the knob shown while dragging",
+  "Label + value badge — header row showing label and current value"
+ ],
+ "key_features": [
+  "Framer Motion drag='x' with dragConstraints bound to track ref",
+  "useMotionValue + useTransform for fill width binding",
+  "Spring animation on track click (stiffness 300, damping 30)",
+  "Step-rounded value computation",
+  "Drag tooltip showing live value",
+  "Configurable min/max/step/defaultValue/onChange/label props",
+  "Knob scale 1.1 on hover and 0.95 on tap"
+ ],
+ "interactions": [
+  "Drag knob: updates value live and shows tooltip",
+  "Click track: spring-animates knob to clicked position",
+  "Hover knob: scales 1.1",
+  "Tap knob: scales 0.95"
+ ],
+ "when_to_use": [
+  "Media player volume controls",
+  "Settings panels for any 0-100 numeric preference",
+  "Audio or video editing tools",
+  "Form controls needing a custom-styled range input"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical forms (use native <input type=range> with proper ARIA)",
+  "Vertical sliders (this is horizontal-only)"
+ ],
+ "accessibility_notes": "The slider lacks role='slider', aria-valuenow, aria-valuemin, aria-valuemax, and keyboard arrow support. It is not operable via keyboard and screen readers won't announce it as a slider. This is a visual prototype; pairing with a hidden native range input would fix a11y.",
+ "customization_guide": "Pass min, max, step, defaultValue, onChange, label, and className props. The track height, knob size, and tooltip styling can be tuned via the Tailwind classes. The spring constants on track click are adjustable in the animate call.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 157,
+ "tags": [
+  "slider",
+  "volume",
+  "drag-and-drop",
+  "framer-motion",
+  "form-control",
+  "media-player",
+  "spring-animation",
+  "tooltip",
+  "input"
+ ],
+ "similar_components": [
+  "muhammad-binsalman/vertical-volume-slider-with-mute-toggle"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

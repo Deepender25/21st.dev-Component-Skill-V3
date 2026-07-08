@@ -1,0 +1,88 @@
+{
+ "uid": "moumensoliman/components/moumensoliman/expanding-search-dock-shadcnui",
+ "name": "expanding-search-dock-shadcnui",
+ "slug": "expanding-search-dock-shadcnui",
+ "author": "moumensoliman",
+ "source_path": "components/moumensoliman/moumensoliman__expanding-search-dock-shadcnui.tsx",
+ "url": "https://21st.dev/@moumensoliman/components/expanding-search-dock-shadcnui",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders a search affordance that starts as a 48px round icon button and, on click, springs open into a 320px rounded pill input with a Search icon, autofocus, and an X close button. Submitting the form fires an onSearch callback with the query; collapsing via X clears the query and shrinks back to the icon button. The width transition uses a spring with stiffness 300.",
+ "design_language": "Compact dock-style search using backdrop-blur and card/80 transparency. The two states crossfade via AnimatePresence mode=wait so there's never a layout jump. The pill has hairline border-border, muted search icon, and an inline X cancel button that scales in.",
+ "aesthetic": "Header or floating toolbar search affordance for compact UIs.",
+ "components_breakdown": [
+  "ExpandingSearchDock — root component owning isExpanded and query state",
+  "Icon button state — 48px round search icon button shown when collapsed",
+  "Form state — spring-animated 320px pill with search icon, input, and X close",
+  "handleSubmit — fires onSearch callback and prevents default form submit",
+  "handleCollapse — closes the dock and clears the query"
+ ],
+ "key_features": [
+  "Two-state morph between icon button and pill input via AnimatePresence",
+  "Spring width transition (stiffness 300, damping 30)",
+  "Backdrop-blur-md glass pill with card/80 background",
+  "Autofocus on the input when expanded",
+  "Cancel X button with hover/tap scale feedback",
+  "Optional onSearch callback and customizable placeholder"
+ ],
+ "interactions": [
+  "Click icon: expands to pill input with autofocus",
+  "Type query: updates state",
+  "Submit form: fires onSearch(query)",
+  "Click X: collapses back to icon and clears query"
+ ],
+ "when_to_use": [
+  "Toolbar or header search affordances where space is tight",
+  "Documentation sites with a command-palette-style entry",
+  "Mobile-first navbars needing an on-demand search",
+  "Filters that should hide until activated"
+ ],
+ "when_not_to_use": [
+  "Always-visible search bars where the icon affordance would hide the function",
+  "Search experiences needing suggestions/autocomplete (no support here)"
+ ],
+ "accessibility_notes": "The input is a real text input with autofocus and a placeholder; the icon button lacks an aria-label like 'Open search'. The X close button also lacks an aria-label. Adding those would make it screen-reader friendly.",
+ "customization_guide": "Pass an onSearch callback and an optional placeholder; the expanded width (320px) and collapsed size (48px) are hardcoded and can be edited. The transition spring constants are tunable via the transition prop.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 94,
+ "tags": [
+  "search",
+  "input",
+  "expanding",
+  "dock",
+  "framer-motion",
+  "spring-animation",
+  "microinteraction",
+  "glassmorphism",
+  "toolbar"
+ ],
+ "similar_components": [
+  "moumensoliman/floating-chat-widget-shadcnui",
+  "moumensoliman/delete-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

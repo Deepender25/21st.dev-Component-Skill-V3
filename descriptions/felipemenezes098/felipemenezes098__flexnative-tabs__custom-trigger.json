@@ -1,0 +1,216 @@
+{
+ "uid": "felipemenezes098/felipemenezes098/flexnative-tabs/custom-trigger",
+ "name": "flexnative-tabs",
+ "slug": "flexnative-tabs",
+ "author": "felipemenezes098",
+ "source_path": "components/felipemenezes098/felipemenezes098__flexnative-tabs.tsx",
+ "url": "https://21st.dev/@felipemenezes098/components/flexnative-tabs/custom-trigger",
+ "preview_url": "https://cdn.21st.dev/larsen66/flexnative-tabs/default/preview.1780067590521.png",
+ "video_url": "https://cdn.21st.dev/larsen66/flexnative-tabs/default/video.1780067590521.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 10,
+ "likes": 0,
+ "bookmarks": 24,
+ "created_at": "2026-05-29T14:34:29.745367",
+ "original_prompt": "Composable tabs primitive from the Flexnative UI registry with 10 pattern variants: basic, underline (line), vertical, disabled, leading icons, count badges, in-card, preview/code switch, pricing toggle, and custom pill triggers. Built on Radix Tabs.",
+ "what_it_does": "A composable Tabs primitive built on React context that manages its own controlled/uncontrolled state and orientation. TabsList renders a role=\"tablist\" container with two visual variants (default pill background or transparent line), TabsTrigger acts as a role=\"tab\" button with aria-selected, roving tabindex, arrow-key navigation, and an animated underline indicator. TabsContent only mounts when its value matches the active tab, exposing role=\"tabpanel\". This catalog entry is published as the 'custom-trigger' variant; the shipped .tsx file contains the same shared primitive code as the base component.",
+ "design_language": "Shadcn-style flat material with hairline borders, neutral muted backgrounds, and a subtle shadow on the active default-variant trigger. The line variant swaps the filled pill for a transparent background plus a 2px foreground-colored underline that fades in on selection. Dark-mode tokens (bg-input/30, border-input) keep contrast consistent.",
+ "aesthetic": "Minimal SaaS design system primitive, calm and utilitarian, suited to dashboards and documentation.",
+ "components_breakdown": [
+  "Tabs: root context provider with value/defaultValue/onValueChange and horizontal/vertical orientation",
+  "TabsList: role=tablist container with default (bg-muted pill) and line (transparent) variants, handles roving arrow-key navigation",
+  "TabsTrigger: role=tab button with aria-selected, tabIndex roving, disabled support, animated underline indicator via ::after",
+  "TabsContent: role=tabpanel that renders only when its value matches the active tab",
+  "tabsListVariants: cva variant helper exposing the default/line variants"
+ ],
+ "key_features": [
+  "Controlled and uncontrolled modes via value/defaultValue/onValueChange",
+  "Horizontal and vertical orientation with arrow-key-aware navigation (ArrowRight/Left vs ArrowUp/Down)",
+  "Roving tabindex with focus+click on arrow navigation between enabled triggers",
+  "Two visual variants: default (filled pill) and line (transparent with animated underline)",
+  "Disabled trigger support that excludes the trigger from keyboard nav",
+  "Built with class-variance-authority for variant composition",
+  "Full ARIA tab semantics (role=tablist/tab/tabpanel, aria-selected, aria-orientation)",
+  "Tailwind v4 group/data-attribute styling using group-data-[variant]/tabs-list selectors"
+ ],
+ "interactions": [
+  "Click a trigger to activate the corresponding tab panel",
+  "ArrowRight/ArrowLeft (horizontal) or ArrowDown/ArrowUp (vertical) move focus and activation between enabled triggers, wrapping at the ends",
+  "Hover lightens the trigger text color via text-foreground/60 to hover:text-foreground",
+  "Focus-visible shows a 3px ring and 1px outline for keyboard users",
+  "Disabled triggers are pointer-events-none and excluded from keyboard navigation"
+ ],
+ "when_to_use": [
+  "Switching between related views inside a single page (preview/code, account sections, settings panes)",
+  "Documentation sites that need an underline-style tab strip",
+  "Vertical sidebar navigation that benefits from arrow-key support",
+  "Pricing or billing toggles where a small pill segmented control fits"
+ ],
+ "when_not_to_use": [
+  "Top-level page navigation that should live in a navbar rather than inline tabs",
+  "Mobile-only layouts where a segmented control with larger touch targets is more appropriate",
+  "Wizards/steppers that need enforced ordering — tabs allow free navigation"
+ ],
+ "accessibility_notes": "Implements the WAI-ARIA tabs pattern with role=tablist/tab/tabpanel, aria-selected, aria-orientation, and roving tabindex. Arrow-key navigation is implemented manually in TabsList handleKeyDown and skips disabled triggers. Focus-visible rings are present; no manual aria-controls linkage from trigger to panel is wired in the primitive.",
+ "customization_guide": "Pass a className to any subcomponent to override spacing, sizing, or colors. Switch the visual style with <TabsList variant=\"line\"> and the orientation with <Tabs orientation=\"vertical\">. The active indicator, dark-mode tokens, and cva variants live in tabsListVariants — restructure those if you need a fundamentally different look (e.g. segmented control without an underline).",
+ "dependencies": {
+  "runtime": [
+   "class-variance-authority",
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 180,
+ "tags": [
+  "tabs",
+  "navigation",
+  "primitive",
+  "radix-style",
+  "shadcn",
+  "accessibility",
+  "aria-tabs",
+  "keyboard-navigation",
+  "roving-tabindex",
+  "tailwind",
+  "design-system",
+  "cva"
+ ],
+ "similar_components": [
+  "felipemenezes098/flexnative-tabs-more",
+  "felipemenezes098/flexnative-select"
+ ],
+ "variants": [
+  {
+   "uid": "felipemenezes098/felipemenezes098__flexnative-tabs-more",
+   "author": "felipemenezes098",
+   "name": "flexnative-tabs-more",
+   "slug": "flexnative-tabs-more",
+   "url": "https://21st.dev/@felipemenezes098/components/flexnative-tabs-more",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 21
+  },
+  {
+   "uid": "felipemenezes098/felipemenezes098__flexnative-tabs-more__icon-only",
+   "author": "felipemenezes098",
+   "name": "flexnative-tabs-more",
+   "slug": "flexnative-tabs-more",
+   "url": "https://21st.dev/@felipemenezes098/components/flexnative-tabs-more/icon-only",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 14
+  },
+  {
+   "uid": "felipemenezes098/felipemenezes098__flexnative-tabs__vertical-line",
+   "author": "felipemenezes098",
+   "name": "flexnative-tabs",
+   "slug": "flexnative-tabs",
+   "url": "https://21st.dev/@felipemenezes098/components/flexnative-tabs/vertical-line",
+   "downloads": 10,
+   "likes": 0,
+   "bookmarks": 8
+  },
+  {
+   "uid": "felipemenezes098/felipemenezes098__flexnative-tabs",
+   "author": "felipemenezes098",
+   "name": "flexnative-tabs",
+   "slug": "flexnative-tabs",
+   "url": "https://21st.dev/@felipemenezes098/components/flexnative-tabs",
+   "downloads": 10,
+   "likes": 0,
+   "bookmarks": 5
+  },
+  {
+   "uid": "felipemenezes098/felipemenezes098__flexnative-tabs__in-card",
+   "author": "felipemenezes098",
+   "name": "flexnative-tabs",
+   "slug": "flexnative-tabs",
+   "url": "https://21st.dev/@felipemenezes098/components/flexnative-tabs/in-card",
+   "downloads": 10,
+   "likes": 0,
+   "bookmarks": 3
+  },
+  {
+   "uid": "felipemenezes098/felipemenezes098__flexnative-tabs__line-variant",
+   "author": "felipemenezes098",
+   "name": "flexnative-tabs",
+   "slug": "flexnative-tabs",
+   "url": "https://21st.dev/@felipemenezes098/components/flexnative-tabs/line-variant",
+   "downloads": 10,
+   "likes": 0,
+   "bookmarks": 3
+  },
+  {
+   "uid": "felipemenezes098/felipemenezes098__flexnative-tabs-more__icon-with-title",
+   "author": "felipemenezes098",
+   "name": "flexnative-tabs-more",
+   "slug": "flexnative-tabs-more",
+   "url": "https://21st.dev/@felipemenezes098/components/flexnative-tabs-more/icon-with-title",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 4
+  },
+  {
+   "uid": "felipemenezes098/felipemenezes098__flexnative-tabs__with-icons",
+   "author": "felipemenezes098",
+   "name": "flexnative-tabs",
+   "slug": "flexnative-tabs",
+   "url": "https://21st.dev/@felipemenezes098/components/flexnative-tabs/with-icons",
+   "downloads": 10,
+   "likes": 0,
+   "bookmarks": 2
+  },
+  {
+   "uid": "felipemenezes098/felipemenezes098__flexnative-tabs__disabled-tab",
+   "author": "felipemenezes098",
+   "name": "flexnative-tabs",
+   "slug": "flexnative-tabs",
+   "url": "https://21st.dev/@felipemenezes098/components/flexnative-tabs/disabled-tab",
+   "downloads": 10,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "felipemenezes098/felipemenezes098__flexnative-tabs__pricing-toggle",
+   "author": "felipemenezes098",
+   "name": "flexnative-tabs",
+   "slug": "flexnative-tabs",
+   "url": "https://21st.dev/@felipemenezes098/components/flexnative-tabs/pricing-toggle",
+   "downloads": 10,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "felipemenezes098/felipemenezes098__flexnative-tabs__count-badges",
+   "author": "felipemenezes098",
+   "name": "flexnative-tabs",
+   "slug": "flexnative-tabs",
+   "url": "https://21st.dev/@felipemenezes098/components/flexnative-tabs/count-badges",
+   "downloads": 10,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "felipemenezes098/felipemenezes098__flexnative-tabs__preview-and-code",
+   "author": "felipemenezes098",
+   "name": "flexnative-tabs",
+   "slug": "flexnative-tabs",
+   "url": "https://21st.dev/@felipemenezes098/components/flexnative-tabs/preview-and-code",
+   "downloads": 10,
+   "likes": 0,
+   "bookmarks": 0
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 13
+}

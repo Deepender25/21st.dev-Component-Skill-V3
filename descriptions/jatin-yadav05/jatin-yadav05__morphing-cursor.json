@@ -1,0 +1,84 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/morphing-cursor",
+ "name": "morphing-cursor",
+ "slug": "morphing-cursor",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__morphing-cursor.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/morphing-cursor",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a bold heading ('CREATIVE' by default) that on hover grows a circular foreground-colored mask up to 150px, revealing a 'hoverText' ('EXPLORE' by default) in background color. The circle and inner text are magnetic: a RAF lerp loop translates the circle toward the cursor while translating the inner text in the opposite direction, keeping the revealed text visually stationary while the mask moves.",
+ "design_language": "Bold typographic magnetic-mask effect — large bold tracking-tight text with a circular inverted-color mask that follows the cursor. Uses cursor:none on the container and replaces it with the moving mask, a common award-winning-portfolio interaction pattern.",
+ "aesthetic": "Award-portfolio magnetic text reveal with inverted mask.",
+ "components_breakdown": [
+  "MagneticText (named export): main component accepting text, hoverText, className props",
+  "Base text layer: visible 'CREATIVE' (or custom text) in foreground color",
+  "Mask circle: foreground-colored div that grows to 150px on hover",
+  "Inner hover text: 'EXPLORE' (or hoverText) in background color, counter-translated to stay still"
+ ],
+ "key_features": [
+  "RAF-based lerp (0.15 factor) for smooth magnetic circle tracking",
+  "Counter-translation on inner text to keep it visually stationary",
+  "Cursor:none on container so only the mask is visible",
+  "150px circular mask with cubic-bezier width/height transition",
+  "Window resize listener updates container size for accurate inner text sizing",
+  "Mouseenter snaps currentPos to mousePos to avoid initial lag"
+ ],
+ "interactions": [
+  "Hover container: circle grows from 0 to 150px and follows cursor",
+  "Mouse move: circle lerps toward cursor; inner text counter-translates",
+  "Mouse leave: circle shrinks back to 0"
+ ],
+ "when_to_use": [
+  "Hero headings on creative agency or portfolio sites",
+  "Award-style site sections wanting a magnetic reveal interaction",
+  "Marketing CTAs that reveal alternate text on hover"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts (cursor:none + magnetic effect doesn't work on touch)",
+  "Accessibility-critical text (cursor replacement disorients keyboard/SR users)",
+  "Apps where the hidden system cursor would confuse users"
+ ],
+ "accessibility_notes": "The component hides the system cursor (cursor:none) which is disorienting. The hoverText reveal is mouse-only. No keyboard interaction or focus states are defined. The base text remains accessible to screen readers.",
+ "customization_guide": "Pass text and hoverText props to customize the two strings. The mask size (150px), lerp factor (0.15), and transition timing (0.5s cubic-bezier) are hardcoded but easy to tune. Colors use Tailwind foreground/background tokens — rebrand via CSS variables.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 125,
+ "tags": [
+  "text-effect",
+  "magnetic",
+  "cursor",
+  "mask-reveal",
+  "hover-animation",
+  "portfolio",
+  "typography",
+  "interactive",
+  "bold",
+  "award-style"
+ ],
+ "similar_components": [
+  "jatin-yadav05/clean-testimonial",
+  "jatin-yadav05/magic-text-reveal"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

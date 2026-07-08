@@ -1,0 +1,84 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/stats-widget",
+ "name": "stats-widget",
+ "slug": "stats-widget",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__stats-widget.tsx",
+ "url": "https://21st.dev/@ravikatiyar/stats-widget",
+ "preview_url": "https://cdn.21st.dev/ravikatiyar162/stats-widget/default/preview.1752827956218.png",
+ "video_url": "https://cdn.21st.dev/ravikatiyar162/stats-widget/default/video.1752827956218.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 67,
+ "likes": 0,
+ "bookmarks": 99,
+ "created_at": "2025-07-18T08:39:24.159896",
+ "original_prompt": null,
+ "what_it_does": "Renders a compact 'This Week' stats card with a dollar amount on the left and a mini SVG sparkline on the right, surrounded by an animated diagonal-line background. Every 3 seconds the amount, percent change, and chart data randomize, and the line redraws itself with a stroke-dashoffset animation. The percent change color (green/orange) and sparkline gradient switch based on whether the change is positive or negative.",
+ "design_language": "shadcn/ui theme-compatible card design using CSS custom properties (HSL color variables) for both light and dark themes, with a rounded-3xl soft-shadow surface. The background uses an animated diagonal repeating-linear-gradient stripe pattern that scrolls infinitely, giving the widget a subtle motion-platform feel without distracting from the foreground.",
+ "aesthetic": "shadcn-style KPI widget, animated data card, dashboard metric tile",
+ "components_breakdown": [
+  "StatsWidget — inner card showing amount, percent change with arrow icon, and animated sparkline",
+  "Component — exported wrapper that injects theme CSS variables and renders the animated diagonal background plus the StatsWidget",
+  "generateSmoothPath — utility converting numeric points into a smooth cubic-bezier SVG path",
+  "getRandom — small helper for generating random integers in a range"
+ ],
+ "key_features": [
+  "Auto-refreshing stats every 3 seconds via setInterval",
+  "Animated SVG sparkline using getTotalLength + strokeDashoffset for a draw-in effect",
+  "Theme-aware via CSS variables for light/dark mode including success/destructive stroke colors",
+  "Direction-aware coloring: green up arrows and stroke on positive change, orange on negative",
+  "Animated diagonal-stripe background with infinite linear scroll"
+ ],
+ "interactions": [
+  "Auto-updates stats every 3 seconds — no user interaction required",
+  "Sparkline redraws and area fades in each time the data changes"
+ ],
+ "when_to_use": [
+  "Dashboard KPI tiles that should feel alive without user input",
+  "Marketing pages showing a live metric like revenue or active users",
+  "Demo widgets where you want to showcase theme-aware design tokens"
+ ],
+ "when_not_to_use": [
+  "Production dashboards where the real data must come from an API, not random intervals",
+  "Static report contexts where continuous motion would distract readers",
+  "Print or export scenarios — the animation never settles"
+ ],
+ "accessibility_notes": "The widget has no aria-live region, so screen readers won't announce the changing numbers. Color is used as the only differentiator for positive/negative change, though the arrow icon provides a redundant cue for sighted users.",
+ "customization_guide": "Replace the `updateStats` interval with real API calls and pass data via props. Theme colors are defined in the inline `<style>` block — edit the `:root` and `.dark` CSS variables to rebrand without touching the component.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 242,
+ "tags": [
+  "stats-widget",
+  "kpi-card",
+  "sparkline",
+  "svg",
+  "dashboard",
+  "shadcn",
+  "data-visualization",
+  "theme-aware",
+  "dark-mode",
+  "animated-background",
+  "fintech",
+  "hover-animation"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

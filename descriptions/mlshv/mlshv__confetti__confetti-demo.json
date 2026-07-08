@@ -1,0 +1,81 @@
+{
+ "uid": "mlshv/components/mlshv/confetti/confetti-demo",
+ "name": "confetti",
+ "slug": "confetti",
+ "author": "mlshv",
+ "source_path": "components/mlshv/mlshv__confetti__confetti-demo.tsx",
+ "url": "https://21st.dev/@mlshv/components/confetti",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen Lottie-based confetti overlay that can be controlled externally via an `isActive` prop or set to autoplay. It auto-dismisses after a configurable duration (default 6000ms) unless `loop` is true, and uses a baked-in Lottie animation data object for the confetti burst. The overlay is pointer-events-none so it never blocks underlying UI.",
+ "design_language": "Pure decorative overlay using Lottie's vector animation renderer with preserveAspectRatio='xMidYMid slice' so the burst fills the viewport. No chrome, no UI — just a celebration layer above the app. The animation data is a hand-authored After Effects export with blue, green and yellow confetti.",
+ "aesthetic": "Celebration / success-state confetti burst",
+ "components_breakdown": [
+  "Confetti (named export) — overlay component with isActive state synced from props, auto-stop timer and Lottie renderer",
+  "animationData (const) — large embedded Lottie JSON payload (2000x2000 comp)"
+ ],
+ "key_features": [
+  "External isActive prop or autoPlay mode",
+  "Auto-stop after configurable duration (default 6s)",
+  "Optional loop mode",
+  "Configurable z-index (default 50)",
+  "pointer-events-none overlay so underlying UI stays clickable",
+  "Lottie renderer with xMidYMid slice aspect handling"
+ ],
+ "interactions": [
+  "isActive=true -> overlay appears and confetti plays",
+  "isActive=false -> overlay unmounts (returns null)",
+  "After duration elapses (non-loop mode) -> isActive auto-resets to false"
+ ],
+ "when_to_use": [
+  "Achievement unlocked / level-up moments in games",
+  "Successful form submission or signup completion",
+  "Purchase or checkout success pages",
+  "Anniversary or milestone celebrations"
+ ],
+ "when_not_to_use": [
+  "Anywhere a heavy Lottie payload would hurt initial bundle (the animationData is inline)",
+  "Frequent celebration triggers where a lighter canvas confetti would do",
+  "Sections where blocking pointer events matters (this one doesn't)"
+ ],
+ "accessibility_notes": "The overlay is decorative and pointer-events-none; no aria announcements are made, so screen-reader users will not be informed of the celebration. Consider pairing with an aria-live region if the event itself is meaningful.",
+ "customization_guide": "Tune duration, autoPlay, loop and zIndex via props. Swapping the confetti style requires replacing the large inline `animationData` JSON with another Lottie export. The component is otherwise stateless and easy to drop in anywhere.",
+ "dependencies": {
+  "runtime": [
+   "react-lottie"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 72,
+ "tags": [
+  "confetti",
+  "celebration",
+  "lottie",
+  "overlay",
+  "success-state",
+  "gamification",
+  "marketing",
+  "animation",
+  "react-lottie"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

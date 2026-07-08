@@ -1,0 +1,83 @@
+{
+ "uid": "shugar/components/shugar/relative-time-card-1",
+ "name": "relative-time-card-1",
+ "slug": "relative-time-card-1",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__relative-time-card-1.tsx",
+ "url": "https://21st.dev/@shugar/components/relative-time-card-1",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": "Popover to show a given date in local time.",
+ "what_it_does": "Renders a ContextCard.Trigger popover (built on a custom @/components/ui/context-card-1) that wraps arbitrary children and shows a popover with the relative time ('just now', 'X minutes ago', etc.), a UTC date+time row, and a local date+time row with the timezone offset (e.g. GMT-5). A useTimeAgo hook updates the relative time every second.",
+ "design_language": "Minimal popover card with font-sans text-xs, gray-900 text on white, gray-200 bg-UTC/GMT badges, and font-mono for time values. Two rows (UTC + local) make the timezone comparison clear. The trigger is fully polymorphic via children.",
+ "aesthetic": "minimal relative-time popover with UTC and local time rows",
+ "components_breakdown": [
+  "RelativeTimeCard — named-export ContextCard.Trigger wrapper that takes children, date and side props",
+  "Content (inline) — popover body rendering timeAgo, UTC row and local row",
+  "formatTimestamp (utility) — Intl-based UTC + local date/time + offset formatter",
+  "useTimeAgo (hook) — second-tick interval updating the relative time string"
+ ],
+ "key_features": [
+  "Relative time string ('just now', 'X seconds/minutes/hours/days/months/years ago')",
+  "useTimeAgo hook updates every second via setInterval",
+  "UTC date+time row with gray-200 UTC badge",
+  "Local date+time row with timezone offset badge (GMT±N)",
+  "Intl.DateTimeFormatOptions for consistent formatting",
+  "Configurable side prop ('top' | 'bottom' | 'left' | 'right') for popover placement",
+  "Polymorphic trigger via children",
+  "Grammar-aware pluralization (year vs years)"
+ ],
+ "interactions": [
+  "Hover/focus the trigger (delegated to ContextCard.Trigger) to open the popover",
+  "Relative time auto-updates every second while the component is mounted"
+ ],
+ "when_to_use": [
+  "Timestamps on messages, comments or activities needing a hover-to-see-details pattern",
+  "Activity feeds where users want UTC + local context",
+  "Anywhere a relative time with timezone transparency is useful"
+ ],
+ "when_not_to_use": [
+  "Apps without the @/components/ui/context-card-1 ContextCard primitive",
+  "Pages with many timestamps — the per-second interval on each instance could add up"
+ ],
+ "accessibility_notes": "Accessibility depends on the ContextCard primitive's behavior (likely Radix Popover-based). The relative time updates every second, which could be noisy for screen readers if announced. Consider aria-live='off' or polite on the timeAgo span. The trigger semantics come from children.",
+ "customization_guide": "Pass children (the trigger), date (timestamp) and optional side ('top' | 'bottom' | 'left' | 'right'). The formatTimestamp utility uses Intl.DateTimeFormat — adjust optionsDate/optionsTime for different formats. The 1000ms interval in useTimeAgo is hard-coded — increase to 60000 for minute-granularity updates.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 103,
+ "tags": [
+  "popover",
+  "relative-time",
+  "timestamp",
+  "utc",
+  "timezone",
+  "context-card",
+  "shadcn",
+  "tailwind",
+  "intl",
+  "activity-feed"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

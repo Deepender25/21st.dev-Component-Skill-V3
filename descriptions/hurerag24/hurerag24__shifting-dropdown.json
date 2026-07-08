@@ -1,0 +1,89 @@
+{
+ "uid": "hurerag24/components/hurerag24/shifting-dropdown",
+ "name": "shifting-dropdown",
+ "slug": "shifting-dropdown",
+ "author": "hurerag24",
+ "source_path": "components/hurerag24/hurerag24__shifting-dropdown.tsx",
+ "url": "https://21st.dev/@shifting-dropdown/components/shifting-dropdown",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A mega-menu style navigation dropdown with three tabs (Products, Pricing, Blog). Hovering a tab opens a single shared dropdown panel whose content slides in horizontally based on the direction you came from (left/right), and a small rotated square 'nub' animates left/right along the top edge to point at the currently hovered tab. The dropdown stays open while the cursor moves between tabs thanks to a transparent 24px Bridge element bridging the gap.",
+ "design_language": "shadcn-flavoured minimal mega-menu — muted pill tabs with chevron icons that flip on activation, popover-styled panel (bg-popover, border-border, rounded-xl, shadow-xl), and content rendered in clean grids with muted-foreground text and an indigo accent for the 'View more' affordance.",
+ "aesthetic": "animated mega-menu dropdown with directional slide transitions and a tracking nub",
+ "components_breakdown": [
+  "ShiftingDropDown: top-level wrapper that renders the Tabs component inside a centred container",
+  "Tabs: stateful tab controller that tracks `selected` index and `dir` (left/right) and renders Tab buttons plus an AnimatePresence-driven Content panel",
+  "Tab: pill button with chevron, focus ring, and selected/hover styles",
+  "Content: motion.div dropdown panel with enter/exit animations and a directional x-offset based on `dir`",
+  "Bridge: invisible 24px strip above the panel that prevents close when crossing between tab and dropdown",
+  "Nub: rotated square indicator that animates its left position to align with the currently hovered tab",
+  "Products / Pricing / Blog: three content components that render different menu layouts (categorised links, icon grid, image cards)"
+ ],
+ "key_features": [
+  "Directional slide animation (left/right) when switching tabs based on cursor direction",
+  "Animated 'nub' indicator that tracks the hovered tab's horizontal centre",
+  "Transparent Bridge element prevents dropdown from closing when moving between tab and panel",
+  "Tab state via onMouseEnter + onClick so both hover and click work",
+  "Three distinct content layouts (categorised links, icon grid, image cards)",
+  "Focus-visible ring styling for keyboard accessibility"
+ ],
+ "interactions": [
+  "Hover a tab to open the dropdown with directional slide",
+  "Move cursor to the dropdown panel (via the invisible bridge) to keep it open",
+  "Mouse leave the whole component closes the dropdown",
+  "Click a tab toggles selection (in addition to hover)"
+ ],
+ "when_to_use": [
+  "Marketing site navigation with multiple product categories",
+  "Documentation hubs with Products / Pricing / Blog sections",
+  "Anywhere a mega-menu with directional transitions fits",
+  "Sites that already use motion/react and shadcn design tokens"
+ ],
+ "when_not_to_use": [
+  "Touch-first mobile navigation (hover is essential)",
+  "Simple single-column nav menus (overkill)",
+  "Pages without motion/react installed"
+ ],
+ "accessibility_notes": "Tabs are real <button> elements with focus-visible:ring styling, but the dropdown panel is not keyboard-focus-trapped and the Bridge is invisible — keyboard users will struggle to navigate into the dropdown content. Consider adding ArrowDown to open + tab management.",
+ "customization_guide": "Edit the TABS array to add or rename tabs and swap their Component (Products/Pricing/Blog) for your own. The Nub and Bridge dimensions (24px) are hard-coded constants — adjust if you change tab spacing. The motion durations (0.25s easeInOut) can be tweaked inside the Content component.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 378,
+ "tags": [
+  "navigation",
+  "dropdown",
+  "mega-menu",
+  "motion",
+  "framer-motion",
+  "animation",
+  "marketing",
+  "shadcn",
+  "hover",
+  "tabs"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,83 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/animated-scroll",
+ "name": "animated-scroll",
+ "slug": "animated-scroll",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__animated-scroll.tsx",
+ "url": "https://21st.dev/@thanh/components/animated-scroll",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/animated-scroll/default/preview.1749003393329.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/animated-scroll/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 780,
+ "likes": 0,
+ "bookmarks": 1122,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a fullscreen scroll adventure with split left/right panels that swap on wheel and arrow keys",
+ "what_it_does": "Renders a full-screen scroll-driven story with 5 pages. Each page has a left half and a right half, one of which carries a background image and the other carries text content. Wheel down or ArrowDown advances to the next page; wheel up or ArrowUp goes back. Active panels translate to 0; inactive panels slide up or down by 100%. A 1-second debounce prevents rapid skips. Content alternates side each page (image right, image left, image right, …).",
+ "design_language": "Editorial full-bleed storybook with full-screen photo backgrounds, centered uppercase 2xl headings, and white body text. The split-panel slide-in/out transition is the centerpiece — left and right halves move in opposite directions. Pure black background between transitions.",
+ "aesthetic": "Editorial scroll-storytelling page with split-panel transitions and photo backgrounds.",
+ "components_breakdown": [
+  "ScrollAdventure (default export) — holds currentPage state, attaches wheel + keydown listeners, maps 5 pages to absolute-positioned split-panel layouts"
+ ],
+ "key_features": [
+  "5-page story with alternating image-left/image-right layout",
+  "Wheel + ArrowUp/ArrowDown navigation with 1s debounce (scrolling ref)",
+  "Active panel translates to 0; inactive panels translateY(±100%)",
+  "1000ms transition-transform for smooth panel slides",
+  "Background images via inline backgroundImage style on each half",
+  "Page content supports both string and JSX descriptions (typeof check)"
+ ],
+ "interactions": [
+  "Wheel down or press ArrowDown — advance to next page",
+  "Wheel up or press ArrowUp — go back to previous page",
+  "Rapid input is debounced (1s cooldown) via scrolling ref"
+ ],
+ "when_to_use": [
+  "Storytelling sections on portfolio or product pages",
+  "Onboarding flows with 3-5 sequential screens",
+  "Marketing pages with a narrative arc that benefits from full-bleed imagery",
+  "Anywhere a wheel/arrow-driven page-by-page reveal fits"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts — wheel events are unreliable on touch; consider adding touch swipe handlers",
+  "Apps where hijacking native scroll hurts UX (e.g., long-form content below)",
+  "Accessibility-critical contexts — the wheel listener should also respect prefers-reduced-motion"
+ ],
+ "accessibility_notes": "ArrowUp/ArrowDown keyboard navigation is implemented, which is good. However, hijacking the wheel event can disorient users expecting native scroll, and there's no way to skip pages or use a screen-reader-friendly list of pages. The h2/p content is semantic. No focus management between page changes.",
+ "customization_guide": "Edit the `pages` array to change content (heading, description, leftBgImage, rightBgImage). Adjust animTime (1000ms) and the transition duration to retune the slide. To add touch support, add touchstart/touchend handlers that compute swipe direction. Page count is whatever pages.length returns.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 168,
+ "tags": [
+  "scroll-animation",
+  "storytelling",
+  "image-gallery",
+  "marketing",
+  "wheel",
+  "keyboard",
+  "split-panel",
+  "tailwind",
+  "interactive",
+  "hero"
+ ],
+ "similar_components": [
+  "minhxthanh/interactive-scrolling-story-component",
+  "minhxthanh/parallax-scrolling-effect",
+  "minhxthanh/sticky-scroll-cards-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

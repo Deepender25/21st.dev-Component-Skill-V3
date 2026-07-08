@@ -1,0 +1,114 @@
+{
+ "uid": "waleedkibhen/components/waleedkibhen/matrix-code-rain",
+ "name": "matrix-code-rain",
+ "slug": "matrix-code-rain",
+ "author": "waleedkibhen",
+ "source_path": "components/waleedkibhen/waleedkibhen__matrix-code-rain.tsx",
+ "url": "https://21st.dev/@waleedkibhen/components/matrix-code-rain",
+ "preview_url": "https://cdn.21st.dev/97711f30-65ab-4404-a7f3-e404692a0053/default/preview/1737575393852.png",
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 327,
+ "likes": 18,
+ "bookmarks": 30,
+ "created_at": "2025-01-22T17:09:53.873071",
+ "original_prompt": "Matrix code rain canvas",
+ "what_it_does": "A full-screen Matrix-style digital rain rendered on a 2D canvas. Multiple 'strands' of falling alphanumeric+symbol characters cascade at varying speeds across three depth layers (each with its own scale, opacity, and blur). A floating settings panel (gear icon, top-right) lets users live-tweak font size, speed, density, and text color via sliders and a color picker.",
+ "design_language": "Black background, default neon green text (#00FF41), monospace font with shadow-blur glow per layer. Settings panel is black/80 backdrop-blur with green-500/30 border. Three depth layers create parallax: back (scale 0.8, opacity 0.3, blur 1), mid (1.0, 0.6, 2), front (1.2, 0.9, 3).",
+ "aesthetic": "Matrix-inspired code rain with live settings, multi-layer parallax",
+ "components_breakdown": [
+  "Component (default export) — full-screen canvas + settings panel",
+  "Strand interface — x, y, speed, length, characters[], showCursor, layer, scale",
+  "createStrand (useCallback) — spawns new strand at column x with random layer/scale/length",
+  "updateStrands (useCallback) — per-frame: spawn new strands up to density cap, sort by layer, draw with glow",
+  "animate (useCallback) — rAF loop calling updateStrands, handles deltaTime",
+  "Settings panel (JSX) — toggled by gear button, 4 controls (fontSize, speed, density, textColor)"
+ ],
+ "key_features": [
+  "Three depth layers with distinct scale/opacity/blur for parallax",
+  "Random character mutation (2% per frame) creates the 'changing glyphs' effect",
+  "Blinking cursor (white 2px bar) at the bottom of each strand, toggled every 500ms",
+  "Live settings: font size (8–24px), speed (0.1–3x), density (0.2–2x), text color (color picker)",
+  "Custom noise-like character set including @#$%^&*() and others",
+  "Auto-resize canvas to parent on every frame"
+ ],
+ "interactions": [
+  "Settings gear click — toggles panel",
+  "Slider/color changes — instantly reflected in next frame"
+ ],
+ "when_to_use": [
+  "Matrix-themed landing pages or hackathon demos",
+  "Background for cybersecurity / dev tool products",
+  "Anywhere the iconic code-rain aesthetic fits"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages — full canvas redraw per frame + shadowBlur per character is heavy",
+  "Accessibility-critical contexts — flashing characters can be problematic",
+  "Where users might find the green-on-black aesthetic dated"
+ ],
+ "accessibility_notes": "Canvas is decorative but lacks `aria-hidden`. Settings gear has `aria-label='Settings'`. No `prefers-reduced-motion` respect — the rain runs continuously.",
+ "customization_guide": "Tweak defaults via the settings panel at runtime. To change defaults in code, edit the useState initial values. The character set is a constant string — extend/replace for different glyphs. Layer count is fixed at 3 (modify the `layer = Math.floor(Math.random() * 3)` line for more).",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 285,
+ "tags": [
+  "matrix",
+  "code-rain",
+  "canvas",
+  "animation",
+  "cyberpunk",
+  "settings",
+  "neon",
+  "green",
+  "request-animation-frame",
+  "background"
+ ],
+ "similar_components": [
+  "waleedkibhen/retro-grid",
+  "waleedkibhen/silk-background-animation",
+  "voxlet-ui/space-box"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#00ff41",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "border-green-500/30",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "text-green-400",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses Tailwind color classes (border-green-500/30, text-green-400). Find/replace these strings in the source. Contains inline hex colors (#00ff41). Find/replace in source.",
+  "color_count_detected": 3
+ }
+}

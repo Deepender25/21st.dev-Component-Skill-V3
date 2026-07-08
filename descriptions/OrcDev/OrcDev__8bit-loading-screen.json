@@ -1,0 +1,89 @@
+{
+ "uid": "OrcDev/components/OrcDev/8bit-loading-screen",
+ "name": "8bit-loading-screen",
+ "slug": "8bit-loading-screen",
+ "author": "OrcDev",
+ "source_path": "components/OrcDev/OrcDev__8bit-loading-screen.tsx",
+ "url": "https://21st.dev/@OrcDev/components/8bit-loading-screen",
+ "preview_url": "https://cdn.21st.dev/larsen66/8bit-loading-screen/default/preview.1780283477355.png",
+ "video_url": "https://cdn.21st.dev/larsen66/8bit-loading-screen/default/video.1780283477355.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 8,
+ "likes": 0,
+ "bookmarks": 58,
+ "created_at": "2026-06-01T03:01:38.104085",
+ "original_prompt": null,
+ "what_it_does": "Renders an 8-bit loading screen with a pulsing LOADING title, an animated pixel progress bar, a live percentage readout, and rotating tips. Supports manual progress control or `autoProgress` that animates 0 to 100 over a configurable duration, plus a fullscreen variant that pins to the viewport.",
+ "design_language": "Classic arcade loading screen: pulsing retro title, chunky pixel-art progress bar via the 8bitcn Progress primitive, monochrome terminal-feel tip text. Optional fullscreen variant uses `bg-background` to paint the whole screen and centers content in a max-w-lg column. Heavy use of `animate-pulse` and small text-[0.625rem] tracking reinforces the console boot sequence vibe.",
+ "aesthetic": "8-bit / 16-bit console boot screen — think PlayStation-era 'Now Loading' with rotating tip cards.",
+ "components_breakdown": [
+  "LoadingScreen (default export): client component managing tip rotation, cursor blink, and progress state",
+  "Progress: 8bitcn retro progress bar driven by `value` prop",
+  "Title heading: pulsing retro text element",
+  "Tips section: rotating tip text with min-h-16 to prevent layout shift",
+  "Fullscreen wrapper: fixed inset-0 z-50 overlay variant"
+ ],
+ "key_features": [
+  "Two modes: controlled `progress` prop or `autoProgress` animating from 0 to 100 over `autoProgressDuration`",
+  "Rotating tips with configurable `tipInterval` (defaults to 3s) and 5 default gaming tips",
+  "Blinking cursor effect via setInterval at 530ms (cursor state exists though not visually rendered in current snippet)",
+  "Two layout variants: default inline block and fullscreen fixed overlay",
+  "Optional percentage display toggle via `showPercentage`",
+  "Responsive text sizing (text-[0.625rem] on mobile, text-xs on desktop)"
+ ],
+ "interactions": [
+  "Automatic time-based progress animation when `autoProgress` is true",
+  "Auto-rotating tips every `tipInterval` ms (loops with modulo)",
+  "Pulsing title and tip text via `animate-pulse` Tailwind utility",
+  "Blinking cursor state updates every 530ms (state managed, not visually wired)",
+  "Cleanup of all intervals on unmount"
+ ],
+ "when_to_use": [
+  "Game or gamified app boot screens, level transitions, asset preloading",
+  "Retro-themed SaaS onboarding or first-paint placeholder",
+  "Demo / kiosk apps that need a loading mask before interactive content",
+  "Any UI needing an old-school 'Now Loading' vibe over a pixel-art aesthetic"
+ ],
+ "when_not_to_use": [
+  "Production web apps where a real progress indicator (skeleton, suspense) is more honest",
+  "Loading flows under ~500ms — the rotation intervals will look glitchy",
+  "Accessibility-sensitive surfaces; tiny text and pulsing animation are poor for screen readers"
+ ],
+ "accessibility_notes": "Progress is purely visual — no aria-valuenow/min/max wired through to the underlying 8bit Progress component. Pulsing title and tips may be problematic for users with motion sensitivities; no reduced-motion guard is implemented.",
+ "customization_guide": "Tweak `title`, `tips` array, `tipInterval`, and `autoProgressDuration` props to brand the screen. Use `variant=\"fullscreen\"` for an overlay mask or omit for inline placement. The progress color comes from `bg-primary` (overridable via `progressBg`), so theme tokens propagate automatically.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 152,
+ "tags": [
+  "loading-screen",
+  "progress-bar",
+  "8bit",
+  "retro",
+  "pixel-art",
+  "fullscreen-overlay",
+  "client-component",
+  "animation",
+  "tips-rotation",
+  "shadcn",
+  "boot-screen"
+ ],
+ "similar_components": [
+  "OrcDev/8bit-health-bar",
+  "OrcDev/8bit-game-progress"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

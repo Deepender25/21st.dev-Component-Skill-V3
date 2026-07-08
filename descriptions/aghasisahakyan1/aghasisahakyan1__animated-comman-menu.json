@@ -1,0 +1,85 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/animated-comman-menu",
+ "name": "animated-comman-menu",
+ "slug": "animated-comman-menu",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__animated-comman-menu.tsx",
+ "url": "https://21st.dev/@erikx/components/animated-comman-menu",
+ "preview_url": "https://cdn.21st.dev/aghasisahakyan1/animated-comman-menu/default/preview.1757034715603.png",
+ "video_url": "https://cdn.21st.dev/aghasisahakyan1/animated-comman-menu/default/video.1757034715603.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 8,
+ "likes": 0,
+ "bookmarks": 64,
+ "created_at": "2025-09-05T01:12:02.674919",
+ "original_prompt": "Animated Comman Menu",
+ "what_it_does": "Renders a command-palette-style search input that expands a dropdown of search results (files + actions) when focused. The dropdown expands via GSAP timeline (height animation + staggered item reveal). Each result shows type, name, and an arrow icon. The input has a Search icon prefix and an Open/Close toggle button.",
+ "design_language": "Clean command palette — white/neutral-900 bg with rounded-xl + shadow-lg. Input has Search icon + transparent placeholder. Results are neutral-50/800/50 bg with neutral-400 icons. Toggle button is neutral-100/800 with neutral-500 text. Lucide icons (Search, File, Zap, ArrowRight).",
+ "aesthetic": "Command palette search input with GSAP-animated dropdown.",
+ "components_breakdown": [
+  "Component — main export, manages isOpen state + GSAP timeline",
+  "searchResults — 4 mock results (2 files, 2 actions)",
+  "GSAP timeline — paused, plays/reverses on toggle"
+ ],
+ "key_features": [
+  "GSAP timeline animation (height 60→280px + staggered item reveal)",
+  "Timeline reverses on close (smooth collapse)",
+  "Focus-triggered open (onFocus toggleMenu if not open)",
+  "Staggered item entrance (0.06s per item, power3.out)",
+  "Search icon prefix + Open/Close toggle button",
+  "Configurable via searchResults array (type, name, Icon)",
+  "useLayoutEffect for GSAP context setup + cleanup"
+ ],
+ "interactions": [
+  "Focus input — dropdown opens via GSAP timeline",
+  "Click Open/Close button — toggles dropdown",
+  "Click outside — no handler (stays open)"
+ ],
+ "when_to_use": [
+  "Command palette / search interfaces",
+  "App dashboards needing quick file/action search",
+  "Marketing pieces demonstrating GSAP timeline animation"
+ ],
+ "when_not_to_use": [
+  "Apps without GSAP installed",
+  "Production search (current data is hard-coded mock)",
+  "Accessibility-critical search (no keyboard navigation of results)"
+ ],
+ "accessibility_notes": "Input has placeholder but no visible label. Results lack role='listbox'/option. No keyboard arrow navigation. No aria-expanded on toggle button. No click-outside handler. Consider using Radix Command for production command palettes.",
+ "customization_guide": "searchResults array is hard-coded — edit type, name, Icon (from lucide-react). GSAP timeline duration (0.4s height, 0.3s items) and ease (power3.out) are in the timeline. Stagger (0.06s) is in the items tween. Container width (90%, max 480px) and height (60px collapsed, 280px expanded) are in className/timeline.",
+ "dependencies": {
+  "runtime": [
+   "gsap",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 82,
+ "tags": [
+  "command-palette",
+  "search",
+  "gsap",
+  "dropdown",
+  "lucide-react",
+  "tailwind",
+  "client-component",
+  "dashboard"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/animated-search-bar",
+  "21stdev/agent-chat"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

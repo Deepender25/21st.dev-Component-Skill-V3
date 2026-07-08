@@ -1,0 +1,83 @@
+{
+ "uid": "starc007/components/starc007/be-ui-404-not-found",
+ "name": "be-ui-404-not-found",
+ "slug": "be-ui-404-not-found",
+ "author": "starc007",
+ "source_path": "components/starc007/starc007__be-ui-404-not-found.tsx",
+ "url": "https://21st.dev/@starc007/components/be-ui-404-not-found",
+ "preview_url": "https://cdn.21st.dev/larsen66/be-ui-404-not-found/default/preview.1782487811497.png",
+ "video_url": "https://cdn.21st.dev/larsen66/be-ui-404-not-found/default/video.1782487811497.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 59,
+ "created_at": "2026-06-26T15:30:15.319972",
+ "original_prompt": "",
+ "what_it_does": "Renders a centered 404 not-found screen with a large monospace status code that scrambles random glyphs on mount, a title, a description, and two action links. On hover, chromatic-aberration red/cyan copies of the code peek out behind the main glyph for a glitch effect. Reduced-motion users get a static version.",
+ "design_language": "Terminal-monospace brutalism with a tight tracking-tighter hero numeral, monochrome foreground palette and circular pill action buttons. The glitch layering uses mix-blend-screen red/cyan channels offset by a few pixels — a CRT/scanline-flavoured take on the classic 404 page.",
+ "aesthetic": "Cyberpunk developer-tools error page with subtle chromatic glitch.",
+ "components_breakdown": [
+  "NotFoundGlitch — main exported component composing the stage, glyphs, copy and actions",
+  "Scramble — internal span that reveals target text by randomising glyphs over ~700ms",
+  "NotFoundStage — full-height centered section wrapper",
+  "NotFoundActions — pair of pill links (home + browse)"
+ ],
+ "key_features": [
+  "Custom cubic-bezier and spring tokens exported for reuse",
+  "Reduced-motion aware via useReducedMotion",
+  "Tailwind-based responsive clamp() sizing for the hero numeral",
+  "Configurable code, title, description, home and browse links via props",
+  "Tabular-nums on scramble text to avoid layout jitter"
+ ],
+ "interactions": [
+  "Hover the code block to reveal red/cyan glitch copies offset horizontally",
+  "Press the action links to navigate to home or browse routes"
+ ],
+ "when_to_use": [
+  "Next.js not-found.tsx route",
+  "Marketing site 404 page",
+  "App-shell empty/error state with personality",
+  "Developer-tool style sites where monospace fits the brand"
+ ],
+ "when_not_to_use": [
+  "Strictly corporate sites that need a calm, brand-neutral 404",
+  "Pages where motion must be disabled entirely without graceful fallback (the fallback works but is plain)"
+ ],
+ "accessibility_notes": "Uses a real <h1> for the status code and <section> for the stage; decorative glitch copies are aria-hidden and motion-reduce:hidden. Reduced-motion users skip the scramble animation entirely.",
+ "customization_guide": "Override copy and links via the code/title/description/home*/browse* props. Swap the palette by replacing foreground/muted-foreground tokens. The scramble glyph set and timing constants (SCRAMBLE_MS, TICK_MS) are local and trivial to retime.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 220,
+ "tags": [
+  "error-page",
+  "404",
+  "glitch",
+  "monospace",
+  "scramble-animation",
+  "reduced-motion",
+  "marketing",
+  "developer-tools",
+  "framer-motion",
+  "tailwind"
+ ],
+ "similar_components": [
+  "21st-dev/be-ui-404-not-found"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

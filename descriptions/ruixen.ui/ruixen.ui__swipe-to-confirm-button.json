@@ -1,0 +1,87 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/swipe-to-confirm-button",
+ "name": "swipe-to-confirm-button",
+ "slug": "swipe-to-confirm-button",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__swipe-to-confirm-button.tsx",
+ "url": "https://21st.dev/@ruixenui/components/swipe-to-confirm-button",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/swipe-to-confirm-button/default/preview.1758446482275.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/swipe-to-confirm-button/default/video.1758446482275.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-21T09:21:26.235752",
+ "original_prompt": null,
+ "what_it_does": "Renders a draggable swipe-to-confirm pill: a green background fills from the left as the user drags a button rightward, and releasing past width-height-5 fires onConfirm and snaps the button to the end; releasing earlier snaps back to 0. The width and height are configurable (default 300x50).",
+ "design_language": "iOS-style slide-to-confirm pill: rounded-full container with a green progress fill underneath a white button face. The fill color shifts from gray to green via useTransform on the drag x value.",
+ "aesthetic": "Slide-to-confirm action button, modern and tactile.",
+ "components_breakdown": [
+  "SwipeToConfirmButton (default export) — pill container with progress fill and draggable button",
+  "x motion value — drives both drag and the green fill width",
+  "background transform — interpolates x from gray (#e5e7eb) to green (#4ade80)",
+  "Draggable motion.div — drag='x' with constraints and onDragEnd snap logic"
+ ],
+ "key_features": [
+  "Framer Motion drag='x' with constraints 0..width-height",
+  "Green fill width tracks drag x in real time",
+  "Background color interpolates gray→green across the drag",
+  "onConfirm fires when drag passes width-height-5",
+  "Snap-to-end on confirm, snap-to-zero on release",
+  "Configurable width, height, label and className",
+  "dragElastic 0.2 for a slight rubber-band feel"
+ ],
+ "interactions": [
+  "Drag the button rightward to fill the green progress",
+  "Release past threshold to fire onConfirm and snap to end",
+  "Release before threshold to snap back to start"
+ ],
+ "when_to_use": [
+  "Destructive or irreversible actions needing deliberate gesture",
+  "Payment or checkout confirm flows",
+  "Mobile-first confirmations where swipe is natural",
+  "Onboarding 'swipe to begin' moments"
+ ],
+ "when_not_to_use": [
+  "Desktop-only contexts where drag is awkward (consider click-confirm)",
+  "Accessibility-critical flows (drag is not keyboard-accessible)"
+ ],
+ "accessibility_notes": "The component is a drag interaction with no keyboard equivalent — keyboard users cannot trigger onConfirm. There is no role='slider', aria-valuenow or aria-valuemax. Authors should provide a keyboard-accessible fallback button.",
+ "customization_guide": "Pass width, height, label and onConfirm. Tune dragElastic and the threshold (width-height-5) for a stricter or looser feel. Swap the green/gray colors via the useTransform range or replace the fill div classes.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 67,
+ "tags": [
+  "button",
+  "swipe",
+  "drag",
+  "confirm",
+  "framer-motion",
+  "tailwind",
+  "shadcn",
+  "interactive",
+  "gesture"
+ ],
+ "similar_components": [
+  "ruixen.ui/confirmation-button",
+  "ruixen.ui/progress-button",
+  "ruixen.ui/countdown-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

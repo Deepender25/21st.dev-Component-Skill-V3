@@ -1,0 +1,111 @@
+{
+ "uid": "aceternity/aceternity/background-ripple-effect",
+ "name": "BackgroundCells",
+ "slug": "background-ripple-effect",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__background-ripple-effect.tsx",
+ "url": "https://21st.dev/@aceternity/components/background-ripple-effect",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/background-ripple-effect/default/preview.png?v=1",
+ "video_url": "",
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 231,
+ "likes": 1,
+ "bookmarks": 226,
+ "created_at": "2025-02-15T10:28:12.853075",
+ "original_prompt": "A Hero component where background cells once clicked, create a ripple effect",
+ "what_it_does": "Renders a 47×30 grid of cells, each of which can be clicked to trigger a ripple: a wave of opacity pulses propagates outward from the clicked cell with distance-based delay (0.2s per cell distance). A mouse-tracked radial mask also reveals a blue-600-bordered cell pattern around the cursor.",
+ "design_language": "Interactive cell-grid ripple in the Aceternity dark style — 47×30 grid of 12×12 transparent cells with neutral-600 borders. A mouse-tracked 300px radial mask reveals a blue-600-bordered pattern layer following the cursor. Click triggers a ripple animation (opacity [0, 1-distance*0.1, 0]) propagating outward from the clicked cell.",
+ "aesthetic": "Interactive cell grid ripple, techy background.",
+ "components_breakdown": [
+  "BackgroundCells — main wrapper with optional children overlay (z-50)",
+  "BackgroundCellCore — mouse-tracked wrapper with 300px radial mask revealing the active pattern",
+  "Pattern — 47×30 grid of cells with optional cellClassName",
+  "Per-cell useAnimation — controls.start({opacity: [0, 1-distance*0.1, 0], transition: {duration: distance*0.2}}) on click",
+  "Two Pattern layers — masked blue-600 active pattern + static opacity-[0.5] neutral-700 base pattern"
+ ],
+ "key_features": [
+  "47×30 grid of 12×12 cells (1410 total)",
+  "Click-triggered ripple: opacity [0, 1-distance*0.1, 0] with distance-based duration (distance*0.2s)",
+  "Mouse-tracked 300px radial mask revealing blue-600-bordered cell pattern",
+  "Two layered patterns: active masked + static base at 0.5 opacity",
+  "Per-cell useAnimation hook (framer-motion) for individual ripple control",
+  "Optional children overlay at z-50 (mt-40 pointer-events-none select-none)"
+ ],
+ "interactions": [
+  "Mouse move updates the 300px radial mask position to reveal blue-600 cells around cursor",
+  "Click any cell triggers a ripple: surrounding cells pulse opacity based on distance from clicked cell"
+ ],
+ "when_to_use": [
+  "Interactive backgrounds where clicking creates visual ripples",
+  "Tech or AI product hero sections wanting a 'data grid' aesthetic",
+  "Anywhere a click-driven ripple effect reinforces interactivity"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages — 1410 cells each with useAnimation is heavy",
+  "Mobile contexts — click-ripple on a small grid is less satisfying",
+  "Sections requiring reduced-motion (no guard)"
+ ],
+ "accessibility_notes": "Cells are div elements with onClick — no role='button', no keyboard handler. The grid is decorative (pointer-events-none on overlays). No aria-label on cells. Add role='button' tabIndex=0 + onKeyDown for keyboard parity, though the effect is decorative.",
+ "customization_guide": "Adjust the grid size (47×30) and cell size (12×12) for different densities. The ripple opacity curve ([0, 1-distance*0.1, 0]) and duration (distance*0.2s) are tunable. The 300px mask size and blue-600 active cell color can be re-themed. The base pattern opacity (0.5) and neutral-700 border are adjustable.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 135,
+ "tags": [
+  "background-effect",
+  "grid",
+  "ripple",
+  "interactive",
+  "click-animation",
+  "framer-motion",
+  "dark-mode",
+  "techy",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/background-boxes",
+  "aceternity/sparkles",
+  "aceternity/background-beams"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "rgba(14,165,233,0.3)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "bg-slate-950",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "border-blue-600",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes"
+  ],
+  "customization_notes": "Uses Tailwind color classes (bg-slate-950, border-blue-600, border-neutral-600, border-neutral-700). Find/replace these strings in the source.",
+  "color_count_detected": 3
+ }
+}

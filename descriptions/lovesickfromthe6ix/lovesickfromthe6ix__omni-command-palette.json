@@ -1,0 +1,97 @@
+{
+ "uid": "lovesickfromthe6ix/components/lovesickfromthe6ix/omni-command-palette",
+ "name": "omni-command-palette",
+ "slug": "omni-command-palette",
+ "author": "lovesickfromthe6ix",
+ "source_path": "components/lovesickfromthe6ix/lovesickfromthe6ix__omni-command-palette.tsx",
+ "url": "https://21st.dev/@Scottclayton3d/components/omni-command-palette",
+ "preview_url": "https://cdn.21st.dev/lovesickfromthe6ix/omni-command-palette/default/preview.1756677767262.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 67,
+ "likes": 0,
+ "bookmarks": 290,
+ "created_at": "2025-08-31T14:24:22.929444",
+ "original_prompt": null,
+ "what_it_does": "A Radix-Dialog-based command palette with multi-source async/sync fetch, fuzzy subsequence scoring with highlight indices, pinned/recent groups persisted to localStorage, configurable ⌘K-style open hotkeys, keyboard navigation (arrows/enter/escape), and a passive theme indicator that auto-detects dark/light mode. Items can carry icons, shortcuts, subtitles, hrefs, and onAction callbacks.",
+ "design_language": "Calm shadcn-style popover: rounded-xl border, backdrop-blur popover background using CSS variables (--popover, --foreground, --accent, etc.), monochrome kbd chips, uppercase tracked group labels, and subtle hover/active accent fills. Reads your existing theme tokens so it inherits brand styling.",
+ "aesthetic": "Polished shadcn-style command palette with fuzzy search and recents.",
+ "components_breakdown": [
+  "OmniCommandPalette: main exported component wiring dialog, sources, query, recents, hotkeys, and rendering",
+  "fuzzyScore: subsequence + substring + keyword-bonus scorer returning indices for highlight",
+  "useDebouncedValue: input debounce hook (default 120ms)",
+  "useHotkeys: keyboard shortcut handler matching key + meta/ctrl/alt/shift",
+  "renderHighlighted: builds <mark>-wrapped highlighted label from fuzzy indices",
+  "useIsDarkMode: MutationObserver + matchMedia hook detecting theme",
+  "ThemeIndicator: footer moon/sun indicator that passively reflects detected theme"
+ ],
+ "key_features": [
+  "Multi-source fetch (sync or async) with per-source minQuery gating",
+  "Fuzzy subsequence + substring scoring with prefix/word-start bonuses",
+  "Highlight matched character runs with <mark>",
+  "Pinned-first and Recent groups (persisted to localStorage)",
+  "Configurable open hotkeys (default ⌘K / Ctrl+K) and Escape to close",
+  "Keyboard nav: ArrowUp/Down, Enter to execute, scrollIntoView on active",
+  "Item actions: onAction callback, href navigation (internal vs external)",
+  "Passive theme indicator that reads class/data-theme/matchMedia",
+  "Debounced query (default 120ms) to throttle async sources",
+  "Custom render slots: renderItem, renderHeader, renderFooter"
+ ],
+ "interactions": [
+  "Press ⌘K / Ctrl+K (configurable) to toggle the palette",
+  "Type to fuzzy-search across all sources",
+  "Arrow keys to navigate, Enter to execute",
+  "Escape or click close button to dismiss",
+  "Mouse hover to set active item",
+  "Click item to execute its action or navigate its href"
+ ],
+ "when_to_use": [
+  "SaaS apps needing a power-user command palette",
+  "Documentation sites wanting fast page search",
+  "Internal tools with many actions to expose",
+  "Productivity apps where keyboard navigation matters"
+ ],
+ "when_not_to_use": [
+  "Simple sites that don't need global search",
+  "Mobile-first apps (the palette is desktop-oriented)",
+  "Apps that already have a search UI and don't want duplication"
+ ],
+ "accessibility_notes": "Strong a11y: Dialog.Title via aria-label, role='combobox' input with aria-controls/aria-activedescendant, role='listbox' container, role='option' items with aria-selected, sr-only loading/empty states. Keyboard navigation is fully supported. Focus is moved to input on open.",
+ "customization_guide": "Pass sources (each with fetch function, label, emptyHint, minQuery), placeholder, storageKey, showRecents/maxRecents, showPinnedFirst, debounceMs, openKeys, and render slots. Style via CSS variables (--popover, --foreground, --accent, --muted-foreground); override contentClassName for surgical tweaks.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-dialog",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 710,
+ "tags": [
+  "command-palette",
+  "search",
+  "fuzzy",
+  "radix",
+  "dialog",
+  "keyboard",
+  "accessibility",
+  "shadcn",
+  "dashboard",
+  "productivity",
+  "async",
+  "recents"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

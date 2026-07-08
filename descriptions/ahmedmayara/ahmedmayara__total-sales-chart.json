@@ -1,0 +1,88 @@
+{
+ "uid": "ahmedmayara/components/ahmedmayara/total-sales-chart",
+ "name": "total-sales-chart",
+ "slug": "total-sales-chart",
+ "author": "ahmedmayara",
+ "source_path": "components/ahmedmayara/ahmedmayara__total-sales-chart.tsx",
+ "url": "https://21st.dev/@ahmedmayara/components/total-sales-chart",
+ "preview_url": "https://cdn.21st.dev/ahmedmayara/total-sales-chart/default/preview.1756386594826.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 65,
+ "likes": 0,
+ "bookmarks": 56,
+ "created_at": "2025-08-28T13:09:58.776131",
+ "original_prompt": "A compact total sales chart, showing revenue trends with an interactive line chart, quick period filters, and channel breakdowns for clear insights at a glance.",
+ "what_it_does": "Renders a total sales analytics card with a $128.32 total, +2% badge, period selector (1D/1W/1M/3M/1Y), a recharts LineChart with orange (#f97316) line, custom tooltip, and a sales channels breakdown (Online Store, Facebook, Instagram) with amounts and percentage changes.",
+ "design_language": "Clean shadcn analytics card — Card with max-w-[400px], p-5, shadow-none. Period selector is a flex group of buttons with data-active state. LineChart uses orange #f97316 stroke + activeDot. Sales channels use SVG icons + green/destructive percentage colors. Tracking-tight tabular-nums for numbers.",
+ "aesthetic": "Clean shadcn sales analytics card with line chart and channel breakdown.",
+ "components_breakdown": [
+  "Component — main export, manages selectedPeriod state + generates sales data",
+  "generateSalesData — function creating time-series data based on period",
+  "salesChannels — 3 channels with icon, amount, change, isPositive",
+  "ChartConfig — recharts chart config with sales label + orange color"
+ ],
+ "key_features": [
+  "5-period selector (1D/1W/1M/3M/1Y) with data-active state",
+  "Recharts LineChart with orange #f97316 stroke + CartesianGrid + custom tooltip",
+  "Sales channels breakdown (Online Store, Facebook, Instagram) with SVG icons",
+  "Percentage change indicators (green up / destructive down arrows)",
+  "Currency formatting via Intl.NumberFormat",
+  "Random + sin-wave data generation per period",
+  "Period-aware data points (24h for 1D, 7 for 1W, 30 for 1M, 90 for 3M, 365 for 1Y)",
+  "ChartContainer + ChartTooltip from shadcn chart"
+ ],
+ "interactions": [
+  "Click period button — regenerates sales data + chart",
+  "Hover chart — custom tooltip shows formatted currency"
+ ],
+ "when_to_use": [
+  "Sales/revenue analytics dashboards",
+  "E-commerce admin cards with period selection",
+  "Marketing analytics with channel breakdowns"
+ ],
+ "when_not_to_use": [
+  "Apps without recharts + shadcn chart installed",
+  "Production analytics (data is randomly generated mock)",
+  "Apps needing real-time data (regenerates on period change only)"
+ ],
+ "accessibility_notes": "LineChart has accessibilityLayer. Period buttons lack aria-pressed state. Sales channel icons have no aria-label. Percentage changes use color (green/destructive) without text alternatives. Consider adding sr-only text for the chart data.",
+ "customization_guide": "selectedPeriod state drives generateSalesData. salesChannels array is hard-coded — edit name, icon, amount, change, isPositive. Chart color (#f97316) is in chartConfig + Line stroke. Period labels (1D/1W/1M/3M/1Y) are hard-coded. Data point counts per period are in generateSalesData.",
+ "dependencies": {
+  "runtime": [
+   "@/components",
+   "@/lib",
+   "recharts"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 297,
+ "tags": [
+  "chart",
+  "line-chart",
+  "analytics",
+  "sales",
+  "recharts",
+  "shadcn",
+  "tailwind",
+  "client-component",
+  "dashboard"
+ ],
+ "similar_components": [
+  "ahmedmayara/stock-market-tracker-chart",
+  "ahmedmayara/area-chart-analytics-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

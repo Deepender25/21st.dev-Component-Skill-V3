@@ -1,0 +1,84 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/animated-list",
+ "name": "animated-list",
+ "slug": "animated-list",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__animated-list.tsx",
+ "url": "https://21st.dev/@erikx/components/animated-list",
+ "preview_url": "https://cdn.21st.dev/aghasisahakyan1/animated-list/default/preview.1752733579534.png",
+ "video_url": "https://cdn.21st.dev/aghasisahakyan1/animated-list/default/video.1752733579534.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 15,
+ "likes": 0,
+ "bookmarks": 62,
+ "created_at": "2025-07-17T06:26:26.373448",
+ "original_prompt": "A sophisticated animation component that creates dynamic column-based transitions with scaling effects. Perfect for showcasing notifications, messages, or any sequential content with smooth formation, scrolling, and reset animations.",
+ "what_it_does": "Renders a stacked-card list that animates through four phases: idle (stacked with scale/offset), forming_column (cards spread into a column), scrolling_down (column scrolls down), resetting (spring back to idle). Cards scale and offset based on their reverse index for a 3D stack effect. The animation loops continuously with configurable durations.",
+ "design_language": "Stacked card animation — cards positioned absolutely with scale + y offset based on reverseIndex. Visible items count is 4 by default. Stacking uses stackGap (10-20px) and columnGap (85-100px). Spring reset (stiffness 100, damping 25) and ease-out formation (cubic-bezier 0.4, 0, 0.2, 1).",
+ "aesthetic": "Looping stacked-card list animation with column formation and scroll.",
+ "components_breakdown": [
+  "AnimatedList — main export, manages animationPhase state machine + listControls",
+  "InternalAnimatedListItem — per-item motion.div with variants based on phase"
+ ],
+ "key_features": [
+  "Four-phase animation state machine (idle → forming_column → scrolling_down → resetting → idle)",
+  "Stacked initial state with scale + y offset (scaleFactor 0.05-0.1)",
+  "Column formation with per-item staggered transitions",
+  "Scroll-down phase moves list by totalHeight",
+  "Spring reset (stiffness 100, damping 25) returns to idle",
+  "Configurable: stackGap, columnGap, scaleFactor, scrollDownDuration, formationDuration",
+  "visibleItemsCount (4) controls how many cards are visible in stack",
+  "Animation completion callbacks drive phase transitions"
+ ],
+ "interactions": [
+  "Auto-loops through animation phases (no user interaction)"
+ ],
+ "when_to_use": [
+  "Hero sections showcasing a stack of cards (e.g. feature cards, testimonials)",
+  "Marketing pages with looping card animations",
+  "Portfolio pieces demonstrating advanced framer-motion choreography"
+ ],
+ "when_not_to_use": [
+  "Apps needing reduced-motion (continuous animation, no guard)",
+  "Lists with many items (only 4 visible at a time)",
+  "Performance-critical pages (continuous spring animations)"
+ ],
+ "accessibility_notes": "Cards are absolutely positioned with no semantic list structure. The continuous animation has no prefers-reduced-motion guard. Content inside cards should be accessible, but the looping motion may disorient users with motion sensitivity.",
+ "customization_guide": "AnimatedList props: children (render-prop pattern — each child is a card), stackGap (default 20), columnGap (default 85), scaleFactor (default 0.05), scrollDownDuration (default 5s), formationDuration (default 1s). Internal constants: initialDelayValue (500ms), loopPauseDurationValue (100ms), visibleItemsCountValue (4). Spring constants are tunable.",
+ "dependencies": {
+  "runtime": [
+   "@/lib",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 234,
+ "tags": [
+  "list",
+  "stacked-cards",
+  "animation",
+  "framer-motion",
+  "loop",
+  "state-machine",
+  "tailwind",
+  "client-component",
+  "hero"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/live-feed",
+  "aghasisahakyan1/stacked-alerts"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

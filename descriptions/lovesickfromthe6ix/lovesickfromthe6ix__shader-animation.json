@@ -1,0 +1,119 @@
+{
+ "uid": "lovesickfromthe6ix/components/lovesickfromthe6ix/shader-animation",
+ "name": "shader-animation",
+ "slug": "shader-animation",
+ "author": "lovesickfromthe6ix",
+ "source_path": "components/lovesickfromthe6ix/lovesickfromthe6ix__shader-animation.tsx",
+ "url": "https://21st.dev/@Scottclayton3d/components/shader-animation",
+ "preview_url": "https://cdn.21st.dev/lovesickfromthe6ix/shader-animation/default/preview.1756677707262.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 64,
+ "likes": 0,
+ "bookmarks": 230,
+ "created_at": "2025-08-31T13:24:22.929444",
+ "original_prompt": null,
+ "what_it_does": "A standalone WebGL shader animation that compiles a fragment shader doing iterated fractal folding (fract(uv * 1.5) - 0.5) with a cosine palette, then overlays a vertical gradient mix. A mouse uniform distorts the distance field and a toggle button switches between interactive (mouse-tracked) and static modes. Centered overlay text shows the title and subtitle.",
+ "design_language": "Generative-art kaleidoscope: vivid cosine-palette colors folded through iterated fractal symmetry with a blue-to-pink vertical gradient overlay. UI is minimal — a small pill toggle button in the corner and centered white title/subtitle.",
+ "aesthetic": "Psychedelic WebGL shader demo with mouse-reactive fractal folding.",
+ "components_breakdown": [
+  "ShaderAnimation: default export that initializes WebGL, compiles shaders, manages mouse uniform, and renders the loop",
+  "vertexShaderSource/fragmentShaderSource: GLSL strings for fullscreen-quad rendering",
+  "createShader: helper that compiles a shader and logs errors"
+ ],
+ "key_features": [
+  "WebGL fragment shader with iterated fractal folding and cosine palette",
+  "Mouse uniform distorts distance field with sin-based modulation",
+  "Vertical gradient overlay mixed at 30%",
+  "Toggle button to switch between interactive and static modes",
+  "Responsive canvas resize handler",
+  "Centered title/subtitle overlay"
+ ],
+ "interactions": [
+  "Move mouse to influence shader distortion (when interactive mode is on)",
+  "Click toggle button to enable/disable mouse interaction"
+ ],
+ "when_to_use": [
+  "Generative-art landing pages and creative coding portfolios",
+  "Background visuals for music or event sites",
+  "WebGL skill showcases and shader demos",
+  "Abstract hero sections for design-forward brands"
+ ],
+ "when_not_to_use": [
+  "Information-dense pages where the visual competes with content",
+  "Accessibility-critical pages (no reduced-motion fallback)",
+  "Mobile contexts without GPU throttling"
+ ],
+ "accessibility_notes": "Toggle button is a real button with emoji label, but the canvas has no semantic role. No reduced-motion handling; psychedelic motion may cause discomfort. Title text has no heading landmark.",
+ "customization_guide": "Edit the fragmentShaderSource palette function (vec3 a, b, c, d) for different color schemes. Adjust gradient1/gradient2 vectors for the vertical overlay. Toggle isInteractive initial state to default to static. Swap title/subtitle strings in JSX.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 215,
+ "tags": [
+  "shader",
+  "webgl",
+  "glsl",
+  "fractal",
+  "generative",
+  "background-effect",
+  "interactive",
+  "mouse",
+  "palette",
+  "psychedelic",
+  "demo",
+  "creative-coding"
+ ],
+ "similar_components": [
+  "lovesickfromthe6ix/revolution-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.1,0.2,0.5)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.263,0.416,0.557)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.5,0.5,0.5)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.9,0.1,0.4)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,1.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 5
+ }
+}

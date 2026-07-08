@@ -1,0 +1,100 @@
+{
+ "uid": "reaviz/components/reaviz/hexagon-map",
+ "name": "HexagonMap",
+ "slug": "hexagon-map",
+ "author": "reaviz",
+ "source_path": "components/reaviz/reaviz__hexagon-map.tsx",
+ "url": "https://21st.dev/@reaviz/components/hexagon-map",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-02-24T05:54:33.925424",
+ "original_prompt": null,
+ "what_it_does": "Exports `HexagonHeatmapReportCard`: a 600×714 SOC dashboard card with a reaviz Heatmap whose cells are custom hexagon symbols (HexagonSymbol component) rendering incident counts by day-of-week (Mon–Sun) × 3-hour buckets, paired with a SequentialLegend using unifyvizWarm. Below: two CountUp-animated stats (Critical/Total Incidents) with trend pills, and a framer-motion staggered metrics list with custom SVG alert icons.",
+ "design_language": "SOC dashboard card in the reaviz incident-report family: rounded-3xl white/black surface, heavy layered shadow stack, monospace numbers. Heatmap uses a 3-color warm scheme (#FFD440 glow → #F8A340 → #E84045) with a custom hexagon cell symbol that offsets even/odd rows for a honeycomb effect. Custom hand-coded SVG alert glyphs.",
+ "aesthetic": "cybersecurity incident report, hexagon heatmap, honeycomb cells, warm palette",
+ "components_breakdown": [
+  "HexagonHeatmapReportCard — default export; 600×714 dashboard card",
+  "Header — title + time-range select (7/30/90 days, UI-only)",
+  "Heatmap (reaviz) — day-of-week rows × 3-hour buckets with custom hexagon cell symbol",
+  "HexagonSymbol — custom HeatmapCell symbol rendering a path-based hexagon with even/odd row offset",
+  "SequentialLegend — vertical gradient legend using reaviz schemes.unifyvizWarm",
+  "Stats — CountUp Critical/Total incidents with trend pills",
+  "Metrics list — Mean Time to Respond / Incident Response Time / Incident Escalation Rate with SVG icons + motion fade",
+  "StatTrendIcon / MetricTrendIndicatorIcon / IconBase / MetricTagIcon / MetricClockIcon / MetricAlertIcon — custom SVGs"
+ ],
+ "key_features": [
+  "Heatmap via reaviz with custom hexagon cell symbol (HexagonSymbol)",
+  "Honeycomb layout: even/odd row offset for hexagon tiling",
+  "SequentialLegend with reaviz schemes.unifyvizWarm",
+  "CountUp animated number roll-up for summary stats",
+  "Framer Motion staggered fade-in for metric rows",
+  "Custom inline SVG alert + trend icons via IconBase path-D helper",
+  "Data validation pass (null/invalid values → 0)",
+  "Heavy layered drop shadow stack for card depth"
+ ],
+ "interactions": [
+  "Change time-range select → no effect on data (UI-only state)",
+  "On mount → metric rows fade/slide in staggered (0 / 0.05 / 0.1s)",
+  "On mount → summary numbers count up from 0 to target over 2.5s"
+ ],
+ "when_to_use": [
+  "SOC dashboards wanting a honeycomb-style incident density visualization",
+  "Hexagon heatmaps with trend KPIs",
+  "Dark-mode-friendly data-viz cards"
+ ],
+ "when_not_to_use": [
+  "Apps without reaviz + framer-motion + react-countup",
+  "Standard rectangular heatmaps (this uses custom hex symbols)",
+  "Use cases requiring real backend fetching on time-range change"
+ ],
+ "accessibility_notes": "Time-range select has aria-label; heatmap container lacks accessible description and trend pills expose no aria-label. Hexagon symbols are decorative SVG paths without aria-hidden.",
+ "customization_guide": "Replace RAW_HEATMAP_DATA and the STAT_ITEMS_DATA / METRIC_LIST_ITEMS_DATA arrays with real data; hexagon cell sizing is controlled by `pathSize` and `slimFactor` constants in HexagonSymbol. The even/odd offset values (6 vs 17) may need tuning for different cell sizes.",
+ "dependencies": {
+  "runtime": [
+   "reaviz",
+   "framer-motion",
+   "react-countup"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 283,
+ "tags": [
+  "heatmap",
+  "hexagon",
+  "honeycomb",
+  "incident-report",
+  "security",
+  "soc",
+  "reaviz",
+  "framer-motion",
+  "countup",
+  "data-viz",
+  "dark-mode",
+  "kpi",
+  "trend",
+  "warm-palette",
+  "svg-icons"
+ ],
+ "similar_components": [
+  "reaviz/heat-map",
+  "reaviz/heat-map-middle",
+  "reaviz/heat-map-xl"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

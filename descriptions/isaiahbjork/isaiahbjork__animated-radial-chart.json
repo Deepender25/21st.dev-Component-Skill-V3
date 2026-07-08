@@ -1,0 +1,92 @@
+{
+ "uid": "isaiahbjork/components/isaiahbjork/animated-radial-chart",
+ "name": "animated-radial-chart",
+ "slug": "animated-radial-chart",
+ "author": "isaiahbjork",
+ "source_path": "components/isaiahbjork/isaiahbjork__animated-radial-chart.tsx",
+ "url": "https://21st.dev/@isaiahbjork/components/animated-radial-chart",
+ "preview_url": "https://cdn.21st.dev/isaiahbjork/animated-radial-chart/default/preview.png?v=1",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-31T20:14:19.590506",
+ "original_prompt": null,
+ "what_it_does": "A half-pipe radial gauge chart that animates from 0 to a target percentage (default 74) over a configurable duration. The base track uses a white-to-gray gradient, the progress arc uses an orange-to-red gradient with a drop shadow, a thin inner line marks the inner edge, and a small extending line follows the progress angle. A gradient-text percentage sits in the center, and 0% / 100% labels appear at the ends.",
+ "design_language": "Polished gauge chart with layered SVG gradients (white-silver base, orange-red progress, white-gray text), drop-shadow filter, and a thin inner reference line. Feels like a fitness or progress dashboard centerpiece.",
+ "aesthetic": "data-viz gauge, progress dashboard widget",
+ "components_breakdown": [
+  "AnimatedRadialChart (named export): SVG half-pipe gauge with animated progress and center label",
+  "Base track: half-circle path with white-to-gray gradient and drop shadow",
+  "Progress arc: motion.path with strokeDasharray/offset driven by useMotionValue",
+  "Inner reference line: 1px gray arc inside the track",
+  "Extending line: motion.line following the progress angle",
+  "Center label: gradient-text percentage using useTransform on animatedValue"
+ ],
+ "key_features": [
+  "Animated progress via framer-motion useMotionValue and animate()",
+  "SVG gradient definitions for base, progress, and text",
+  "Drop shadow filter on the progress arc",
+  "Extending tick line at the progress endpoint",
+  "Gradient-clipped text percentage in center",
+  "0% and 100% labels at the gauge ends",
+  "Configurable value, size, strokeWidth, duration, showLabels"
+ ],
+ "interactions": [
+  "Mount triggers the progress animation to the target value",
+  "Changing the value prop re-animates from current to new value",
+  "Reduced motion not explicitly handled (animation always runs)"
+ ],
+ "when_to_use": [
+  "Dashboard KPIs showing a single percentage metric",
+  "Fitness, progress, or goal-tracking widgets",
+  "Marketing pages with a hero stat (e.g. '74% faster')",
+  "Onboarding completion indicators"
+ ],
+ "when_not_to_use": [
+  "Charts needing multiple data series — this is a single-value gauge",
+  "Mobile layouts at large sizes (default 300px is wide)",
+  "Apps requiring reduced-motion handling for the entrance animation"
+ ],
+ "accessibility_notes": "The chart is a decorative SVG without role='img' or aria-label describing the value. The percentage is rendered via motion spans which may not be reliably announced. There is no reduced-motion fallback.",
+ "customization_guide": "Pass value (0-100), size, strokeWidth, duration, showLabels, className via props. Gradients are defined inline as SVG defs — edit the stop colors to retheme. The half-pipe geometry (Math.PI * radius) is fixed for a 180-degree arc.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 185,
+ "tags": [
+  "radial-chart",
+  "gauge",
+  "data-viz",
+  "svg",
+  "framer-motion",
+  "progress",
+  "kpi",
+  "dashboard",
+  "gradient",
+  "animation",
+  "stats"
+ ],
+ "similar_components": [
+  "isaiahbjork/animated-dashboard-card",
+  "isaiahbjork/weekly-kpi-chart",
+  "isaiahbjork/system-monitor"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

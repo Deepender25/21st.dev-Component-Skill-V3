@@ -1,0 +1,87 @@
+{
+ "uid": "aceternity/aceternity/pulse-beams",
+ "name": "PulseBeams",
+ "slug": "pulse-beams",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__pulse-beams.tsx",
+ "url": "https://21st.dev/@aceternity/components/pulse-beams",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/pulse-beams/default/preview.png?v=1",
+ "video_url": "",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 356,
+ "likes": 9,
+ "bookmarks": 992,
+ "created_at": "2025-02-15T10:21:27.845097",
+ "original_prompt": "Multiple beams that converge into a single point, as seen on Next.js website",
+ "what_it_does": "Renders a configurable SVG containing user-supplied beam paths (with optional connection-point circles) and animates a linearGradient along each path via motion.linearGradient. The gradient has 3 stops (start/middle/end with default cyan/indigo/violet) and the x1/y1/x2/y2 positions animate per beam's gradientConfig.",
+ "design_language": "Pulsing beam SVG visualization in the Aceternity cyan/indigo/violet gradient palette — paths are drawn in a base slate-800 stroke, then a 2px gradient stroke pulses along each path. Optional connection-point circles at user-supplied cx/cy/r positions, filled with baseColor and stroked with accentColor.",
+ "aesthetic": "Pulsing beam network SVG, tech diagram.",
+ "components_breakdown": [
+  "PulseBeams — main component receiving beams[] (path, gradientConfig, connectionPoints), width/height, baseColor, accentColor, gradientColors, children, background",
+  "SVGs — inner component rendering the SVG with all paths + connection points + gradients",
+  "Per-beam base path — stroke=baseColor strokeWidth 1",
+  "Per-beam gradient path — stroke=url(#gradN) strokeWidth 2 strokeLinecap round",
+  "Per-beam motion.linearGradient — animates x1/x2/y1/y2 per gradientConfig",
+  "GradientColors — 3-stop gradient (start opacity 0 → start opacity 1 → middle opacity 1 → end opacity 0)"
+ ],
+ "key_features": [
+  "User-supplied beam paths with per-beam gradientConfig (initial/animate/transition)",
+  "Optional connection-point circles (cx, cy, r) filled with baseColor + accentColor stroke",
+  "3-stop gradient (default cyan #18CCFC, indigo #6344F5, violet #AE48FF)",
+  "Configurable SVG width/height (default 858×434)",
+  "children slot rendered above the SVG (z-10), background slot behind"
+ ],
+ "interactions": [
+  "Purely ambient — motion.linearGradient animates per beam's gradientConfig (typically infinite repeat)",
+  "No user interaction"
+ ],
+ "when_to_use": [
+  "Tech diagrams visualizing data flow or network connections",
+  "Hero backgrounds with custom beam geometry",
+  "Process or pipeline visualizations where the pulse reinforces 'flow'"
+ ],
+ "when_not_to_use": [
+  "Apps without custom beam path data (the component requires user-supplied paths)",
+  "Performance-sensitive pages with many beams (each is a motion.linearGradient)",
+  "Sections requiring reduced-motion (no guard)"
+ ],
+ "accessibility_notes": "Purely decorative SVG with no ARIA. children are rendered above and may be semantic HTML. The motion.linearGradient animations run continuously. No prefers-reduced-motion guard.",
+ "customization_guide": "Pass beams=[{path: 'M0 0 L100 100', gradientConfig: {initial, animate, transition}, connectionPoints?: [{cx, cy, r}]}]. Override gradientColors {start, middle, end}. Adjust width/height (default 858×434). Tune baseColor (slate-800) and accentColor (slate-600). The 3-stop gradient structure is fixed but colors are tunable.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 155,
+ "tags": [
+  "background-effect",
+  "beams",
+  "svg",
+  "pulse",
+  "network",
+  "framer-motion",
+  "tech",
+  "dark-mode",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/background-beams",
+  "aceternity/world-map",
+  "aceternity/background-beams-with-collision"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

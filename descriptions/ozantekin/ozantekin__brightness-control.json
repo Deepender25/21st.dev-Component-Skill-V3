@@ -1,0 +1,85 @@
+{
+ "uid": "ozantekin/components/ozantekin/brightness-control",
+ "name": "brightness-control",
+ "slug": "brightness-control",
+ "author": "ozantekin",
+ "source_path": "components/ozantekin/ozantekin__brightness-control.tsx",
+ "url": "https://21st.dev/@ozantekin/components/brightness-control",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a brightness stepper control with minus and plus icon buttons flanking a center display showing the current brightness level (0-6) and a contextual sun/moon icon. The number animates vertically (slide in/out) on change, the icon swaps between Moon, SunDim and Sun based on level, and the entire group is keyboard accessible with aria-live polite announcements.",
+ "design_language": "Compact system-control widget using rounded-full outline shadcn icon buttons and a centered text-sm display. Dynamic opacity ties the icon visibility to the brightness level, giving a subtle 'lighting up' feel as brightness increases.",
+ "aesthetic": "macOS-style brightness stepper",
+ "components_breakdown": [
+  "BrightnessControl: role=group with sr-only label, manages brightness state (0-6) and exposes decrease/increase handlers",
+  "Decrease button: motion.div wrapping MinusIcon Button, disabled at 0",
+  "Center display: motion.div with dynamic-opacity icon (Moon/SunDim/Sun) and an AnimatePresence number slot",
+  "Increase button: motion.div wrapping PlusIcon Button, disabled at 6"
+ ],
+ "key_features": [
+  "Six-step brightness scale (0..6) with sensible min/max clamping",
+  "Contextual icon: MoonIcon at 0, SunDimIcon at 1-2, SunIcon at 3+",
+  "Dynamic opacity (0.3 at 0, 0.4 + brightness/6*0.6 otherwise) lights up the display",
+  "Number slot animates vertically via AnimatePresence mode='popLayout'",
+  "Buttons scale 1.05 on hover and 0.9 on tap via motion variants",
+  "aria-live='polite' on the display announces changes; aria-labels on buttons"
+ ],
+ "interactions": [
+  "Click minus/plus to decrease/increase brightness by 1",
+  "Hover scales the button 1.05, tap scales 0.9",
+  "Number slot slides vertically when value changes",
+  "Disabled buttons at min/max prevent further change"
+ ],
+ "when_to_use": [
+  "Settings panels adjusting display brightness",
+  "Onboarding flows teaching users about a brightness feature",
+  "Hardware-style UI controls in dashboards or kiosks"
+ ],
+ "when_not_to_use": [
+  "Continuous brightness sliders where steps feel too coarse",
+  "Forms where a simple number input is faster",
+  "Themes without dark mode where the moon icon feels out of place"
+ ],
+ "accessibility_notes": "Group is role=group with aria-labelledby pointing at a sr-only 'Brightness Control' label. Buttons have aria-labels and are disabled at bounds. The display has aria-live='polite' and the number span exposes aria-label='Current brightness is N'. Keyboard users can tab to buttons normally.",
+ "customization_guide": "Max brightness (6) is hardcoded — adjust in decrease/increase handlers. Icons come from lucide-react and the icon-selection logic in getBrightnessIcon can be extended. Colors use shadcn tokens (muted-foreground, foreground, border); the dynamic opacity formula in dynamicOpacity can be retuned.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 121,
+ "tags": [
+  "stepper",
+  "brightness",
+  "control",
+  "framer-motion",
+  "shadcn",
+  "lucide",
+  "accessibility",
+  "settings",
+  "icon-swap",
+  "system-widget"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

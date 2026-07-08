@@ -1,0 +1,99 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/dot-particles",
+ "name": "dot-particles",
+ "slug": "dot-particles",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__dot-particles.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/dot-particles",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A canvas-based click-burst particle background. The canvas is mostly empty until the user clicks — each click spawns 25–40 fast particles plus 8 slower larger particles radiating outward with mild gravity, air resistance and organic sine jitter. Particles fade and shrink over their lifetime (~2–6s) and are removed when off-screen or expired.",
+ "design_language": "Generative particle-burst aesthetic: warm off-white background (#F5F3F0) with mid-gray (#100,100,100) dots that burst outward on click. The visual feel is between a confetti cannon and a sparkler — playful, physical and quietly meditative when idle.",
+ "aesthetic": "click-burst particle canvas background",
+ "components_breakdown": [
+  "DotParticleCanvas (default): canvas component owning refs for time, mouse and particles; runs a rAF loop updating particle physics (gravity, air resistance, sine jitter) and drawing each as a fading circle"
+ ],
+ "key_features": [
+  "Click spawns 25–40 fast particles + 8 slower larger particles",
+  "Particles radiate outward with per-particle angle and speed",
+  "Physics: subtle gravity (vy += 0.02), air resistance (vx/vy *= 0.995)",
+  "Organic sine jitter on x/y for non-linear motion",
+  "Per-particle life-based alpha fade and size shrink",
+  "Particles removed when off-screen or expired (~2–6s lifetime)",
+  "DPR-aware canvas resize for crisp rendering on retina",
+  "Configurable backgroundColor, particleColor, animationSpeed"
+ ],
+ "interactions": [
+  "Click to spawn a particle burst at the cursor",
+  "Window resize triggers canvas resize"
+ ],
+ "when_to_use": [
+  "Hero or section background that wants a playful click-burst particle effect",
+  "Interactive art piece or 404 page that rewards clicking",
+  "Pages wanting a calm, mostly-empty canvas that comes alive on click"
+ ],
+ "when_not_to_use": [
+  "Backgrounds needing constant ambient motion (this is click-driven)",
+  "Accessibility-critical contexts — no reduced-motion fallback and no keyboard interaction",
+  "Mobile-first pages where click bursts feel out of place"
+ ],
+ "accessibility_notes": "The canvas is purely decorative but has no aria-hidden attribute. There is no reduced-motion fallback; the rAF loop runs regardless of prefers-reduced-motion. Mouse-only interaction — no keyboard, no touch fallback beyond mouse events.",
+ "customization_guide": "Tune colors via backgroundColor and particleColor props (particleColor is an 'r, g, b' string). Adjust particle counts via the numParticles (25 + random*15) and the secondary 8-particle loop. Adjust physics via the gravity (0.02), air resistance (0.995) and organic jitter constants. Adjust loop speed with animationSpeed.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 219,
+ "tags": [
+  "canvas",
+  "background-effect",
+  "particles",
+  "click-burst",
+  "physics",
+  "generative",
+  "mouse-interaction",
+  "creative-coding",
+  "marketing",
+  "playful"
+ ],
+ "similar_components": [
+  "uilayout.contact/dots-pattern",
+  "uilayout.contact/delicate-ascii-dots",
+  "uilayout.contact/flowing-ribbons-effect",
+  "uilayout.contact/smooth-wavy-canvas"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#f5f3f0",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#f5f3f0). Find/replace in source.",
+  "color_count_detected": 1
+ }
+}

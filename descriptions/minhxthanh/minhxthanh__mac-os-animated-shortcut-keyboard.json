@@ -1,0 +1,89 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/mac-os-animated-shortcut-keyboard",
+ "name": "mac-os-animated-shortcut-keyboard",
+ "slug": "mac-os-animated-shortcut-keyboard",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__mac-os-animated-shortcut-keyboard.tsx",
+ "url": "https://21st.dev/@thanh/components/mac-os-animated-shortcut-keyboard",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/mac-os-animated-shortcut-keyboard/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/mac-os-animated-shortcut-keyboard/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 695,
+ "likes": 0,
+ "bookmarks": 1055,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a detailed Mac keyboard that auto-demonstrates the CMD+C → CMD+V shortcut with glowing pressed keys and a phased 8-step animation sequence",
+ "what_it_does": "Renders a detailed Mac keyboard (function row, number row, QWERTY row, home row, bottom row, control row) with realistic zinc-on-black keys, inline SVG icons for brightness/volume/playback/etc., and an 8-phase auto-animation sequence that demonstrates CMD+C then CMD+V. Pressed keys (CMD_LEFT, C, V) glow blue (box-shadow + smoothBreathing 2.5s keyframe) and lift slightly. A centered 'As simple as copy and paste' headline sits above with a blue→purple→pink gradient on 'copy and paste'.",
+ "design_language": "Hyper-detailed Mac keyboard replica with zinc-600→zinc-800 gradient key bodies, #1A191D→#0A090D inner boxes, inset box-shadow for depth, and a 1.7× scale + 12° rotateX perspective tilt. Pressed keys get a blue glow (4px → 12px → 20px shadow with #3b82f6) and a smoothBreathing keyframe animation. The headline uses bg-clip-text with blue-400 → purple-500 → pink-400 gradient.",
+ "aesthetic": "Hyper-detailed Mac keyboard auto-demonstrating CMD+C/CMD+V with glowing pressed keys.",
+ "components_breakdown": [
+  "20+ inline SVG icon components (BrightnessLow/High, MissionControl, Search, Microphone, Moon, Rewind, PlayPause, FastForward, Mute, VolumeDown/Up, Power, Globe, Control, Option, Command, ArrowUp/Down/Left/Right)",
+  "Key — reusable key component with isPressed prop driving the blue glow + smoothBreathing animation, gradient body, inset shadow, and hover/active scale",
+  "Keyboard — assembles 6 rows of keys (function, number, QWERTY, home, bottom, control) with proper Mac layout",
+  "MacOSKeyboard (default export) — top-level component with pressedKeys state, currentState label, timeRemaining countdown, and an 8-phase setTimeout-driven animation sequence"
+ ],
+ "key_features": [
+  "20+ inline SVG icons for Mac function keys (brightness, mission control, search, microphone, moon, playback, volume, power, globe, control, option, command, arrows)",
+  "6 keyboard rows: function (esc + F1-F12 + power), number (~`-+= and delete), QWERTY (tab + Q-P + brackets + backslash), home (caps lock + A-L + colon/quote + enter), bottom (shift + Z-M + comma/period/slash + shift), control (fn + control + option + cmd + space + cmd + option + arrows)",
+  "Per-key gradient body: zinc-600 → zinc-800 outer, #1A191D → #0A090D inner",
+  "Inset box-shadow on inner key for depth: rgb(13,13,15) 0px -0.5px 2px 0px inset, etc.",
+  "Pressed key state: blue glow (4px 2px + 12px + 20px rgba shadows with #3b82f6) + translateY(-1px) scale(1.02) + smoothBreathing 2.5s keyframe",
+  "smoothBreathing keyframe: 0%/100% (4px+12px+20px shadows, -1px/1.02 scale) ↔ 50% (8px+24px+36px shadows, -2px/1.03 scale)",
+  "8-phase animation sequence: CMD_ONLY_FOR_C (300ms) → CMD_C (4700ms) → CMD_ONLY_AFTER_C (300ms) → PAUSE_AFTER_C (2700ms) → CMD_ONLY_FOR_V (300ms) → CMD_V (4700ms) → CMD_ONLY_AFTER_V (300ms) → PAUSE_AFTER_V (2700ms) → restart",
+  "Per-phase timeRemaining countdown via setInterval (10ms or 100ms tick)",
+  "1.7× scale + 12° rotateX perspective tilt on the keyboard",
+  "Headline 'As simple as copy and paste' with bg-clip-text gradient (blue-400 → purple-500 → pink-400) on 'copy and paste'",
+  "Dark gradient backdrop: from-gray-900 via-slate-900 to-black",
+  "Hover on keys: scale-[0.98], active: scale-[0.96]"
+ ],
+ "interactions": [
+  "On mount (after 1s delay) — 8-phase sequence auto-plays: CMD glows, then CMD+C, then release C, pause, then CMD glows again, CMD+V, release V, pause, loop",
+  "Hover any key — scales to 0.98, shadow disappears",
+  "Click any key — scales to 0.96"
+ ],
+ "when_to_use": [
+  "Marketing pages for productivity apps that emphasize keyboard shortcuts",
+  "Tutorial or onboarding screens teaching CMD+C/CMD+V",
+  "Creative agency sites showcasing detailed UI replicas",
+  "Anywhere a hyper-realistic Mac keyboard auto-demo fits the brand"
+ ],
+ "when_not_to_use": [
+  "Apps that disallow inline <style> blocks (CSP)",
+  "Performance-critical mobile pages — 100+ keys + 8-phase setTimeout cascade + smoothBreathing animation is heavy",
+  "Reduced-motion contexts — the sequence loops infinitely with no pause",
+  "Use cases needing real keyboard input (this is purely a visual demo)"
+ ],
+ "accessibility_notes": "The keyboard is purely decorative — keys are <div> elements without role/tabindex/aria-label. The headline uses semantic h1 (good). The pressed-key glow is visual only. No reduced-motion fallback exists. If used as a real input method, massive a11y work would be needed (role='button' per key, keyboard handler, aria-pressed). As a decorative demo, marking the keyboard aria-hidden and adding a sr-only description would help.",
+ "customization_guide": "The 8-phase timing (300ms/4700ms/2700ms etc.) can be tuned in the useEffect setTimeout cascade. The pressed key IDs ('CMD_LEFT', 'C', 'V') can be changed to demonstrate different shortcuts. The smoothBreathing keyframe duration (2.5s) and shadow values can be tuned. The keyboard scale (1.7×) and rotateX (12°) can be adjusted. The headline copy and gradient colors can be swapped inline.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 571,
+ "tags": [
+  "keyboard",
+  "mac",
+  "animation",
+  "shortcut",
+  "marketing",
+  "tailwind",
+  "interactive",
+  "replica",
+  "dark-ui",
+  "glow"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

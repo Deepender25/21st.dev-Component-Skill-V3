@@ -1,0 +1,81 @@
+{
+ "uid": "victorwelander/components/victorwelander/gooey-text-morphing",
+ "name": "GooeyText",
+ "slug": "gooey-text-morphing",
+ "author": "victorwelander",
+ "source_path": "components/victorwelander/victorwelander__gooey-text-morphing.tsx",
+ "url": "https://21st.dev/@victorwelander/components/gooey-text-morphing",
+ "preview_url": "https://cdn.21st.dev/03b9d35c-3a91-4b67-939a-4eb1b4e7d97c/default/preview/1735958564339.png",
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 4132,
+ "likes": 109,
+ "bookmarks": 196,
+ "created_at": "2025-01-03T23:09:24.641104",
+ "original_prompt": "Gooey text morphing animation",
+ "what_it_does": "A canvas-free gooey text morph effect that cycles through an array of strings. Two overlapping spans are blurred and cross-faded using `requestAnimationFrame`, while an SVG `feColorMatrix` threshold filter merges them into a single blob-like shape during the morph transition.",
+ "design_language": "Bold typographic animation — large text-6xl/60pt foreground-colored spans, blurred transition with opacity easing powered by `Math.pow(fraction, 0.4)`. The SVG gooey filter is the magic — its alpha threshold creates the liquid look.",
+ "aesthetic": "liquid text morph, experimental hero animation",
+ "components_breakdown": [
+  "GooeyText — main component, owns refs and rAF animation loop",
+  "Inline SVG with `feColorMatrix` threshold filter (id='threshold')",
+  "Two stacked spans (text1Ref / text2Ref) manipulated via direct DOM style"
+ ],
+ "key_features": [
+  "Pure JS animation loop using `requestAnimationFrame` (no Framer Motion)",
+  "Adjustable `morphTime` (1s default) and `cooldownTime` (0.25s default)",
+  "SVG gooey filter (alpha threshold -140) creates the liquid blend",
+  "Cycles through arbitrary number of input texts",
+  "Direct DOM manipulation for performance (no React re-renders during animation)"
+ ],
+ "interactions": [
+  "Auto-cycles — no user input needed",
+  "Each morph: blur crossfade between two strings"
+ ],
+ "when_to_use": [
+  "Hero section animated wordmark cycling through brand values",
+  "Portfolio landing pages wanting a striking text effect",
+  "Demo/showcase pages where the typography IS the experience"
+ ],
+ "when_not_to_use": [
+  "Long-form readable text — blur + morph hurts legibility",
+  "Performance-constrained mobile pages — rAF + heavy blur is expensive",
+  "Accessibility-critical copy that must be read clearly"
+ ],
+ "accessibility_notes": "Animated text is invisible to SR users since spans are populated via direct textContent. Provide a visually hidden static list of the words for SR. The animation respects no `prefers-reduced-motion` media query — add one manually.",
+ "customization_guide": "Pass `texts` array, optionally tune `morphTime` and `cooldownTime`. Override text size and color via `textClassName`. The gooey threshold (-140 in the feColorMatrix) can be tweaked to adjust how 'liquid' vs 'crisp' the morph looks.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 134,
+ "tags": [
+  "text-animation",
+  "morph",
+  "gooey",
+  "svg-filter",
+  "hero",
+  "typography",
+  "experimental",
+  "request-animation-frame",
+  "blur",
+  "cycle"
+ ],
+ "similar_components": [
+  "waleedkibhen/silk-background-animation",
+  "xordev/atc-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,91 @@
+{
+ "uid": "aceternity/aceternity/file-upload",
+ "name": "FileUpload",
+ "slug": "file-upload",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__file-upload.tsx",
+ "url": "https://21st.dev/@aceternity/components/file-upload",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/file-upload.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/file-upload.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 608,
+ "likes": 27,
+ "bookmarks": 210,
+ "created_at": "2024-12-03T11:43:00.903272",
+ "original_prompt": "A minimal file upload form with background grid, drag and drop, and micro interactions.",
+ "what_it_does": "A drag-and-drop file upload zone (powered by react-dropzone) that shows a GridPattern background and an IconUpload prompt. When files are dropped or selected, they appear as motion.div cards showing name, size in MB, type, and last-modified date with layout animations. Hovering the dropzone shifts the placeholder card and reveals a dashed sky-400 border.",
+ "design_language": "Dropzone upload card in the Aceternity dark/light neutral palette — rounded-lg container with GridPattern (41×11 checker of small rounded tiles) inside a radial mask. File cards use bg-white/dark:bg-neutral-900 with shadow-input. The dashed sky-400 border appears on hover/drag via the secondaryVariant.",
+ "aesthetic": "Dropzone file upload, SaaS document intake.",
+ "components_breakdown": [
+  "FileUpload — main component with useDropzone (multiple=false, noClick=true) and onChange callback",
+  "GridPattern — decorative 41×11 checker of rounded tiles with shadow-inset alternating",
+  "Dropzone area — motion.div with mainVariant (translate +20,-20 opacity 0.9) on hover",
+  "File card — motion.div with layoutId showing name, size, type, lastModified",
+  "Hidden input — ref'd <input type='file'> triggered by handleClick"
+ ],
+ "key_features": [
+  "react-dropzone integration (multiple=false, noClick=true, onDrop callback)",
+  "GridPattern checker background (41 cols × 11 rows) with radial mask",
+  "Per-file card with name, size (MB), type, lastModified date",
+  "Layout animations (layoutId) for smooth card add/remove",
+  "Drag-active state shows 'Drop it' text + IconUpload",
+  "Hover/drag border (dashed sky-400) via secondaryVariant"
+ ],
+ "interactions": [
+  "Click the dropzone triggers the hidden file input",
+  "Drag files over the dropzone shows the 'Drop it' state + dashed border",
+  "Drop files calls handleFileChange → setFiles + onChange callback",
+  "Hover shifts the placeholder card and reveals dashed border"
+ ],
+ "when_to_use": [
+  "Document upload forms (PDFs, images, contracts)",
+  "Avatar or profile picture upload (single file)",
+  "Anywhere a dropzone UX is preferred over a plain file input"
+ ],
+ "when_not_to_use": [
+  "Multi-file bulk uploads — multiple is hardcoded to false",
+  "Forms requiring server-side upload progress (this is client-side only)",
+  "Mobile-only contexts — drag-and-drop is desktop-centric"
+ ],
+ "accessibility_notes": "The dropzone is a motion.div with onClick — no role='button', no keyboard handler, no aria-label. The hidden input is not focusable from the keyboard. Screen readers will not announce the dropzone as interactive. Add role='button' tabIndex=0 and onKeyDown=Enter for a11y.",
+ "customization_guide": "Pass onChange(files: File[]) to handle selected files. Set multiple=true in useDropzone for multi-file. Replace IconUpload with any @tabler/icons-react glyph. The GridPattern tile size (w-10 h-10) and grid (41×11) are tunable. File card fields are hardcoded — extend for thumbnails or progress bars.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "@tabler/icons-react",
+   "react-dropzone"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 193,
+ "tags": [
+  "file-upload",
+  "dropzone",
+  "react-dropzone",
+  "form",
+  "drag-and-drop",
+  "framer-motion",
+  "tabler-icons",
+  "saas",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/signup-form",
+  "aceternity/placeholders-and-vanish-input",
+  "aceternity/focus-cards"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

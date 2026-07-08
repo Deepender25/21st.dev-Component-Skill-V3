@@ -1,0 +1,115 @@
+{
+ "uid": "21stdev/21stdev/question-tool",
+ "name": "QuestionTool",
+ "slug": "question-tool",
+ "author": "21stdev",
+ "source_path": "components/21stdev/21stdev__question-tool.tsx",
+ "url": "https://21st.dev/@21st.dev/components/question-tool",
+ "preview_url": "https://cdn.21st.dev/21st.dev/question-tool/default/preview.1777645586738.png",
+ "video_url": "https://cdn.21st.dev/21st.dev/question-tool/default/video.1777645586738.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 109,
+ "created_at": "2026-05-01T14:26:24.795766",
+ "original_prompt": "Clarifying-question form for agents. Single / multi / text answer kinds with optional custom input. Self-contained port from 21st.dev Agent Elements.",
+ "what_it_does": "Renders a clarifying-question form for agents. Supports three question kinds: single (radio-style with A/B/C/D badges), multi (checkbox-style with min/max selections), and text (textarea). Optional allowCustom adds a free-text input row with its own badge. Multi-question flows are supported with previous/next navigation and a final summary state that lists all answers. Each question can be skipped. Controlled (questionIndex) or uncontrolled usage is supported. Submission enforces validation rules per kind before enabling the submit button.",
+ "design_language": "Compact form card in the agent-trace idiom: neutral-50/900 outer with hairline border, 28px header bar with question icon + \"Question\" label + optional prev/next nav. Options are full-width rows with A/B/C/D badges (blue-500 when selected, neutral-200 when not). Submit button is a small blue-500 primary. Active scale-[0.98] press feedback throughout.",
+ "aesthetic": "Compact agent clarifying-question form with multi-step support.",
+ "components_breakdown": [
+  "QuestionTool: top-level stateful question card with multi-step support",
+  "QuestionPrompt: per-question form (single/multi/text + custom + nav + submit)",
+  "formatAnswer: humanizes an answer for the summary state"
+ ],
+ "key_features": [
+  "Three question kinds: single (radio), multi (checkbox with min/max), text",
+  "Optional allowCustom free-text input row with badge",
+  "Multi-question flows with previous/next navigation and 1-of-N counter",
+  "Final summary state listing all answers when complete",
+  "Skip support (returns { kind: \"skip\" })",
+  "Controlled (questionIndex) or uncontrolled usage",
+  "Per-kind submit validation (e.g., single requires exactly 1)",
+  "Active scale-[0.98] press feedback",
+  "Dark-mode aware"
+ ],
+ "interactions": [
+  "Click an option to select (single replaces, multi toggles)",
+  "Type in custom input to add/remove the custom badge",
+  "Type in textarea for text-kind questions",
+  "Click Previous/Next to navigate multi-question flows",
+  "Click Skip to skip the current question",
+  "Click Send (or Next) to submit; disabled until validation passes"
+ ],
+ "when_to_use": [
+  "Agent UIs that ask clarifying questions before proceeding",
+  "Multi-step surveys or onboarding-style prompts inside a chat transcript",
+  "Anywhere you need a compact form with single/multi/text answer kinds"
+ ],
+ "when_not_to_use": [
+  "Long surveys with branching logic (this is linear)",
+  "Apps that need rich form fields (dates, sliders, file uploads)",
+  "Apps not using Tailwind"
+ ],
+ "accessibility_notes": "Options are real <button>s but use badge + label rather than native radio/checkbox inputs, so screen readers won't announce selection state. Text question uses a native <textarea>. Navigation buttons have aria-labels. No focus management between questions.",
+ "customization_guide": "Pass questions (array of { kind, title, options?, allowCustom?, ... }), optional questionIndex/totalQuestions for controlled nav, onSubmitAnswer, and optional output (with answer) to render the summary state. To rebrand the badge/primary color, edit the blue-500 utility classes.",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 584,
+ "tags": [
+  "form",
+  "question",
+  "ai-agent",
+  "single-choice",
+  "multi-choice",
+  "text-input",
+  "multi-step",
+  "tailwind",
+  "dark-mode",
+  "validation",
+  "minimalist"
+ ],
+ "similar_components": [
+  "21stdev/suggestions",
+  "21stdev/plan-tool",
+  "21stdev/todo-tool"
+ ],
+ "variants": [
+  {
+   "uid": "21stdev/21stdev__question-tool__multiple-choice",
+   "author": "21stdev",
+   "name": "QuestionTool",
+   "slug": "question-tool",
+   "url": "https://21st.dev/@21st.dev/components/question-tool/multiple-choice",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 8
+  },
+  {
+   "uid": "21stdev/21stdev__question-tool__text-answer",
+   "author": "21stdev",
+   "name": "QuestionTool",
+   "slug": "question-tool",
+   "url": "https://21st.dev/@21st.dev/components/question-tool/text-answer",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 6
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

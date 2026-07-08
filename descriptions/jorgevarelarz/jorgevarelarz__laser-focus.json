@@ -1,0 +1,106 @@
+{
+ "uid": "jorgevarelarz/components/jorgevarelarz/laser-focus",
+ "name": "laser-focus",
+ "slug": "laser-focus",
+ "author": "jorgevarelarz",
+ "source_path": "components/jorgevarelarz/jorgevarelarz__laser-focus.tsx",
+ "url": "https://21st.dev/@jorgevarelarz/components/laser-focus",
+ "preview_url": "https://cdn.21st.dev/jorgevarelarz/laser-focus/default/preview.1782554812217.png",
+ "video_url": "https://cdn.21st.dev/jorgevarelarz/laser-focus/default/video.1782554812217.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 3,
+ "created_at": "2026-06-27T10:06:56.140521",
+ "original_prompt": "Animated \"laser focus\" hero background. Beams of light fan out from a focal point and sweep slowly, rendered with a full-screen WebGL shader. Zero dependencies, configurable colors, and respects prefers-reduced-motion.\n",
+ "what_it_does": "Renders a full-screen WebGL canvas that fans out animated light beams from a bottom focal point, sweeping slowly with sinusoidal motion and additive blending. The shader compiles a vertex/fragment pair at runtime, supports configurable primary/secondary/deep colors, beam count and speed via props, and halts animation (drawing a single static frame) when prefers-reduced-motion is set. It cleans up GL resources and the animation loop on unmount.",
+ "design_language": "Cinematic neon-noir with a deep crimson-to-indigo gradient base, hot additive light cores, and a soft glow falloff that fades toward the top edge. The visual mass sits low and radiates upward, evoking a stage spotlight or synthwave horizon. It is unapologetically decorative rather than functional.",
+ "aesthetic": "Cyberpunk hero backdrop with a brooding crimson laser-pulpit feel.",
+ "components_breakdown": [
+  "LaserField (default export) — React component that owns the canvas, WebGL program, RAF loop, resize handling, and cleanup",
+  "hexToRGB — utility converting hex colors to normalized 0–1 RGB triples for shader injection",
+  "buildFrag — builds the GLSL fragment shader source with injected colors and beam count",
+  "compile — low-level helper that creates, compiles, and validates a single WebGL shader"
+ ],
+ "key_features": [
+  "Raw WebGL with zero runtime dependencies (only React)",
+  "Configurable primary, secondary, deep colors, beam count, and speed props",
+  "Honors prefers-reduced-motion by rendering a single static frame",
+  "DPR-aware canvas sizing capped at 1.75x for performance",
+  "Additive blending with smoothstep beam cores and inverse-distance glow",
+  "Proper cleanup of program, shaders, buffers, RAF, and resize listener"
+ ],
+ "interactions": [
+  "Auto-animates via requestAnimationFrame; no direct user interaction",
+  "Resizes responsively when the parent element or window changes size"
+ ],
+ "when_to_use": [
+  "Behind a dark marketing hero or product launch page",
+  "As the ambient background for a fintech, AI, or sci-fi landing page",
+  "When you need a striking zero-dependency WebGL visual that respects a11y motion preferences"
+ ],
+ "when_not_to_use": [
+  "Anywhere readability of overlaid text is critical without heavy scrim",
+  "On pages where WebGL is unsupported or battery/perf is a concern",
+  "Light-mode UIs — the palette is tuned for dark backgrounds"
+ ],
+ "accessibility_notes": "The canvas is marked aria-hidden and the component respects prefers-reduced-motion, freezing to a single frame. It is purely decorative, so screen-reader users are not impacted, but authors must ensure any foreground content remains readable over the high-contrast beams.",
+ "customization_guide": "Colors, beam count, and speed are all props — pass primary/secondary/deep hex strings, beams, and speed to retune the look instantly. The focal point, beam angle math, and glow falloff live inside the GLSL string and would require editing the fragment shader source to reshape.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 205,
+ "tags": [
+  "background-effect",
+  "webgl",
+  "shader",
+  "hero",
+  "neon",
+  "cyberpunk",
+  "gradient",
+  "animation",
+  "spotlight",
+  "marketing",
+  "reduced-motion",
+  "canvas"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#2e0a14",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#8f0b1e",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ff3b47",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "inline-hex"
+  ],
+  "customization_notes": "Contains inline hex colors (#2e0a14, #8f0b1e, #ff3b47). Find/replace in source.",
+  "color_count_detected": 3
+ }
+}

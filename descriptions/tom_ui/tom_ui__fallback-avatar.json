@@ -1,0 +1,120 @@
+{
+ "uid": "tom_ui/components/tom_ui/fallback-avatar",
+ "name": "FallbackAvatar",
+ "slug": "fallback-avatar",
+ "author": "tom_ui",
+ "source_path": "components/tom_ui/tom_ui__fallback-avatar.tsx",
+ "url": "https://21st.dev/@tom_ui/components/fallback-avatar",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-09T23:00:00",
+ "original_prompt": null,
+ "what_it_does": "Generates a deterministic WebGL-rendered avatar from a name string, producing a unique gradient blob pattern with three animated color centers. The avatar hashes the name to derive a hue (via OKLCH color space), randomly positions three blob centers, and renders them via a fragment shader. By default it renders a static frame, and when `animated` is true (default), it animates on hover with breathing blob motion and color shifts.",
+ "design_language": "Generative identicon avatar — three soft radial-gradient blobs blended additively over a black background, with hues derived from a hash of the name. The fragment shader uses sinusoidal breathing motion on each blob's center and radius for an organic, lava-lamp feel. OKLCH color space produces perceptually consistent lightness across hues.",
+ "aesthetic": "generative avatar, gradient blobs, webgl identicon",
+ "components_breakdown": [
+  "FallbackAvatar — main canvas component with name, size, animated props",
+  "hashString — cyrmul-based string hash returning two 32-bit integers",
+  "mulberry32 — seeded PRNG for deterministic blob positions",
+  "deriveHue — derives a hue (0-360) from the hash",
+  "oklchToRgb — OKLCH to RGB color space conversion",
+  "getColors — returns two colors (light + dark) derived from the hash hue",
+  "computeUniforms — bundles all shader uniforms from a name",
+  "ensureGL — lazily initializes a shared WebGL context",
+  "renderToCanvas — renders the shader to the target canvas via the shared GL context"
+ ],
+ "key_features": [
+  "Deterministic per-name avatar generation (same name → same avatar)",
+  "OKLCH color space for perceptually consistent lightness",
+  "Three animated blob centers with sinusoidal breathing",
+  "Lazy-initialized shared WebGL context (one canvas for all avatars)",
+  "Static by default, animates on hover when `animated` is true",
+  "DPR-aware crisp rendering"
+ ],
+ "interactions": [
+  "Hover (when animated): blob centers breathe and shift colors via shader time uniform",
+  "Mouse leave: animation pauses and holds last frame"
+ ],
+ "when_to_use": [
+  "User list avatars when no profile image is available",
+  "Comment thread fallbacks for anonymous users",
+  "Dashboard user tiles needing visual distinction per user",
+  "Generative art-style profile placeholders"
+ ],
+ "when_not_to_use": [
+  "Pages where WebGL is unavailable (component silently renders empty canvas)",
+  "Lists with hundreds of avatars (each maintains its own canvas + GL state)",
+  "Apps requiring photographic user images"
+ ],
+ "accessibility_notes": "The canvas has no alt text — wrap with `aria-label` or `role=\"img\"` to convey the user identity. Decorative by default.",
+ "customization_guide": "Pass a unique `name` (e.g. email or username) for deterministic generation. Tune `size` (px) and toggle `animated` (default true) for hover motion. The OKLCH lightness/chroma values are hardcoded in `getColors` — edit to shift the palette.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 314,
+ "tags": [
+  "avatar",
+  "fallback",
+  "generative",
+  "webgl",
+  "shader",
+  "identicon",
+  "oklch",
+  "hash",
+  "deterministic",
+  "animation",
+  "hover-animation",
+  "fragment-shader"
+ ],
+ "similar_components": [
+  "tom_ui/fallback-avatar/animated",
+  "tom_ui/fallback-avatar/sizes"
+ ],
+ "variants": [
+  {
+   "uid": "tom_ui/tom_ui__fallback-avatar__animated",
+   "author": "tom_ui",
+   "name": "FallbackAvatar",
+   "slug": "fallback-avatar",
+   "url": "https://21st.dev/@tom_ui/components/fallback-avatar/animated",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 12
+  },
+  {
+   "uid": "tom_ui/tom_ui__fallback-avatar__sizes",
+   "author": "tom_ui",
+   "name": "FallbackAvatar",
+   "slug": "fallback-avatar",
+   "url": "https://21st.dev/@tom_ui/components/fallback-avatar/sizes",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 1
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

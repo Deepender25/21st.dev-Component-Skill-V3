@@ -1,0 +1,86 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/economic-calendar",
+ "name": "economic-calendar",
+ "slug": "economic-calendar",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__economic-calendar.tsx",
+ "url": "https://21st.dev/@ravikatiyar/economic-calendar",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-07-18T08:39:24.159896",
+ "original_prompt": null,
+ "what_it_does": "A forwardRef EconomicCalendar displaying a horizontally scrollable row of event cards, each showing time, country flag (from flagcdn.com), event name, a 3-bar volatility icon, and Actual/Forecast/Prior values. The header has ChevronLeft/Right scroll buttons that appear conditionally based on scroll position, scrolling 80% of the container width per click. Events stagger in on mount with spring physics, and a 'See all market events' link sits at the bottom.",
+ "design_language": "shadcn/ui-flavored fintech calendar with rounded-2xl event cards, red-tinted time badges, flagcdn.com country flag thumbnails, and a 3-bar volatility icon (high=3 bars, medium=2, low=1). The horizontal scroll container uses scrollbar-hide for a clean look, and the conditional scroll buttons fade/scale in via framer-motion.",
+ "aesthetic": "fintech economic calendar, horizontal-scroll event rail, shadcn trading widget",
+ "components_breakdown": [
+  "EconomicCalendar — forwardRef main component with header, scrollable event rail, and footer link",
+  "VolatilityIcon — inline component rendering 1/2/3 vertical bars based on impact level",
+  "EconomicEvent — interface for {countryCode, time, eventName, actual, forecast, prior, impact}",
+  "handleScroll / scroll — inline functions for tracking and triggering horizontal scroll"
+ ],
+ "key_features": [
+  "Horizontally scrollable event rail with scrollbar-hide",
+  "Conditional ChevronLeft/Right scroll buttons that appear/disappear based on scroll position",
+  "Each click scrolls 80% of the container width with smooth behavior",
+  "3-bar VolatilityIcon colored by impact level (high/medium/low)",
+  "Country flags loaded from flagcdn.com/w40/{countryCode}.png",
+  "Staggered spring mount animation for event cards"
+ ],
+ "interactions": [
+  "Scroll horizontally to update left/right button visibility",
+  "Click ChevronLeft/Right to scroll 80% of container width",
+  "Hover an event card to intensify its shadow"
+ ],
+ "when_to_use": [
+  "Trading or fintech dashboards showing economic events",
+  "News sites displaying a calendar of market-moving releases",
+  "Analytics panels needing a compact horizontal event rail"
+ ],
+ "when_not_to_use": [
+  "Vertical calendar layouts — this is horizontal-scroll only",
+  "Apps where flagcdn.com is unavailable — flags would break",
+  "Pages without framer-motion — the staggered mount is the only motion"
+ ],
+ "accessibility_notes": "Scroll buttons have aria-label='Scroll left'/'Scroll right'. Event cards have country flag alt text. The horizontal scroll container is keyboard-scrollable natively, but the buttons are conditionally rendered (not just visually hidden), which can shift keyboard focus order.",
+ "customization_guide": "Pass title and events[{countryCode, time, eventName, actual, forecast, prior, impact}] via props. To change scroll distance, edit the 0.8 multiplier in scroll(); to retheme impact colors, edit the VolatilityIcon bar styling.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 210,
+ "tags": [
+  "economic-calendar",
+  "fintech",
+  "horizontal-scroll",
+  "shadcn",
+  "framer-motion",
+  "stagger-animation",
+  "trading",
+  "events",
+  "dashboard",
+  "volatility",
+  "country-flags"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

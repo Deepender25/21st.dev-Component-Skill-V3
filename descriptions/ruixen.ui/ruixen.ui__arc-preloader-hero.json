@@ -1,0 +1,91 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/arc-preloader-hero",
+ "name": "arc-preloader-hero",
+ "slug": "arc-preloader-hero",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__arc-preloader-hero.tsx",
+ "url": "https://21st.dev/@ruixenui/components/arc-preloader-hero",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/arc-preloader-hero/default/preview.1758446482275.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/arc-preloader-hero/default/video.1758446482275.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-21T09:21:26.235752",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen hero preloader that cycles through greeting words (Quiet, Sharp, Calm, ...) then lifts a curved SVG curtain upward to reveal the children content beneath. Uses motion/react's animate to drive a 0→1 progress mapped to a quadratic-bezier arc path, with optional sessionStorage suppression to play once per session.",
+ "design_language": "Editorial intro overlay: dark foreground surface, large centered tracking-tight greeting text, and an SVG arc rising from below as a curtain wipe. Honors useReducedMotion by skipping straight to 'done'.",
+ "aesthetic": "Cinematic landing hero with a curved curtain reveal.",
+ "components_breakdown": [
+  "ArcRevealHero (named + default export) — section with phase state machine (intro/reveal/done)",
+  "DEFAULT_GREETINGS — Quiet, Sharp, Calm, Crafted, Considered, Composed, Honest, Ready",
+  "arcPath motion transform — quadratic bezier path driven by progress motion value",
+  "Cycled greeting span — AnimatePresence-driven fade/slide between greetings",
+  "Rising curtain SVG — motion.path filled with var(--background) wiping upward"
+ ],
+ "key_features": [
+  "Three-phase state machine: intro → reveal → done",
+  "Cycles a configurable greetings array with hold duration",
+  "Curved SVG curtain driven by a single 0→1 motion value",
+  "Quadratic bezier arc path computed via useTransform",
+  "useReducedMotion support skips intro entirely",
+  "Optional sessionStorage key to play once per session",
+  "Configurable greetingHold, revealDuration and className hooks",
+  "Children content sits beneath and is revealed after the curtain"
+ ],
+ "interactions": [
+  "Greeting words fade in/out sequentially during intro",
+  "Curved curtain rises from below during reveal",
+  "Reduced-motion users skip directly to the revealed children",
+  "SessionStorage prevents replay within the same session"
+ ],
+ "when_to_use": [
+  "Landing pages wanting a cinematic intro before content",
+  "Brand sites that benefit from a word-by-word preloader",
+  "Editorial portfolios with a curtain-reveal hero",
+  "Product launches teasing tone words before the CTA"
+ ],
+ "when_not_to_use": [
+  "Content pages where every mount should show content immediately",
+  "SEO-critical first paint (the intro hides children until done)"
+ ],
+ "accessibility_notes": "Honors prefers-reduced-motion via useReducedMotion and skips to the revealed state, and the section has aria-label='Hero'. The SVG curtain is aria-hidden. Greetings use motion spans without aria-live, so the cycling text is not announced.",
+ "customization_guide": "Pass your own greetings array (with optional lang per item), tune greetingHold and revealDuration, and supply className hooks for intro, greeting, reveal and outer section. Set storageKey to play once per session. Children become the revealed landing content.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 204,
+ "tags": [
+  "hero",
+  "preloader",
+  "curtain-reveal",
+  "svg",
+  "motion",
+  "tailwind",
+  "intro",
+  "landing-page",
+  "cinematic",
+  "reduced-motion"
+ ],
+ "similar_components": [
+  "ruixen.ui/preview-switch-hero",
+  "ruixen.ui/home-section",
+  "ruixen.ui/loading-circle"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

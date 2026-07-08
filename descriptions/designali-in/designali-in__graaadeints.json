@@ -1,0 +1,90 @@
+{
+ "uid": "designali-in/components/designali-in/graaadeints",
+ "name": "GradientGenerator",
+ "slug": "graaadeints",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__graaadeints.tsx",
+ "url": "https://21st.dev/@aliimam/components/graaadeints",
+ "preview_url": "https://cdn.21st.dev/user_2rO0IUQINTfBex4xN8Ghho5dpr4/graaadeints/default/preview.1737977826414.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 55,
+ "likes": 8,
+ "bookmarks": 323,
+ "created_at": "2025-01-25T16:28:55.989459",
+ "original_prompt": "The Beauty of Gradients",
+ "what_it_does": "Renders an interactive gradient generator panel: pick 2-5 color stops via color inputs and position numbers, toggle linear vs radial, adjust angle (linear) or noise amount, and the gradient is rendered both as a CSS background square and as a noise-overlaid canvas. The generated CSS is shown read-only and can be copied to clipboard; the noisy gradient can also be downloaded as a JPG.",
+ "design_language": "Clean tool-panel UI on a popover card — square gradient preview alongside compact controls using shadcn Slider, Switch, Input, Button and Label primitives. Icons come from the dicons package (Plus, Minus, Copy, RotateCw) for a consistent micro-icon language.",
+ "aesthetic": "Designer-tool gradient playground with copy-to-clipboard CSS export.",
+ "components_breakdown": [
+  "GradientGenerator: exported component holding colorStops, angle, noiseAmount, applyNoise, isRadialGradient state",
+  "updateCanvas: draws the gradient to a hidden 1000x1000 canvas, optionally injects per-pixel noise, and copies to a visible display canvas with mix-blend-overlay",
+  "addColorStop / removeColorStop / updateColorStop: array operations keeping stops sorted by position (2-5 stops)",
+  "copyToClipboard: writes the generated CSS string to the clipboard",
+  "downloadJPG: exports the noisy gradient canvas as a JPEG",
+  "resetSettings: restores defaults"
+ ],
+ "key_features": [
+  "Linear or radial gradient mode via Switch",
+  "2-5 color stops with color picker + numeric position (0-100)",
+  "Linear angle slider (0-360°)",
+  "Optional per-pixel noise overlay with adjustable amount (0-200)",
+  "Live CSS output with copy-to-clipboard",
+  "Download gradient as JPG",
+  "Noise canvas blended over CSS gradient via mix-blend-overlay"
+ ],
+ "interactions": [
+  "Adjust color, position, angle, noise and gradient type to update preview live",
+  "Add/remove color stops (capped at 2-5)",
+  "Click Copy to copy CSS, Download JPG to save image, RotateCw to reset"
+ ],
+ "when_to_use": [
+  "Design-tool dashboards or style-guide pages for generating brand gradients",
+  "Marketing pages where users can experiment with gradient presets",
+  "Anywhere a 'copy CSS gradient' utility adds value"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn Slider/Switch/Input/Button/Label and the dicons package",
+  "Headless or SSR-only contexts — uses navigator.clipboard and canvas APIs",
+  "Cases requiring only static gradients with no editing"
+ ],
+ "accessibility_notes": "Inputs use label/htmlFor pairing for color and position fields; Switch and Slider have ids. The color input is hidden behind a circular swatch label, which works but lacks a visible focus indicator — keyboard users may struggle.",
+ "customization_guide": "Adjust default color stops, max stops (`colorStops.length < 5`), noise range or angle range by editing the constants. Replacing the dicons with lucide-react would require swapping the icon imports. The canvas size (1000x1000) is hardcoded — change it for higher-res exports.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "dicons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 327,
+ "tags": [
+  "tool",
+  "gradient",
+  "generator",
+  "shadcn",
+  "tailwind",
+  "canvas",
+  "noise",
+  "design-tool",
+  "copy-clipboard",
+  "export"
+ ],
+ "similar_components": [
+  "designali-in/gradient-mesh",
+  "designali-in/thermal-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

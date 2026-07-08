@@ -1,0 +1,85 @@
+{
+ "uid": "aceternity/aceternity/typewriter-effect",
+ "name": "TypewriterEffect",
+ "slug": "typewriter-effect",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__typewriter-effect.tsx",
+ "url": "https://21st.dev/@aceternity/components/typewriter-effect",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/typewriter-effect.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/typewriter-effect.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 573,
+ "likes": 21,
+ "bookmarks": 767,
+ "created_at": "2024-12-03T17:37:31.968685",
+ "original_prompt": "Text generates as if it is being typed on the screen.",
+ "what_it_does": "Two exports: TypewriterEffect splits each word into characters, hides them initially (opacity 0, display hidden), then animates each character to opacity 1 + display inline-block with 0.1s stagger when in view, ending with a blinking blue cursor. TypewriterEffectSmooth reveals the full text via a width 0% → fit-content motion.div over 2s with a constant blinking cursor.",
+ "design_language": "Classic typewriter reveal in the Aceternity neutral palette (dark:text-white text-black) with a blue-500 blinking cursor. The two variants trade off: TypewriterEffect is character-by-character (more authentic), TypewriterEffectSmooth is a smooth width reveal (more polished).",
+ "aesthetic": "Typewriter text reveal, hero headline.",
+ "components_breakdown": [
+  "TypewriterEffect — character-by-character reveal with 0.1s stagger, triggered on useInView",
+  "TypewriterEffectSmooth — width 0% → fit-content motion.div over 2s with constant cursor",
+  "Cursor (both) — motion.span blinking blue-500 block, repeat Infinity, repeatType reverse",
+  "words[] — input array of {text, className?} objects"
+ ],
+ "key_features": [
+  "Two variants: TypewriterEffect (char-by-char) and TypewriterEffectSmooth (width reveal)",
+  "useInView gate so animation only plays when scrolled into view (TypewriterEffect)",
+  "Blinking blue-500 cursor (0.8s duration, infinite reverse repeat)",
+  "Per-word className customization (e.g., for gradient text on one word)",
+  "Responsive font sizing (base → sm → md → lg → xl)"
+ ],
+ "interactions": [
+  "TypewriterEffect triggers on inView (scroll into view)",
+  "TypewriterEffectSmooth triggers on whileInView",
+  "Cursor blinks continuously regardless of state"
+ ],
+ "when_to_use": [
+  "Hero headlines wanting a typewriter reveal on load or scroll",
+  "AI/chat product taglines where the text 'types itself'",
+  "CTA sections needing a focal animated headline"
+ ],
+ "when_not_to_use": [
+  "Long headlines — character stagger becomes tedious past ~30 chars",
+  "Sections requiring immediate text visibility (typewriter delays reading)",
+  "Accessibility-critical text — the hidden/opacity-0 initial state may confuse screen readers"
+ ],
+ "accessibility_notes": "Text is real <span> elements with semantic content. The opacity-0/hidden initial state is briefly invisible to sighted users but read normally by screen readers. The blinking cursor could be a vestibular hazard for some users — no prefers-reduced-motion guard.",
+ "customization_guide": "Pass words=[{text, className?}]. Use className on individual words for gradient or color accents. Adjust the 0.1s stagger delay (TypewriterEffect) or 2s width duration (TypewriterEffectSmooth). The cursor color (bg-blue-500) and blink timing (0.8s, reverse) are tunable.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 187,
+ "tags": [
+  "text-animation",
+  "typewriter",
+  "stagger",
+  "cursor",
+  "headline",
+  "framer-motion",
+  "marketing",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/text-generate-effect",
+  "aceternity/flip-words",
+  "aceternity/placeholders-and-vanish-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

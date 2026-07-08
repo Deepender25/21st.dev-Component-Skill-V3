@@ -1,0 +1,86 @@
+{
+ "uid": "aceternity/components/aceternity/direction-aware-hover",
+ "name": "DirectionAwareHover",
+ "slug": "direction-aware-hover",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__direction-aware-hover.tsx",
+ "url": "https://21st.dev/@aceternity/components/direction-aware-hover",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/direction-aware-hover.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/direction-aware-hover.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 139,
+ "likes": 5,
+ "bookmarks": 125,
+ "created_at": "2024-12-03T10:57:56.234083",
+ "original_prompt": "A direction aware hover effect using Framer Motion, Tailwindcss and good old javascript.",
+ "what_it_does": "A 60×60 / 96×96 image card that detects which edge the cursor entered from (top/right/bottom/left) using atan2 over the rect's center, then reveals a dark overlay and a text caption that animate in from that direction. The image is rendered via next/image and is permanently scaled 1.15× so the directional slide never exposes the edges.",
+ "design_language": "Cinematic image card: object-cover image behind a black/40 scrim that fades in on hover, with a white text caption anchored bottom-left. Hairline rounded-lg corner and a transition-driven overlay. The directional slide is subtle (20px) so the effect reads as elegant motion rather than jiggle.",
+ "aesthetic": "editorial portfolio image tile with reveal-on-hover",
+ "components_breakdown": [
+  "DirectionAwareHover — main component, holds direction state and the rect math",
+  "getDirection — atan2-based helper returning 0/1/2/3 for top/right/bottom/left",
+  "variants — framer-motion variants for the image slide (x±20 / y±20)",
+  "textVariants — framer-motion variants for the caption opacity + position"
+ ],
+ "key_features": [
+  "atan2-based edge detection determines entry direction",
+  "Direction-aware image slide and caption reveal animate from the matching edge",
+  "Dark overlay (bg-black/40) fades in on group-hover with 500ms transition",
+  "next/image with explicit width/height 1000 for optimization",
+  "Image pre-zoomed to 1.15 to hide slide edges"
+ ],
+ "interactions": [
+  "Mouse enter: direction is computed and both image and caption slide from that edge",
+  "Mouse leave: motion variants exit back to initial state",
+  "Hover persists while the cursor is over the card"
+ ],
+ "when_to_use": [
+  "Portfolio or gallery grids where each image has a caption",
+  "Team member or feature cards that reveal a name/title on hover",
+  "Editorial layouts that want a refined directional reveal"
+ ],
+ "when_not_to_use": [
+  "Touch-only interfaces — mouseEnter/Leave won't fire reliably on tap",
+  "Dense grids where the slide motion compounds into noise"
+ ],
+ "accessibility_notes": "Caption text is rendered with motion variants but always present in the DOM; however, there is no focus-based equivalent of the hover reveal, so keyboard users cannot trigger it. The image alt text is the generic 'image'.",
+ "customization_guide": "Swap the imageClassName for sizing tweaks and the childrenClassName to reposition the caption. The variants object controls slide distance (20px) — lower it for subtlety. The dark overlay opacity (black/40) is also easy to change.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 170,
+ "tags": [
+  "hover-animation",
+  "image-card",
+  "direction-aware",
+  "framer-motion",
+  "next-image",
+  "editorial",
+  "portfolio",
+  "reveal-effect",
+  "dark-overlay",
+  "marketing"
+ ],
+ "similar_components": [
+  "aceternity/text-reveal-card",
+  "aceternity/lens",
+  "aceternity/diagram-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

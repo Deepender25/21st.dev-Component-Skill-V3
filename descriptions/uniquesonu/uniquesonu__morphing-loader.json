@@ -1,0 +1,93 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/morphing-loader",
+ "name": "morphing-loader",
+ "slug": "morphing-loader",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__morphing-loader.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/morphing-loader",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/morphing-loader/default/preview.1755223556299.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 311,
+ "likes": 0,
+ "bookmarks": 174,
+ "created_at": "2025-08-14T13:25:56.300548",
+ "original_prompt": null,
+ "what_it_does": "A morphing blob loader: a single div with three layered CSS animations (spin 2s, pulse 1.5s, deform 3s) plus a ::before pseudo-element that morphs through 8 border-radius keyframes over 4s while rotating 360deg and swapping a two-color gradient. Every 8 seconds the color pair cycles through 5 presets (blue/purple, emerald/blue, amber/pink, purple/pink, blue/emerald). Below the blob, a 'Loading...' text pulses opacity and letter-spacing, with animated dots.",
+ "design_language": "Vibrant gradient-blob aesthetic — five rotating color pairs (blue, purple, emerald, amber, pink), 8-step border-radius morph creating organic blob shapes, and a pulsing 'Loading' text with letter-spacing animation. The blob has a 10px blue glow shadow.",
+ "aesthetic": "Morphing gradient blob loader with cycling color pairs and pulsing text.",
+ "components_breakdown": [
+  "MorphingLoader — default export, owns currentColorIndex state and 8s color-cycle interval",
+  "morphKeyframes — dynamic @keyframes morph-{index} with 8 border-radius + scale + rotate steps",
+  "morph-loader div — three stacked animations: spin 2s linear, pulse 1.5s ease-in-out, deform 3s ease-in-out",
+  "::before pseudo — morph-{index} 4s animation with linear-gradient background and box-shadow glow",
+  "loading-text — 'Loading' with textPulse (opacity + letter-spacing) 2s animation",
+  "dots::after — content '.'/'..'/'...'/'  ' cycling via @keyframes dots 1.5s steps(5)",
+  "colors prop — 5 color-pair presets, cycles every 8s"
+ ],
+ "key_features": [
+  "8-step border-radius morph keyframes create organic blob shapes",
+  "Three stacked animations on the loader div (spin + pulse + deform/skew)",
+  "Five color-pair presets cycling every 8 seconds",
+  "Dynamic @keyframes morph-{index} regenerated on each color swap",
+  "Box-shadow glow (10px blue) on the blob",
+  "Pulsing 'Loading' text with opacity + letter-spacing animation",
+  "Animated dots ('.'/'..'/'...') via content swap keyframes",
+  "Configurable size (default 60), text, subtitle, showText, showSubtitle, className, colors"
+ ],
+ "interactions": [
+  "Blob continuously morphs through 8 border-radius shapes over 4s",
+  "Blob spins 360deg every 2s",
+  "Blob pulses scale 1 -> 1.1 every 1.5s",
+  "Blob skews every 3s",
+  "Color pair swaps every 8s",
+  "Text pulses opacity 0.7 -> 1 and letter-spacing 0 -> 1px every 2s",
+  "Dots cycle '.' -> '..' -> '...' -> '' every 1.5s"
+ ],
+ "when_to_use": [
+  "Loading states that want a vibrant, branded blob morph",
+  "Pages where CSS-only animation is preferred",
+  "Apps that need configurable colors and text",
+  "Sections where the multi-animation blob fits the brand"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical loading states without a text fallback (the 'Loading' text helps but no aria-label)",
+  "Pages where the 8s color swap would feel jarring",
+  "Sites that need a smaller, simpler spinner"
+ ],
+ "accessibility_notes": "The loader has visible 'Loading' text and subtitle which screen readers can access, but the morphing blob itself is decorative without aria-label. The constant multi-animation (spin + pulse + deform + morph) may be problematic for motion-sensitive users.",
+ "customization_guide": "Pass size (default 60), text (default 'Loading'), subtitle, showText, showSubtitle, className, and colors (array of 5 [color1, color2] pairs) as props. The 8-step morph keyframes are hardcoded in the morphKeyframes template string — adjust the border-radius values for different shapes. The 8s color-cycle interval is in the useEffect.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 163,
+ "tags": [
+  "loader",
+  "morph",
+  "blob",
+  "css-animation",
+  "gradient",
+  "color-cycle",
+  "spinner",
+  "indeterminate"
+ ],
+ "similar_components": [
+  "uniquesonu/unique-loader-components",
+  "uniquesonu/loading-indicator",
+  "uniquesonu/analog-clock-component"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

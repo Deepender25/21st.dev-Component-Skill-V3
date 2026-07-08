@@ -1,0 +1,86 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/success-login-card",
+ "name": "success-login-card",
+ "slug": "success-login-card",
+ "author": "ruixen.ui",
+ "url": "https://21st.dev/@ruixenui/components/success-login-card",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/success-login-card/default/preview.1761702994161.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 437,
+ "likes": 0,
+ "bookmarks": 1187,
+ "created_at": "2025-10-29T03:32:14.586639",
+ "original_prompt": null,
+ "what_it_does": "A reusable success-state login Card accepting an array of fields (id/label/type/placeholder), an onChange handler and an async onSubmit that returns boolean. While submitting, the button shows 'Processing...'. On success, the form animates out and either a green checkmark SVG (path-length animation) or a green color-shift background appears with a success message. animationType prop selects checkmark / color-shift / none.",
+ "design_language": "Clean shadcn-style auth card with rounded-2xl shadow-2xl, AnimatePresence form fade and a green-checkmark success state. Color-shift mode animates the entire card bg to green-100 over 0.6s for an alternative success indicator.",
+ "aesthetic": "Modern auth card with animated success-state transition.",
+ "components_breakdown": [
+  "SuccessLoginCard (default): top-level motion.div card with title, description, form and success state",
+  "SuccessLoginCardProps: title, description, fields[], onChange, onSubmit (async => boolean), successMessage, animationType",
+  "Field type: id/label/type/placeholder",
+  "handleSubmit: async wrapper that toggles loading and success",
+  "Checkmark SVG: motion.path with pathLength 0→1 animation"
+ ],
+ "key_features": [
+  "Fully prop-driven fields array (id/label/type/placeholder)",
+  "Async onSubmit returning boolean to drive success state",
+  "Loading state disables Submit and shows 'Processing...'",
+  "AnimatePresence form exit + success enter transitions",
+  "Two success animation modes: checkmark (SVG path-length) or color-shift (bg green-100)",
+  "Spring checkmark scale-in (0→1)"
+ ],
+ "interactions": [
+  "Type into fields to fire onChange(id, value)",
+  "Click Submit to trigger async onSubmit (button disables + shows 'Processing...')",
+  "On true return: form animates out, success message + checkmark/color-shift appears"
+ ],
+ "when_to_use": [
+  "Login / signup flows needing a polished success state",
+  "Reusable auth forms where onSubmit is async",
+  "Anywhere a success-animation login card fits"
+ ],
+ "when_not_to_use": [
+  "Forms requiring field-level validation (not implemented)",
+  "Apps needing error states (only loading + success handled)",
+  "Pages avoiding framer-motion bundle weight"
+ ],
+ "accessibility_notes": "Inputs have proper Label associations and types. Submit button has visible text and disabled state. Form lacks a <form> element and Enter-to-submit. Success state transitions may not be announced to screen readers without aria-live.",
+ "customization_guide": "Pass fields[], onChange, onSubmit (async => boolean), successMessage and animationType props. Card width (w-lg) is fixed in className. Color-shift target (#d1fae5) is inline in the animate prop.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "@/components/ui/input",
+   "@/components/ui/label",
+   "@/components/ui/button"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 124,
+ "tags": [
+  "auth",
+  "login",
+  "form",
+  "success-state",
+  "framer-motion",
+  "shadcn",
+  "checkmark",
+  "card",
+  "async",
+  "dark-mode"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

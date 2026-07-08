@@ -1,0 +1,80 @@
+{
+ "uid": "kokonutd/components/kokonutd/use-tags",
+ "name": "useTags",
+ "slug": "use-tags",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__use-tags.tsx",
+ "url": "https://21st.dev/@kokonutd/components/use-tags",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/use-tags.png",
+ "video_url": null,
+ "license": "",
+ "registry": "hooks",
+ "downloads": 132,
+ "likes": 26,
+ "bookmarks": 208,
+ "created_at": "2025-01-08T15:31:26.743261",
+ "original_prompt": "A React hook for managing a collection of tags with support for colors, limits, and various operations.",
+ "what_it_does": "A custom React hook that manages a list of tags with optional color rotation and a max-tag limit. Returns tags, setTags, addTag (skips if at maxTags; auto-assigns a color from defaultColors based on index if not provided), removeTag (by id), removeLastTag, and hasReachedMax boolean. Fires an onChange callback on every add/remove with the new tag array.",
+ "design_language": "Pure logic hook — no UI, no styling. The contract is tag state + add/remove helpers + onChange callback.",
+ "aesthetic": "Logic-only hook — no visual aesthetic of its own.",
+ "components_breakdown": [
+  "useTags (named export) — accepts { onChange?, defaultTags?, maxTags? (default 10), defaultColors? (5 Tailwind bg/text pairs) }, returns { tags, setTags, addTag, removeTag, removeLastTag, hasReachedMax }",
+  "Tag (internal interface) — id/label/color?"
+ ],
+ "key_features": [
+  "maxTags limit (default 10); addTag is a no-op when at max",
+  "Auto color rotation: if tag.color is omitted, picks from defaultColors[tags.length % defaultColors.length]",
+  "5 default Tailwind color pairs (blue/purple/green/yellow/red with dark: variants)",
+  "removeLastTag helper for backspace-to-remove UX",
+  "hasReachedMax boolean for disabling input",
+  "onChange callback fires on every add/remove with the new array",
+  "setTags exposed for imperative state replacement"
+ ],
+ "interactions": [
+  "Call addTag(tag) — appends (or skips if at max), auto-assigns color, fires onChange",
+  "Call removeTag(id) — filters, fires onChange",
+  "Call removeLastTag() — removes the last tag, fires onChange",
+  "Call setTags(tags) — imperative state replacement (no onChange fire)"
+ ],
+ "when_to_use": [
+  "Tag input UIs with color-coded categories",
+  "Anywhere you need add/remove/max/limit tag management",
+  "Comment or note systems with colored labels"
+ ],
+ "when_not_to_use": [
+  "Apps needing persistent tag state (the hook is ephemeral — wire to your store)",
+  "Apps needing custom color logic per tag (the rotation is index-based)"
+ ],
+ "accessibility_notes": "The hook itself has no accessibility implications; consumers should surface tag count and hasReachedMax to assistive tech.",
+ "customization_guide": "Pass { onChange, defaultTags, maxTags (default 10), defaultColors (5 Tailwind pairs) }. Default colors are Tailwind bg-X-100/text-X-700 dark:bg-X-900/30 dark:text-X-300 — extend or replace with your palette. Note: the default colors are Tailwind class strings, so they must be statically present in your CSS for the JIT compiler — dynamically constructed class names won't work.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 67,
+ "tags": [
+  "hook",
+  "tags",
+  "react",
+  "utility",
+  "color-rotation",
+  "form-input",
+  "max-limit"
+ ],
+ "similar_components": [
+  "kokonutd/tag-input",
+  "kokonutd/use-file-input",
+  "kokonutd/use-auto-resize-textarea"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

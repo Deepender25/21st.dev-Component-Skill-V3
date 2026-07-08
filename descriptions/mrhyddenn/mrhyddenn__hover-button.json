@@ -1,0 +1,81 @@
+{
+ "uid": "mrhyddenn/components/mrhyddenn/hover-button",
+ "name": "hover-button",
+ "slug": "hover-button",
+ "author": "mrhyddenn",
+ "source_path": "components/mrhyddenn/mrhyddenn__hover-button.tsx",
+ "url": "https://21st.dev/@mrhyddenn/components/hover-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders a 'slat' button where each character of the initial text is its own tile; on hover, alternating tiles flip up/down to reveal a per-character hover text overlay. Requires initialText and hoverText to have the same length (the component returns null and logs an error otherwise). Uses pure CSS transitions with no JS animation.",
+ "design_language": "Brutalist tile-flip button — sky-500 background tiles with bold white text, each tile is 36×40px, and a zinc-900 hover overlay slides in from the top or bottom alternating per tile. transition-all duration-700 on tiles and duration-300 on the overlay creates a staggered cascading feel.",
+ "aesthetic": "Playful character-flip CTA for editorial or portfolio sites.",
+ "components_breakdown": [
+  "HoverSlatButton — forwardRef div accepting initialText, hoverText, and className",
+  "Per-character tiles — initialText.split('').map() rendering one tile per char",
+  "Hover overlay — absolute inset-0 zinc-900 div that translates from ±full to 0 on group-hover",
+  "Length validation — console.error + null return if lengths mismatch"
+ ],
+ "key_features": [
+  "Character-by-character tile flip on hover",
+  "Alternating up/down flip direction (even/odd index)",
+  "Pure CSS transitions (no JS animation library)",
+  "forwardRef for ref forwarding",
+  "Length-validation guard for initialText vs hoverText",
+  "Spread HTMLAttributes for extensibility"
+ ],
+ "interactions": [
+  "Hover: alternating tiles flip up/down revealing the hover-text character",
+  "Mouse leave: tiles flip back to initial text"
+ ],
+ "when_to_use": [
+  "Portfolio or editorial CTAs wanting a distinctive hover",
+  "Marketing buttons where the label transforms (e.g. 'Hover Me' → 'Click Me')",
+  "Demos of character-flip CSS techniques"
+ ],
+ "when_not_to_use": [
+  "Anywhere initialText and hoverText lengths differ (component returns null)",
+  "Long button labels (each character is its own tile, layout gets wide)",
+  "Production forms needing standard button semantics (this is a div)"
+ ],
+ "accessibility_notes": "The component renders a div, not a button, so it lacks button semantics, focusability, and keyboard activation. The hover-only text swap is invisible to keyboard and touch users. Wrap in a real button or add role/tabIndex/onKeyDown for parity.",
+ "customization_guide": "Pass initialText and hoverText of equal length, plus an optional className. Tile sizing (h-10 w-9), colors (bg-sky-500, bg-zinc-900), and transition durations (700ms tiles, 300ms overlay) are tunable in the className strings.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 45,
+ "tags": [
+  "button",
+  "hover-animation",
+  "text-flip",
+  "tile",
+  "css-animation",
+  "microinteraction",
+  "brutalist",
+  "cta"
+ ],
+ "similar_components": [
+  "muhammad-binsalman/shiny-button",
+  "moumensoliman/native-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

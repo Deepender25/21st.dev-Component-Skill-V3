@@ -1,0 +1,84 @@
+{
+ "uid": "smammar100/components/smammar100/scroll-reel-testimonials",
+ "name": "scroll-reel-testimonials",
+ "slug": "scroll-reel-testimonials",
+ "author": "smammar100",
+ "source_path": "components/smammar100/smammar100__scroll-reel-testimonials.tsx",
+ "url": "https://21st.dev/@smammar100/components/scroll-reel-testimonials",
+ "preview_url": "https://cdn.21st.dev/smammar100/scroll-reel-testimonials/default/preview.1780849871560.png",
+ "video_url": "https://cdn.21st.dev/smammar100/scroll-reel-testimonials/default/video.1780849871560.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 69,
+ "likes": 0,
+ "bookmarks": 541,
+ "created_at": "2026-06-07T16:31:26.356738",
+ "original_prompt": "Testimonial carousel with a counter-rotating portrait reel and per-character rising text, the middle column scrolls one way while the outer columns slide the opposite direction.",
+ "what_it_does": "A testimonial carousel where a three-column reel of portrait tiles counter-rotates: the middle column scrolls one direction while the left and right columns slide the opposite way. The center featured portrait is highlighted with a desaturation blend and a diagonal purple/blue gradient sheen. On navigation, the quote and author text animate out as a block, then the new text rises in character-by-character with a per-character stagger. Keyboard ArrowLeft/ArrowRight paginate; a 240ms exit + 800ms slide lock prevents overlap.",
+ "design_language": "Editorial carousel: rounded-xl border border-border bg-muted container with inset white/255 top highlight, masked reel with linear-gradient radial masks on both axes for soft edges, and per-character text rise with tracking-[-0.02em] lg/22px quote type. Featured tiles get a layered box-shadow stack and a mix-blend-saturation + mix-blend-overlay diagonal sheen.",
+ "aesthetic": "Cinematic testimonial reel with counter-rotating columns and per-character text rise.",
+ "components_breakdown": [
+  "ScrollReelTestimonials — exported component owning index/displayIndex/exiting/mounted state and the paginate function",
+  "Cell — blurred placeholder tile (121.33px square) with secondary→card gradient and inset white highlight",
+  "Featured — portrait tile with mix-blend-saturation desaturation overlay + diagonal gradient sheen + layered shadow",
+  "Chars — per-character splitter that wraps each char in a .scroll-reel-char span with staggered animationDelay",
+  "middleItems — memo building the middle column (3 leading cells + featured + 2 cells between each)",
+  "paginate(dir) — locks animating ref, sets exiting, swaps displayIndex after EXIT_MS (240ms), unlocks after SLIDE_MS (800ms)"
+ ],
+ "key_features": [
+  "Counter-rotating columns: middle translates by +STEP per index, side columns translate by -STEP",
+  "Per-character text rise with staggerMs (default 6ms) — old block exits as a whole, new chars rise in sequence",
+  "Featured tile desaturation + diagonal gradient sheen via mix-blend-saturation and mix-blend-overlay",
+  "Reel masked with intersecting horizontal + vertical linear-gradient masks for soft edges",
+  "Keyboard accessible — ArrowLeft/ArrowRight paginate (preventDefault)",
+  "Interaction lock (animating ref) prevents overlapping transitions",
+  "motion-reduce:[transition:none!important] disables slide transitions for reduced-motion users"
+ ],
+ "interactions": [
+  "Click next/prev (or ArrowRight/ArrowLeft) — middle column slides one direction, outer columns slide opposite",
+  "Quote text exits as a block, then new text rises character-by-character",
+  "Hover/focus the carousel — focus-visible:ring-2 outline appears"
+ ],
+ "when_to_use": [
+  "Premium testimonial sections on agency, product, or portfolio sites",
+  "Marketing hero reels where cinematic counter-rotation sells the polish",
+  "Anywhere per-character text rise fits the brand voice"
+ ],
+ "when_not_to_use": [
+  "Apps requiring many simultaneous carousels (each instance is heavy)",
+  "Static SEO-critical content — the text rises in via CSS animation on each paginate",
+  "Tight mobile widths — the 380px reel + content section needs ≥1060px for the ideal layout"
+ ],
+ "accessibility_notes": "The carousel has role='region' aria-roledescription='carousel' aria-label='Testimonials', tabIndex=0 for keyboard focus, and ArrowLeft/ArrowRight pagination. The reel itself is aria-hidden. The motion-reduce class disables the slide transition; however per-character text animation is CSS-driven and may need additional prefers-reduced-motion handling.",
+ "customization_guide": "Pass testimonials[] (quote, author, image, alt) and an optional charStaggerMs. Tune the slide/exit timings via SLIDE_MS and EXIT_MS constants; the geometry (CELL, GAP, STEP) is derived for a 3-cell pitch. The featured tile's sheen gradient and shadow can be edited in the Featured component.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 402,
+ "tags": [
+  "testimonial",
+  "carousel",
+  "scroll-animation",
+  "per-character",
+  "text-animation",
+  "counter-rotating",
+  "marketing",
+  "editorial",
+  "css-animation",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

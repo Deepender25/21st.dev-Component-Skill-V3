@@ -1,0 +1,92 @@
+{
+ "uid": "vaib215/components/vaib215/velocity-text",
+ "name": "velocity-text",
+ "slug": "velocity-text",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__velocity-text.tsx",
+ "url": "https://21st.dev/@vaib215/components/velocity-text",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A 500vh-tall scroll-driven section that pins a sticky hero in the viewport. As the user scrolls, a giant uppercase paragraph ('Nothing in this world can take the place of persistence...') translates horizontally (-3000px) and skews based on scroll velocity (±45°). The section has a top header (coordinates, logo, nav), a centered title with image and skewed 'SHIFT.' word, and SCROLL indicators on left/right sides. Also exports an unused ThemeToggle.",
+ "design_language": "Editorial/brutalist scroll-driven hero. Monospace coordinates top-left, custom 21st-style SVG logo centered, three nav links top-right. Title uses 'Life is short. Don't waste it. It's time to SHIFT.' with 'SHIFT.' wrapped in -skew-x-[18deg] font-black. Giant paragraph is text-7xl/9xl font-black uppercase leading-[0.85]. Scroll indicators use vertical writing-mode + a custom arrow SVG.",
+ "aesthetic": "Editorial scroll-velocity hero with horizontal text translation and velocity-driven skew — bold, type-driven, motion-heavy.",
+ "components_breakdown": [
+  "Component (default export): 500vh section with sticky inner flex-col h-screen, holds Header, Title, animated paragraph, ScrollIndicators",
+  "useScroll + useVelocity + useSpring + useTransform: scroll-progress → smooth velocity → skew angle (±45deg) and translateX (0 → -3000px)",
+  "Header: coordinates (40° 42' 46\" N...), Logo (21st-style SVG), Nav (Supply/Merch/Locations)",
+  "Title: image (h-20 w-20) + 'Life is short...' heading with skewed 'SHIFT.' word",
+  "ScrollIndicators: vertical-rl SCROLL text + arrow SVG on left and right sides",
+  "ThemeToggle: unused export that toggles light/dark on documentElement"
+ ],
+ "key_features": [
+  "500vh tall section with sticky h-screen inner",
+  "Giant paragraph translates -3000px horizontally on scroll",
+  "Paragraph skews ±45° based on scroll velocity (smoothed via useSpring)",
+  "Spring physics: damping 50, stiffness 400 on velocity; mass 3 on translateX",
+  "Custom SVG logo, monospace coordinates, three nav links",
+  "Vertical writing-mode SCROLL indicators on both sides",
+  "Unused ThemeToggle component (sun/moon SVG toggle)"
+ ],
+ "interactions": [
+  "Scroll: paragraph translates left (-3000px) over the 500vh section",
+  "Fast scroll: paragraph skews up to ±45° based on velocity, springs back",
+  "Hover nav links: text-muted-foreground → text-foreground",
+  "Click theme toggle (unused): toggles documentElement light/dark class"
+ ],
+ "when_to_use": [
+  "Bold editorial hero sections where scroll-driven motion is the experience",
+  "Marketing pages for creative/skate/street-wear brands (the 'SHIFT.' tone suggests this)",
+  "Anywhere a giant-type scroll story fits"
+ ],
+ "when_not_to_use": [
+  "Without framer-motion installed",
+  "On mobile (500vh scroll sections are exhausting on touch)",
+  "Where content needs to be readable during scroll (the skew + translate fights reading)"
+ ],
+ "accessibility_notes": "Nav links are real <a> tags. The scroll-driven skew/translate may be disorienting for motion-sensitive users — consider gating behind prefers-reduced-motion. The 500vh section creates a long scroll experience that may fatigue keyboard users. The giant paragraph is real text but extremely long.",
+ "customization_guide": "Replace the giant paragraph text in the motion.p. Adjust the 500vh section height by editing `h-[500vh]`. Tune the spring physics (damping/stiffness/mass) for different feel. Edit Header coordinates, Nav links, and Title text. Replace the Unsplash image URL.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 212,
+ "tags": [
+  "hero",
+  "scroll-animation",
+  "velocity",
+  "framer-motion",
+  "tailwind",
+  "shadcn",
+  "horizontal-scroll",
+  "skew",
+  "editorial",
+  "brutalist",
+  "design-system",
+  "typography"
+ ],
+ "similar_components": [
+  "vaib215/flip-links",
+  "vaib215/spinning-logos"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,87 @@
+{
+ "uid": "dhmnpunit/components/dhmnpunit/mac-os-menu-bar",
+ "name": "mac-os-menu-bar",
+ "slug": "mac-os-menu-bar",
+ "author": "dhmnpunit",
+ "source_path": "components/dhmnpunit/dhmnpunit__mac-os-menu-bar.tsx",
+ "url": "https://21st.dev/@dhmnpunit/components/mac-os-menu-bar",
+ "preview_url": "https://cdn.21st.dev/dhmnpunit/mac-os-menu-bar/default/preview.1761259686940.png",
+ "video_url": "https://cdn.21st.dev/dhmnpunit/mac-os-menu-bar/default/video.1761259686940.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 81,
+ "likes": 0,
+ "bookmarks": 195,
+ "created_at": "2025-10-23T22:48:11.415314",
+ "original_prompt": "",
+ "what_it_does": "Renders a 32px tall macOS-style menu bar with an Apple logo, app name, and a row of menu labels (File, Edit, View, Window, Help by default) that open glassmorphic dropdowns anchored beneath them. The right side shows inline battery/wifi SVG icons and a live clock that updates every minute. Clicking outside an open menu closes it, and every item fires an `onMenuAction(action)` callback with its action id.",
+ "design_language": "Frosted macOS chrome — translucent dark panel (`rgba(40,40,40,0.65)` + `backdrop-blur-md`), hairline white border, layered inset highlight and drop shadow. Dropdowns share the same glass treatment with a 0.15s scale-and-fade keyframe entrance.",
+ "aesthetic": "desktop-os-replica glassmorphism",
+ "components_breakdown": [
+  "MacOSMenuBar — top bar with Apple logo, app name, menu labels, status icons, and live clock",
+  "MenuDropdown — glass dropdown panel with separators, shortcut labels, submenu indicators, and click-outside-to-close",
+  "DEFAULT_MENUS — Finder-style File/Edit/View/Window/Help menu definitions",
+  "APPLE_MENU_ITEMS — About This Mac, System Preferences, Sleep/Restart/Shutdown, Lock Screen, etc."
+ ],
+ "key_features": [
+  "Live clock updated every minute via `toLocaleTimeString`",
+  "Click-outside-to-close dropdown handling via `mousedown` listener",
+  "Per-menu dropdown positioning computed from menu label bounding rects",
+  "Separator items, keyboard-shortcut display, and submenu arrow indicators",
+  "Customizable menus and app name via props with sensible Finder defaults",
+  "Inline SVG Apple logo, battery, and wifi glyphs (no external assets)"
+ ],
+ "interactions": [
+  "Click Apple logo — toggles Apple system menu dropdown",
+  "Click menu label — toggles that menu's dropdown",
+  "Click menu item — fires `onMenuAction(action)` and closes dropdown",
+  "Click outside — closes any open dropdown",
+  "Hover on icons/labels — subtle opacity fade"
+ ],
+ "when_to_use": [
+  "Web-based desktop OS replicas or windowed web apps",
+  "Marketing sites for developer tools that want a tongue-in-cheek Mac feel",
+  "Documentation portals styled after a native IDE",
+  "Interactive demos that pair with the macOS dock component"
+ ],
+ "when_not_to_use": [
+  "Mobile interfaces where a 32px menu bar wastes vertical space",
+  "Apps needing full keyboard menu navigation (no arrow-key/alt-shortcut handling)",
+  "Sites where emulating OS chrome could confuse users about window controls"
+ ],
+ "accessibility_notes": "Menus are clickable `div`/`span` elements without `role=\"menu\"`, ARIA states, or keyboard navigation — screen reader and keyboard users get limited support. Clock and icons are decorative without text alternatives.",
+ "customization_guide": "Pass custom `menus` (label + items[]) to override the Finder defaults, and `appName` to retitle the bold app name. Colors, border radius, and shadows live in inline styles and are easy to retune for light mode. The Apple logo and battery/wifi SVGs are inline — swap them for other brand glyphs by editing the JSX.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 445,
+ "tags": [
+  "menu-bar",
+  "mac-os",
+  "dropdown",
+  "glassmorphism",
+  "desktop-os",
+  "portfolio",
+  "navigation",
+  "clock",
+  "hover-animation",
+  "interactive"
+ ],
+ "similar_components": [
+  "dhmnpunit/mac-os-dock",
+  "dillionverma/safari"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

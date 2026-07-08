@@ -1,0 +1,92 @@
+{
+ "uid": "xordev/components/xordev/raidal-2",
+ "name": "raidal-2",
+ "slug": "raidal-2",
+ "author": "xordev",
+ "source_path": "components/xordev/xordev__raidal-2.tsx",
+ "url": "https://21st.dev/@xordev/components/raidal-2",
+ "preview_url": null,
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 32,
+ "likes": 0,
+ "bookmarks": 104,
+ "created_at": "2025-09-03T08:30:33.054378",
+ "original_prompt": "Here is Raidal 2 shader component",
+ "what_it_does": "A WebGL2 fullscreen shader rendering a radial pattern of 9 concentric rings, each gated by a smoothstep of cos(angle + cos(i-t) + i²). Color is accumulated with sine palette offset and tanh-compressed at the end. Uses the standard `iResolution/iTime/iFrame/iMouse` Shadertoy-compatible uniform convention with mouse tracking and a ResizeObserver-driven canvas.",
+ "design_language": "Fullscreen black canvas with the shader as the only visual. The output is a series of glowing concentric rings with rotation driven by sin(i*i) modulation of time. Radial symmetry with periodic color pulses.",
+ "aesthetic": "shadertoy-style radial ring shader, fullscreen",
+ "components_breakdown": [
+  "Component (default) — fixed inset-0 container with ShaderCanvas",
+  "ShaderCanvas (internal) — WebGL2 canvas runner with safeCompile/safeLink/drawError helpers",
+  "SHADER_SRC — GLSL ES 3.00 fragment shader using mainImage(fragColor, fragCoord) convention",
+  "VERT_SRC — fullscreen triangle vertex shader"
+ ],
+ "key_features": [
+  "Shadertoy-compatible uniforms: iResolution, iTime, iFrame, iMouse",
+  "Mouse tracking (mousemove, mousedown, mouseup, contextmenu prevention)",
+  "ResizeObserver-driven canvas sizing with DPR clamping (1–2)",
+  "WebGL context loss/restore handling",
+  "Safe compile/link with red error clear on failure",
+  "Tanh tonemapping for color compression"
+ ],
+ "interactions": [
+  "Mouse position passed as iMouse uniform (currently unused by this shader)",
+  "Auto-animates via iTime",
+  "Context loss → animation pauses; restore → resumes"
+ ],
+ "when_to_use": [
+  "Fullscreen ambient shader backgrounds",
+  "Porting Shadertoy demos to React",
+  "Showcase pages where the shader IS the content"
+ ],
+ "when_not_to_use": [
+  "Mobile/low-end GPUs — 9-iteration loop with sin/atan per pixel",
+  "Where content needs to be readable on top"
+ ],
+ "accessibility_notes": "Canvas is decorative without `aria-hidden`. No reduced-motion respect. The fixed inset-0 container will cover all content — wrap in a positioned parent if needed.",
+ "customization_guide": "Edit SHADER_SRC to swap effects — the boilerplate is reusable. The mouse uniform is wired but unused; bind it in the shader for interactivity. pixelRatio prop can be passed to override DPR.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 256,
+ "tags": [
+  "shader",
+  "webgl2",
+  "glsl",
+  "radial",
+  "rings",
+  "shadertoy",
+  "fullscreen",
+  "mouse",
+  "animation",
+  "background"
+ ],
+ "similar_components": [
+  "xordev/radial-shader",
+  "xordev/lanterns",
+  "xordev/neutrino"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

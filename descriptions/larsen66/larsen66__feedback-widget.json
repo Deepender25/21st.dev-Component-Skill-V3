@@ -1,0 +1,87 @@
+{
+ "uid": "larsen66/components/larsen66/feedback-widget",
+ "name": "feedback-widget",
+ "slug": "feedback-widget",
+ "author": "larsen66",
+ "source_path": "components/larsen66/larsen66__feedback-widget.tsx",
+ "url": "https://21st.dev/@reapollo/components/feedback-widget",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 27,
+ "likes": 0,
+ "bookmarks": 53,
+ "created_at": "2025-09-12T14:10:10.468629",
+ "original_prompt": "Here is expand on hover ",
+ "what_it_does": "Renders a compact pill-shaped feedback widget that starts as 'Was this helpful?' with four emoji rating buttons (terrible, bad, okay, amazing). Selecting a rating morphs the pill into a rounded-rect panel with a markdown-supported textarea (with Edit/Preview toggle) and a Send Feedback button that calls an onSubmit handler. Built on Radix ToggleGroup, Framer Motion layout animations, and react-markdown for preview rendering.",
+ "design_language": "Linear/Vercel-style feedback widget: white (or zinc-950 in dark) surface with subtle shadow, blue-600 active-bg that slides between emoji options using `layoutId`, springy layout transitions, and a tiny 'M↓ supported' indicator. The markdown preview uses prose-sm styling.",
+ "aesthetic": "Compact product feedback widget with emoji rating and markdown editor.",
+ "components_breakdown": [
+  "FeedbackWidget — top-level widget managing value, feedback, isPreview, isSubmitting state",
+  "ToggleGroup.Root — single-select emoji rating buttons",
+  "EMOJIS array — four inline SVG emoji definitions with id/label/icon",
+  "Editor/Preview — AnimatePresence-swapped motion.textarea and ReactMarkdown preview",
+  "Send button — calls onSubmit with {rating, feedback} and shows a spinner while submitting"
+ ],
+ "key_features": [
+  "Pill-to-panel morph via Framer Motion `layout` and spring transitions",
+  "Radix ToggleGroup for single-select emoji rating",
+  "Shared layoutId='active-bg' for the blue pill that slides between emojis",
+  "Markdown preview mode via react-markdown",
+  "Async onSubmit handler with isSubmitting spinner",
+  "Editable label and placeholder props",
+  "Dark mode styles"
+ ],
+ "interactions": [
+  "Click an emoji to expand the widget and reveal the textarea",
+  "Click Preview/Edit to toggle between markdown editor and rendered preview",
+  "Send Feedback button submits and resets the widget",
+  "Click the same emoji again to collapse the widget"
+ ],
+ "when_to_use": [
+  "In-app feedback prompts at the bottom of articles or pages",
+  "Product changelog or docs sites that want a lightweight feedback widget",
+  "Anywhere you want a 5-star-style rating plus free-text feedback"
+ ],
+ "when_not_to_use": [
+  "Apps that don't want to ship react-markdown and motion as deps",
+  "Surveys that need more than one question"
+ ],
+ "accessibility_notes": "Emoji buttons have `title` attributes for tooltips but no aria-label; the textarea is auto-focused when expanded. The ToggleGroup provides keyboard arrow navigation via Radix. Screen-reader users would benefit from aria-labels on the emoji buttons.",
+ "customization_guide": "Pass `onSubmit`, `onClose`, `label`, `placeholder` and `className` props. Swap the EMOJIS array for different rating options. The spring physics are tuned in `springTransition` (stiffness 300, damping 30).",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-toggle-group",
+   "motion",
+   "react-markdown"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 354,
+ "tags": [
+  "feedback",
+  "widget",
+  "emoji",
+  "rating",
+  "markdown",
+  "framer-motion",
+  "radix-ui",
+  "popover",
+  "form",
+  "saas"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

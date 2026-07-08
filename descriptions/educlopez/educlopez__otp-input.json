@@ -1,0 +1,91 @@
+{
+ "uid": "educlopez/components/educlopez/otp-input",
+ "name": "otp-input",
+ "slug": "otp-input",
+ "author": "educlopez",
+ "source_path": "components/educlopez/educlopez__otp-input.tsx",
+ "url": "https://21st.dev/@educalvolpz/components/otp-input",
+ "preview_url": "https://cdn.21st.dev/larsen66/otp-input/default/preview.1760170385642.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 8,
+ "likes": 0,
+ "bookmarks": 68,
+ "created_at": "2025-10-11T08:13:08.781696",
+ "original_prompt": "Here is Otp Input component",
+ "what_it_does": "An animated 6-digit OTP input built on input-otp with two groups of 3 slots separated by a minus icon. Each slot has staggered entry (delay = index × 0.05s), scales 1.05 when filled, and animates the character in with a rotateY flip (90deg → 0). Active slot gets a ring-3 focus state. Numeric-only filtering on change. Includes a fake caret animation when the slot is active but empty.",
+ "design_language": "shadcn-style OTP with motion/react animations — h-9 w-9 slot divs with border, rounded-l/r for first/last, and data-active ring states. Characters flip in via rotateY -90 → 0 + scale 0.5 → 1 with ease-out-quint [0.22, 1, 0.36, 1].",
+ "aesthetic": "Premium OTP input with per-slot flip-in character animation.",
+ "components_breakdown": [
+  "AnimatedOTPInput — main exported component wiring OTPInput with 3+separator+3 layout",
+  "AnimatedInputOTP — wraps OTPInput with numeric-only filtering",
+  "AnimatedInputOTPGroup — motion.div group with staggered entry",
+  "AnimatedInputOTPSlot — per-slot motion.div with char flip + scale + ring states",
+  "AnimatedInputOTPSeparator — motion.div with MinusIcon"
+ ],
+ "key_features": [
+  "6-digit OTP in two groups of 3 with minus separator",
+  "Numeric-only filtering on change",
+  "Staggered slot entry (delay = index × 0.05s)",
+  "Character flip-in (rotateY -90 → 0 + scale 0.5 → 1) with ease-out-quint",
+  "Slot scales 1.05 when filled",
+  "Active slot gets ring-3 + border-ring focus state",
+  "Fake caret animation (opacity 0→1→0 infinite) when active but empty",
+  "Configurable maxLength (default 6), value, onChange, onComplete"
+ ],
+ "interactions": [
+  "Type digits to fill slots (numeric only)",
+  "Each new char flips in via rotateY animation",
+  "Active slot shows ring + fake caret",
+  "Filled slot scales up 1.05",
+  "Backspace clears with exit animation"
+ ],
+ "when_to_use": [
+  "Authentication OTP/2FA entry",
+  "Verification code inputs (SMS, email)",
+  "Apps wanting premium per-slot character animations"
+ ],
+ "when_not_to_use": [
+  "Apps without input-otp and motion/react dependencies",
+  "Surfaces needing alphanumeric OTP (numeric-only filter is hardcoded)",
+  "Simple 4-digit PINs (the layout is fixed at 3+3 with separator)"
+ ],
+ "accessibility_notes": "Built on input-otp which provides keyboard navigation, paste handling, and ARIA. The motion animations are decorative. The fake caret is decorative (pointer-events-none). Ensure the input has a proper label via aria-label or visible label since OTPInput doesn't render a native input label.",
+ "customization_guide": "Pass maxLength (default 6), value, onChange, onComplete, and className. The slot count and separator are hardcoded in AnimatedOTPInput (3 slots + separator + 3 slots) — restructure for different layouts. The ease-out-quint [0.22, 1, 0.36, 1] is used throughout.",
+ "dependencies": {
+  "runtime": [
+   "input-otp",
+   "motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 227,
+ "tags": [
+  "otp",
+  "input",
+  "verification",
+  "framer-motion",
+  "input-otp",
+  "staggered",
+  "flip-animation",
+  "shadcn",
+  "tailwind",
+  "accessible",
+  "auth"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

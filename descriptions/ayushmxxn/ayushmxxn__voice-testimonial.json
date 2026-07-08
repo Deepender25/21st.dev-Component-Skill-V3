@@ -1,0 +1,95 @@
+{
+ "uid": "ayushmxxn/components/ayushmxxn/voice-testimonial",
+ "name": "voice-testimonial",
+ "slug": "voice-testimonial",
+ "author": "ayushmxxn",
+ "source_path": "components/ayushmxxn/ayushmxxn__voice-testimonial.tsx",
+ "url": "https://21st.dev/@ayushmxxn/components/voice-testimonial",
+ "preview_url": "https://cdn.21st.dev/larsen66/voice-testimonial/default/preview.1750533583101.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 12,
+ "likes": 0,
+ "bookmarks": 63,
+ "created_at": "2025-06-21T19:19:48.679726",
+ "original_prompt": "Here is Voice Testimonial component",
+ "what_it_does": "Renders a grid of voice testimonial cards. Each card shows an avatar, name, job title, the testimonial text, a Twitter/X icon that opens the person's social link, and an audio player bar with a play/pause button and a 30-bar waveform that animates with randomized scaleY keyframes while audio is playing. Audio elements are created in a useEffect and cleaned up on unmount; only one testimonial can play at a time. When there are more than 6 testimonials, a gradient overlay masks the rest and a Load More button reveals them.",
+ "design_language": "Card-grid testimonial board: w-80 cards with mode-aware bg (bg-black in dark, bg-white in light), border-zinc-400, rounded-2xl p-5, 50x50 rounded-full avatar via next/image, absolute top-right Twitter/X icon (react-icons/ri RiTwitterXLine). The audio player bar is a small h-12 bg-zinc-200/slate-100 rounded-lg with a play/pause SVG button on the left and a flex row of 30 motion.div bars (3px wide, randomized heights) on the right. Header is text-4xl centered with slate-300 subtitle.",
+ "aesthetic": "Audio-testimonial social-proof grid with animated waveform meters, SaaS marketing.",
+ "components_breakdown": [
+  "Component (named export): holds currentPlayingIndex, audioElements[], showAll state; creates Audio elements in useEffect, manages play/pause/stop, renders header + grid + Load More",
+  "WaveVariants (internal factory): builds an array of 30 framer-motion Variants with randomized scaleY keyframes, durations, and delays for the waveform animation"
+ ],
+ "key_features": [
+  "Per-card audio playback with one-at-a-time enforcement (playing a new card stops the previous)",
+  "30-bar animated waveform: each bar uses a randomized scaleY [1, random*1.2+1, 1] keyframe with random duration (0.5-1s) and delay (0-0.5s), only animating for the currently playing card",
+  "Play / pause SVG button toggles per card based on currentPlayingIndex",
+  "Load More button when testimonials.length > 6 with a black-to-transparent gradient mask over hidden cards",
+  "Twitter/X icon (RiTwitterXLine) opens testimonial.social in a new tab",
+  "Light/dark mode via mode prop (bg, text, icon, and bar colors)",
+  "Audio cleanup: useEffect returns a cleanup that pauses and removes 'ended' listeners on all audio elements"
+ ],
+ "interactions": [
+  "Click play on a card: starts that testimonial's audio, stops any previously playing, animates the waveform",
+  "Click pause (or wait for audio to end): pauses audio, resets waveform to static state",
+  "Click Twitter/X icon: opens testimonial.social in a new tab",
+  "Click Load More: reveals all testimonials (removes gradient overlay)"
+ ],
+ "when_to_use": [
+  "Podcast, voice-note, or audio testimonial sections on marketing pages",
+  "Social-proof surfaces where hearing a voice adds credibility",
+  "Apps that already ship framer-motion and react-icons",
+  "Light/dark-aware landing pages with multiple testimonials"
+ ],
+ "when_not_to_use": [
+  "Apps without /audio/ asset hosting (audio paths are prefixed /audio/)",
+  "Accessibility-critical flows (play/pause are clickable <span> elements with no keyboard or ARIA affordance)",
+  "Surfaces needing transcript fallback for hearing-impaired users (no transcript UI)",
+  "Bundles where 30 motion.div bars per card × N cards is too heavy"
+ ],
+ "accessibility_notes": "The play/pause controls are <span onClick> with no role, tabindex, or keyboard handler — they are not keyboard-operable and screen readers get no button semantics. The waveform is decorative. Add role='button' tabIndex={0} aria-label and an onKeyDown handler to the play/pause span, and provide a visible transcript for hearing-impaired users. The Twitter icon link has no aria-label.",
+ "customization_guide": "Pass mode: 'light' | 'dark' and testimonials: {image?, name?, jobtitle?, text?, audio?, social?}[]. Audio paths are prefixed /audio/ — change the prefix or accept absolute URLs. The 30-bar waveform count and randomization live in WaveVariants; reduce the count for perf. The 'Load More' threshold (6) is hardcoded as shouldShowLoadMore = testimonials.length > 6.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "react-icons",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 220,
+ "tags": [
+  "testimonial",
+  "voice",
+  "audio-player",
+  "waveform",
+  "framer-motion",
+  "react-icons",
+  "social-proof",
+  "marketing",
+  "load-more",
+  "light-dark",
+  "next-image",
+  "interactive",
+  "ui"
+ ],
+ "similar_components": [
+  "ayushmxxn/testimonials",
+  "ayushmxxn/typewriter-testimonial",
+  "ayushmxxn/3d-book-testimonial",
+  "axorax/testimonials-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

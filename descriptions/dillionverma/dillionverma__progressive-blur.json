@@ -1,0 +1,82 @@
+{
+ "uid": "dillionverma/components/dillionverma/progressive-blur",
+ "name": "progressive-blur",
+ "slug": "progressive-blur",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__progressive-blur.tsx",
+ "url": "https://21st.dev/@dillionverma/components/progressive-blur",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a stack of backdrop-blur layers with progressively increasing blur radii (default [0.5, 1, 2, 4, 8, 16, 32, 64]px), each masked to a horizontal slice via linear-gradient maskImages. The result is a smooth gradient blur effect at the top, bottom, or both edges of the parent container, simulating 'fade to blur' rather than a hard blurred band.",
+ "design_language": "MagicUI progressive blur — multiple stacked backdrop-filter layers with mask gradients creating a smooth blur ramp. Purely decorative overlay, pointer-events-none.",
+ "aesthetic": "magicui progressive-blur overlay",
+ "components_breakdown": [
+  "ProgressiveBlur — absolutely-positioned overlay with N stacked backdrop-blur divs, each masked to a horizontal slice"
+ ],
+ "key_features": [
+  "N stacked backdrop-blur layers with increasing radii (default 8 levels)",
+  "Per-layer mask gradient creating smooth blur ramp",
+  "Positionable at top, bottom, or both via `position` prop",
+  "Configurable height (default 30% of parent, or 100% in 'both' mode)",
+  "Configurable blurLevels array",
+  "WebkitBackdropFilter fallback for Safari",
+  "pointer-events-none and z-10"
+ ],
+ "interactions": [
+  "No user interaction — purely decorative blur overlay"
+ ],
+ "when_to_use": [
+  "Fading the top/bottom of scrollable content into blur",
+  "Hero sections where text overlays a busy image with a smooth blur ramp",
+  "Sticky headers/footers that should blur content scrolling beneath",
+  "Anywhere a smooth blur gradient beats a hard blurred band"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive contexts — many backdrop-filter layers are GPU-expensive",
+  "Browsers without backdrop-filter support (older Safari, IE)",
+  "Apps where the parent has no content to blur (the overlay only blurs what's behind it)"
+ ],
+ "accessibility_notes": "Purely decorative overlay with `pointer-events-none` — safe for AT. No aria-hidden attribute is set, so consider adding it explicitly.",
+ "customization_guide": "Pass `position` ('top' | 'bottom' | 'both'), `height` (CSS length or percentage), and `blurLevels` (array of px values). The mask percentages (12.5% slices) are derived from `blurLevels.length`. The parent must be `position: relative` and have content behind the overlay for the blur to be visible.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 114,
+ "tags": [
+  "blur",
+  "backdrop-filter",
+  "magicui",
+  "overlay",
+  "decorative",
+  "mask",
+  "gradient",
+  "hero",
+  "dark-mode",
+  "utility"
+ ],
+ "similar_components": [
+  "dillionverma/blur-fade",
+  "dillionverma/blur-in",
+  "dillionverma/fade-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

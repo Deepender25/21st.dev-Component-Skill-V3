@@ -1,0 +1,92 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/ambient-aurora",
+ "name": "ambient-aurora",
+ "slug": "ambient-aurora",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__ambient-aurora.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/ambient-aurora",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Full-viewport 2D canvas that renders 10 large drifting radial-gradient orbs (radius 100-500px) in a 4-color palette (teal, purple, blue, pink). Each orb wanders with a sin/cos drift on top of its base velocity and wraps to a new random position when it leaves the screen.",
+ "design_language": "Soft aurora-blob aesthetic with 10 overlapping radial gradients at 0.3 alpha fading to transparent. The palette — teal rgb(45,212,191), purple rgb(168,85,247), blue rgb(59,130,246), pink rgb(236,72,153) — gives a calm, multi-hue aurora wash that blends additively where orbs overlap.",
+ "aesthetic": "Drifting 10-orb aurora wash in teal/purple/blue/pink.",
+ "components_breakdown": [
+  "Orb (class) — canvas orb with position, large radius (100-500px), random color, slow velocity, sin/cos drift update and radial-gradient draw",
+  "AuroraCanvas — top-level component that spawns 10 orbs, runs the animation loop, and handles resize/cleanup"
+ ],
+ "key_features": [
+  "10 orbs with large radii (100-500px) and 4-color random palette",
+  "Sin/cos drift (time * 0.001) layered on top of base velocity for organic motion",
+  "Off-screen wrap to a new random position",
+  "Radial-gradient fill (0.3 alpha -> transparent) for soft blending",
+  "Responsive resize and proper rAF cleanup"
+ ],
+ "interactions": [
+  "Orbs drift continuously; no user input required",
+  "Window resize updates canvas dimensions"
+ ],
+ "when_to_use": [
+  "Soft, ambient hero or section backdrops",
+  "Meditation, wellness or creative-tool sites wanting a calm wash",
+  "Pages needing a lightweight canvas alternative to WebGL aurora shaders",
+  "Marketing sections with a multi-hue gradient mood"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices — 10 large radial gradients per frame add up",
+  "Pages requiring sharp, photographic backgrounds",
+  "Accessibility-critical contexts (no pause control)"
+ ],
+ "accessibility_notes": "The canvas has no role or aria-label; consumers should add aria-hidden. The animation cannot be paused and prefers-reduced-motion is not honored.",
+ "customization_guide": "Orb count (10), radius range (100-500px), the 4-color palette and drift multiplier (0.001) are inline constants in the AuroraCanvas useEffect. The 0.3 alpha and transparent fade are set in the Orb.draw method. To respect reduced motion, gate the rAF loop on a matchMedia check.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 85,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "aurora",
+  "orbs",
+  "gradient",
+  "dark-mode",
+  "ambient",
+  "marketing",
+  "interactive",
+  "generative"
+ ],
+ "similar_components": [
+  "dhileepkumargm/aurora-background",
+  "dhileepkumargm/aurora-shader",
+  "dhileepkumargm/grid-glow-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

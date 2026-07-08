@@ -1,0 +1,84 @@
+{
+ "uid": "dillionverma/components/dillionverma/gradual-spacing",
+ "name": "GradualSpacing",
+ "slug": "gradual-spacing",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__gradual-spacing.tsx",
+ "url": "https://21st.dev/@dillionverma/components/gradual-spacing",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Splits text into individual characters, each rendered as its own motion.h1 that fades in and slides from x=-20 to x=0 with a staggered delay (i * delayMultiple). Spaces are rendered as `&nbsp;` to preserve spacing within the flex layout. Default transition is 0.5s with 0.04s stagger per character.",
+ "design_language": "MagicUI gradual text reveal — horizontal flex of per-character motion.h1s with drop-shadow. Centered, space-x-1, lightweight entrance animation.",
+ "aesthetic": "magicui text-reveal stagger",
+ "components_breakdown": [
+  "GradualSpacing — flex container splitting text into per-character motion.h1s with staggered enter animation"
+ ],
+ "key_features": [
+  "Per-character split with staggered enter delay (i * delayMultiple)",
+  "Default hidden→visible: opacity 0→1, x: -20→0",
+  "Configurable duration (default 0.5s) and delayMultiple (default 0.04s)",
+  "Custom Framer Motion variants via `framerProps`",
+  "Proper space handling via &nbsp;",
+  "AnimatePresence for exit support"
+ ],
+ "interactions": [
+  "Mount — each character fades and slides in with staggered timing",
+  "No user interaction; one-shot entrance"
+ ],
+ "when_to_use": [
+  "Hero headlines needing a tactile, letter-by-letter entrance",
+  "Section titles that should feel deliberate and paced",
+  "Branding moments where the text reveal is part of the message",
+  "Anywhere a softer alternative to typing-animation is wanted"
+ ],
+ "when_not_to_use": [
+  "Long text — staggered delay accumulates and entrance takes too long",
+  "Body copy — splitting into per-character h1s is semantically wrong",
+  "Apps requiring prefers-reduced-motion support (no fallback)"
+ ],
+ "accessibility_notes": "Each character is a separate `<h1>`, which is semantically wrong (multiple h1s for one heading). Screen readers may announce each character separately. Consider overriding the element type or wrapping in a single aria-label.",
+ "customization_guide": "Pass `text` (required), `duration`, `delayMultiple`, `framerProps`, and `className`. The element type (h1) and flex layout are hardcoded — edit the source to change. The drop-shadow utility is hardcoded in className.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 45,
+ "tags": [
+  "text",
+  "entrance",
+  "stagger",
+  "framer-motion",
+  "magicui",
+  "animation",
+  "headline",
+  "hero",
+  "marketing",
+  "char-by-char"
+ ],
+ "similar_components": [
+  "dillionverma/word-pull-up",
+  "dillionverma/word-fade-in",
+  "dillionverma/blur-fade"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,97 @@
+{
+ "uid": "aceternity/aceternity/glowing-effect",
+ "name": "GlowingEffect",
+ "slug": "glowing-effect",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__glowing-effect.tsx",
+ "url": "https://21st.dev/@aceternity/components/glowing-effect",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/glowing-effect/default/preview.png?v=1",
+ "video_url": "",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 3861,
+ "likes": 50,
+ "bookmarks": 3589,
+ "created_at": "2025-02-15T10:52:12.289036",
+ "original_prompt": "A border glowing effect that adapts to any container or card, as seen on Cursor's website",
+ "what_it_does": "Wraps any sibling element with a pointer-tracked conic-gradient border glow that follows the cursor around the element's perimeter. A disabled/inactive zone in the center suppresses the glow, and the angle is animated smoothly via motion/react's animate() with a custom easing curve. Two variants are available: 'default' (multi-color radial stops) and 'white' (black-and-white conic).",
+ "design_language": "Pointer-traced neon border effect built from a repeating-conic-gradient masked into a 1px border via conic-gradient mask-composite. The default palette combines pink/gold/green/steel radial stops into a candy-rave border; the white variant is monochrome. Proximity and inactive-zone math keep the glow from firing when the cursor is far away or dead-center.",
+ "aesthetic": "Neon traceable border, holographic glow.",
+ "components_breakdown": [
+  "GlowingEffect (memo) — main wrapper attaching window scroll/pointer listeners and computing the active angle",
+  "Border overlay div — pointer-events-none layer with rounded-[inherit] and conditional visibility",
+  "Container ref div — sets CSS variables (--active, --start, --blur, --spread, --gradient) and renders the masked .glow::after"
+ ],
+ "key_features": [
+  "Pointer-following conic-gradient border animated via motion/react animate()",
+  "Inactive zone (configurable, default 0.7) suppresses glow at element center",
+  "Proximity prop expands the active hit area beyond the element bounds",
+  "Two variants: 'default' (multi-color radial+conic) and 'white' (monochrome)",
+  "Configurable blur, spread, borderWidth, movementDuration, and glow (always-on) modes",
+  "memo + requestAnimationFrame throttling for performance"
+ ],
+ "interactions": [
+  "Pointer move anywhere on the page updates the angle and --active state",
+  "Window scroll re-evaluates the position (handles sticky/scrolling parents)",
+  "Glow snaps to 0 opacity when cursor leaves the proximity zone"
+ ],
+ "when_to_use": [
+  "Pricing or feature cards that should feel premium and responsive to the cursor",
+  "Hero CTAs wanting a subtle live-border treatment",
+  "Bento grids where each tile gets its own holographic edge"
+ ],
+ "when_not_to_use": [
+  "Touch-only interfaces — pointer events fire but the effect needs mousemove to trace",
+  "Pages with many simultaneous glowing elements (listeners are attached to body, so N elements = N listeners)",
+  "Sections requiring strict reduced-motion (no prefers-reduced-motion guard)"
+ ],
+ "accessibility_notes": "Purely decorative — the glow layer is pointer-events-none and aria-hidden visually. No keyboard interaction is affected, but the global pointermove listener runs continuously when enabled which can impact battery on laptops.",
+ "customization_guide": "Tune inactiveZone (smaller = larger dead center), proximity (larger = glow extends past element), spread (border arc width in degrees), and movementDuration (lower = snappier tracing). Switch variant to 'white' for monochrome. Set glow=true for an always-on ambient border. The gradient stops are hardcoded — edit the --gradient CSS var to recolor.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 191,
+ "tags": [
+  "glow",
+  "border",
+  "hover-effect",
+  "pointer-tracking",
+  "conic-gradient",
+  "neon",
+  "holographic",
+  "motion",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/card-spotlight",
+  "aceternity/glare-card",
+  "aceternity/hover-border-gradient"
+ ],
+ "variants": [
+  {
+   "uid": "aceternity/aceternity__glowing-effect-card",
+   "author": "aceternity",
+   "name": "glowing-effect-card",
+   "slug": "glowing-effect-card",
+   "url": "https://21st.dev/@aceternity/components/glowing-effect-card",
+   "downloads": 77,
+   "likes": 0,
+   "bookmarks": 98
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

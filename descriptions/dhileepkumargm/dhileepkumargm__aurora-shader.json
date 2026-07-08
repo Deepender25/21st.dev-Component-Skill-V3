@@ -1,0 +1,100 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/aurora-shader",
+ "name": "aurora-shader",
+ "slug": "aurora-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__aurora-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/aurora-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Raw-WebGL (no three.js) fragment shader that ray-marches a volumetric aurora in 32 steps, accumulating cosine-palette color based on FBM noise density modulated by sin(y*2 + time). Props control flowSpeed, colorIntensity, noiseLayers and mouseInfluence uniforms that warp the noise field around the cursor.",
+ "design_language": "Generative volumetric aurora aesthetic with a 32-step ray march through an FBM-noise volume whose density is carved by sin(p.y*2 + iTime). The color is a cosine palette (0.5 + 0.5 * cos(iTime*0.5 + p.y*2 + vec3(0,2,4))) accumulated by density * 0.1 * uColorIntensity. The cursor warps the noise field via mouse * uMouseInfluence offset on q.xy.",
+ "aesthetic": "Raw-WebGL volumetric aurora shader with cursor-warp and tunable uniforms.",
+ "components_breakdown": [
+  "InteractiveShader — raw-WebGL canvas with a vertex/fragment shader, ray-marched FBM aurora, cursor warp, configurable uniforms (flowSpeed, colorIntensity, noiseLayers, mouseInfluence), and full GL cleanup"
+ ],
+ "key_features": [
+  "Hand-rolled WebGL (no three.js) with 32-step volumetric ray marching",
+  "FBM noise (up to 8 octaves, capped by uNoiseLayers) driving aurora density",
+  "Cosine-palette color (0.5 + 0.5 * cos(iTime*0.5 + p.y*2 + vec3(0,2,4)))",
+  "Sin-carved aurora shape via sin(p.y*2 + iTime) * 0.5 + 0.5",
+  "Cursor warp via mouse * uMouseInfluence offset on q.xy",
+  "Configurable flowSpeed, colorIntensity, noiseLayers, mouseInfluence props",
+  "Full GL resource cleanup (program, shaders, buffers) on unmount"
+ ],
+ "interactions": [
+  "Mousemove updates the iMouse uniform, warping the aurora's flow",
+  "Window resize updates canvas dimensions and iResolution uniform",
+  "Prop changes (flowSpeed, colorIntensity, noiseLayers, mouseInfluence) re-run the effect"
+ ],
+ "when_to_use": [
+  "Premium product or agency landing pages that want a generative aurora backdrop",
+  "Cosmic, sci-fi or music launch heroes with a calm, flowing mood",
+  "Pages demonstrating raw WebGL/shader craft without a 3D engine",
+  "Marketing sections needing a cursor-reactive ambient wash"
+ ],
+ "when_not_to_use": [
+  "Mobile or low-end contexts where 32-step ray-marching is too expensive",
+  "Light-themed sites that clash with the volumetric dark backdrop",
+  "Accessibility-critical pages where the unpauseable animation is a concern"
+ ],
+ "accessibility_notes": "The canvas has no role or aria-label; consumers should add aria-hidden. The shader cannot be paused and prefers-reduced-motion is not honored. Prop changes re-run the effect, which is correct but worth noting for performance.",
+ "customization_guide": "flowSpeed (0.4), colorIntensity (1.2), noiseLayers (4.0) and mouseInfluence (0.3) are props. The ray-march step count (MARCH_STEPS=32), FBM max octaves (8), color palette (cos vec3(0,2,4)) and density multiplier (0.1) live inline in the fragmentShader string. Re-run on prop change is intentional.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 231,
+ "tags": [
+  "background-effect",
+  "shader",
+  "webgl",
+  "aurora",
+  "ray-marching",
+  "fbm-noise",
+  "interactive",
+  "configurable",
+  "dark-mode",
+  "generative"
+ ],
+ "similar_components": [
+  "dhileepkumargm/digital-aurora",
+  "dhileepkumargm/aurora-borealis-shader",
+  "dhileepkumargm/aurora-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0,2,4)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

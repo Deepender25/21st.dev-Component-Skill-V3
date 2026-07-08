@@ -1,0 +1,85 @@
+{
+ "uid": "vercel/components/vercel/code-block",
+ "name": "code-block",
+ "slug": "code-block",
+ "author": "vercel",
+ "source_path": "components/vercel/vercel__code-block.tsx",
+ "url": "https://21st.dev/@vercel/components/code-block",
+ "preview_url": "https://cdn.21st.dev/larsen66/code-block/default/preview.1755159439250.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 142,
+ "likes": 0,
+ "bookmarks": 28,
+ "created_at": "2025-08-14T08:17:35.527103",
+ "original_prompt": "Here is CodeBlock component",
+ "what_it_does": "A self-contained code block with syntax highlighting for light and dark themes simultaneously rendered, then toggled via Tailwind's `dark:hidden` / `hidden dark:block` utilities. Provides a React context so child components (like the copy button) can access the underlying code string. The copy button uses the Clipboard API, shows a check icon for a configurable timeout, and reports errors via callbacks.",
+ "design_language": "Editorial code panel — rounded-md border, monospace body, subtle muted-foreground line numbers, ghost icon button anchored top-right. Honors shadcn HSL CSS variables so light and dark variants stay in sync with the rest of the app.",
+ "aesthetic": "minimal docs-style code panel, Vercel/Geist",
+ "components_breakdown": [
+  "CodeBlock — outer panel with two SyntaxHighlighter instances (light + dark) and a children slot for action buttons",
+  "CodeBlockCopyButton — ghost Button that copies code from context, swaps CopyIcon → CheckIcon with timeout",
+  "CodeBlockContext (internal) — React context exposing `code` to descendants"
+ ],
+ "key_features": [
+  "Dual-theme rendering (oneLight + oneDark) toggled by CSS, no JS theme switching",
+  "Optional line numbers via `showLineNumbers`",
+  "Clipboard API with `onCopy` / `onError` callbacks and 2000ms reset timeout",
+  "Local `cn()` helper inlined (clsx + tailwind-merge) so the file is portable",
+  "Custom styling of SyntaxHighlighter using HSL CSS variables"
+ ],
+ "interactions": [
+  "Click copy button writes code to clipboard, shows check icon for 2s",
+  "Hover/focus states inherited from shadcn Button ghost variant"
+ ],
+ "when_to_use": [
+  "Documenting code snippets in a Next.js app with theme switching",
+  "Marketing pages that showcase code with a copy affordance",
+  "AI chat output where highlighted code blocks need a copy button"
+ ],
+ "when_not_to_use": [
+  "When you need inline `<code>` styling — this is a block component",
+  "If bundle size matters: react-syntax-highlighter is heavy"
+ ],
+ "accessibility_notes": "Copy button relies on icon-only presentation; consumers should pass an `aria-label` or use the children slot for accessible text. The container has no `role` — wrap in `<pre>` for screen-reader semantics.",
+ "customization_guide": "Swap syntax theme by replacing `oneLight`/`oneDark` imports. Custom action buttons can be passed as children and will float top-right. The `language` prop is required and passed straight to SyntaxHighlighter.",
+ "dependencies": {
+  "runtime": [
+   "react-syntax-highlighter",
+   "lucide-react",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 154,
+ "tags": [
+  "code-block",
+  "syntax-highlighting",
+  "copy-button",
+  "shadcn",
+  "docs",
+  "vercel",
+  "dark-mode",
+  "prism",
+  "clipboard",
+  "developer-tooling"
+ ],
+ "similar_components": [
+  "vercel/message",
+  "vercel/conversation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

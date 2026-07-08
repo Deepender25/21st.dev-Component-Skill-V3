@@ -1,0 +1,76 @@
+{
+ "uid": "Codehagen/components/Codehagen/use-expandable",
+ "name": "useExpandable",
+ "slug": "use-expandable",
+ "author": "Codehagen",
+ "source_path": "components/Codehagen/Codehagen__use-expandable.tsx",
+ "url": "https://21st.dev/@Codehagen/components/use-expandable",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A small React hook that bundles together the three pieces you need to animate an expandable/collapsible element: a boolean `isExpanded` state, a `toggleExpand` callback, and a framer-motion `animatedHeight` spring (stiffness 300, damping 30) you can feed into a motion component's style.height. Initializes to a configurable boolean (default false).",
+ "design_language": "Pure utility hook — no UI. The spring config (stiffness 300, damping 30) gives a snappy-but-settled motion that works well for accordion panels and disclosure widgets.",
+ "aesthetic": "Invisible utility — no UI to style.",
+ "components_breakdown": [
+  "useExpandable — the hook; accepts an initialState boolean, returns { isExpanded, toggleExpand, animatedHeight }"
+ ],
+ "key_features": [
+  "Bundles isExpanded state + toggle callback + framer-motion height spring in one call",
+  "Configurable initial state (default false)",
+  "Spring config tuned for snappy accordion motion (stiffness 300, damping 30)",
+  "Uses useCallback so toggleExpand is stable across renders"
+ ],
+ "interactions": [
+  "toggleExpand — flips the isExpanded boolean; the animatedHeight spring must be wired to a motion component to actually animate"
+ ],
+ "when_to_use": [
+  "Accordion panels and disclosure widgets that need a smooth height animation",
+  "Collapsible sidebar or filter sections",
+  "Any toggle-driven expand/collapse UI using framer-motion"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion — the useSpring hook will fail",
+  "Cases where you need width animation instead of height",
+  "Static (non-animated) toggles — the spring is overkill"
+ ],
+ "accessibility_notes": "The hook is purely logical — accessibility depends on how the caller wires it to a button and panel. Pair with aria-expanded on the trigger and aria-controls on the panel.",
+ "customization_guide": "The spring config (stiffness 300, damping 30) is hard-coded — edit to tune the animation feel. The initial state is the only configurable parameter. Wire `animatedHeight` to a motion.div's `style={{ height: animatedHeight }}` and override `overflow: hidden` on the parent.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 15,
+ "tags": [
+  "hook",
+  "accordion",
+  "expandable",
+  "framer-motion",
+  "spring-animation",
+  "react-hook",
+  "disclosure",
+  "utility",
+  "toggle",
+  "primitive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,89 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/excel-style-table",
+ "name": "excel-style-table",
+ "slug": "excel-style-table",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__excel-style-table.tsx",
+ "url": "https://21st.dev/@ravikatiyar162/excel-style-table",
+ "preview_url": "https://cdn.21st.dev/ravikatiyar162/excel-style-table/default/preview.1758173192412.png",
+ "video_url": "https://cdn.21st.dev/ravikatiyar162/excel-style-table/default/video.1758173192412.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 28,
+ "likes": 0,
+ "bookmarks": 128,
+ "created_at": "2025-09-19T11:26:32.412",
+ "original_prompt": null,
+ "what_it_does": "A client-side Excel-like spreadsheet table supporting click-to-select, shift+click range select, drag-to-select, row/column/all-header selection, double-click to edit cells (when editable), Ctrl+C copy of selected cells as tab-separated values, and CSV export of the whole table. Selection feedback is shown via primary-colored borders and a status line shows the count of selected cells. Toasts are triggered on copy and export via sonner.",
+ "design_language": "Spreadsheet-clone table with muted header cells, hairline borders, primary-colored selection borders, sticky toolbar with Copy and Export buttons, and an internal max-height scrollable area. Strict, dense, utilitarian look reminiscent of desktop spreadsheet apps.",
+ "aesthetic": "Data tool / spreadsheet grid.",
+ "components_breakdown": [
+  "ExcelTable: exported client component handling selection state, editing state, drag state, copy/export logic, keyboard shortcuts and rendering the toolbar + table"
+ ],
+ "key_features": [
+  "Single-cell, range (shift+click), row, column and full-table selection",
+  "Drag-to-select with text-selection suppression during drag",
+  "Double-click to edit cells (when editable=true), Enter to submit, Escape to cancel",
+  "Ctrl+C copies selected cells as tab-separated values (clipboard API with execCommand fallback)",
+  "Export to CSV via Blob + anchor download",
+  "Sonner toasts on copy/export success",
+  "Animated row entrance via motion.tr",
+  "Selection count status line and 'Double-click to edit' hint"
+ ],
+ "interactions": [
+  "Click cell: selects single cell",
+  "Shift+click: extends selection range",
+  "Drag from cell: paints selection rectangle",
+  "Click row/column/# header: selects entire row/column/table",
+  "Double-click cell (editable): enters edit mode",
+  "Enter in edit: submits; Escape: cancels",
+  "Ctrl+C / Cmd+C: copies selected cells to clipboard",
+  "Copy button: copies selection",
+  "Export CSV button: downloads table-data.csv"
+ ],
+ "when_to_use": [
+  "Admin panels needing spreadsheet-style data entry",
+  "Internal data tools with copy/paste workflows",
+  "CSV-editing interfaces",
+  "Reporting dashboards with selectable cells"
+ ],
+ "when_not_to_use": [
+  "Read-only tables (the spreadsheet UX is overkill for static data)",
+  "Mobile contexts (drag-select and keyboard shortcuts are desktop-first)"
+ ],
+ "accessibility_notes": "Cells are real <td> elements with onClick handlers but lack keyboard navigation between cells (no arrow-key support). Editing relies on a focused input with Enter/Escape handling. Selection state is conveyed visually only — there is no aria-live announcing selection changes.",
+ "customization_guide": "Pass `data` (2D string array), optional `headers`, an `editable` flag and an `onCellChange(row,col,value)` callback. The toolbar buttons (Copy/Export) are built inline and can be re-themed. Sonner Toaster must be mounted at the app root for toasts to render.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "sonner"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 505,
+ "tags": [
+  "table",
+  "spreadsheet",
+  "excel",
+  "data-grid",
+  "selection",
+  "drag-and-drop",
+  "csv-export",
+  "clipboard",
+  "framer-motion",
+  "admin"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

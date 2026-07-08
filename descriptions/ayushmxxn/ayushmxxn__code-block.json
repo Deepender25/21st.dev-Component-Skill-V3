@@ -1,0 +1,92 @@
+{
+ "uid": "ayushmxxn/components/ayushmxxn/code-block",
+ "name": "CodeBlock",
+ "slug": "code-block",
+ "author": "ayushmxxn",
+ "source_path": "components/ayushmxxn/ayushmxxn__code-block.tsx",
+ "url": "https://21st.dev/@ayushmxxn/components/code-block",
+ "preview_url": "https://cdn.21st.dev/user_ayushmxxn/code-block.png",
+ "video_url": "https://cdn.21st.dev/user_ayushmxxn/code-block.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 80,
+ "likes": 0,
+ "bookmarks": 13,
+ "created_at": "2025-01-05T16:19:47.428823",
+ "original_prompt": "CodeBlock component for switching between multiple code files, with syntax highlighting, file icons, and copy code functionality.\n\n",
+ "what_it_does": "Renders a tabbed code viewer that switches between multiple code files (each with title, code, language). A header row of file-tab buttons lets the user pick the active file, with a per-extension icon (js/ts/css/file). A copy button on the right writes the active file's code to the clipboard and shows a check icon for 2 seconds. The Prism SyntaxHighlighter renders the code with a nightOwl-based theme adapted for light/dark mode by reading document.documentElement.classList.",
+ "design_language": "Shadcn card-flavored panel: rounded-lg border bg-card text-card-foreground with backdrop-blur-md, a border-b divider under the tab bar, and ghost/secondary Button tabs. Token-driven colors (hsl(var(--foreground)), hsl(var(--muted-foreground))) in the light theme plus a custom accent palette (#0550FF properties, #14532D strings, #9333EA keywords, #E45C3A functions). Dark theme keeps the nightOwl defaults with transparent background.",
+ "aesthetic": "Developer documentation panel, shadcn-default with a transparent night-owl syntax layer.",
+ "components_breakdown": [
+  "CodeBlock (named export): renders tabbed header, copy button, and SyntaxHighlighter for the active file",
+  "FileIcon (internal): switches a lucide icon by file extension (js/jsx -> FileCode, ts/tsx -> FileCode, css -> FileText, default -> File)",
+  "getLanguageFromFileName (internal): maps extension to a Prism language string"
+ ],
+ "key_features": [
+  "Multi-file tabs via files: {title, code, language?}[] prop with defaultTitle selection",
+  "Per-extension file icons (js, jsx, ts, tsx, css, generic) using lucide-react",
+  "Copy-to-clipboard button with animated check icon swap (motion.div scale 0->1) and 2s reset",
+  "Prism SyntaxHighlighter with nightOwl-based light and dark themes; theme chosen at render time from document.documentElement.classList",
+  "Max-height 400px scrollable code area (max-h-[400px] overflow-auto)",
+  "Language auto-detected from file extension if not explicitly provided"
+ ],
+ "interactions": [
+  "Click a file tab: switches activeTitle and re-renders the SyntaxHighlighter with that file's code",
+  "Click copy button: writes active file code to clipboard, swaps Copy icon for animated Check for 2 seconds",
+  "Scroll inside the code body when content exceeds 400px"
+ ],
+ "when_to_use": [
+  "Documentation sites showing multi-file code examples",
+  "Component playgrounds and snippet browsers",
+  "Developer portfolios with code samples per project",
+  "Tutorial surfaces where multiple language variants of one snippet need tabbed switching"
+ ],
+ "when_not_to_use": [
+  "Server components (uses 'use client' and document access for theme detection)",
+  "Bundles that don't include react-syntax-highlighter (heavy dep)",
+  "Apps without the shadcn Button primitive at @/components/ui/button"
+ ],
+ "accessibility_notes": "File tabs are real shadcn Buttons with proper focus rings, and the copy button is a real icon Button. Tabs are not inside a tablist/tab role structure, so screen readers won't announce them as a tabbed interface; adding role='tablist' / role='tab' / aria-selected would improve semantics.",
+ "customization_guide": "Pass files: {title, code, language?}[] and an optional defaultTitle. Tweak the light/dark theme objects (lightTheme, darkTheme) to retokenize colors. The max-h-[400px] scroll area and padding are easily changed in className. Switching to a different highlighter (Shiki, Prism with cjs) would require replacing the SyntaxHighlighter usage.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "react-syntax-highlighter"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 195,
+ "tags": [
+  "code-block",
+  "syntax-highlighting",
+  "copy-button",
+  "multi-file",
+  "tabs",
+  "shadcn",
+  "framer-motion",
+  "dark-mode",
+  "documentation",
+  "developer",
+  "code-snippet",
+  "prism",
+  "ui"
+ ],
+ "similar_components": [
+  "ayushmxxn/testimonials",
+  "avanishverma4/combo-box",
+  "avanishverma4/dropdown-01"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

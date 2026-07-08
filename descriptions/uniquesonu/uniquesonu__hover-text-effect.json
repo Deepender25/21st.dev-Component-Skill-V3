@@ -1,0 +1,94 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/hover-text-effect",
+ "name": "hover-text-effect",
+ "slug": "hover-text-effect",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__hover-text-effect.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/hover-text-effect",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/hover-text-effect/default/preview.1755223573820.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 311,
+ "likes": 0,
+ "bookmarks": 174,
+ "created_at": "2025-08-14T13:26:14.679918",
+ "original_prompt": null,
+ "what_it_does": "An SVG text effect with three stacked layers: an outline stroke text that draws itself in (strokeDashoffset 1000 -> 0 over 4s), a faint outlined copy that appears on hover at 0.7 opacity, and a multi-stop gradient-filled copy that's revealed through a radial mask following the cursor. As you move the mouse over the SVG, the gradient mask position updates to expose the colored text under the cursor.",
+ "design_language": "Minimalist outline typography with a hidden rainbow reveal — yellow/red/blue/cyan/violet gradient stops appear only where the cursor mask exposes them. The base text uses stroke-neutral-200 (light) / stroke-neutral-800 (dark) at 0.3 strokeWidth with a Helvetica font.",
+ "aesthetic": "SVG outlined text with cursor-following rainbow gradient reveal.",
+ "components_breakdown": [
+  "TextHoverEffect — exported component, takes text and optional duration",
+  "svgRef — ref to the SVG element used to compute cursor percentage",
+  "cursor state — {x, y} of mouse client coords",
+  "maskPosition state — {cx, cy} percentage within the SVG, derived from cursor + svgRect",
+  "linearGradient #textGradient — five-stop yellow/red/blue/cyan/violet gradient, only rendered when hovered",
+  "motion.radialGradient #revealMask — radial gradient whose cx/cy animate to maskPosition",
+  "mask #textMask — rect filled with the radial gradient, used to mask the colored text layer",
+  "Three text layers — faint hover copy (opacity 0.7), draw-in outline (strokeDashoffset animation), and gradient-filled masked copy"
+ ],
+ "key_features": [
+  "Self-drawing outline text via strokeDashoffset 1000 -> 0 over 4s",
+  "Cursor-following radial mask that reveals a 5-stop rainbow gradient",
+  "Per-cursor-position mask update with configurable duration (instant by default)",
+  "Optional spring transition (commented out) for smoother mask tracking",
+  "Three stacked text layers: hover-ghost, draw-in outline, masked gradient",
+  "Dark-mode-aware stroke colors (neutral-200 / neutral-800)"
+ ],
+ "interactions": [
+  "Outline text draws itself in on mount",
+  "Hovering reveals a faint ghost text at 0.7 opacity",
+  "Moving the cursor over the SVG reveals the rainbow gradient text at the cursor position",
+  "The mask follows the cursor with the configured duration (0 by default = instant)"
+ ],
+ "when_to_use": [
+  "Portfolio or creative-agency heroes that want a playful text reveal",
+  "Headlines where a hidden rainbow gradient adds personality",
+  "Sections already using motion/react",
+  "Pages where the headline is a single word or short phrase"
+ ],
+ "when_not_to_use": [
+  "Mobile pages — hover doesn't apply, so the gradient reveal is hidden",
+  "Long headlines — the SVG viewBox is 300x100 and text is centered",
+  "Pages without motion/react installed",
+  "Sections where the text must remain readable while loading (the draw-in takes 4s)"
+ ],
+ "accessibility_notes": "The text is real SVG text content (readable by screen readers) but the visual reveal is hover-only, so keyboard users see only the drawn outline. The component uses select-none to prevent text selection. There's no aria-label fallback.",
+ "customization_guide": "Pass a `text` string and optional `duration` (in seconds) for the mask follow speed. The viewBox is hardcoded to 300x100, so very long text will need that adjusted. The gradient stops (yellow, red, blue, cyan, violet) are in the linearGradient — swap them to recolor.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 135,
+ "tags": [
+  "text-effect",
+  "svg",
+  "hover-animation",
+  "gradient",
+  "mask",
+  "motion",
+  "framer-motion",
+  "outline",
+  "rainbow",
+  "creative"
+ ],
+ "similar_components": [
+  "uniquesonu/modern-animated-multi-words",
+  "uniquesonu/animated-text-with-staggered-effect",
+  "uniquesonu/parallax-scrolling-text-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

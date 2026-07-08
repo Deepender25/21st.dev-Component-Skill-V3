@@ -1,0 +1,106 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/digital-glitch",
+ "name": "digital-glitch",
+ "slug": "digital-glitch",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__digital-glitch.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/digital-glitch",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/digital-glitch/default/preview.1756395446909.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/digital-glitch/default/video.1756395446909.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 49,
+ "created_at": "2025-08-28T15:37:26.737754",
+ "original_prompt": null,
+ "what_it_does": "A memoized Three.js shader component that paints a full-screen CRT-style glitch: horizontal slice displacement driven by time-stepped noise, RGB chromatic aberration, scanlines and film grain. Props expose baseColor, glitchIntensity, rgbShift, scanlineDensity, scanlineOpacity and speed; if WebGL is unavailable, an inline error panel is shown.",
+ "design_language": "Retro-CRT / VHS aesthetic with horizontal glitch slices, RGB channel offset and scanline overlay. The baseColor (any hex) multiplies a step-pattern in each RGB channel for a chromatic-shifted barcode look.",
+ "aesthetic": "Cyberpunk / glitch-art shader background.",
+ "components_breakdown": [
+  "ShaderCanvas (memoized default): full-viewport mount that owns the Three.js scene",
+  "Inline GLSL vertex + fragment shaders: random(), noise() for time-stepped glitch slices; per-channel UV offset for RGB shift; sin() scanlines; random grain"
+ ],
+ "key_features": [
+  "Time-stepped horizontal glitch slices (fract(uv.y*10 + noise(glitch_time)*100) > 0.95)",
+  "RGB chromatic aberration (uv_r/uv_g/uv_b offset by u_rgb_shift)",
+  "Sin-based scanlines with configurable density and opacity",
+  "Film grain via random(uv + u_time)",
+  "WebGL-support detection with inline red-themed error panel",
+  "Separate useEffect syncs props -> uniforms on every prop change"
+ ],
+ "interactions": [
+  "Glitch slices, scanlines and grain continuously animate; no direct user interaction",
+  "Prop changes (baseColor, glitchIntensity, etc.) update uniforms live",
+  "Window resize updates renderer size and iResolution"
+ ],
+ "when_to_use": [
+  "Cyberpunk / glitch-art product heroes",
+  "Backgrounds for hacker / security / tech-noir themed pages",
+  "Loading / splash screens with a CRT vibe"
+ ],
+ "when_not_to_use": [
+  "Reading-focused pages where continuous glitch distracts",
+  "Accessibility-critical contexts (motion may trigger vestibular issues)",
+  "Light-themed pages (canvas is opaque)"
+ ],
+ "accessibility_notes": "The component provides a graceful WebGL error panel but the canvas itself has no role or aria-label. Continuous glitch motion is not reduced-motion aware — wrap with prefers-reduced-motion at integration.",
+ "customization_guide": "Pass baseColor (hex), glitchIntensity, rgbShift, scanlineDensity, scanlineOpacity and speed props. Edit the fragment shader's slice threshold (0.95) for more/less frequent glitches, or change the cos-pattern in each RGB channel for different barcode behavior.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 160,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "glitch",
+  "crt",
+  "vhs",
+  "rgb-shift",
+  "scanlines",
+  "cyberpunk",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "dhileepkumargm/glitch-cursor",
+  "dhileepkumargm/crystal-cursor",
+  "dhileepkumargm/fire-nightmare-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "border-red-500/50",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "text-red-400",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses Tailwind color classes (border-red-500/50, text-red-400). Find/replace these strings in the source.",
+  "color_count_detected": 2
+ }
+}

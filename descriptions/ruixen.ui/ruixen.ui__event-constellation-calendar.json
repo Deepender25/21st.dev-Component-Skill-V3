@@ -1,0 +1,95 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/event-constellation-calendar",
+ "name": "event-constellation-calendar",
+ "slug": "event-constellation-calendar",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__event-constellation-calendar.tsx",
+ "url": "https://21st.dev/@ruixenui/components/event-constellation-calendar",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/event-constellation-calendar/default/preview.1758446482275.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/event-constellation-calendar/default/video.1758446482275.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-21T09:21.26.235752",
+ "original_prompt": null,
+ "what_it_does": "Renders a month as a constellation map: each day is a star positioned by polar coordinates on a 400x400 dark canvas, with days that have events glowing yellow and lines connecting consecutive eventful days. Clicking any star opens a popover showing that date and its events, with an add-event form below the map.",
+ "design_language": "Cosmic / starfield aesthetic on a near-black rounded canvas with neutral-700 borders. Eventful days become bright yellow stars with shadows; empty days stay muted gray. Thin white SVG lines at 40% opacity link adjacent event days like constellations.",
+ "aesthetic": "Astrological calendar, dark-mode cosmic vibe.",
+ "components_breakdown": [
+  "EventConstellationCalendar — main exported component owning dateRef and form state",
+  "CalendarEvent (type) — id/title/date(ISO) shape",
+  "getStarPosition — polar coordinate helper placing each day inside the 400x400 canvas with padding",
+  "Starfield canvas — dark div with SVG constellation lines and Popover-wrapped day stars",
+  "Month nav — Prev/Next buttons and current month label",
+  "Add Event row — title Input, native date Input, Add button"
+ ],
+ "key_features": [
+  "Each day positioned by angle and radius around center 200,200",
+  "Star radius varies per day via 100 + (idx % 5) * 20",
+  "Padding clamps stars inside the canvas",
+  "Eventful days rendered as yellow glowing stars",
+  "SVG lines connect consecutive eventful days like constellations",
+  "Per-star Popover shows date and event list with delete buttons",
+  "Prev/Next month navigation",
+  "Add event form with title and native date input"
+ ],
+ "interactions": [
+  "Click Prev/Next to navigate months",
+  "Click any star to open its popover",
+  "Delete events from inside a star popover",
+  "Add events via the title + date input row"
+ ],
+ "when_to_use": [
+  "Creative portfolios wanting an astrological calendar vibe",
+  "Event discovery apps visualising density as a star map",
+  "Marketing micro-sites for festivals or launches",
+  "Dark-mode dashboards that need a calendar focal point"
+ ],
+ "when_not_to_use": [
+  "Functional scheduling where users need precise day-grid layout",
+  "Mobile layouts where 400x400 fixed canvas overflows the viewport",
+  "Accessibility-critical contexts: star positions are spatial, not linear"
+ ],
+ "accessibility_notes": "The day stars are divs with cursor-pointer and not semantic buttons, so keyboard users cannot navigate them. There is no calendar grid semantics, and the constellation metaphor relies entirely on sight; screen readers would need a fallback list view.",
+ "customization_guide": "Tweak getStarPosition's radius range or angle distribution for different constellation shapes. Resize the canvas by changing the 400x400 constants and padding. Swap the star color classes to retheme. Adding time-of-day support requires extending CalendarEvent.",
+ "dependencies": {
+  "runtime": [
+   "date-fns",
+   "uuid",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 205,
+ "tags": [
+  "calendar",
+  "constellation",
+  "starfield",
+  "events",
+  "creative",
+  "dark-mode",
+  "shadcn",
+  "tailwind",
+  "date-fns",
+  "visualization"
+ ],
+ "similar_components": [
+  "ruixen.ui/event-calendar",
+  "ruixen.ui/event-path-calendar",
+  "ruixen.ui/radial-week-view"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

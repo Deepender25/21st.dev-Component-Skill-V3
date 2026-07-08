@@ -1,0 +1,86 @@
+{
+ "uid": "aceternity/aceternity/focus-cards",
+ "name": "Card",
+ "slug": "focus-cards",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__focus-cards.tsx",
+ "url": "https://21st.dev/@aceternity/components/focus-cards",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/focus-cards.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/focus-cards.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 291,
+ "likes": 11,
+ "bookmarks": 245,
+ "created_at": "2024-12-03T11:57:53.73648",
+ "original_prompt": "Hover over the card to focus on it, blurring the rest of the cards.",
+ "what_it_does": "A 3-column grid of image cards where hovering one card removes the blur+scale on itself while blurring+scaling-down all other cards to 0.98. The hovered card reveals a black/50 overlay with the title in a gradient-clipped text (neutral-50 → neutral-200).",
+ "design_language": "Focus-card grid in the Aceternity neutral palette — gray-100 dark:neutral-900 rounded-lg tiles with object-cover Image fills. Non-hovered siblings get blur-sm scale-[0.98] when any card is hovered; the hovered card reveals a black/50 overlay with gradient-clipped title.",
+ "aesthetic": "Focus card grid, gallery hover showcase.",
+ "components_breakdown": [
+  "FocusCards — main component receiving cards[] (title, src), manages hovered index state",
+  "Card (React.memo) — per-card component with onMouseEnter/Leave updating hovered",
+  "Conditional blur+scale — `hovered !== null && hovered !== index && 'blur-sm scale-[0.98]'`",
+  "Title overlay — absolute inset-0 bg-black/50 flex items-end, opacity 0 → 100 on hover",
+  "Gradient-clipped title — bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-200"
+ ],
+ "key_features": [
+  "3-column responsive grid (md:grid-cols-3)",
+  "Hover-blur siblings: non-hovered cards get blur-sm scale-[0.98]",
+  "Hovered card reveals black/50 overlay with gradient-clipped title",
+  "next/image with fill + object-cover for responsive images",
+  "React.memo on Card for cheap re-renders",
+  "300ms ease-out transition on blur/scale/opacity"
+ ],
+ "interactions": [
+  "Mouse enter on a card sets hovered=index, blurring siblings",
+  "Mouse leave resets hovered to null, un-blurring all"
+ ],
+ "when_to_use": [
+  "Gallery or portfolio grids where focus-on-hover is desired",
+  "Team or product showcases with 6-12 cards",
+  "Anywhere the blur-siblings effect reinforces the active card"
+ ],
+ "when_not_to_use": [
+  "Touch-only interfaces — hover doesn't translate",
+  "Grids with >12 cards (blur on many siblings is GPU-heavy)",
+  "Sections needing all cards fully visible at all times"
+ ],
+ "accessibility_notes": "Cards are div elements with onMouseEnter/Leave — no role, no keyboard handler. The title overlay is decorative. Images have alt text. Add role='button' tabIndex=0 + onKeyDown for keyboard parity, or use real <a> elements if cards are links.",
+ "customization_guide": "Pass cards=[{title, src}]. The 3-col grid is tunable. The blur-sm scale-[0.98] sibling effect and 300ms transition are adjustable. The black/50 overlay opacity and gradient-clipped title colors (neutral-50 → neutral-200) can be re-themed. Card height (h-60 md:h-96) is tunable.",
+ "dependencies": {
+  "runtime": [
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 69,
+ "tags": [
+  "card",
+  "grid",
+  "hover",
+  "focus",
+  "blur",
+  "gallery",
+  "next-image",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/layout-grid",
+  "aceternity/3d-card-effect",
+  "aceternity/animated-tooltip"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

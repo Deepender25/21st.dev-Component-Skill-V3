@@ -1,0 +1,88 @@
+{
+ "uid": "mathewsaju210/components/mathewsaju210/trail-grid",
+ "name": "trail-grid",
+ "slug": "trail-grid",
+ "author": "mathewsaju210",
+ "source_path": "components/mathewsaju210/mathewsaju210__trail-grid.tsx",
+ "url": "https://21st.dev/@mathewsaju210/components/trail-grid",
+ "preview_url": "https://cdn.21st.dev/mathewsaju210/trail-grid/default/preview.1755259800000.png",
+ "video_url": "https://cdn.21st.dev/mathewsaju210/trail-grid/default/video.1755259800000.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 178,
+ "likes": 0,
+ "bookmarks": 289,
+ "created_at": "2025-08-15T11:30:00.000000",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen fixed grid of square cells that light up under the cursor with a delayed fade-out, creating a trailing spotlight effect. Adjacent active cells flatten their shared border radii so clusters appear as one continuous shape. Uses direct DOM manipulation via refs (no React re-render on mouse move) for sub-millisecond response, and only activates on hover-capable pointer devices.",
+ "design_language": "Minimalist technical background: perfectly square cells (configurable size, default 40px) with a 4px border-radius that flatten to 0 when neighbours are active. Default cell color is a soft #e5e5e5; the grid sits behind all content via zIndex 0 and pointer-events none.",
+ "aesthetic": "interactive grid spotlight trail with flattening adjacency",
+ "components_breakdown": [
+  "TrailGrid (default export) — fixed full-screen CSS grid of square cells with mouse-tracked activation",
+  "calculateGrid — computes columns and rows from documentElement clientWidth/Height",
+  "handleMouseMove — translates cursor position to grid coordinates, toggles 'active' class with a setTimeout cleanup",
+  "updateCellAndNeighbors — adjusts border-radius on the cell and its 4 neighbours based on active state"
+ ],
+ "key_features": [
+  "Direct DOM manipulation via cellsRef — no React re-render on mouse move",
+  "Perfectly square cells via explicit gridTemplateColumns/Rows in px",
+  "Adjacency-aware border-radius flattening for continuous active shapes",
+  "setTimeout cleanup per cell with a Map of timeouts to prevent stuck cells",
+  "Only renders on (hover: hover) and (pointer: fine) devices",
+  "Recalculates grid on window resize",
+  "pointer-events: none so clicks pass through to underlying content",
+  "Inline <style> block scopes cell.base and cell.active rules"
+ ],
+ "interactions": [
+  "Move the mouse to light up cells in a trail behind the cursor",
+  "Cells fade out after the duration (default 150ms)",
+  "Adjacent active cells flatten their shared corners",
+  "Resize the window to recalculate grid dimensions",
+  "On touch/non-hover devices the grid is hidden entirely"
+ ],
+ "when_to_use": [
+  "Hero backgrounds needing a tactile, interactive feel",
+  "Portfolio or agency sites wanting a memorable mouse trail",
+  "Product pages where the background reacts to user presence",
+  "Demos of high-performance DOM-direct interaction patterns"
+ ],
+ "when_not_to_use": [
+  "Mobile-first pages (the grid is hidden on touch devices)",
+  "Performance-constrained pages where even direct DOM updates are too much",
+  "Apps where the background must be static (e.g., reading-heavy content)"
+ ],
+ "accessibility_notes": "The grid is decorative and pointer-events: none, so it doesn't interfere with keyboard interaction. The component doesn't honor prefers-reduced-motion — the trail always animates on hover. Consider disabling activation when reduced motion is preferred.",
+ "customization_guide": "Tune cellSize (default 40), duration (default 150ms), and cellColor (default #e5e5e5) via props. To change cell shape (e.g., circles), modify the border-radius in the injected <style> block. To exclude elements from any foreground mix-blend-mode: difference, place them outside the grid container with a high z-index.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 224,
+ "tags": [
+  "background-effect",
+  "grid",
+  "interactive",
+  "cursor-trail",
+  "hover-animation",
+  "performance",
+  "responsive",
+  "minimal",
+  "tailwind-free"
+ ],
+ "similar_components": [
+  "m.umairwaheedansari/particles-bg",
+  "m.umairwaheedansari/image-cursor-trail"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

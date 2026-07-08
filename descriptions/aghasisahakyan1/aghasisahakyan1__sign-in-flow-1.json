@@ -1,0 +1,106 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/sign-in-flow-1",
+ "name": "sign-in-flow-1",
+ "slug": "sign-in-flow-1",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__sign-in-flow-1.tsx",
+ "url": "https://21st.dev/@erikx/components/sign-in-flow-1",
+ "preview_url": "https://cdn.21st.dev/nubmaster4568/sign-in-flow-1/default/preview.1747131539764.png",
+ "video_url": "https://cdn.21st.dev/nubmaster4568/sign-in-flow-1/default/video.1747132526510.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 1300,
+ "likes": 0,
+ "bookmarks": 2211,
+ "created_at": "2025-05-13T08:39:05.598164",
+ "original_prompt": "Sing In Flow with animated background",
+ "what_it_does": "Large multi-section sign-in page composed of a hero canvas (Three.js shader-based dot matrix that reveals in a wave), an animated rotating hero headline using RotatingText (character-segmented framer-motion text swap), an auth card with social + email/password options, and a footer with brand logos and SOC2 badge. The canvas uses an inline GLSL fragment shader for the dot-reveal animation, supports reverse direction and animation speed flags, and gradient overlays.",
+ "design_language": "Dark cinematic shader-hero (Three.js full-screen dot matrix with conic/radial shader noise) paired with a glassmorphic white auth card. Typography mixes large display headlines with crisp body text. Logo wall and SOC2 badge anchor the footer in classic SaaS trust-building layout.",
+ "aesthetic": "Dark cinematic SaaS sign-in flow with shader background and animated rotating headline.",
+ "components_breakdown": [
+  "RotatingText — forwardRef component that swaps between texts with staggered character/word/line animation, supports loop/auto/jumpTo/next/previous",
+  "CanvasRevealEffect — full-screen canvas-based dot matrix driven by a GLSL fragment shader with controllable speed, opacities, colors, and reverse direction",
+  "DotMatrix — internal shader-driven dot grid renderer",
+  "SignInPage — top-level container composing hero, headline, auth card, footer"
+ ],
+ "key_features": [
+  "Custom GLSL fragment shader with centered radial reveal and animation speed factor",
+  "RotatingText with Intl.Segmenter grapheme-aware splitting, configurable stagger (first/last/center/random)",
+  "Reverse-direction dot animation and configurable opacity/color palettes",
+  "Framer-motion AnimatePresence throughout for entrance/exit choreography",
+  "Three.js Canvas with @react-three/fiber integration"
+ ],
+ "interactions": [
+  "Hero headline auto-rotates through phrases every 2.2s",
+  "Shader animates continuously with user-controllable speed and direction",
+  "Auth card buttons hover and submit form"
+ ],
+ "when_to_use": [
+  "Premium SaaS sign-in pages that need a 'wow' first impression",
+  "Product launches where the shader brand moment matters",
+  "Marketing-led sign-in flows for design-conscious audiences"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices — full-screen GLSL shader is expensive",
+  "Pages where SEO/SSR is critical — heavy client JS bundle",
+  "Apps that must support reduced-motion users (no fallback in code)"
+ ],
+ "accessibility_notes": "Rotating text uses motion.span without aria-live, so screen readers won't announce changes. The canvas has no role or text alternative. Form inputs lack visible labels in the visible portion. No prefers-reduced-motion guard on the shader.",
+ "customization_guide": "RotatingText accepts `texts`, `rotationInterval`, `staggerFrom`, `splitBy` props for full text-rotation control. CanvasRevealEffect exposes `animationSpeed`, `opacities`, `colors`, `reverse`, `showGradient`. Replacing the auth card markup with your own design preserves the hero. The GLSL shader string can be edited but requires shader knowledge.",
+ "dependencies": {
+  "runtime": [
+   "@/lib",
+   "@react-three/fiber",
+   "framer-motion",
+   "next",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 802,
+ "tags": [
+  "auth",
+  "sign-in",
+  "three-js",
+  "shader",
+  "glsl",
+  "framer-motion",
+  "rotating-text",
+  "hero",
+  "dark",
+  "cinematic",
+  "saas",
+  "client-component"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/animated-characters-login-page",
+  "aghasisahakyan1/hero-section-nexus"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "rgba(31,31,31,0.62)",
+    "format": "rgb",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 1
+ }
+}

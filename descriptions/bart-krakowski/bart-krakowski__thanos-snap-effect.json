@@ -1,0 +1,89 @@
+{
+ "uid": "bart-krakowski/components/bart-krakowski/thanos-snap-effect",
+ "name": "thanos-snap-effect",
+ "slug": "thanos-snap-effect",
+ "author": "bart-krakowski",
+ "source_path": "components/bart-krakowski/bart-krakowski__thanos-snap-effect.tsx",
+ "url": "https://21st.dev/@bart-krakowski/components/thanos-snap-effect",
+ "preview_url": "https://cdn.21st.dev/bart-krakowski/thanos-snap-effect/default/preview.1748016386272.png",
+ "video_url": "https://cdn.21st.dev/bart-krakowski/thanos-snap-effect/default/video.1748016386272.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-23T13:26:26.681746",
+ "original_prompt": "Thanos snap effect",
+ "what_it_does": "Wraps any children in a clickable container that, on click, applies an SVG feDisplacementMap filter driven by a motion value to dissolve the content like a Thanos snap. The filter combines two fractal-noise turbulence layers (big and fine) and animates the displacement scale from 0 to 300 over 0.6s while the content scales to 1.2 and fades out. After 500ms the content resets to its original state.",
+ "design_language": "Comic-book / cinematic snap effect using SVG filter primitives (feTurbulence, feComponentTransfer, feMerge, feDisplacementMap). The animation uses a custom cubic ease-out curve and reuses an SVG noise pattern that grows from imperceptible to fully dissolving. Inspired by Mikhail Bespalov's CodePen.",
+ "aesthetic": "Cinematic Thanos-snap dissolve effect via SVG displacement maps.",
+ "components_breakdown": [
+  "ThanosSnapEffect - wrapper component with useAnimate scope",
+  "dissolveTargetRef - the m.div that receives the click and the dissolve animation",
+  "SVG filter - feTurbulence x2, feComponentTransfer, feMerge, feDisplacementMap",
+  "displacementMapRef - ref to the feDisplacementMap whose scale attribute is updated live",
+  "displacement motion value - 0 to MAX_DISPLACEMENT (300) over 0.6s"
+ ],
+ "key_features": [
+  "SVG feDisplacementMap filter with two fractal-noise layers (big + fine)",
+  "Live-updated displacement scale via useMotionValueEvent",
+  "Parallel animation of scale (1 -> 1.2) and opacity (1 -> 0) with delayed opacity fade",
+  "Custom cubic ease-out transition (0.6s duration)",
+  "Auto-reset after 500ms to original state",
+  "Re-click guard via dataset.isAnimating flag"
+ ],
+ "interactions": [
+  "Click the wrapped content to trigger the dissolve",
+  "Click is ignored while an animation is in progress"
+ ],
+ "when_to_use": [
+  "Playful delete or dismiss interactions (e.g. swipe-to-delete confirmations)",
+  "Cinematic transitions between page states",
+  "Marketing pages with a 'snap to clear' easter egg",
+  "Game UI reward or defeat moments"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical contexts (the effect is click-only and visual)",
+  "Performance-sensitive pages with many SVG filters",
+  "Apps where the auto-reset would be confusing (the content reappears)"
+ ],
+ "accessibility_notes": "The effect is purely visual and click-driven; keyboard and screen reader users get no equivalent. The wrapped children retain their original semantics, but the dissolve is decorative. Consider adding a keyboard handler and aria-live announcement for the action behind the snap.",
+ "customization_guide": "Wrap any content as children. The DURATION_SECONDS (0.6), MAX_DISPLACEMENT (300), OPACITY_CHANGE_START (0.5) and reset delay (500ms) are hard-coded constants. The SVG filter id is 'dissolve-filter'; ensure no other element on the page uses the same id. The filter baseFrequency and numOctaves can be tuned for different dissolve textures.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 109,
+ "tags": [
+  "animation",
+  "dissolve",
+  "svg-filter",
+  "fractal-noise",
+  "displacement-map",
+  "framer-motion",
+  "click-animation",
+  "playful",
+  "cinematic",
+  "transition",
+  "marvel",
+  "interactive"
+ ],
+ "similar_components": [
+  "badtzx0/blur-reveal",
+  "badtzx0/like-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

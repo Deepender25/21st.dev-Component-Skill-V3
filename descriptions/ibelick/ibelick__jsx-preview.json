@@ -1,0 +1,85 @@
+{
+ "uid": "ibelick/components/ibelick/jsx-preview",
+ "name": "JSXPreview",
+ "slug": "jsx-preview",
+ "author": "ibelick",
+ "source_path": "components/ibelick/ibelick__jsx-preview.tsx",
+ "url": "https://21st.dev/@motion-primitives/components/jsx-preview",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2024-10-24T19:06:40.065218",
+ "original_prompt": null,
+ "what_it_does": "Renders live JSX from a string using react-jsx-parser. When isStreaming is true, the component auto-completes unclosed tags by tracking opening/closing tag pairs and appending the necessary closing tags before parsing — useful for rendering JSX streamed token-by-token from an LLM. Forwards arbitrary JsxParserProps for component scope and config.",
+ "design_language": "Headless utility — no styling of its own, just a wrapper around JsxParser. The matchJsxTag regex captures tag name, attributes, and self-closing flag; completeJsxTag walks the string maintaining a stack and appends reversed closers at the end.",
+ "aesthetic": "Live JSX preview utility, AI-streaming-friendly.",
+ "components_breakdown": [
+  "JSXPreview: wrapper that optionally auto-completes unclosed tags then parses and renders JSX",
+  "matchJsxTag: internal regex-based JSX tag matcher",
+  "completeJsxTag: internal stack-based tag closer for streaming input"
+ ],
+ "key_features": [
+  "Renders JSX from a string via react-jsx-parser",
+  "isStreaming mode auto-completes unclosed tags using a stack-based closer",
+  "Regex-based tag matcher handles opening, closing, and self-closing tags",
+  "Forwards arbitrary JsxParserProps (components, renderInplace, etc.)",
+  "Memoized processing — only re-runs when jsx or isStreaming changes"
+ ],
+ "interactions": [
+  "Update the `jsx` prop: re-renders the parsed JSX",
+  "Toggle `isStreaming`: enables/disables auto-closing"
+ ],
+ "when_to_use": [
+  "Live JSX preview for AI-generated UIs",
+  "Documentation playgrounds rendering user-supplied JSX",
+  "Streaming LLM UI generators where tags arrive incrementally",
+  "Anywhere you need to render JSX from a string safely"
+ ],
+ "when_not_to_use": [
+  "Trusting untrusted user input — react-jsx-parser has scope but evaluate risk carefully",
+  "Static JSX — use a normal component instead",
+  "Apps without react-jsx-parser installed"
+ ],
+ "accessibility_notes": "Renders whatever JSX the consumer provides; a11y depends entirely on the parsed JSX. The wrapper itself adds no semantics.",
+ "customization_guide": "Pass `jsx` (string) and optional `isStreaming` (bool). Forward JsxParserProps (e.g. `components={{ Button: MyButton }}`) to define which components are allowed in the parsed JSX.",
+ "dependencies": {
+  "runtime": [
+   "react-jsx-parser"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 81,
+ "tags": [
+  "jsx-preview",
+  "live-preview",
+  "streaming",
+  "ai",
+  "react-jsx-parser",
+  "utility",
+  "renderer",
+  "llm",
+  "documentation",
+  "playground"
+ ],
+ "similar_components": [
+  "ibelick/response-stream",
+  "ibelick/code-block",
+  "ibelick/prompt-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

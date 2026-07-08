@@ -1,0 +1,90 @@
+{
+ "uid": "badtzx0/components/badtzx0/3d-wrapper",
+ "name": "3d-wrapper",
+ "slug": "3d-wrapper",
+ "author": "badtzx0",
+ "source_path": "components/badtzx0/badtzx0__3d-wrapper.tsx",
+ "url": "https://21st.dev/@badtzx0/components/3d-wrapper",
+ "preview_url": "https://cdn.21st.dev/larsen66/3d-wrapper/default/preview.1754496539627.png",
+ "video_url": "https://cdn.21st.dev/larsen66/3d-wrapper/default/video.1754496539627.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 5,
+ "likes": 0,
+ "bookmarks": 14,
+ "created_at": "2025-08-06T16:09:07.408781",
+ "original_prompt": "Here is 3d Wrapper component",
+ "what_it_does": "Wraps any children in a perspective container that tilts in 3D based on the cursor's position over the wrapper. The wrapper computes rotateX/rotateY from the mouse position relative to the element's bounding rect, applies it through spring-smoothed motion values, and translates children forward along Z by a configurable amount. On mouse leave the rotation springs back to neutral.",
+ "design_language": "Minimal 3D tilt wrapper with no decorative styling of its own. The wrapper is transparent and relies on its children to provide the visual interest. Uses framer-motion's useMotionTemplate/useSpring for buttery rotation. Default perspective is 1000px and can be disabled.",
+ "aesthetic": "Mouse-tracking 3D tilt wrapper for hero cards and product tiles.",
+ "components_breakdown": [
+  "Wrapper3D - motion.div container that captures mouse position and applies rotateX/rotateY",
+  "useSpring x/y - smoothed motion values for rotation",
+  "useMotionTemplate transform - composes the rotateX/rotateY string",
+  "Inner translateZ div - pushes children forward in 3D space"
+ ],
+ "key_features": [
+  "Mouse-driven 3D tilt with spring smoothing",
+  "Configurable damping, swiftness, mass for the spring",
+  "Configurable maxRotation and translateZ",
+  "Optional perspective (default 1000px) can be disabled",
+  "Fade-in + scale-up entrance animation",
+  "Resets to neutral on mouse leave"
+ ],
+ "interactions": [
+  "Mouse move over wrapper tilts it toward the cursor",
+  "Mouse leave springs the rotation back to 0"
+ ],
+ "when_to_use": [
+  "Hero product cards that should feel tactile",
+  "Portfolio project tiles with depth",
+  "Marketing sections with floating media",
+  "Pricing card highlights that need a premium feel"
+ ],
+ "when_not_to_use": [
+  "Touch-only mobile contexts where mouse tracking is unavailable",
+  "Accessibility-critical content where tilt may disorient",
+  "Pages that must respect strict prefers-reduced-motion"
+ ],
+ "accessibility_notes": "The tilt is purely decorative and pointer-driven; keyboard users get no equivalent. No aria attributes are needed but consumers should mark the tilt wrapper aria-hidden if it conveys no information. No prefers-reduced-motion guard is built in.",
+ "customization_guide": "Tune damping, swiftness, mass, maxRotation, translateZ and perspective via props. Children are rendered inside a translateZ div, so any content works. The fade-in entrance animation has fixed duration and easing and would need editing to change.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 100,
+ "tags": [
+  "wrapper",
+  "3d",
+  "tilt",
+  "mouse-tracking",
+  "parallax",
+  "framer-motion",
+  "spring",
+  "hero",
+  "card",
+  "marketing",
+  "interactive",
+  "depth"
+ ],
+ "similar_components": [
+  "badtzx0/cursor-cards",
+  "badtzx0/animated-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

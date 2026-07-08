@@ -1,0 +1,102 @@
+{
+ "uid": "micka_design/components/micka_design/table",
+ "name": "Table",
+ "slug": "table",
+ "author": "micka_design",
+ "source_path": "components/micka_design/micka_design__table.tsx",
+ "url": "https://21st.dev/@micka_design/components/table",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-07-24T18:06:10.099666",
+ "original_prompt": null,
+ "what_it_does": "A compound HTML table with proximity-based row highlighting that animates a tinted background pill between rows as the cursor moves. Body rows register with a Table context for measurement, and the hovered row's border merges with adjacent rows (border becomes transparent) for a seamless pill look. Header cells use semibold font variation; body cells shift to foreground color when their row is active.",
+ "design_language": "Minimalist data table with hairline border-b/40 separators, neutral tints for the hover pill (neutral-200/40 light, neutral-800/25 dark), and variable font weights (semibold for headers, normal for body). Spring physics (fast 0.08s) drive the hover pill motion. Cells transition color over 80ms.",
+ "aesthetic": "Refined SaaS data table with fluid row highlight.",
+ "components_breakdown": [
+  "Table — wraps a native <table>, provides proximity-hover context and animates the row background pill",
+  "TableHeader — thead wrapper",
+  "TableBody — tbody wrapper",
+  "TableRow — tr with index prop; registers with context, hides borders on adjacent active rows",
+  "TableHead — th with px-3 py-2 padding and foreground color",
+  "TableCell — td with muted-foreground color that shifts to foreground when row is active",
+  "useProximityHover — inline hook tracking nearest row to cursor"
+ ],
+ "key_features": [
+  "Proximity-based row hover pill animates between rows",
+  "Border collapse: adjacent row borders become transparent when active for seamless pill",
+  "Variable font weights (semibold headers, normal body)",
+  "Body cell color shifts to foreground on row hover",
+  "Horizontal overflow-x-auto wrapper for responsive wide tables",
+  "Spring-animated pill position with 80ms opacity transition"
+ ],
+ "interactions": [
+  "Mouse move over table animates hover pill to nearest row",
+  "Active row's borders merge with neighbors (transparent)",
+  "Body cells shift color from muted-foreground to foreground when their row is hovered"
+ ],
+ "when_to_use": [
+  "Data tables where row-at-a-glance scanning is important",
+  "Settings lists with multiple columns",
+  "User/admin lists where fluid hover feedback enhances scannability",
+  "SaaS dashboards wanting a premium table feel"
+ ],
+ "when_not_to_use": [
+  "Tables requiring sortable column headers (component doesn't include sorting)",
+  "Highly dense tables where the hover pill animation would be distracting",
+  "Apps without Framer Motion available"
+ ],
+ "accessibility_notes": "Uses semantic HTML table elements (table, thead, tbody, tr, th, td) which provide native screen-reader navigation. No ARIA roles are added. The proximity-hover pill is decorative and doesn't affect keyboard focus; consider adding a separate focus-visible style for keyboard users if row selection is needed.",
+ "customization_guide": "Adjust the `springs` and `fontWeights` constants to change motion timing and label weight. The hover pill tint classes are in the motion.div inside Table — override `bg-neutral-200/40 dark:bg-neutral-800/25` for theming. Cell padding is px-3 py-2; modify in TableHead/TableCell. The border-collapse logic for active rows is in TableRow's hideBorder computation.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 193,
+ "tags": [
+  "table",
+  "data-table",
+  "proximity-hover",
+  "spring-animation",
+  "framer-motion",
+  "minimalist",
+  "saas",
+  "dashboard",
+  "compound-component",
+  "dark-mode",
+  "hover-animation",
+  "semantic-html"
+ ],
+ "similar_components": [],
+ "variants": [
+  {
+   "uid": "micka_design/micka_design__table__users",
+   "author": "micka_design",
+   "name": "Table",
+   "slug": "table",
+   "url": "https://21st.dev/@micka_design/components/table/users",
+   "downloads": 9,
+   "likes": 0,
+   "bookmarks": 5
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

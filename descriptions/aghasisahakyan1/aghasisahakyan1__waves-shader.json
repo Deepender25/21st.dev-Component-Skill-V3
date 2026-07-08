@@ -1,0 +1,89 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/waves-shader",
+ "name": "waves-shader",
+ "slug": "waves-shader",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__waves-shader.tsx",
+ "url": "https://21st.dev/@erikx/components/waves-shader",
+ "preview_url": "https://cdn.21st.dev/aghasisahakyan1/waves-shader/default/preview.1756844372548.png",
+ "video_url": "https://cdn.21st.dev/aghasisahakyan1/waves-shader/default/video.1756844372548.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 11,
+ "likes": 0,
+ "bookmarks": 48,
+ "created_at": "2025-09-02T20:19:39.895761",
+ "original_prompt": "Waves Shader ",
+ "what_it_does": "Renders a full-viewport Three.js shader background with a cosine-warped wave effect. The GLSL fragment shader uses a coswarp function (3-octave cosine domain warping) on UV coordinates, then samples smoothstep color based on time-animated noise. The shader continuously animates with u_time uniform.",
+ "design_language": "Cinematic shader background — full-viewport plane geometry with custom GLSL fragment shader. Uses Three.js Camera + PlaneGeometry(2,2) + ShaderMaterial. The shader employs coswarp domain warping for organic wave patterns. Window resize handler updates u_resolution.",
+ "aesthetic": "Cinematic cosine-warped wave shader background.",
+ "components_breakdown": [
+  "ShaderComponent — main export, manages Three.js scene/camera/renderer/clock/uniforms in useEffect"
+ ],
+ "key_features": [
+  "Custom GLSL fragment shader with coswarp (3-octave cosine domain warping)",
+  "Time-animated noise via u_time uniform (clock.getElapsedTime)",
+  "Window resize handler updates u_resolution uniform",
+  "Full-viewport plane geometry (2×2 in clip space)",
+  "WebGLRenderer with devicePixelRatio scaling",
+  "Cleanup on unmount (remove event listener, dispose renderer, remove canvas)",
+  "Continuous requestAnimationFrame render loop"
+ ],
+ "interactions": [
+  "Pure visual — animates continuously with u_time"
+ ],
+ "when_to_use": [
+  "Hero backgrounds needing cinematic wave effect",
+  "Music/visualizer backdrops",
+  "Artistic marketing pages with shader art"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages (full-screen shader is expensive)",
+  "Apps needing reduced-motion fallback (none in code)",
+  "Apps without three.js installed"
+ ],
+ "accessibility_notes": "Canvas has no role or label. The continuous animation has no prefers-reduced-motion guard. Consumers should add an accessible label around the canvas for screen reader users.",
+ "customization_guide": "The GLSL fragment shader is the main customization point — edit the coswarp function, color formula, and time multipliers for different effects. u_time speed (0.2, 0.3) controls wave motion. The container uses w-full h-screen — adjust for non-fullscreen. The cleanup function disposes renderer and removes canvas.",
+ "dependencies": {
+  "runtime": [
+   "@/lib",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "moderate",
+ "lines_of_code": 131,
+ "tags": [
+  "shader",
+  "three-js",
+  "glsl",
+  "background",
+  "wave",
+  "coswarp",
+  "cinematic",
+  "client-component"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/speed-lines-shader",
+  "aghasisahakyan1/moving-circles-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

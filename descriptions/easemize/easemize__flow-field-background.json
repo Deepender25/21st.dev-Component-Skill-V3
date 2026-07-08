@@ -1,0 +1,100 @@
+{
+ "uid": "easemize/components/easemize/flow-field-background",
+ "name": "flow-field-background",
+ "slug": "flow-field-background",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__flow-field-background.tsx",
+ "url": "https://21st.dev/@easemize/components/flow-field-background",
+ "preview_url": "https://cdn.21st.dev/easemize/flow-field-background/default/preview.1769502097114.png",
+ "video_url": "https://cdn.21st.dev/easemize/flow-field-background/default/video.1769502097114.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 385,
+ "likes": 0,
+ "bookmarks": 1200,
+ "created_at": "2026-01-27T08:21:47.553413",
+ "original_prompt": "A high-performance, generative art background that mimics GLSL Shader fluid dynamics using the lightweight HTML5 Canvas API.\nThis component creates a \"living\" data stream effect perfect for AI, Cybersecurity, and Deep Tech landing pages. It uses a Perlin-noise-inspired flow field algorithm to drive thousands of particles in real-time.\nWhy Magic Chat recommends this:\nShader-Grade Visuals: Achieves the \"fiber optic\" or \"neural network\" look typically reserved for heavy WebGL libraries, but with zero dependencies.\nInteractive Physics: Particles react to mouse movement (repulsion fields), creating immediate user engagement.\nPerformance First: Optimized with off-screen rendering techniques and efficient trail fading (alpha compositing) to maintain 60 FPS.\nFully Configurable: Control particle count, colors, speed, and trail length via props to match your brand (e.g., Green for Matrix, Blue for Data).\nThe ultimate drop-in solution for adding \"Tech Magic\" to your React application.",
+ "what_it_does": "A canvas-based neural flow-field background where hundreds of particles flow across the screen following a trig-driven noise angle, repelled by the mouse cursor, and leaving fading trails via semi-transparent overlay instead of clearing the canvas. Particles age out and respawn at random positions, wrap around screen edges, and respect DPR for crisp rendering. Configurable via color, trailOpacity, particleCount, and speed props.",
+ "design_language": "Generative-art aesthetic — tiny 1.5px square particles on pure black with motion-blur trails. The pseudo-noise flow field uses cos/sin of position for an organic swirly pattern. Trails are produced by overdrawing the canvas with rgba(0,0,0,trailOpacity) each frame.",
+ "aesthetic": "Dark generative particle field reminiscent of p5.js sketch art.",
+ "components_breakdown": [
+  "NeuralBackground — exported canvas component with pointer tracking and animation loop",
+  "Particle — inner class managing x/y, velocity, age, life, and draw logic",
+  "init() — sets up DPR scaling and seeds particles",
+  "animate() — requestAnimationFrame loop drawing the trail overlay and updating particles"
+ ],
+ "key_features": [
+  "Flow-field motion via cos/sin of position (pseudo-noise)",
+  "Mouse repulsion within a 150px interaction radius",
+  "Trail effect via semi-transparent overlay instead of canvas clear",
+  "DPR-aware retina rendering",
+  "Configurable color, trail opacity, particle count, and speed",
+  "Particles age out and respawn, wrap around screen edges"
+ ],
+ "interactions": [
+  "Move the mouse to repel nearby particles within 150px",
+  "Mouse leave parks the cursor off-screen so particles flow naturally"
+ ],
+ "when_to_use": [
+  "Hero backgrounds needing a subtle, organic particle flow",
+  "Generative-art or creative-coding portfolio pages",
+  "Dark-themed landing pages where motion adds atmosphere"
+ ],
+ "when_not_to_use": [
+  "Light-mode designs (assumes a black backdrop)",
+  "Performance-constrained mobile pages with many particles",
+  "Accessibility-critical surfaces where motion must be disabled"
+ ],
+ "accessibility_notes": "The canvas is purely decorative with no ARIA role; consider adding aria-hidden='true' and respecting prefers-reduced-motion by skipping the animation loop.",
+ "customization_guide": "Tune particleCount (default 600), speed, color (default indigo #6366f1), and trailOpacity (lower = longer trails). The container resizes responsively via window resize listener; particle behavior is governed by constants inside the Particle class.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 202,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "particles",
+  "flow-field",
+  "generative-art",
+  "interactive",
+  "pointer-tracking",
+  "dark-mode",
+  "request-animation-frame",
+  "noise"
+ ],
+ "similar_components": [
+  "easemize/particle-wave",
+  "easemize/animated-blur-blob-background",
+  "easemize/noisy-gradient-backgrounds"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#6366f1",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#6366f1). Find/replace in source.",
+  "color_count_detected": 1
+ }
+}

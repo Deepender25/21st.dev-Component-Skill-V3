@@ -1,0 +1,89 @@
+{
+ "uid": "badtzx0/components/badtzx0/border-beam",
+ "name": "border-beam",
+ "slug": "border-beam",
+ "author": "badtzx0",
+ "source_path": "components/badtzx0/badtzx0__border-beam.tsx",
+ "url": "https://21st.dev/@badtzx0/components/border-beam",
+ "preview_url": "https://cdn.21st.dev/larsen66/border-beam/default/preview.1754499714950.png",
+ "video_url": "https://cdn.21st.dev/larsen66/border-beam/default/video.1754499714950.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 99,
+ "likes": 0,
+ "bookmarks": 96,
+ "created_at": "2025-08-06T17:02:01.703603",
+ "original_prompt": "Here is Border Beam component",
+ "what_it_does": "Renders an absolutely-positioned overlay that draws a glowing light dot traveling along the rectangular border of its parent. The component measures the parent's offsetWidth/Height on mount and resize, builds a CSS path() string, and animates a motion.div along it with offsetDistance from 0% to 100% infinitely. Mask-composite tricks expose only the border so the light reads as a moving beam.",
+ "design_language": "Minimal magic-ui style accent: a single soft radial light glides around a hairline border. Uses mask-composite intersect and padding-box/border-box tricks to confine the gradient to the border only. Works in dark or light themes and inherits the parent's border radius.",
+ "aesthetic": "Cyberpunk accent: a comet of light orbiting a card border.",
+ "components_breakdown": [
+  "BorderBeam - overlay component that paints the traveling light",
+  "pathRef effect - measures parent and sets --path CSS var",
+  "motion.div - the radial-gradient light dot animated along offsetPath"
+ ],
+ "key_features": [
+  "Animates a light along a rectangular border using CSS offset-path",
+  "Recomputes the path on window resize",
+  "Configurable lightWidth, duration, lightColor and borderWidth",
+  "Mask-composite confines the gradient to the border ring",
+  "Inherits the parent's border radius via rounded-[inherit]",
+  "Uses framer-motion (motion/react) for the offsetDistance animation"
+ ],
+ "interactions": [
+  "Continuous looping animation, no user interaction",
+  "Pauses with the page when tab is backgrounded (browser default)"
+ ],
+ "when_to_use": [
+  "Highlighting a featured card or CTA in a hero",
+  "Drawing attention to a focused input or selection",
+  "Decorative accent on premium pricing or login cards",
+  "Animated frame around media or product imagery"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained pages with many simultaneously animating borders",
+  "Print or static contexts",
+  "Strict minimalist designs that forbid continuous motion"
+ ],
+ "accessibility_notes": "The beam is purely decorative and conveys no information; consider prefers-reduced-motion handling since the animation runs indefinitely. No ARIA is needed but the overlay should be aria-hidden if used inside an interactive element.",
+ "customization_guide": "Tweak duration (seconds), lightWidth (px), lightColor (CSS color) and borderWidth (px) via props. The shape is fixed to a rectangle derived from the parent; non-rectangular parents would need a custom --path. Layer it with rounded-[inherit] inside any positioned parent.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 87,
+ "tags": [
+  "border",
+  "beam",
+  "animation",
+  "framer-motion",
+  "magic-ui",
+  "accent",
+  "glow",
+  "minimal",
+  "dark-mode",
+  "decorative",
+  "css-mask",
+  "hover-agnostic"
+ ],
+ "similar_components": [
+  "badtzx0/star-button",
+  "badtzx0/glowing-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,105 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/aether-flow",
+ "name": "aether-flow",
+ "slug": "aether-flow",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__aether-flow.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/aether-flow",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Reusable Three.js FBM-noise shader driven by a custom useShaderAnimation hook that exposes hue, speed, intensity, complexity (FBM octaves) and warp (cursor influence) uniforms. The shader rotates UVs over time, layers three FBM passes with rotation, applies HSV-to-RGB coloring with a mouse-warp, and vignettes toward edges. Also exports a styled ControlSlider component for live parameter tweaking.",
+ "design_language": "Generative nebula aesthetic with HSV-driven colors (default hue prop), 10-octave FBM noise layered through three rotating passes, and a cursor-following warp that distorts the field. The brightness is shaped by pow(noise, 2.5) * intensity plus a high-noise bloom, with a radial vignette fading edges. The companion ControlSlider uses violet accent and glassmorphic styling.",
+ "aesthetic": "Configurable FBM nebula shader with cursor-warp and live-tunable uniforms.",
+ "components_breakdown": [
+  "useShaderAnimation — custom hook that sets up the Three.js scene, compiles the shader, wires uniforms, runs the rAF loop, and syncs shaderProps into uniforms on prop change",
+  "ShaderCanvas — thin wrapper that mounts a div and runs useShaderAnimation",
+  "ControlSlider — reusable labeled range input with glassmorphic styling and violet accent"
+ ],
+ "key_features": [
+  "Custom useShaderAnimation hook encapsulating Three.js setup, animation, and uniform syncing",
+  "10-octave FBM noise with three layered passes (1.2x, 2.0x, 3.5x scale)",
+  "HSV-to-RGB palette driven by a hue prop with noise-driven hue shift",
+  "Cursor warp via smoothstep(0.7, 0.0, distance) * u_warp",
+  "Time-driven UV rotation (rotate(t * 0.1))",
+  "Radial vignette via 1.0 - smoothstep(0.8, 1.5, length(uv))",
+  "Reusable ControlSlider with focus ring and accent-violet-400 styling",
+  "Proper Three.js disposal and listener cleanup"
+ ],
+ "interactions": [
+  "Mousemove updates the u_mouse uniform, warping the noise field",
+  "Window resize updates renderer size and u_resolution uniform",
+  "shaderProps changes (hue, speed, intensity, complexity, warp) sync into uniforms via useEffect"
+ ],
+ "when_to_use": [
+  "Generative art backdrops wanting live-tunable FBM nebula parameters",
+  "Product heroes that need a configurable brand-color shader",
+  "Portfolio pieces demonstrating custom React hooks for Three.js",
+  "Sections needing a calm, mouse-reactive nebula wash"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices — 10-octave FBM is expensive",
+  "Browsers without WebGL — no fallback is provided",
+  "Accessibility-critical contexts (no pause control)"
+ ],
+ "accessibility_notes": "The canvas has no role or aria-label; consumers should add aria-hidden. The ControlSlider uses a real <input type='range'> with a label and focus ring, so it is keyboard-accessible. The shader cannot be paused and prefers-reduced-motion is not honored.",
+ "customization_guide": "All visual config is via shaderProps (hue, speed, intensity, complexity, warp) on ShaderCanvas — pass them as props or wire to ControlSlider values. FBM octave count (10), pass scales (1.2/2.0/3.5) and vignette range (0.8-1.5) live in the fragmentShader string. The ControlSlider is exported and reusable for any numeric prop.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 204,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "webgl",
+  "fbm-noise",
+  "nebula",
+  "interactive",
+  "configurable",
+  "dark-mode",
+  "generative"
+ ],
+ "similar_components": [
+  "dhileepkumargm/celestial-sphere",
+  "dhileepkumargm/living-nebula",
+  "dhileepkumargm/flowing-waves-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "ring-violet-400/50",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses Tailwind color classes (ring-violet-400/50). Find/replace these strings in the source.",
+  "color_count_detected": 1
+ }
+}

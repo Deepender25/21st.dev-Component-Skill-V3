@@ -1,0 +1,126 @@
+{
+ "uid": "slaviknocolaid/components/slaviknocolaid/interactive-changelog-with-dialog",
+ "name": "interactive-changelog-with-dialog",
+ "slug": "interactive-changelog-with-dialog",
+ "author": "slaviknocolaid",
+ "source_path": "components/slaviknocolaid/slaviknocolaid__interactive-changelog-with-dialog.tsx",
+ "url": "https://21st.dev/@slaviknocolaid/components/interactive-changelog-with-dialog",
+ "preview_url": "https://cdn.21st.dev/slaviknocolaid/interactive-changelog-with-dialog/default/preview.1761023765889.png",
+ "video_url": "https://cdn.21st.dev/slaviknocolaid/interactive-changelog-with-dialog/default/video.1761023765889.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 118,
+ "likes": 0,
+ "bookmarks": 164,
+ "created_at": "2025-10-21T05:16:30.925818",
+ "original_prompt": "Interactive Changelog With Dialog",
+ "what_it_does": "A full changelog/what's-new section featuring a shader-painted hero (MeshGradient + Dithering from @paper-design/shaders-react), a sticky left date column, and a vertical list of release cards. Each card shows the title, hero image, excerpt, contributor avatars (with overflow count), and a row of icon-only buttons (Show full release, Copy link, Open in new tab) wrapped in tooltips. Clicking the image or the Maximize button opens a Dialog with the full release prose content.",
+ "design_language": "Editorial-product changelog: full-width shader hero with a gradient fade to black, prose-styled cards in a centered container with hairline border-x, and rounded-lg bordered release images with a black/50 bottom gradient. Avatars overlap with -space-x-2 and white borders. Buttons are shadcn ghost icon variants with tooltips.",
+ "aesthetic": "Modern dev-tool changelog hero with shader art and dialog modal detail.",
+ "components_breakdown": [
+  "Component — exported root rendering the shader hero, the releases grid, and the per-release Dialog",
+  "releases — hardcoded array of two release objects (v3.0.0, v2.9.5) with title, date, image, excerpt, contributors, and prose content",
+  "MeshGradient + Dithering (from @paper-design/shaders-react) — full-bleed animated shader background for the hero",
+  "Dialog / DialogContent / DialogTrigger / DialogHeader / DialogTitle / DialogDescription — shadcn dialog primitives",
+  "Tooltip / TooltipContent / TooltipProvider / TooltipTrigger — shadcn tooltips for the icon buttons",
+  "Button (shadcn) — ghost icon variants for maximize, copy, external link"
+ ],
+ "key_features": [
+  "Shader-painted hero using @paper-design/shaders-react MeshGradient + Dithering",
+  "Sticky left date column per release on lg+ screens",
+  "Per-release Dialog with scrollable max-h-[90vh] prose content and image",
+  "Contributor avatar stack with overflow count (+N contributors)",
+  "Three tooltip-wrapped icon actions per release (maximize, copy link, open external)",
+  "Responsive flex-col on mobile / flex-row on lg"
+ ],
+ "interactions": [
+  "Click the release image or Maximize2 icon — opens the Dialog with full release content",
+  "Hover the icon buttons — tooltip appears (Show full release / Copy link / Open in new tab)",
+  "Scroll the page — sticky left date column stays in place on lg+"
+ ],
+ "when_to_use": [
+  "Product changelog / what's-new pages for developer tools",
+  "Release-notes sections needing rich prose detail via a dialog",
+  "Marketing pages that want a shader hero + structured content cards"
+ ],
+ "when_not_to_use": [
+  "Apps without @paper-design/shaders-react or shadcn dialog/tooltip primitives",
+  "Lightweight static sites where the shader bundle is overkill",
+  "Projects where modal dialogs conflict with accessibility requirements"
+ ],
+ "accessibility_notes": "Dialog and Tooltip come from shadcn/Radix so they inherit proper ARIA semantics, focus trap, and Escape handling. Icon-only buttons rely on tooltips for labels — add aria-label directly to the buttons for screen reader support since tooltips may not be focus-accessible in all configurations.",
+ "customization_guide": "Replace the hardcoded releases array with your own data; the content field accepts JSX so you can render arbitrary prose. Swap the MeshGradient colors and Dithering intensity for a different hero mood. The cards use container mx-auto and border-x so they slot into a standard max-width page layout.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "@paper-design/shaders-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 229,
+ "tags": [
+  "changelog",
+  "release-notes",
+  "dialog",
+  "modal",
+  "shader",
+  "mesh-gradient",
+  "marketing",
+  "hero",
+  "shadcn",
+  "tooltip"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#00ffa3",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#5b00ff",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ea00ff",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#eaeaea",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#f2f2f2",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ff9a00",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes",
+   "inline-hex"
+  ],
+  "customization_notes": "Contains inline hex colors (#00ffa3, #5b00ff, #ea00ff, #eaeaea, #f2f2f2). Find/replace in source.",
+  "color_count_detected": 6
+ }
+}

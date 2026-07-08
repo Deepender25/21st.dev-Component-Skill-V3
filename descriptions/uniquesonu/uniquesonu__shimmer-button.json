@@ -1,0 +1,94 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/shimmer-button",
+ "name": "shimmer-button",
+ "slug": "shimmer-button",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__shimmer-button.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/shimmer-button",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/shimmer-button/default/preview.1755223584576.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 311,
+ "likes": 0,
+ "bookmarks": 174,
+ "created_at": "2025-08-14T13:26:24.622817",
+ "original_prompt": null,
+ "what_it_does": "A 3D-effect shimmer button with multiple hover layers: a gradient background, an inset shadow + drop shadow that simulates 3D depth, a mouse-tracking shimmer with three rotating particles, and a sweep highlight stripe that skews and slides across on hover. On hover the button translates down 1.5px, lightens, and adds a glow shadow + text-shadow. Configurable size (default/sm/lg), variant (default/secondary), and shimmerColor.",
+ "design_language": "Tactile 3D button aesthetic — gradient bg-b from muted-foreground to background, multiple inset + drop shadows for depth, bold font, and a primary-foreground hover text color. The shimmer particles use radial-gradient backgrounds and rotate via @keyframes shimmer-spin. The sweep highlight is a skew-x-[-32deg] white/40 stripe.",
+ "aesthetic": "3D shimmer button with rotating particles, sweep highlight, and depth shadow.",
+ "components_breakdown": [
+  "ShimmerButtonProps — extends ButtonHTMLAttributes with variant, size, shimmerColor, asChild",
+  "ShimmerButton — forwardRef component, owns shimmerX state and the mouse-move handler",
+  "handleMouseMove — maps cursor X to a -50% to +50% range, quantized to 5% steps, for the shimmer translate",
+  "Gradient background — variant-based gradient (default or secondary)",
+  "3D shadow stack — inset 0.1rem + multiple drop shadows simulating depth",
+  "Hover state — translate-y-1.5, primary-foreground text, collapsed shadow stack, glow text-shadow",
+  "Sweep highlight — absolute w-8 skew-x-[-32deg] white/40 stripe that transitions on hover",
+  "Shimmer layer — three rotating particles with radial-gradient backgrounds, translateX follows shimmerX"
+ ],
+ "key_features": [
+  "Three size variants (default px-4 py-2.5, sm, lg) and two color variants (default, secondary)",
+  "3D depth via stacked inset + drop shadows",
+  "Hover collapses the shadow and translates the button down 1.5px (pressed feel)",
+  "Mouse-tracking shimmer with quantized 5% steps",
+  "Three rotating shimmer particles (8s spin + 4s reverse spin + 8s flicker)",
+  "Sweep highlight stripe (skew-x-[-32deg] white/40) that slides on hover",
+  "Configurable shimmerColor (defaults to primary-foreground)",
+  "focus-visible:ring-2 + ring-offset for keyboard nav",
+  "Disabled state with pointer-events-none + opacity-50"
+ ],
+ "interactions": [
+  "Hovering translates the button down 1.5px, lightens the gradient, and adds glow shadows",
+  "Moving the mouse horizontally tracks the shimmer particles via quantized 5% steps",
+  "Hovering reveals and slides the sweep highlight stripe",
+  "The three shimmer particles continuously rotate (8s + 4s reverse)",
+  "Tapping/activating follows standard button behavior"
+ ],
+ "when_to_use": [
+  "CTA buttons that want a tactile 3D feel with shimmer",
+  "Pages using shadcn CSS variables and the @/lib/utils cn helper",
+  "Sections where the shimmer-particle effect fits the brand",
+  "Apps needing a forwardRef button with size/variant props"
+ ],
+ "when_not_to_use": [
+  "Projects without shadcn CSS variables or the cn helper",
+  "Pages where the 3D shadow + shimmer would feel busy",
+  "Mobile pages where the mouse-tracking shimmer doesn't apply"
+ ],
+ "accessibility_notes": "The button is a real <button> with forwardRef, focus-visible:ring-2, and disabled support. The shimmer particles and sweep highlight are aria-hidden. The button text is real and readable. The 3D shadow + shimmer are decorative.",
+ "customization_guide": "Pass children, variant ('default' | 'secondary'), size ('default' | 'sm' | 'lg'), shimmerColor (CSS color string), and any standard button props. The 3D shadow stack is in the className — adjusting the depth requires editing the shadow utilities. The shimmer particle keyframes (shimmer-spin, shimmer-flicker) are in the <style jsx>.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 181,
+ "tags": [
+  "button",
+  "shimmer",
+  "3d",
+  "particles",
+  "hover-animation",
+  "shadcn",
+  "cta",
+  "gradient",
+  "shadow"
+ ],
+ "similar_components": [
+  "uniquesonu/amazing-button-component",
+  "uniquesonu/bounce-card-features",
+  "uniquesonu/squishy-card-component"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

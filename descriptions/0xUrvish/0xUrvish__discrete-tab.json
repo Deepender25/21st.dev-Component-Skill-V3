@@ -1,0 +1,87 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/discrete-tab",
+ "name": "discrete-tab",
+ "slug": "discrete-tab",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__discrete-tab.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/discrete-tab",
+ "preview_url": "https://cdn.21st.dev/larsen66/discrete-tab/default/preview.1773296524059.png",
+ "video_url": "https://cdn.21st.dev/larsen66/discrete-tab/demos/default/video-smart.1773300320773.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 12,
+ "likes": 0,
+ "bookmarks": 75,
+ "created_at": "2026-03-11T23:47:02.133842",
+ "original_prompt": "A tab component with discrete sliding animations.",
+ "what_it_does": "A horizontal row of three pill tabs (Inbox, Planner, Alerts). The inactive tabs show only their icon; the active tab expands to reveal the label with a blur-in animation, growing wider via shared-element layout animation. Each tab uses layoutId for its icon and text so they smoothly migrate between collapsed and expanded states. A brief 'shine' effect (state-driven) fires once on activation.",
+ "design_language": "Brutalist-meets-mono tab bar with rounded-[25px] corners, font-mono uppercase labels, bg-secondary backgrounds, and a 2px outline-background ring giving a stacked-card silhouette. Inactive tabs are icon-only; active tab widens with a blur-in label. Subtle shadow-md on each tab. The whole component has a strong Notion / Linear settings-toolbar vibe.",
+ "aesthetic": "Mono pill tabs that expand to reveal labels on activation.",
+ "components_breakdown": [
+  "DiscreteTabs: exported function; renders three Button children with active state",
+  "Button: internal component; handles per-tab layout animations and shine effect",
+  "Calendar, Alert, Inbox: inline SVG icon components (20px and 24px)",
+  "TABS: static array of three tabs (id, title, icon)"
+ ],
+ "key_features": [
+  "Active tab expands: icon-only when inactive, icon+label when active",
+  "Shared layoutId ('button-id-' + title, 'icon-id' + title, 'text-id-' + title) for smooth migration",
+  "Blur-in label on activation (filter blur 4px → 0px)",
+  "Spring physics (damping 20, stiffness 230, mass 1.2) on layout transitions",
+  "One-shot 'shine' effect (showShine state, 800ms timeout) on activation",
+  "Active tab text-primary color, inactive tabs default"
+ ],
+ "interactions": [
+  "Click a tab: activates it, expands to show label, fires shine effect",
+  "Active tab gets text-primary color and wider padding (px-4 vs px-3)"
+ ],
+ "when_to_use": [
+  "Compact tab bars where icons suffice and labels are bonus",
+  "App-side navigation with 3-5 sections",
+  "Anywhere a discrete expanding-tab pattern fits the brand",
+  "Showcases for layoutId-based width animation"
+ ],
+ "when_not_to_use": [
+  "Tab bars with more than ~5 tabs (the row gets crowded when labels expand)",
+  "Tabs that need to remain labeled at all times (inactive tabs are icon-only)",
+  "Apps where the shine effect on every click would be distracting"
+ ],
+ "accessibility_notes": "Tab buttons are motion.div with onClick, not real <button> elements — no keyboard activation, no role='tab' or aria-selected. The icon SVGs have no aria-labels. Significant a11y work needed. The shine effect is purely decorative and not announced.",
+ "customization_guide": "Edit TABS to add or change tabs (id, title, icon component). The Calendar/Alert/Inbox SVG icons are defined inline in this file — replace with any SVG component accepting size prop. Spring config (damping 20, stiffness 230, mass 1.2) controls the expansion. The shine timeout (800ms) is hard-coded in the useEffect. Border radius (25px) is inline-styled.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 204,
+ "tags": [
+  "tabs",
+  "pill-tabs",
+  "expanding-tabs",
+  "framer-motion",
+  "layout-animation",
+  "spring",
+  "shared-element",
+  "monospace",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/vertical-tabs",
+  "0xUrvish/discover-button",
+  "0xUrvish/pricing-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

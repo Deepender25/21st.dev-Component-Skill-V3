@@ -1,0 +1,84 @@
+{
+ "uid": "ivlev.danich/components/ivlev.danich/icon-wrapper",
+ "name": "icon-wrapper",
+ "slug": "icon-wrapper",
+ "author": "ivlev.danich",
+ "source_path": "components/ivlev.danich/ivlev.danich__icon-wrapper.tsx",
+ "url": "https://21st.dev/@ivlev.danich/components/icon-wrapper",
+ "preview_url": "https://cdn.21st.dev/ivlev.danich/icon-wrapper/default/preview.1768847852470.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-01-19T18:37:35.977032",
+ "original_prompt": "Flexible icon wrapper component for SVGs and icon components. Supports size presets and custom styling. Works with any icon library.",
+ "what_it_does": "A flexible Icon wrapper that accepts one of three inputs — a React component (typically an SVG icon), inline SVG children, or a fallback text/emoji string — and renders it inside an inline-flex span with consistent centering. Five size presets (xs through xl) translate to Tailwind width/height classes that are applied either to the passed component or to the wrapper itself depending on the input type. Everything is marked aria-hidden since icons here are decorative.",
+ "design_language": "Pure utility-class minimalism with no opinions on color, stroke, or background. The wrapper only enforces inline-flex centering and a size map; visual styling flows from inherited currentColor and any iconClassName passed in. This makes it a transparent primitive that adapts to any icon library's house style.",
+ "aesthetic": "Neutral utility primitive, library-agnostic icon scaffold.",
+ "components_breakdown": [
+  "Icon — exported wrapper that renders a passed component, inline SVG children, or a fallback text/emoji",
+  "IconProps — interface defining component, children, name, size, className, and iconClassName",
+  "sizeMap — internal lookup table mapping xs/sm/md/lg/xl to w/h Tailwind classes",
+  "cn — internal clsx + tailwind-merge utility"
+ ],
+ "key_features": [
+  "Three input modes: component prop, inline children, or emoji/text fallback",
+  "Five size presets (xs/sm/md/lg/xl) for consistent icon scaling",
+  "Separate className for the wrapper vs iconClassName for the inner icon",
+  "aria-hidden on the wrapper so icons are treated as decorative",
+  "Library-agnostic — works with lucide, heroicons, custom SVGs, or emojis"
+ ],
+ "interactions": [
+  "No direct interactions — wrapper is a passive presentational primitive",
+  "Click/focus handlers can be attached via className via parent components"
+ ],
+ "when_to_use": [
+  "Standardizing icon sizing across multiple icon libraries in one codebase",
+  "Building button, badge, or input slots where an icon must center reliably",
+  "Fallback scenarios where an emoji should display when no real icon is provided",
+  "Design systems that need a single primitive for SVG component vs inline SVG vs emoji"
+ ],
+ "when_not_to_use": [
+  "Scenes where the icon must be meaningful and announced by screen readers (aria-hidden makes it decorative)",
+  "Use cases requiring per-icon background tints (no built-in background primitives)",
+  "Anywhere a full icon library like lucide-react is already doing sizing consistently"
+ ],
+ "accessibility_notes": "The wrapper is marked aria-hidden=true in all three render paths, so it is treated as decorative and not announced by assistive tech. Authors must supply a separate visually-hidden label when the icon conveys meaning.",
+ "customization_guide": "Tweak the sizeMap object to change the size-to-class mapping, or pass iconClassName to override sizing on the inner icon. The wrapper itself accepts any className for layout tweaks like backgrounds or padding. Adding semantic meaning requires removing aria-hidden or wrapping in a labelled parent.",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 101,
+ "tags": [
+  "icon",
+  "wrapper",
+  "primitive",
+  "size-presets",
+  "svg",
+  "library-agnostic",
+  "accessibility",
+  "tailwind",
+  "utility",
+  "ui-primitive",
+  "minimalist"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

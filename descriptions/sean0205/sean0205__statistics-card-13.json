@@ -1,0 +1,91 @@
+{
+ "uid": "sean0205/components/sean0205/statistics-card-13",
+ "name": "statistics-card-13",
+ "slug": "statistics-card-13",
+ "author": "sean0205",
+ "source_path": "components/sean0205/sean0205__statistics-card-13.tsx",
+ "url": "https://21st.dev/@reui/components/statistics-card-13",
+ "preview_url": "https://cdn.21st.dev/sean0205/statistics-card-13/default/preview.1753110282553.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 52,
+ "likes": 0,
+ "bookmarks": 88,
+ "created_at": "2025-07-21T15:04:46.194139",
+ "original_prompt": "Statistics Card is designed to present key metrics and insights featuring unique layouts, data visualizations, and styling options. Perfect for dashboards, admin panels, and analytics pages.",
+ "what_it_does": "Despite the 'statistics-card' name, the actual source file is a TanStack Table-based DataGrid context provider. It exports DataGrid, DataGridProvider, DataGridContainer, and a useDataGrid hook with a richly typed props surface (tableLayout options for dense/stripped/sticky/draggable, tableClassNames for every region, loadingMode skeleton|spinner, and a typed ColumnMeta extension for per-column header/cell classes and expanded content).",
+ "design_language": "Token-driven table chrome with Tailwind tokens — border border-border rounded-lg containers, sticky header with bg-background/90 backdrop-blur-xs, hover:bg-muted/50 on body rows, and bg-muted/50 footer. Designed as a composable shell around TanStack Table primitives rather than a self-rendering grid.",
+ "aesthetic": "Headless TanStack Table provider for shadcn-style data grids.",
+ "components_breakdown": [
+  "DataGrid — root that merges default props (tableLayout, tableClassNames) and wraps children in DataGridProvider",
+  "DataGridProvider — context provider exposing props, table, recordCount, isLoading",
+  "DataGridContainer — bordered rounded-lg grid wrapper with optional border toggle",
+  "useDataGrid — hook to read the DataGrid context (throws if used outside provider)",
+  "DataGridApiFetchParams / DataGridApiResponse — types for server-side pagination/sorting/filtering",
+  "ColumnMeta extension — adds headerTitle, headerClassName, cellClassName, skeleton, expandedContent per column"
+ ],
+ "key_features": [
+  "Typed around TanStack Table's Table<TData> with a required table prop",
+  "Rich tableLayout config: dense, cellBorder, rowBorder, rowRounded, stripped, headerSticky, headerBackground, columnsVisibility/Resizable/Pinnable/Movable/Draggable, rowsDraggable",
+  "tableClassNames for base/header/headerRow/headerSticky/body/bodyRow/footer/edgeCell",
+  "loadingMode 'skeleton' | 'spinner' with loadingMessage and emptyMessage slots",
+  "Server-side fetch types (pageIndex, pageSize, sorting, columnFilters, searchQuery)",
+  "Sticky header defaults to bg-background/90 backdrop-blur-xs",
+  "Optional onRowClick callback for row selection"
+ ],
+ "interactions": [
+  "Click a row to fire onRowClick (if provided)",
+  "Layout toggles control density, stripping, sticky headers, etc.",
+  "Loading state renders skeleton or spinner; empty state renders emptyMessage"
+ ],
+ "when_to_use": [
+  "Admin tables needing sorting, filtering, and pagination via TanStack Table",
+  "Dashboards with draggable columns or rows",
+  "Data views needing per-column skeleton placeholders",
+  "Anywhere you want a typed DataGrid shell to drop your own TanStack table into"
+ ],
+ "when_not_to_use": [
+  "Simple static HTML tables (use sean0205/table.tsx instead)",
+  "Mobile-first card lists (this is a desktop grid shell)",
+  "If you don't already use TanStack Table — the table prop is required"
+ ],
+ "accessibility_notes": "Container uses semantic <table>/<thead>/<tbody> only if children render them; the provider itself adds no a11y attributes. Consumer must add scope, aria-sort, and aria-rowcount on the actual table markup.",
+ "customization_guide": "Pass a TanStack Table instance via the table prop and recordCount. Spread your DataGridTable/DataGridHeader/DataGridBody as children. Override tableLayout (e.g. { dense: true, headerSticky: true, stripped: true }) and tableClassNames per region. Use the ColumnMeta extension to set per-column headerTitle, headerClassName, cellClassName, skeleton, and expandedContent.",
+ "dependencies": {
+  "runtime": [
+   "@tanstack/react-table"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 195,
+ "tags": [
+  "data-grid",
+  "table",
+  "tanstack",
+  "shadcn",
+  "tailwind",
+  "ui-primitive",
+  "context",
+  "dashboard",
+  "admin",
+  "react-table"
+ ],
+ "similar_components": [
+  "sean0205/table",
+  "sean0205/table/vertical",
+  "sean0205/chart"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

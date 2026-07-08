@@ -1,0 +1,86 @@
+{
+ "uid": "coss.com/components/coss.com/collapsible",
+ "name": "Collapsible",
+ "slug": "collapsible",
+ "author": "coss.com",
+ "source_path": "components/coss.com/coss.com__collapsible.tsx",
+ "url": "https://21st.dev/@coss.com/components/collapsible",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-24T12:48:25.431066",
+ "original_prompt": null,
+ "what_it_does": "Wraps the @base-ui/react Collapsible primitive with three exports: `Collapsible` (root, no styling), `CollapsibleTrigger` (cursor-pointer trigger), and `CollapsiblePanel` (animated panel that grows from 0 to its natural height via the `--collapsible-panel-height` CSS variable). The panel uses `transition-[height]` for smooth open/close and aliases `CollapsibleContent` for shadcn-compatible naming.",
+ "design_language": "Bare structural wrapper — only the trigger gets a `cursor-pointer` class and the panel gets the height animation. The visual styling (borders, padding, icons) is left entirely to the consumer, making this a pure behavior primitive.",
+ "aesthetic": "Minimal behavior primitive — invisible scaffold for expand/collapse.",
+ "components_breakdown": [
+  "Collapsible: root pass-through to base-ui Collapsible.Root",
+  "CollapsibleTrigger: cursor-pointer trigger that toggles panel visibility",
+  "CollapsiblePanel: animated panel using --collapsible-panel-height CSS var and height transition",
+  "CollapsibleContent: alias for CollapsibleContent",
+  "CollapsiblePrimitive: re-exported base primitive"
+ ],
+ "key_features": [
+  "Smooth height-based open/close animation via CSS variable --collapsible-panel-height",
+  "Enter/exit transitions driven by data-starting-style and data-ending-style pseudo-states",
+  "200ms duration ease-in-out for the panel height transition",
+  "Aliased CollapsibleContent export for shadcn-compatible naming",
+  "Noop root and trigger styling — fully composable"
+ ],
+ "interactions": [
+  "Click trigger toggles the panel open/closed (managed by base-ui primitive)",
+  "Panel animates height from 0 → natural on open and reverse on close",
+  "Keyboard activation (Enter/Space) on the trigger handled by the primitive"
+ ],
+ "when_to_use": [
+  "FAQ accordions where each item expands inline",
+  "Long-form content with collapsible detail sections",
+  "Sidebar nav items with expandable children",
+  "Anywhere a section should reveal content without navigating away"
+ ],
+ "when_not_to_use": [
+  "Modal-style content that should overlay — use AlertDialog or Dialog",
+  "Tab-like single-open groups — use a Tabs component",
+  "Very tall content where animating height could jank — consider opacity-only or no animation"
+ ],
+ "accessibility_notes": "The base-ui Collapsible primitive provides aria-expanded on the trigger and aria-controls linkage to the panel. Consumers must give the trigger a descriptive accessible name (often its visible text).",
+ "customization_guide": "Add visual styling (borders, padding, chevron icons) on the trigger and panel via className overrides. To change the animation duration, override the `duration-200` class on CollapsiblePanel; the height source-of-truth comes from --collapsible-panel-height which base-ui sets automatically.",
+ "dependencies": {
+  "runtime": [
+   "@base-ui/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 43,
+ "tags": [
+  "collapsible",
+  "accordion",
+  "expand-collapse",
+  "base-ui",
+  "tailwind",
+  "design-system",
+  "primitive",
+  "ui-kit",
+  "animation"
+ ],
+ "similar_components": [
+  "@coss.com/alert-dialog",
+  "@coss.com/frame"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

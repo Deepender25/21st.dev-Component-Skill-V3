@@ -1,0 +1,85 @@
+{
+ "uid": "aceternity/aceternity/timeline",
+ "name": "Timeline",
+ "slug": "timeline",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__timeline.tsx",
+ "url": "https://21st.dev/@aceternity/components/timeline",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/timeline.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/timeline.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 3420,
+ "likes": 140,
+ "bookmarks": 2816,
+ "created_at": "2024-12-03T17:46:16.078901",
+ "original_prompt": "A timeline component with sticky header and scroll beam follow.",
+ "what_it_does": "Renders a vertical changelog timeline from a `data` prop (each entry has title + content ReactNode), with sticky headers pinned at top-40 and a 2px vertical track on the left. A motion.div progress bar grows in height and opacity as the user scrolls the container, painting a purple→blue→transparent gradient that visually tracks reading progress through the entries.",
+ "design_language": "Editorial changelog rail in the Aceternity neutral palette — white/black base, neutral-500 titles, hairline 2px track via a linear-gradient mask. The progress overlay uses a purple→blue→transparent gradient (from-purple-500 via-blue-500) which is the only chromatic accent, giving the timeline a focused 'reading progress' feel.",
+ "aesthetic": "Changelog / journey timeline, editorial.",
+ "components_breakdown": [
+  "Timeline — main component, receives data[] and renders the title block + sticky entries + track",
+  "Sticky header column — each entry's title + circle marker, pinned at top-40",
+  "Track — absolute 2px gradient line with mask-image fading at top and bottom",
+  "Progress motion.div — height + opacity driven by useScroll scrollYProgress, painted with the accent gradient"
+ ],
+ "key_features": [
+  "Scroll-driven progress bar via useScroll + useTransform (height 0 → entry height, opacity 0 → 1)",
+  "Sticky entry titles pinned at top-40 so each section header holds during scroll",
+  "Mobile/desktop responsive layout (md:flex-row, md:pl-20, hidden md:block title)",
+  "Gradient track mask-image fades the rail at both ends",
+  "Measured entry height via getBoundingClientRect on mount for accurate progress mapping"
+ ],
+ "interactions": [
+  "Scrolling the container animates the progress bar height and opacity",
+  "Each entry's title sticks to top-40 while its content scrolls past"
+ ],
+ "when_to_use": [
+  "Changelog or 'our journey' pages where each entry has rich content (image, video, copy)",
+  "Documentation side rails that should track reading progress through sections",
+  "Portfolio case-study timelines with sticky section headers"
+ ],
+ "when_not_to_use": [
+  "Short lists where the progress bar would barely move",
+  "Mobile-only contexts — sticky top-40 may collide with browser chrome",
+  "Pages that need a horizontal timeline instead of vertical"
+ ],
+ "accessibility_notes": "Timeline uses semantic h2/h3 headings and a normal document flow, so screen readers traverse entries in order. The progress bar is decorative and has no role. No prefers-reduced-motion guard on the height/opacity transform.",
+ "customization_guide": "Replace the hardcoded 'Changelog from my journey' heading and subtitle. Recolor the progress gradient (from-purple-500 via-blue-500) to match brand. Adjust the useScroll offset (['start 10%', 'end 50%']) to control when progress begins/ends. Pass any ReactNode as each entry's content.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 90,
+ "tags": [
+  "timeline",
+  "changelog",
+  "scroll-animation",
+  "sticky",
+  "progress-bar",
+  "editorial",
+  "framer-motion",
+  "marketing",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/sticky-scroll-reveal",
+  "aceternity/tracing-beam",
+  "aceternity/google-gemini-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

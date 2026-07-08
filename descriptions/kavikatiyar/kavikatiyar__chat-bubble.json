@@ -1,0 +1,90 @@
+{
+ "uid": "kavikatiyar/components/kavikatiyar/chat-bubble",
+ "name": "chat-bubble",
+ "slug": "chat-bubble",
+ "author": "kavikatiyar",
+ "source_path": "components/kavikatiyar/kavikatiyar__chat-bubble.tsx",
+ "url": "https://21st.dev/@kavikatiyar/components/chat-bubble",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a voice-chat popover trigger that collapses to a pill button (Mic icon, up to 4 stacked avatars with -space-x-4, +N overflow, ChevronRight) and expands to a 4-column user grid popover with SpeakingIndicators on active speakers and a 'Join Now' button. The popover animates in with a scale+y transform from top-left origin.",
+ "design_language": "Discord/Slack-style voice chat widget using shadcn Popover/Button primitives with Next.js Image for avatars. The collapsed trigger is a rounded-full pill with stacked avatars (border-2 border-card, zIndex by index). The expanded popover has a 4-column avatar grid, SpeakingIndicator overlay (animated bars), and a muted/50 footer with 'Mic will be muted initially' caption.",
+ "aesthetic": "voice chat popover with stacked avatars and speaking indicators",
+ "components_breakdown": [
+  "VoiceChat — top-level Popover with trigger and animated content",
+  "SpeakingIndicator — animated 3-bar equalizer overlay on speaking avatars",
+  "Collapsed trigger — Mic icon, stacked avatars, +N overflow, ChevronRight",
+  "Expanded popover — 4-column user grid with SpeakingIndicators and Join Now button",
+  "popoverVariants — framer-motion variants for scale+y transform from top-left"
+ ],
+ "key_features": [
+  "Collapsible trigger with up to 4 stacked avatars + +N overflow",
+  "Animated SpeakingIndicator (3 bars with random heights and mirror repeat)",
+  "Popover animates from scale 0.95/y -20 with top-left transform origin",
+  "Staggered user entrance in popover (0.05s per user)",
+  "Join Now button fires onJoin and closes popover",
+  "Mic icon and 'Mic will be muted initially' caption set expectations"
+ ],
+ "interactions": [
+  "Click trigger opens popover",
+  "Hover trigger shifts border to primary/50 and translates ChevronRight +1x",
+  "Click Join Now fires onJoin and closes popover",
+  "Speaking avatars show animated equalizer overlay"
+ ],
+ "when_to_use": [
+  "Discord/Slack-style voice chat widgets",
+  "Live event/session join cards with participant previews",
+  "Anywhere a collapsible voice-chat popover with avatar stack is needed",
+  "Multi-user call interfaces needing a compact trigger"
+ ],
+ "when_not_to_use": [
+  "Apps without Next.js Image, framer-motion, or shadcn Popover/Button",
+  "Single-user voice calls (overkill for one participant)",
+  "Persistent voice chat panels (this is popover-only)"
+ ],
+ "accessibility_notes": "Strong a11y: aria-label on trigger ('Open voice chat with N participants'), alt text on avatars, semantic headings, and shadcn Popover provides keyboard escape and focus management. The SpeakingIndicator is decorative; the avatar conveys the user identity.",
+ "customization_guide": "Pass users[] (each with id, name, avatarUrl, isSpeaking?), maxVisibleAvatars (default 4), onJoin, and optional className. The popover width (w-80) and avatar grid (grid-cols-4) are fixed — adjust for different layouts. The SpeakingIndicator bar heights are randomized — adjust for a more consistent animation.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 193,
+ "tags": [
+  "voice-chat",
+  "popover",
+  "avatar-stack",
+  "speaking-indicator",
+  "framer-motion",
+  "lucide-react",
+  "next",
+  "shadcn",
+  "tailwind",
+  "communication"
+ ],
+ "similar_components": [
+  "kavikatiyar/email-client-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

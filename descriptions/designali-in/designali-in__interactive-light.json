@@ -1,0 +1,86 @@
+{
+ "uid": "designali-in/components/designali-in/interactive-light",
+ "name": "interactive-light",
+ "slug": "interactive-light",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__interactive-light.tsx",
+ "url": "https://21st.dev/@aliimam/components/interactive-light",
+ "preview_url": "https://cdn.21st.dev/designali-in/interactive-light/default/preview.1756196915021.png",
+ "video_url": "https://cdn.21st.dev/designali-in/interactive-light/default/video.1756196915021.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 20,
+ "likes": 0,
+ "bookmarks": 97,
+ "created_at": "2025-08-26T08:28:40.648739",
+ "original_prompt": "he component replicates the original behavior: the lamp follows your mouse cursor with a glowing effect, includes the grid background with radial highlight, supports",
+ "what_it_does": "Renders a vertical lamp div that follows the cursor with a layered box-shadow glow in a configurable shine color. On mount, a 2-second intro animation moves the lamp from center to upper-right then to upper-left. With enableTilt on, horizontal/vertical mouse movement rotates the shadow direction (left/right/top/bottom/center). A separate highlight div trails the lamp with optional 200px offset. Lamp size, shine color, intro transition duration and tilt are configurable.",
+ "design_language": "Skeuomorphic flashlight/lamp effect — a small white rounded capsule casting an 8-layer box-shadow glow that brightens the page around the cursor. The shadow layers step from a lightened tint of shineColor out to the full color, creating a soft falloff. The page background is a 1px-gap grid for the lamp to 'reveal'.",
+ "aesthetic": "Interactive cursor-following lamp with layered box-shadow glow.",
+ "components_breakdown": [
+  "InteractiveLight: exported component with shineColor, lampHeight, lampWidth, enableTilt, transitionDuration props",
+  "lightenColor: hex-based helper to lighten shineColor by N% for the inner shadow layers",
+  "getLampBoxShadow(direction): returns the 8-layer box-shadow CSS string per direction (left/right/top/bottom/center)",
+  "handleMouseMove: positions lamp and highlight refs at cursor; if tiltEnabled, picks direction by horizontal/vertical delta",
+  "runIntroAnimation: 3-stage setTimeout choreography (center → upper-right → upper-left → ready)",
+  "lampRef + highlightRef: positioned absolutely with CSS transitions"
+ ],
+ "key_features": [
+  "Cursor-following lamp with 8-layer box-shadow glow",
+  "Configurable shine color with auto-lightened inner layers",
+  "2-second intro animation (center → top-right → top-left)",
+  "Optional tilt mode that rotates shadow direction by movement",
+  "Separate trailing highlight div with optional 200px offset",
+  "Configurable lamp size, transition duration"
+ ],
+ "interactions": [
+  "Mousemove moves the lamp and (if tilt) orients the shadow",
+  "Intro animation runs on mount before ready=true enables mouse follow"
+ ],
+ "when_to_use": [
+  "Hero sections wanting a 'flashlight reveal' over a dark grid",
+  "Creative portfolios with a single-cursor-focus moment",
+  "Login or splash screens with a soft ambient glow"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical pages — purely decorative mouse effect, no keyboard equivalent",
+  "Mobile-only contexts — touch events aren't handled",
+  "Pages where the 8-layer box-shadow could harm performance on low-end devices"
+ ],
+ "accessibility_notes": "Purely decorative mouse-driven effect with no keyboard equivalent. No aria-hidden on the lamp div. No prefers-reduced-motion guard. Should not be the only way to perceive content.",
+ "customization_guide": "Tune shineColor, lampHeight, lampWidth, enableTilt, transitionDuration via props. Edit the getLampBoxShadow direction offsets (in vh units) for different glow reach. The intro animation timings (100ms, 1000ms, 2000ms) are hardcoded — adjust for different intros.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 209,
+ "tags": [
+  "background-effect",
+  "light",
+  "lamp",
+  "cursor-follow",
+  "box-shadow",
+  "interactive",
+  "mouse-tracking",
+  "client-only",
+  "glow"
+ ],
+ "similar_components": [
+  "designali-in/dot-sphere",
+  "designali-in/custom-cursor"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

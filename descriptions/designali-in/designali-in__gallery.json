@@ -1,0 +1,92 @@
+{
+ "uid": "designali-in/components/designali-in/gallery",
+ "name": "PhotoGallery",
+ "slug": "gallery",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__gallery.tsx",
+ "url": "https://21st.dev/@aliimam/components/gallery",
+ "preview_url": "https://cdn.21st.dev/designali-in/gallery/default/preview.1755486352934.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2240,
+ "likes": 0,
+ "bookmarks": 2680,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "A staggered horizontal fan of 5 draggable photo cards that spring into place from center on mount with per-card delay, each with a random tilt and z-index. Each Photo is independently draggable with dragConstraints locking it to its origin, whileHover scales 1.1 and rotates 2° in the direction it tilts, whileTap and whileDrag raise z-index to 9999. Includes a 'View All Stories' button and section heading 'Welcome to My Stories'.",
+ "design_language": "Editorial portfolio gallery — scattered photo fan with spring physics, light grid backdrop, gradient text headline with rose accent. Cards have rounded-3xl shadows and tilt organically based on their position in the fan.",
+ "aesthetic": "Scattered polaroid fan gallery with drag physics.",
+ "components_breakdown": [
+  "PhotoGallery: main client component with isVisible/isLoaded state for staggered mount.",
+  "containerVariants / photoVariants: framer-motion variants with spring stiffness 70 damping 12.",
+  "photos array: 5 Pexels images with x/y/zIndex/direction/order metadata.",
+  "Photo: individual draggable photo card with rotation, hover scale, drag constraints.",
+  "MotionImage: motion-wrapped next/image forwardRef component.",
+  "getRandomNumberInRange: helper for random rotation 1-4°.",
+  "Grid backdrop: max-md:hidden dot grid mask via linear-gradient + mask-image."
+ ],
+ "key_features": [
+  "Spring-based staggered mount animation (delayChildren + per-card delay)",
+  "Per-card random rotation (1-4°) based on direction ('left'|'right')",
+  "Draggable cards with dragConstraints locking to origin",
+  "whileHover/whileTap/whileDrag z-index raising to 9999",
+  "Mouse-tracking via useMotionValue x/y (scaffolded, not yet applied to photo parallax)",
+  "Grid backdrop with radial mask"
+ ],
+ "interactions": [
+  "Hover: scale 1.1, rotateZ 2° in tilt direction, z-index 9999",
+  "Tap/Drag: scale 1.1, z-index 9999, cursor-grabbing",
+  "Mount: staggered spring-in from origin (per-card 0.15s delay)",
+  "Mouse move (Photo): tracks motion x/y for future parallax"
+ ],
+ "when_to_use": [
+  "Photographer portfolio hero sections",
+  "Wedding/event photography landing pages",
+  "Travel blog 'featured stories' showcase"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion and next/image dependencies",
+  "Mobile-first galleries — drag conflicts with scroll gestures",
+  "Performance-constrained pages — 5 motion-heavy images can be heavy"
+ ],
+ "accessibility_notes": "Photos use alt text ('Family photo' for all — should be specific per image). Draggable cards are not keyboard-accessible; tabIndex={0} is set but no keyboard drag handlers. Consider adding a focus-visible fallback that lifts the card.",
+ "customization_guide": "Edit the photos array to swap images (each needs id, order, x, y, zIndex, direction, src). animationDelay prop controls mount timing. Spring stiffness/damping (70/12) can be tuned for snappier or softer motion. Photo size is hardcoded at 220×220.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 289,
+ "tags": [
+  "gallery",
+  "photo",
+  "draggable",
+  "framer-motion",
+  "spring",
+  "stagger",
+  "portfolio",
+  "hover-animation",
+  "editorial",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/landing-page",
+  "designali-in/carousel",
+  "designali-in/dock-tabs"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,114 @@
+{
+ "uid": "originui/originui/multiselect",
+ "name": "useDebounce",
+ "slug": "multiselect",
+ "author": "originui",
+ "source_path": "components/originui/originui__multiselect.tsx",
+ "url": "https://21st.dev/@originui/components/multiselect",
+ "preview_url": "https://cdn.21st.dev/user_originui/multiselect/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 602,
+ "likes": 3,
+ "bookmarks": 58,
+ "created_at": "2025-02-23T14:01:50.447254",
+ "original_prompt": "multiselect",
+ "uses_client_directive": true,
+ "what_it_does": "A full-featured multi-select dropdown built on cmdk that lets users pick several options from a searchable, groupable list and displays each picked option as a removable badge. It supports controlled and uncontrolled value, synchronous and async search with debounce, creatable options, max-selected limits, fixed (non-removable) items, hidden clear-all button, and an imperative ref API exposing `selectedValue`, `focus`, and `reset`.",
+ "design_language": "shadcn/ui form-control aesthetic: rounded-lg bordered container, 3px translucent focus ring, popover with shadow-lg and `bg-popover`/`text-popover-foreground` palette. Badges are small, bordered, with hover-tinted remove buttons using a Radix Cross2Icon. Animate-in/out classes give the popover fade and zoom transitions.",
+ "aesthetic": "Modern SaaS form control — calm, dense, keyboard-first, with the polished feel of Linear or Vercel settings panels.",
+ "components_breakdown": [
+  "MultipleSelector (default export, forwardRef) - main multi-select component with cmdk-powered dropdown",
+  "useDebounce - exported helper hook returning a debounced copy of a value",
+  "CommandEmpty - internal Empty renderer that mirrors cmdk's empty state (works around shadcn CommandEmpty)",
+  "Option / GroupOption / MultipleSelectorProps / MultipleSelectorRef - exported TypeScript interfaces"
+ ],
+ "key_features": [
+  "Sync (onSearchSync) and async (onSearch) search with configurable debounce delay",
+  "Group options by any key via the `groupBy` prop",
+  "Create-on-enter mode (`creatable`) that adds the typed string as a new option",
+  "maxSelected limit with onMaxSelected callback",
+  "Fixed options that cannot be removed by the user",
+  "Imperative ref handle: focus(), reset(), and direct access to selectedValue and the underlying input",
+  "Backspace on empty input removes the last non-fixed selection",
+  "Click-outside, scroll-hover, and Escape-to-blur handling",
+  "Hideable clear-all button (hideClearAllButton)",
+  "triggerSearchOnFocus mode to load options eagerly on focus",
+  "fade-in animation on badges via animate-fadeIn class"
+ ],
+ "interactions": [
+  "Click the input or container to focus and open the dropdown",
+  "Type to filter options (sync) or trigger debounced search (async)",
+  "Click or Enter-select an option to add it as a badge",
+  "Click the X inside a badge or press Backspace on empty input to remove it",
+  "Click the trailing X button to clear all non-fixed selections",
+  "Hover the dropdown scrollbar to prevent it from closing on blur",
+  "Escape blurs the input; clicking outside closes the dropdown"
+ ],
+ "when_to_use": [
+  "Tag pickers, recipient selectors, multi-recipient email fields",
+  "Filtering UIs where users choose several categories or labels",
+  "Async user/team lookups with server-side search",
+  "Settings panels with grouped options (e.g. permissions, regions)",
+  "Forms needing creatable free-text tags alongside predefined options"
+ ],
+ "when_not_to_use": [
+  "Single-value selection — use a regular Select or RadioGroup instead",
+  "Very large static option sets where a virtualised list would be faster",
+  "Mobile-only contexts where a native multi-select or chip sheet might feel better"
+ ],
+ "accessibility_notes": "Each remove button has an `aria-label=\"Remove\"` and the clear-all button has `aria-label=\"Clear all\"`. The underlying input is keyboard-navigable through cmdk's arrow/Enter handling. Group headings are rendered as CommandGroup headings, which cmdk exposes to assistive tech. Disabled state is propagated via `has-[:disabled]` selectors.",
+ "customization_guide": "Tweak the container, badge, and popover via the `className` and `badgeClassName` props. Replace `loadingIndicator`, `emptyIndicator`, and individual option rendering by passing custom React nodes / overriding the cmdk primitives. The `commandProps` and `inputProps` escape hatches let you override filtering, keydown handling, and any underlying cmdk behavior without forking the component.",
+ "complexity": "complex",
+ "lines_of_code": 655,
+ "tags": [
+  "multiselect",
+  "tag-input",
+  "combobox",
+  "cmdk",
+  "shadcn",
+  "form-control",
+  "searchable",
+  "creatable",
+  "async-search",
+  "debounce",
+  "dropdown",
+  "badges",
+  "tailwind",
+  "accessibility"
+ ],
+ "similar_components": [
+  "originui/command",
+  "shadcn/ui/combobox",
+  "shadcn/ui/command"
+ ],
+ "dependencies": {
+  "runtime": [
+   "cmdk",
+   "@radix-ui/react-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "variants": [
+  {
+   "uid": "originui/originui__multiselect__multiselect-with-placeholder-and-clear",
+   "author": "originui",
+   "name": "useDebounce",
+   "slug": "multiselect",
+   "url": "https://21st.dev/@originui/components/multiselect/multiselect-with-placeholder-and-clear",
+   "downloads": 602,
+   "likes": 3,
+   "bookmarks": 28
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

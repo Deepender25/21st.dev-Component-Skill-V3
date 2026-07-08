@@ -1,0 +1,91 @@
+{
+ "uid": "zochory/components/zochory/animated-loading-svg-text-shimmer",
+ "name": "animated-loading-svg-text-shimmer",
+ "slug": "animated-loading-svg-text-shimmer",
+ "author": "zochory",
+ "source_path": "components/zochory/zochory__animated-loading-svg-text-shimmer.tsx",
+ "url": "https://21st.dev/@qredence/components/animated-loading-svg-text-shimmer",
+ "preview_url": "https://cdn.21st.dev/zochory/animated-loading-svg-text-shimmer/default/preview.1772182488136.png",
+ "video_url": "https://cdn.21st.dev/zochory/animated-loading-svg-text-shimmer/default/video.1772182488136.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 48,
+ "likes": 0,
+ "bookmarks": 311,
+ "created_at": "2026-02-27T08:54:51.351901",
+ "original_prompt": "An animated loading breadcrumb component with a spinning SVG loader icon, shimmer text effect, and chevron. Perfect for indicating loading states in a visually appealing way.",
+ "what_it_does": "A small inline loading breadcrumb that pairs a hand-drawn squiggle SVG loader (animated via stroke-dashoffset to look like a pen tracing and un-tracing the path) with a shimmering text label and a trailing chevron. The Loader measures its SVG path length on mount, caches it module-level for subsequent renders, and runs an infinite 2.5s drawStroke animation. The text uses a clipped gradient that slides across the glyphs every 2 seconds for a metallic shimmer effect.",
+ "design_language": "Minimal, monochrome (zinc palette) with a single accent currentColor stroke — Swiss-style restraint applied to a loading affordance. The shimmer uses a 5-stop linear gradient that briefly brightens the middle of the word, evoking polished metal or a typographic lighthouse sweep. Both light and dark variants are explicitly defined via .dark CSS overrides.",
+ "aesthetic": "Editorial loading crumb — quiet, monochrome, premium-feeling feedback for in-flight tasks.",
+ "components_breakdown": [
+  "Loader (forwardRef) — SVG path component that injects the drawStroke keyframes once, measures path length via getTotalLength, caches it module-level, then animates the dashoffset indefinitely",
+  "LoadingBreadcrumb (named export) — composes Loader + shimmer-text span + ChevronRight into a flex row",
+  "LoadingBreadcrumbDemo (default export) — full-screen centered example wrapper"
+ ],
+ "key_features": [
+  "Self-measuring SVG path animation using getTotalLength and stroke-dasharray",
+  "Module-level caching (cachedPathLength, stylesInjected) so keyframes are injected only once and path length is reused",
+  "Shimmer text via background-clip: text with a sliding 200%-wide gradient",
+  "Explicit dark mode support through .dark .shimmer-text overrides",
+  "Accepts arbitrary SVG props on Loader and className on LoadingBreadcrumb via cn() merge",
+  "Configurable text label, loader size and strokeWidth"
+ ],
+ "interactions": [
+  "On mount — keyframes are injected and the path length is measured, then the draw animation begins",
+  "Continuous — the SVG stroke appears to draw then erase on a 2.5s infinite loop",
+  "Continuous — the text gradient slides from -100% to 100% on a 2s infinite loop"
+ ],
+ "when_to_use": [
+  "Inline loading indicators inside breadcrumbs, list rows or button captions",
+  "Dark-mode-aware apps that need a quiet, monochrome loading affordance",
+  "AI assistants where you want to say \"cooking…\" or \"thinking…\" with style",
+  "Anywhere a spinner would feel too heavy and plain text feels too static"
+ ],
+ "when_not_to_use": [
+  "Screens that need precise progress percentage — this is indeterminate",
+  "Apps without Tailwind or the @/lib/utils cn helper (you'd need to replace cn)",
+  "Environments where injecting raw <style> tags is disallowed"
+ ],
+ "accessibility_notes": "The Loader SVG sets role=\"status\" and aria-label=\"Loading...\" which screen readers will announce as a live region; the shimmer text remains fully selectable. Reduced-motion preferences are not honored — the animations always run.",
+ "customization_guide": "Swap the `text` prop (default \"Cooking\") and pass a className to adjust sizing or color context. To change the loader's accent color, set the parent's text color since the stroke uses currentColor. The shimmer gradient stops and animation durations (2.5s draw, 2s shimmer) are hardcoded in the component — recoloring or retiming means editing those style blocks.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 174,
+ "tags": [
+  "loader",
+  "spinner",
+  "breadcrumb",
+  "loading",
+  "shimmer",
+  "svg-animation",
+  "stroke-dashoffset",
+  "dark-mode",
+  "minimalist",
+  "monochrome",
+  "lucide-react",
+  "shadcn",
+  "tailwind",
+  "inline"
+ ],
+ "similar_components": [
+  "magicui/loader",
+  "shadcn/skeleton",
+  "21st-dev/@qredence/components/animated-loading-svg-text-shimmer"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

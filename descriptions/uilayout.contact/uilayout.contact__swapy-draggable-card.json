@@ -1,0 +1,87 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/swapy-draggable-card",
+ "name": "swapy-draggable-card",
+ "slug": "swapy-draggable-card",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__swapy-draggable-card.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/swapy-draggable-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A set of React wrapper primitives around the swapy drag-to-swap library. SwapyLayout initializes a createSwapy instance on a container and wires onSwap; SwapySlot marks a droppable slot (highlighted on hover); SwapyItem marks a draggable item with a configurable dragging opacity; DragHandle adds a grip-icon handle restricted to data-swapy-handle so only the handle initiates drag.",
+ "design_language": "Headless shadcn-style wrapper primitives — no opinionated styling beyond the dark-mode-aware highlight on slots and the dragging-opacity utility on items. Visual presentation is delegated to the consumer via className props.",
+ "aesthetic": "headless drag-to-swap layout primitives",
+ "components_breakdown": [
+  "SwapyLayout: container that creates a swapy instance in useEffect, wires onSwap and destroys on unmount",
+  "SwapySlot: droppable slot with data-swapy-slot and a Tailwind data-[swapy-highlighted] highlight",
+  "SwapyItem: draggable item with data-swapy-item and a configurable dragging opacity (10–100% via dragItemOpacity)",
+  "DragHandle: grip-icon div with data-swapy-handle that restricts drag initiation to itself"
+ ],
+ "key_features": [
+  "Wraps the swapy library's createSwapy in a React-friendly container",
+  "onSwap callback exposes the new slot-item map as an array",
+  "Configurable swapy config (animation, continuousMode, manualSwap, swapMode, autoScrollOnDrag)",
+  "SwapySlot highlights when an item hovers over it (data-[swapy-highlighted] Tailwind variants)",
+  "SwapyItem dragging opacity configurable from 10% to 100% via dragItemOpacity prop",
+  "DragHandle restricts drag initiation to a grip-icon handle"
+ ],
+ "interactions": [
+  "Drag a SwapyItem (by its DragHandle if present) to swap it with another slot's item",
+  "Drop an item onto a SwapySlot to commit the swap and fire onSwap",
+  "Hover an item over a slot to highlight the slot"
+ ],
+ "when_to_use": [
+  "Dashboard or kanban board where users can rearrange cards by drag-to-swap",
+  "Customizable widget grids where order matters",
+  "Apps that want React-friendly wrappers around the swapy library"
+ ],
+ "when_not_to_use": [
+  "Apps that don't already install the swapy library",
+  "Cases requiring free-form drag-and-drop (not swap-based) — swapy is swap-only",
+  "Pages needing strict accessibility — drag interactions have no keyboard equivalent here"
+ ],
+ "accessibility_notes": "The wrappers don't add any keyboard or screen-reader semantics on top of what swapy provides. DragHandle is a <div> with cursor-grab but no role='button' or keyboard handler. Swapy's own accessibility support is limited; consumers should add keyboard alternatives if needed.",
+ "customization_guide": "Compose with <SwapyLayout id='my-layout' config={{ animation: 'spring' }} onSwap={...}><SwapySlot id='slot-1'><SwapyItem id='item-1'>…</SwapyItem></SwapySlot>…</SwapyLayout>. Use <DragHandle> inside a SwapyItem to restrict drag initiation to the handle. Tune the dragging opacity via the dragItemOpacity prop (10–100). Style slots and items via className.",
+ "dependencies": {
+  "runtime": [
+   "swapy"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 136,
+ "tags": [
+  "card",
+  "draggable",
+  "drag-and-drop",
+  "swapy",
+  "swap",
+  "kanban",
+  "dashboard",
+  "widgets",
+  "reorderable",
+  "headless"
+ ],
+ "similar_components": [
+  "uilayout.contact/liquid-weather-glass",
+  "uilayout.contact/linear-card",
+  "uilayout.contact/card-hover"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

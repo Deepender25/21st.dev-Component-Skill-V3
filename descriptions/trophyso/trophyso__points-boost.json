@@ -1,0 +1,91 @@
+{
+ "uid": "trophyso/components/trophyso/points-boost",
+ "name": "points-boost",
+ "slug": "points-boost",
+ "author": "trophyso",
+ "source_path": "components/trophyso/trophyso__points-boost.tsx",
+ "url": "https://21st.dev/@trophyso/components/points-boost",
+ "preview_url": "https://cdn.21st.dev/larsen66/points-boost/default/preview.1779987351160.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 1,
+ "likes": 0,
+ "bookmarks": 13,
+ "created_at": "2026-05-28T16:55:57.117579",
+ "original_prompt": "",
+ "what_it_does": "Renders a points-boost promotional banner with the boost name, multiplier chip (e.g. x2), optional description, and a live countdown timer showing hours/minutes/seconds until the boost ends. Includes a CTA button rendered as an anchor link with chevron-right affordance. Layout switches from vertical to horizontal at the lg breakpoint.",
+ "design_language": "Horizontal banner card with primary-tinted multiplier chip (muted-foreground/10 background) and shadcn Button-asChild link. Countdown is rendered in muted-foreground text-xs. Layout is flex-col on mobile, flex-row centered at lg. ChevronRight icon provides visual arrow affordance for the CTA.",
+ "aesthetic": "Promotional points-multiplier banner, time-sensitive CTA strip.",
+ "components_breakdown": [
+  "PointsBoost (forwardRef) — banner card with countdown and CTA",
+  "formatCountdown — utility to format ms remaining as 'Ends in Xh Ym Zs'",
+  "Multiplier chip — inline pill showing x{multiplier}",
+  "Countdown label — live-updating text showing remaining time",
+  "CTA Button (asChild) — anchor link with text and ChevronRight"
+ ],
+ "key_features": [
+  "Live countdown timer using setInterval (1000ms tick)",
+  "Three boost statuses via PointsBoostStatus type: active, scheduled, finished",
+  "Multiplier chip with primary-tinted background",
+  "Optional description below boost name",
+  "CTA rendered as anchor link with asChild Button",
+  "Responsive: vertical on mobile, horizontal at lg breakpoint",
+  "Cleanup interval on unmount or endTimestamp change",
+  "Ends countdown at 0 with 'Ended' label"
+ ],
+ "interactions": [
+  "Click CTA button → navigates to cta.link (anchor href)",
+  "Live countdown ticks every second (visual update only)"
+ ],
+ "when_to_use": [
+  "Time-limited promotional banners for points multipliers",
+  "Marketing CTAs for events, sales, or challenges with end times",
+  "Anywhere a countdown-driven CTA strip fits",
+  "Dashboard notifications of active boosts"
+ ],
+ "when_not_to_use": [
+  "Permanent (non-time-limited) promotions — countdown adds unnecessary complexity",
+  "When boost doesn't have a clear endDate",
+  "Environments where a 1-second interval tick is wasteful"
+ ],
+ "accessibility_notes": "CTA is an anchor inside a Button (asChild), so it inherits button semantics with anchor navigation. Countdown is plain text. No explicit aria-live for the countdown — screen reader users won't hear updates. Consider adding aria-live=polite to the countdown span for AT updates.",
+ "customization_guide": "boost (name, status, description, multiplier, endDate) and cta (link, text) are the two top-level props. The countdown format is hardcoded 'Ends in Xh Ym Zs' — edit formatCountdown to change. Multiplier chip color is primary-tinted via muted-foreground/10 background. To change the CTA appearance, override via className on the Button.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "@radix-ui/react-slot"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 108,
+ "tags": [
+  "points",
+  "boost",
+  "banner",
+  "countdown",
+  "gamification",
+  "cta",
+  "promotional",
+  "shadcn",
+  "trophyso",
+  "multiplier"
+ ],
+ "similar_components": [
+  "trophyso/points-badge",
+  "trophyso/points-awards",
+  "trophyso/points-chart"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

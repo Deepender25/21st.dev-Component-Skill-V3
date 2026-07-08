@@ -1,0 +1,89 @@
+{
+ "uid": "koustubhayadiyala36/components/koustubhayadiyala36/real-time-analytics",
+ "name": "real-time-analytics",
+ "slug": "real-time-analytics",
+ "author": "koustubhayadiyala36",
+ "source_path": "components/koustubhayadiyala36/koustubhayadiyala36__real-time-analytics.tsx",
+ "url": "https://21st.dev/@koustubhayadiyala36/real-time-analytics",
+ "preview_url": "https://cdn.21st.dev/koustubhayadiyala36/real-time-analytics/default/preview.1765299824446.png",
+ "video_url": "https://cdn.21st.dev/koustubhayadiyala36/real-time-analytics/default/video.1765299824446.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 34,
+ "likes": 0,
+ "bookmarks": 214,
+ "created_at": "2025-12-09T17:03:48.646215",
+ "original_prompt": "\nReal-time Activity\nLive server performance metrics, UI component",
+ "what_it_does": "A self-updating SVG line chart that simulates live server performance metrics, pushing a new data point every second and capping the visible window at 30 points. The current value is displayed in a Live badge with a pulsing green dot, and a gradient stroke (indigo to violet to purple) animates its stop colors over time. Hovering the chart shows a crosshair, highlights the nearest point, and reveals a tooltip with value and timestamp. Three stat tiles below summarize average, peak, and point count.",
+ "design_language": "Pure black background with #1a1a1a panels, slate-400/600 muted text, and an indigo-violet-purple animated gradient stroke. Inline styles dominate (no Tailwind), with a styled-jsx block defining pulse, drawLine, and glow keyframes.",
+ "aesthetic": "Cyberpunk monitoring dashboard for ops/devops server telemetry.",
+ "components_breakdown": [
+  "Component (RealTimeAnalytics): main chart owning data, hoveredPoint, mousePos state and a svgRef",
+  "DataPoint interface: { time, value }",
+  "useEffect interval: seeds 20 initial points then pushes a new randomized point every 1s, sliding window to last 30",
+  "getX / getY: linear scale helpers from time/value to SVG coordinates",
+  "getPath / getAreaPath: build the line path and the area-under-curve fill path",
+  "handleMouseMove: maps cursor to nearest point within 30px for hover crosshair and tooltip",
+  "Stat tiles row: 3-up grid showing Average, Peak, and Data Points count",
+  "Live badge: pulsing green dot plus current value formatted to 1 decimal"
+ ],
+ "key_features": [
+  "Real-time data simulation via setInterval (1s tick) with bounded 30-point window",
+  "Animated gradient stroke that cycles indigo -> violet -> purple over 3s",
+  "Area-under-curve fill with vertical opacity gradient",
+  "Pulsing latest-point dot and drawn-line entrance animation",
+  "Hover crosshair, nearest-point highlight, and absolute-positioned tooltip",
+  "Live status badge with pulsing green dot",
+  "Stat tiles for average, peak, and total data points",
+  "Dashed grid lines at 0/25/50/75/100 percent with axis labels"
+ ],
+ "interactions": [
+  "Mouse move over chart: snaps crosshair to nearest point within 30px, highlights it, and shows tooltip",
+  "Mouse leave chart: clears hover state",
+  "Auto: every 1s a new point is appended and the oldest is dropped, the line re-renders"
+ ],
+ "when_to_use": [
+  "Ops dashboards visualizing live CPU/memory/throughput metrics",
+  "Demo or placeholder UIs that need a realistic-looking real-time chart without a backend",
+  "Marketing pages for monitoring or observability products"
+ ],
+ "when_not_to_use": [
+  "Production telemetry where data must come from a real source (this simulates random walks)",
+  "Apps that need responsive chart libraries with zoom/pan (this is a hand-rolled SVG)",
+  "Light-mode UIs (colors are hard-coded for black background)"
+ ],
+ "accessibility_notes": "The chart is a decorative SVG with no role='img', no title/desc, and no aria-live for the updating values. The Live value changes silently every second which is invisible to screen readers. Hover tooltips are mouse-only with no keyboard equivalent.",
+ "customization_guide": "Swap the setInterval body for a real data fetch to wire this to a live source. The width/height/maxPoints/padding constants at the top control the chart geometry, and the gradient stop colors in the SVG defs drive the palette. The random-walk formula (Math.random()-0.5)*20 controls volatility.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 386,
+ "tags": [
+  "chart",
+  "line-chart",
+  "real-time",
+  "analytics",
+  "dashboard",
+  "svg",
+  "monitoring",
+  "dark-mode",
+  "gradient",
+  "data-visualization",
+  "devops",
+  "tooltip"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

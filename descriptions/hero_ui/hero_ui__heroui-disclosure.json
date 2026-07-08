@@ -1,0 +1,92 @@
+{
+ "uid": "hero_ui/components/hero_ui/heroui-disclosure",
+ "name": "Disclosure",
+ "slug": "heroui-disclosure",
+ "author": "hero_ui",
+ "source_path": "components/hero_ui/hero_ui__heroui-disclosure.tsx",
+ "url": "https://21st.dev/@hero_ui/components/heroui-disclosure",
+ "preview_url": "https://cdn.21st.dev/reapollo/heroui-disclosure/default/preview.1780351375133.png",
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 1,
+ "likes": 0,
+ "bookmarks": 45,
+ "created_at": "2026-06-01T01:41:43.017597",
+ "original_prompt": "A collapsible section with a header trigger and animated panel content.",
+ "what_it_does": "A self-contained collapsible disclosure component with a header trigger and an animated content panel. The trigger is a `<button>` with `aria-expanded` and `aria-controls` wired to the panel; the panel uses a CSS height transition driven by a `ResizeObserver` so it animates smoothly even when content changes size. Supports controlled (`isExpanded` + `onExpandedChange`) and uncontrolled (`defaultExpanded`) modes, plus disabled state and render-prop children that receive `{ isExpanded, isDisabled }`.",
+ "design_language": "Minimalist utility primitive styled via an injected `<style>` block with BEM-like class names. The chevron indicator rotates 180° when expanded; the content panel uses a CSS `height` transition (200ms cubic-bezier) plus opacity fade for a smooth reveal. Focus ring uses `oklab(0.497 -0.038 -0.133)`. Respects `prefers-reduced-motion`.",
+ "aesthetic": "Clean accordion-style disclosure, SaaS-friendly, accessibility-conscious.",
+ "components_breakdown": [
+  "Disclosure (DisclosureRoot) — context provider with controlled/uncontrolled state",
+  "Disclosure.Heading — heading element with configurable level (h1-h6)",
+  "Disclosure.Trigger — accessible button with `aria-expanded`/`aria-controls`, keyboard Enter/Space handling",
+  "Disclosure.Content — animated panel with `role=\"region\"`, `aria-labelledby`, and CSS height transition",
+  "Disclosure.Body — inner padding wrapper for panel content",
+  "Disclosure.Indicator — chevron SVG that rotates when expanded",
+  "DisclosureStyles — injects the scoped CSS string"
+ ],
+ "key_features": [
+  "Controlled (`isExpanded` + `onExpandedChange`) and uncontrolled (`defaultExpanded`) modes",
+  "Animated height + opacity transition driven by `ResizeObserver` for content-size awareness",
+  "Accessible trigger with `aria-expanded`, `aria-controls`, keyboard Enter/Space, and `aria-disabled`",
+  "Configurable heading level (h1-h6) for document outline",
+  "Render-prop children that receive `{ isExpanded, isDisabled }`",
+  "`prefers-reduced-motion` support that disables the transition",
+  "`forceMount` option on Content to keep the panel in the DOM when collapsed"
+ ],
+ "interactions": [
+  "Click the trigger to toggle expanded state",
+  "Keyboard Enter/Space toggles expanded state",
+  "Disabled triggers (`aria-disabled`) refuse toggling",
+  "The chevron indicator rotates 180° when expanded",
+  "The content panel animates its height + opacity on expand/collapse"
+ ],
+ "when_to_use": [
+  "FAQ accordions where each section can be opened independently",
+  "Long forms where optional sections can be collapsed by default",
+  "Settings pages with grouped options that benefit from progressive disclosure",
+  "Documentation pages with collapsible code samples"
+ ],
+ "when_not_to_use": [
+  "Tabs — use a dedicated Tabs component instead",
+  "Modals — Disclosure doesn't render outside the document flow",
+  "Mobile-only flows where a full-screen sheet would be friendlier"
+ ],
+ "accessibility_notes": "The trigger exposes `aria-expanded` and `aria-controls` pointing at the panel id; the panel uses `role=\"region\"` with `aria-labelledby` pointing back at the trigger. Keyboard Enter/Space toggles the state. Disabled triggers expose `aria-disabled`. Reduced-motion users get an instant toggle.",
+ "customization_guide": "Recolor by overriding the `.disclosure__*` CSS rules in the injected `<style>` block, or by passing className props to subcomponents. The transition duration (200ms) and easing (`cubic-bezier(.25, .46, .45, .94)`) live in the CSS and are easy to tweak. To add new indicator icons, replace the `Disclosure.Indicator` SVG.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 329,
+ "tags": [
+  "disclosure",
+  "accordion",
+  "collapsible",
+  "animated",
+  "accessibility",
+  "aria-expanded",
+  "resize-observer",
+  "design-system",
+  "heroui",
+  "progressive-disclosure",
+  "prefers-reduced-motion"
+ ],
+ "similar_components": [
+  "hero_ui/heroui-disclosure-group",
+  "hero_ui/heroui-disclosure-group__controlled"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

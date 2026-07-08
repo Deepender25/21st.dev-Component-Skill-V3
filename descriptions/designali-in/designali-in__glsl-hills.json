@@ -1,0 +1,85 @@
+{
+ "uid": "designali-in/components/designali-in/glsl-hills",
+ "name": "glsl-hills",
+ "slug": "glsl-hills",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__glsl-hills.tsx",
+ "url": "https://21st.dev/@aliimam/components/glsl-hills",
+ "preview_url": "https://cdn.21st.dev/designali-in/glsl-hills/default/preview.1755486352925.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 1820,
+ "likes": 0,
+ "bookmarks": 2104,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "Renders a 3D wireframe-like terrain plane in Three.js using a RawShaderMaterial that deforms vertex positions via classic Perlin (cnoise) noise combined with a sine-based incline mask. The plane is rotated 90° on X, animated by time, and rendered with a transparent fragment shader that fades opacity based on distance from origin — producing rolling grayscale hills that look like a soft topographic mesh.",
+ "design_language": "Minimal wireframe-terrain aesthetic — monochrome gray hills fading at edges, transparent background. Reads as a contemplative, generative topography overlay rather than a flashy shader demo.",
+ "aesthetic": "Minimal generative topography, soft 3D wireframe art.",
+ "components_breakdown": [
+  "GLSLHills: client component that owns canvasRef and containerRef, accepts width/height/cameraZ/planeSize/speed props.",
+  "Plane class: builds a PlaneGeometry(planeSize²) with RawShaderMaterial.",
+  "Vertex shader: implements full classic Perlin noise (cnoise) + sine incline mask + multi-octave noise stacking.",
+  "Fragment shader: grayscale vec3(0.6) with distance-based opacity falloff.",
+  "Resize handler: updates camera aspect and renderer size on window resize."
+ ],
+ "key_features": [
+  "Full classic Perlin noise (mod289/permute/taylorInvSqrt/fade/cnoise) implemented inline in GLSL",
+  "Three-octave noise layering plus sine-shaped incline mask for hill silhouette",
+  "Perspective camera at z=cameraZ (default 125) looking toward y=28",
+  "Transparent fragment with opacity falloff based on length(vPosition)",
+  "Configurable speed, planeSize, cameraZ, width, height"
+ ],
+ "interactions": [
+  "Passive — no user-input hooks; purely time-driven animation"
+ ],
+ "when_to_use": [
+  "Background terrain for portfolio or design-agency sites",
+  "Generative-art hero sections needing subtle motion",
+  "Pages where a quiet 3D overlay elevates the mood without competing"
+ ],
+ "when_not_to_use": [
+  "Pages with strict GPU/battery budgets — high vertex count PlaneGeometry(256,256,256,256)",
+  "Apps that cannot ship three.js",
+  "Foreground content over busy imagery — the terrain competes visually"
+ ],
+ "accessibility_notes": "Pure decorative canvas; no semantics. Wrap with aria-hidden and provide a static alternative for screen readers.",
+ "customization_guide": "The hill shape is tuned by the noise1*8.0 + noise2*8.0 + noise3*1.0 + pow(sin1,2.0)*40.0 mix in the vertex shader. Adjust those weights for sharper or smoother terrain. The opacity falloff uses (96.0 - length(vPosition)) / 256.0 — change 96 to extend the visible radius. Speed prop scales time delta.",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 214,
+ "tags": [
+  "background-effect",
+  "three-js",
+  "glsl",
+  "perlin-noise",
+  "terrain",
+  "wireframe",
+  "generative-art",
+  "ambient",
+  "topography",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/shader-animation",
+  "designali-in/gradient-wave",
+  "designali-in/dithering-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

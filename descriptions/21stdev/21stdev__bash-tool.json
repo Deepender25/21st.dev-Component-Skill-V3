@@ -1,0 +1,111 @@
+{
+ "uid": "21stdev/21stdev/bash-tool",
+ "name": "BashTool",
+ "slug": "bash-tool",
+ "author": "21stdev",
+ "source_path": "components/21stdev/21stdev__bash-tool.tsx",
+ "url": "https://21st.dev/@21st.dev/components/bash-tool",
+ "preview_url": "https://cdn.21st.dev/21st.dev/bash-tool/default/preview.1777400255294.png",
+ "video_url": "https://cdn.21st.dev/21st.dev/bash-tool/default/video.1777400255294.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 22,
+ "created_at": "2026-04-28T18:17:34.133217",
+ "original_prompt": "Render a command tool card. State-driven (idle / running) with optional output and an approval footer (Skip / Run). Self-contained port from 21st.dev Agent Elements with inline shimmer + dot keyframes.",
+ "what_it_does": "Renders a shell-command tool card with two states: running (shimmering \"Running command: <summary>\" header with a spinner) and idle (static \"Ran command: <summary>\" header with optional output below). The command is shown in a monospace panel prefixed with a $ prompt; output is rendered as preformatted text capped at 80px height. An optional approval footer renders Skip/Run buttons that transition to \"Skipped\"/\"Approved\" with loading dots, and an optional status line (\"Starting\"/\"Waiting\"/\"Canceled\").",
+ "design_language": "Compact terminal card: neutral-100/900 outer with hairline border, a 28px header bar, and a white/neutral-950 command body. The $ prompt is amber-600 (terminal-green avoided in favor of warm amber). Approval footer buttons are tiny (h-5) and use a blue-500 primary. Shimmer and three-dot loading animations are injected via idempotent <style> tags.",
+ "aesthetic": "Minimal terminal-output card with shimmering running state.",
+ "components_breakdown": [
+  "BashTool: stateful command card (idle/running) with optional output and approval footer",
+  "ApprovalFooter: Skip/Run buttons with sticky decision state and loading dots",
+  "Spinner: 12px circular stroke-dash spinner",
+  "LoadingDots: three pulsing dots with staggered animation delays",
+  "extractCommandSummary: pulls first 4 pipe-segment commands from the command string",
+  "ensureShimmerStyles: idempotent shimmer + dot keyframe injector"
+ ],
+ "key_features": [
+  "Two states: idle (static header + output) and running (shimmer header + spinner, output hidden)",
+  "Command summary extracts first word of up to 4 pipe segments",
+  "Approval footer with Skip/Run buttons that lock in a decision and show \"Skipped\"/\"Approved\"",
+  "Loading dots animation for \"Waiting\"/\"Starting\" status",
+  "Optional status line with contextual labels",
+  "Idempotent shimmer + dot style injection"
+ ],
+ "interactions": [
+  "Click Run to approve (button locks, shows \"Approved\" + waiting dots)",
+  "Click Skip to reject (button locks, shows \"Skipped\" + canceled status)",
+  "Buttons disable after a decision is made"
+ ],
+ "when_to_use": [
+  "Rendering shell-command tool calls in an agent transcript",
+  "Anywhere you need a compact terminal-output card with approve/skip UX",
+  "Visualizing command lifecycle (running → done) in a coding agent UI"
+ ],
+ "when_not_to_use": [
+  "Displaying file edits (use EditTool)",
+  "Generic collapsible tool calls (use McpTool or ToolGroup)",
+  "Apps without Tailwind or client-side rendering"
+ ],
+ "accessibility_notes": "Spinner and loading dots are aria-hidden. Approval buttons are real <button>s with text labels but no aria-disabled — once a decision is made they're disabled via the disabled attribute. The shimmer header is decorative text with a transparent color (still readable to screen readers).",
+ "customization_guide": "Pass state (\"idle\"/\"running\"), command, output, and an optional approval object with onSkip/onRun callbacks and custom skipLabel/runLabel. To rebrand the prompt color or approval primary, edit the utility classes (amber-600, blue-500). The 80px output cap is hardcoded.",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 231,
+ "tags": [
+  "tool-card",
+  "terminal",
+  "shimmer",
+  "ai-agent",
+  "approval",
+  "command-runner",
+  "loading-dots",
+  "tailwind",
+  "dark-mode",
+  "minimalist"
+ ],
+ "similar_components": [
+  "21stdev/edit-tool",
+  "21stdev/mcp-tool",
+  "21stdev/tool-group"
+ ],
+ "variants": [
+  {
+   "uid": "21stdev/21stdev__bash-tool__approval-footer",
+   "author": "21stdev",
+   "name": "BashTool",
+   "slug": "bash-tool",
+   "url": "https://21st.dev/@21st.dev/components/bash-tool/approval-footer",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 6
+  },
+  {
+   "uid": "21stdev/21stdev__bash-tool__running-state",
+   "author": "21stdev",
+   "name": "BashTool",
+   "slug": "bash-tool",
+   "url": "https://21st.dev/@21st.dev/components/bash-tool/running-state",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 4
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

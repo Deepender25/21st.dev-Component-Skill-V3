@@ -1,0 +1,88 @@
+{
+ "uid": "designali-in/components/designali-in/starfield-1",
+ "name": "starfield-1",
+ "slug": "starfield-1",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__starfield-1.tsx",
+ "url": "https://21st.dev/@aliimam/components/starfield-1",
+ "preview_url": "https://cdn.21st.dev/designali-in/starfield-1/default/preview.1756256825985.png",
+ "video_url": "https://cdn.21st.dev/designali-in/starfield-1/default/video.1756256825985.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 78,
+ "likes": 0,
+ "bookmarks": 322,
+ "created_at": "2025-08-26T16:27:05.985908",
+ "original_prompt": null,
+ "what_it_does": "Renders a canvas-based 3D starfield that flies toward the viewer, with stars projected from a center vanishing point and drawn as line segments to convey motion. Optional mouse parallax reorients the field toward the cursor, device-orientation (gyroscope) tilt reorients on mobile, and a click-to-warp mode briefly multiplies speed via a hyperspace factor. Star count, color, speed and easing are all configurable.",
+ "design_language": "Classic 90s-screensaver starfield rebuilt on 2D canvas — black background, white stroke segments, perspective projection math. No glow or chromatic flourishes; the aesthetic is technical-nostalgic.",
+ "aesthetic": "Retro hyperspace starfield with mouse and tilt parallax.",
+ "components_breakdown": [
+  "Starfield: exported canvas component with extensive propTypes (starColor, bgColor, mouseAdjust, tiltAdjust, easing, clickToWarp, hyperspace, warpFactor, opacity, speed, quantity)",
+  "generateUUID: fast RFC4122 v4 UUID helper used as instance id",
+  "measureViewport / setupCanvas: dimension + context setup against parent element",
+  "bigBang: initializes the star array with random 3D coords",
+  "update / draw / animate: per-frame physics + projection + canvas line drawing",
+  "init / stop / reset / destroy: lifecycle helpers; mouse/tilt/click handlers wire parallax and warp"
+ ],
+ "key_features": [
+  "3D-projected starfield drawn as line segments on a 2D canvas",
+  "Mouse parallax (mouseAdjust) and device-orientation tilt (tiltAdjust) for mobile",
+  "Click-and-hold to warp into hyperspace (multiplies speed by warpFactor)",
+  "Configurable star quantity, speed, easing, opacity and colors",
+  "Auto-resize handler that rescales star positions when the parent resizes",
+  "PropTypes runtime validation"
+ ],
+ "interactions": [
+  "Mousemove reorients the vanishing point (when mouseAdjust is on)",
+  "Deviceorientation tilts the field on mobile (when tiltAdjust is on)",
+  "Mousedown/up toggles hyperspace warp (when clickToWarp is on)"
+ ],
+ "when_to_use": [
+  "Hero or loading screens wanting a retro space-travel vibe",
+  "Creative portfolio backgrounds that respond to cursor or tilt",
+  "Game-like splash screens with click-to-warp moment"
+ ],
+ "when_not_to_use": [
+  "Accessibility-sensitive pages — no reduced-motion guard, lots of motion",
+  "Performance-tight mobile contexts with many stars",
+  "Apps that don't want PropTypes as a runtime dependency"
+ ],
+ "accessibility_notes": "Purely decorative canvas with no aria-hidden; should be marked aria-hidden when used as a background. No prefers-reduced-motion handling, and click-to-warp may surprise keyboard users.",
+ "customization_guide": "Tune `quantity`, `speed`, `starColor`, `bgColor`, `warpFactor`, `opacity` and `easing` via props. Toggle `mouseAdjust`, `tiltAdjust`, `clickToWarp` for the interaction modes. Replacing line-segment rendering with point sprites or trails would require editing `draw`.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "prop-types"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 362,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "starfield",
+  "retro",
+  "hyperspace",
+  "parallax",
+  "mouse-tracking",
+  "device-orientation",
+  "animation"
+ ],
+ "similar_components": [
+  "designali-in/space-background",
+  "designali-in/warp"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

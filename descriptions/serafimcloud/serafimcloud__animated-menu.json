@@ -1,0 +1,83 @@
+{
+ "uid": "serafimcloud/components/serafimcloud/animated-menu",
+ "name": "animated-menu",
+ "slug": "animated-menu",
+ "author": "serafimcloud",
+ "source_path": "components/serafimcloud/serafimcloud__animated-menu.tsx",
+ "url": "https://21st.dev/@serafimcloud/components/animated-menu",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A 210px-wide vertical menu where each item is a button with a Rive state-machine icon, a label, a hotkey hint, and a shared Framer Motion highlight pill that slides between items on hover. The Rive icon plays its state machine when its item is hovered and resets when not. Background is dark (#2A2A27) with a subtle gradient overlay.",
+ "design_language": "Dark macOS-style app menu — bg-[#2A2A27] with rounded-lg, after-pseudo gradient overlay, 34px row height, text-[#DFDFDC] labels, text-[#5E5E55] hotkeys, focus-visible ring-[#7A8FF7], active bg-[#3D3D38]. The highlight pill is bg-[#353531] rounded-md and slides via top: hoveredIndex * 34.",
+ "aesthetic": "Dark app menu with Rive animated icons, premium, macOS-style.",
+ "components_breakdown": [
+  "AnimatedMenu — exported component accepting items [{riveIcon: {src, stateMachine}, label, hotkey, onClick}] and className",
+  "RiveIcon — internal component using @rive-app/react-canvas useRive to play/reset state machines on hover"
+ ],
+ "key_features": [
+  "Rive state-machine icons play on hover and reset on leave",
+  "Shared Framer Motion highlight pill slides between items (top: index * 34)",
+  "Each item has a hotkey hint (with sr-only 'Hotkey:' label)",
+  "Focus-visible ring (#7A8FF7) for keyboard navigation",
+  "active:bg-[#3D3D38] press feedback",
+  "After-pseudo gradient overlay (white/10 to transparent) for depth"
+ ],
+ "interactions": [
+  "Hover an item: highlight pill slides into place, Rive icon plays",
+  "Move away: Rive icon resets, pill slides to next hovered item or fades out",
+  "Focus an item via keyboard: focus-visible ring shows",
+  "Click an item: calls item.onClick"
+ ],
+ "when_to_use": [
+  "Desktop app-style menus needing animated icons (Rive)",
+  "Premium product UIs with state-machine icon interactions",
+  "Tool palettes, command menus, contextual menus with hotkey hints"
+ ],
+ "when_not_to_use": [
+  "Apps that don't want the @rive-app/react-canvas runtime",
+  "Mobile-first menus (210px fixed width, hover-driven)",
+  "Simple text-only menus where the Rive animation is overkill"
+ ],
+ "accessibility_notes": "Items are real <button> elements with focus-visible ring and sr-only 'Hotkey:' labels for the hotkey hints. The Rive icons are decorative — provide aria-labels on the buttons if the label text alone is insufficient. Hover-only play may exclude keyboard users from the icon animation.",
+ "customization_guide": "Pass items with riveIcon {src, stateMachine}, label, hotkey and onClick. The 210px width and 34px row height are hardcoded — adjust both the wrapper width and the top: hoveredIndex * 34 calculation together. Rive src URLs and state machine names come from your Rive project.",
+ "dependencies": {
+  "runtime": [
+   "@rive-app/react-canvas",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 111,
+ "tags": [
+  "menu",
+  "animated-menu",
+  "rive",
+  "state-machine",
+  "framer-motion",
+  "macos",
+  "dark",
+  "hotkeys",
+  "hover-animation",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

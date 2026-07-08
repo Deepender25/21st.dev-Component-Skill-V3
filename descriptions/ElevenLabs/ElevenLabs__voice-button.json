@@ -1,0 +1,89 @@
+{
+ "uid": "ElevenLabs/components/ElevenLabs/voice-button",
+ "name": "voice-button",
+ "slug": "voice-button",
+ "author": "ElevenLabs",
+ "source_path": "components/ElevenLabs/ElevenLabs__voice-button.tsx",
+ "url": "https://21st.dev/@ElevenLabs/components/voice-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "Renders a shadcn Button that hosts a LiveWaveform inside its body. It cycles through `idle`, `recording`, `processing`, `success`, and `error` states — showing a label and optional keyboard-shortcut trailing text when idle, a live microphone waveform when recording, a sine-wave processing animation when processing, and a Check / X icon overlay for success / error feedback that auto-dismisses after `feedbackDuration` ms.",
+ "design_language": "Restrained shadcn button aesthetic with an inset waveform pill on the right (or full-bleed for icon-size buttons). States are conveyed through background tint (primary/10 when recording), animated waveform, and Check / X icon overlays — all using theme tokens (muted, primary, destructive).",
+ "aesthetic": "ElevenLabs-style voice recording button with embedded live waveform and feedback states.",
+ "components_breakdown": [
+  "VoiceButton — forwardRef component with `state`, `label`, `trailing`, `icon`, `variant`, `size`, and `waveformClassName` props",
+  "Internal waveform container — inset rounded pill (or full-bleed for icon size) that mounts LiveWaveform",
+  "Feedback overlay — Check / X icon that fades in on success/error and auto-dismisses"
+ ],
+ "key_features": [
+  "Five states: idle, recording, processing, success, error",
+  "Embedded LiveWaveform in static mode for live microphone visualization during recording",
+  "Auto-dismissing success / error feedback overlay (default 1500ms, configurable)",
+  "Supports full shadcn Button variants and sizes (default, sm, lg, icon)",
+  "Accepts custom `label` (ReactNode) and `trailing` (keyboard shortcut like ⌘K)",
+  "Icon-size variant fills the entire button with the waveform / icon",
+  "Processing state shows sine-wave thinking animation via LiveWaveform's processing prop",
+  "Disabled while processing"
+ ],
+ "interactions": [
+  "Click to fire `onPress` callback (and native onClick)",
+  "Recording state shows live microphone waveform inside the button",
+  "Processing state shows the sine-wave thinking animation and disables the button",
+  "Success / error states briefly overlay a Check / X icon before returning to idle"
+ ],
+ "when_to_use": [
+  "Voice chat / voice message UIs needing a single-tap record button",
+  "Conversational AI interfaces (e.g. ElevenLabs agents) where the button doubles as a status indicator",
+  "Forms with voice input (dictation) where you want inline success/error feedback",
+  "Anywhere a button can host a live waveform visualization"
+ ],
+ "when_not_to_use": [
+  "Apps without the shadcn Button and LiveWaveform components available",
+  "Use cases needing always-on waveform visualization beyond the button (use LiveWaveform directly)",
+  "Pages served over HTTP (recording state requires secure context for getUserMedia)"
+ ],
+ "accessibility_notes": "The button exposes `aria-label=\"Voice Button\"` but does not communicate state changes via aria-live or aria-pressed. Authors should pair it with a visually-hidden status region that announces recording / processing / success / error transitions for screen-reader users.",
+ "customization_guide": "Tune `variant`, `size`, `label`, `trailing`, `icon`, and `waveformClassName` props for layout and theming. The `feedbackDuration` controls how long success/error overlays stay visible. Waveform sensitivity, bar dimensions, and processing animation inherit from LiveWaveform's defaults — pass them through by editing the embedded LiveWaveform instance.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 239,
+ "tags": [
+  "voice-button",
+  "record-button",
+  "shadcn",
+  "waveform",
+  "voice-ui",
+  "elevenlabs",
+  "microphone",
+  "button",
+  "media",
+  "state-machine"
+ ],
+ "similar_components": [
+  "ElevenLabs/live-waveform",
+  "ElevenLabs/conversation-bar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

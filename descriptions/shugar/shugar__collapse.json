@@ -1,0 +1,92 @@
+{
+ "uid": "shugar/components/shugar/collapse",
+ "name": "CollapseGroup",
+ "slug": "collapse",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__collapse.tsx",
+ "url": "https://21st.dev/@shugar/components/collapse",
+ "preview_url": "https://cdn.21st.dev/shugar/collapse/default/preview.1752154497273.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 24,
+ "likes": 0,
+ "bookmarks": 31,
+ "created_at": "2025-07-10T13:35:00.368745",
+ "original_prompt": "Display collapsible sections with expand/collapse.",
+ "what_it_does": "Exports Collapse and CollapseGroup components for accordion-style expand/collapse UI. Collapse renders a titled section with a chevron-down icon that rotates 180° when open and a content panel that animates its maxHeight between 0 and the panel's scrollHeight. CollapseGroup wraps multiple Collapses and manages open state — by default only one section open at a time (accordion mode), or set multiple=true to allow several open at once.",
+ "design_language": "Geist/Vercel-style accordion — hairline border-t/border-y separators, large variant uses text-2xl font-semibold titles with py-6 padding; small variant uses text-base font-medium with py-3. Chevron icon is 16px gray-1000 fill, rotates 180° on open with 200ms duration. Content uses transition-all ease-in-out 200ms with maxHeight-driven animation.",
+ "aesthetic": "FAQ accordion, settings sections, SaaS docs",
+ "components_breakdown": [
+  "Collapse — single expandable section taking size/title/children/defaultExpanded/isOpen/onToggle/className",
+  "CollapseGroup — wrapper that manages multiple Collapses with multiple (accordion vs multi-open) mode",
+  "ArrowIcon — inline 16×16 SVG chevron-down that rotates when open"
+ ],
+ "key_features": [
+  "Single Collapse with controlled (isOpen) or uncontrolled (defaultExpanded) mode",
+  "Two size presets: small (compact) and large (spacious)",
+  "CollapseGroup with accordion (default) or multiple=true mode",
+  "Smooth maxHeight-based content animation (200ms ease-in-out)",
+  "Chevron icon rotates 180° on open",
+  "Hairline border separators between sections",
+  "Controlled onToggle callback in group mode"
+ ],
+ "interactions": [
+  "Click title → toggles open state",
+  "Open → content expands (maxHeight set to scrollHeight) and chevron rotates 180°",
+  "Close → content collapses (maxHeight → 0) and chevron rotates back",
+  "In CollapseGroup accordion mode → opening one closes others"
+ ],
+ "when_to_use": [
+  "FAQ sections",
+  "Settings panels with grouped options",
+  "Documentation pages with collapsible sections",
+  "Sidebar navigation with grouped items"
+ ],
+ "when_not_to_use": [
+  "Long content where users need to scan all at once (use plain sections)",
+  "Modals/dialogs (use a Modal component)",
+  "Where animation is distracting (set transition to none)",
+  "Tabs (use Tabs instead)"
+ ],
+ "accessibility_notes": "Uses <button> for the title and <h3> for semantic heading structure. The expand/collapse state isn't communicated via aria-expanded — adding aria-expanded to the button would improve screen-reader experience. The content panel isn't aria-hidden when collapsed, so screen readers can still access it.",
+ "customization_guide": "Pass size='small' or 'large' for spacing presets. Use defaultExpanded for uncontrolled initial state, or isOpen+onToggle for fully controlled. Wrap multiple Collapses in CollapseGroup; pass multiple=true to allow several open at once. Pass className to override border styling per Collapse.",
+ "dependencies": {
+  "runtime": [
+   "clsx"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 102,
+ "tags": [
+  "collapse",
+  "accordion",
+  "expandable",
+  "faq",
+  "tailwind",
+  "vercel",
+  "design-system",
+  "ui",
+  "controlled",
+  "animation",
+  "settings",
+  "docs"
+ ],
+ "similar_components": [
+  "shugar/show-more",
+  "shugar/tabs-1",
+  "shugar/pagination"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

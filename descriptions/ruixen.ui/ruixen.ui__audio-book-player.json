@@ -1,0 +1,81 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/audio-book-player",
+ "name": "audio-book-player",
+ "slug": "audio-book-player",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__audio-book-player.tsx",
+ "url": "https://21st.dev/@ruixenui/components/audio-book-player",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/audio-book-player/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/audio-book-player/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 14,
+ "likes": 0,
+ "bookmarks": 73,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A floating audio book player widget at the bottom-center of the screen. Shows chapter title and author, a progress slider, a play/pause button, and a speed toggle button that cycles through 1x, 1.5x, and 2x playback speeds. Uses the HTML5 Audio API.",
+ "what_it_does": "A fixed bottom-center audio player widget backed by the HTML5 Audio API. It displays a chapter title and author, a shadcn Slider bound to playback progress (0–100%), a Play/Pause button, and a speed button that cycles 1× → 1.5× → 2× by setting audio.playbackRate. The audio element is created once via useState and cleaned up on unmount; progress is updated through the 'timeupdate' event.",
+ "design_language": "Compact floating panel with rounded-xl border and shadow-lg, fixed to bottom-center with translate-x. Dark mode uses gray-700 borders and gray-300 muted text. Minimal two-row layout: title+author with play button on top, slider in the middle, progress percent and speed button on the bottom.",
+ "aesthetic": "Floating mini audio player with playback speed toggle",
+ "components_breakdown": [
+  "AudioBookPlayer (default export): fixed bottom-center container with audio state",
+  "Header row: chapter title, author, Play/Pause Button",
+  "Progress Slider: shadcn Slider bound to progress percentage",
+  "Footer row: numeric progress % and speed cycle Button (1x/1.5x/2x)"
+ ],
+ "key_features": [
+  "HTML5 Audio with single instance created via useState",
+  "Progress updated via 'timeupdate' event listener",
+  "Seek by setting audio.currentTime from slider value",
+  "Playback speed cycles 1 → 1.5 → 2 → 1",
+  "Cleanup pauses audio and removes listener on unmount",
+  "Configurable audioSrc, chapterTitle, author and className"
+ ],
+ "interactions": [
+  "Click Play/Pause: toggles audio.play()/pause()",
+  "Drag Slider: seeks audio.currentTime",
+  "Click speed button: cycles to next playback rate",
+  "Time updates: progress percentage updates live"
+ ],
+ "when_to_use": [
+  "Audio book / podcast listening widgets",
+  "Floating mini players on content sites",
+  "Demo pages showcasing an audio sample"
+ ],
+ "when_not_to_use": [
+  "Apps needing playlist management or chapter navigation",
+  "Cases requiring waveform visualization or precise scrubbing",
+  "Layouts where a fixed bottom-center widget would overlap content"
+ ],
+ "accessibility_notes": "Uses shadcn Button and Slider which are keyboard accessible, but the speed button has no aria-label and shows only '1x'/'1.5x'/'2x'. There is no keyboard shortcut for play/pause beyond focusing the button.",
+ "customization_guide": "Pass audioSrc, chapterTitle and author props to customize content. The widget is fixed bottom-center via Tailwind classes — change `fixed bottom-4 left-1/2 -translate-x-1/2` to embed it inline. Speed cycle order and values are hardcoded in changeSpeed.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 81,
+ "tags": [
+  "audio-player",
+  "music-player",
+  "podcast",
+  "fixed-widget",
+  "shadcn",
+  "slider",
+  "playback-speed",
+  "html5-audio",
+  "floating-bar"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

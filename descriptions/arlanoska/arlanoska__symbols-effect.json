@@ -1,0 +1,125 @@
+{
+ "uid": "arlanoska/components/arlanoska/symbols-effect",
+ "name": "symbols-effect",
+ "slug": "symbols-effect",
+ "author": "arlanoska",
+ "source_path": "components/arlanoska/arlanoska__symbols-effect.tsx",
+ "url": "https://21st.dev/@arlanoska/components/symbols-effect",
+ "preview_url": "https://cdn.21st.dev/larsen66/symbols-effect/default/preview.1783012679824.png",
+ "video_url": "https://cdn.21st.dev/larsen66/symbols-effect/default/video.1783012679824.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-07-02T16:36:30.629588",
+ "original_prompt": "A GPU halftone that rebuilds a photo or video out of little marks. The frame is pixelated into cells; each cell's luminance is bucketed into one of four brightness bands; and that band's symbol glyph (tiled once per cell) is stamped, tinted with the band's colour over a white ground.",
+ "what_it_does": "Renders SymbolsEffect — a GPU halftone that rebuilds a photo or video out of small symbol glyphs. The frame is pixelated into cells; each cell's luminance is bucketed into one of four brightness bands; and that band's symbol glyph (from a set of 25 canvas-drawn shapes: dot, ring, square, frame, diagonal, cross, plus, chevron, triangle, diamond, bars, hexagon, star, heart, drop, flower, asterisk, spark, pentagon, donut, halfmoon, arrow, wave) is stamped, tinted with the band's colour over a background. A morph crossfade swaps colours/glyphs/zoom smoothly, and the current 'look' travels with image/video swaps so the new picture appears exactly with its new look.",
+ "design_language": "GPU halftone — pure WebGL via three.js, with a custom GLSL fragment shader doing cover-crop, zoom, per-band bucketing, glyph sampling, and a morph crossfade. Glyphs are 2D-canvas paths rasterised into textures; the renderer pools video elements so switching sources is instant. ResizeObserver keeps the canvas fitted.",
+ "aesthetic": "halftone-as-glyphs, generative art poster, photo-to-symbols renderer",
+ "components_breakdown": [
+  "SymbolsEffect — forwardRef React wrapper binding props to the renderer",
+  "SymbolsRenderer — internal class managing the three.js scene, shaders, textures, and the video pool",
+  "GLYPHS — exported array of 25 named canvas-draw glyph definitions",
+  "glyphCanvas — exported helper rendering a glyph to an offscreen canvas",
+  "VERT / FRAG — GLSL shaders for the cover-crop, band bucketing, and morph"
+ ],
+ "key_features": [
+  "Accepts image or video URLs (.mp4/.webm/.mov auto-detected as video)",
+  "Four brightness bands, each with its own colour and glyph",
+  "Live controls for cell size, zoom, background, band colours, band stops, glyphs",
+  "Morph crossfade when colours/glyphs/zoom change",
+  "Video pool with requestVideoFrameCallback for instant source swaps",
+  "Cover-crop with user zoom; background fills around shrunk sources",
+  "ResizeObserver auto-fits the canvas"
+ ],
+ "interactions": [
+  "Change props (cell, zoom, bg, bandColors, bandStops, bandGlyphs) to update the live render",
+  "Swap src to load a new image or video (look travels with the swap)",
+  "Set paused to freeze the live video on its current frame",
+  "Preload extra video URLs via preloadSrcs for instant switching"
+ ],
+ "when_to_use": [
+  "Generative-art hero sections that rebuild a portrait or product shot out of glyphs",
+  "Brand moments where a halftone-style photo treatment reinforces identity",
+  "Creative agency portfolios showcasing custom WebGL shaders"
+ ],
+ "when_not_to_use": [
+  "Mobile-first pages where WebGL cost is prohibitive",
+  "Apps needing precise photo reproduction (the effect is intentionally abstract)"
+ ],
+ "accessibility_notes": "The canvas has no semantic role or text alternative. The effect is purely decorative; provide an off-screen description of the underlying image for screen readers if it conveys content.",
+ "customization_guide": "Pass `src` (image or video URL), `bandColors` (4 hex colours dark→light), `bandStops` (5 luminance thresholds), and `bandGlyphs` (4 indices into GLYPHS). Tune `cell` for halftone density, `zoom` for source magnification, and `bg` for the surrounding background. Use `preloadSrcs` to warm up extra videos.",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 617,
+ "tags": [
+  "halftone",
+  "webgl",
+  "three-js",
+  "glsl",
+  "shader",
+  "glyphs",
+  "video",
+  "image",
+  "generative-art",
+  "background-effect",
+  "poster"
+ ],
+ "similar_components": [
+  "arlanoska/midjourney-ascii",
+  "arlanoska/vector-editor"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#241452",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#6d3bf5",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#9a9a9a",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#a9c2ff",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(0.2126,0.7152,0.0722)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#241452, #6d3bf5, #9a9a9a, #a9c2ff). Find/replace in source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 5
+ }
+}

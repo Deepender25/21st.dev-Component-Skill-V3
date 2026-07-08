@@ -1,0 +1,87 @@
+{
+ "uid": "Shatlyk1011/components/Shatlyk1011/interactive-hover-button",
+ "name": "Interactive Hover Button",
+ "slug": "interactive-hover-button",
+ "author": "Shatlyk1011",
+ "source_path": "components/Shatlyk1011/Shatlyk1011__interactive-hover-button.tsx",
+ "url": "https://21st.dev/@Shatlyk1011/components/interactive-hover-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a pill button that on hover grows a small accent dot into a full-circle fill, slides the original label off-screen, and reveals the label again with an arrow icon. On click the button cycles through `idle` → `loading` (with spinner, button shrinks to a circle) → `success` (with checkmark) → back to `idle` after three seconds, all animated with Framer Motion layout transitions.",
+ "design_language": "Modern flat pill button driven by an internal state machine; uses spring layout transitions and AnimatePresence to swap between idle/loading/success content. Theme colors via Tailwind tokens (`bg-background`, `bg-primary`, `text-primary-foreground`).",
+ "aesthetic": "Sleek SaaS button with a satisfying stateful click-through.",
+ "components_breakdown": [
+  "InteractiveHoverButton: pill button with hover-reveal arrow and an idle→loading→success state machine triggered on click"
+ ],
+ "key_features": [
+  "Three-state machine: idle, loading (spinner + shrunk circle), success (checkmark)",
+  "Spring layout transitions with Framer Motion",
+  "Hover reveals a full-circle accent fill with arrow",
+  "Configurable `text`, `loadingText`, and `successText` labels",
+  "Auto-resets to idle 3s after success"
+ ],
+ "interactions": [
+  "Hover: dot expands to fill pill, label slides off and re-enters with arrow",
+  "Click: triggers loading → success → idle cycle",
+  "Repeated clicks while non-idle are ignored"
+ ],
+ "when_to_use": [
+  "Form submit buttons that need a visible loading → success transition",
+  "Newsletter signups and account creation flows",
+  "Anywhere a fake async demo of an async action is wanted",
+  "CTAs where hover affordance matters as much as click feedback"
+ ],
+ "when_not_to_use": [
+  "Real async work — the loading time is hardcoded at 2s, you must wire `handleClick` to your own promise",
+  "Buttons that need to stay disabled after success",
+  "Long-form content where the morphing width could cause layout shift"
+ ],
+ "accessibility_notes": "Uses a native `<motion.button>` so it is keyboard-focusable and clickable, but does not set `aria-busy`/`aria-live` to announce loading/success states to screen readers.",
+ "customization_guide": "Replace the hardcoded `setTimeout` in `handleClick` with a real async call and call `setStatus('success')` on resolve. Text is configurable via props; colors come from CSS variables. Changing the loading duration or post-success reset requires editing the timers.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "framer-motion",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 112,
+ "tags": [
+  "button",
+  "hover-animation",
+  "state-machine",
+  "framer-motion",
+  "loading",
+  "success-state",
+  "cta",
+  "marketing",
+  "ui",
+  "interactive",
+  "pill"
+ ],
+ "similar_components": [
+  "Shatlyk1011/motion-button",
+  "Shatlyk1011/hover-border-gradient"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

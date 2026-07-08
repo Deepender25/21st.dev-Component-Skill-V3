@@ -1,0 +1,82 @@
+{
+ "uid": "designali-in/components/designali-in/animated-tiles",
+ "name": "animated-tiles",
+ "slug": "animated-tiles",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__animated-tiles.tsx",
+ "url": "https://21st.dev/@aliimam/components/animated-tiles",
+ "preview_url": "https://cdn.21st.dev/designali-in/animated-tiles/default/preview.1760716852835.png",
+ "video_url": "https://cdn.21st.dev/designali-in/animated-tiles/default/video.1760716852835.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 49,
+ "likes": 0,
+ "bookmarks": 143,
+ "created_at": "2025-10-17T16:00:58.17727",
+ "original_prompt": "Animated Tiles with image prop",
+ "what_it_does": "Slices a source image into a rows×cols grid of tiles and animates each tile's opacity in a randomized triangle-wave pulse, with per-tile min/max opacities taken from a hardcoded 12×8 'spotlight' matrix that fades toward the edges. The result is a shimmering, breathing image mosaic where the center tiles pulse brightly and the edges stay dark, all rendered by imperatively building DOM tiles in a useEffect and driving them with per-tile requestAnimationFrame loops.",
+ "design_language": "Generative image-mosaic effect — a single photo broken into a grid, where each tile is a window into the same image at different background-position offsets. The opacity matrix creates a soft radial spotlight, lending an organic, breathing quality to an otherwise static photo.",
+ "aesthetic": "Animated image-tile mosaic with a pulsing radial spotlight.",
+ "components_breakdown": [
+  "AnimatedTiles: exported component with rows, cols, tileSize, imageUrl, backgroundColor props",
+  "maxOpacities: 12×8 hardcoded matrix mapping each tile to a max opacity (0 at corners, 1 at center)",
+  "useEffect: imperatively creates tile divs with backgroundImage/Position/Size, then per-tile requestAnimationFrame loop animating opacity in a triangle wave",
+  "Container/tilesRef: flex-centered outer container and inner grid sized to cols×rows×tileSize"
+ ],
+ "key_features": [
+  "Configurable rows, cols, tileSize, imageUrl, backgroundColor",
+  "Per-tile randomized duration (0.75-1s) and start time offset",
+  "Triangle-wave opacity envelope between min and max opacity",
+  "Hardcoded 12×8 spotlight matrix fades edges to zero",
+  "Cleans up all animation frames on unmount or prop change"
+ ],
+ "interactions": [
+  "No direct user interaction — ambient pulsing"
+ ],
+ "when_to_use": [
+  "Hero background where a photo should shimmer rather than sit static",
+  "Creative portfolio or music-release teasers",
+  "Loading or splash screens using a branded image"
+ ],
+ "when_not_to_use": [
+  "Performance-tight pages — many simultaneous rAF loops (one per tile)",
+  "Accessibility-sensitive contexts without reduced-motion guard",
+  "When you need the image fully legible (the pulsing obscures detail)"
+ ],
+ "accessibility_notes": "Purely decorative; tiles are divs without role/aria-hidden. No prefers-reduced-motion guard. Wrap with aria-hidden when used as a background.",
+ "customization_guide": "Pass your own `imageUrl`, and adjust `rows`, `cols`, `tileSize` for different grid resolutions. The 12×8 maxOpacities matrix is hardcoded — edit it to change the spotlight shape (or generate it programmatically from a radial function).",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 122,
+ "tags": [
+  "background-effect",
+  "image",
+  "tiles",
+  "mosaic",
+  "animation",
+  "spotlight",
+  "ambient",
+  "client-only",
+  "grid"
+ ],
+ "similar_components": [
+  "designali-in/interactive-grid",
+  "designali-in/grid-pattern"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

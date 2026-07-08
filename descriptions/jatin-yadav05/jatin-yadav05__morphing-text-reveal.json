@@ -1,0 +1,88 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/morphing-text-reveal",
+ "name": "morphing-text-reveal",
+ "slug": "morphing-text-reveal",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__morphing-text-reveal.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/morphing-text-reveal",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Cycles through an array of strings every 3 seconds, morphing from the current text to the next character-by-character (left to right) with random glitch characters appearing on the not-yet-replaced portion 30% of the time. A blinking primary-colored cursor sits at the end. On hover, a glitch-effect class is briefly applied.",
+ "design_language": "Terminal/cyberpunk text morph with monospace tabular-nums typography, letter-spacing 0.05em, per-character morph-char class with 35ms staggered animationDelay, and a pulsing primary cursor. The glitch effect relies on external CSS (.glitch-effect, .morph-char classes).",
+ "aesthetic": "Cyberpunk terminal text morph with glitch and cursor.",
+ "components_breakdown": [
+  "MorphingTextReveal (named export): main component accepting texts, interval, glitchOnHover, className props",
+  "morphToNext callback: setTimeout-driven (80ms) character-by-character morph with random glitch chars",
+  "getRandomChar: returns random char from A-Z a-z 0-9 symbols pool",
+  "Per-character span: inline-block with morph-char class and staggered animationDelay (35ms * index)",
+  "Cursor indicator: 0.5px-wide primary bar that pulses (2s ease-in-out infinite)",
+  "Auto-advance timer: setInterval every 3 seconds"
+ ],
+ "key_features": [
+  "Character-by-character morph from current to next text",
+  "30% random glitch char chance on not-yet-replaced positions",
+  "80ms per-step morph speed",
+  "Per-character 35ms staggered animationDelay",
+  "Pulsing primary cursor at end (2s pulse)",
+  "Auto-advance every 3 seconds (configurable)",
+  "Hover triggers glitch-effect class for 300ms",
+  "isAnimating guard prevents double-trigger"
+ ],
+ "interactions": [
+  "Auto-advances through texts every 3s",
+  "Hover: briefly applies glitch-effect class"
+ ],
+ "when_to_use": [
+  "Hero sections cycling through value propositions",
+  "Terminal or cyberpunk-themed UIs",
+  "Marketing taglines that morph between phrases"
+ ],
+ "when_not_to_use": [
+  "Apps without the matching .glitch-effect and .morph-char CSS classes",
+  "Accessibility-critical text (glitch chars are confusing for SR users)",
+  "Apps where the cycling speed (3s) doesn't match content rhythm"
+ ],
+ "accessibility_notes": "During morph, the displayed text contains random glitch characters that may be confusing for screen reader users. The final text is correct, but mid-morph state is gibberish. Consider aria-live='off' during animation or providing a visually-hidden static text alternative.",
+ "customization_guide": "Pass texts[], interval (default 3000ms), glitchOnHover, className via props. The morph speed (80ms/step) and stagger (35ms) are inline — tune for faster/slower morphing. The glitch char pool is in getRandomChar. The .glitch-effect and .morph-char CSS classes must be defined externally.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 130,
+ "tags": [
+  "text-effect",
+  "morph",
+  "glitch",
+  "cyberpunk",
+  "terminal",
+  "mono",
+  "animation",
+  "cycle",
+  "interactive",
+  "hero"
+ ],
+ "similar_components": [
+  "jatin-yadav05/text-scramble",
+  "jatin-yadav05/vapour-text-effect",
+  "jatin-yadav05/reveal-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

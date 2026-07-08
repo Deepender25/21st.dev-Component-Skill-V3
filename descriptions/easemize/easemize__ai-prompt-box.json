@@ -1,0 +1,95 @@
+{
+ "uid": "easemize/components/easemize/ai-prompt-box",
+ "name": "ai-prompt-box",
+ "slug": "ai-prompt-box",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__ai-prompt-box.tsx",
+ "url": "https://21st.dev/@easemize/components/ai-prompt-box",
+ "preview_url": "https://cdn.21st.dev/easemize/ai-prompt-box/default/preview.1747972675277.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 1862,
+ "likes": 0,
+ "bookmarks": 2213,
+ "created_at": "2025-05-22T07:24:50.760035",
+ "original_prompt": "AI prompt Box, AI chat Input, AI chat box, with search, with think, with thinking, with canvas, with audio recording",
+ "what_it_does": "A self-contained AI chat input replicating a ChatGPT-style prompt box with image attachment preview, tool selection popover, voice record button, and a send button that activates when there is content. It uses Radix tooltip, popover, and dialog primitives for accessibility, framer-motion for transitions, and auto-resizes its textarea based on input length. Image previews open in a full-size dialog.",
+ "design_language": "Compact dark/light adaptive card with soft 28px radius, hairline border, and ghosted icon buttons arranged in a single bottom row. Tool pills use a sky-blue accent reminiscent of ChatGPT's selection chips. Custom CSS injects scrollbar styling and removes focus ring offsets.",
+ "aesthetic": "Modern AI assistant composer — quiet, dense, and tool-aware.",
+ "components_breakdown": [
+  "PromptBox — forwardRef textarea wrapper that owns value/image/tool state",
+  "Textarea — minimal styled textarea primitive",
+  "Tooltip/Popover/Dialog wrappers — Radix-based primitives with shadcn-style classnames",
+  "toolsList — config array of {id, name, icon} for image/search/code/research/think tools",
+  "Inline SVG icons — Plus, Settings, Send, Globe, Pencil, PaintBrush, Telescope, Lightbulb, Mic, X"
+ ],
+ "key_features": [
+  "Auto-resizing textarea capped at 200px height via useLayoutEffect",
+  "Image attachment via hidden file input with FileReader base64 preview",
+  "Five selectable tools rendered in a Radix popover with tooltips",
+  "Send button disabled until there is text or an image",
+  "Full-size image preview dialog and inline removable preview chip"
+ ],
+ "interactions": [
+  "Type to auto-grow the textarea and enable the send button",
+  "Click + to open file picker for images, then remove via X chip",
+  "Click Tools to open popover and select a tool pill",
+  "Click the active tool pill to deselect it",
+  "Click image preview to open full-size dialog",
+  "Submit on send click (no form wrapper)"
+ ],
+ "when_to_use": [
+  "AI chat interfaces that need attachments and tool selection",
+  "Productivity assistants requiring inline tool routing",
+  "Cloning the ChatGPT composer UX"
+ ],
+ "when_not_to_use": [
+  "Simple contact forms without rich attachments",
+  "Lightweight apps that can't ship framer-motion + Radix bundle",
+  "Flows where voice input needs real Web Speech integration (icon only here)"
+ ],
+ "accessibility_notes": "Icon buttons include sr-only labels and Radix tooltips expose accessible names. The file input is hidden but functional; ensure the textarea has an associated label via props when used in a form.",
+ "customization_guide": "Extend toolsList to add or rename tools, swap inline SVGs for lucide-react icons easily. Color theming rides on Tailwind tokens (popover, accent, foreground) so a shadcn theme override will restyle it. Removing image preview state would require pruning the Dialog block.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-tooltip",
+   "@radix-ui/react-popover",
+   "@radix-ui/react-dialog",
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 136,
+ "tags": [
+  "ai",
+  "prompt-box",
+  "chat-input",
+  "textarea",
+  "radix-ui",
+  "framer-motion",
+  "shadcn",
+  "popover",
+  "tooltip",
+  "dialog",
+  "image-attachment",
+  "dark-mode",
+  "tailwind"
+ ],
+ "similar_components": [
+  "easemize/chatgpt-prompt-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

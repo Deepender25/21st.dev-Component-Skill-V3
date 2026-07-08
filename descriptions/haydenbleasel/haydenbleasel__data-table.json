@@ -1,0 +1,89 @@
+{
+ "uid": "haydenbleasel/components/haydenbleasel/data-table",
+ "name": "useTable",
+ "slug": "useTable",
+ "author": "haydenbleasel",
+ "source_path": "components/haydenbleasel/haydenbleasel__data-table.tsx",
+ "url": "https://21st.dev/@haydenbleasel/components/useTable",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A composable data table built on @tanstack/react-table and shadcn Table. A TableProvider wires up react-table with sorting state held in a Zustand store (useTable hook), and TableContext exposes data/columns/table to render-prop-based subcomponents (TableHeader, TableHeaderGroup, TableHead, TableBody, TableRow, TableCell). TableColumnHeader adds a dropdown menu for ascending/descending sort with arrow indicators.",
+ "design_language": "Shadcn admin data table — shadcn Table primitives, ghost buttons with chevron icons for sortable headers, data-state=selected on selected rows, and a 'No results.' centered empty state.",
+ "aesthetic": "SaaS admin data table",
+ "components_breakdown": [
+  "useTable: Zustand store (with devtools middleware) holding sorting state",
+  "TableProvider: Wraps useReactTable with sorting, provides TableContext, renders shadcn Table",
+  "TableHeader / TableHeaderGroup / TableHead: Render-prop components for header groups and headers",
+  "TableColumnHeader: Sortable header with dropdown menu (Asc/Desc) and arrow icons",
+  "TableBody / TableRow / TableCell: Render-prop components for rows and cells",
+  "TableContext: React context exposing data/columns/table"
+ ],
+ "key_features": [
+  "Built on @tanstack/react-table with getCoreRowModel and getSortedRowModel",
+  "Sorting state lifted to a Zustand store (useTable) for cross-component access",
+  "Render-prop API for header groups, headers, rows, and cells (flexRender under the hood)",
+  "Sortable column header with shadcn DropdownMenu (Asc/Desc) and arrow icons",
+  "data-state=selected on rows when selected",
+  "Empty state ('No results.') with colSpan = column count",
+  "Generic TableProvider<TData, TValue> for type-safe columns"
+ ],
+ "interactions": [
+  "Click column header dropdown opens Asc/Desc menu",
+  "Click Asc/Desc toggles sorting state via Zustand",
+  "Sorted column header shows ArrowUp/ArrowDown icon",
+  "Unsorted columns show ChevronsUpDownIcon"
+ ],
+ "when_to_use": [
+  "Admin dashboards needing sortable, composable tables",
+  "Apps already on @tanstack/react-table + shadcn",
+  "Anywhere sorting state should be globally accessible (via the Zustand store)"
+ ],
+ "when_not_to_use": [
+  "Apps without @tanstack/react-table or zustand",
+  "Simple static tables — the render-prop API adds overhead",
+  "Apps needing pagination/filtering built-in (this only handles sorting)"
+ ],
+ "accessibility_notes": "Built on shadcn Table (semantic <table> elements) so screen reader support is good. Sortable header uses shadcn DropdownMenu with keyboard navigation. data-state=selected is set on selected rows but consumers must manage selection state. No aria-sort on headers.",
+ "customization_guide": "Wrap in <TableProvider columns={...} data={...}> and use the render-prop subcomponents inside. The Zustand useTable hook lets you read/write sorting state from anywhere. Add more sort options or filter UIs by extending TableColumnHeader. Pass className to any subcomponent for styling tweaks.",
+ "dependencies": {
+  "runtime": [
+   "@tanstack/react-table",
+   "zustand",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 245,
+ "tags": [
+  "data-table",
+  "table",
+  "tanstack",
+  "zustand",
+  "shadcn",
+  "sorting",
+  "admin",
+  "saas",
+  "compound-component",
+  "lucide"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

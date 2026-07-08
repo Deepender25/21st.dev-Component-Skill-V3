@@ -1,0 +1,110 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/cosmic-ocean-shader",
+ "name": "cosmic-ocean-shader",
+ "slug": "cosmic-ocean-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__cosmic-ocean-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/cosmic-ocean-shader",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/cosmic-ocean-shader/default/preview.1756397210419.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/cosmic-ocean-shader/default/video.1756397210419.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 43,
+ "created_at": "2025-08-28T16:06:50.419890",
+ "original_prompt": null,
+ "what_it_does": "A fixed full-viewport Three.js shader background that paints a cosmic ocean: self-advected fBm noise creates swirling cloud patterns, a sin-wave + smoothstep adds wave bands, and a 3-color mix (deep-violet → blue → light-cyan) produces an oceanic depth feel. A radial vignette darkens the edges. The container is fixed behind content at z-index -1.",
+ "design_language": "Cosmic-ocean aesthetic: deep-violet → blue → light-cyan color ramp on a self-advected fBm-noise field with sin-wave bands and a radial vignette. The look evokes an astronaut's view of a turbulent ocean planet.",
+ "aesthetic": "Cosmic / oceanic shader background.",
+ "components_breakdown": [
+  "CosmicOceanShader (default): fixed full-viewport div with aria-label='Cosmic Ocean animated background'",
+  "Inline GLSL vertex + fragment shaders: hash(), noise(), fbm() (6 octaves), self-advected pattern (fbm(p1 + fbm(p1))), sin-wave band overlay and 3-color mix ramp"
+ ],
+ "key_features": [
+  "Self-advected fBm noise for swirling cloud patterns",
+  "Sin-wave + smoothstep band overlay for wave structure",
+  "3-color mix ramp (deep-violet → blue → light-cyan)",
+  "Radial vignette (1.0 - length(uv) * 0.5) for depth",
+  "WebGL-support try/catch with inline error message fallback",
+  "Fixed-position background at z-index -1 with full cleanup"
+ ],
+ "interactions": [
+  "Ocean continuously animates; no direct user interaction",
+  "Window resize updates renderer size and iResolution"
+ ],
+ "when_to_use": [
+  "Cosmic / oceanic / space-themed product heroes",
+  "Background plate behind dark-themed landing pages",
+  "Loading / splash screens with a planetary vibe"
+ ],
+ "when_not_to_use": [
+  "Light-themed pages (background is dark)",
+  "Reading-focused pages where continuous motion distracts",
+  "Mobile contexts where 6-octave fBm per pixel is costly"
+ ],
+ "accessibility_notes": "Container has aria-label and a graceful error message when WebGL is unavailable. Continuous motion is not reduced-motion aware at the integration layer.",
+ "customization_guide": "Recolor the ocean by editing color1/color2/color3 vec3 stops in the fragment shader. Adjust the self-advection strength (fbm(p1 + fbm(p1))) or sin-wave frequency (uv.y * 10.0) for different motion character. Tune the vignette (0.5) for stronger/weaker falloff.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 143,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "cosmic",
+  "ocean",
+  "noise",
+  "generative-art",
+  "dark-mode",
+  "marketing",
+  "animated"
+ ],
+ "similar_components": [
+  "dhileepkumargm/shader-animation",
+  "dhileepkumargm/molten-core-shader",
+  "dhileepkumargm/celestial-sphere-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.05,0.0,0.15)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.1,0.3,0.8)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.5,0.8,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 3
+ }
+}

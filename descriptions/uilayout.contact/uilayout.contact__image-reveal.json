@@ -1,0 +1,88 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/image-reveal",
+ "name": "image-reveal",
+ "slug": "image-reveal",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__image-reveal.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/image-reveal",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A list of four image-linked items where hovering each row (on desktop) reveals a 300×400px preview image that follows the cursor with a 0.2 lerp ease and fades+scales in. The active row uses mix-blend-difference to invert against the preview, with a MoveUpRight icon button and a bottom underline that grows across the row. On mobile, each row shows its image inline instead.",
+ "design_language": "Editorial index/links list with cursor-following preview. The hovered row inverts via mix-blend-difference against the floating preview image, the icon button inverts too, and a thin underline grows from left to right. Three theme variants (default gray, blue, green) and three size variants (default/compact/expanded).",
+ "aesthetic": "editorial cursor-follow image preview list",
+ "components_breakdown": [
+  "Component (default, forwarded ref): owns active image, cursor position, opacity and scale state; renders the row list, the floating preview image and an asChild clone mode",
+  "useMediaQuery (inlined): matches (min-width: 768px) to switch between desktop cursor-follow and mobile inline image",
+  "images: inline array of 4 Unsplash image items with id, src and alt"
+ ],
+ "key_features": [
+  "Cursor-following 300×400px preview image with 0.2 lerp easing",
+  "Active row inverts via mix-blend-difference against the preview",
+  "MoveUpRight icon button inverts with the row",
+  "Bottom underline grows from w-0 to w-full on the active row",
+  "Three theme variants (default, blue-theme, green-theme) and three size variants",
+  "asChild mode clones className and props onto a child element",
+  "Mobile fallback shows inline image per row instead of cursor preview"
+ ],
+ "interactions": [
+  "Hover a row (desktop) to fade+scale in the cursor-following preview",
+  "Move the mouse to lerp the preview position",
+  "Leave the section to fade+scale-out and clear the active image",
+  "Hover a row to invert it via mix-blend-difference and grow its underline"
+ ],
+ "when_to_use": [
+  "Editorial index page (projects, articles, case studies) wanting cursor-follow previews",
+  "Portfolio list where each row reveals an image as you hover",
+  "Marketing pages that want a tactile, magazine-style links list"
+ ],
+ "when_not_to_use": [
+  "Mobile-first pages where the cursor-follow preview never appears",
+  "Accessibility-critical contexts — keyboard users can't trigger the preview",
+  "Performance-sensitive pages — the rAF mousemove loop is always running"
+ ],
+ "accessibility_notes": "The rows are <div>s with cursor-pointer but no role='link' or keyboard handler, so keyboard users can't trigger the preview. The preview image is decorative but has alt text. There is no reduced-motion fallback for the lerp or fade animations. The component does not respect prefers-reduced-motion.",
+ "customization_guide": "Edit the `images` array to change the linked items (id, src, alt). Switch theme via the `variant` prop ('default' | 'blue-theme' | 'green-theme') and density via `size` ('default' | 'compact' | 'expanded'). Use `asChild` to clone the styles onto your own child element. The preview size (300×400) and lerp ease (0.2) are hardcoded in the JSX.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 230,
+ "tags": [
+  "image",
+  "reveal",
+  "cursor-follow",
+  "editorial",
+  "mix-blend-difference",
+  "hover-animation",
+  "list",
+  "portfolio",
+  "marketing",
+  "lerp"
+ ],
+ "similar_components": [
+  "uilayout.contact/card-hover",
+  "uilayout.contact/hover-card",
+  "uilayout.contact/spotlight-cursor"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

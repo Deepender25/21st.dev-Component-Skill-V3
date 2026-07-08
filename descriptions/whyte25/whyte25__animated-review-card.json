@@ -1,0 +1,121 @@
+{
+ "uid": "whyte25/components/whyte25/animated-review-card",
+ "name": "animated-review-card",
+ "slug": "animated-review-card",
+ "author": "whyte25",
+ "source_path": "components/whyte25/whyte25__animated-review-card.tsx",
+ "url": "https://21st.dev/@whyte25/components/animated-review-card",
+ "preview_url": "https://cdn.21st.dev/4b8e8d72-d4d2-446e-8a9c-1d48e6d3c3c4/default/preview/1736972387226.png",
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 245,
+ "likes": 12,
+ "bookmarks": 28,
+ "created_at": "2025-01-15T17:39:47.279127",
+ "original_prompt": "Animated review cards",
+ "what_it_does": "A stack of testimonial review cards that auto-rotate every 6 seconds (or on user interaction). Cards are stacked with progressive scale/translate offsets; the top card has a BorderBeam accent. Supports drag (vertical) or click interactions to advance cards. This is the base file at the whyte25 root — identical to the variants under animated-review-card/ subfolder (auto-rotation, click-iterations, review-cards-with-themes).",
+ "design_language": "CVA-driven theming — five theme presets (default, primary, elegant, vibrant, minimal) each defining card bg, text color, and star color variants. Cards are 300×300 (mobile) / 550×250 (desktop) with rounded-lg, absolute positioning, and index-based scale/y/x offsets. Top card gets a BorderBeam (size 250, 12s duration, 9s delay).",
+ "aesthetic": "stacked testimonial cards with auto-rotation, themeable",
+ "components_breakdown": [
+  "AnimatedReviewCards (named export) — main component managing review order and auto-rotation",
+  "cardVariants (cva) — theme × cursor variants driving card surface styling",
+  "nameVariants / textVariants / starColorVariants — per-theme color maps",
+  "Review (interface) — id, name, avatar, text, rating",
+  "Avatar + BorderBeam from shadcn/ui"
+ ],
+ "key_features": [
+  "Five theme presets with full color variants per element (card/name/text/stars)",
+  "Two interaction modes: 'drag' (vertical drag with constraints) or 'click'",
+  "Auto-rotate every 6s by default, paused during user interaction",
+  "BorderBeam animated border on top card (size 250, 12s)",
+  "Mobile-aware: disables horizontal offset on screens < 640px",
+  "Inline isMobile detection (no external hook dep)"
+ ],
+ "interactions": [
+  "Auto-rotate: top card moves to bottom every 6s",
+  "Drag (vertical): on drag end, card moves to bottom of stack",
+  "Click: card immediately moves to bottom",
+  "Stack reorders with scale/y/x/zIndex animation"
+ ],
+ "when_to_use": [
+  "Landing page testimonial sections needing motion",
+  "Anywhere you want stacked cards with auto-rotation",
+  "Themeable review display matching brand presets"
+ ],
+ "when_not_to_use": [
+  "Long lists of reviews — only top N visible",
+  "Where drag interactions conflict with page scroll"
+ ],
+ "accessibility_notes": "Cards have `title='Drag me'` or `'Click me'` tooltips but lack `role='listitem'`/aria-roledescription. Auto-rotation has no pause control. BorderBeam is decorative.",
+ "customization_guide": "Pass `reviews` array of `{id, name, avatar, text, rating}`. Choose `interactionType: 'drag' | 'click'`. Pick a `theme` preset or override via `classNames` prop (granular per element). Tweak `rotateInterval` (default 6000ms).",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "class-variance-authority"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 266,
+ "tags": [
+  "review-card",
+  "testimonials",
+  "auto-rotate",
+  "drag",
+  "themes",
+  "framer-motion",
+  "shadcn",
+  "cva",
+  "stack",
+  "border-beam"
+ ],
+ "similar_components": [
+  "waleedkibhen/profile-card",
+  "waleedkibhen/progressive-blur-card",
+  "whyte25/floating-elements"
+ ],
+ "variants": [
+  {
+   "uid": "whyte25/whyte25__animated-review-card__auto-rotation-review-card",
+   "author": "whyte25",
+   "name": "animated-review-card",
+   "slug": "animated-review-card",
+   "url": "https://21st.dev/@whyte25/components/animated-review-card/auto-rotation-review-card",
+   "downloads": 13,
+   "likes": 0,
+   "bookmarks": 5
+  },
+  {
+   "uid": "whyte25/whyte25__animated-review-card__click-iterations-review-card",
+   "author": "whyte25",
+   "name": "animated-review-card",
+   "slug": "animated-review-card",
+   "url": "https://21st.dev/@whyte25/components/animated-review-card/click-iterations-review-card",
+   "downloads": 13,
+   "likes": 0,
+   "bookmarks": 5
+  },
+  {
+   "uid": "whyte25/whyte25__animated-review-card__review-cards-with-themes",
+   "author": "whyte25",
+   "name": "animated-review-card",
+   "slug": "animated-review-card",
+   "url": "https://21st.dev/@whyte25/components/animated-review-card/review-cards-with-themes",
+   "downloads": 13,
+   "likes": 0,
+   "bookmarks": 2
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 4
+}

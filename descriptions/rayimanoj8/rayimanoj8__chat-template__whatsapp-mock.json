@@ -1,0 +1,101 @@
+{
+ "uid": "rayimanoj8/components/rayimanoj8/chat-template/whatsapp-mock",
+ "name": "Home",
+ "slug": "chat-template",
+ "author": "rayimanoj8",
+ "source_path": "components/rayimanoj8/rayimanoj8__chat-template__whatsapp-mock.tsx",
+ "url": "https://21st.dev/@rayimanoj8/components/chat-template/whatsapp-mock",
+ "preview_url": "https://cdn.21st.dev/user_2tGqCCR3512kD1my3QHlP4CK6Lk/chat-template/whatsapp-mock/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 127,
+ "likes": 0,
+ "bookmarks": 219,
+ "created_at": "2025-02-25T17:35:21.386898",
+ "original_prompt": "This component provides a complete chat interface with a sidebar for navigation, a contact list, and a chat window for messaging.",
+ "what_it_does": "Renders a full WhatsApp-desktop-style chat shell: a floating collapsible sidebar (Messages/Phone/Status) on the left, a resizable two-panel layout with a contact list (20 sample contacts, search input, new-chat/filter dropdowns) on the left and a chat window header with avatar plus an emoji/attachment/message-input footer on the right. Selecting a contact updates the chat header state. It uses shadcn sidebar primitives, resizable panels, scroll areas, avatars, cards and dropdown menus.",
+ "design_language": "Clean consumer-messaging flat UI heavily inspired by WhatsApp Web: thin borders, soft secondary hover states, rounded ghost icon buttons, and a neutral light palette. Sidebar uses the shadcn 'floating' variant; the main area is divided by a resizable handle. Spacing is tight and information-dense, matching a real desktop chat client.",
+ "aesthetic": "messaging-app replica, consumer desktop chat, WhatsApp Web clone",
+ "components_breakdown": [
+  "Home — top-level export composing sidebar + resizable chat layout",
+  "Sidebar (floating, icon-collapsible) — navigation rail with Messages/Phone/Status and a footer user dropdown",
+  "Chat list panel — header with new-chat and filter dropdowns, search input, scrollable contact list",
+  "Chat window panel — header with avatar/contact info plus video/phone/search actions, and a bottom input bar with emoji/attachment/send/mic",
+  "contactList — module-level array of 20 sample contacts driving state",
+  "menuItems — sidebar nav entries for Messages/Phone/Status"
+ ],
+ "key_features": [
+  "Floating collapsible shadcn sidebar with icon mode",
+  "Resizable two-panel layout via ResizablePanelGroup with min sizes",
+  "Scrollable contact list with selection state synced to the chat header",
+  "Multiple dropdown menus: new chat, filter chats (unread/favorites/groups/drafts), attachments",
+  "Search input with absolute-positioned icon overlay",
+  "Avatar with fallback initials throughout"
+ ],
+ "interactions": [
+  "Click contact → updates currentChat state and chat window header",
+  "Click sidebar menu toggle → collapses/expands sidebar to icon rail",
+  "Hover contact → secondary background highlight",
+  "Open dropdowns (new chat, filter, attachments, user menu) via ghost icon buttons",
+  "Drag resizable handle to resize chat list vs chat window",
+  "Type in search/message inputs"
+ ],
+ "when_to_use": [
+  "Building a WhatsApp-style or generic consumer chat client UI",
+  "Prototyping messaging dashboards with a contact list and conversation pane",
+  "Apps needing a resizable master-detail layout pattern",
+  "Showcasing shadcn sidebar + resizable panel composition"
+ ],
+ "when_not_to_use": [
+  "Production chat apps without wiring real messaging/sockets",
+  "Mobile-first designs (this is desktop-optimized)",
+  "Lightweight single-conversation embeds (overkill)"
+ ],
+ "accessibility_notes": "Uses semantic <button> and <a> elements and shadcn primitives with built-in ARIA from Radix dropdowns, but the contact list buttons lack aria-labels and the chat input has no associated label. Keyboard support comes largely from Radix; focus management is partial.",
+ "customization_guide": "Swap the contactList and menuItems arrays to plug in real data; restyle via Tailwind classes on each panel and the sidebar variant prop. To add message threads, you'd need to extend state and render a message list above the input bar (not included).",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "@/components/blocks/sidebar",
+   "@/components/ui/button",
+   "@/components/ui/input",
+   "@/components/ui/scroll-area",
+   "@/components/ui/avatar",
+   "@/components/ui/card",
+   "@/components/ui/resizable",
+   "@/components/ui/dropdown-menu"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 430,
+ "tags": [
+  "chat",
+  "sidebar",
+  "whatsapp",
+  "messaging",
+  "resizable",
+  "master-detail",
+  "contact-list",
+  "dropdown-menu",
+  "shadcn",
+  "dashboard",
+  "consumer-app"
+ ],
+ "similar_components": [
+  "rayimanoj8/whatsapp-sidebar",
+  "rayimanoj8/edit-profile"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

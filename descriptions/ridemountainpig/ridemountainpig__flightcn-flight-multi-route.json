@@ -1,0 +1,111 @@
+{
+ "uid": "ridemountainpig/components/ridemountainpig/flightcn-flight-multi-route",
+ "name": "FlightMultiRoute",
+ "slug": "FlightMultiRoute",
+ "author": "ridemountainpig",
+ "source_path": "components/ridemountainpig/ridemountainpig__flightcn-flight-routes.tsx",
+ "url": "https://21st.dev/@ridemountainpig/components/FlightMultiRoute",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A comprehensive flight-route map library that bundles FlightAirport, FlightRoute and FlightMultiRoute components into a single file. It uses MapLibre GL plus Turf.js great-circle for arc geometry, supports multi-stop routes, computes hover tooltips with route metadata, resolves antimeridian wrap-around, and provides airport-marker deduplication across multiple owners. The exported components cover airport maps, single routes, and multi-leg journeys.",
+ "design_language": "Cartographic flight-map aesthetic with great-circle arcs in light/dark theme colors, dashed patterns per route style, airplane icons and metadata-rich hover tooltips.",
+ "aesthetic": "Aviation multi-route map with great-circle arcs.",
+ "components_breakdown": [
+  "FlightAirport: airport-focused base map (markers, controls, popups, cluster layer).",
+  "generateArcGeometry / generateArcCoordinates / unwrapArcCoordinates: Turf-based great-circle arc generation.",
+  "resolveArcGeometryForProjection / getProjectionType: projection handling.",
+  "haversineDistance: distance helper.",
+  "resolveDashArray / buildRouteTooltipHTML / computeRouteHoverInfo: styling + hover info.",
+  "FlightRoute: single-route renderer.",
+  "FlightRoutes: multiple-route renderer.",
+  "FlightMultiRoute: multi-stop route renderer.",
+  "DefaultAirplaneIcon: SVG airplane icon.",
+  "interpolatePosition / normalizeLongitude: position/longitude helpers."
+ ],
+ "key_features": [
+  "Great-circle arc geometry via @turf/great-circle",
+  "Multi-route and multi-stop variants in one file",
+  "Antimeridian-aware coordinate unwrapping",
+  "Hover tooltips with computed route metadata",
+  "Theme-aware route colors",
+  "Custom dash patterns per route style",
+  "Airport-marker deduplication across owners",
+  "All airport/marker/control primitives included"
+ ],
+ "interactions": [
+  "Hover route: shows tooltip with route metadata",
+  "Drag/pan/zoom map (MapLibre defaults)",
+  "Click airport markers: opens popups",
+  "Click controls: zoom/locate/maximize/compass"
+ ],
+ "when_to_use": [
+  "Flight tracking with multi-leg journeys",
+  "Airline route network visualisations",
+  "Travel booking flows with multi-stop itineraries",
+  "Aviation analytics dashboards"
+ ],
+ "when_not_to_use": [
+  "Apps without MapLibre + Turf dependencies",
+  "Static map contexts",
+  "Bundle-size-sensitive pages"
+ ],
+ "accessibility_notes": "MapLibre canvas isn't keyboard-navigable by default. Hover tooltips and route metadata need ARIA live-region wiring for screen reader users. Control buttons need explicit aria-labels.",
+ "customization_guide": "Pass routes with from/to/stops as airport refs. Override FLIGHT_ROUTE_COLOR_LIGHT/DARK and resolveDashArray patterns. The tooltip HTML template is in buildRouteTooltipHTML.",
+ "dependencies": {
+  "runtime": [
+   "maplibre-gl",
+   "lucide-react",
+   "@turf/great-circle",
+   "@turf/bearing"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 4766,
+ "tags": [
+  "map",
+  "maplibre",
+  "flight-route",
+  "multi-route",
+  "great-circle",
+  "turf",
+  "aviation",
+  "interactive",
+  "geospatial",
+  "data-visualization"
+ ],
+ "similar_components": [
+  "ridemountainpig/flightcn-flight-route",
+  "ridemountainpig/flightcn-flight-routes",
+  "ridemountainpig/flightcn-flight-airport"
+ ],
+ "variants": [
+  {
+   "uid": "ridemountainpig/ridemountainpig__flightcn-flight-routes",
+   "author": "ridemountainpig",
+   "name": "FlightRoutes",
+   "slug": "flightcn-flight-routes",
+   "url": "https://21st.dev/@ridemountainpig/components/flightcn-flight-routes",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 10
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

@@ -1,0 +1,87 @@
+{
+ "uid": "ln-dev7/components/ln-dev7/dynamic-action",
+ "name": "dynamic-action",
+ "slug": "dynamic-action",
+ "author": "ln-dev7",
+ "source_path": "components/ln-dev7/ln-dev7__dynamic-action.tsx",
+ "url": "https://21st.dev/@ln-dev7/components/dynamic-action",
+ "preview_url": "https://cdn.21st.dev/ln-dev7/dynamic-action/default/preview.png",
+ "video_url": "",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 5,
+ "likes": 0,
+ "bookmarks": 98,
+ "created_at": "2025-06-08T22:57:07.677583",
+ "original_prompt": "Here is dynamic action bar component",
+ "what_it_does": "A dynamic action bar that starts as a horizontal row of action buttons (icon + label). Hovering a button expands the container to the action's custom width and height, revealing its content panel above the button row. Mouse leave collapses the bar back to its 410×56 default. Spring-based width/height animation.",
+ "design_language": "Glassmorphic dynamic action bar — bg-black/5 backdrop-blur-xl with rounded-2xl. The container's width and height spring to the active action's dimensions on hover. Action buttons invert colors on hover (bg-zinc-950 text-white). AnimatePresence fades the content panel in/out with a 0.1s delay.",
+ "aesthetic": "Glassmorphic dynamic action bar with hover-expanded content panels",
+ "components_breakdown": [
+  "DynamicActionBar: forwardRef default-exported component managing activeIndex state",
+  "ActionItem: exported TypeScript interface for action shape (id, label, icon, content, dimensions)",
+  "DynamicActionBarProps: exported props interface"
+ ],
+ "key_features": [
+  "Horizontal button row that expands on hover to reveal per-action content panels",
+  "Spring-based width/height animation (stiffness 400, damping 35)",
+  "Each action declares its own dimensions (width + height)",
+  "Default collapsed size: 410×56",
+  "Glassmorphic container (bg-black/5 backdrop-blur-xl)",
+  "Buttons invert colors on hover (bg-zinc-950 text-white)",
+  "AnimatePresence-driven content panel enter/exit with 0.1s delay",
+  "Mouse leave collapses back to default"
+ ],
+ "interactions": [
+  "Hover an action button: container springs to that action's dimensions, content panel fades in",
+  "Mouse leave: container springs back to 410×56, content panel fades out"
+ ],
+ "when_to_use": [
+  "Action bars with rich hover-revealed content (e.g., color pickers, filters, menus)",
+  "Tool palettes in editors or design tools",
+  "Anywhere a compact action row that expands on hover fits",
+  "Dashboard quick-action bars"
+ ],
+ "when_not_to_use": [
+  "Mobile layouts (hover doesn't translate)",
+  "Cases needing click-to-toggle (this is hover-only)",
+  "Apps avoiding Framer Motion"
+ ],
+ "accessibility_notes": "Action buttons are real buttons but content panels are revealed only on hover — keyboard users cannot access them. No aria-expanded on the buttons. No focus management for the expanded content. Significant a11y gaps.",
+ "customization_guide": "actions (ActionItem[] with id, label, icon: ElementType, content: ReactNode, dimensions{width,height}) and HTMLAttributes are props. The default collapsed size (410×56) and button-bar height (56) are fixed. Glassmorphic container bg is fixed at bg-black/5.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 97,
+ "tags": [
+  "action-bar",
+  "dynamic",
+  "hover-reveal",
+  "glassmorphism",
+  "framer-motion",
+  "tailwind",
+  "spring-animation",
+  "interactive",
+  "backdrop-blur"
+ ],
+ "similar_components": [
+  "ln-dev7/floating-button",
+  "ln-dev7/auto-layout-card",
+  "ln-dev7/help-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

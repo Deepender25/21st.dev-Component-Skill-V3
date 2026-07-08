@@ -1,0 +1,91 @@
+{
+ "uid": "makviesainte/components/makviesainte/progress-metric-card",
+ "name": "progress-metric-card",
+ "slug": "progress-metric-card",
+ "author": "makviesainte",
+ "source_path": "components/makviesainte/makviesainte__progress-metric-card.tsx",
+ "url": "https://21st.dev/@makviesainte/components/progress-metric-card",
+ "preview_url": "https://cdn.21st.dev/makviesainte/progress-metric-card/default/preview.1755259440000.png",
+ "video_url": "https://cdn.21st.dev/makviesainte/progress-metric-card/default/video.1755259440000.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 156,
+ "likes": 0,
+ "bookmarks": 278,
+ "created_at": "2025-08-15T11:03:00.000000",
+ "original_prompt": null,
+ "what_it_does": "Renders a dashboard metric card showing a headline value, percent change, a sparkline-style chart in the right region, period selector, view toggle, and footer with delta + peak/low/avg stats. All numbers derive from the input series and recompute when the period or view changes.",
+ "design_language": "Modern analytics dashboard card: rounded-[28px] border, soft shadow, large headline number, accent-tinted chart background, dot-grid pattern masked into the chart area. Trend colours auto-resolve to emerald (up), rose (down), or neutral (flat) within a 0.5% dead zone.",
+ "aesthetic": "polished analytics metric card with sparkline and accent theming",
+ "components_breakdown": [
+  "ProgressMetricCard (default export) — orchestrates title, headline, view toggle, period select, chart, and footer stats",
+  "MetricChart, ViewToggle, PeriodSelect, formatCompact, ACCENTS, SERIES_COLORS — imported helpers from sibling files metric-chart and metric-controls",
+  "Loading skeleton — pulse placeholders when loading=true",
+  "Empty state — 'No data yet' copy when series has fewer than 2 points"
+ ],
+ "key_features": [
+  "Supports single-series (data prop) or multi-series (series prop) input",
+  "Auto trend detection (up/down/flat) with neutral threshold",
+  "Three sizes (sm/md/lg) with tuned typography and padding",
+  "Period selector slices the series window",
+  "View toggle switches chart style (curve/bars/etc.)",
+  "Compact value formatting with custom formatters",
+  "Loading skeleton and empty state built in",
+  "Masked dot-grid background pattern"
+ ],
+ "interactions": [
+  "Click the period select to change the visible time window",
+  "Click the view toggle to switch chart style",
+  "Hover the chart for tooltip values (handled by MetricChart)",
+  "Footer stats recompute when the period changes"
+ ],
+ "when_to_use": [
+  "Analytics dashboards showing KPIs over time",
+  "Sales or revenue summary cards",
+  "Product metrics pages with multiple series",
+  "Admin panels needing period-scoped stats"
+ ],
+ "when_not_to_use": [
+  "Standalone projects without the sibling metric-chart and metric-controls files",
+  "Static reports where interactivity isn't needed",
+  "Tiny mobile widgets where the chart region crowds the number"
+ ],
+ "accessibility_notes": "The card has aria-hidden on the dot-grid pattern SVG. Loading state sets aria-busy='true' on the shell. Chart series have aria-hidden backgrounds but the chart itself relies on MetricChart's tooltip — verify that component exposes accessible summaries.",
+ "customization_guide": "Pass title, data (SeriesPoint[]) or series (MetricSeries[]), and optional total/delta/percent overrides. Tune size, accent, defaultView, periodOptions, formatters, and showStats. Theming is via the ACCENTS palette in metric-chart.ts — extend with new MetricAccent values if needed.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 321,
+ "tags": [
+  "metric-card",
+  "dashboard",
+  "analytics",
+  "chart",
+  "sparkline",
+  "tailwind",
+  "lucide-react",
+  "responsive",
+  "loading-state",
+  "empty-state",
+  "accent-theme"
+ ],
+ "similar_components": [
+  "maxim.bort.devel/info-card",
+  "maxim.bort.devel/fancy-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

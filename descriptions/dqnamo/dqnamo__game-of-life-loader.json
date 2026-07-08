@@ -1,0 +1,89 @@
+{
+ "uid": "dqnamo/components/dqnamo/game-of-life-loader",
+ "name": "game-of-life-loader",
+ "slug": "game-of-life-loader",
+ "author": "dqnamo",
+ "source_path": "components/dqnamo/dqnamo__game-of-life-loader.tsx",
+ "url": "https://21st.dev/@dqnamo/components/game-of-life-loader",
+ "preview_url": "https://cdn.21st.dev/larsen66/game-of-life-loader/default/preview.1783003848661.png",
+ "video_url": "https://cdn.21st.dev/larsen66/game-of-life-loader/default/video.1783003848661.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 6,
+ "likes": 0,
+ "bookmarks": 22,
+ "created_at": "2026-07-01T19:36:07.50194",
+ "original_prompt": "A tiny React canvas component for ambient loading states. Renders a softly fading Conway's Game of Life simulation behind your content — deterministic seeding, reduced-motion support, theme-aware color, and pause-when-hidden. Fully typed props for cell size, density, fade, and step interval.",
+ "what_it_does": "Renders a canvas that runs a fading Conway's Game of Life simulation as a loading texture. Live cells spawn with a configurable density, advance every stepInterval ms, and each cell smoothly fades between dead/alive states over fadeDuration. The canvas fills its parent, supports devicePixelRatio-aware crisp rendering, and pauses when the tab is hidden or the user prefers reduced motion.",
+ "design_language": "Minimal, generative-art loader with a uniform single cell color (resolved from cellColor prop, a --game-of-life-color CSS variable, computed color, or a fallback gray). Cells are subtle by default (maxOpacity 0.18), giving a quiet, breathing-grid texture rather than a stark pattern. Rounded cell corners and configurable gaps soften the otherwise techy cellular automaton look.",
+ "aesthetic": "generative-art loader, subtle background texture, ambient cellular animation",
+ "components_breakdown": [
+  "GameOfLifeLoader (named + default export): canvas component with full simulation lifecycle",
+  "createRandom: seeded PRNG (linear congruential) for deterministic patterns when seed is set",
+  "stepSimulation: standard Conway rules with toroidal wrap-around (edges connect)",
+  "updateOpacities: deltaTime-based fade lerp toward each cell's alive/dead target",
+  "draw: devicePixelRatio-aware render with optional roundRect cells",
+  "resizeGrid / resizeCanvas: responsive grid rebuild via ResizeObserver"
+ ],
+ "key_features": [
+  "Conway's Game of Life with toroidal (wrap-around) grid",
+  "Seeded deterministic randomness via LCG PRNG",
+  "Smooth per-cell opacity fade (independent from simulation step rate)",
+  "Configurable cell size, gap, radius, density, fade duration, step interval, max opacity",
+  "Respects prefers-reduced-motion and pauses when document is hidden",
+  "DevicePixelRatio-aware rendering capped at maxDevicePixelRatio",
+  "Auto-recomputation of fill color on theme/class changes via MutationObserver",
+  "Forwards all canvas attributes, defaults aria-hidden=true"
+ ],
+ "interactions": [
+  "Resize (parent or window): rebuilds grid to fit, preserving existing cells where possible",
+  "Visibility change: pauses simulation when tab hidden, resumes when visible",
+  "prefers-reduced-motion change: stops animation loop and renders a static frame",
+  "Theme/class change on document or canvas: re-resolves fill color and redraws"
+ ],
+ "when_to_use": [
+  "Subtle loading textures for AI/data-tool products",
+  "Background ambient animation for tech-leaning landing pages",
+  "Deterministic decorative patterns (use seed for reproducible layouts)",
+  "Anywhere a quiet, generative feel is preferable to a spinner"
+ ],
+ "when_not_to_use": [
+  "Critical loading indicators where progress must be communicated — this is purely decorative",
+  "Tiny surfaces: default cell size (16px) and density need real estate to look meaningful",
+  "Apps on very low-power devices if you push density/maxOpacity high"
+ ],
+ "accessibility_notes": "The canvas defaults to aria-hidden=true and exposes no status role, so it is treated as decorative by screen readers. Reduced-motion users get a static frame instead of an animation, which is good, but there is no fallback text indicating 'loading'.",
+ "customization_guide": "All visual tunables are props: cellColor, cellSize, cellRadius, gap, density, maxOpacity, stepInterval, fadeDuration. Set a numeric seed for repeatable patterns. The CSS variable --game-of-life-color lets you theme via stylesheets without touching props. Changing the simulation rules would require editing stepSimulation.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 394,
+ "tags": [
+  "loader",
+  "canvas",
+  "game-of-life",
+  "cellular-automaton",
+  "generative-art",
+  "ambient-animation",
+  "background-effect",
+  "reduced-motion",
+  "seeded-random",
+  "devicepixelratio",
+  "decorative",
+  "tech"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

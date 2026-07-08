@@ -1,0 +1,88 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/magnetic-tabs",
+ "name": "magnetic-tabs",
+ "slug": "magnetic-tabs",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__magnetic-tabs.tsx",
+ "url": "https://21st.dev/@ruixenui/components/magnetic-tabs",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/magnetic-tabs/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/magnetic-tabs/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 16,
+ "likes": 0,
+ "bookmarks": 70,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "Tabs where the active indicator magnetically follows the hovered tab and snaps to the active tab on leave. The indicator is a spring-animated (stiffness 300, damping 25) motion.div sized from button refs + ResizeObserver. Tab content cross-fades with y-offset spring. Default tabs: Overview, Activity, Settings, FAQ.",
+ "what_it_does": "A tab bar where a magnetic indicator follows the hovered tab and snaps back to the active tab on mouse leave. The indicator is a spring-animated motion.div (stiffness 300, damping 25) whose left/width/top/height are driven by useMotionValue + useSpring, measured from each TabsTrigger's getBoundingClientRect relative to the TabsList (with a configurable indicatorPadding). A ResizeObserver and window resize handler keep the indicator aligned on layout changes. Tab content cross-fades with a y-offset spring (AnimatePresence mode='wait'). Default tabs: Overview, Activity, Settings, FAQ.",
+ "design_language": "Compact pill-tabs on bg-background/60 container. The magnetic indicator is a bg-primary/30 rounded-lg with a blur-md opacity-40 inner glow. Active tab text-white; inactive text-foreground/80. Content renders in a bg-card rounded-lg below with absolute inset-0 for the cross-fade.",
+ "aesthetic": "Magnetic hover-following tab indicator with spring content cross-fade",
+ "components_breakdown": [
+  "MagneticTabs (default export): stateful Tabs with active + hovered state",
+  "Indicator springs: useMotionValue + useSpring for left/width/top/height",
+  "updateIndicator: measures active (or hovered) tab rect relative to container",
+  "Magnetic indicator: motion.div (bg-primary/30) with inner blur-md glow",
+  "TabsTrigger (asChild motion.button): scales 1.05 on hover, sets hovered on enter/leave",
+  "Tab content: AnimatePresence mode='wait' motion.div with y-offset spring"
+ ],
+ "key_features": [
+  "Magnetic indicator follows hovered tab, snaps to active on leave",
+  "Spring-animated indicator (stiffness 300, damping 25) via useSpring",
+  "ResizeObserver + window resize keep indicator aligned",
+  "Configurable indicatorPadding (default 6)",
+  "Tab content cross-fades with y-offset (AnimatePresence mode='wait')",
+  "Hover scale 1.05 on tab triggers",
+  "Default 4 tabs (Overview, Activity, Settings, FAQ)",
+  "Inner blur-md glow on indicator"
+ ],
+ "interactions": [
+  "Hover tab: indicator springs to that tab",
+  "Leave tabs: indicator springs back to active tab",
+  "Click tab: sets active, content cross-fades",
+  "Resize: indicator re-measures"
+ ],
+ "when_to_use": [
+  "App shells wanting a tactile magnetic tab indicator",
+  "Dashboards with 3–6 main sections",
+  "Cases where hover-following motion fits the brand"
+ ],
+ "when_not_to_use": [
+  "Mobile-only — there's no hover, so the magnetic effect is lost",
+  "Apps not using framer-motion",
+  "Many tabs — the spring measurement per tab could be costly"
+ ],
+ "accessibility_notes": "Built on shadcn Tabs (Radix-based) for ARIA tab roles and keyboard navigation. The hover-driven indicator is decorative — keyboard users won't see it move. The content cross-fade respects no prefers-reduced-motion.",
+ "customization_guide": "Pass items (array of { value, label, content? }), defaultValue, className and indicatorPadding (default 6). The indicator color (bg-primary/30), glow (blur-md opacity-40) and spring (stiffness 300, damping 25) are in the className/transition props. The content cross-fade spring (stiffness 250, damping 25) is in the AnimatePresence motion.div.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 149,
+ "tags": [
+  "tabs",
+  "magnetic",
+  "shadcn",
+  "framer-motion",
+  "spring",
+  "hover-follow",
+  "indicator",
+  "animate-presence",
+  "navigation",
+  "ui"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

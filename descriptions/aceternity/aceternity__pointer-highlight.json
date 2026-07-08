@@ -1,0 +1,85 @@
+{
+ "uid": "aceternity/components/aceternity/pointer-highlight",
+ "name": "pointer-highlight",
+ "slug": "pointer-highlight",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__pointer-highlight.tsx",
+ "url": "https://21st.dev/@aceternity/components/pointer-highlight",
+ "preview_url": "https://cdn.21st.dev/larsen66/pointer-highlight/default/preview.1750553291426.png",
+ "video_url": "",
+ "license": "",
+ "registry": "ui",
+ "downloads": 118,
+ "likes": 0,
+ "bookmarks": 236,
+ "created_at": "2025-06-22T00:48:14.983472",
+ "original_prompt": "Here is Pointer Highlight component",
+ "what_it_does": "Wraps any children in a relative container and animates a hairline rectangle that grows from 0×0 to the child's measured width/height on first in-view, while a small blue pointer arrow flies in from the bottom-right corner (translateX/Y to width+4, height+4, rotated -90deg). A ResizeObserver keeps dimensions synced if the child reflows.",
+ "design_language": "Minimalist annotation layer: 1px hairline rectangle (border-neutral-800 dark:border-neutral-200) tracing the child bounds, with a tiny 5×5 text-blue-500 SVG pointer arrow landing at the corner. The whole overlay is pointer-events-none and z-0 so it never interferes with the child. Initial opacity 0 → 1 over 0.5s easeOut.",
+ "aesthetic": "annotation-style highlight, product-demo callout",
+ "components_breakdown": [
+  "PointerHighlight — main component, owns the containerRef and dimensions state",
+  "ResizeObserver — observes containerRef to re-measure on reflow",
+  "Rectangle motion.div — grows width/height from 0 to dimensions over 1s whileInView",
+  "Pointer motion.div — translates to width+4, height+4 with rotate -90 over 1s whileInView",
+  "Pointer (SVG) — 16×16 Bootstrap-style arrow glyph with currentColor fill"
+ ],
+ "key_features": [
+  "ResizeObserver keeps the rectangle bounds synced with the child",
+  "whileInView triggers the rectangle grow and pointer fly-in on scroll",
+  "Pointer arrow rotated -90deg lands at the bottom-right corner",
+  "Overlay is pointer-events-none so child remains interactive",
+  "Customizable rectangleClassName and pointerClassName for color overrides"
+ ],
+ "interactions": [
+  "Scroll into view: rectangle and pointer animate in once",
+  "Window resize: dimensions re-measured so the rectangle stays accurate"
+ ],
+ "when_to_use": [
+  "Product tours or onboarding highlights that call out a specific UI element",
+  "Landing-page demos where you want to point at a button or value",
+  "Annotation overlays for screenshots in documentation"
+ ],
+ "when_not_to_use": [
+  "Continuously animating hero elements (this fires once on view)",
+  "Apps where the pointer arrow's blue-500 color clashes with the brand"
+ ],
+ "accessibility_notes": "The rectangle and pointer are decorative SVG/divs without aria-hidden. They add no semantic value, so consider adding aria-hidden=true to the overlay div for cleaner screen-reader output.",
+ "customization_guide": "Pass rectangleClassName to recolor the border (default neutral-800/neutral-200) and pointerClassName to recolor the arrow (default text-blue-500). The animation duration (1s) and ease (easeInOut) live in the transition prop and are easy to tune.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 120,
+ "tags": [
+  "highlight",
+  "annotation",
+  "callout",
+  "pointer",
+  "scroll-animation",
+  "framer-motion",
+  "marketing",
+  "product-tour",
+  "minimal",
+  "whileinview"
+ ],
+ "similar_components": [
+  "aceternity/squiggly-underline",
+  "aceternity/badge",
+  "aceternity/text-hover-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

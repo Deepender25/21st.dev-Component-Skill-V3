@@ -1,0 +1,81 @@
+{
+ "uid": "waleedkibhen/components/waleedkibhen/spotlight-button",
+ "name": "spotlight-button",
+ "slug": "spotlight-button",
+ "author": "waleedkibhen",
+ "source_path": "components/waleedkibhen/waleedkibhen__spotlight-button.tsx",
+ "url": "https://21st.dev/@waleedkibhen/components/spotlight-button",
+ "preview_url": "https://cdn.21st.dev/97711f30-65ab-4404-a7f3-e404692a0053/default/preview/1737226208877.png",
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 178,
+ "likes": 8,
+ "bookmarks": 13,
+ "created_at": "2025-01-18T16:50:08.885026",
+ "original_prompt": "Spotlight navbar with active glow",
+ "what_it_does": "A horizontal icon navbar where a soft white spotlight glow follows proximity to the active item. Each NavItem computes its spotlight opacity based on distance from the active index — active=1.0, neighbors fade by 0.6 per step. A 2px white indicator bar slides along the top of the nav to mark the active item.",
+ "design_language": "Floating dark navbar — bg-black/90 backdrop-blur-sm, border white/10, rounded-md, shadow-lg. Each item is 12×12 (w-12 h-12) with mx-2. Spotlight is a blurred white/40 gradient above each icon. Top indicator is 48px wide, white, 2px tall.",
+ "aesthetic": "spotlight-following icon navbar, dark glassmorphic",
+ "components_breakdown": [
+  "NavItem (internal) — 12×12 button with absolute spotlight div, computes opacity by distance",
+  "Component (default export) — nav container with 5 Lucide icons (Home, Bookmark, PlusCircle, User, Settings) + sliding top indicator",
+  "Inline <style> — resets html/body, sets container to full viewport flex"
+ ],
+ "key_features": [
+  "Spotlight opacity falloff: `max(0, 1 - distance * 0.6)` per item",
+  "Sliding top indicator positioned via `activeIndex * 64 + 16` px (smooth 400ms transition)",
+  "Active icon stroke-widens to 2.5 vs 2 for non-active",
+  "Hover transitions icon color from gray-500 to gray-300"
+ ],
+ "interactions": [
+  "Click item — sets active, indicator slides, spotlight intensifies",
+  "Hover non-active — icon brightens slightly"
+ ],
+ "when_to_use": [
+  "Tool/icon navbars wanting a spotlight-following effect",
+  "Dock-style navigation with proximity glow",
+  "Anywhere you want a tactile active indicator"
+ ],
+ "when_not_to_use": [
+  "Apps needing text labels — this is icon-only",
+  "Light-mode contexts — the dark glass aesthetic assumes dark surroundings"
+ ],
+ "accessibility_notes": "Nav items are real buttons but lack `aria-label` or `aria-current`. The visible icons may not be labeled for SR users. The container has no `role='navigation'`.",
+ "customization_guide": "Swap the `navItems` array with your own Lucide icons + labels. The spotlight falloff (0.6) and indicator width (48px) are hardcoded but easy to change. Container is full-viewport via inline CSS — adjust to your layout.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 98,
+ "tags": [
+  "navbar",
+  "spotlight",
+  "icon-nav",
+  "dark",
+  "glassmorphism",
+  "proximity",
+  "active-indicator",
+  "lucide",
+  "navigation",
+  "dock"
+ ],
+ "similar_components": [
+  "voxlet-ui/tube-light-navbar",
+  "victorwelander/expandable-tabs"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

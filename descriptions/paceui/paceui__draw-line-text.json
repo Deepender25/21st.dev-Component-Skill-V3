@@ -1,0 +1,82 @@
+{
+ "uid": "paceui/components/paceui/draw-line-text",
+ "name": "draw-line-text",
+ "slug": "draw-line-text",
+ "author": "paceui",
+ "source_path": "components/paceui/paceui__draw-line-text.tsx",
+ "url": "https://21st.dev/@paceui/components/draw-line-text",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a string of text as individual SVG <text> elements positioned left-to-right, then uses GSAP to draw each character's outline via strokeDasharray/strokeDashoffset before fading in the fill (optional). Characters can be drawn one-by-one with stagger or all at once.",
+ "design_language": "Hand-drawn SVG text reveal with configurable stroke color, fill color, font size, stroke width, letter spacing and word spacing. The stroke draws over 2.5s linearly; fill fades in over 0.6s with a center-out stagger using power4.in.",
+ "aesthetic": "Sketchy SVG draw-on text animation",
+ "components_breakdown": [
+  "DrawLineText: SVG wrapper that lays out <text> children per character and runs a gsap timeline drawing each stroke then filling each character",
+  "Layout logic: iterates children, sets x position based on accumulated width+spacing, computes stroke length via getComputedTextLength * 8",
+  "Timeline: strokeDashoffset to 0 (2.5s linear, optional 0.8s stagger), then fillOpacity 0->1 (0.6s power4.in, center-out stagger)"
+ ],
+ "key_features": [
+  "Per-character SVG text with stroke and fill from same color",
+  "Stroke draw via strokeDasharray/strokeDashoffset computed from getComputedTextLength",
+  "oneByOne prop staggers character drawing by 0.8s",
+  "afterFill prop optionally fades in fill after stroke completes",
+  "Configurable fontSize, strokeWidth, letterSpacing, wordSpacing, color",
+  "Auto-resizes SVG width/height based on measured text dimensions"
+ ],
+ "interactions": [
+  "Pure on-mount animation; no user input",
+  "Re-runs when the text prop changes (useGSAP dependency)"
+ ],
+ "when_to_use": [
+  "Hero headlines wanting a hand-drawn signature reveal",
+  "Logo or wordmark intros",
+  "Anywhere a sketchy draw-on animation fits the brand"
+ ],
+ "when_not_to_use": [
+  "Long paragraphs (per-character SVG text is expensive and inaccessible)",
+  "Performance-critical pages on mobile (getBoundingClientRect per char + gsap timeline)",
+  "Accessibility-critical text (SVG text isn't read naturally by all screen readers)"
+ ],
+ "accessibility_notes": "The text is rendered as SVG <text> elements which are accessible to most screen readers, but the draw animation is purely visual with no aria-live. Consider adding an sr-only <span> with the same text and a prefers-reduced-motion guard.",
+ "customization_guide": "Props: text (string), color (default 'black'), fontSize (40), strokeWidth (1), letterSpacing (0), wordSpacing (10), oneByOne (true), afterFill (true). The stroke length multiplier (getComputedTextLength * 8) and timeline durations (2.5s stroke, 0.6s fill) are hardcoded in useGSAP.",
+ "dependencies": {
+  "runtime": [
+   "gsap",
+   "@gsap/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 106,
+ "tags": [
+  "text-animation",
+  "svg",
+  "draw",
+  "gsap",
+  "headline",
+  "reveal",
+  "hand-drawn",
+  "sketch",
+  "animation",
+  "marketing"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

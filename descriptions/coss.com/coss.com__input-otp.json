@@ -1,0 +1,151 @@
+{
+ "uid": "coss.com/components/coss.com/input-otp",
+ "name": "InputOTP",
+ "slug": "input-otp",
+ "author": "coss.com",
+ "source_path": "components/coss.com/coss.com__input-otp.tsx",
+ "url": "https://21st.dev/@coss.com/components/input-otp",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-24T12:48:25.431066",
+ "original_prompt": null,
+ "what_it_does": "Wraps the `input-otp` library to render a one-time-code input with four composable parts: `InputOTP` (root, disables spellcheck), `InputOTPGroup` (visual grouping with size default/lg), `InputOTPSlot` (per-digit slot that reads context to show the typed char, a fake blinking caret when active, and active/invalid ring states), and `InputOTPSeparator` (decorative dash). The slot reads its state from `OTPInputContext` via index.",
+ "design_language": "Modern shadcn OTP styling: rounded-lg bordered slots at 9px (sm: 8px) default or 10px (sm: 9px) when group size=lg, 1px inset highlight shadows that flip in dark mode, focus ring when active, destructive border when aria-invalid, fake caret via a 4px-tall 1px-wide animate-caret-blink foreground bar.",
+ "aesthetic": "Polished SaaS OTP input — clean, accessible, token-driven.",
+ "components_breakdown": [
+  "InputOTP: root OTPInput with spellCheck=false and gap-2 container styling",
+  "InputOTPGroup: flex gap-2 grouping container with size=default|lg data attribute",
+  "InputOTPSlot: per-digit slot reading OTPInputContext, renders char + optional fake caret, supports active/invalid state styling",
+  "InputOTPSeparator: decorative rounded-full bg-input h-0.5 w-3 separator with aria-hidden",
+  "InputOTPPrimitive (OTPInput): re-exported underlying primitive"
+ ],
+ "key_features": [
+  "Per-digit slot rendering with active/fake-caret states read from OTPInputContext",
+  "Two group sizes (default, lg) with responsive sm: breakpoints",
+  "Active slot shows z-10, border-ring, and 3px ring overlay",
+  "aria-invalid slot shows destructive red border for validation errors",
+  "Disabled state dims the whole input to 64% opacity and removes slot shadows",
+  "Fake caret via CSS animation (animate-caret-blink) — no native caret flash"
+ ],
+ "interactions": [
+  "Typing fills consecutive slots; backspace deletes from the active slot",
+  "Active slot shows ring and fake blinking caret",
+  "Click a slot to focus that position",
+  "Paste a code to fill multiple slots (handled by input-otp primitive)",
+  "Disabled state blocks input"
+ ],
+ "when_to_use": [
+  "SMS / email verification code entry",
+  "Two-factor authentication challenges",
+  "One-time password reset flows",
+  "Any short numeric or alphanumeric code input that benefits from per-digit visualization"
+ ],
+ "when_not_to_use": [
+  "Long-form text input — use a regular TextInput",
+  "Numeric PINs that should be masked — input-otp shows the char by default; you'd need to override",
+  "Single-field OTP where slot visualization isn't needed"
+ ],
+ "accessibility_notes": "The underlying input-otp primitive manages keyboard input, paste handling, and screen reader announcements. The fake caret is decorative; the actual focusable input is hidden by the primitive. aria-invalid on a slot triggers destructive styling — wire this to your validation state.",
+ "customization_guide": "Set group size via `<InputOTPGroup size=\"lg\">` for larger slots. Add separators between groups via `<InputOTPSeparator />`. Override per-slot styling via className on InputOTPSlot. Validation styling activates automatically when you pass `aria-invalid` to the slot (or set aria-invalid on the parent OTPInput).",
+ "dependencies": {
+  "runtime": [
+   "input-otp"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 105,
+ "tags": [
+  "input-otp",
+  "form-control",
+  "input-otp-lib",
+  "tailwind",
+  "design-system",
+  "primitive",
+  "ui-kit",
+  "verification",
+  "authentication",
+  "accessibility"
+ ],
+ "similar_components": [
+  "@coss.com/checkbox",
+  "@coss.com/alert-dialog"
+ ],
+ "variants": [
+  {
+   "uid": "coss.com/coss.com__input-otp__large",
+   "author": "coss.com",
+   "name": "InputOTP",
+   "slug": "input-otp",
+   "url": "https://21st.dev/@coss.com/components/input-otp/large",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "coss.com/coss.com__input-otp__invalid",
+   "author": "coss.com",
+   "name": "InputOTP",
+   "slug": "input-otp",
+   "url": "https://21st.dev/@coss.com/components/input-otp/invalid",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "coss.com/coss.com__input-otp__with-label",
+   "author": "coss.com",
+   "name": "InputOTP",
+   "slug": "input-otp",
+   "url": "https://21st.dev/@coss.com/components/input-otp/with-label",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "coss.com/coss.com__input-otp__digits-only",
+   "author": "coss.com",
+   "name": "InputOTP",
+   "slug": "input-otp",
+   "url": "https://21st.dev/@coss.com/components/input-otp/digits-only",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "coss.com/coss.com__input-otp__with-separator",
+   "author": "coss.com",
+   "name": "InputOTP",
+   "slug": "input-otp",
+   "url": "https://21st.dev/@coss.com/components/input-otp/with-separator",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "coss.com/coss.com__input-otp__auto-validation",
+   "author": "coss.com",
+   "name": "InputOTP",
+   "slug": "input-otp",
+   "url": "https://21st.dev/@coss.com/components/input-otp/auto-validation",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 0
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 7
+}

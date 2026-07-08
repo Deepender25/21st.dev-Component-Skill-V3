@@ -1,0 +1,84 @@
+{
+ "uid": "designali-in/components/designali-in/gauge/gauge",
+ "name": "Gauge",
+ "slug": "gauge",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__gauge__gauge.tsx",
+ "url": "https://21st.dev/@aliimam/components/gauge",
+ "preview_url": "https://cdn.21st.dev/designali-in/gauge/default/preview.1755486352948.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2580,
+ "likes": 0,
+ "bookmarks": 3010,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "Renders a circular SVG gauge showing a percentage value with primary and secondary stroke arcs separated by a configurable gap. Supports threshold-based color groups (e.g. red ≤25%, amber ≤50%, blue ≤75%, green >75%), single-string colors ('danger'|'warning'|'info'|'success'), or object maps keyed by percentage thresholds. Optional equal mode balances the two arcs; optional showValue renders the number in the center.",
+ "design_language": "Technical SVG gauge — minimal circular stroke arcs with rounded line caps, geometric precision rendering, and a percentage label in currentColor. Reads like a dashboard KPI widget.",
+ "aesthetic": "Dashboard KPI gauge — circular progress with threshold colors.",
+ "components_breakdown": [
+  "Gauge: SVG component with viewBox 0 0 100 100, two <circle> arcs (secondary + primary), optional center <text>.",
+  "primaryStrokeDasharray / secondaryStrokeDasharray: compute stroke length from value and gapPercent.",
+  "primaryTransform / secondaryTransform: rotate arcs to align with gap; secondary uses scaleY(-1) flip.",
+  "primaryStroke / secondaryStroke: color resolution supporting undefined (threshold-based), string ('danger'|'warning'|'info'|'success'), or object map keyed by percent thresholds.",
+  "primaryOpacity / secondaryOpacity: fade arc out at near-0 or near-100 values to avoid artifacts."
+ ],
+ "key_features": [
+  "Threshold-based color defaults (red ≤25, amber ≤50, blue ≤75, green >75)",
+  "Three color input modes: undefined (threshold), string alias, object map keyed by percent",
+  "Configurable gapPercent (default 5%), strokeWidth (default 10), circleSize 100px viewBox",
+  "equal mode balances primary/secondary arc lengths (offsetFactor 0.5)",
+  "Configurable transition (length, step, delay in ms)",
+  "Optional showValue renders rounded percentage in center using currentColor",
+  "Per-element className overrides via object-style className prop"
+ ],
+ "interactions": [
+  "Passive — value-driven render; transitions handle smooth value changes via CSS transition-all on stroke"
+ ],
+ "when_to_use": [
+  "Dashboard KPI cards showing percentage metrics",
+  "Battery, storage, or quota indicators with threshold colors",
+  "Quiz/score displays where color reflects performance tier"
+ ],
+ "when_not_to_use": [
+  "Linear progress is preferable — this is circular only",
+  "Apps wanting animated count-up — only the stroke animates, not the number",
+  "Print layouts — SVG gauges may not render predictably"
+ ],
+ "accessibility_notes": "The gauge is a decorative SVG; the center text shows the value but is not associated with a role. For screen readers, wrap in a <div role='meter' aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}> with an aria-label describing the metric.",
+ "customization_guide": "Pass value (0-100), size (px or %), gapPercent (default 5), strokeWidth (default 10), equal (boolean), showValue (boolean). primary/secondary accept 'danger'|'warning'|'info'|'success'|hex|object map. transition={length, step, delay} controls CSS animation timing. className can be a string or {svgClassName, primaryClassName, secondaryClassName, textClassName} object.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 316,
+ "tags": [
+  "gauge",
+  "svg",
+  "progress",
+  "kpi",
+  "dashboard",
+  "threshold-color",
+  "circular",
+  "data-visualization",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/award",
+  "designali-in/git-hub-calendar",
+  "designali-in/bento-grid"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

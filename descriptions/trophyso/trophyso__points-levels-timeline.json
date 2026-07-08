@@ -1,0 +1,90 @@
+{
+ "uid": "trophyso/components/trophyso/points-levels-timeline",
+ "name": "points-levels-timeline",
+ "slug": "points-levels-timeline",
+ "author": "trophyso",
+ "source_path": "components/trophyso/trophyso__points-levels-timeline.tsx",
+ "url": "https://21st.dev/@trophyso/components/points-levels-timeline",
+ "preview_url": "https://cdn.21st.dev/larsen66/points-levels-timeline/default/preview.1779989725311.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 1,
+ "likes": 0,
+ "bookmarks": 23,
+ "created_at": "2026-05-28T17:35:30.379693",
+ "original_prompt": "",
+ "what_it_does": "Renders a vertical timeline of points-based levels with a centered rail whose filled portion visualizes the user's overall progress. Each level node is a star icon circle (filled when unlocked), accompanied by level name, optional 'Current' badge, description, optional sub-levels with XP ranges, and a points-range label on the right. Progress is computed segment-by-segment based on currentPoints.",
+ "design_language": "Vertical timeline with two stacked absolute-positioned bars (muted background + primary fill) whose height is computed via calc((100% - 4rem) * progressPercent/100). Each level node is a 9x9 circle with Star icon, swapping colors when unlocked. 'Current' badge is a primary/10 pill. Three-column grid (2.5rem / 1fr / auto) per row.",
+ "aesthetic": "RPG quest-line progression, gamification leveling journey.",
+ "components_breakdown": [
+  "PointsLevelsTimeline (forwardRef) — timeline container with rail and nodes",
+  "Background rail — muted absolute bar (top-8 bottom-8 left-[17px] w-1)",
+  "Progress fill — primary absolute bar whose height is computed from progress",
+  "Level node — 9x9 circle with Star icon, primary-filled when unlocked",
+  "Level details — name, current badge, description, optional sub-levels with XP ranges",
+  "Helper memos — currentLevelIndex, clampedCurrentProgress, progressHeightPercent"
+ ],
+ "key_features": [
+  "Vertical rail with computed fill height based on currentPoints vs level thresholds",
+  "Per-level sub-levels with formatted XP ranges",
+  "Current-level badge (primary-tinted pill) with configurable label",
+  "Star-icon nodes that swap from muted to primary when unlocked",
+  "Configurable formatPoints function for custom number formatting",
+  "Handles edge cases: 0/1 levels, no currentPoints tracking, max-level reached",
+  "Animated height transition on the progress fill bar (duration-300)"
+ ],
+ "interactions": [
+  "Purely presentational — no hover or click handlers",
+  "Animated transition on progress bar height when currentPoints changes"
+ ],
+ "when_to_use": [
+  "Onboarding flows showing the full leveling journey at a glance",
+  "Profile pages with a visual progression story",
+  "Settings pages where users review their standing",
+  "Anywhere a linear level timeline beats a tabular list"
+ ],
+ "when_not_to_use": [
+  "When you need a compact tabular view (use points-levels-list instead)",
+  "When levels aren't strictly points-ordered",
+  "Mobile-constrained widths — the three-column grid is wide"
+ ],
+ "accessibility_notes": "Uses role=list/listitem with aria-label='Points levels'. Decorative rail, fill bar, and Star icons are aria-hidden. The 'Current' badge is text-based and screen-reader friendly. No ARIA for the progress visualization itself — consider adding role=progressbar on the rail for better AT support.",
+ "customization_guide": "Levels array, currentPoints, currentLevelLabel, and formatPoints are top-level props. The rail and node positions are hardcoded via absolute positioning (left-[17px], top-8, bottom-8) — adjust these constants to change the rail geometry. Star icon is hardcoded; swap by editing the JSX. Sub-levels render with formatted 'X - Y XP' ranges.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 215,
+ "tags": [
+  "points",
+  "levels",
+  "timeline",
+  "gamification",
+  "progression",
+  "vertical-rail",
+  "rpg",
+  "trophyso",
+  "dashboard",
+  "journey"
+ ],
+ "similar_components": [
+  "trophyso/points-levels-list",
+  "trophyso/points-chart",
+  "trophyso/points-awards"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

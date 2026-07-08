@@ -1,0 +1,94 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/glow-menu",
+ "name": "glow-menu",
+ "slug": "glow-menu",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__glow-menu.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/glow-menu",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/glow-menu/default/preview.1755223561749.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 311,
+ "likes": 0,
+ "bookmarks": 174,
+ "created_at": "2025-08-14T13:26:01.768361",
+ "original_prompt": null,
+ "what_it_does": "A horizontal pill menu with a 3D flip-on-hover effect: each item has two stacked copies of itself (front face and back face) that rotateX 90deg/-90deg as you hover, simulating the card flipping end-over-end. While hovered, a radial gradient glow in the item's signature color scales up behind it, and the whole nav gains a soft blue/purple/red glow halo. A separate ThemeToggle pill (sun/switch/moon) sits above the menu and uses next-themes to switch light/dark.",
+ "design_language": "Glassy nav-bar aesthetic — rounded-2xl backdrop-blur pill with hairline border and gradient sheen, dark/light theme aware via next-themes. Each menu item carries its own radial-gradient color signature (blue/orange/green/red) that blooms behind it on hover. The flip uses preserve-3d and perspective.",
+ "aesthetic": "Glassmorphic glowing pill nav with 3D card-flip hover.",
+ "components_breakdown": [
+  "Page1 — default export, wraps everything in ThemeProvider and renders ThemeToggle + MenuBar",
+  "ThemeToggle — sun + shadcn Switch + moon trio that toggles next-themes with bouncy 700ms transitions",
+  "MenuBar — motion.nav pill with backdrop blur, a radial-glow halo that fades in on hover, and the menu items list",
+  "menuItems — config array of {icon, label, href, gradient, iconColor}",
+  "Per-item flip block — two motion.a copies (front + back) with itemVariants/backVariants rotating on hover",
+  "Per-item glow — absolute radial-gradient motion.div driven by glowVariants (opacity 0->1, scale 0.8->2)"
+ ],
+ "key_features": [
+  "3D card-flip hover via preserve-3d, perspective 600px, and rotateX variants",
+  "Radial-gradient glow that scales 2x and fades in behind each hovered item",
+  "Whole-nav radial glow halo (blue/purple/red) that fades in on hover",
+  "next-themes ThemeToggle with sun/moon icons that scale and rotate on theme change",
+  "Per-item color signature (blue, orange, green, red) on both the gradient and the icon",
+  "Spring transitions (stiffness 100, damping 20) for the flips"
+ ],
+ "interactions": [
+  "Hovering the nav fades in the radial color halo",
+  "Hovering an item flips its front face down (rotateX -90deg) and back face up (rotateX 0deg)",
+  "Hovering an item scales its glow 2x and fades it in",
+  "Clicking the theme switch toggles light/dark with a 700ms bouncy transition",
+  "Sun/moon icons scale 0.75x and rotate 12deg when inactive"
+ ],
+ "when_to_use": [
+  "Portfolio or app landing nav where a glowing, tactile pill menu fits the brand",
+  "Sites already using next-themes for dark mode",
+  "Hero sections that want a hover-rich centerpiece nav",
+  "Projects with shadcn Switch and lucide-react available"
+ ],
+ "when_not_to_use": [
+  "Apps that need plain accessible nav — the flip and glow are decorative",
+  "Projects without next-themes installed (it's a hard dependency)",
+  "Mobile-first sites where hover doesn't apply"
+ ],
+ "accessibility_notes": "The theme switch has aria-label='Toggle theme' and uses a real Switch primitive, but the menu items render as <a> tags without aria-current or active state, and the flip-on-hover provides no keyboard feedback. The 3D flip could be disorienting for motion-sensitive users.",
+ "customization_guide": "Edit the menuItems array to swap icons, labels, and gradient colors — each item is fully self-contained. The 700ms theme transition and cubic-bezier easing are inline, easy to retune. The radial-glow strength comes from the glowVariants scale (2) and the gradient rgba alphas in each menu item.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "next-themes"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 199,
+ "tags": [
+  "navbar",
+  "menu",
+  "glassmorphism",
+  "3d-flip",
+  "hover-animation",
+  "framer-motion",
+  "next-themes",
+  "shadcn",
+  "dark-mode",
+  "glow"
+ ],
+ "similar_components": [
+  "uniquesonu/slide-tabs",
+  "uniquesonu/modern-side-bar",
+  "uniquesonu/sidebar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

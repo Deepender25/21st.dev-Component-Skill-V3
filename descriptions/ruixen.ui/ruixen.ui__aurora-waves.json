@@ -1,0 +1,108 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/aurora-waves",
+ "name": "aurora-waves",
+ "slug": "aurora-waves",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__aurora-waves.tsx",
+ "url": "https://21st.dev/@ruixenui/components/aurora-waves",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/aurora-waves/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/aurora-waves/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 22,
+ "likes": 0,
+ "bookmarks": 98,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A WebGL aurora waves background using OGL. Multiple sine waves of varying frequencies and phases combine to create flowing aurora-like ribbons. The fragment shader uses a palette that mixes deep blue and magenta, with an exponential glow falloff around the wave line. Supports dark and light themes via a uniform blend.",
+ "what_it_does": "A WebGL aurora background renderer using the OGL library. A single full-screen Triangle mesh is driven by a fragment shader that combines three sine waves (frequencies 3, 5, 7) at different phases, computes the distance from each pixel to the resulting wave line, and applies an exponential glow. The palette mixes deep blue and magenta, and a theme uniform blends the result onto a near-black or white background. The render loop updates uTime via requestAnimationFrame and resizes with the parent element.",
+ "design_language": "Procedural shader aesthetic — minimal vertex shader (full-screen triangle), all visual work in the fragment shader. Aurora palette of deep blue (#1A3380) blended with magenta (#CC66E6), with exponential glow giving the ribbon a soft halo. The theme blend respects light/dark contexts by mixing toward black or white.",
+ "aesthetic": "WebGL aurora ribbon background with glow falloff",
+ "components_breakdown": [
+  "AuroraWaves (default export): canvas + OGL renderer with resize handling and RAF loop",
+  "Vertex shader: trivial full-screen triangle attribute",
+  "Fragment shader: palette(), wave(), glow() helpers + main() composing 3 sine waves",
+  "Uniforms: uTime, uResolution, uSpeed, uGlow, uTheme"
+ ],
+ "key_features": [
+  "WebGL via OGL (Renderer, Program, Mesh, Triangle, Vec2)",
+  "Three sine waves combined into one ribbon",
+  "Exponential glow (exp(-d²·strength)) around the wave line",
+  "Two-color palette mixed via 0.5+0.5·sin(t)",
+  "Dark/light theme uniform blends result onto near-black or white",
+  "DPR capped at 2, optional resolutionScale prop",
+  "Parent-resize aware, cleanup cancels RAF and removes listener"
+ ],
+ "interactions": [
+  "Pure visual — no user input is wired",
+  "Time-driven animation via uTime uniform",
+  "Window resize triggers renderer resize and uResolution update"
+ ],
+ "when_to_use": [
+  "Hero section backgrounds that need a flowing animated texture",
+  "Landing pages where a calm ambient motion fits the brand",
+  "Creative site backdrops behind glassmorphic cards"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages on low-end devices (WebGL overhead)",
+  "Sections that need to be printable or screen-reader described",
+  "Backgrounds requiring precise color control — palette is hardcoded"
+ ],
+ "accessibility_notes": "The canvas is purely decorative and has no aria-label or role='presentation'. Ensure any foreground content meets color contrast against the bright aurora ribbon.",
+ "customization_guide": "Tweak the speed, glow and theme props for high-level feel. For deeper changes edit the fragment shader: the three wave() calls control ribbon shape, the palette() function controls color stops, and the glow strength uniform controls halo tightness. The background blend color is hardcoded in the shader's bg mix.",
+ "dependencies": {
+  "runtime": [
+   "ogl"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 142,
+ "tags": [
+  "background-effect",
+  "aurora",
+  "webgl",
+  "ogl",
+  "shader",
+  "glsl",
+  "sine-waves",
+  "glow",
+  "dark-mode",
+  "animated-background"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.02,0.02,0.05)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.1,0.2,0.5)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.8,0.4,0.9)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 3
+ }
+}

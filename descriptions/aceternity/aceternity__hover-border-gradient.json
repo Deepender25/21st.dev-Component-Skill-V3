@@ -1,0 +1,88 @@
+{
+ "uid": "aceternity/aceternity/hover-border-gradient",
+ "name": "HoverBorderGradient",
+ "slug": "hover-border-gradient",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__hover-border-gradient.tsx",
+ "url": "https://21st.dev/@aceternity/components/hover-border-gradient",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/hover-border-gradient.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/hover-border-gradient.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 343,
+ "likes": 7,
+ "bookmarks": 184,
+ "created_at": "2024-12-03T12:34:36.560765",
+ "original_prompt": "A hover effect that expands to the entire container with a gradient border.",
+ "what_it_does": "Renders a polymorphic button (default 'button') with a rotating radial-gradient border that cycles through TOP/LEFT/BOTTOM/RIGHT positions every `duration` seconds when not hovered. On hover, the rotation pauses and a blue (#3275F8) radial highlight fills the border. The inner content sits on a black bg with rounded-[inherit].",
+ "design_language": "Rotating-gradient-border button in the Aceternity dark style — black/20 dark:white/20 container with a 1px border, inner black bg-black px-4 py-2 rounded-[100px]. The rotating radial gradient (white 0% → transparent 100%) cycles through 4 positions; on hover it animates to a blue #3275F8 highlight.",
+ "aesthetic": "Rotating border gradient button, modern CTA.",
+ "components_breakdown": [
+  "HoverBorderGradient — main polymorphic component (as prop, default 'button')",
+  "Container Tag — relative rounded-full border bg-black/20 dark:white/20",
+  "Inner content div — z-10 bg-black px-4 py-2 rounded-[inherit]",
+  "motion.div border layer — absolute inset-0 z-0 rounded-[inherit], filter blur(2px), background animates between movingMap[direction] and highlight",
+  "Direction state — TOP/LEFT/BOTTOM/RIGHT cycling via setInterval when not hovered",
+  "Black mask div — absolute z-1 inset-[2px] rounded-[100px] creating the 1px border gap"
+ ],
+ "key_features": [
+  "Rotating radial-gradient border cycling TOP→LEFT→BOTTOM→RIGHT (clockwise or counter)",
+  "4 position-specific radial gradients (movingMap) tuned per side",
+  "Hover pauses rotation and animates to blue #3275F8 highlight radial",
+  "Configurable duration (default 1s) and clockwise (default true) direction",
+  "Polymorphic `as` prop (defaults to 'button')",
+  "Inner content on bg-black with rounded-[inherit]"
+ ],
+ "interactions": [
+  "Mouse enter pauses rotation and animates to blue highlight",
+  "Mouse leave resumes rotation from current direction",
+  "setInterval cycles direction every duration * 1000ms when not hovered"
+ ],
+ "when_to_use": [
+  "Primary CTAs wanting a subtle animated border treatment",
+  "Hero section buttons that pair with dark glass UI",
+  "Anywhere a rotating-gradient border adds liveliness without being loud"
+ ],
+ "when_not_to_use": [
+  "Secondary or tertiary buttons (the effect is attention-grabbing)",
+  "Forms with many buttons (rotation noise across multiple buttons)",
+  "Accessibility-critical buttons (rotation may distract)"
+ ],
+ "accessibility_notes": "Renders a real <button> by default with proper focus support. The border layer is decorative (pointer-events-none implied by absolute inset-0 z-0). No aria-label beyond children text. No prefers-reduced-motion guard — the rotation runs regardless.",
+ "customization_guide": "Pass duration (default 1s) for slower/faster rotation, clockwise (default true) for direction. Use `as` prop for polymorphic rendering (e.g., 'a' for links). The blue highlight (#3275F8) and white radial gradients are hardcoded — edit movingMap and highlight. The inner bg-black and rounded-[100px] are tunable via className.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 99,
+ "tags": [
+  "button",
+  "border",
+  "gradient",
+  "rotation",
+  "hover",
+  "framer-motion",
+  "cta",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/moving-border",
+  "aceternity/background-gradient",
+  "aceternity/glowing-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

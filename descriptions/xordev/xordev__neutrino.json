@@ -1,0 +1,98 @@
+{
+ "uid": "xordev/components/xordev/neutrino",
+ "name": "neutrino",
+ "slug": "neutrino",
+ "author": "xordev",
+ "source_path": "components/xordev/xordev__neutrino.tsx",
+ "url": "https://21st.dev/@xordev/components/neutrino",
+ "preview_url": null,
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 2,
+ "likes": 0,
+ "bookmarks": 10,
+ "created_at": "2025-09-03T08:36:33.449423",
+ "original_prompt": "Here is Neutrino component",
+ "what_it_does": "A WebGL2 fullscreen raymarched 'Neutrino' shader — 200 iterations cast a ray, offset Z by `+9`, rotate via reflection with a time-varying axis (`normalize(cos(v - t + s))` where v=vec3(0.3, 0.7, 2.0)), then compute step from `abs(length(sin(a * v + v) / v) - 2.0) / 7.0 + 0.03`. Color accumulates `(cos(s + vec4(0, 2, 4, 0)) + 2) / d / s`, tanh-compressed with `o*o / 2e6`.",
+ "design_language": "Black fullscreen canvas. Output is a high-energy particle-like structure (200 iterations create fine detail) with rapid color shifts from `cos(s + vec4(0,2,4,0))` palette. The `2e6` divisor in tanh keeps the heavy accumulation in gamut.",
+ "aesthetic": "raymarched high-energy particle structure, 200 iterations",
+ "components_breakdown": [
+  "Component (default) — fixed inset-0 container",
+  "ShaderCanvas (internal) — robust WebGL2 runner",
+  "SHADER_SRC — 200-iter raymarcher with reflection-rotation + nested sin/v SDF",
+  "VERT_SRC — fullscreen triangle"
+ ],
+ "key_features": [
+  "200-iter raymarcher (heaviest of the xordev family)",
+  "Reflection-rotation: `a = a*dot(a,p) - cross(a,p)` with time-varying axis",
+  "Step: `0.03 + abs(length(sin(a * v + v) / v) - 2.0) / 7.0`",
+  "Color: `(cos(s + vec4(0, 2, 4, 0)) + 2) / d / s` (s in denominator = depth-keyed)",
+  "Tanh tonemap with squared input + heavy divisor: `tanh(o * o / 2e6)`"
+ ],
+ "interactions": [
+  "Auto-animates via iTime",
+  "Mouse tracked (unused)",
+  "Context loss/recovery handled"
+ ],
+ "when_to_use": [
+  "High-end desktop showcase of dense raymarching",
+  "Particle/physics-themed backgrounds (neutrino naming)",
+  "Reference for 200-iter reflection-rotation"
+ ],
+ "when_not_to_use": [
+  "Mobile or low-end GPUs — 200 iterations is extremely heavy",
+  "Production pages requiring broad compatibility",
+  "Where 60fps is required on mid-range hardware"
+ ],
+ "accessibility_notes": "Decorative canvas. No aria-hidden. No reduced-motion respect. The high iteration count may cause overheating on laptops.",
+ "customization_guide": "Edit SHADER_SRC. Reduce iteration count (2e2 = 200) drastically for performance. The `vec3(0.3, 0.7, 2.0)` axis controls rotation character. The `2e6` divisor in tanh may need tuning if other params change.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 248,
+ "tags": [
+  "shader",
+  "webgl2",
+  "glsl",
+  "raymarching",
+  "neutrino",
+  "particle",
+  "shadertoy",
+  "fullscreen",
+  "animation",
+  "background"
+ ],
+ "similar_components": [
+  "xordev/phosphor-30",
+  "xordev/nucleus",
+  "xordev/gigabit"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.3,0.7,2.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

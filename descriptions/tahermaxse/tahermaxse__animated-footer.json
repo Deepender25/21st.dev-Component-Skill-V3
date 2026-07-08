@@ -1,0 +1,85 @@
+{
+ "uid": "tahermaxse/components/tahermaxse/animated-footer",
+ "name": "animated-footer",
+ "slug": "animated-footer",
+ "author": "tahermaxse",
+ "source_path": "components/tahermaxse/tahermaxse__animated-footer.tsx",
+ "url": "https://21st.dev/@tahermaxse/components/animated-footer",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-26T15:30:15.319972",
+ "original_prompt": "",
+ "what_it_does": "A black full-height footer with left/right link groups, copyright text with an inline circular logo SVG, and a 'Back to top' button. When scrolled into view, an IntersectionObserver triggers a requestAnimationFrame loop that translates a stack of ~23 horizontal white bars by an accumulating sine-wave offset, producing a wave-like reveal at the bottom.",
+ "design_language": "Bold full-screen black footer with sky-400 hover accents. The wave animation at the bottom is a stack of thin white bars (each 1px taller than the last) whose translateY is offset by an accumulating sine sum — producing a fluid curtain-of-bars effect.",
+ "aesthetic": "Cinematic black footer with sine-wave bar reveal.",
+ "components_breakdown": [
+  "Footer — default exported component",
+  "Wave bars — N (default 23) horizontal white divs with ref-driven transform",
+  "IntersectionObserver — starts/stops the RAF loop based on visibility",
+  "Inline circular logo SVG — decorative copyright glyph"
+ ],
+ "key_features": [
+  "Configurable barCount (default 23)",
+  "IntersectionObserver gates the RAF loop to visible state",
+  "Sine-wave offset accumulation per bar",
+  "Responsive: lg:h-screen, full-height on large screens",
+  "Left + right link groups via props",
+  "Copyright text with inline circular SVG logo",
+  "Back-to-top button (no handler — consumer wires it)",
+  "Sky-400 hover colour on links"
+ ],
+ "interactions": [
+  "Scrolling the footer into view starts the wave animation",
+  "Hovering links changes colour to sky-400",
+  "Back-to-top button is a static <button> (no scroll behaviour)"
+ ],
+ "when_to_use": [
+  "Cinematic marketing site footers",
+  "Portfolio sites wanting a memorable ending",
+  "Anywhere a full-height footer with motion fits",
+  "Brand-heavy sites that want a wave reveal"
+ ],
+ "when_not_to_use": [
+  "Apps needing a compact footer (this is full-height)",
+  "Sites where the RAF loop's continuous running is a battery concern — though it is gated by IntersectionObserver"
+ ],
+ "accessibility_notes": "Footer is a real <footer>. Links are <a>. The wave container is aria-hidden='true'. The 'Back to top' button has no onClick handler — consumers must wire scroll-to-top. No aria-label on the back-to-top button.",
+ "customization_guide": "Pass leftLinks, rightLinks, copyrightText, barCount (default 23) via props. The wave animation timing (t += 0.1 per frame) and amplitude (20 * sin) are hardcoded in the animateWave function. The sky-400 hover colour is hardcoded — replace to retheme.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 152,
+ "tags": [
+  "footer",
+  "wave-animation",
+  "requestanimationframe",
+  "intersection-observer",
+  "tailwind",
+  "marketing",
+  "cinematic",
+  "black",
+  "sine-wave",
+  "scroll-animation"
+ ],
+ "similar_components": [
+  "talen-520/sine-wave-dots"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

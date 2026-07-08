@@ -1,0 +1,94 @@
+{
+ "uid": "ln-dev7/components/ln-dev7/visualize-booking",
+ "name": "visualize-booking",
+ "slug": "visualize-booking",
+ "author": "ln-dev7",
+ "source_path": "components/ln-dev7/ln-dev7__visualize-booking.tsx",
+ "url": "https://21st.dev/@ln-dev7/components/visualize-booking",
+ "preview_url": "https://cdn.21st.dev/ln-dev7/visualize-booking/default/preview.png",
+ "video_url": "",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 93,
+ "likes": 0,
+ "bookmarks": 377,
+ "created_at": "2025-06-08T22:26:29.794031",
+ "original_prompt": "Here is bookings vizualizationg component",
+ "what_it_does": "An interactive calendar/booking visualization: a dark month grid (SUN–SAT header) showing November 2024 days, with circular meeting-count badges on days that have meetings. Hovering a day bubbles its count badge to a larger centered circle (shared layoutId). A Columns3/Grid toggle button reveals a 'Bookings' side panel listing all meetings (date, time, title, participants, location) with the hovered day's meetings sorted to the top.",
+ "design_language": "Dark Linear-style booking dashboard — zinc-300 text on near-black backgrounds (#1e1e1e day cells, zinc-700/20 for adjacent-month days), shared layoutId morphs the meeting-count circle from corner badge to centered highlight on hover, and a sliding white indicator on the view-toggle button. Framer Motion layout animations drive the side panel reveal and meeting row stagger.",
+ "aesthetic": "Linear-style dark booking calendar with hover-synced side panel",
+ "components_breakdown": [
+  "InteractiveCalendar: forwardRef main component (default export) managing moreView and hoveredDay state",
+  "Day: internal FC rendering a single day cell with optional meeting-count badge and hover-bubble morph",
+  "CalendarGrid: internal FC rendering the 7-column day grid",
+  "DayType: exported TypeScript interface for day shape with optional meetingInfo[]",
+  "DAYS: hardcoded November 2024 calendar data with sample meetings"
+ ],
+ "key_features": [
+  "Dark November 2024 calendar grid (SUN–SAT) with adjacent-month day dimming",
+  "Meeting-count badges on days with meetings (bottom-right corner)",
+  "Shared layoutId morphs badge to larger centered circle on hover",
+  "View toggle button (Columns3/Grid) with sliding white indicator",
+  "'Bookings' side panel listing all meetings (date/time/title/participants/location)",
+  "Hovered day's meetings sorted to top of side panel via useMemo",
+  "AnimatePresence-driven side panel enter/exit",
+  "Per-meeting row stagger animation",
+  "Inline video-icon SVG for meeting location"
+ ],
+ "interactions": [
+  "Hover a day: meeting-count badge morphs to centered circle, side panel re-sorts to show that day's meetings first",
+  "Click view toggle: side panel reveals/hides with slide-in animation",
+  "Hover side panel meeting rows: staggered entrance"
+ ],
+ "when_to_use": [
+  "Booking or scheduling dashboards",
+  "Calendar apps with meeting previews",
+  "Linear/Notion-style productivity dashboards",
+  "Anywhere a month grid + synced meeting list fits"
+ ],
+ "when_not_to_use": [
+  "Light-mode apps (hardcoded dark colors)",
+  "Production calendars (data is hardcoded to Nov 2024)",
+  "Mobile screens (the two-column layout is desktop-first)"
+ ],
+ "accessibility_notes": "Day cells are divs with onMouseEnter/Leave — no keyboard equivalent for hover-sort. View toggle is a real button. Meeting rows have no semantic role. No aria-live for the re-sorted panel. Significant a11y gaps for keyboard users.",
+ "customization_guide": "The component takes className only — all data (DAYS array, daysOfWeek) is hardcoded inside the file. To use real data, refactor to accept days and meeting data as props. The dark colors (#1e1e1e, zinc-700/20) are fixed in the DAYS classNames strings.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 470,
+ "tags": [
+  "calendar",
+  "booking",
+  "dashboard",
+  "dark",
+  "framer-motion",
+  "tailwind",
+  "lucide-react",
+  "layout-animation",
+  "hover-animation",
+  "linear-style",
+  "scheduling"
+ ],
+ "similar_components": [
+  "ln-dev7/member-list",
+  "ln-dev7/issue-grid",
+  "lavikatiyar/seat-selection"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

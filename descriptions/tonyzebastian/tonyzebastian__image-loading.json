@@ -1,0 +1,94 @@
+{
+ "uid": "tonyzebastian/components/tonyzebastian/image-loading",
+ "name": "image-loading",
+ "slug": "image-loading",
+ "author": "tonyzebastian",
+ "source_path": "components/tonyzebastian/tonyzebastian__image-loading.tsx",
+ "url": "https://21st.dev/@tonyzebastian/components/image-loading",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-01T00:00:00",
+ "original_prompt": null,
+ "what_it_does": "Displays a grid-based loading placeholder (circles or squares) that blinks while an image loads, then samples the average color of each grid cell from the loaded image using an off-screen 2D canvas, expands the cells to fill gaps, fades them out with staggered random delays, and crossfades the real image into view. The result is a smooth 'pixel reveal' transition from a colored grid mosaic into the final photograph.",
+ "design_language": "Procedural, canvas-assisted image loader built around a four-state machine (isLoading → isTransitioning → isFadingOut → showImage). Cells are generated programmatically from gridSize + cellGap and styled entirely via inline CSSProperties (absolute positioning, transitions on background-color, width, height, left, top, opacity). A @keyframes blink animation drives the loading shimmer, with per-cell random blink delays and initial opacities between 0.3 and 1.0 for organic motion.",
+ "aesthetic": "Tech-forward, generative image reveal — blinking grid cells that morph into a colored mosaic before dissolving into the final photo.",
+ "components_breakdown": [
+  "ImageLoader — root component with full state machine and prop-driven configuration",
+  "Grid cell generator (useEffect) — builds GridCell[] from dimensions, gridSize, cellGap with random blink/fade delays and initial opacities",
+  "sampleColorFromRegion (useCallback) — reads pixel data from an off-screen 2D canvas, averaging every 4th pixel for performance",
+  "processImage (useCallback) — orchestrates the transition: draw image to canvas, sample per-cell colors, advance through states with setTimeout chains, honoring a loadingDelay minimum",
+  "Image load detection (useEffect) — listens for img load or handles cached complete images",
+  "getCellStyle (useCallback) — returns inline CSSProperties per cell per state (loading / transitioning / fading)",
+  "Render layer — grid overlay div (z-10, pointer-events-none) + absolutely positioned <img> with opacity transition"
+ ],
+ "key_features": [
+  "Four-state transition: blink grid → sample & expand cells → fade out → reveal image",
+  "Per-cell random blink and fade delays for organic motion",
+  "Canvas-based per-region color sampling (every 4th pixel for performance)",
+  "Configurable grid size, cell shape (circle / square), gap, color, blink speed, transition durations, and minimum loading delay",
+  "Honors a minimum loadingDelay so transitions don't feel too fast on cached images",
+  "onLoad callback fired once processing completes",
+  "crossOrigin='anonymous' on img for CORS-safe canvas reads",
+  "willReadFrequently canvas hint for performance"
+ ],
+ "interactions": [
+  "Purely autonomous — no user input; transitions are timer-driven",
+  "Cells expand to fill gaps (gridSize → gridSize + cellGap) during transition",
+  "Image fades in (opacity 0 → 1 over 300ms) once cells are expanded",
+  "Cells fade out with per-cell random delay (0 → fadeOutDuration)"
+ ],
+ "when_to_use": [
+  "Portfolio or photography sites wanting a premium image reveal",
+  "Hero images where a memorable loading animation elevates perceived quality",
+  "Galleries with crossOrigin-friendly image hosts"
+ ],
+ "when_not_to_use": [
+  "CrossOrigin-restricted images (canvas will be tainted and sampling fails)",
+  "Performance-critical lists with many images (heavy canvas + DOM work per image)",
+  "SSR-only contexts — requires document / window / canvas at runtime",
+  "Accessibility-critical contexts needing immediate image availability"
+ ],
+ "accessibility_notes": "The img accepts an alt prop (defaults to empty string) but is hidden behind the grid overlay until reveal; always provide alt text and consider a noscript fallback for users with JS disabled.",
+ "customization_guide": "Tune gridSize (default 20), cellShape ('circle' | 'square'), cellGap, cellColor, blinkSpeed, transitionDuration, fadeOutDuration, and loadingDelay via props; pass width / height to control dimensions; provide an onLoad callback for analytics or chaining.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 302,
+ "tags": [
+  "image-loader",
+  "loading-animation",
+  "canvas",
+  "grid",
+  "pixel-reveal",
+  "transition",
+  "placeholder",
+  "generative",
+  "client-component",
+  "image"
+ ],
+ "similar_components": [
+  "image-loader",
+  "blurhash-image",
+  "skeleton-image",
+  "progressive-image",
+  "image-placeholder"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

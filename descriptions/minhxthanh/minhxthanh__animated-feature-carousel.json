@@ -1,0 +1,95 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/animated-feature-carousel",
+ "name": "animated-feature-carousel",
+ "slug": "animated-feature-carousel",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__animated-feature-carousel.tsx",
+ "url": "https://21st.dev/@thanh/components/animated-feature-carousel",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/animated-feature-carousel/default/preview.1749003393329.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/animated-feature-carousel/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 690,
+ "likes": 0,
+ "bookmarks": 1106,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "an animated feature carousel that auto-advances through product steps",
+ "what_it_does": "Renders a 4-step product feature carousel that auto-advances every 5 seconds. Each step shows a step number, title, description, and a set of product screenshot images positioned absolutely with staggered slide/scale animations. A horizontal step nav below lets users jump to any step, with completed steps showing a checkmark. The card surface tracks mouse position via motion values for a spotlight effect.",
+ "design_language": "Modern SaaS marketing aesthetic with a clean white (or dark mode) rounded card, sky-blue accent (#0284c7) for the active step, neutral-200/800 borders, and shadow-2xl product screenshots. AnimatePresence handles step transitions with slide and fade variants. Typography is tight and bold (text-2xl/3xl tracking-tight).",
+ "aesthetic": "Polished SaaS feature walkthrough with mouse-tracking spotlight and spring animations.",
+ "components_breakdown": [
+  "useNumberCycler — custom hook for 5s auto-cycling with manual setStep override",
+  "useIsMobile — matchMedia hook that disables mouse tracking on touch devices",
+  "FeatureCard — wraps content with mouse-position motion values that drive a CSS variable spotlight",
+  "StepsNav — accessible <nav> with role=list of buttons, completed checkmarks, focus-visible rings",
+  "AnimatedStepImage — framer-motion-wrapped image with fadeInScale / slideInLeft / slideInRight presets",
+  "FeatureCarousel (named export) — top-level carousel composing all of the above"
+ ],
+ "key_features": [
+  "Auto-cycling steps every 5s via useNumberCycler, with manual override on nav click",
+  "Three animation presets (fadeInScale, slideInLeft, slideInRight) defined as Variants",
+  "Mouse-tracking spotlight via useMotionValue + useMotionTemplate writing to --x/--y CSS vars",
+  "Image error fallback to a placehold.co placeholder",
+  "Dark mode classes throughout (dark:bg-neutral-900, dark:text-sky-500, etc.)",
+  "Mobile detection disables mouse tracking for performance",
+  "Accessible nav with aria-label='Progress' and focus-visible ring utilities"
+ ],
+ "interactions": [
+  "Auto-advance every 5 seconds through 4 steps",
+  "Click a step nav button to jump to that step (resets the timer)",
+  "Mouse moves over the card to drive a spotlight position",
+  "Hover step nav buttons for bg-neutral-200 background",
+  "Focus nav buttons reveal a sky-500 focus-visible ring"
+ ],
+ "when_to_use": [
+  "SaaS product pages that want to walk through 3-5 key features",
+  "Onboarding sections with sequential screenshot showcases",
+  "Marketing pages that want an auto-cycling story with manual control",
+  "Anywhere dark mode parity is required"
+ ],
+ "when_not_to_use": [
+  "Pages without framer-motion and clsx installed",
+  "Use cases that need more than 4 hardcoded steps (TOTAL_STEPS is a const)",
+  "Contexts where auto-advancing carousels hurt comprehension"
+ ],
+ "accessibility_notes": "The step nav uses semantic <nav aria-label='Progress'>, role='list', proper button elements with focus-visible rings, and a focus-visible:ring-offset. Images have alt text. However, auto-advancement cannot be paused via keyboard, which can be disorienting for screen-reader users.",
+ "customization_guide": "Replace the `steps` array (id, name, title, description) with your own copy. Pass an `image` prop with step1img1, step1img2, step2img1, step2img2, step3img, step4img URLs. Adjust TOTAL_STEPS and the useNumberCycler interval (5000ms) for pacing. Each step image's class can be overridden via props (step1img1Class, etc.).",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 381,
+ "tags": [
+  "carousel",
+  "feature",
+  "marketing",
+  "saas",
+  "framer-motion",
+  "spotlight",
+  "auto-advance",
+  "dark-mode",
+  "tailwind",
+  "showcase",
+  "interactive"
+ ],
+ "similar_components": [
+  "minhxthanh/interactive-selector",
+  "minhxthanh/sticky-scroll-cards-section",
+  "minhxthahn/animated-feature-carousel"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

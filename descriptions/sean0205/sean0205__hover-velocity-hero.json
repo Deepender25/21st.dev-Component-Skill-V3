@@ -1,0 +1,92 @@
+{
+ "uid": "sean0205/sean0205/hover-velocity-hero",
+ "name": "hover-velocity-hero",
+ "slug": "hover-velocity-hero",
+ "author": "sean0205",
+ "source_path": "components/sean0205/sean0205__hover-velocity-hero.tsx",
+ "url": "https://21st.dev/@reui/components/hover-velocity-hero",
+ "preview_url": "https://cdn.21st.dev/sean0205/hover-velocity-hero/default/preview.1751009133752.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 21,
+ "created_at": "2025-06-27T07:25:38.649727",
+ "original_prompt": "An interactive background component with animated objects that respond to hover interactions and customizable colors.",
+ "what_it_does": "A hero-section background component (HoverBackground) that renders a slate-900 to purple-900 gradient with 12 randomly-placed, blurred circle/square objects that infinitely breathe, float, and rotate. On hover, a mouse-tracked parallax shifts each object by a per-object strength factor (springs with stiffness 300 / damping 30), 20 white particles float upward, and the container scales 1.02x. The animated background-position loops for an aurora-like movement.",
+ "design_language": "Cyberpunk gradient hero: dark slate/purple base, semi-transparent cyan/purple/fuchsia/violet/blue/indigo blurred shapes with white/10 borders, ambient radial white glow that pulses. Heavy use of backdrop-blur-sm and motion springs for a layered, depth-rich feel.",
+ "aesthetic": "Futuristic SaaS / dev-tool marketing hero with aurora gradient and parallax depth.",
+ "components_breakdown": [
+  "HoverBackground — main component (the only export besides the type)",
+  "HoverBackgroundProps — type with objectCount (1-12), colors: {background, objects[], glow}, plus HTMLMotionProps<'div'>"
+ ],
+ "key_features": [
+  "12 (configurable 1-12) randomized objects with circle/square shapes, random position/size/delay/rotation/parallax-strength",
+  "Per-object parallax via useMotionValue + useSpring (stiffness 300, damping 30, slow return on hover-end)",
+  "Infinite breathing animation (scale 0.6 to 0.8, opacity 0.4 to 0.6, rotation, x/y float)",
+  "20 floating particles on hover (opacity/scale/y animation, 3s duration, random delay)",
+  "Animated background-position (0% to 100%) for aurora gradient movement",
+  "Ambient radial white glow that pulses opacity + scale",
+  "whileHover scale 1.5 + boxShadow glow on individual objects",
+  "Configurable color palette (background, object colors, glow shadow color)"
+ ],
+ "interactions": [
+  "Hover container — triggers particle spawn + enables parallax tracking",
+  "Mouse move — mouseX/mouseY motion values update; springs smoothly translate objects",
+  "Hover end — springs return to 0 with slow restSpeed/restDelta for graceful exit",
+  "Hover individual object — scales 1.5x with cyan glow shadow"
+ ],
+ "when_to_use": [
+  "SaaS / dev-tool marketing hero sections",
+  "Portfolio landing backgrounds with motion-react/aurora vibe",
+  "Product launch pages needing a 'wow' first impression",
+  "Dark-mode-aware hero with neon accent palette"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained mobile pages (12 motion objects + 20 particles is heavy)",
+  "Accessibility-critical pages (motion can be distracting; no prefers-reduced-motion guard)",
+  "Content-heavy heroes where the background competes with text",
+  "Apps not using framer-motion / motion"
+ ],
+ "accessibility_notes": "The component renders motion-rich decorative content with no prefers-reduced-motion guard — users with motion sensitivity may find it distracting. The background is decorative and should be paired with high-contrast text; ensure foreground content meets WCAG AA contrast against the dark gradient.",
+ "customization_guide": "Pass colors: {background, objects[], glow} to swap the palette. objectCount tunes the number of floating shapes. The spring stiffness/damping and parallax multiplier (x15) are hardcoded but easy to edit. Children render in a relative z-10 layer above the effects.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 213,
+ "tags": [
+  "hero",
+  "background-effect",
+  "framer-motion",
+  "motion",
+  "parallax",
+  "aurora",
+  "gradient",
+  "particles",
+  "cyberpunk",
+  "marketing",
+  "dark-mode",
+  "hover-animation",
+  "spring-animation"
+ ],
+ "similar_components": [
+  "sean0205/3d-testimonails",
+  "sean0205/svg-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

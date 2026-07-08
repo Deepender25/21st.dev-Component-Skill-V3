@@ -1,0 +1,94 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/ruixen-upload-input",
+ "name": "ruixen-upload-input",
+ "slug": "ruixen-upload-input",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__ruixen-upload-input.tsx",
+ "url": "https://21st.dev/@ruixenui/components/ruixen-upload-input",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/ruixen-upload-input/default/preview.1758446482275.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/ruixen-upload-input/default/video.1758446482275.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-21T09:21:26.235752",
+ "original_prompt": null,
+ "what_it_does": "Renders a two-zone image upload component: a left preview pane and a right info pane inside a rounded bordered card. Users drag-and-drop or click to select an image (max 5MB); the component validates type/size, simulates upload progress with a 10%-per-80ms interval, then renders a next/image preview with a bottom progress bar and a remove X button.",
+ "design_language": "Polished dropzone with a left zinc-100 pane holding the preview or a large ImagePlus placeholder, and a right white pane with filename, size and a top-right X. Drag-over state swaps border to indigo-400 with a soft indigo tint and shadow.",
+ "aesthetic": "Refined image upload card, dual-pane and reactive.",
+ "components_breakdown": [
+  "Input_02 (default export) — dropzone card with preview, info pane and progress bar",
+  "useFileInput hook — manages fileName, fileSize, error, fileInputRef, validation and clearFile",
+  "validateAndSetFile — checks accept and maxSize, sets error or filename/size",
+  "simulateUpload — setInterval incrementing uploadProgress 10% per 80ms then FileReader preview",
+  "Preview pane — next/image with fill object-cover plus bottom progress bar",
+  "Info pane — filename, size in MB, X remove button"
+ ],
+ "key_features": [
+  "Drag-and-drop with visual indigo drag-over state",
+  "Click-to-select via hidden file input",
+  "File type and 5MB max-size validation with error messages",
+  "Simulated upload progress (10% per 80ms interval)",
+  "next/image preview via FileReader.readAsDataURL",
+  "Bottom progress bar over the preview while uploading",
+  "Remove button clears file, preview and progress",
+  "Keyboard-accessible dropzone with role='button' tabIndex=0"
+ ],
+ "interactions": [
+  "Drag a file over to highlight the dropzone indigo",
+  "Click or press Enter/Space to open the file picker",
+  "Drop or select a file to validate and start simulated upload",
+  "Watch progress bar fill on the preview",
+  "Click the X to remove the file"
+ ],
+ "when_to_use": [
+  "Single-image upload forms (avatars, covers, etc.)",
+  "Card-style upload widgets in admin panels",
+  "Marketing forms needing polished upload UX",
+  "Apps wanting client-side validation before server upload"
+ ],
+ "when_not_to_use": [
+  "Multi-file upload flows (this handles one file)",
+  "Production uploads without wiring the real upload call"
+ ],
+ "accessibility_notes": "The dropzone has role='button' and tabIndex=0 with Enter/Space keydown handlers, which is good. The remove X button is type='button' with stopPropagation but lacks aria-label. The error message is rendered but not associated to the input via aria-describedby.",
+ "customization_guide": "Replace simulateUpload with your real upload API call. Adjust accept and maxSize in useFileInput options. The two-column layout collapses to single column on small screens via sm:grid-cols-2. Swap indigo for your brand color via the Tailwind classes.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 221,
+ "tags": [
+  "upload",
+  "input",
+  "drag-and-drop",
+  "image-preview",
+  "next-image",
+  "tailwind",
+  "forms",
+  "validation",
+  "progress",
+  "interactive"
+ ],
+ "similar_components": [
+  "ruixen.ui/advanced-image-uploader",
+  "ruixen.ui/stacked-cards-upload",
+  "ruixen.ui/sketchpad-dropzone"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

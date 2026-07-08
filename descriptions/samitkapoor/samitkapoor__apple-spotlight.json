@@ -1,0 +1,92 @@
+{
+ "uid": "samitkapoor/components/samitkapoor/apple-spotlight",
+ "name": "apple-spotlight",
+ "slug": "apple-spotlight",
+ "author": "samitkapoor",
+ "source_path": "components/samitkapoor/samitkapoor__apple-spotlight.tsx",
+ "url": "https://21st.dev/@samitkapoor/components/apple-spotlight",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": "A beautiful search component inspired by macOS Spotlight.",
+ "what_it_does": "Renders a macOS Spotlight-style search overlay: a centered search input with a Search icon, a placeholder that updates as you hover shortcuts or search results, and a list of search results (Twitter, Safari, Mail, Calendar, Notes, Photos, System Settings, Terminal, Finder, Messages, Music) that appears as you type. Four shortcut buttons (Apps, Files, Actions, Clipboard) fan out to the right of the input when the search is empty. An SVG blob filter (feGaussianBlur + feColorMatrix) gives the overlay a gooey organic look on entrance/exit.",
+ "design_language": "Apple Spotlight aesthetic — neutral-100 backdrop-blur-xl rounded pill, neutral-100 search results container with rounded-b-3xl, lucide icons at size-7 stroke-1.4, and an SVG feGaussianBlur+feColorMatrix blob filter that morphs the search bar's edges on enter/exit. Spring physics (stiffness 550, damping 50) drive the entrance/exit.",
+ "aesthetic": "macOS Spotlight search overlay with blob filter and shortcut fan-out",
+ "components_breakdown": [
+  "AppleSpotlight — named-export overlay composing SpotlightInput, optional SearchResultsContainer and ShortcutButton fan-out",
+  "SpotlightInput — input with Search icon and animated SpotlightPlaceholder that reflects hovered shortcut/result",
+  "SearchResultsContainer — animated list of SearchResultCard items with staggered opacity entrance",
+  "SearchResultCard — link card with icon, label, description and ChevronRight",
+  "ShortcutButton — circular icon link that fades in on hover",
+  "SVGFilter — inline feGaussianBlur+feColorMatrix filter for the blob morph"
+ ],
+ "key_features": [
+  "macOS Spotlight-style overlay with backdrop blur",
+  "SVG blob filter (feGaussianBlur + feColorMatrix 18/-9) for organic edges",
+  "Spring-animated entrance/exit (stiffness 550, damping 50)",
+  "Placeholder text dynamically reflects hovered shortcut or search result",
+  "Search results filter as you type (results are static in this demo)",
+  "Four shortcut buttons fan out from the right when search is empty",
+  "Auto-focus input on mount",
+  "Click outside closes the overlay (via handleClose on backdrop)",
+  "AnimatePresence popLayout for smooth placeholder swaps",
+  "Eleven pre-defined search results (Twitter, Safari, Mail, etc.)"
+ ],
+ "interactions": [
+  "Click outside the search container to close the overlay",
+  "Type to reveal search results",
+  "Hover a shortcut to update the placeholder and highlight it",
+  "Hover a search result to update the placeholder",
+  "Click a shortcut or search result to navigate (links open in new tab)"
+ ],
+ "when_to_use": [
+  "App command palettes or global search overlays",
+  "Marketing sites that want a memorable spotlight-style search",
+  "macOS-inspired product UIs"
+ ],
+ "when_not_to_use": [
+  "Mobile UIs — the overlay is full-screen and shortcuts fan horizontally",
+  "Apps that can't afford the SVG blob filter (it's GPU-expensive on low-end devices)"
+ ],
+ "accessibility_notes": "The input is auto-focused on mount, which can trap screen readers. Click-outside closes the overlay but there's no Escape handler. Search results are anchor links with descriptive text (good). The blob filter is decorative. No aria-live region announces results count.",
+ "customization_guide": "Pass shortcuts (array of {label, icon, link}), isOpen and handleClose as props. The hardcoded searchResults array (Twitter, Safari, Mail, etc.) should be replaced with real search logic. The blob filter is defined inline in SVGFilter — adjust stdDeviation or feColorMatrix values for a different morph. Spring stiffness/damping are constants in the motion props.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 447,
+ "tags": [
+  "search",
+  "spotlight",
+  "macos",
+  "command-palette",
+  "framer-motion",
+  "blob-filter",
+  "svg-filter",
+  "spring-animation",
+  "overlay",
+  "shortcuts"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,90 @@
+{
+ "uid": "trophyso/components/trophyso/points-awards",
+ "name": "points-awards",
+ "slug": "points-awards",
+ "author": "trophyso",
+ "source_path": "components/trophyso/trophyso__points-awards.tsx",
+ "url": "https://21st.dev/@trophyso/components/points-awards",
+ "preview_url": "https://cdn.21st.dev/larsen66/points-awards/default/preview.1779985996522.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 1,
+ "likes": 0,
+ "bookmarks": 24,
+ "created_at": "2026-05-28T16:33:20.911119",
+ "original_prompt": "",
+ "what_it_does": "Renders a transaction-history list of points awards. Each row shows a formatted date, the user's total points after the award, the awarded delta (with + prefix for positive), and a circular icon badge representing the trigger type. Hovering the icon reveals a Radix tooltip with the award description (e.g. metric name, achievement name, streak length, time interval).",
+ "design_language": "Tabular ledger style with three-column grid (date / total+delta / trigger icon). Uses cva-free Tailwind utilities and CSS variables for theming. Trigger icons are mapped from type strings to lucide icons (Target, Award, Flame, Clock, UserPlus) with Sparkles as fallback. Dividers separate rows; green-600 is used for the delta amount.",
+ "aesthetic": "Points transaction history, fintech-statement aesthetic for gamification.",
+ "components_breakdown": [
+  "PointsAwards (forwardRef) — list container with role=list",
+  "Award row — three-column grid (date, total+delta, trigger icon)",
+  "Trigger icon — circular badge with tooltip",
+  "TooltipPrimitive — Radix tooltip showing award description",
+  "Helper functions — triggerIcon mapping, awardActionDescription, default formatters"
+ ],
+ "key_features": [
+  "Five trigger-type icons: metric (Target), achievement (Award), streak (Flame), time (Clock), user_creation (UserPlus), with Sparkles fallback",
+  "Auto-generated action descriptions from trigger data (metric name + threshold, achievement name, streak length, time interval)",
+  "Customizable formatters for total points, awarded points, and date via props",
+  "Radix tooltip on hover of trigger icon with full description",
+  "Green delta coloring for positive awards",
+  "role=list/listitem with aria-label='Points awards history'",
+  "Tooltip trigger has aria-label with summary"
+ ],
+ "interactions": [
+  "Hover trigger icon → Radix tooltip appears with award description",
+  "No click handling — purely presentational history view"
+ ],
+ "when_to_use": [
+  "Points transaction history on profile or wallet pages",
+  "Audit-style 'how did I earn these points' breakdowns",
+  "Gamification dashboards showing reward provenance",
+  "Anywhere a points ledger with trigger context is useful"
+ ],
+ "when_not_to_use": [
+  "Aggregate points visualizations (use points-chart instead)",
+  "When you need filtering or pagination (not built in)",
+  "Apps avoiding Radix tooltip dependency"
+ ],
+ "accessibility_notes": "Uses role=list/listitem with aria-label='Points awards history'. Tooltip trigger has aria-label with the full description ('+X — description') so screen readers get context without hovering. Tooltip content is hidden from non-hover/focus contexts.",
+ "customization_guide": "Three formatter props (formatTotalPoints, formatAwardedPoints, formatDate) cover most presentation tweaks. The trigger-icon map is hardcoded — extend triggerIconMap to add new types. The grid columns (7rem / 1fr / auto) are hardcoded inline — adjust the style string to change column widths.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-tooltip",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 179,
+ "tags": [
+  "points",
+  "awards",
+  "history",
+  "ledger",
+  "gamification",
+  "tooltip",
+  "radix",
+  "transaction",
+  "trophyso",
+  "dashboard"
+ ],
+ "similar_components": [
+  "trophyso/points-chart",
+  "trophyso/points-badge",
+  "trophyso/points-levels-list"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

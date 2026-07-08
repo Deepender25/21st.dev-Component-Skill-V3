@@ -1,0 +1,84 @@
+{
+ "uid": "designali-in/components/designali-in/compare-table",
+ "name": "compare-table",
+ "slug": "compare-table",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__compare-table.tsx",
+ "url": "https://21st.dev/@aliimam/components/compare-table",
+ "preview_url": "https://cdn.21st.dev/designali-in/compare-table/default/preview.1756979237100.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 14,
+ "likes": 0,
+ "bookmarks": 22,
+ "created_at": "2025-09-04T09:47:21.132635",
+ "original_prompt": "A simple pricing section",
+ "what_it_does": "Renders a pricing comparison table with a sticky header row showing three plans (Free, Pro, Startup) and 9 feature rows. Each cell shows a yellow Check (lucide) if the plan's level includes that feature, or a muted dash otherwise. Feature inclusion is hierarchical: 'starter' features show on starter+pro+all, 'pro' features show on pro+all, 'all' features show only on all. Plans have monthly/yearly price data and Pro is marked popular.",
+ "design_language": "Minimalist pricing matrix — bordered cells, sticky header (top-20) with light/dark neutral background, plan columns at responsive widths (w-20 md:w-40 lg:w-60 xl:w-68), yellow Checks for included features and muted dashes for excluded. Calm SaaS-pricing aesthetic.",
+ "aesthetic": "Minimalist pricing comparison table with sticky header and check/dash cells.",
+ "components_breakdown": [
+  "CompareTable: exported wrapper rendering PricingTable with hardcoded `features` (9 items) and `plans` (3 plans)",
+  "PricingTable: reusable table component accepting features and plans props",
+  "shouldShowCheck: helper returning whether a plan level includes a feature (starter < pro < all hierarchy)",
+  "Sticky header row: Features label + plan name columns",
+  "Feature rows: feature name + per-plan Check or dash cell"
+ ],
+ "key_features": [
+  "3 plans (Free / Pro / Startup) with monthly + yearly price data",
+  "9 features with hierarchical inclusion (starter / pro / all)",
+  "Sticky header (top-20) with neutral light/dark background",
+  "Yellow lucide Check for included, muted dash for excluded",
+  "Responsive plan column widths (w-20 → md:w-40 → lg:w-60 → xl:w-68)",
+  "PricingTable is reusable (accepts features + plans props)",
+  "Pro plan marked popular (flag in data, not yet visually highlighted)"
+ ],
+ "interactions": [
+  "Purely presentational — no interactions"
+ ],
+ "when_to_use": [
+  "SaaS pricing pages needing a feature comparison matrix",
+  "Marketing pages showing plan differences at a glance",
+  "Anywhere a simple check/dash comparison table fits"
+ ],
+ "when_not_to_use": [
+  "Apps without lucide-react installed",
+  "Cases needing detailed plan descriptions or CTAs per column — this is check/dash only",
+  "Pages wanting a card-style pricing layout (this is a table)"
+ ],
+ "accessibility_notes": "The table uses div-based layout (not semantic <table>), so screen readers won't announce row/column relationships. Consider adding role='table' / role='row' / role='cell' or converting to a real <table>. The Check icon is decorative but conveys meaning — add sr-only 'Included' / 'Not included' text.",
+ "customization_guide": "Edit the `features` and `plans` arrays in CompareTable to swap content. The PricingTable component is reusable — pass your own features and plans. Adjust column widths via the cn() classes (w-20 md:w-40 lg:w-60 xl:w-68). The `popular` flag on plans is in data but not yet rendered — add a visual highlight if needed.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 129,
+ "tags": [
+  "table",
+  "pricing",
+  "compare",
+  "marketing",
+  "tailwind",
+  "lucide",
+  "saas"
+ ],
+ "similar_components": [
+  "designali-in/financial-score-cards",
+  "designali-in/payment-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

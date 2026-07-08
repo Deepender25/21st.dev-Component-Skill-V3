@@ -1,0 +1,85 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/scrolling-animation",
+ "name": "scrolling-animation",
+ "slug": "scrolling-animation",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__scrolling-animation.tsx",
+ "url": "https://21st.dev/@thanh/components/scrolling-animation",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/scrolling-animation/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/scrolling-animation/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 873,
+ "likes": 0,
+ "bookmarks": 1247,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a sticky hero where 8 profile photos orbit outward on scroll, revealing a centered headline",
+ "what_it_does": "Renders a 200vh page with a sticky 100vh hero containing a nested-ring composition: an outer 600px circle, a 500px ring, and a 400px gradient-ringed center containing 8 profile photos positioned at 8 compass angles. As the user scrolls (0-500px), an `expandRadius` grows from 0 to 300px, pushing the photos outward along their angle vectors. After 250px of scroll, a centered headline ('Empowering Every User') and subcopy fade in.",
+ "design_language": "Modern SaaS hero with concentric rings (gray-700, blue-800 borders), a purple-pink-red gradient ring (purple-400 → pink-500 → red-500), 8 avatar tiles with white borders and shadow-lg, and a centered two-line headline with subcopy. Dark mode flips the palette. The scroll-driven orbit expansion is the centerpiece.",
+ "aesthetic": "SaaS hero with 8 avatars orbiting outward on scroll, revealing a centered headline.",
+ "components_breakdown": [
+  "HomePage (named export) — 200vh page with sticky 100vh hero, scroll listener, 8 profile images positioned at 8 angles via cos/sin, and a fade-in headline"
+ ],
+ "key_features": [
+  "Window scroll listener updates scrollY state",
+  "animationProgress = min(scrollY/500, 1) drives expandRadius (0 → 300px)",
+  "8 profile images at 8 compass angles (0, π/4, π/2, ..., 7π/4) using Math.cos/Math.sin",
+  "Per-avatar transform: translate(cos(θ)*r, sin(θ)*r) px",
+  "Conditional border appearance at scrollY thresholds (100, 300)",
+  "Headline + subcopy fade in at scrollY > 250",
+  "Dark mode support throughout (dark:from-purple-600, dark:border-gray-700, etc.)",
+  "Nested ring composition with 600/500/400px circles"
+ ],
+ "interactions": [
+  "Scroll down — 8 avatars expand outward along their compass angles over 500px of scroll",
+  "Continue scrolling — headline 'Empowering Every User' + subcopy fade in at 250px",
+  "Border rings appear at 100px and 300px scroll thresholds"
+ ],
+ "when_to_use": [
+  "SaaS marketing heroes that want a scroll-driven avatar orbit reveal",
+  "Community or team pages showcasing many people",
+  "AI product heroes with a 'for everyone' message",
+  "Anywhere a centered headline + radial avatars composition fits"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts — the 600px outer circle and 8 avatars will overflow on small screens",
+  "Apps where window.scrollY hijacking conflicts with other scroll behavior",
+  "Pages requiring strict reduced-motion support"
+ ],
+ "accessibility_notes": "Images have alt text ('Profile 1' ... 'Profile 8'). Headlines use semantic h1. The scroll-driven animation has no reduced-motion fallback. The 8 avatars are decorative but not marked aria-hidden. No keyboard-equivalent for the scroll reveal.",
+ "customization_guide": "Swap the 8 profile image URLs in the JSX. Adjust the expandRadius formula (animationProgress * 300) and the 500px divisor to tune the orbit speed. The headline and subcopy can be edited inline. The gradient ring colors (purple-400 → pink-500 → red-500) can be retuned via Tailwind classes.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 157,
+ "tags": [
+  "scroll-animation",
+  "hero",
+  "avatar",
+  "orbit",
+  "marketing",
+  "saas",
+  "tailwind",
+  "dark-mode",
+  "interactive",
+  "reveal"
+ ],
+ "similar_components": [
+  "minhxthanh/arc-gallery-hero-component",
+  "minhxthanh/carousel-circular-image-gallery",
+  "minhxthanh/sticky-scroll-cards-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

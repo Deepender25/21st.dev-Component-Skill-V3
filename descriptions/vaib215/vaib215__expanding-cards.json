@@ -1,0 +1,88 @@
+{
+ "uid": "vaib215/components/vaib215/expanding-cards",
+ "name": "expanding-cards",
+ "slug": "expanding-cards",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__expanding-cards.tsx",
+ "url": "https://21st.dev/@vaib215/components/expanding-cards",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "An expanding-cards layout where one card is 'active' (takes 5fr of grid space) and the rest are collapsed (1fr). Hovering, focusing, or clicking a card makes it active and collapses the others. On desktop the active card expands horizontally (grid-template-columns with 5fr/1fr/1fr/...); on mobile it expands vertically (grid-template-rows). Active card images go from grayscale+scale-110 to color+scale-100, and the title rotates 90° when collapsed.",
+ "design_language": "Shadcn-influenced image cards with grayscale-to-color hover transition. Each card has an absolute-positioned object-cover image, a black gradient overlay (from-black/80 via-black/40 to-transparent), and content positioned at the bottom. Collapsed cards show the title rotated 90° origin-left; active cards show icon, title, and description stacked.",
+ "aesthetic": "Editorial expanding-cards image grid — gallery-style with grayscale-to-color hover reveal.",
+ "components_breakdown": [
+  "ExpandingCards: forwardRef component with activeIndex state and isDesktop responsive state",
+  "gridStyle useMemo: builds grid-template-columns (desktop) or grid-template-rows (mobile) with 5fr for active, 1fr for others",
+  "Per-card li: image with grayscale+scale-110 → color+scale-100 transition on active",
+  "CardItem type: { id, title, description, imgSrc, icon, linkHref }"
+ ],
+ "key_features": [
+  "Active card expands to 5fr; collapsed cards shrink to 1fr",
+  "Responsive: horizontal grid on desktop, vertical grid on mobile (window.innerWidth >= 768)",
+  "Images go grayscale+scale-110 → color+scale-100 on active",
+  "Collapsed titles rotate 90° origin-left; active titles show icon + title + description",
+  "Hover, focus, and click all trigger active state",
+  "Staggered content reveal (delay-75 icon, delay-150 title, delay-225 description)"
+ ],
+ "interactions": [
+  "Mouse enter card: triggers activeIndex",
+  "Focus card: triggers activeIndex (keyboard accessible via tabIndex=0)",
+  "Click card: triggers activeIndex",
+  "Active card: image colorizes and scales down; collapsed cards stay grayscale"
+ ],
+ "when_to_use": [
+  "Portfolio or product showcases where one item should be featured at a time",
+  "Travel/destination listings where users browse by hovering",
+  "Feature galleries with editorial imagery"
+ ],
+ "when_not_to_use": [
+  "For text-heavy content (the collapsed state hides descriptions)",
+  "On touch-only devices (hover doesn't fire, but click does — degraded)",
+  "Where the 5fr expansion feels too aggressive"
+ ],
+ "accessibility_notes": "Cards have tabIndex=0 and onFocus handler so keyboard users can navigate. data-active attribute drives styling via group-data selector. However, there's no aria-expanded or role='button' — consider adding these. The collapsed 90°-rotated title may be hard to read for some users.",
+ "customization_guide": "Pass `items: CardItem[]` (with id, title, description, imgSrc, icon, linkHref) and optional `defaultActiveIndex`. Adjust the 5fr/1fr ratio by editing the gridStyle useMemo. Change the breakpoint by editing the `768` in handleResize. To adjust the content reveal delays, edit the `delay-75/150/225` classes.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 131,
+ "tags": [
+  "card-grid",
+  "expanding-cards",
+  "image-gallery",
+  "tailwind",
+  "shadcn",
+  "lucide",
+  "hover-animation",
+  "responsive",
+  "marketing",
+  "portfolio",
+  "design-system"
+ ],
+ "similar_components": [
+  "vaib215/shuffle-grid",
+  "vaib215/category-list"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,86 @@
+{
+ "uid": "n38693842/components/n38693842/ripple-button",
+ "name": "ripple-button",
+ "slug": "ripple-button",
+ "author": "n38693842",
+ "source_path": "components/n38693842/n38693842__ripple-button.tsx",
+ "url": "https://21st.dev/@n38693842/components/ripple-button",
+ "preview_url": "https://cdn.21st.dev/n38693842/ripple-button/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A button that spawns a black ink-style circular ripple at the mouse enter position, expands it to fill the button on hover, follows the cursor while hovered, then collapses back to a new ripple at the exit point on mouse leave. The ripple fill swaps text color from dark teal to white, creating an ink-wipe transition.",
+ "design_language": "Material-inspired ripple fill with a dashed border outline. Dark teal text on white default state, inverts to white on black during hover. Rounded-sm shape with subtle shadow.",
+ "aesthetic": "minimalist ink-fill button with dashed border",
+ "components_breakdown": [
+  "RippleButton: button with enter/move/leave handlers managing a single motion.span ripple that scales 0->1 on enter and 1->0 on exit",
+  "Component: demo wrapper rendering RippleButton with alert onClick"
+ ],
+ "key_features": [
+  "Single ripple element repositioned via state {x, y, size}",
+  "Ripple size = max(width, height) * 2 to fully cover button",
+  "Cursor-follow during hover updates x/y without re-animating scale",
+  "On leave, ripple collapses to cursor exit point with onAnimationComplete cleanup",
+  "600ms ease-out color transition between teal-text and white-text states",
+  "Dashed border-black/50 outline as decorative trim"
+ ],
+ "interactions": [
+  "Mouse enter spawns expanding ripple at cursor position",
+  "Mouse move while hovered tracks cursor with the ripple center",
+  "Mouse leave collapses ripple at exit point and removes it",
+  "Click triggers onClick handler (demo shows alert)"
+ ],
+ "when_to_use": [
+  "Hero CTA buttons needing a tactile fill animation",
+  "Portfolio site interactive buttons",
+  "Marketing landing primary action",
+  "Anywhere you want a unique alternative to standard hover color changes"
+ ],
+ "when_not_to_use": [
+  "Touch/mobile interfaces (mouse enter/leave won't fire reliably)",
+  "Forms with many buttons where the animation overhead becomes distracting",
+  "High-density UIs where the dashed border clashes with neighbors"
+ ],
+ "accessibility_notes": "Button is a native <button> with spread props so it inherits keyboard and focus semantics. Color contrast may degrade during the ripple transition (white text on partially black background).",
+ "customization_guide": "Tweak the ripple color by editing bg-black on motion.span, and adjust the text color transition via the hover:text-white class. The 600ms duration and easeOut are hardcoded but easily changed. The dashed border can be swapped to solid by removing border-dashed.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 112,
+ "tags": [
+  "button",
+  "ripple",
+  "hover-animation",
+  "ink-fill",
+  "framer-motion",
+  "interactive",
+  "cta",
+  "minimalist",
+  "cursor-tracking",
+  "tailwind"
+ ],
+ "similar_components": [
+  "nextjsshop/nextjsshop-button",
+  "nextjsshop/sneaky-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,91 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/radial-animated-doodle",
+ "name": "radial-animated-doodle",
+ "slug": "radial-animated-doodle",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__radial-animated-doodle.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/radial-animated-doodle",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/radial-animated-doodle/default/preview.1755223590043.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 311,
+ "likes": 0,
+ "bookmarks": 174,
+ "created_at": "2025-08-14T13:26:30.047813",
+ "original_prompt": null,
+ "what_it_does": "A radial animation of N (default 100) bordered ellipses arranged in a circle, each colored via HSL with hue distributed around the wheel. Each ellipse is sized via a CSS calc using a custom `--move` property (animated 0->1 via @property + @keyframes), and rotates + translates around the center with a staggered delay. The result is a flower-like bloom that pulses in and out indefinitely.",
+ "design_language": "Generative geometric aesthetic — slate-900 background, 100 HSL-rainbow-bordered ellipses arranged radially, with sizes computed via a quadratic `4*move^2 - 4*move + 1` formula that creates a parabolic pulse. The cubic-bezier(0.37, 0, 0.63, 1) easing + alternate direction creates a breathing bloom.",
+ "aesthetic": "Radial bloom of 100 HSL-rainbow ellipses with parabolic pulse.",
+ "components_breakdown": [
+  "RadialAnimation — default export, accepts count, size, duration, hue, className",
+  "items — array of length count (default 100) used as the map index",
+  "Per-item div — absolute positioned, with CSS custom props --i, --width, --height, --del, --color, --move",
+  "Item sizing — --width = size/4 fixed; --height = quadratic formula on --move times size/4 (parabolic pulse)",
+  "Item color — hsl(calc(4turn / count * i), 100%, 50%) distributes hues around the wheel",
+  "Item transform — translate(-50%,-50%) rotate(1turn/count * i) translateY(((size-height)/2) * (.5-move) * 2)",
+  "@keyframes move — animates --move 0 -> 1 with cubic-bezier alternate infinite",
+  "@property --move — registered as <number> so it can be animated"
+ ],
+ "key_features": [
+  "Configurable count (default 100), size (default 80vmin), duration (default 4s), hue (default 240)",
+  "HSL color wheel distribution: each item gets a unique hue via hsl(4turn/count * i, 100%, 50%)",
+  "Parabolic size pulse via quadratic formula (4*move^2 - 4*move + 1) * (size/4)",
+  "@property --move registered as <number> enables smooth CSS variable animation",
+  "Per-item staggered delay: calc(duration / count * 4 * i * -1)",
+  "Radial rotation: 1turn/count * i distributes items around the circle",
+  "Cubic-bezier(0.37, 0, 0.63, 1) easing with alternate direction for breathing bloom"
+ ],
+ "interactions": [
+  "Items continuously pulse size via the --move animation",
+  "Items stagger their animation by index for a wave-like bloom",
+  "The bloom alternates direction (in -> out -> in) infinitely",
+  "No user input — purely ambient"
+ ],
+ "when_to_use": [
+  "Generative art backgrounds that want a radial bloom",
+  "Hero sections where a colorful, breathing pattern fits the brand",
+  "Sections already comfortable with @property CSS",
+  "Pages where CSS-only animation is preferred"
+ ],
+ "when_not_to_use": [
+  "Browsers without @property support (the animation won't run)",
+  "Performance-sensitive pages with many instances (100 divs each animating)",
+  "Sections where the constant motion would distract from content"
+ ],
+ "accessibility_notes": "The component is purely decorative with no semantic content or aria-label. The constant alternate-direction motion may be problematic for motion-sensitive users. There's no reduced-motion fallback.",
+ "customization_guide": "Pass count (default 100), size (default 80vmin), duration (default 4s), hue (default 240), and className. The quadratic size formula and rotation transform are inline CSS calc expressions — adjust the formula for different pulse shapes. The @property --move registration is required for the animation to work.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 64,
+ "tags": [
+  "generative",
+  "radial",
+  "bloom",
+  "css-animation",
+  "hsl",
+  "rainbow",
+  "@property",
+  "background-effect",
+  "geometric"
+ ],
+ "similar_components": [
+  "uniquesonu/animated-svg-background",
+  "uniquesonu/modern-background-paths",
+  "uniquesonu/floating-bubbles-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

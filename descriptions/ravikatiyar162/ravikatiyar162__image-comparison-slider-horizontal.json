@@ -1,0 +1,88 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/image-comparison-slider-horizontal",
+ "name": "image-comparison-slider-horizontal",
+ "slug": "image-comparison-slider-horizontal",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__image-comparison-slider-horizontal.tsx",
+ "url": "https://21st.dev/@ravikatiyar/components/image-comparison-slider-horizontal",
+ "preview_url": "https://cdn.21st.dev/ravikatiyar162/image-comparison-slider-horizontal/default/preview.1753443933843.png",
+ "video_url": "https://cdn.21st.dev/ravikatiyar162/image-comparison-slider-horizontal/default/video.1753443933843.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 82,
+ "likes": 0,
+ "bookmarks": 288,
+ "created_at": "2025-07-25T11:45:40.833519",
+ "original_prompt": "Horizontal Image Comparison Slider – Interactive before/after viewer. Allows users to compare two images with a draggable horizontal handle. Perfect for showcasing edits, retouching, or visual transformations.",
+ "what_it_does": "Renders a horizontal before/after image comparison slider: the right image sits as the bottom layer, the left image is clipped via a polygon clip-path driven by sliderPosition (0-100), and a vertical divider with a draggable handle (ChevronLeft + ChevronRight) lets the user drag to compare. Dragging works via mouse and touch with global event listeners, and the body cursor switches to ew-resize while dragging.",
+ "design_language": "Clean image comparison slider with a 1px backdrop-blur divider, a 12x12 rounded-full glass handle with primary-colored chevrons, and a scale-105 + shadow-2xl shadow-primary/50 effect while dragging. The container is select-none and uses pointer-events-none on images to prevent drag ghosting.",
+ "aesthetic": "draggable before/after image comparison slider with glass handle",
+ "components_breakdown": [
+  "ImageComparisonSlider: forwardRef component with sliderPosition state, isDragging state and container ref",
+  "handleMove: computes new position (0-100) from clientX relative to container",
+  "Global event listeners: mousemove/touchmove/mouseup/touchend added while dragging"
+ ],
+ "key_features": [
+  "Clip-path polygon reveal of left image over right image",
+  "Mouse and touch drag support with global event listeners",
+  "Body cursor switches to ew-resize while dragging",
+  "Glass handle with backdrop-blur and primary chevrons",
+  "role='slider' with aria-valuenow/min/max/orientation/label",
+  "Configurable initialPosition (default 50)"
+ ],
+ "interactions": [
+  "Mouse down or touch start on the container begins dragging",
+  "Mouse move or touch move updates sliderPosition (clamped 0-100)",
+  "Mouse up or touch end stops dragging",
+  "Handle scales 1.05 and glows primary while dragging"
+ ],
+ "when_to_use": [
+  "Before/after image comparison (retouching, edits, transformations)",
+  "Photo editing or restoration showcase sections",
+  "Marketing pages demonstrating visual product improvements",
+  "Portfolio pieces highlighting photo manipulation work"
+ ],
+ "when_not_to_use": [
+  "Pages where global event listeners could conflict with other drag handlers",
+  "Mobile contexts where touch drag conflicts with vertical scroll",
+  "Accessibility-critical contexts (the slider role is set but keyboard arrow handling is not implemented)"
+ ],
+ "accessibility_notes": "The handle has role='slider' with aria-valuenow/min/max/orientation and aria-label, but no keyboard arrow handler is wired, so keyboard users cannot adjust the position. Images have alt text via altLeft/altRight props. The draggable container is select-none.",
+ "customization_guide": "Pass leftImage, rightImage, optional altLeft/altRight and optional initialPosition (default 50) via ImageComparisonSliderProps. The handle size (h-12 w-12) and divider width (1px) are hardcoded. The component fills its parent (w-full h-full) so the consumer controls aspect ratio.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "@/lib/utils"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 160,
+ "tags": [
+  "slider",
+  "image-comparison",
+  "before-after",
+  "draggable",
+  "clip-path",
+  "marketing",
+  "retouching",
+  "interactive",
+  "glass-handle"
+ ],
+ "similar_components": [
+  "ravikatiyar162/image-slider",
+  "ravikatiyar162/bento-gallery",
+  "ravikatiyar162/feature-spotlight"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

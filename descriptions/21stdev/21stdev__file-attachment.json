@@ -1,0 +1,111 @@
+{
+ "uid": "21stdev/21stdev/file-attachment",
+ "name": "FileAttachment",
+ "slug": "file-attachment",
+ "author": "21stdev",
+ "source_path": "components/21stdev/21stdev__file-attachment.tsx",
+ "url": "https://21st.dev/@21st.dev/components/file-attachment",
+ "preview_url": "https://cdn.21st.dev/21st.dev/file-attachment/default/preview.1777386781332.png",
+ "video_url": "https://cdn.21st.dev/21st.dev/file-attachment/default/video.1777386781332.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 81,
+ "created_at": "2026-04-28T14:33:00.244335",
+ "original_prompt": "File/image chip for AI chat input. Renders file icons by extension, image thumbnails, image-only mode, and a hover-revealed remove button. Self-contained port from 21st.dev Agent Elements.",
+ "what_it_does": "Renders a single file/image attachment chip. Two display modes: \"chip\" (default — 8px thumbnail/icon + filename + humanized size) and \"image-only\" (40px square image thumbnail, no filename). Image attachments show the image; non-image files show a Tabler icon chosen by extension (code, data, text, or image). The remove (X) button is a 16px circle that floats outside the top-right corner and is only visible on hover.",
+ "design_language": "Compact attachment chip: neutral-100/80 background at 80% opacity, 6px radius, 8px square thumbnail with 4px inner radius. Filename truncates at max-w-200; size label is 10px neutral-500. Remove button is a bordered white circle that floats outside the chip. Hover state on the whole chip toggles the remove button opacity.",
+ "aesthetic": "Compact file chip with hover-revealed remove button.",
+ "components_breakdown": [
+  "FileAttachment: file/image chip with optional remove button",
+  "getFileIconName: maps extension to icon name (image/code/data/text)",
+  "renderFileIcon: renders the matching Tabler icon",
+  "formatFileSize: humanizes bytes to B/KB/MB"
+ ],
+ "key_features": [
+  "Two display modes: chip (filename + size) and image-only (40px square)",
+  "Extension-based icon mapping (code/data/text/image)",
+  "Image thumbnail via object-cover",
+  "Humanized file size (B/KB/MB)",
+  "Hover-revealed remove button floating outside the chip",
+  "Active scale-[0.97] press feedback on remove",
+  "Dark-mode aware"
+ ],
+ "interactions": [
+  "Hover the chip to reveal the remove (X) button",
+  "Click remove to fire onRemove (with stopPropagation)",
+  "Image-only mode hides filename and shows just the thumbnail"
+ ],
+ "when_to_use": [
+  "Attachment previews inside a chat composer (à la InputBar)",
+  "File lists where each item needs a remove affordance",
+  "Anywhere you need a compact file/image chip"
+ ],
+ "when_not_to_use": [
+  "Lists where remove should always be visible (here it's hover-only)",
+  "Apps that need a multi-file grid (this is one chip per render)",
+  "Apps not using Tabler icons"
+ ],
+ "accessibility_notes": "Remove button is a real <button> but only revealed on hover — unusable for keyboard-only and touch users. Image alt text uses the filename. No aria-label on the remove button (just an X icon).",
+ "customization_guide": "Pass filename (required), id, size, isImage, url, onRemove, and display (\"chip\" | \"image-only\"). The extension→icon map is hardcoded — extend getFileIconName to support more types. To make remove always visible, remove the isHovered gate.",
+ "dependencies": {
+  "runtime": [
+   "@tabler/icons-react",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 167,
+ "tags": [
+  "attachment",
+  "chip",
+  "file-icon",
+  "image-thumbnail",
+  "hover-reveal",
+  "ai-chat",
+  "tabler-icons",
+  "tailwind",
+  "dark-mode",
+  "minimalist"
+ ],
+ "similar_components": [
+  "21stdev/input-bar",
+  "21stdev/user-message",
+  "21stdev/attachment-button"
+ ],
+ "variants": [
+  {
+   "uid": "21stdev/21stdev__file-attachment__removable",
+   "author": "21stdev",
+   "name": "FileAttachment",
+   "slug": "file-attachment",
+   "url": "https://21st.dev/@21st.dev/components/file-attachment/removable",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 21
+  },
+  {
+   "uid": "21stdev/21stdev__file-attachment__image-only",
+   "author": "21stdev",
+   "name": "FileAttachment",
+   "slug": "file-attachment",
+   "url": "https://21st.dev/@21st.dev/components/file-attachment/image-only",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 5
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

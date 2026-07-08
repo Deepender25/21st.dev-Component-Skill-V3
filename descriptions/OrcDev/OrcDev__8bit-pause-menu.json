@@ -1,0 +1,83 @@
+{
+ "uid": "OrcDev/components/OrcDev/8bit-pause-menu",
+ "name": "8bit-pause-menu",
+ "slug": "8bit-pause-menu",
+ "author": "OrcDev",
+ "source_path": "components/OrcDev/OrcDev__8bit-pause-menu.tsx",
+ "url": "https://21st.dev/@OrcDev/components/8bit-pause-menu",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-01T00:00:00",
+ "original_prompt": null,
+ "what_it_does": "Renders an 8-bit pause-menu card with a centered 'Paused' header and three icon+label buttons: RESUME (Pause icon), RESTART (RotateCcw icon), QUIT (Power icon). Each button has a stub console.log action wired in; the menuItems array is module-scoped and not prop-driven.",
+ "design_language": "Pixel-art pause menu. 8bitcn Card with centered header (CardTitle 'Paused') and a flex-col gap-8 stack of full-width 8bitcn Buttons. Each button pairs a lucide-react icon (size-4) with the label, separated by gap-2 — leaning on the chunky 8bitcn Button pixel chrome to carry the visual weight.",
+ "aesthetic": "8-bit console pause menu — three pixel-art icon buttons over a 'Paused' card.",
+ "components_breakdown": [
+  "PauseMenu (default export): Card with header + vertical button stack",
+  "menuItems (module-scoped const): three entries (RESUME/RESTART/QUIT) with lucide icon + console.log action",
+  "Card / CardHeader / CardTitle / CardContent: 8bitcn card primitives",
+  "Button x3: 8bitcn button primitive, each with a lucide-react icon (Pause, RotateCcw, Power) + label"
+ ],
+ "key_features": [
+  "Three default pause-menu items (RESUME, RESTART, QUIT) with lucide-react icons",
+  "Centered header with CardTitle 'Paused'",
+  "Vertical button stack with gap-8 rhythm (looser than MainMenu's gap-4)",
+  "Static — menuItems is module-scoped, refactoring required to customise"
+ ],
+ "interactions": [
+  "Click any button triggers its console.log action (no real navigation wired)",
+  "Buttons inherit 8bitcn default hover/active/focus states"
+ ],
+ "when_to_use": [
+  "Pause overlay for a browser-based retro game",
+  "Demo / showcase piece pairing 8bitcn Button with lucide-react icons",
+  "Retro-themed app needing a confirm/restart/quit menu"
+ ],
+ "when_not_to_use": [
+  "Production pause menus needing real navigation — actions are console.log stubs",
+  "Apps needing a customisable menu — menuItems is hardcoded at module scope",
+  "Apps without the 8bitcn Card/Button primitives and lucide-react installed"
+ ],
+ "accessibility_notes": "Buttons are real <button> elements with text labels and inline SVG icons (lucide-react icons are decorative since the text label is adjacent). No aria-current or aria-selected state since the menu has no concept of active item.",
+ "customization_guide": "Refactor the module-scoped `menuItems` array into a prop to make the menu reusable. Wire real onClick handlers for navigation. Swap lucide icons by changing the `icon` field. Theme tokens cascade from the 8bitcn Button primitive.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 52,
+ "tags": [
+  "pause-menu",
+  "8bit",
+  "retro",
+  "pixel-art",
+  "card",
+  "button",
+  "shadcn",
+  "game-ui",
+  "lucide-icons",
+  "block"
+ ],
+ "similar_components": [
+  "OrcDev/8bit-main-menu",
+  "OrcDev/8bit-game-over"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

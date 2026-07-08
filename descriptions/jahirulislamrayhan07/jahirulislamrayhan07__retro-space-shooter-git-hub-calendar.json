@@ -1,0 +1,91 @@
+{
+ "uid": "jahirulislamrayhan07/components/jahirulislamrayhan07/retro-space-shooter-git-hub-calendar",
+ "name": "retro-space-shooter-git-hub-calendar",
+ "slug": "retro-space-shooter-git-hub-calendar",
+ "author": "jahirulislamrayhan07",
+ "source_path": "components/jahirulislamrayhan07/jahirulislamrayhan07__retro-space-shooter-git-hub-calendar.tsx",
+ "url": "https://21st.dev/@jahirul07/components/retro-space-shooter-git-hub-calendar",
+ "preview_url": "https://cdn.21st.dev/jahirulislamrayhan07/retro-space-shooter-git-hub-calendar/default/preview.1782212873887.png",
+ "video_url": "https://cdn.21st.dev/jahirulislamrayhan07/retro-space-shooter-git-hub-calendar/default/video.1782212873887.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 115,
+ "created_at": "2026-06-23T05:29:13.452687",
+ "original_prompt": "An interactive GitHub contribution calendar that transforms into a playable retro space shooter game. Features smooth canvas animations, spaceship controls, particle explosions, and full dark mode support.",
+ "what_it_does": "A full GitHub contribution calendar component that fetches a user's yearly contributions from the jogruber.de API and renders the classic green-cell grid with month labels, legend, stats (total, active days, max streak), and a hover tooltip. A 'Game Mode' toggle swaps in a canvas overlay with an autonomous spaceship that sweeps side-to-side firing yellow lasers at the contribution cells; clearing all cells triggers a victory reset that restores the original levels. The component auto-detects dark mode via MutationObserver and supports both github-style built-in themes and custom ThemeColors.",
+ "design_language": "Faithful GitHub aesthetic — light gray level0 cells stepping through deep greens (#0e4429, #006d32, #26a641, #39d353), with rounded or circular cell shapes, subtle cell gaps, and a layout that auto-scrolls to the most recent weeks. Game mode adds a starfield background, a cyan-blue player ship, yellow laser bullets, and colored particle explosions matching the destroyed cell's level color.",
+ "aesthetic": "Developer-portfolio centerpiece that doubles as a retro arcade easter egg.",
+ "components_breakdown": [
+  "GithubCalendar — default memoized export, the main calendar + game mode renderer",
+  "CalendarSkeleton — internal loading state with pulsing muted placeholder cells",
+  "buildGrid — internal helper that produces weeks, month labels, and grid start date",
+  "fetchContributions — internal helper that calls the jogruber.de GitHub contributions API",
+  "Game loop — internal useEffect that sets up canvas, player ship, bullets, particles, stars, collisions, and victory reset",
+  "Tooltip state — internal hover tooltip showing date and contribution count"
+ ],
+ "key_features": [
+  "Fetches real GitHub contribution data by username or accepts manual ContributionData",
+  "Toggle-able Game Mode with canvas-rendered space shooter (autonomous sweep + auto-fire)",
+  "Particle explosion effects colored by the destroyed cell's level",
+  "Starfield background, cyan player ship, and yellow laser bullets",
+  "Stats calculation (total contributions, active days, max streak)",
+  "Built-in light and dark themes plus custom ThemeColors support",
+  "Loading skeleton with pulsing placeholder cells",
+  "Auto-scrolls to most recent weeks on mount",
+  "Month labels, legend, and configurable cell shape/size/gap"
+ ],
+ "interactions": [
+  "Hover any contribution cell to show a date + count tooltip",
+  "Toggle the Game Mode switch to start/stop the autonomous shooter",
+  "Click the GitHub username link to open the user's GitHub profile in a new tab",
+  "Game auto-resets when all contribution cells are cleared"
+ ],
+ "when_to_use": [
+  "Developer portfolio pages that want a memorable GitHub stats showcase",
+  "Fun about-me sections where the calendar becomes an easter-egg game",
+  "Open-source project sites highlighting maintainer activity"
+ ],
+ "when_not_to_use": [
+  "Professional or enterprise contexts where the playful game mode would undermine credibility",
+  "Performance-sensitive pages (the canvas game runs a full requestAnimationFrame loop)",
+  "Sites that cannot reach the third-party GitHub contributions API at runtime"
+ ],
+ "accessibility_notes": "The game mode toggle is a real button with focus styles, and the calendar cells are SVG rects with tooltips, but the canvas game itself is purely visual with no keyboard controls. Tooltip relies on hover, which may be inaccessible on touch devices. No aria-live region announces game state changes.",
+ "customization_guide": "Tune cellSize, cellGap, cellShape, theme, showMonthLabels, showStats, and showLegend through props. Pass a custom ThemeColors object (level0–level4) to override the github palette, or pass data directly via the data prop to skip the API call. The game loop internals (player speed, fire cooldown, particle counts) live in the useEffect starting around line 440 and can be edited there.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 1064,
+ "tags": [
+  "github-calendar",
+  "contributions",
+  "game",
+  "canvas",
+  "space-shooter",
+  "retro",
+  "particle-effects",
+  "dark-mode",
+  "developer-portfolio",
+  "api-fetch",
+  "animation",
+  "interactive",
+  "easter-egg",
+  "client-component"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,92 @@
+{
+ "uid": "vaib215/components/vaib215/reddit-nested-thread-reply",
+ "name": "reddit-nested-thread-reply",
+ "slug": "reddit-nested-thread-reply",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__reddit-nested-thread-reply.tsx",
+ "url": "https://21st.dev/@vaib215/components/reddit-nested-thread-reply",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A Reddit-style nested comment thread with recursive replies. Each comment has an avatar (dicebear lorelei seed), author name, timestamp, optional OP badge, content, an upvote/downvote pill (with net score), Reply/Award/Share/more-horizontal action buttons, and a collapse/expand toggle for replies. Clicking Reply opens a textarea; submitting adds a new reply to that comment. Top-level new comments can be added via a separate input at the top.",
+ "design_language": "Shadcn/ui Cards with Reddit-style left-border nesting. Vote pill is bg-muted rounded-full with orange (up) and blue (down) active states. OP badge is shadcn Badge variant=secondary. Reply box uses shadcn Textarea with avatar alongside. Nested replies get ml-4 md:ml-6 + border-l-2 border-muted pl-4 md:pl-6.",
+ "aesthetic": "Reddit-style comment thread with shadcn/ui polish — clean, nested, vote-pill-driven.",
+ "components_breakdown": [
+  "CommentThread: main exported component with comments state, new comment input, and recursive Comment rendering",
+  "Comment: recursive internal component with isExpanded, showReplyBox, userVote, replyText state",
+  "handleReply: recursively walks comments to add new reply to the right parent",
+  "handleNewComment: prepends a new top-level comment",
+  "CommentType: { id, author, content, timestamp, upvotes, downvotes, replies: CommentType[] }"
+ ],
+ "key_features": [
+  "Recursive nested comment rendering (replies of replies of replies)",
+  "Upvote/downvote pill with orange/blue active states and net score",
+  "Reply/Award/Share/more-horizontal action buttons per comment",
+  "Collapse/expand toggle for replies (shows count when collapsed)",
+  "Inline reply textarea with submit/cancel",
+  "Top-level new comment input with Post/Clear buttons",
+  "OP badge on first comment",
+  "Empty state: 'No comments yet. Be the first to start the discussion!'"
+ ],
+ "interactions": [
+  "Click upvote/downvote: toggles userVote, updates net score",
+  "Click Reply: opens textarea; submit adds reply via recursive addReplyToComments",
+  "Click Collapse/Expand: toggles reply visibility",
+  "Click Post Comment: prepends new top-level comment",
+  "Click Award/Share/more: no handlers (decorative)"
+ ],
+ "when_to_use": [
+  "Community/forum products needing threaded discussions",
+  "Blog comment sections with reply chains",
+  "Q&A products with nested answer threads"
+ ],
+ "when_not_to_use": [
+  "For flat comment lists (the recursion is overkill)",
+  "Without shadcn/ui setup (Card, Avatar, Badge, Textarea, Button all required)",
+  "For real-time chat (this is async threaded discussion)"
+ ],
+ "accessibility_notes": "Avatars have alt text. Vote buttons are shadcn ghost buttons (keyboard accessible). Action buttons (Award, Share, More) have no aria-labels — adding them would help. The recursive nesting depth could create keyboard navigation fatigue for deeply threaded discussions.",
+ "customization_guide": "Pass `initialComments: CommentType[]` (recursive structure with id, author, content, timestamp, upvotes, downvotes, replies). Wire handleReply and handleNewComment to your backend by replacing the state setters. Adjust nesting indent via `ml-4 md:ml-6` and `pl-4 md:pl-6` classes.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 251,
+ "tags": [
+  "comment-thread",
+  "reddit",
+  "nested-replies",
+  "shadcn",
+  "tailwind",
+  "lucide",
+  "voting",
+  "recursive",
+  "community",
+  "forum",
+  "design-system"
+ ],
+ "similar_components": [
+  "vaib215/stack-overflow-q-a-interface",
+  "vaib215/todo-task-management"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

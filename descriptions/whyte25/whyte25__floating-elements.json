@@ -1,0 +1,81 @@
+{
+ "uid": "whyte25/components/whyte25/floating-elements",
+ "name": "floating-elements",
+ "slug": "floating-elements",
+ "author": "whyte25",
+ "source_path": "components/whyte25/whyte25__floating-elements.tsx",
+ "url": "https://21st.dev/@whyte25/components/floating-elements",
+ "preview_url": "https://cdn.21st.dev/4b8e8d72-d4d2-446e-8a9c-1d48e6d3c3c4/default/preview/1736972387226.png",
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 65,
+ "likes": 2,
+ "bookmarks": 8,
+ "created_at": "2025-01-15T17:39:47.279127",
+ "original_prompt": "Floating elements animation",
+ "what_it_does": "A grid container whose children drift around their original positions using requestAnimationFrame-driven per-element animation. Each `.floating-element` child gets randomized target positions within min/max distance bounds, then interpolates linearly to the target over the configured duration before generating a new random target. Optional title heading and configurable animation parameters.",
+ "design_language": "Subtle ambient motion — default duration 3000ms, maxDistance 50px, easing `cubic-bezier(0.4, 0, 0.2, 1)`. Grid is 2 cols mobile → 4 cols lg with gap-6. Children are wrapped in `.floating-element` divs with `transition-transform`.",
+ "aesthetic": "ambient floating grid, gently drifting children",
+ "components_breakdown": [
+  "FloatingElements (named export) — main container with grid + optional title",
+  "useEffect (internal) — queries `.floating-element` children, initializes positions, starts rAF loop",
+  "animate (useCallback) — per-frame interpolation between current and target positions",
+  "generateRandomPosition (useCallback) — random angle + distance within min/max bounds"
+ ],
+ "key_features": [
+  "Pure rAF animation via direct style.transform manipulation (no re-renders)",
+  "Configurable: minDistance, maxDistance, duration, easing, shouldRandomizeInitialPosition",
+  "Grid responsive: 2 cols → 3 cols → 4 cols",
+  "Accepts arbitrary children (single or array)",
+  "Randomized initial positions on mount (optional)"
+ ],
+ "interactions": [
+  "Children continuously drift toward new random targets",
+  "Targets regenerate when current target is reached"
+ ],
+ "when_to_use": [
+  "Hero sections with icon/feature cards needing ambient motion",
+  "Landing pages where static grids feel lifeless",
+  "Anywhere subtle floating motion adds polish"
+ ],
+ "when_not_to_use": [
+  "Content that needs to be precisely clicked — moving targets frustrate",
+  "Performance-critical lists with many children — per-element rAF"
+ ],
+ "accessibility_notes": "The floating motion has no `prefers-reduced-motion` respect. Children are real DOM elements so SR users can still access content. Motion is purely visual.",
+ "customization_guide": "Pass children (each will be wrapped in a `.floating-element` div). Override `animationConfig` for different distance/duration/easing. Adjust grid via `gridClassName`. Title is optional via `title` prop.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 162,
+ "tags": [
+  "floating",
+  "animation",
+  "grid",
+  "ambient",
+  "request-animation-frame",
+  "drift",
+  "motion",
+  "interactive",
+  "primitive",
+  "minimalist"
+ ],
+ "similar_components": [
+  "voxlet-ui/magic-wand",
+  "whyte25/animated-review-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

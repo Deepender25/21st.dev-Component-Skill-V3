@@ -1,0 +1,96 @@
+{
+ "uid": "reaviz/components/reaviz/horizontal-bar-big",
+ "name": "HorizontalBarBig",
+ "slug": "horizontal-bar-big",
+ "author": "reaviz",
+ "source_path": "components/reaviz/reaviz__horizontal-bar-big.tsx",
+ "url": "https://21st.dev/@reaviz/components/horizontal-bar-big",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-02-24T05:54:33.925424",
+ "original_prompt": null,
+ "what_it_does": "Exports `DetailedIncidentReportCard`: a 600×714 SOC dashboard card with a horizontal BarChart (reaviz) of attack categories (Brute Force / Web Attack / Malware / Phishing / DDoS / Insider Threat) sliced by a time-range select (7/30/90 days via useMemo), per-bar glow, Y-axis label truncation, CountUp-animated Critical/Total Incidents stats with trend pills, and a framer-motion staggered metrics list (Mean Time to Respond, Incident Response Time, Incident Escalation Rate).",
+ "design_language": "SOC dashboard card in the reaviz incident-report family: rounded-3xl white/black surface, heavy layered shadow stack, monospace numbers. Multi-color bar palette (#9152EE / #40D3F4 / #40E5D1 / #4C86FF) with per-bar glow (blur:20, opacity:0.5). Custom hand-coded SVG alert glyphs in red.",
+ "aesthetic": "cybersecurity incident report, horizontal bar chart, large 600x714 card",
+ "components_breakdown": [
+  "DetailedIncidentReportCard — default export; 600×714 dashboard card",
+  "Header — title + time-range select (7/30/90 days)",
+  "BarChart (reaviz) — horizontal layout with category Y-axis, value X-axis, per-bar glow",
+  "Summary stats — CountUp Critical/Total incidents with trend pills",
+  "Metrics list — Mean Time to Respond / Incident Response Time / Incident Escalation Rate with SVG icons + motion fade",
+  "metrics array — module-level metric definitions with inline SVG icons"
+ ],
+ "key_features": [
+  "Horizontal bar chart via reaviz with per-bar glow",
+  "Time-range select drives chart data via useMemo (slices categories for 7-day demo)",
+  "Y-axis label formatter (truncates labels >10 chars with ellipsis)",
+  "CountUp animated number roll-up for summary stats",
+  "Framer Motion staggered fade-in for metric rows",
+  "Custom inline SVG alert + trend icons",
+  "Heavy layered drop shadow stack for card depth"
+ ],
+ "interactions": [
+  "Change time-range select → useMemo slices chart data (4 categories for 7-day, all for 30/90)",
+  "On mount → metric rows fade/slide in staggered (0 / 0.05 / 0.1s)",
+  "On mount → summary numbers count up from 0 to target over 2.5s"
+ ],
+ "when_to_use": [
+  "SOC dashboards comparing attack categories via horizontal bars",
+  "Reports needing time-range filtering of categorical data",
+  "Animated KPI dashboards"
+ ],
+ "when_not_to_use": [
+  "Apps without reaviz + framer-motion + react-countup",
+  "Vertical bar layouts (this is horizontal-only)",
+  "Fixed layouts smaller than 600×714"
+ ],
+ "accessibility_notes": "Time-range select has aria-label; chart container lacks accessible description and trend pills expose no aria-label. Decorative SVG icons aren't aria-hidden.",
+ "customization_guide": "Replace `baseCategoryDataRaw` and the metrics array with real data; bar colors flow from `chartColors`. The useMemo time-range slicer is a demo placeholder — wire it to real data-fetching in production.",
+ "dependencies": {
+  "runtime": [
+   "reaviz",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 283,
+ "tags": [
+  "bar-chart",
+  "horizontal-bar",
+  "incident-report",
+  "security",
+  "soc",
+  "reaviz",
+  "framer-motion",
+  "countup",
+  "data-viz",
+  "dark-mode",
+  "kpi",
+  "trend",
+  "purple",
+  "teal",
+  "time-range"
+ ],
+ "similar_components": [
+  "reaviz/horizontal-bar-chart",
+  "reaviz/horizontal-bar-medium",
+  "reaviz/incident-report-large"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

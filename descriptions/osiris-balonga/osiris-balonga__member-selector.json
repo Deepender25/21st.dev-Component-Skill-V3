@@ -1,0 +1,88 @@
+{
+ "uid": "osiris-balonga/components/osiris-balonga/member-selector",
+ "name": "member-selector",
+ "slug": "member-selector",
+ "author": "osiris-balonga",
+ "source_path": "components/osiris-balonga/osiris-balonga__member-selector.tsx",
+ "url": "https://21st.dev/@osiris-balonga/components/member-selector",
+ "preview_url": "https://cdn.21st.dev/osiris-balonga/member-selector/default/preview.1768780041067.png",
+ "video_url": "https://cdn.21st.dev/osiris-balonga/member-selector/default/video.1768780041067.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 50,
+ "likes": 0,
+ "bookmarks": 411,
+ "created_at": "2026-01-18T23:47:33.607528",
+ "original_prompt": "",
+ "what_it_does": "Renders an avatar-based member multi-selector where selected members appear as colorful circular avatars and an 'Add' button opens a search-driven dropdown listing all members. Selection toggles a checkmark, sorts selected members to the front, applies grayscale to unselected avatars, and respects an optional max selection cap. The dropdown closes on outside click and filters by name or email.",
+ "design_language": "Soft, friendly SaaS aesthetic using popover surface tokens (bg-popover, border-border) with rounded-xl cards, subtle shadow-lg, dashed-border add affordance, and a small primary-tinted badge for selected state. Spring-based micro-animations on hover, tap and layout transitions give the avatars a tactile feel.",
+ "aesthetic": "Collaborative SaaS people picker",
+ "components_breakdown": [
+  "MemberSelector: forwardRef container managing open state, search, sorted visible members, max selection, and outside-click close",
+  "Avatar: motion.button circular avatar with image or initials, plus badge and selected-state styling",
+  "AddButton: motion.button with dashed circular border that rotates its Plus icon 45deg when open",
+  "Dropdown: motion.div popover with search input and scrollable list of filtered, sorted members"
+ ],
+ "key_features": [
+  "Selected members float to the front via stable sort; maxVisible caps the avatar row",
+  "Optional max selection cap blocks further additions",
+  "Search filters by name or email and sorts selected matches first",
+  "Animated plus badge appears on unselected avatars, checkmark springs in on selected",
+  "LayoutGroup + layoutId animate avatar reordering and badge continuity",
+  "Custom thin scrollbar styling for the dropdown list"
+ ],
+ "interactions": [
+  "Click avatar toggles selection; click Add button toggles dropdown",
+  "Hover scales avatar 1.05, tap scales 0.95",
+  "Type in search to filter member list",
+  "Click outside closes and clears the dropdown"
+ ],
+ "when_to_use": [
+  "Assignee pickers for tasks, tickets or shared documents",
+  "Inviting teammates to a workspace or channel",
+  "Filtering dashboards by member subset",
+  "Anywhere a compact avatar-driven multiselect fits better than checkboxes"
+ ],
+ "when_not_to_use": [
+  "Large directories where search-as-you-type alone is too slow",
+  "Forms requiring strict keyboard-only or screen-reader-only flows",
+  "Mobile UIs where the horizontal avatar row plus popover may overflow"
+ ],
+ "accessibility_notes": "Avatars are buttons with focus-visible ring and the Add button is keyboard reachable, but the dropdown list items are motion.buttons without explicit listbox/option roles or arrow-key navigation, so screen-reader users do not get a conventional multi-select pattern.",
+ "customization_guide": "All colors come from Tailwind tokens (primary, muted-foreground, popover, border) so retheme by changing CSS variables. Props cover members, selected, onChange, max, maxVisible and label; avatar size (w-12) and dropdown width (w-72) are hardcoded but trivial to edit. Initials fallback uses the first letter of each whitespace-separated name token, capped to two.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 407,
+ "tags": [
+  "multiselect",
+  "avatar",
+  "people-picker",
+  "dropdown",
+  "search",
+  "framer-motion",
+  "shadcn",
+  "popover",
+  "collaboration",
+  "saas",
+  "hover-animation",
+  "spring-physics"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

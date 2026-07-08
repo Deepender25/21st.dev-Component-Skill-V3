@@ -1,0 +1,85 @@
+{
+ "uid": "abhinavcdev/components/abhinavcdev/3d-sliding-cards",
+ "name": "3d-sliding-cards",
+ "slug": "3d-sliding-cards",
+ "author": "abhinavcdev",
+ "source_path": "components/abhinavcdev/abhinavcdev__3d-sliding-cards.tsx",
+ "url": "https://21st.dev/@abhinavcdev/components/3d-sliding-cards",
+ "preview_url": "https://cdn.21st.dev/abhinavcdev/3d-sliding-cards/default/preview.1755111211810.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 26,
+ "likes": 0,
+ "bookmarks": 109,
+ "created_at": "2025-08-13T18:53:36.292825",
+ "original_prompt": "React cards with image sliding up when hovered.",
+ "what_it_does": "Renders six picsum.photos image cards positioned in a 3D stack via a `.slider` container with a CSS rotateX/rotateY/rotateZ transform. On window scroll, the entire stack translates downward by scrollPos * 0.5. On hover of an individual `.card`, the card's left position shifts to 15%; on mouse out it returns to 0. The 3D rotation, perspective, and per-card styling all live in an external `../../index.css` file.",
+ "design_language": "Stacked 3D card carousel with a -120deg Z-rotated base — the cards fan out as a tilted deck. Hover pops a single card laterally (left: 0% → 15%), and scroll drives a vertical parallax translate. Visual richness (perspective, card faces, shadows, image styling) is delegated to index.css; the React layer only owns the data, scroll handler, and per-card hover state mutation.",
+ "aesthetic": "3D tilted card deck with scroll parallax and hover slide-out — gallery / showcase feel.",
+ "components_breakdown": [
+  "FloatingCards (default export): owns cards state (id + imgSrc), mounts a scroll listener that mutates the .slider element's transform inline, and renders the cards with onMouseOver/onMouseOut handlers",
+  "Card type: { id: number; imgSrc: string }",
+  "handleScroll(): reads window.scrollY, builds the initial 3D transform string ('translate3d(-50%, -50%, 0) rotateX(0deg) rotateY(-25deg) rotateZ(-120deg)') and appends a translateY of scrollPos * 0.5",
+  "handleMouseOver / handleMouseOut: mutate e.currentTarget.style.left between '15%' and '0%'"
+ ],
+ "key_features": [
+  "Six-card deck built from picsum.photos random images",
+  "CSS-driven 3D stack (rotateY -25deg, rotateZ -120deg) — perspective in index.css",
+  "Window-scroll parallax: translateY = scrollPos * 0.5 added to the base 3D transform",
+  "Per-card hover slide (left: 0% → 15%) via direct DOM style mutation",
+  "Passive scroll listener (passive: true) for non-blocking scroll performance",
+  "Lazy-loaded images (loading='lazy') with placeholder fallback"
+ ],
+ "interactions": [
+  "Scroll the page → entire .slider translates down by half the scroll distance",
+  "Hover a card → card.style.left = '15%' (slides sideways out of the stack)",
+  "Mouse out → card.style.left = '0%' (returns to stack position)"
+ ],
+ "when_to_use": [
+  "Portfolio or product gallery hero where a tilted card deck reads as 'more to explore'",
+  "Landing-page sections that want scroll-driven motion tied to a single deck element",
+  "Demos that pair a custom index.css with a small React data layer",
+  "Image-heavy showcases where users hover to lift individual cards out of a stack"
+ ],
+ "when_not_to_use": [
+  "Apps that don't ship the companion `../../index.css` file — the 3D perspective, card faces, and stacking all live there and the component won't render correctly without it",
+  "Mobile-first designs: scroll-driven transform mutations are janky on touch, and hover doesn't apply",
+  "Accessibility-sensitive contexts: cards are plain divs with no keyboard focus or role, and direct style mutation bypasses React's reconciliation",
+  "Production lists where you'd want virtualization or many cards — the approach assumes a small fixed set"
+ ],
+ "accessibility_notes": "The slider container has aria-label='3D image slider' (good), but individual cards are divs without role, tabIndex, or keyboard handlers — they cannot be focused or activated. Images have alt='Image N' which is descriptive but generic. There is no reduced-motion guard on the scroll parallax.",
+ "customization_guide": "Swap the picsum.photos URLs in the images array (or fetch from your own data source). The 3D rotation, perspective, card faces, and per-card layout are all in `../../index.css` — edit there to change the deck geometry. The scroll multiplier (0.5) and the hover slide target (15%) are inline constants easy to tweak. To make it accessible, replace the divs with <button> or <a> and add focus handlers that mirror the mouseover/mouseout behavior.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 80,
+ "tags": [
+  "3d-cards",
+  "carousel",
+  "stack",
+  "scroll-animation",
+  "parallax",
+  "hover-animation",
+  "gallery",
+  "image",
+  "css-3d",
+  "client-component",
+  "showcase",
+  "picsum"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

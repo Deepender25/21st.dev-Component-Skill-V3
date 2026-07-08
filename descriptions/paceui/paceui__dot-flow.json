@@ -1,0 +1,83 @@
+{
+ "uid": "paceui/components/paceui/dot-flow",
+ "name": "dot-flow",
+ "slug": "dot-flow",
+ "author": "paceui",
+ "source_path": "components/paceui/paceui__dot-flow.tsx",
+ "url": "https://21st.dev/@paceui/components/dot-flow",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a black pill containing a DotLoader animation and an adjacent text label that cycles through a list of items. When the dot loader completes its repeat count, GSAP blurs the current text out vertically, swaps to the next item, and blurs it back in while the container width animates to fit the new text width.",
+ "design_language": "Dark pill-style status widget with white text on black, tiny 1px dots in white/15 that light up to solid white when active. Text uses text-lg font-medium whitespace-nowrap to drive width animation.",
+ "aesthetic": "Loading status pill with cycling labels",
+ "components_breakdown": [
+  "DotFlow: container holding DotLoader and a relative text container",
+  "DotLoader (internal): receives per-item frames, duration and repeatCount, calls onComplete to advance",
+  "Text swap logic: gsap blur+slide out then blur+slide in via fromTo, plus container width tween"
+ ],
+ "key_features": [
+  "Each item provides its own frames, duration and repeatCount",
+  "On DotLoader completion, text blurs out (filter: blur(8px), y:20, opacity:0) and new text blurs in",
+  "Container width animates via gsap.to to match new text offsetWidth+1",
+  "useGSAP contextSafe wraps the next() handler for safe cleanup",
+  "Wraps index modulo items.length for infinite cycling"
+ ],
+ "interactions": [
+  "Pure auto-advancing widget; no user input",
+  "External code can change items array to update the sequence"
+ ],
+ "when_to_use": [
+  "Loading states that need to convey multiple steps ('Fetching data', 'Parsing', 'Done')",
+  "Status pills in dark UIs",
+  "Anywhere a frame-by-frame dot matrix pairs with a cycling label"
+ ],
+ "when_not_to_use": [
+  "Static loading indicators where one status suffices",
+  "Light-themed UIs (the pill is hardcoded bg-black text-white)",
+  "Accessibility-critical contexts without a parallel aria-live text"
+ ],
+ "accessibility_notes": "The text changes are purely visual with no aria-live region, so screen readers will not announce status changes. Wrap in role='status' aria-live='polite' or add an sr-only sibling that mirrors the active label.",
+ "customization_guide": "Pass items as [{title, frames, duration?, repeatCount?}]. The pill background (bg-black), text color (text-white) and dot color (bg-white/15 [&.active]:bg-white) are Tailwind classes; tweak for theming. Animation durations (0.5s blur out, 0.7s blur in) live in the gsap calls.",
+ "dependencies": {
+  "runtime": [
+   "gsap",
+   "@gsap/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 84,
+ "tags": [
+  "loader",
+  "status",
+  "pill",
+  "gsap",
+  "dot-matrix",
+  "blur",
+  "text-animation",
+  "cycling",
+  "loading",
+  "ui-primitive"
+ ],
+ "similar_components": [
+  "paceui/dot-loader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,81 @@
+{
+ "uid": "osmosupply/components/osmosupply/draw-random-underline",
+ "name": "draw-random-underline",
+ "slug": "draw-random-underline",
+ "author": "osmosupply",
+ "source_path": "components/osmosupply/osmosupply__draw-random-underline.tsx",
+ "url": "https://21st.dev/@osmosupply/components/draw-random-underline",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a set of inline links (Branding, Design, Development) where hovering draws a randomized hand-drawn SVG underline path beneath the text using GSAP DrawSVGPlugin. On mouse leave the path erases from end-to-end. A shared global index picks the next path variant sequentially across all link instances, with the first hover randomizing the start.",
+ "design_language": "Osmo-supply editorial nav aesthetic with red (#E55050) hand-drawn squiggle underlines on plain text links. Each variant is a different organic SVG path drawn over a 310x40 viewBox, mimicking marker scribbles.",
+ "aesthetic": "Playful hand-drawn editorial link underline",
+ "components_breakdown": [
+  "UnderlineAnimation: parent managing globalNextIndexRef and getSvgVariant, rendering three TextDrawLink children plus Osmo credits",
+  "TextDrawLink: anchor with text, hover handlers, currentSvg state and SVG path with gsap draw-in/out tweens",
+  "pathDataVariants: six hardcoded SVG path 'd' strings the global index cycles through"
+ ],
+ "key_features": [
+  "GSAP DrawSVGPlugin draws the path from 0% to 100% on enter, 100%->100% on leave",
+  "Six distinct underline variants cycled by a shared global index across all links",
+  "Initial mount of a preRenderedPath (Branding) is shown without animating",
+  "Running enter tween is awaited before starting leave tween via eventCallback",
+  "Tweens are killed on unmount to prevent leaks"
+ ],
+ "interactions": [
+  "Mouse enter picks the next variant, mounts it and draws the path in",
+  "Mouse leave erases the path then removes the SVG from DOM",
+  "Hovering again while an enter tween is active is ignored to prevent restarts"
+ ],
+ "when_to_use": [
+  "Editorial or agency nav links wanting a hand-drawn signature",
+  "Footer or marketing link lists with playful tone",
+  "Portfolio pages where subtle motion reinforces craft"
+ ],
+ "when_not_to_use": [
+  "Enterprise dashboards where the doodle feels out of place",
+  "Sites without a GSAP Club license (DrawSVGPlugin is a premium plugin)",
+  "Accessibility-critical nav that must remain perfectly static"
+ ],
+ "accessibility_notes": "Links are real anchors with text content, so they remain keyboard accessible; the decorative underline SVGs have no aria labels and are purely visual. No focus-visible style is added to draw the underline on keyboard focus, so keyboard users miss the animation.",
+ "customization_guide": "Replace pathDataVariants with your own SVG path 'd' strings (keep viewBox 0 0 310 40 for matching geometry) and change the stroke color #E55050 to match brand. Add or remove TextDrawLink instances inside UnderlineAnimation to change link count; the global index advances across all of them.",
+ "dependencies": {
+  "runtime": [
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 184,
+ "tags": [
+  "link",
+  "underline",
+  "hover-animation",
+  "gsap",
+  "svg",
+  "hand-drawn",
+  "editorial",
+  "navigation",
+  "draw-animation",
+  "playful"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

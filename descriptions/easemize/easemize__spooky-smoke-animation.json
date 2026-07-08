@@ -1,0 +1,115 @@
+{
+ "uid": "easemize/components/easemize/spooky-smoke-animation",
+ "name": "spooky-smoke-animation",
+ "slug": "spooky-smoke-animation",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__spooky-smoke-animation.tsx",
+ "url": "https://21st.dev/@easemize/components/spooky-smoke-animation",
+ "preview_url": "https://cdn.21st.dev/easemize/spooky-smoke-animation/default/preview.1749313020943.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 233,
+ "likes": 0,
+ "bookmarks": 658,
+ "created_at": "2025-06-07T16:17:01.9715",
+ "original_prompt": "A customizable animated smoke background component for React, built with WebGL for high performance. It's perfect for adding a dynamic, mesmerizing vibe to your projects. You can easily change the smoke color to match your brand or design, making it incredibly versatile. This component is part of the EaseMize UI library, which focuses on components that are easy to use and great to customize. It's ideal for hero sections, interactive backgrounds, or any element that needs a touch of magic",
+ "what_it_does": "A WebGL2 fragment shader that renders an animated smoke/noise effect tinted by a configurable hex color. The Renderer class compiles a fragment shader using fbm noise and a time uniform to drift colors, then mixes the brightest noise values with the user-supplied color. The component accepts a smokeColor hex string and updates the shader uniform when it changes.",
+ "design_language": "Generative shader aesthetic — fbm-based noise produces a turbulent smoke-like pattern with separate R/G/B noise channels offset by tiny deltas, then mixed with a tint color. The shader fades in from black on first load via a time-based lerp.",
+ "aesthetic": "Spooky Halloween smoke background with a customizable tint.",
+ "components_breakdown": [
+  "SmokeBackground — exported component owning the canvas and renderer ref",
+  "Renderer — WebGL2 renderer class managing shaders, buffers, and animation loop",
+  "fragmentShaderSource — GLSL ES 3.00 fragment shader with fbm noise and color tint",
+  "hexToRgb — helper converting '#RRGGBB' to normalized [r,g,b] floats",
+  "Renderer.updateColor — swaps the tint uniform at runtime"
+ ],
+ "key_features": [
+  "WebGL2 fragment shader with 5-octave fbm noise",
+  "Configurable tint color via smokeColor hex prop",
+  "Per-channel noise offset for color separation effect",
+  "Time-based fade-in from black on mount",
+  "DPR-aware resize handling"
+ ],
+ "interactions": [
+  "Renders continuously via requestAnimationFrame",
+  "smokeColor prop change triggers uniform update without recompiling shader"
+ ],
+ "when_to_use": [
+  "Halloween or horror-themed pages needing an atmospheric smoke backdrop",
+  "Generative-art hero backgrounds with a custom tint",
+  "Demos showcasing raw WebGL2 shader work"
+ ],
+ "when_not_to_use": [
+  "Apps targeting browsers without WebGL2 support (no fallback)",
+  "Performance-constrained mobile pages (continuous shader render)",
+  "Accessibility-critical backgrounds where motion should be pausable"
+ ],
+ "accessibility_notes": "The canvas is purely decorative — add aria-hidden='true' and respect prefers-reduced-motion by skipping the animation loop. No ARIA attributes are set.",
+ "customization_guide": "Pass any hex color via smokeColor (default gray #808080). The shader's noise scale and time drift constants live in fragmentShaderSource — tune them for thicker or faster smoke. WebGL2 is required; consider a Canvas2D fallback for older browsers.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 203,
+ "tags": [
+  "background-effect",
+  "webgl",
+  "shader",
+  "smoke",
+  "noise",
+  "fbm",
+  "halloween",
+  "spooky",
+  "generative-art",
+  "canvas",
+  "animated"
+ ],
+ "similar_components": [
+  "easemize/flow-field-background",
+  "easemize/noisy-gradient-backgrounds"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#808080",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#8a2be2",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ff5733",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(.21,.71,.07)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#808080, #8a2be2, #ff5733). Find/replace in source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 4
+ }
+}

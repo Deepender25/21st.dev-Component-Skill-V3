@@ -1,0 +1,89 @@
+{
+ "uid": "oldkong88/components/oldkong88/light-pull-theme-switcher/pull-down-to-change-theme",
+ "name": "LightPullThemeSwitcher",
+ "slug": "light-pull-theme-switcher",
+ "author": "oldkong88",
+ "source_path": "components/oldkong88/oldkong88__light-pull-theme-switcher__pull-down-to-change-theme.tsx",
+ "url": "https://21st.dev/@oldkong88/components/light-pull-theme-switcher",
+ "preview_url": "https://cdn.21st.dev/oldkong88/light-pull-theme-switcher/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A draggable pull-cord theme switcher mimicking a ceiling light bulb pull chain. The bulb (radial-gradient yellow in light mode, dark gray in dark mode) can be dragged vertically; releasing with a downward offset toggles the document root's 'dark' class. A 9999px-tall cord hangs below the bulb.",
+ "design_language": "Realistic ceiling-light pull chain with radial-gradient bulb (yellow-amber-cream in light, gray-900 in dark), a long thin cord (w-0.5 h-9999px), and drop shadows (yellow glow in light, gray in dark). Framer-motion drag with bounce physics.",
+ "aesthetic": "playful physical pull-cord theme switcher",
+ "components_breakdown": [
+  "LightPullThemeSwitcher (default export): motion.div bulb with drag='y' and dragDirectionLock",
+  "toggleDarkMode: helper toggling 'dark' class on document.documentElement"
+ ],
+ "key_features": [
+  "Drag-vertical interaction via framer-motion drag='y' + dragDirectionLock",
+  "Downward drag (offset.y > 0) on dragEnd toggles dark class",
+  "dragConstraints={{top:0, bottom:0}} + dragElastic 0.075 for springy return",
+  "dragTransition bounceStiffness 500, bounceDamping 15 for satisfying snap-back",
+  "whileDrag cursor-grabbing",
+  "Bulb uses radial-gradient(circle_at_center, #facc15, #fcd34d, #fef9c3) in light, dark gray gradient in dark",
+  "Yellow glow shadow in light, gray shadow in dark",
+  "9999px-tall cord (w-0.5) hanging from bulb bottom"
+ ],
+ "interactions": [
+  "Drag bulb downward: visual follows cursor with spring elastic 0.075",
+  "Release with downward offset: toggles dark class on <html>",
+  "Bulb snaps back to origin via dragTransition bounce physics",
+  "whileDrag changes cursor to 'grabbing'"
+ ],
+ "when_to_use": [
+  "Playful personal portfolios wanting a unique theme switcher",
+  "Creative agency sites with physical/realistic UI metaphors",
+  "Demo/showcase pages highlighting delightful interaction",
+  "Dark/light toggle in non-standard UI placement (sidebar, corner)"
+ ],
+ "when_not_to_use": [
+  "Touch/mobile devices (drag-vertical may conflict with scroll)",
+  "Accessibility-strict contexts (no keyboard equivalent, no aria-label)",
+  "Apps using next-themes or other theme providers (this toggles class directly)",
+  "SSR apps (uses document.documentElement in handler — client-only)"
+ ],
+ "accessibility_notes": "No aria-label or role on the bulb — screen readers won't recognize it as a toggle. No keyboard equivalent (drag-only). Should add role='switch' aria-checked and a keyboard handler. The 'dark' class is toggled directly on documentElement, bypassing any theme system.",
+ "customization_guide": "Adjust dragElastic (0.075) for looser/tighter drag. Change bulb colors by editing the radial-gradient strings. Tune dragTransition bounceStiffness/damping for different snap-back feel. Replace the cord height (9999px) for shorter/longer cord. To use with next-themes, replace toggleDarkMode body with theme toggle logic.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 33,
+ "tags": [
+  "theme-switcher",
+  "drag",
+  "playful",
+  "framer-motion",
+  "dark-mode",
+  "tailwind",
+  "interactive",
+  "creative",
+  "physical",
+  "spring"
+ ],
+ "similar_components": [
+  "ncdai/theme-switcher-1",
+  "n38693842/hero-section-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,88 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/card-stack",
+ "name": "card-stack",
+ "slug": "card-stack",
+ "author": "ruixen.ui",
+ "url": "https://21st.dev/@ruixenui/components/card-stack",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/card-stack/default/preview.1767763046562.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/card-stack/default/video.1767763046562.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 376,
+ "likes": 0,
+ "bookmarks": 2132,
+ "created_at": "2026-01-07T05:17:33.658019",
+ "original_prompt": "An interactive 3D card stack carousel with fan-out animation, drag gestures, and auto-advance support.",
+ "what_it_does": "A 3D card carousel that fans items in an arc around a centered active card, supporting drag-to-swipe, click-to-activate, arrow-key navigation, dot pagination, and optional auto-advance. Each visible card is offset with rotateZ (fan), rotateX (tilt), translateZ (depth), scale and lift, all driven by framer-motion springs. A custom renderCard prop lets callers fully override the active/inactive card body while a default image-card renderer is supplied.",
+ "design_language": "Soft cinematic 3D with rounded-2xl thick-bordered cards floating over diffuse blurred spotlights. Active card lifts and scales up while siblings recede into depth with tilt — a tasteful, gallery-like presentation.",
+ "aesthetic": "Premium product showcase carousel with a tactile, depth-aware feel.",
+ "components_breakdown": [
+  "CardStack<T>: generic main component accepting items, layout/spring/behavior props and an optional renderCard",
+  "CardStackItem / CardStackProps: typed interfaces for items and configuration",
+  "DefaultFanCard: default renderer showing image + gradient overlay + title/description",
+  "wrapIndex / signedOffset: helpers for cyclic index math with shortest-path offsets"
+ ],
+ "key_features": [
+  "Fan-out 3D layout with rotateZ, rotateX, translateZ, scale and lift",
+  "Drag-to-swipe the active card with velocity/offset threshold detection",
+  "Auto-advance with pauseOnHover and reduced-motion fallback",
+  "Arrow-key navigation when container is focused",
+  "Configurable spring stiffness/damping and 20+ props for sizing, spread, depth, dots, loop",
+  "Optional custom renderCard for full per-card override"
+ ],
+ "interactions": [
+  "Drag the active card horizontally past threshold (or flick fast) to advance/rewind",
+  "Click any sibling card to bring it to center",
+  "ArrowLeft / ArrowRight when focused to navigate",
+  "Hover the stage to pause auto-advance",
+  "Dot buttons jump to a specific index"
+ ],
+ "when_to_use": [
+  "Showcasing a portfolio of works or product shots in an immersive carousel",
+  "Featured content / case-study picker on a marketing landing page",
+  "Image galleries where depth and tactility are part of the brand"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical carousels (custom 3D transforms are not screen-reader friendly)",
+  "Long item lists (maxVisible caps render count but lots of items bloat the array)",
+  "Performance-constrained mobile pages — many spring-animated layers can be heavy"
+ ],
+ "accessibility_notes": "Container is focusable with tabIndex=0 and supports arrow keys, dots have aria-labels, and useReducedMotion is respected. However active content isn't an active tab/focus region and the drag interaction has no keyboard equivalent beyond arrow keys.",
+ "customization_guide": "Tune geometry via cardWidth/cardHeight, overlap, spreadDeg, depthPx, tiltXDeg and the active/inactive scale props. Spring feel is controllable via springStiffness/springDamping. To restyle cards, supply a renderCard function; the default renderer is the only thing imposing the image-with-gradient look.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "next/link"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 414,
+ "tags": [
+  "carousel",
+  "card",
+  "3d",
+  "drag-and-drop",
+  "framer-motion",
+  "gallery",
+  "marketing",
+  "spring-animation",
+  "auto-advance",
+  "keyboard-navigation",
+  "premium",
+  "showcase"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

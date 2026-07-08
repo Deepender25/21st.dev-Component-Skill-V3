@@ -1,0 +1,93 @@
+{
+ "uid": "shadcn/components/shadcn/carousel",
+ "name": "Carousel",
+ "slug": "carousel",
+ "author": "shadcn",
+ "source_path": "components/shadcn/shadcn__carousel.tsx",
+ "url": "https://21st.dev/@shadcn/components/carousel",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2024-10-09T15:23:37.415379",
+ "original_prompt": null,
+ "what_it_does": "A six-piece carousel primitive built on embla-carousel-react with a React Context API. The Root wires up the embla ref + api, exposes scrollPrev/scrollNext and canScrollPrev/canScrollNext via context, and handles arrow-key navigation. Items are basis-full slides; Previous/Next buttons are absolutely-positioned outline icon buttons that disable at the bounds.",
+ "design_language": "Flat shadcn carousel — slides use pl-4 horizontal gutters (or pt-4 for vertical) with overflow-hidden on the content wrapper. Previous/Next are h-8 w-8 rounded-full outline buttons positioned -left-12/-right-12 (horizontal) or -top-12/-bottom-12 (vertical).",
+ "aesthetic": "SaaS dashboard carousel, minimalist, neutral-palette.",
+ "components_breakdown": [
+  "Carousel — Root with embla ref, orientation, opts, plugins, setApi, arrow-key handler, and aria-roledescription=\"carousel\"",
+  "CarouselContent — overflow-hidden wrapper + flex row of slides",
+  "CarouselItem — min-w-0 shrink-0 grow-0 basis-full slide with role=\"group\" and aria-roledescription=\"slide\"",
+  "CarouselPrevious — outline icon Button with ArrowLeft, disabled at start",
+  "CarouselNext — outline icon Button with ArrowRight, disabled at end",
+  "useCarousel — context hook (throws if used outside Carousel)",
+  "CarouselApi — type alias for embla's api"
+ ],
+ "key_features": [
+  "Built on embla-carousel-react for performant drag/scroll",
+  "Context API exposes api, scrollPrev/Next, canScrollPrev/Next",
+  "Horizontal (default) and vertical orientation via orientation prop",
+  "Arrow-key keyboard navigation (ArrowLeft/ArrowRight)",
+  "Previous/Next buttons auto-disable at carousel bounds",
+  "setApi callback lets consumers subscribe to embla events",
+  "Accessible roles: carousel region and group slides"
+ ],
+ "interactions": [
+  "Drag or swipe to scroll between slides",
+  "Click Previous/Next to navigate (disabled at bounds)",
+  "ArrowLeft/ArrowRight keyboard navigation (horizontal) or ArrowUp/ArrowDown equivalent via orientation",
+  "embla select/reInit events keep canScrollPrev/Next state in sync"
+ ],
+ "when_to_use": [
+  "Product image galleries",
+  "Testimonial sliders",
+  "Card carousels on landing pages",
+  "Onboarding walkthroughs"
+ ],
+ "when_not_to_use": [
+  "Single large hero images — use a plain img",
+  "Tabbed content — use Tabs primitive",
+  "Long lists with rich content — use a grid with pagination"
+ ],
+ "accessibility_notes": "The Root has role=\"region\" and aria-roledescription=\"carousel\"; each CarouselItem has role=\"group\" and aria-roledescription=\"slide\". Previous/Next buttons include sr-only \"Previous slide\" / \"Next slide\" labels. Keyboard arrow navigation is wired via onKeyDownCapture.",
+ "customization_guide": "Pass embla opts/plugins via Carousel props (e.g. loop, dragFree, alignment). Change basis-full to basis-1/2 or basis-1/3 on CarouselItem for multi-slide views. Reposition Previous/Next via className overrides. Use setApi to subscribe to select events for external pagination dots.",
+ "dependencies": {
+  "runtime": [
+   "embla-carousel-react",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 263,
+ "tags": [
+  "carousel",
+  "shadcn",
+  "primitive",
+  "embla",
+  "slider",
+  "tailwind",
+  "ui-primitive",
+  "minimalist",
+  "gallery",
+  "accessibility"
+ ],
+ "similar_components": [
+  "shadcn/components/shadcn/tabs",
+  "shadcn/components/shadcn/scroll-area"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

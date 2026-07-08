@@ -1,0 +1,93 @@
+{
+ "uid": "avanishverma4/components/avanishverma4/infinite-grid-integration",
+ "name": "infinite-grid-integration",
+ "slug": "infinite-grid-integration",
+ "author": "avanishverma4",
+ "source_path": "components/avanishverma4/avanishverma4__infinite-grid-integration.tsx",
+ "url": "https://21st.dev/@avanishverma4/components/infinite-grid-integration",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-12-18T13:22:02.464133",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen shadcn-style hero with an infinitely scrolling SVG grid background. A second highlighted grid layer is revealed only inside a 300px radial flashlight mask that follows the cursor. Decorative orange/blue blur spheres drift in the background, and a floating panel lets the user adjust grid density live. Two CTA buttons and a dark-mode toggle finish the page.",
+ "design_language": "Shadcn design tokens (bg-background, text-foreground, primary, muted-foreground) with a minimal Swiss feel: thin currentColor grid lines, sharp rounded-md buttons, and large blurred color blobs for warmth. Light/dark is handled by toggling the .dark class on the html element.",
+ "aesthetic": "Tech-product landing hero with shadcn aesthetic, flashlight-reveal interaction.",
+ "components_breakdown": [
+  "GridPattern: SVG <pattern> rendered with motion-enabled x/y offsets for infinite scroll",
+  "InfiniteGrid: full-screen scene with two grid layers (base + masked), blur spheres, density slider, hero copy, two CTA buttons",
+  "App: wraps InfiniteGrid with a fixed dark-mode toggle and a footer brand label"
+ ],
+ "key_features": [
+  "Infinite grid scroll via useAnimationFrame incrementing the SVG pattern x/y offset",
+  "Cursor-following radial mask (mask-image: radial-gradient 300px circle) reveals a brighter grid layer",
+  "Live grid-density slider (20-100px) updates pattern size in real time",
+  "Decorative orange/blue/primary blur blobs in background for depth",
+  "Shadcn-style cn() utility using clsx + tailwind-merge",
+  "whileHover spring on CTA buttons that shifts background color, border, and shadow"
+ ],
+ "interactions": [
+  "Move cursor to move the flashlight mask and reveal the highlighted grid",
+  "Drag the range slider to change grid cell size",
+  "Hover 'Interact' button to lift and shift to indigo with deep shadow",
+  "Click 'Interact' to increment a counter",
+  "Toggle dark mode from the top-right pill"
+ ],
+ "when_to_use": [
+  "Developer-tool or design-system landing pages",
+  "Tech product heroes needing an ambient interactive background",
+  "Shadcn-themed marketing pages",
+  "Showcases for cursor-driven reveal effects"
+ ],
+ "when_not_to_use": [
+  "Content-heavy pages where the moving background distracts",
+  "Touch-only mobile (flashlight effect needs a cursor)",
+  "Strict accessibility contexts (no reduced-motion guard)"
+ ],
+ "accessibility_notes": "Buttons have aria-labels on the theme toggle. The decorative canvas/SVG layers are not announced. No prefers-reduced-motion handling on the infinite scroll animation. Keyboard users get no flashlight feedback because mousemove is the only trigger.",
+ "customization_guide": "Adjust gridSize state range, MOUSE_RADIUS via the mask-image template literal, and the speedX/speedY constants to retune scroll speed. Swap the CTA labels and the headline copy in the content div. Replace blur-blob colors via Tailwind utility classes (bg-orange-500/40, bg-blue-500/40, bg-primary/30).",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 228,
+ "tags": [
+  "hero",
+  "grid",
+  "background-effect",
+  "infinite-scroll",
+  "flashlight",
+  "mouse-tracking",
+  "shadcn",
+  "framer-motion",
+  "dark-mode",
+  "marketing",
+  "interactive",
+  "minimalist"
+ ],
+ "similar_components": [
+  "avanishverma4/animated-grid-background-01",
+  "avanishverma4/particle-effect-for-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

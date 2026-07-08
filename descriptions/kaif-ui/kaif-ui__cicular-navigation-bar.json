@@ -1,0 +1,92 @@
+{
+ "uid": "kaif-ui/components/kaif-ui/cicular-navigation-bar",
+ "name": "cicular-navigation-bar",
+ "slug": "cicular-navigation-bar",
+ "author": "kaif-ui",
+ "source_path": "components/kaif-ui/kaif-ui__cicular-navigation-bar.tsx",
+ "url": "https://21st.dev/@kaif-ui/components/cicular-navigation-bar",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a fullscreen circular navigation overlay: when isOpen is true, a 420px glassmorphic disc appears centered on a black-80% backdrop, with a white X close button in the center and the provided navItems distributed evenly around the circle via rotate-translate-rotate math. Each item is a Next.js Link with an icon and label; hovering an item flips its colors to white-on-black. Opening scales from 0 to 1 with framer-motion.",
+ "design_language": "Glassmorphic radial menu — translucent rgba(255,255,255,0.05) disc with a 1px rgba border and inset white shadow for a soft 3D bevel. Items sit on a perfect circle around the center close button. Backdrop is bg-black bg-opacity-80. Hover inverts each item to bg-white text-black.",
+ "aesthetic": "Playful fullscreen radial navigation with glassmorphism and scale-in animation.",
+ "components_breakdown": [
+  "CircularNavigation (default export) — controlled component taking navItems, isOpen, and toggleMenu",
+  "Backdrop div — full-screen black 80% overlay that closes on click",
+  "motion.div — the circular disc with initial/animate/exit scale and opacity",
+  "Close button — centered white X button",
+  "Per-item wrapper — absolutely positioned via rotate(angle) translate(150px) rotate(-angle)",
+  "Link — Next.js Link with icon and label, hover-toggled bg-white text-black"
+ ],
+ "key_features": [
+  "Controlled open/close via props (isOpen + toggleMenu)",
+  "Items distributed evenly using 360/navItems.length angle math",
+  "Framer-motion scale+opacity entrance animation",
+  "Glassmorphic disc styling with inset shadows",
+  "Next.js Link integration for routing",
+  "Backdrop click closes the menu",
+  "stopPropagation on the disc to prevent backdrop close"
+ ],
+ "interactions": [
+  "Open the menu via the parent's toggleMenu",
+  "Click backdrop or X button to close",
+  "Hover an item to invert colors",
+  "Click an item to navigate via Next.js Link and close the menu"
+ ],
+ "when_to_use": [
+  "Hero or splash pages where a radial 'command' menu fits the brand",
+  "Portfolio or creative sites wanting a distinctive navigation overlay",
+  "Mobile-inspired fullscreen menus on desktop"
+ ],
+ "when_not_to_use": [
+  "Information-dense dashboards where radial layouts waste space",
+  "Apps needing always-visible navigation — this is overlay-only",
+  "Accessibility-critical flows — the radial layout is unusual for AT users"
+ ],
+ "accessibility_notes": "Uses Next.js Links (native anchors) and a real <button> for close, so they're keyboard-focusable. However, there's no focus trap, no Escape-to-close handler, and the radial layout may disorient screen-reader users. The motion exit animation requires AnimatePresence to actually play.",
+ "customization_guide": "Pass navItems (array of { name, icon, href }) and control isOpen from the parent. The disc size (420px), item distance (150px), and palette are hard-coded in style/class strings — search for '420px', '150px', and 'bg-white' to retune. Note: 'cicular' is a typo for 'circular' in the component name.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 95,
+ "tags": [
+  "navigation",
+  "circular",
+  "radial",
+  "glassmorphism",
+  "framer-motion",
+  "overlay",
+  "menu",
+  "next",
+  "tailwind",
+  "creative",
+  "marketing"
+ ],
+ "similar_components": [
+  "kaif-ui/emoji-nav"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

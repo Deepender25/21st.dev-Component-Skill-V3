@@ -1,0 +1,81 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/music-equalizer-upload",
+ "name": "music-equalizer-upload",
+ "slug": "music-equalizer-upload",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__music-equalizer-upload.tsx",
+ "url": "https://21st.dev/@ruixenui/components/music-equalizer-upload",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A file upload list where each file renders as a Card with the file name, a five-bar music-equalizer animation (only while status is \"uploading\"), and a trash remove button. Files animate in/out via framer-motion AnimatePresence with vertical slide and fade. Controlled via files and onRemove props.",
+ "design_language": "Clean upload list with blue-500 equalizer bars animating at staggered durations during upload, and red Trash2 remove icons. Cards use shadcn Card primitives with subtle overflow-hidden for the equalizer.",
+ "aesthetic": "Music-equalizer file upload list",
+ "components_breakdown": [
+  "MusicEqualizerUpload — exported component with files and onRemove props",
+  "UploadFile type — id, file, status ('uploading'|'done')",
+  "Equalizer bars — five motion.divs animating height between 4px and 12px at staggered durations"
+ ],
+ "key_features": [
+  "Per-file upload status drives equalizer animation visibility",
+  "Five-bar equalizer with staggered durations (0.5 + i*0.1s)",
+  "framer-motion AnimatePresence for enter/exit animations",
+  "Per-file remove button with stopPropagation",
+  "Controlled files prop (parent owns state)"
+ ],
+ "interactions": [
+  "Files animate in with vertical slide and fade",
+  "Equalizer bars animate continuously while file is uploading",
+  "Click trash to remove a file (no propagation to parent)"
+ ],
+ "when_to_use": [
+  "Audio/music upload UIs wanting playful upload feedback",
+  "Anywhere an equalizer metaphor fits the product domain",
+  "Upload lists needing per-file status visualization"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion in their bundle",
+  "Non-audio contexts where the equalizer metaphor is confusing"
+ ],
+ "accessibility_notes": "Remove button is a real Button (keyboard accessible) but lacks an aria-label like \"Remove file\". The equalizer animation is purely decorative with no role or aria-label; no prefers-reduced-motion guard. The uploading state is conveyed visually only — consider adding aria-live for screen readers.",
+ "customization_guide": "Pass files with status 'uploading' or 'done' and an onRemove handler. The equalizer bar count (5) and color (blue-500) are hardcoded; adjust for different visual rhythm. Adding a progress percentage would require extending the UploadFile type.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 76,
+ "tags": [
+  "upload",
+  "file-list",
+  "equalizer",
+  "framer-motion",
+  "shadcn",
+  "animation",
+  "music",
+  "saas",
+  "playful",
+  "accessibility-poor"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

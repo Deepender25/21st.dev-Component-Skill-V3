@@ -1,0 +1,87 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/container-scrollaevihvyyyydhliigddrsxsfxagfu6d",
+ "name": "container-scrollaevihvyyyydhliigddrsxsfxagfu6d",
+ "slug": "container-scrollaevihvyyyydhliigddrsxsfxagfu6d",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__container-scrollaevihvyyyydhliigddrsxsfxagfu6d.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/container-scrollaevihvyyyydhliigddrsxsfxagfu6d",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/container-scrollaevihvyyyydhliigddrsxsfxagfu6d/default/preview.1759496807013.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/container-scrollaevihvyyyydhliigddrsxsfxagfu6d/default/video.1759496807014.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 79,
+ "created_at": "2025-10-03T13:07:10.39638",
+ "original_prompt": "A scroll-driven container that animates a header and content card in 3D perspective using Framer Motion. Supports light/dark themes, responsive breakpoints, and customizable children.",
+ "what_it_does": "Renders a tall scroll container that drives a 3D perspective animation: as the user scrolls, a header translates upward while a content card rotates from 20deg rotateX to flat and scales up. The card has a thick themed border, a dark gray body, and a light/dark inner content area. Mobile and desktop use different scale ranges, and the container exposes titleComponent and children props for customization.",
+ "design_language": "Modern product-showcase aesthetic with a generous perspective parent (1000px), oversized rounded card (30px radius), thick 4px themed border, and a layered triple box-shadow for depth. Inner content area supports light/dark via Tailwind's dark: variants.",
+ "aesthetic": "scroll-driven 3D product reveal",
+ "components_breakdown": [
+  "Header (named export) — motion.div with role=banner and aria-live that translates vertically based on a passed motion value",
+  "Card (named export) — motion.div with role=region and tabIndex=0 that applies rotateX and scale motion values plus a layered box shadow",
+  "ContainerScroll (default export) — wires up useScroll on a tall ref, derives rotateX/scale/translate motion values, detects mobile breakpoint, and renders Header + Card inside a perspective parent"
+ ],
+ "key_features": [
+  "useScroll on the container drives all transforms",
+  "useTransform maps scroll progress to rotateX (20deg → 0deg), scale, and header translate",
+  "Responsive scale range — mobile uses [0.7, 0.9], desktop uses [1.05, 1]",
+  "Window resize listener toggles the mobile flag",
+  "Layered triple box-shadow gives the card physical depth",
+  "Inner card supports dark mode via Tailwind dark: classes",
+  "PropTypes validate required props"
+ ],
+ "interactions": [
+  "Scrolling the page rotates the card from a tilted to flat position and lifts the header",
+  "Card has tabIndex=0 and role=region for keyboard focus",
+  "Header uses aria-live='polite' for title changes"
+ ],
+ "when_to_use": [
+  "Product hero sections that reveal a screenshot or dashboard as the user scrolls",
+  "Landing pages wanting a dramatic 3D card unfurl effect",
+  "Showcase blocks where a header and an asset share a coordinated scroll choreography",
+  "Responsive sites that need different scale behavior on mobile vs desktop"
+ ],
+ "when_not_to_use": [
+  "Pages with little scroll headroom — the container is 60–80rem tall",
+  "Apps requiring reduced motion — there is no prefers-reduced-motion guard",
+  "Layouts where a fixed asset is more appropriate than a scroll-driven one"
+ ],
+ "accessibility_notes": "The Card has role=region, aria-label, and tabIndex=0, and the Header has role=banner and aria-live=polite — a thoughtful baseline. However, the scroll-driven 3D transforms are not gated by prefers-reduced-motion, and keyboard users cannot trigger the animation by tabbing alone.",
+ "customization_guide": "Pass any React node as titleComponent and any content as children. The card's border color uses a 'border-theme' class that must be defined in your stylesheet. Scale and rotation ranges are hard-coded in ContainerScroll and can be tweaked by editing the useTransform calls.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "prop-types"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 103,
+ "tags": [
+  "scroll-animation",
+  "container",
+  "3d-perspective",
+  "framer-motion",
+  "hero",
+  "parallax",
+  "transform",
+  "responsive",
+  "header",
+  "card",
+  "reveal",
+  "showcase"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

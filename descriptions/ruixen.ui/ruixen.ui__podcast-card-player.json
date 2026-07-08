@@ -1,0 +1,77 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/podcast-card-player",
+ "name": "podcast-card-player",
+ "slug": "podcast-card-player",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__podcast-card-player.tsx",
+ "url": "https://21st.dev/@ruixenui/components/podcast-card-player",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A podcast player card with cover art, title, episode subtitle, a clickable seek bar that reflects playback progress, a Play/Pause outline button, and a current/total time readout. Uses a single HTMLAudioElement instance created via useState, tracks progress via the timeupdate event, and supports click-to-seek on the progress bar.",
+ "design_language": "Clean media card with rounded-xl shadow-md panel, object-cover cover art, and a slim black/white progress fill over a gray track. Dark-mode aware with dark variants on backgrounds and progress fill.",
+ "aesthetic": "Podcast episode card",
+ "components_breakdown": [
+  "PodcastCardPlayer — default export with imageSrc, title, episode, audioSrc, width, className props",
+  "Inline audio engine — new Audio(audioSrc), timeupdate listener, togglePlay, handleSeek"
+ ],
+ "key_features": [
+  "Single HTMLAudioElement instance managed in state",
+  "Click-to-seek on progress bar via getBoundingClientRect math",
+  "Live progress percentage and formatted time display",
+  "Play/Pause toggle with outline button",
+  "Cleanup pauses audio and removes listener on unmount"
+ ],
+ "interactions": [
+  "Click Play/Pause button to toggle playback",
+  "Click anywhere on the progress bar to seek to that position",
+  "Progress bar updates in real time as audio plays"
+ ],
+ "when_to_use": [
+  "Podcast or audiobook episode cards",
+  "Audio preview players in content catalogs",
+  "Blog posts with audio companions"
+ ],
+ "when_not_to_use": [
+  "Pages with many simultaneous audio instances (each card creates its own Audio)",
+  "Apps needing volume control, skip, or playlist features (not supported)"
+ ],
+ "accessibility_notes": "Play/Pause button is a real Button but its label changes between Play and Pause without aria-pressed. The seek bar is a clickable div with no role=\"slider\", keyboard support, or aria-valuenow — screen-reader and keyboard users cannot seek.",
+ "customization_guide": "Pass imageSrc, title, episode, audioSrc, and optional width. The audio engine is self-contained; to add volume or skip controls, extend the Audio instance usage. The seek bar is a custom div — replacing with an <input type=\"range\"> would improve a11y.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 105,
+ "tags": [
+  "podcast",
+  "audio-player",
+  "card",
+  "shadcn",
+  "media",
+  "seek-bar",
+  "dark-mode",
+  "accessibility-poor",
+  "saas",
+  "content"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

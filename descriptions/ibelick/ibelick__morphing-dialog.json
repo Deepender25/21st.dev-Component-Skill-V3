@@ -1,0 +1,109 @@
+{
+ "uid": "ibelick/components/ibelick/morphing-dialog",
+ "name": "MorphingDialog",
+ "slug": "morphing-dialog",
+ "author": "ibelick",
+ "source_path": "components/ibelick/ibelick__morphing-dialog.tsx",
+ "url": "https://21st.dev/@motion-primitives/components/morphing-dialog",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2024-10-24T19:06:40.065218",
+ "original_prompt": null,
+ "what_it_does": "Full compound dialog that morphs its trigger into the dialog content via shared layoutId. Renders through a portal to document.body with an animated backdrop, focus trap (first/last focusable elements with Tab/Shift+Tab cycling), Escape and click-outside to close, body scroll lock, and focus restoration to the trigger on close. Includes subcomponents for title, subtitle, description, image, and close button.",
+ "design_language": "Headless compound component using framer-motion's MotionConfig + AnimatePresence sync mode. Backdrop is bg-white/40 backdrop-blur-sm (dark:bg-black/40); content panel is overflow-hidden with consumer-supplied styling. Each text/image subcomponent shares a layoutId so it morphs from trigger to dialog. Close button uses lucide-react XIcon at 24px.",
+ "aesthetic": "Morphing modal dialog, premium iOS-style expansion.",
+ "components_breakdown": [
+  "MorphingDialog: provider wrapper with MotionConfig",
+  "MorphingDialogProvider: internal context with isOpen, setIsOpen, uniqueId, triggerRef",
+  "MorphingDialogTrigger: shares layoutId with content; role=button, aria-haspopup=dialog",
+  "MorphingDialogContainer: portal + backdrop + centered content slot",
+  "MorphingDialogContent: dialog panel with focus trap and click-outside",
+  "MorphingDialogTitle/Subtitle/Description: layout-animated text slots",
+  "MorphingDialogImage: motion.img with shared layoutId",
+  "MorphingDialogClose: motion.button with X icon (lucide-react)"
+ ],
+ "key_features": [
+  "Shared layoutId between trigger and dialog content for morph",
+  "createPortal to body with AnimatePresence sync mode",
+  "Focus trap (first/last focusable elements) with Tab + Shift+Tab cycling",
+  "Escape closes; click-outside closes",
+  "Body overflow-hidden while open; focus returns to trigger on close",
+  "aria-modal, aria-labelledby, aria-describedby, aria-expanded, aria-controls",
+  "Configurable transition via MotionConfig",
+  "Per-subcomponent variants and disableLayoutAnimation options"
+ ],
+ "interactions": [
+  "Click trigger: opens dialog, morphs trigger into content",
+  "Click backdrop / outside: closes",
+  "Escape: closes",
+  "Tab/Shift+Tab: cycles within dialog",
+  "Click close (X icon): closes",
+  "Enter/Space on trigger: opens (keyboard accessible)"
+ ],
+ "when_to_use": [
+  "Product detail dialogs that expand from a card thumbnail",
+  "Image/video lightboxes with morphing entry",
+  "Settings dialogs that should feel like an iOS-style sheet expansion",
+  "Anywhere a trigger → modal morph adds polish"
+ ],
+ "when_not_to_use": [
+  "Simple modals — overkill vs a basic Dialog",
+  "Apps without framer-motion or lucide-react",
+  "Contexts where focus trapping could conflict with other managers"
+ ],
+ "accessibility_notes": "Excellent a11y: role=dialog, aria-modal, labelledby/describedby, focus trap with Tab cycling, Escape and click-outside to close, focus restoration to trigger on close, body scroll lock while open, Enter/Space to open from trigger.",
+ "customization_guide": "Compose MorphingDialog > MorphingDialogTrigger (with optional MorphingDialogImage inside) + MorphingDialogContainer > MorphingDialogContent (with Title/Subtitle/Description + body) + MorphingDialogClose. Pass a custom `transition` to MorphingDialog for timing.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 417,
+ "tags": [
+  "dialog",
+  "modal",
+  "morphing",
+  "framer-motion",
+  "compound-component",
+  "tailwind",
+  "accessibility",
+  "portal",
+  "layout-animation",
+  "focus-trap"
+ ],
+ "similar_components": [
+  "ibelick/morphing-popover",
+  "shadcn/dialog",
+  "ibelick/animated-background"
+ ],
+ "variants": [
+  {
+   "uid": "ibelick/ibelick__morphing-dialog__video-preview",
+   "author": "ibelick",
+   "name": "MorphingDialog",
+   "slug": "morphing-dialog",
+   "url": "https://21st.dev/@motion-primitives/components/morphing-dialog/video-preview",
+   "downloads": 161,
+   "likes": 27,
+   "bookmarks": 69
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

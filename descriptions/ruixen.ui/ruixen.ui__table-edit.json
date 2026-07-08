@@ -1,0 +1,92 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/table-edit",
+ "name": "table-edit",
+ "slug": "table-edit",
+ "author": "ruixen.ui",
+ "url": "https://21st.dev/@ruixenui/components/table-edit",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/table-edit/default/preview.1763397815170.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 419,
+ "likes": 0,
+ "bookmarks": 1187,
+ "created_at": "2025-11-23T02:04:11.854426",
+ "original_prompt": null,
+ "what_it_does": "An editable users Table with sticky header/footer inside a 400px scroll area. Each row has a Checkbox for selection (with select-all in header) and a per-row actions DropdownMenu (Edit/Delete). Clicking Edit swaps the row's cells into Input/Select fields with a Save button; saving updates the users state. Footer shows selected count and a total balance. Status uses a Badge (Active=default, Inactive=secondary).",
+ "design_language": "Functional admin table with hairline borders, sticky header/footer, hover row tint and inline Input/Select editors with fixed h-8 height for compactness. Action menu uses ghost icon button. Footer is sticky at the bottom of the scroll area.",
+ "aesthetic": "Modern admin data table with inline row editing, dense and editable.",
+ "components_breakdown": [
+  "Component (default): top-level table with header, body, footer and editing logic",
+  "User type + initialUsers: 4 sample rows with id/name/email/role/status/balance",
+  "State: users, selected[], editingId, editData (Partial<User>)",
+  "startEdit/saveEdit: enters edit mode (sets editData) and saves back to users",
+  "Edit row: Input for name/email/role/balance + Select for status + Save button",
+  "View row: text + status Badge + actions DropdownMenu"
+ ],
+ "key_features": [
+  "Inline row editing via Input/Select with Save button",
+  "Sticky header and footer inside max-h-400px scroll",
+  "Per-row Checkbox selection with select-all in header",
+  "Status Select with Active/Inactive options during edit",
+  "Status Badge (Active=default, Inactive=secondary)",
+  "Footer showing selected count + total balance"
+ ],
+ "interactions": [
+  "Click Edit in the actions menu to swap the row into Input/Select editors",
+  "Edit fields and click Save to persist to users state",
+  "Click Checkboxes to select rows (or select-all in header)",
+  "Click Delete (no handler wired)"
+ ],
+ "when_to_use": [
+  "Admin tables needing inline row editing",
+  "User / customer management dashboards",
+  "Internal tools where inline edit is preferred over modal edit"
+ ],
+ "when_not_to_use": [
+  "Server-side pagination (data is fully in-memory)",
+  "Apps requiring complex row validation (edit fields have no validation)",
+  "Mobile-first contexts (table is desktop-oriented)"
+ ],
+ "accessibility_notes": "Built on shadcn Table/Checkbox/DropdownMenu/Select primitives with proper ARIA. Input fields in edit mode lack Labels (rely on column headers). Action menu items are plain text. Sticky header may trap keyboard focus inside scroll area.",
+ "customization_guide": "Swap initialUsers for your rows. Edit fields are inline in the editingId===user.id branch. Footer colspan (5+2) is hardcoded for 7 columns. Total balance ($2,500.00) is hardcoded — compute from data for real use.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "@/components/ui/checkbox",
+   "@/components/ui/badge",
+   "@/components/ui/button",
+   "@/components/ui/dropdown-menu",
+   "@/components/ui/table",
+   "@/components/ui/input",
+   "@/components/ui/select"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 198,
+ "tags": [
+  "table",
+  "inline-edit",
+  "shadcn",
+  "admin",
+  "data-grid",
+  "checkbox",
+  "dropdown",
+  "badge",
+  "select",
+  "enterprise"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

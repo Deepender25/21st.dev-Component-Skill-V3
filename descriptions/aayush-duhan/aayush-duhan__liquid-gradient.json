@@ -1,0 +1,143 @@
+{
+ "uid": "aayush-duhan/components/aayush-duhan/liquid-gradient",
+ "name": "Liquid Gradient",
+ "slug": "liquid-gradient",
+ "author": "aayush-duhan",
+ "source_path": "components/aayush-duhan/aayush-duhan__liquid-gradient.tsx",
+ "url": "https://21st.dev/@aayush-duhan/components/liquid-gradient",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a WebGL2 canvas that paints an animated liquid-looking multi-color gradient. A GLSL fragment shader mixes up to 8 colors in OKLab/LCH color space, displaced by a simplex-noise turbulence field and a sine wave field, then post-processed with exposure, contrast, and saturation controls and optional dithering (smooth or grain) to reduce banding. Ships with five presets (sunset, subtleDark, vibrant, aurora, magma) and a full LiquidGradientParams surface (speed, scale, seed, turbAmp, turbFreq, turbIter, waveFreq, distBias, jellify, ditherMode, dither, exposure, contrast, saturation, loop).",
+ "design_language": "Procedural WebGL2 shader art — golden-angle color distribution in OKLab perceptual space, fbm-style turbulence, configurable dithering to fight banding. Ships five curated presets that range from subtle monochrome to vibrant magma.",
+ "aesthetic": "Flowing liquid metal gradient with perceptual color mixing and dithered output.",
+ "components_breakdown": [
+  "LiquidGradientCanvas (forwardRef, default + named export): React component with extensive param surface, imperative play/pause handle, and lifecycle hooks (onReady, onError)",
+  "LiquidGradientParams: full param interface (colors, speed, scale, seed, turbAmp, turbFreq, turbIter, waveFreq, distBias, jellify, ditherMode, dither, exposure, contrast, saturation, loop)",
+  "LIQUID_GRADIENT_DEFAULTS: default params (sunset palette)",
+  "LIQUID_GRADIENT_PRESETS: five named presets (sunset, subtleDark, vibrant, aurora, magma)",
+  "VS_SOURCE / FS_SOURCE: GLSL ES 3.00 shader sources",
+  "LiquidGradientCanvasHandle: imperative handle exposing canvas, play(), pause()"
+ ],
+ "key_features": [
+  "WebGL2 fragment shader with OKLab/LCH perceptual color mixing (up to 8 colors)",
+  "Simplex-noise turbulence + sine-wave displacement fields",
+  "Configurable dither modes: off, smooth, grain (reduces banding)",
+  "Five built-in presets: sunset, subtleDark, vibrant, aurora, magma",
+  "Exposure, contrast, saturation post-processing controls",
+  "Imperative play/pause via ref handle",
+  "Lifecycle hooks: onReady(gl), onError(error)",
+  "Optional respectReducedMotion, pauseWhenOffscreen, pauseWhenHidden, maxDpr, fps, fallbackColor",
+  "Forwarded ref + useImperativeHandle"
+ ],
+ "interactions": [
+  "Renders continuously via RAF (or throttled to fps if set)",
+  "Pauses when offscreen or hidden if those flags are set",
+  "Respects prefers-reduced-motion if `respectReducedMotion` is set",
+  "Imperative play()/pause() via ref"
+ ],
+ "when_to_use": [
+  "Hero backgrounds needing a flowing organic gradient",
+  "Marketing landing pages with vibrant color motion",
+  "Anywhere a static gradient feels too flat",
+  "Aurora-style or lava-lamp style section backgrounds"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive mobile pages (heavy fragment shader)",
+  "Accessibility-strict contexts (must pass respectReducedMotion)",
+  "Apps targeting browsers without WebGL2"
+ ],
+ "accessibility_notes": "The canvas is purely decorative; consumers should add aria-hidden or role='presentation'. The component supports `respectReducedMotion` to pause animation for users who prefer reduced motion — pass it explicitly to be safe.",
+ "customization_guide": "Pass any subset of LiquidGradientParams as props, or spread a preset's params. Use the imperative handle to play/pause programmatically. Wire `onReady` for advanced use cases (e.g. custom uniform updates). The shader source is in the file — fork to customize the color mixing or noise fields.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 899,
+ "tags": [
+  "webgl",
+  "glsl",
+  "gradient",
+  "background-effect",
+  "shader",
+  "oklab",
+  "presets",
+  "animated",
+  "ui",
+  "experimental",
+  "aurora",
+  "liquid"
+ ],
+ "similar_components": [
+  "aayush-duhan/halftone-trail",
+  "aayush-duhan/ink-reveal"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#0055ff",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#00ffaa",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#050505",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#051105",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#055533",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#0a1122",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#0a3311",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#0f0f0f",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#0055ff, #00ffaa, #050505, #051105, #055533). Find/replace in source.",
+  "color_count_detected": 8
+ }
+}

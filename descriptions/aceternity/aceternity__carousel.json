@@ -1,0 +1,89 @@
+{
+ "uid": "aceternity/aceternity/carousel",
+ "name": "Carousel",
+ "slug": "carousel",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__carousel.tsx",
+ "url": "https://21st.dev/@aceternity/components/carousel",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/carousel/default/preview.png?v=1",
+ "video_url": "",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 423,
+ "likes": 8,
+ "bookmarks": 379,
+ "created_at": "2025-02-15T10:37:16.818705",
+ "original_prompt": "A customizable carousel with microinteractions and slider.",
+ "what_it_does": "A 70vmin coverflow carousel where slides translate horizontally based on current index, with the active slide scaled to 1.0 + rotateX 0° and inactive slides scaled to 0.98 + rotateX 8°. Each slide has pointer-tracked parallax (var(--x)/30, var(--y)/30 translate3d) and shows a title + button when active. Previous/next controls rotate the arrow icon 180°.",
+ "design_language": "Coverflow carousel in a dark #1D1F2F card aesthetic — 70vmin square slides with perspective 1200px, transform-style preserve-3d. Active slide scales 1.0 + rotateX 0°, inactive 0.98 + rotateX 8° from origin bottom. Inactive images dim to opacity 0.5. Controls are 10×10 round buttons that rotate 180° for previous.",
+ "aesthetic": "Coverflow image carousel, cinematic showcase.",
+ "components_breakdown": [
+  "Carousel — main component receiving slides[] (title, button, src), manages current index",
+  "Slide — per-slide component with perspective 1200px + preserve-3d, parallax via xRef/yRef + requestAnimationFrame",
+  "Slide transform — current === index ? scale 1 rotateX 0 : scale 0.98 rotateX 8deg, transition 0.5s cubic-bezier(0.4,0,0.2,1)",
+  "Image — absolute 120% size with opacity 0.5 when inactive, 1 when active",
+  "CarouselControl — round button with IconArrowNarrowRight (180° rotation for previous)"
+ ],
+ "key_features": [
+  "Coverflow layout: active scale 1 + rotateX 0, inactive scale 0.98 + rotateX 8°",
+  "Per-slide pointer parallax: xRef/yRef updated by mouseMove, applied as translate3d(var(--x)/30, var(--y)/30)",
+  "70vmin square slides (responsive to viewport)",
+  "Image opacity 0.5 inactive, 1 active, with black/30 overlay on active",
+  "Click on inactive slide jumps to it",
+  "Prev/next controls with 180° rotated arrow for previous",
+  "useId for unique aria-labelledby"
+ ],
+ "interactions": [
+  "Click previous/next controls cycles current index (wraps)",
+  "Click on an inactive slide jumps to it",
+  "Mouse move on active slide applies parallax translate3d",
+  "Mouse leave resets parallax to 0,0"
+ ],
+ "when_to_use": [
+  "Image showcase carousels (portfolio, products, testimonials)",
+  "Hero sections with multiple feature slides",
+  "Anywhere a coverflow-style carousel is preferred over a horizontal scroller"
+ ],
+ "when_not_to_use": [
+  "Mobile-only contexts — 70vmin slides + parallax may stutter on low-end devices",
+  "Carousels with >10 slides (the linear translateX percentage gets unwieldy)",
+  "Accessibility-critical carousels (no keyboard arrow nav, no aria-roledescription)"
+ ],
+ "accessibility_notes": "Uses aria-labelledby with a useId-generated ID. Controls have title attributes ('Go to previous slide'). No role='region' or aria-roledescription='carousel'. No keyboard arrow-key navigation. Slides are <li> elements in a <ul>, which is semantically correct. Add keyboard handlers for full a11y.",
+ "customization_guide": "Pass slides=[{title, button, src}]. The 70vmin size is tunable. The parallax divisor (30) in translate3d controls parallax strength. The slide transition (0.5s cubic-bezier) can be adjusted. CarouselControl color (neutral-200 dark:neutral-800) and focus ring (#6D64F7) are tunable.",
+ "dependencies": {
+  "runtime": [
+   "@tabler/icons-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 214,
+ "tags": [
+  "carousel",
+  "coverflow",
+  "parallax",
+  "3d",
+  "image-carousel",
+  "tabler-icons",
+  "marketing",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/animated-testimonials",
+  "aceternity/images-slider",
+  "aceternity/infinite-moving-cards"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

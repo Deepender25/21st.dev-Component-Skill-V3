@@ -1,0 +1,89 @@
+{
+ "uid": "info-mdshakeeb/components/info-mdshakeeb/image-uploader",
+ "name": "image-uploader",
+ "slug": "image-uploader",
+ "author": "info-mdshakeeb",
+ "source_path": "components/info-mdshakeeb/info-mdshakeeb__image-uploader.tsx",
+ "url": "https://21st.dev/@info-mdshakeeb/components/image-uploader",
+ "preview_url": "https://cdn.21st.dev/info-mdshakeeb/image-uploader/default/preview.1748947450680.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 37,
+ "likes": 0,
+ "bookmarks": 93,
+ "created_at": "2025-06-03T10:44:17.149218",
+ "original_prompt": "This is a reusable ImageUploadField React component built with Next.js and Tailwind CSS. It allows users to upload and preview an image with optional error display, loading skeleton, aspect ratio control, and size restriction. The component supports both file and URL inputs and provides clear UI feedback for upload state, errors, and removal actions. It’s designed to integrate cleanly with forms and supports customization via props like disabled, error, defaultImage, and maxSize.",
+ "what_it_does": "Renders a controlled image upload field that accepts either a File or a URL string, shows a dashed empty state with size hint, swaps to a hover-to-replace preview using next/image, and exposes a corner remove button. It manages object URL lifecycle (create/revoke) for File previews, falls back to defaultImage, and can show a Skeleton placeholder while a parent indicates isLoading. Errors are surfaced with an inline alert badge and aria-invalid on the hidden input.",
+ "design_language": "Shadcn-flavored form field: dashed muted border that turns solid on hover or destructive on error, rounded-lg corners, backdrop-blurred icon buttons, and a black/50 overlay on hover with a centered UploadCloud icon. Consistent with the standard shadcn form-field vocabulary so it slots into existing dashboards.",
+ "aesthetic": "Shadcn form-field image upload with dashed dropzone styling",
+ "components_breakdown": [
+  "ImageUploadField: controlled component taking value, onChange, onBlur, and configuration props",
+  "Hidden Input[type=file]: receives file selection and forwards to onChange",
+  "Preview layer: next/image fill with object-cover and group-hover dimming",
+  "Remove Button: ghost icon button with backdrop blur in the top-right corner",
+  "Empty state: centered UploadCloud icon with click-to-upload copy and max-size hint",
+  "Loading state: Skeleton with aspect-ratio matching the field"
+ ],
+ "key_features": [
+  "Accepts File or URL string value, with proper object URL creation and cleanup",
+  "Configurable aspect ratio applied via inline style",
+  "Loading skeleton state driven by isLoading prop",
+  "Error state with destructive border, alert badge, and aria-invalid",
+  "Disabled state with pointer-events-none and reduced opacity",
+  "Default image fallback when value is null"
+ ],
+ "interactions": [
+  "Click the field (or empty state) opens the file picker",
+  "Hover over a preview dims the image and reveals an UploadCloud overlay",
+  "Click the remove button clears the value and resets the input",
+  "Disabled state disables the underlying input and blocks click"
+ ],
+ "when_to_use": [
+  "Profile picture, avatar, or logo upload inside a form",
+  "Admin dashboard image fields where aspect ratio must be enforced",
+  "Forms that need controlled File/URL handling and error surfacing"
+ ],
+ "when_not_to_use": [
+  "When you need client-side cropping or rotation (use a dedicated cropper component)",
+  "Drag-and-drop-only flows (this is click-to-upload, not dropzone)",
+  "Apps not using Next.js next/image (preview assumes next/image)"
+ ],
+ "accessibility_notes": "The hidden file input is real and focusable with aria-invalid reflecting the error state, but the clickable card is a div without a role/label, so keyboard users may have trouble activating it without tabbing to the hidden input directly.",
+ "customization_guide": "Pass aspectRatio, maxSize, defaultImage, disabled, error, and isLoading as props to control behavior. Swap the local ./button and ./input imports if you want different primitives, and override classes via the className prop on the outer wrapper.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 165,
+ "tags": [
+  "image-upload",
+  "form-field",
+  "shadcn",
+  "file-input",
+  "dropzone-style",
+  "preview",
+  "next-image",
+  "controlled-component",
+  "lucide-react",
+  "tailwind",
+  "validation",
+  "avatar-upload"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

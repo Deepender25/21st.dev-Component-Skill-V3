@@ -1,0 +1,87 @@
+{
+ "uid": "shadcnspace/components/shadcnspace/apple-dock",
+ "name": "apple-dock",
+ "slug": "apple-dock",
+ "author": "shadcnspace",
+ "source_path": "components/shadcnspace/shadcnspace__apple-dock.tsx",
+ "url": "https://21st.dev/@shadcnspace/components/apple-dock",
+ "preview_url": "https://cdn.21st.dev/larsen66/apple-dock/default/preview.1772718920491.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-05T13:55:24.050154",
+ "original_prompt": null,
+ "what_it_does": "Renders an `AppleDock` container that tracks the cursor's X position via a motion value, then clones that value into each `AppleDockIcon` child. Each icon measures its distance from the cursor and uses useSpring to interpolate its width/height between a base size (40px) and a magnified size (60px) within a 140px range, producing the classic macOS dock magnification. The demo populates the dock with six colored lucide icon chips (Folder, Search, Inbox, Settings, Command, Compass).",
+ "design_language": "Faithful macOS dock recreation: translucent backdrop-blur container with rounded-2xl, border, and white/10 or black/10 tint via supports-backdrop-blur. Icons sit in colored tinted squares (blue/orange/teal/red/amber/sky).",
+ "aesthetic": "macOS Big Sur dock with magnification and frosted glass.",
+ "components_breakdown": [
+  "appleDockVariants — cva variant definition for the dock container styling",
+  "AppleDock — forwardRef container that tracks mouseX and clones it into each AppleDockIcon child",
+  "AppleDockIcon — child that measures cursor distance via getBoundingClientRect and springs its size accordingly",
+  "AppleDockDemo — default export rendering six colored lucide icons in the dock"
+ ],
+ "key_features": [
+  "Cursor-distance-driven magnification via useTransform + useSpring",
+  "Configurable iconSize, iconMagnification, iconDistance, direction (top/middle/bottom)",
+  "disableMagnification flag for static icons",
+  "Backdrop-blur translucent container with cva-driven class composition"
+ ],
+ "interactions": [
+  "Mouse move across dock — icons magnify based on horizontal distance to cursor",
+  "Mouse leave dock — all icons spring back to base size"
+ ],
+ "when_to_use": [
+  "App dashboard or productivity tool landing pages",
+  "Bottom navigation on desktop web apps emulating OS chrome",
+  "Showcase / portfolio pages with a desktop aesthetic",
+  "Anywhere a familiar macOS-style quick launcher fits"
+ ],
+ "when_not_to_use": [
+  "Mobile-first layouts — magnification needs a precise pointer",
+  "Apps where users may rely on keyboard navigation only",
+  "Brands whose aesthetic is not Mac-like"
+ ],
+ "accessibility_notes": "Icons have aria-label for screen readers, but there is no keyboard focus styling or arrow-key navigation between dock items. The hover-driven magnification is mouse-only.",
+ "customization_guide": "Pass any AppleDockIcon children with custom className (bg/text color), aria-label, and icon content. Tune magnification via iconMagnification and the falloff distance via iconDistance. To disable magnification entirely, set disableMagnification on the dock.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "class-variance-authority",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 228,
+ "tags": [
+  "dock",
+  "magnification",
+  "macos",
+  "framer-motion",
+  "spring",
+  "navigation",
+  "icon",
+  "backdrop-blur",
+  "interactive",
+  "cv",
+  "motion"
+ ],
+ "similar_components": [
+  "shadcnspace/animated-list",
+  "shadcnspace/animated-tooltip"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

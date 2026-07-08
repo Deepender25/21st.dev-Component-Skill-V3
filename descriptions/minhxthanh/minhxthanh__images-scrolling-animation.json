@@ -1,0 +1,87 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/images-scrolling-animation",
+ "name": "images-scrolling-animation",
+ "slug": "images-scrolling-animation",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__images-scrolling-animation.tsx",
+ "url": "https://21st.dev/@thanh/components/images-scrolling-animation",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/images-scrolling-animation/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/images-scrolling-animation/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 864,
+ "likes": 0,
+ "bookmarks": 1192,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a vertical stack of sticky image cards that shrink as you scroll, powered by Lenis + framer-motion",
+ "what_it_does": "Renders a vertical stack of 5 project cards that stick to the top of the viewport and shrink as the user scrolls. Each card uses framer-motion's useTransform to interpolate scale from 1 down to a per-card targetScale based on scrollYProgress. A ReactLenis wrapper provides smooth scroll. Cards have responsive sizes across sm/md/lg breakpoints.",
+ "design_language": "Minimalist portfolio showcase with centered sticky cards, rounded corners (2xl → 4xl across breakpoints), and full-bleed object-cover images. No captions or buttons — purely visual. The shrink-on-scroll creates a stacking-zoom feel reminiscent of award-winning agency sites (Awwwards style).",
+ "aesthetic": "Awwwards-style sticky-shrink image card stack with Lenis smooth scroll.",
+ "components_breakdown": [
+  "StickyCard_001 (named export) — per-card component with useTransform-driven scale and a per-index top offset",
+  "ImagesScrollingAnimation (named export) — top-level section wrapping ReactLenis root and mapping 5 projects to StickyCard_001"
+ ],
+ "key_features": [
+  "framer-motion useScroll with target ref and start start / end end offset",
+  "Per-card scale interpolation from 1 to targetScale (Math.max(0.6, 1 - (n-i-1) * 0.08))",
+  "Sticky positioning with per-index top offset (calc(-5vh + i*15 + 200px))",
+  "ReactLenis root wrapper for buttery smooth scroll",
+  "Responsive card sizes: 280×200 / 360×240 / 420×280 / 500×300 across sm/md/lg",
+  "origin-top for natural shrink from the top",
+  "rounded-2xl/3xl/4xl corner scaling per breakpoint"
+ ],
+ "interactions": [
+  "Scroll down — each card sticks at top and shrinks toward its targetScale",
+  "Scroll up — cards return to scale 1"
+ ],
+ "when_to_use": [
+  "Portfolio project showcases that want a sticky-stacking scroll narrative",
+  "Agency or design studio sites with 3-8 image-heavy projects",
+  "Marketing pages with sequential visual storytelling",
+  "Anywhere Lenis + framer-motion smooth scroll is already in use"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion and lenis installed",
+  "Pages where native scroll behavior is preferred",
+  "Mobile contexts where the sticky stack may conflict with address-bar resizing"
+ ],
+ "accessibility_notes": "Images have alt text (good). The cards are decorative-only — no links, captions, or buttons. The smooth-scroll library (Lenis) can interfere with native keyboard scrolling; ensure prefers-reduced-motion is respected (Lenis has a prop for this). No focus management between cards.",
+ "customization_guide": "Replace the `projects` array (title, src) with your own image URLs. Adjust the targetScale formula and the 0.2 step in `range={[i * 0.2, 1]}` to retune the shrink timing. The per-index top offset (i*15+200) controls how much cards overlap. The card sizes per breakpoint are in the className.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lenis"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 102,
+ "tags": [
+  "scroll-animation",
+  "image-gallery",
+  "sticky",
+  "stacking",
+  "framer-motion",
+  "lenis",
+  "portfolio",
+  "showcase",
+  "tailwind",
+  "interactive"
+ ],
+ "similar_components": [
+  "minhxthanh/sticky-scroll-cards-section",
+  "minhxthanh/flip-gallery",
+  "minhxthanh/parallax-scrolling-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

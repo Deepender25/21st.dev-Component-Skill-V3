@@ -1,0 +1,85 @@
+{
+ "uid": "molecule-lab-rushil/components/molecule-lab-rushil/word-rotate",
+ "name": "word-rotate",
+ "slug": "word-rotate",
+ "author": "molecule-lab-rushil",
+ "source_path": "components/molecule-lab-rushil/molecule-lab-rushil__word-rotate.tsx",
+ "url": "https://21st.dev/@molecule-lab-rushil/components/word-rotate",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-01T00:00:00",
+ "original_prompt": null,
+ "what_it_does": "Cycles through an array of words, displaying one at a time with a smooth vertical slide animation. A timer advances to the next word at a configurable duration (default 2000ms) and loops back to the first word after the last. The component is purpose-built for hero text, tagline rotations, or any spot where a single word slot needs to morph through a list.",
+ "design_language": "Minimal motion-first design where the entire visual identity is deferred to the parent — the wrapper only forces overflow-hidden and p-2 padding. Framer Motion's AnimatePresence in mode='wait' orchestrates sequential enter/exit so old words fully exit before new ones enter. Vertical translate (y: 50 in / y: -50 out) plus opacity over a 200ms easeInOut gives a clean carousel effect.",
+ "aesthetic": "Clean, neutral, and typography-driven; defers all visual styling to the surrounding layout.",
+ "components_breakdown": [
+  "WordRotate — root component managing the active word index via useState + setTimeout loop",
+  "AnimatePresence wrapper with mode='wait' for sequential enter/exit animations",
+  "motion.div — animated child using opacity + y translate (50px in/out) over 200ms easeInOut"
+ ],
+ "key_features": [
+  "Configurable rotation duration via duration prop (default 2000ms)",
+  "Smooth y-axis slide with fade transitions",
+  "Accepts any className through HTMLMotionProps<'div'> pass-through",
+  "Auto-loops back to the first word after the last",
+  "Cleanup of pending timeout on unmount or index change"
+ ],
+ "interactions": [
+  "Automatic timed rotation with no user input required",
+  "Effect re-runs whenever index or words array changes"
+ ],
+ "when_to_use": [
+  "Hero headlines that cycle adjectives or value props",
+  "Tagline rotators below a logo",
+  "Anywhere you want a single animated word slot cycling through a list"
+ ],
+ "when_not_to_use": [
+  "When you need user-controlled pagination or pause-on-hover",
+  "When the rotating content is multi-line or rich (renders only a single word)"
+ ],
+ "accessibility_notes": "The container lacks aria-live so screen readers may not announce word changes; pair with a visually-hidden live region if announcements matter.",
+ "customization_guide": "Pass a words array and an optional duration in milliseconds; apply any typographic styles via className. Adjust enter/exit y-offset or transition duration by editing the motion props directly.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 57,
+ "tags": [
+  "animation",
+  "text-rotator",
+  "framer-motion",
+  "hero",
+  "typography",
+  "motion",
+  "carousel",
+  "loop",
+  "client-component",
+  "minimal"
+ ],
+ "similar_components": [
+  "word-rotate",
+  "text-rotate",
+  "typewriter-effect",
+  "animated-headline",
+  "rotating-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,91 @@
+{
+ "uid": "designali-in/components/designali-in/dock-tabs",
+ "name": "dock-tabs",
+ "slug": "dock-tabs",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__dock-tabs.tsx",
+ "url": "https://21st.dev/@aliimam/components/dock-tabs",
+ "preview_url": "https://cdn.21st.dev/designali-in/dock-tabs/default/preview.1755486352954.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2340,
+ "likes": 0,
+ "bookmarks": 2780,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "A macOS-style dock of 10 application icons (Finder, Home, Mail, Calendar, Camera, Music, Messages, Safari, Notes, Settings) where each icon scales up based on cursor proximity (50px → 80px via spring physics), bounces up on hover, shows a tooltip on hover, and reveals an active indicator dot on click. The dock container itself slides up on mount with a spring animation.",
+ "design_language": "macOS Big Sur dock aesthetic — rounded-3xl glass panel with backdrop-blur-md, white/20 border, shadow-xl, and 10 colorful app icons in rounded-2xl tiles. Per-icon magnification uses framer-motion useSpring with stiffness 150 damping 12.",
+ "aesthetic": "macOS dock with magnification, tooltips, and bounce-on-hover.",
+ "components_breakdown": [
+  "DockTabs: main exported component owning mouseX motion value via useMotionValue(Infinity).",
+  "DockIcon: per-icon component computing distance from cursor and spring-driven width/height (50→80px).",
+  "dockItems: 10-item array with id, name, icon (lucide), color (Tailwind bg-*).",
+  "Tooltip: motion.div that fades in above icon on hover with backdrop-blur-sm.",
+  "Active indicator dot: motion.div at bottom of icon that scales on click.",
+  "Shine overlay: motion.div gradient from-white/20 to-transparent with opacity animation."
+ ],
+ "key_features": [
+  "Cursor-proximity magnification via useTransform([-150,0,150] → [50,80,50]) + useSpring",
+  "Per-icon hover lift (y: -8px) with spring stiffness 400 damping 17",
+  "Tooltip with backdrop-blur that fades in -20px above icon on hover",
+  "Active indicator dot scales on click (isClicked state)",
+  "Dock container slides up from y:100 on mount with spring delay 0.1",
+  "10 colorful app icons in rounded-2xl tiles with shadow-lg"
+ ],
+ "interactions": [
+  "Mouse move over dock: icons magnify based on proximity (within 150px)",
+  "Mouse enter icon: icon lifts -8px, scales 1.1, tooltip fades in",
+  "Mouse down on icon: scales 0.95, active dot scales 1.5",
+  "Mouse leave dock: all icons restore to 50px, mouseX resets to Infinity"
+ ],
+ "when_to_use": [
+  "Portfolio or personal sites wanting a playful navigation",
+  "macOS-themed app dashboards",
+  "Creative agency landing pages needing a signature interactive element"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion installed",
+  "Mobile-first apps — magnification requires mouse move events",
+  "Production navigation needing real routing (icons are decorative; no onClick wired)"
+ ],
+ "accessibility_notes": "Dock icons are motion.div elements without role or aria-label. Click does nothing (no onClick). For a11y, wrap each icon in a <button> with aria-label={item.name} and wire onClick to actual navigation. Tooltip appears only on hover — keyboard users won't see it.",
+ "customization_guide": "Edit the dockItems array to change icons (uses lucide-react), colors (Tailwind bg-* classes), and names. Magnification range (50-80px) is in useTransform [-150,0,150] → [50,80,50]. Spring stiffness (150) and damping (12) control magnification feel. Add onClick handlers to DockIcon for navigation.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 150,
+ "tags": [
+  "dock",
+  "macos",
+  "magnification",
+  "framer-motion",
+  "spring",
+  "tooltip",
+  "navigation",
+  "hover-animation",
+  "playful",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/gallery",
+  "designali-in/carousel",
+  "designali-in/navbar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

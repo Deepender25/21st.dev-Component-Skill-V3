@@ -1,0 +1,87 @@
+{
+ "uid": "kokonutd/components/kokonutd/ai-input-with-suggestions",
+ "name": "AIInputWithSuggestions",
+ "slug": "ai-input-with-suggestions",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__ai-input-with-suggestions.tsx",
+ "url": "https://21st.dev/@kokonutd/components/ai-input-with-suggestions",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/ai-input-with-suggestions.png",
+ "video_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/ai-input-with-suggestions.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 193,
+ "likes": 21,
+ "bookmarks": 142,
+ "created_at": "2025-01-08T10:29:46.569652",
+ "original_prompt": "A sophisticated text input component with selectable action buttons. It features an auto-resizing textarea, customizable actions, and visual feedback.",
+ "what_it_does": "Renders an AI text-input composer with selectable action chips below. Three default actions (Summary/CheckCheck orange, Fix Spelling and Grammar/CheckCheck emerald, Make shorter/ArrowDownWideNarrow purple) appear as pill chips; clicking one moves it into a colored badge inside the input's footer. Enter submits (firing onSubmit with text + selected action); Shift+Enter inserts newline. The CornerRightDown icon at top-right scales+fades based on input presence.",
+ "design_language": "Soft bordered AI composer — translucent bg-black/[0.03] dark:bg-white/[0.03] fill, hairline border that darkens on focus-within, rounded-2xl, colored action pills (orange/emerald/purple) that morph into a small colored badge inside the input when selected. Tight consistent spacing.",
+ "aesthetic": "AI prompt composer with selectable colored action chips that dock inside the input.",
+ "components_breakdown": [
+  "AIInputWithSuggestions (named export) — composes an auto-resizing shadcn Textarea, a CornerRightDown indicator, a docked-action badge in the footer, and a row of action pill chips below",
+  "ActionItem (interface) — text/icon (LucideIcon)/colors {icon, border, bg} shape",
+  "DEFAULT_ACTIONS — 3 sample actions (Summary, Fix Spelling and Grammar, Make shorter) with orange/emerald/purple color schemes"
+ ],
+ "key_features": [
+  "Auto-resizing Textarea (min 64px, max 200px) via useAutoResizeTextarea hook",
+  "3 default selectable action chips (Summary/Fix Spelling/Make shorter) with per-action colors (orange/emerald/purple)",
+  "Selected action docks as a colored badge inside the input footer (animate-fadeIn)",
+  "Chip list filters out the selected action to avoid duplication",
+  "Enter submits (onSubmit receives text + selected action); Shift+Enter for newline",
+  "CornerRightDown icon scales+fades based on input presence",
+  "Configurable actions prop, defaultSelected prop, minHeight, maxHeight"
+ ],
+ "interactions": [
+  "Click an action chip — docks it as a colored badge inside the input footer",
+  "Click the docked badge — submits with that action",
+  "Type — textarea auto-resizes",
+  "Enter — submits + clears input + clears selected action"
+ ],
+ "when_to_use": [
+  "AI text editors with selectable transformations (summarize, fix grammar, shorten)",
+  "Prompt composers with action presets",
+  "Chat-style inputs that need to attach a mode/action to the message"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn Textarea + cn + use-auto-resize-textarea hook",
+  "Single-purpose inputs that don't need action selection"
+ ],
+ "accessibility_notes": "Textarea has id + placeholder. Chips are real <button type='button'>. The docked action badge is also a button. No aria-pressed on the toggle chips. Focus-visible rings are explicitly disabled (focus-visible:ring-0) on the textarea — a keyboard regression. Action labels are readable.",
+ "customization_guide": "Pass actions: ActionItem[] (each with text, icon: LucideIcon, colors {icon, border, bg}) to swap the chips. Also accepts id, placeholder, minHeight, maxHeight, defaultSelected, onSubmit(text, action?), className. The colored badge styling uses the action's colors object. Note: there's a TypeScript bug — AIInputWithActionsProps is referenced but not defined; should be AIInputWithSuggestionsProps.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 197,
+ "tags": [
+  "ai-input",
+  "action-chips",
+  "textarea",
+  "auto-resize",
+  "shadcn",
+  "tailwind",
+  "dark-mode",
+  "selectable",
+  "chat",
+  "preset-actions"
+ ],
+ "similar_components": [
+  "kokonutd/ai-input",
+  "kokonutd/ai-input-with-search",
+  "kokonutd/ai-input-with-file"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

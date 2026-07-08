@@ -1,0 +1,87 @@
+{
+ "uid": "daiwiikharihar17147/components/daiwiikharihar17147/text-block-animation",
+ "name": "text-block-animation",
+ "slug": "text-block-animation",
+ "author": "daiwiikharihar17147",
+ "source_path": "components/daiwiikharihar17147/daiwiikharihar17147__text-block-animation.tsx",
+ "url": "https://21st.dev/@daiwiikharihar17147/components/text-block-animation",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A GSAP-powered text reveal component that splits children text into lines via SplitText, wraps each line in an overflow-hidden container, and injects a colored block revealer. On scroll (or mount), the block scales 0→1 left-to-right, the text fades in halfway through, then the block scales 1→0 right-to-left — creating a curtain-wipe reveal. Configurable blockColor, stagger, duration, delay, and animateOnScroll.",
+ "design_language": "Editorial curtain-wipe text reveal: each line gets a solid colored block (default #000) that sweeps across to cover the text, then sweeps away to reveal it. The effect is typographic and high-contrast, ideal for marketing headlines. Timing uses expo.inOut easing for a refined feel.",
+ "aesthetic": "premium editorial text reveal, GSAP scroll-triggered curtain wipe.",
+ "components_breakdown": [
+  "TextBlockAnimation (default export) — GSAP-driven curtain-wipe text reveal",
+  "Inline DOM manipulation — wraps SplitText lines and injects revealer blocks"
+ ],
+ "key_features": [
+  "GSAP SplitText line splitting",
+  "Per-line colored block revealer (scaleX 0→1→0)",
+  "ScrollTrigger integration (top 85% start, play none none reverse)",
+  "expo.inOut easing for smooth curtain feel",
+  "Configurable blockColor, stagger (0.1s), duration (0.6s), delay",
+  "animateOnScroll toggle (mount vs scroll trigger)",
+  "Reverse on scroll back up",
+  "Text revealed halfway through block expansion"
+ ],
+ "interactions": [
+  "Animation triggers on scroll into view (top 85%)",
+  "Reverses when scrolled out and replays on re-entry",
+  "Or plays once on mount if animateOnScroll=false"
+ ],
+ "when_to_use": [
+  "Marketing headlines that need a premium scroll-triggered reveal",
+  "Editorial sections with multi-line titles",
+  "Anywhere GSAP-powered text animation fits the brand"
+ ],
+ "when_not_to_use": [
+  "When GSAP is not in your bundle (heavy dependency)",
+  "For inline body copy (overkill for short text)",
+  "In accessibility-critical contexts (motion may be distracting)"
+ ],
+ "accessibility_notes": "The component manipulates DOM directly (wrapping lines, injecting blocks) which may confuse screen readers. The text remains in the DOM but is briefly opacity:0 during animation. No prefers-reduced-motion guard. SplitText is a GSAP premium plugin (Club license required).",
+ "customization_guide": "Pass children (text), blockColor (default #000), stagger (0.1s), duration (0.6s), delay, animateOnScroll. The 85% scroll start, expo.inOut ease, and reveal-halfway timing are in the timeline — adjust for different pacing. SplitText and ScrollTrigger must be registered.",
+ "dependencies": {
+  "runtime": [
+   "gsap",
+   "@gsap/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 109,
+ "tags": [
+  "text-animation",
+  "gsap",
+  "scroll-trigger",
+  "splittext",
+  "curtain-wipe",
+  "reveal",
+  "editorial",
+  "marketing",
+  "block-revealer",
+  "premium"
+ ],
+ "similar_components": [
+  "daiwiikharihar17147/hero-shutter-text",
+  "daiwiikharihar17147/text-reveal"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

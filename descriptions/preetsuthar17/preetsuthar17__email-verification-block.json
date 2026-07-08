@@ -1,0 +1,86 @@
+{
+ "uid": "preetsuthar17/components/preetsuthar17/email-verification-block",
+ "name": "email-verification-block",
+ "slug": "email-verification-block",
+ "author": "preetsuthar17",
+ "source_path": "components/preetsuthar17/preetsuthar17__email-verification-block.tsx",
+ "url": "https://21st.dev/@hextaui/components/email-verification-block",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A post-signup email verification card showing a Mail icon in a blue-tinted circle, the user's email address, a 'Resend email' link with 1s loading state and 3s success banner, an 'I've verified my email' button that flips to a green CheckCircle success state with a Continue button, and a 'Back to Sign In' ghost button.",
+ "design_language": "Shadcn auth-card pattern: max-w-md Card with centered header (blue-50 circle holding a blue-600 Mail icon), CardDescription showing the hardcoded email in foreground-bold. Success state swaps to green-500 CheckCircle (h-16 w-16) with green-600 title. Resend success banner uses green-50/green-200/green-600 tints.",
+ "aesthetic": "Standard SaaS email-verification interstitial — calm, action-clear.",
+ "components_breakdown": [
+  "EmailVerificationBlock — default export managing isResending, resendSuccess, isVerified states",
+  "handleResendEmail — 1s simulated resend with 3s success banner",
+  "handleCheckVerification — flips to verified success state",
+  "userEmail — hardcoded constant 'user@example.com'"
+ ],
+ "key_features": [
+  "Two states: pending (Mail icon + resend) and verified (CheckCircle + Continue)",
+  "Resend email with 1s loading state",
+  "3-second success banner after resend",
+  "'I've verified my email' button flips to verified state",
+  "Blue-tinted icon circle (blue-50 / blue-600)",
+  "Green-tinted verified success (green-500 / green-600)",
+  "'Back to Sign In' ghost button (no handler wired)",
+  "Hardcoded user email"
+ ],
+ "interactions": [
+  "Click 'Resend email' — spinner for 1s, success banner for 3s",
+  "Click 'I've verified my email' — flips to verified success state",
+  "Click 'Continue' (verified) — no handler wired (placeholder)",
+  "Click 'Back to Sign In' — no handler wired (placeholder)"
+ ],
+ "when_to_use": [
+  "Post-signup email verification interstitial",
+  "Email-change confirmation screens",
+  "Account activation flows",
+  "Any flow waiting for email confirmation"
+ ],
+ "when_not_to_use": [
+  "Production without wiring real verification polling",
+  "Apps needing real-time verification status (this is manual click)",
+  "Hardcoded-email contexts — userEmail needs to come from props"
+ ],
+ "accessibility_notes": "Resend button has hover:underline and disabled state. Success banner uses color (green) plus text. The 'Continue' and 'Back to Sign In' buttons lack handlers — wire them. The hardcoded email should be a prop for production use.",
+ "customization_guide": "userEmail is hardcoded — make it a prop. Replace the simulated 1s resend with your real email-send API. The 'Continue' button needs onClick to navigate post-verification. The 'Back to Sign In' button needs onClick or next/link wrap. Consider polling for real verification status instead of manual click.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 113,
+ "tags": [
+  "auth",
+  "email-verification",
+  "signup",
+  "shadcn",
+  "card",
+  "form",
+  "saas",
+  "interstitial",
+  "account-activation"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,87 @@
+{
+ "uid": "easemize/components/easemize/hover-text-reveal-1",
+ "name": "hover-text-reveal-1",
+ "slug": "hover-text-reveal-1",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__hover-text-reveal-1.tsx",
+ "url": "https://21st.dev/@easemize/components/hover-text-reveal-1",
+ "preview_url": "https://cdn.21st.dev/easemize/hover-text-reveal-1/default/preview.1751950821609.png",
+ "video_url": "https://cdn.21st.dev/easemize/hover-text-reveal-1/default/video.1751950821609.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 5,
+ "likes": 0,
+ "bookmarks": 46,
+ "created_at": "2025-05-29T15:33:27.398478",
+ "original_prompt": "This lightweight React component, styled with Tailwind CSS and animated with GSAP (via CDN), creates a captivating effect where text characters gradually reveal themselves as the user's pointer hovers nearby. It's perfect for 'secret codes,' playful CTAs, or any text you want to make engaging.",
+ "what_it_does": "A text-reveal component where each character progressively scales up and un-blurs as the cursor approaches within a 200px proximity radius. Uses GSAP (loaded from CDN if not present) to animate a --active CSS custom property per character based on cursor distance, mapped through gsap.utils.mapRange and clamped to 0-90deg, then converted to a sine value for smooth ramping. The character scales and blur are driven by --active via CSS calc.",
+ "design_language": "Magnetic typographic reveal — characters start at 50% scale with 1rem blur (illegible) and ramp up to full scale with no blur as --active approaches 1. Text is a neutral-200 to neutral-500 gradient bg-clip. The container is a dark neutral-900 pill with inset shadow.",
+ "aesthetic": "Secret text that reveals character-by-character as the cursor approaches.",
+ "components_breakdown": [
+  "Secret — exported component owning containerRef, itemRefs, and GSAP-driven pointer handler",
+  "defaultItemsArr — six-letter default 'SECRET' string",
+  "GSAP CDN loader — injects gsap.min.js from cdnjs if window.gsap is missing",
+  "updateItemsVisibility — per-pointermove handler computing --active per item",
+  "gsap.utils.mapRange / clamp — distance-to-active mapping"
+ ],
+ "key_features": [
+  "Per-character proximity reveal driven by --active CSS variable",
+  "GSAP loaded dynamically from CDN with graceful fallback",
+  "Distance mapped via mapRange(250, 50, 0, 90) + sine curve for smooth ramp",
+  "Character scale = calc(var(--active)*0.5+0.5) and blur = calc((1-var(--active))*1rem)",
+  "200px proximity radius with early-out when cursor is far from container",
+  "Configurable items array (any string array)",
+  "Keyboard focusable items (tabIndex=0) with focus-visible outline"
+ ],
+ "interactions": [
+  "Move the cursor near the text to progressively reveal each character",
+  "Cursor distance < 50px = full reveal; > 250px = hidden",
+  "Tab to focus items (focus-visible blue outline)"
+ ],
+ "when_to_use": [
+  "Playful or mysterious headlines that reward cursor exploration",
+  "Portfolio or agency sites wanting interactive typography",
+  "Reveal-style UI for hidden messages or easter eggs"
+ ],
+ "when_not_to_use": [
+  "Apps without internet access (CDN-loaded GSAP)",
+  "Body text or content that must be readable (the default state is illegible)",
+  "Mobile-only contexts (no cursor to drive reveal)"
+ ],
+ "accessibility_notes": "Items are tabIndex=0 with focus-visible outlines, but the reveal is cursor-driven only — keyboard focus doesn't trigger reveal. The default state is blurred/illegible so screen readers may read the text but sighted keyboard users won't see it. Consider a reduced-motion fallback that reveals on focus.",
+ "customization_guide": "Pass an items array of single-character strings (default 'SECRET'). The proximity radius (200px), distance mapper (250→50 maps to 0→90deg), and CSS scale/blur formulas are constants — tune for different reveal curves. GSAP loads from cdnjs by default; bundle locally for offline use.",
+ "dependencies": {
+  "runtime": [
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 176,
+ "tags": [
+  "text-effect",
+  "hover-animation",
+  "reveal",
+  "gsap",
+  "magnetic",
+  "typography",
+  "pointer-tracking",
+  "cdn",
+  "tailwind",
+  "interactive"
+ ],
+ "similar_components": [
+  "easemize/interactive-text-particle"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

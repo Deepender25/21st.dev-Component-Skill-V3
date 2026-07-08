@@ -1,0 +1,88 @@
+{
+ "uid": "youcefbnm/components/youcefbnm/animated-slideshow",
+ "name": "HoverSlider",
+ "slug": "animated-slideshow",
+ "author": "youcefbnm",
+ "source_path": "components/youcefbnm/youcefbnm__animated-slideshow.tsx",
+ "url": "https://21st.dev/@YoucefBnm/components/animated-slideshow",
+ "preview_url": "https://cdn.21st.dev/user_2sdAd21yCZlZRkVtZyf4K8ogkBh/animated-slideshow/animated-slideshow/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 361,
+ "likes": 0,
+ "bookmarks": 1379,
+ "created_at": "2025-05-18T17:17:19.58745",
+ "original_prompt": "- Animated hover slider",
+ "what_it_does": "Renders a hover-driven image slider where each TextStaggerHover label is a per-character stagger animation — on hover, every character rolls up out of view while a duplicate rolls in from below, with a 25ms-per-character delay. HoverSliderImage items share a CSS grid cell so they stack; the active image's clip-path opens to polygon(0 0, 100% 0, 100% 100%, 0 100%) while inactive ones collapse to a 0-height strip. A React context coordinates the active slide across all text and image children.",
+ "design_language": "Editorial hover-slideshow with per-character text roll and clip-path image transitions. The motion vocabulary is closest to award-winning agency portfolios (Active Theory, Locomotive) — kinetic typography paired with crisp clip wipes.",
+ "aesthetic": "editorial hover slideshow with kinetic typography",
+ "components_breakdown": [
+  "HoverSlider — context provider owning activeSlide state and changeSlide callback",
+  "TextStaggerHover — span that splits text into characters and rolls each one up on hover via two stacked motion.span layers",
+  "HoverSliderImageWrap — CSS-grid wrapper that stacks all images in the same cell",
+  "HoverSliderImage — motion.img with clip-path variants driven by activeSlide",
+  "WordStaggerHover — small inline-block wrapper span with overflow-hidden",
+  "clipPathVariants — exported motion variants for visible/hidden clip states"
+ ],
+ "key_features": [
+  "Per-character text roll animation with 25ms stagger",
+  "Two-layer character stack (top fades out, bottom rolls in)",
+  "CSS-grid image stacking so all images share one cell",
+  "Clip-path polygon transition (0% to 100%) for image swaps",
+  "React context coordinates active slide across all text and image children",
+  "Configurable MotionConfig transition per text instance"
+ ],
+ "interactions": [
+  "Hover a TextStaggerHover label to set it as the active slide",
+  "Active image clip-path opens; inactive images collapse",
+  "Active text characters roll up; inactive characters reset to 0%"
+ ],
+ "when_to_use": [
+  "Editorial portfolio / agency site hero",
+  "Lookbook or product gallery with hover-to-reveal",
+  "Case-study showcase with text-driven navigation",
+  "Anywhere a premium hover slideshow fits"
+ ],
+ "when_not_to_use": [
+  "Touch-only / mobile contexts — hover is the primary trigger",
+  "Sections needing keyboard-accessible slide navigation",
+  "Pages that must respect prefers-reduced-motion"
+ ],
+ "accessibility_notes": "Hover is the only navigation trigger, which excludes keyboard and touch users. The text labels are real DOM characters so screen readers can access them, but there's no aria-live or role='tablist' for the image swaps. Adding keyboard focus handlers and aria-selected would significantly improve a11y.",
+ "customization_guide": "Wrap text labels in <TextStaggerHover text='...' index={N}> and images in <HoverSliderImage index={N} imageUrl='...'> inside a <HoverSliderImageWrap>, all within <HoverSlider>. The 25ms per-char delay and 0.3s duration live in MotionConfig — edit them to retune the stagger.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 171,
+ "tags": [
+  "slideshow",
+  "hover-animation",
+  "kinetic-typography",
+  "clip-path",
+  "motion",
+  "editorial",
+  "portfolio",
+  "stagger",
+  "block",
+  "interactive"
+ ],
+ "similar_components": [
+  "youcefbnm/text-stagger-hover"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

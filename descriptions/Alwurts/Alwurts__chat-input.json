@@ -1,0 +1,91 @@
+{
+ "uid": "Alwurts/components/Alwurts/chat-input",
+ "name": "ChatInput",
+ "slug": "chat-input",
+ "author": "Alwurts",
+ "source_path": "components/Alwurts/Alwurts__chat-input.tsx",
+ "url": "https://21st.dev/@Alwurts/components/chat-input",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A composable chat input composed of three parts — ChatInput (container with context provider), ChatInputTextArea (auto-resizing textarea wired to a useTextareaResize hook), and ChatInputSubmit (circular submit button that swaps to a Stop button while loading). The container exposes `default` and `unstyled` variants; the textarea inherits state via React context but allows per-component overrides. Enter submits (Shift+Enter for newline) and the submit button is disabled when the value is empty or whitespace-only.",
+ "design_language": "Rounded-2xl bordered pill on the default variant with focus-within ring; the unstyled variant drops the border and uses a flat gap layout. The submit button is a small circular icon button with a border, holding an ArrowUp icon (or a Stop square icon when in loading state). Built on shadcn Button and Textarea primitives, so it inherits the host theme tokens.",
+ "aesthetic": "Modern AI chat composer; Claude/ChatGPT-style prompt input.",
+ "components_breakdown": [
+  "ChatInput — root container, provides context value and applies variant styling",
+  "ChatInputContext — React context carrying value/onChange/onSubmit/loading/onStop/variant/rows",
+  "ChatInputTextArea — auto-resizing textarea (uses useTextareaResize hook); Enter submits, Shift+Enter for newline",
+  "ChatInputSubmit — circular submit button; swaps to a Stop button when loading && onStop provided; disabled when value is empty"
+ ],
+ "key_features": [
+  "Composable three-part API (Container + TextArea + Submit) via React context",
+  "Default and unstyled container variants",
+  "Auto-resizing textarea (max 400px height) via useTextareaResize hook",
+  "Enter to submit, Shift+Enter for newline (skips submit if value is whitespace-only)",
+  "Submit button auto-disables on empty input",
+  "Loading state swaps submit icon for a Stop icon (calls onStop)",
+  "Per-component prop overrides win over context values",
+  "Pass-through props to shadcn Button and Textarea"
+ ],
+ "interactions": [
+  "Type — textarea grows to fit content (capped at 400px)",
+  "Enter — submits (if value is non-empty)",
+  "Shift+Enter — newline (does not submit)",
+  "Click submit — calls onSubmit",
+  "Click stop (when loading) — calls onStop"
+ ],
+ "when_to_use": [
+  "AI chat interfaces (Claude, ChatGPT, LLM playgrounds)",
+  "Feedback forms with auto-resizing textareas",
+  "Comment composers in social or productivity apps",
+  "Anywhere you need a multi-line input with a primary submit action"
+ ],
+ "when_not_to_use": [
+  "Single-line inputs — the textarea machinery is overkill",
+  "Apps without shadcn Button/Textarea installed",
+  "Forms needing traditional form-library wiring (Formik/React Hook Form) without adaptation"
+ ],
+ "accessibility_notes": "Built on shadcn Button and Textarea which provide baseline a11y (focus rings, ARIA). The Stop button SVG has aria-label='Stop' and a <title>. No aria-live region announces loading state — pair with an external status message if needed.",
+ "customization_guide": "Pick the container variant (`default` for bordered pill, `unstyled` for flat). Override state at the root or per-child via props (value, onChange, onSubmit, loading, onStop). The `rows` prop sets the initial textarea row count. The submit button border color and shape are in className strings — edit to recolor. The textarea max-height (400px) is in the className.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 201,
+ "tags": [
+  "chat-input",
+  "textarea",
+  "auto-resize",
+  "ai-chat",
+  "shadcn",
+  "context-api",
+  "submit-button",
+  "stop-button",
+  "loading-state",
+  "composable"
+ ],
+ "similar_components": [
+  "Alwurts/use-textarea-resize",
+  "Alwurts/model-selector"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

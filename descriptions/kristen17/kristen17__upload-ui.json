@@ -1,0 +1,84 @@
+{
+ "uid": "kristen17/components/kristen17/upload-ui",
+ "name": "upload-ui",
+ "slug": "upload-ui",
+ "author": "kristen17",
+ "source_path": "components/kristen17/kristen17__upload-ui.tsx",
+ "url": "https://21st.dev/@kristen17/components/upload-ui",
+ "preview_url": "https://cdn.21st.dev/larsen66/upload-ui/default/preview.1753894766929.png",
+ "video_url": "",
+ "license": "",
+ "registry": "ui",
+ "downloads": 17,
+ "likes": 0,
+ "bookmarks": 67,
+ "created_at": "2025-07-30T16:59:31.206848",
+ "original_prompt": "Here is Upload Ui component",
+ "what_it_does": "An upload status card with three modes - uploading, success, and error - each tinted blue, green, or red respectively. In uploading mode it shows a percentage label and a progress bar driven by a CSS variable (--progress-width), plus a primary action button. In success/error modes it shows a status icon, title, description, and a primary plus optional secondary action button. A close X sits in the card header.",
+ "design_language": "Custom CSS class names (card, card-header, card-body, icon, progress, progress-bar, btn-first, btn-second, close) indicate an external stylesheet drives the look. The card color shifts between blue/green/red based on status. Lucide icons (ArrowDownCircle, CheckCircle, XCircle, X) provide status imagery.",
+ "aesthetic": "Notification-style upload toast card for file management UIs.",
+ "components_breakdown": [
+  "UploadCard component (named export): takes status, progress, title, description, primaryButtonText, optional secondaryButtonText, and click handlers",
+  "UploadCardProps interface: status union of 'uploading' | 'success' | 'error' plus progress (number) and button text/handlers",
+  "renderIcon: switch that returns the appropriate lucide icon based on status",
+  "clsx-based color mapping: applies 'blue'/'green'/'red' modifier class to the card root"
+ ],
+ "key_features": [
+  "Three-state status card: uploading, success, error",
+  "Color-tinted root (blue/green/red) via clsx modifier classes",
+  "Progress bar with CSS variable --progress-width for animated fill",
+  "Dual-button footer for success/error states (primary + optional secondary)",
+  "Close X in the header (currently no onClick)",
+  "Status icon switched by renderIcon"
+ ],
+ "interactions": [
+  "Click primary button: fires onPrimaryButtonClick",
+  "Click secondary button: fires onSecondaryButtonClick (only in success/error)",
+  "X close icon: no handler (decorative)"
+ ],
+ "when_to_use": [
+  "File upload toasts that need uploading/success/error feedback",
+  "Notification cards for asynchronous operations with progress and outcome",
+  "Form submission status indicators with retry actions"
+ ],
+ "when_not_to_use": [
+  "Apps without the matching external CSS (the card will be unstyled)",
+  "Inline status indicators (this is a card-shaped notification, not a small badge)",
+  "Flows where the close X must actually dismiss (no handler is wired up)"
+ ],
+ "accessibility_notes": "The close X is a lucide icon with no label or button wrapper, and the action 'buttons' are anchor tags with href='#' which is not semantically correct for actions. No aria-live region is set on the card, so status changes may not be announced to screen readers.",
+ "customization_guide": "Drive the card by toggling status and updating progress for the uploading state. Button labels come from primaryButtonText and secondaryButtonText props. The visual styling depends entirely on external CSS classes, so theming happens in your stylesheet. Wire onPrimaryButtonClick and onSecondaryButtonClick for real behavior.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "clsx"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 83,
+ "tags": [
+  "upload",
+  "notification",
+  "card",
+  "progress",
+  "status",
+  "feedback",
+  "lucide-react",
+  "clsx",
+  "toast",
+  "file-management"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

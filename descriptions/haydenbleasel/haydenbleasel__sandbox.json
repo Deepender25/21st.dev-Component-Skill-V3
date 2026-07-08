@@ -1,0 +1,92 @@
+{
+ "uid": "haydenbleasel/components/haydenbleasel/sandbox",
+ "name": "SandboxProvider",
+ "slug": "SandboxProvider",
+ "author": "haydenbleasel",
+ "source_path": "components/haydenbleasel/haydenbleasel__sandbox.tsx",
+ "url": "https://21st.dev/@haydenbleasel/components/SandboxProvider",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A composable wrapper around @codesandbox/sandpack-react that exposes styled SandboxProvider, SandboxLayout, custom SandboxTabs (with context-driven selected tab, ARIA tablist semantics), SandboxCodeEditor (with showTabs=false default), SandboxConsole, SandboxPreview, and SandboxFileExplorer (autoHiddenFiles=true default). The custom tabs replace Sandpack's built-in tabs for consistent styling.",
+ "design_language": "Shadcn-minimal sandpack wrapper — full-size provider with !max-h-none override, borderless layout (!rounded-none !border-none !bg-transparent), custom tab list with bg-secondary and data-[state=active] triggers showing bg-background + shadow, tabpanel with opacity transition.",
+ "aesthetic": "Docs / playground live-code sandbox",
+ "components_breakdown": [
+  "SandboxProvider: Wraps SandpackProvider in a full-size div",
+  "SandboxLayout: SandpackLayout with borderless/transparent overrides",
+  "SandboxTabs: Custom tab container with context state and controlled/uncontrolled support",
+  "SandboxTabsList: role=tablist with bg-secondary border-b",
+  "SandboxTabsTrigger: role=tab button with aria-selected, data-state, focus-visible ring",
+  "SandboxTabsContent: role=tabpanel with aria-hidden, opacity transition, hidden when inactive",
+  "SandboxCodeEditor: SandpackCodeEditor with showTabs=false default",
+  "SandboxConsole: SandpackConsole with h-full",
+  "SandboxPreview: SandpackPreview with showOpenInCodeSandbox=false default",
+  "SandboxFileExplorer: SandpackFileExplorer with autoHiddenFiles=true default"
+ ],
+ "key_features": [
+  "Wraps @codesandbox/sandpack-react with consistent shadcn styling",
+  "Custom SandboxTabs replace Sandpack's built-in tabs (controlled or uncontrolled)",
+  "ARIA tablist/tab/tabpanel semantics on custom tabs",
+  "SandboxTabsContent hides inactive panels via opacity + pointer-events-none + absolute positioning",
+  "Default options: showTabs=false on code editor, showOpenInCodeSandbox=false on preview, autoHiddenFiles=true on file explorer",
+  "Borderless transparent layout overrides Sandpack defaults",
+  "data-selected attribute on SandboxTabs root for external CSS targeting"
+ ],
+ "interactions": [
+  "Click a tab trigger switches the active tab",
+  "Code editor changes update the live preview",
+  "Console shows runtime output",
+  "File explorer toggles file visibility"
+ ],
+ "when_to_use": [
+  "Docs sites showing live editable code samples",
+  "Component playgrounds and demos",
+  "Anywhere @codesandbox/sandpack-react fits with shadcn styling"
+ ],
+ "when_not_to_use": [
+  "Apps without @codesandbox/sandpack-react installed (heavy dependency)",
+  "Static code displays — use Snippet instead",
+  "Performance-critical pages — Sandpack runs an iframe bundler"
+ ],
+ "accessibility_notes": "Custom tabs use proper role=tablist/tab/tabpanel with aria-selected and aria-hidden. focus-visible ring on triggers. Sandpack's own editor/preview/file-explorer have their own ARIA from the underlying library.",
+ "customization_guide": "Wrap in <SandboxProvider {...sandpackOptions}><SandboxLayout><SandboxFileExplorer/><SandboxTabs><SandboxTabsList><SandboxTabsTrigger value='code'>Code</SandboxTabsTrigger><SandboxTabsTrigger value='preview'>Preview</SandboxTabsTrigger></SandboxTabsList><SandboxTabsContent value='code'><SandboxCodeEditor/></SandboxTabsContent><SandboxTabsContent value='preview'><SandboxPreview/></SandboxTabsContent></SandboxTabs></SandboxLayout></SandboxProvider>. Pass files, template, etc. to SandboxProvider.",
+ "dependencies": {
+  "runtime": [
+   "@codesandbox/sandpack-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 245,
+ "tags": [
+  "sandbox",
+  "code-editor",
+  "sandpack",
+  "live-code",
+  "docs",
+  "shadcn",
+  "tabs",
+  "playground",
+  "compound-component"
+ ],
+ "similar_components": [
+  "haydenbleasel/snippet"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

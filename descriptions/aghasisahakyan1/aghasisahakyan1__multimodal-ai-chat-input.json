@@ -1,0 +1,102 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/multimodal-ai-chat-input",
+ "name": "PureMultimodalInput",
+ "slug": "multimodal-ai-chat-input",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__multimodal-ai-chat-input.tsx",
+ "url": "https://21st.dev/@erikx/components/multimodal-ai-chat-input",
+ "preview_url": "https://cdn.21st.dev/user_2wRb2ACTQ44hvI4zlLmE3zYQQZU/multimodal-ai-chat-input/default/preview.1746633059633.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 125,
+ "likes": 0,
+ "bookmarks": 155,
+ "created_at": "2025-05-05T14:10:07.984055",
+ "original_prompt": "A versatile React component for creating AI chat interfaces. Supports text input and file attachments (images, videos, audio, PDF, etc.) with interactive previews. Includes integrated send and stop buttons, automatic textarea resizing, and optional suggested actions for new conversations. Built using modern hooks and Tailwind CSS for easy styling",
+ "what_it_does": "Full multimodal chat input with a textarea, file attachment button (paperclip), send button (arrow up), stop button (when generating), attachment preview chips with remove buttons, and a 2x2 suggested-actions grid shown when there are no messages or attachments. Includes a mock file upload function that creates blob URLs and respects a 25MB max file size.",
+ "design_language": "Grayscale minimalist chat input — black/white/gray palette with gray-100/200/300 backgrounds and black text. Borders are gray-300/400. Send button is black bg with white icon. Attachment previews use gray-200 thumbnails. CVA-based button variants (default/destructive/outline/secondary/ghost/link).",
+ "aesthetic": "Grayscale multimodal chat input with attachments and suggested actions.",
+ "components_breakdown": [
+  "PureMultimodalInput — main export, manages input state, attachments, upload queue",
+  "SuggestedActions — 2x2 grid of prompt suggestions (memoized)",
+  "PreviewAttachment — thumbnail + filename + optional uploading spinner",
+  "AttachmentsButton — paperclip icon button that triggers hidden file input",
+  "SendButton — arrow-up submit button (memoized with deep-equal)",
+  "StopButton — black square stop icon when generating",
+  "Button — CVA-based button with variant + size props",
+  "Textarea — auto-resizing textarea that grows with content"
+ ],
+ "key_features": [
+  "File attachment upload with 25MB max size and blob URL preview",
+  "Auto-resizing textarea (adjustHeight on input change)",
+  "Upload queue state with per-file loading spinners",
+  "Suggested actions grid shown when empty (2x2, mobile collapses to 1x2)",
+  "Stop button replaces send when isGenerating=true",
+  "Enter to send, Shift+Enter for newline, composing-aware (isComposing)",
+  "Memoized subcomponents with fast-deep-equal for attachments",
+  "CVA button variants with focus-visible ring"
+ ],
+ "interactions": [
+  "Type — textarea grows, suggested actions hide",
+  "Click paperclip — opens file picker (accepts image/video/audio/pdf)",
+  "Attach file — uploads (700ms mock delay), shows thumbnail + spinner",
+  "Hover attachment — X remove button appears",
+  "Click X — removes attachment, revokes blob URL",
+  "Enter (no shift) — submits if canSend && !isGenerating",
+  "Click send — submits and clears input/attachments",
+  "Click stop — calls onStopGenerating"
+ ],
+ "when_to_use": [
+  "AI chat interfaces with multimodal input (text + files)",
+  "Chat apps that need attachment previews and upload progress",
+  "Copilot/assistant widgets with suggested prompts"
+ ],
+ "when_not_to_use": [
+  "Simple text-only chat (overkill — much of the code is attachment handling)",
+  "Apps that need real upload endpoints (current uploadFile is a mock)",
+  "Performance-critical lists — memoization helps but the component is heavy"
+ ],
+ "accessibility_notes": "Send button has aria-label='Send message', stop has aria-label='Stop generating', attachments has aria-label='Attach files'. Remove buttons have aria-label={`Remove ${name}`}. File input has tabIndex=-1 and is hidden. Textarea has autoFocus. No visible label on textarea (placeholder only).",
+ "customization_guide": "Main props: chatId, messages, attachments, setAttachments, onSendMessage, onStopGenerating, isGenerating, canSend, selectedVisibilityType. Suggested actions are hard-coded in PureSuggestedActions — edit the array. The uploadFile function is a mock — replace with real fetch/S3 upload. Button variant and size are CVA-driven.",
+ "dependencies": {
+  "runtime": [
+   "class-variance-authority",
+   "fast-deep-equal",
+   "framer-motion",
+   "lucide-react",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 698,
+ "tags": [
+  "chat-input",
+  "ai",
+  "multimodal",
+  "attachments",
+  "file-upload",
+  "framer-motion",
+  "cva",
+  "grayscale",
+  "tailwind",
+  "client-component",
+  "suggested-actions"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/ai-input",
+  "21stdev/agent-chat"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

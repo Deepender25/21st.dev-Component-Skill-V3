@@ -1,0 +1,95 @@
+{
+ "uid": "johuniq/components/johuniq/date-wheel-picker",
+ "name": "Date Wheel Picker",
+ "slug": "date-wheel-picker",
+ "author": "johuniq",
+ "source_path": "components/johuniq/johuniq__date-wheel-picker.tsx",
+ "url": "https://21st.dev/@johuniq/components/date-wheel-picker",
+ "preview_url": "https://cdn.21st.dev/user_2rOaJzeYmWcsYVMWFS0A1Jq23sQ/date-wheel-picker/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A 3D carousel-style date picker with three vertical wheel columns (day, month, year) that the user can drag, scroll, or keyboard-navigate. Each wheel renders items in a perspective-3D stack where the centered item is full opacity and items above/below fade and rotateX away from center. The picker syncs days-in-month when month/year changes, supports min/max year ranges, locale-aware month names via Intl.DateTimeFormat, and three sizes (sm/md/lg).",
+ "design_language": "iOS-native date-picker aesthetic transposed to web — 5 visible items per wheel, 40px item height, perspective: 1000px with preserve-3d and transformOrigin offset. Center selection is highlighted by a translucent bar with horizontal borders; top/bottom fade gradients mask the non-centered items. Uses motion values for spring-animated wheel position.",
+ "aesthetic": "Mobile-native wheel picker for date selection with smooth 3D rotation physics.",
+ "components_breakdown": [
+  "DateWheelPicker — main forwardRef exported component that composes three WheelColumns and manages day/month/year state",
+  "WheelColumn — draggable column with drag constraints, wheel listener, and keyboard handler (ArrowUp/Down, Home/End, PageUp/Down)",
+  "WheelItem — individual entry with rotateX/scale/opacity transforms derived from its y position relative to the center",
+  "getMonthNames — helper using Intl.DateTimeFormat for locale-aware month labels",
+  "getDaysInMonth — helper computing days in a given month/year",
+  "sizeConfig — preset heights and font sizes for sm/md/lg modes"
+ ],
+ "key_features": [
+  "Three wheels for day, month, year with spring-animated motion values (stiffness 300, damping 30)",
+  "Drag, scroll wheel, and full keyboard navigation (Arrows, Home/End, PageUp/Down)",
+  "3D perspective transforms: rotateX ±45°, scale 0.8, opacity gradient as items move from center",
+  "Top/bottom fade masks and centered selection bar with border",
+  "Days-in-month auto-adjustment when month or year changes (clamps day if needed)",
+  "Configurable minYear/maxYear (default 1920 to current year)",
+  "Locale-aware month names via Intl.DateTimeFormat",
+  "Three sizes (sm/md/lg) with proportional item heights",
+  "Controlled value/onChange with internal/external sync guards",
+  "Full ARIA: role='spinbutton', aria-valuenow/min/max/text, aria-disabled, aria-label per wheel"
+ ],
+ "interactions": [
+  "Drag wheel up/down to scroll items with elastic constraints and velocity-based projection",
+  "Mouse wheel scrolls by one item per notch",
+  "Keyboard: ArrowUp/Down ±1, PageUp/Down ±5, Home/End jumps to first/last",
+  "Click an item to select it",
+  "Spring animation snaps the wheel to the selected index after drag or programmatic change"
+ ],
+ "when_to_use": [
+  "Birthdate or date-of-birth forms wanting a tactile mobile feel",
+  "Booking flows on touch devices where drag selection feels native",
+  "Settings panels with limited horizontal space",
+  "Apps that want a distinctive date picker alternative to calendars"
+ ],
+ "when_not_to_use": [
+  "Dense forms needing rapid date entry via keyboard typing (use a DateField instead)",
+  "Range selection (this is single-date only)",
+  "Desktop-first apps where a calendar popover is more familiar"
+ ],
+ "accessibility_notes": "Excellent ARIA implementation: each wheel has role='spinbutton' with full value/min/max/text labels, plus keyboard support for Arrow, Home/End, and PageUp/Down. The disabled state sets aria-disabled and tabIndex=-1. Center bar and fade masks are aria-hidden.",
+ "customization_guide": "Adjust ITEM_HEIGHT and VISIBLE_ITEMS constants to retune wheel density, change sizeConfig for new size presets, and pass locale, minYear, maxYear, value, and onChange as props. The 3D transform ranges (rotateX, scale, opacity) are hardcoded in WheelItem — tweaking them changes the carousel feel.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 507,
+ "tags": [
+  "date-picker",
+  "wheel-picker",
+  "3d",
+  "framer-motion",
+  "drag-and-drop",
+  "keyboard-nav",
+  "accessibility",
+  "aria-spinbutton",
+  "ios-style",
+  "form"
+ ],
+ "similar_components": [
+  "jolbol1/date-picker",
+  "jolbol1/datefield"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

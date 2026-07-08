@@ -1,0 +1,94 @@
+{
+ "uid": "moumensoliman/components/moumensoliman/floating-chat-widget-shadcnui",
+ "name": "floating-chat-widget-shadcnui",
+ "slug": "floating-chat-widget-shadcnui",
+ "author": "moumensoliman",
+ "source_path": "components/moumensoliman/moumensoliman__floating-chat-widget-shadcnui.tsx",
+ "url": "https://21st.dev/@moumensoliman/components/floating-chat-widget-shadcnui",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders a fixed bottom-right floating chat widget with a toggle button that opens a 380px glass panel. The panel includes an agent header with status dot, an agent selector dropdown (GPT-4, Claude 3.5, Gemini Pro, Copilot), a mock chat thread with a greeting, a user message, and a typing indicator, plus a message input with send button. Selecting a different agent updates the header avatar, gradient, and status color.",
+ "design_language": "Glassmorphic chat overlay with backdrop-blur-xl, ring-white/10 hairline, and per-agent gradient scrims (green/emerald, orange/amber, blue/cyan, purple/violet). Status dots in emerald/amber/slate convey availability. Animations use spring physics for the panel open and per-message slide-in. The launcher button rotates 90deg and turns destructive-red when open.",
+ "aesthetic": "AI assistant chat widget for SaaS products and docs sites.",
+ "components_breakdown": [
+  "FloatingChatWidget — root fixed container owning open state, selected agent, and message input",
+  "Launcher button — round primary button that toggles open and morphs into a destructive close button",
+  "Chat panel — AnimatePresence-driven window with header, agent selector, message list, and input",
+  "Agent header — avatar with status dot, name, role, and a close X button",
+  "Agent selector — shadcn Select with gradient icon tiles per agent",
+  "Message thread — mock AI greeting, user message, and a three-dot typing indicator",
+  "Message input — round input with send button disabled until text is entered"
+ ],
+ "key_features": [
+  "Spring-animated panel open/close via AnimatePresence with bottom-right transform origin",
+  "Agent switcher with 4 preset AI agents and per-agent gradient theming",
+  "Status dot colors (online/busy/offline) driven by agent status",
+  "Animated typing indicator with staggered bounce delays",
+  "Send button disabled state until message.trim() is non-empty",
+  "useId hook for unique widget instance IDs",
+  "Backdrop-blur glass surfaces throughout"
+ ],
+ "interactions": [
+  "Click launcher to toggle the chat window with spring open/close",
+  "Select a different agent to swap avatar, gradient, status, and greeting",
+  "Type and submit the form (clears input on submit)",
+  "Click X or close button to dismiss the panel",
+  "Launcher button hover/tap scales with spring"
+ ],
+ "when_to_use": [
+  "SaaS products wanting an AI-helper contact point",
+  "Documentation sites with conversational search",
+  "Marketing pages offering instant AI assistance",
+  "Productivity apps showcasing multi-agent selection"
+ ],
+ "when_not_to_use": [
+  "Production chat where real backend wiring is required (this is mock UI only)",
+  "Mobile-first designs where the 380px panel won't fit comfortably"
+ ],
+ "accessibility_notes": "Close button is keyboard accessible and the input is a labeled form; however the launcher button has no aria-label and the agent selector relies on the shadcn Select's default ARIA. The widget would benefit from focus trapping when open.",
+ "customization_guide": "Extend or replace the AI_AGENTS array to wire real models; agent gradient, icon, and status are all driven from that data. The chat thread is static mock content — replace with a message state array to make it interactive. Adjust panel width via w-[380px] and chat height via h-[320px].",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 337,
+ "tags": [
+  "chat-widget",
+  "floating",
+  "ai-assistant",
+  "glassmorphism",
+  "framer-motion",
+  "shadcn",
+  "select",
+  "avatar",
+  "spring-animation",
+  "agent",
+  "saas"
+ ],
+ "similar_components": [
+  "moumensoliman/glass-blog-card-shadcnui",
+  "muhammad-binsalman/glowing-ai-chat-assistant"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,87 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/gooey-dock",
+ "name": "gooey-dock",
+ "slug": "gooey-dock",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__gooey-dock.tsx",
+ "url": "https://21st.dev/@ruixenui/components/gooey-dock",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/gooey-dock/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/gooey-dock/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 36,
+ "likes": 1,
+ "bookmarks": 147,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "GooeyDock: A macOS-style dock that animates with a gooey, liquid blob effect on hover. It takes a list of icons with labels and onClick handlers, and when you hover over an item, a blurred blob scales up behind it creating a sticky, gel-like spring animation. A tooltip appears above each item with the label. Each icon is a ghost Button wrapped in a Tooltip and animated with framer-motion springs.",
+ "what_it_does": "A macOS-style horizontal dock where each item is a ghost icon button. On hover a blurred circular blob behind the icon scales up and is fed through an SVG goo filter (feGaussianBlur + feColorMatrix with alpha boost) to produce a sticky, gel-like liquid blob. Framer-motion springs animate both the icon scale and blob scale/opacity, and a shadcn Tooltip shows the label above each item on hover.",
+ "design_language": "Liquid/gooey blob aesthetic borrowed from classic SVG goo filter demos, combined with the macOS dock mental model. The icons themselves sit on a translucent backdrop-blur disc so they remain crisp while the colored blob behind them melts and reforms. Tight gap and rounded-full geometry reinforce the dock metaphor.",
+ "aesthetic": "Playful macOS dock with liquid goo blob hover effect",
+ "components_breakdown": [
+  "GooeyDock (default export): horizontal dock container that maps items to motion.divs",
+  "SVG goo filter definition: feGaussianBlur + feColorMatrix alpha trick hidden in a zero-size svg",
+  "Per-item motion wrapper: tracks hovered state and animates icon + blob scale",
+  "Liquid blob layer: absolute inset-0 rounded-full bg-primary/40 with filter:url(#goo)",
+  "Icon Button: shadcn ghost icon button on translucent backdrop-blur disc",
+  "Tooltip: shadcn Tooltip showing the item label on top"
+ ],
+ "key_features": [
+  "SVG goo filter (blur + alpha matrix) for liquid blob merging",
+  "Per-item hover state drives both icon and blob spring animations",
+  "framer-motion springs with stiffness 200–300 and damping 20–25",
+  "Tooltips with 100ms delay via shadcn TooltipProvider",
+  "Configurable items array of { icon, label, onClick }"
+ ],
+ "interactions": [
+  "Hover an icon: blob scales 1.8× and brightens, icon scales 1.2×",
+  "Leave an icon: spring back to rest state",
+  "Click an icon: fires item.onClick",
+  "Hover triggers tooltip with item.label after 100ms"
+ ],
+ "when_to_use": [
+  "App shells and creative tool sidebars that want a memorable dock",
+  "Portfolio or agency sites where playful micro-interactions fit the brand",
+  "Floating command docks over a full-bleed canvas",
+  "Showcase or demo screens where the goo effect itself is the attraction"
+ ],
+ "when_not_to_use": [
+  "Enterprise admin tools where the blob motion is distracting",
+  "Mobile/touch contexts where hover state does not exist",
+  "Accessibility-strict environments where SVG filters and motion can hurt performance"
+ ],
+ "accessibility_notes": "Each dock item is a real shadcn Button with an accessible label exposed through the Tooltip's trigger relationship, but the icon-only buttons rely on the tooltip for naming. The SVG goo filter is purely decorative.",
+ "customization_guide": "Pass any array of { icon, label, onClick } items — the icon must be a component accepting className. Tweak the goo intensity via the feGaussianBlur stdDeviation and the feColorMatrix alpha multiplier. Spring feel can be tuned by editing the stiffness/damping constants on each motion.div.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 107,
+ "tags": [
+  "dock",
+  "macos",
+  "gooey",
+  "liquid-blob",
+  "hover-animation",
+  "framer-motion",
+  "shadcn",
+  "tooltip",
+  "navigation",
+  "playful"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

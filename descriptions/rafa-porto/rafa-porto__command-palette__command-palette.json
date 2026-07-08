@@ -1,0 +1,99 @@
+{
+ "uid": "rafa-porto/components/rafa-porto/command-palette/command-palette",
+ "name": "CommandPalette",
+ "slug": "command-palette",
+ "author": "rafa-porto",
+ "source_path": "components/rafa-porto/rafa-porto__command-palette__command-palette.tsx",
+ "url": "https://21st.dev/@rafa-porto/components/CommandPalette",
+ "preview_url": "https://cdn.21st.dev/rafa-porto/CommandPalette/default/preview.1782988322639.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 14,
+ "created_at": "2026-06-30T06:39:18.659099",
+ "original_prompt": "Pre-built command palette — Linear/Raycast style with keyboard nav, categories, recents, AI prompt, and notification system.",
+ "what_it_does": "A full Linear/Raycast-style command palette modal with ~30+ commands across 9 categories (Navigation, System, Utility, Application, Social, Media, Development, Settings, Tools). Features keyboard navigation (ArrowUp/Down, Enter, Esc, Ctrl+K to open, '/' for AI prompt mode), fuzzy search by title/keywords/tags, recents tracked in localStorage by usage count, favorites, and an AI prompt input mode. Commands fire real browser actions (navigate, copy, share, refresh, clear cache, toggle fullscreen, print).",
+ "design_language": "Linear/Raycast dark command palette — black/neutral-900 surface, neutral-50 text, blue-500 active highlight, hairline neutral-800 dividers, monospace keyboard shortcuts. AnimatePresence drives smooth open/close and staggered list item fade. Each command has an icon, title, description, optional shortcut, and category color dot.",
+ "aesthetic": "Linear/Raycast-style command palette with AI prompt mode and recents.",
+ "components_breakdown": [
+  "CommandPalette (default export) — full palette modal with search, categories, recents, AI prompt",
+  "allCommandItems — large array of command definitions with icons, shortcuts, keywords, tags",
+  "recordCommandUsage — localStorage-backed usage tracker (top 10 by count)",
+  "showNotification — DOM-injected toast for copy/share/clear-cache feedback",
+  "Helper actions: navigateTo, copyToClipboard, sharePage, refreshPage, clearCache, toggleFullscreen, printPage, toggleAIPrompt, submitAIPrompt"
+ ],
+ "key_features": [
+  "~30+ predefined commands across 9 categories with shortcuts (Alt+H, Alt+S, etc.)",
+  "Keyboard nav: Ctrl/Cmd+K opens, ArrowUp/Down moves, Enter runs, Esc closes, '/' toggles AI prompt",
+  "Fuzzy search across title, description, keywords, and tags",
+  "Recents tracked in localStorage (top 10 by usage count + recency)",
+  "Favorites section",
+  "AI prompt mode with separate input + submit",
+  "Real browser actions: navigate, clipboard copy, Web Share API, refresh, Cache API clear, fullscreen toggle, print",
+  "Toast notifications injected into the DOM for action feedback",
+  "Category filter chips"
+ ],
+ "interactions": [
+  "Ctrl/Cmd+K opens the palette",
+  "Type to filter commands",
+  "Arrow keys navigate; Enter runs; Esc closes",
+  "Click command to run; click category chip to filter",
+  "'/' opens AI prompt mode",
+  "Click favorite star to pin/unpin (via recents)",
+  "Real actions fire: page navigation, clipboard, share, refresh, cache clear, fullscreen, print"
+ ],
+ "when_to_use": [
+  "SaaS / productivity apps wanting Linear/Raycast-style command UX",
+  "Dashboards with many actions that benefit from quick keyboard access",
+  "Apps that want AI prompt input via a global palette",
+  "Anywhere a power-user shortcut layer adds value"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion (heavy AnimatePresence use)",
+  "Mobile-only UIs (palette is desktop-keyboard-oriented)",
+  "Pages that can't inject DOM notifications (CSP restrictions)"
+ ],
+ "accessibility_notes": "Modal opens via keyboard shortcut. Arrow key navigation works but the list lacks proper aria-activedescendant / role='listbox' semantics. AI prompt input has no label. Toast notifications are DOM-injected without role='status'. Category chips are real buttons but the filter state isn't reflected in aria-pressed.",
+ "customization_guide": "allCommandItems array near line 274 holds all command definitions — extend with your own {id, title, description, category, section, icon, action, shortcut, keywords, tags}. The Ctrl+K listener and keyboard nav are in useEffect blocks; remap there. The CSS-in-JS object defines all styling tokens (bg, border, highlight). Web Share / Cache / Fullscreen / Print actions gracefully degrade on unsupported browsers.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 1366,
+ "tags": [
+  "command-palette",
+  "modal",
+  "keyboard",
+  "raycast",
+  "linear",
+  "framer-motion",
+  "saas",
+  "dashboard",
+  "accessibility",
+  "ai-prompt",
+  "shortcuts",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "rafa-porto/AIAssistantInterface",
+  "rafa-porto/publish-button",
+  "quantvansh/carousel-navigator"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,86 @@
+{
+ "uid": "filipz/components/filipz/circle-animations-collection-3",
+ "name": "circle-animations-collection-3",
+ "slug": "circle-animations-collection-3",
+ "author": "filipz",
+ "source_path": "components/filipz/filipz__circle-animations-collection-3.tsx",
+ "url": "https://21st.dev/@filipz/components/circle-animations-collection-3",
+ "preview_url": "https://cdn.21st.dev/larsen66/circle-animations-collection-3/default/preview.1753964861014.png",
+ "video_url": "https://cdn.21st.dev/larsen66/circle-animations-collection-3/default/video.1753964861014.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 30,
+ "likes": 0,
+ "bookmarks": 89,
+ "created_at": "2025-07-31T13:21:01.014621",
+ "original_prompt": "Here is Circle Animations 3",
+ "what_it_does": "Renders the CircleAnimation card component that mounts a 180x180 canvas running one of nine circle-based motion designs (radial-pulse, orbital-pulse, pendulum-wave, pulse-wave, concentric-rings, sequential-pulse, oscillating-dots, pulsing-grid, spiral-galaxy). The card reads the page's --foreground CSS variable on mount so the dots match the active theme, then drives a requestAnimationFrame loop that draws dots in concentric patterns. Four plus-shaped corner icons fade in on hover.",
+ "design_language": "Theme-aware monochrome HUD: dot patterns are colored via hsla() using the inherited --foreground token, letting the same component sit on light or dark backgrounds. Each card uses a black/50 panel with hairline foreground/10 borders that brighten on hover, plus uppercase tracked labels and decorative corner plus icons. Math-driven radial layouts evoke scientific instrumentation and astronomical diagrams.",
+ "aesthetic": "scientific instrument gallery, theme-aware generative dot animations",
+ "components_breakdown": [
+  "CornerIcon: plus-shaped SVG used by the four corner decorations",
+  "CircleAnimation: main card that resolves --foreground, mounts the canvas, and runs the matching setup function from animationMap",
+  "createAnimationLoop: factory that wraps a drawFrame callback in a requestAnimationFrame loop with deltaTime accumulation",
+  "animationMap: registry of nine setup functions (radialPulse, orbitalPulse, pendulumWave, pulseWave, concentricRings, sequentialPulse, oscillatingDots, pulsingGrid, spiralGalaxy)",
+  "setupSpiralGalaxy: standalone setup with persistent particle state and rotation per arm"
+ ],
+ "key_features": [
+  "Nine canvas animations sharing one card shell",
+  "Reads --foreground CSS variable for theme-aware monochrome rendering",
+  "deltaTime-normalized time accumulation for consistent speed across framerates",
+  "Special-case pendulum-wave adds a top hairline across the canvas",
+  "Proper requestAnimationFrame cleanup on unmount",
+  "Hover-revealed corner decorations with staggered opacity transitions"
+ ],
+ "interactions": [
+  "Hover card: border brightens from foreground/10 to foreground/30 and corner icons fade in sequentially",
+  "Animations run continuously via requestAnimationFrame, no user input required"
+ ],
+ "when_to_use": [
+  "Showcase grid of generative canvas animations for a design system site",
+  "Theme-switchable decorative panels (light/dark mode aware)",
+  "Background ambient motion for portfolio or product pages",
+  "Reference library for radial dot-pattern motion designs"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical contexts where canvas carries meaning",
+  "Mobile pages with many simultaneous cards (each runs its own rAF loop)",
+  "Pages with no --foreground token defined (component falls back to '0 0% 98%')"
+ ],
+ "accessibility_notes": "Canvas output is decorative and not exposed to assistive tech; the card title is the only semantic text. There is no prefers-reduced-motion guard, so animations always run.",
+ "customization_guide": "Define a --foreground CSS variable on a parent element to recolor all animations. Add a new setup function via createAnimationLoop and register it in animationMap with a matching id. Canvas dimensions are hardcoded at 180x180 inside the JSX and the setup functions; change them in both places to resize.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 500,
+ "tags": [
+  "canvas",
+  "animation",
+  "dot-pattern",
+  "theme-aware",
+  "monochrome",
+  "data-visualization",
+  "sci-fi",
+  "hud",
+  "background-effect",
+  "gallery"
+ ],
+ "similar_components": [
+  "filipz/circle-animations-collection",
+  "filipz/set-of-animations-4",
+  "filipz/menu-animations"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

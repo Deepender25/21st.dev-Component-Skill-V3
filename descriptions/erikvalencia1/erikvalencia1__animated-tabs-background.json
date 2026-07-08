@@ -1,0 +1,93 @@
+{
+ "uid": "erikvalencia1/components/erikvalencia1/animated-tabs-background",
+ "name": "animated-tabs-background",
+ "slug": "animated-tabs-background",
+ "author": "erikvalencia1",
+ "source_path": "components/erikvalencia1/erikvalencia1__animated-tabs-background.tsx",
+ "url": "https://21st.dev/@rubenerik/components/animated-tabs-background",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Wraps a row of tab-like children and animates a shared background pill that slides between them with a spring transition. Supports two modes — hoverable (background follows the hovered item and clears when leaving the container) and clickable (background snaps to the clicked item and stays). Each child must pass a data-key prop; onChange reports the active key.",
+ "design_language": "Minimalist tab/segment bar with a soft primary-hover background pill that morphs between items using framer-motion's layoutId shared-element animation. Clean rounded-md pills with neutral padding, no borders or shadows — the motion is the only flourish.",
+ "aesthetic": "clean animated tab/segment control, utility-first",
+ "components_breakdown": [
+  "CleanMotionBackground — exported wrapper handling hover or click mode and animating the shared background via layoutId"
+ ],
+ "key_features": [
+  "Shared-element layout animation via framer-motion layoutId",
+  "Two interaction modes: hoverable (default) and click-to-select",
+  "Each child identified by data-key prop, onChange callback fires on active change",
+  "Spring transition (stiffness 300, damping 30) for smooth slide",
+  "Stable useId-based layout key avoids collisions between instances"
+ ],
+ "interactions": [
+  "Hover mode: mouse over an item to slide the background to it; mouse out of container clears",
+  "Click mode: click an item to lock the background to it"
+ ],
+ "when_to_use": [
+  "Tab bars, segmented controls and nav menus that want a sliding highlight",
+  "Filter rows where the active state should animate between options",
+  "Design systems wanting a reusable motion-tab primitive"
+ ],
+ "when_not_to_use": [
+  "Vertical stacks — the layout assumes a horizontal flex gap-2 row",
+  "Children that can't pass a data-key prop (required by API)",
+  "Apps not using framer-motion (motion is the core mechanism)"
+ ],
+ "accessibility_notes": "The component renders plain divs, not buttons or role=tab, so screen readers see no tab semantics. Add role='tab', aria-selected, and keyboard handlers at the consumer level for accessibility.",
+ "customization_guide": "Pass children each with a data-key and inner content; use the hoverable prop to switch modes. Tune spring stiffness/damping in the transition prop. Background color uses var(--primary-hover) — override via CSS to retheme.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 103,
+ "tags": [
+  "tabs",
+  "segmented-control",
+  "framer-motion",
+  "layout-animation",
+  "hover-animation",
+  "navigation",
+  "tailwind",
+  "use-client",
+  "interactive",
+  "ui"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "--primary-hover",
+    "format": "css-var",
+    "role": "theme-token"
+   }
+  ],
+  "customizable_via": [
+   "css-variables",
+   "props"
+  ],
+  "customization_notes": "Uses CSS variables (--primary-hover). Override these in your globals.css to recolor. Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 1
+ }
+}

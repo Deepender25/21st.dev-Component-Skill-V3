@@ -1,0 +1,87 @@
+{
+ "uid": "aceternity/aceternity/animated-tooltip",
+ "name": "AnimatedTooltip",
+ "slug": "animated-tooltip",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__animated-tooltip.tsx",
+ "url": "https://21st.dev/@aceternity/components/animated-tooltip",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/animated-tooltip.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/animated-tooltip.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 636,
+ "likes": 61,
+ "bookmarks": 814,
+ "created_at": "2024-12-02T16:54:10.45787",
+ "original_prompt": "A cool tooltip that reveals on hover, follows mouse pointer\n\nFeatures:  \n-  Mouse Following: The tooltip moves and rotates with your cursor.  \n-  Spring Animation: Enjoy smooth, springy animations for a natural feel.  \n-  Hover Effects: Tooltips pop up with fade and scale effects when you hover.  \n-  Avatar Display: Circular profile pics with a stylish border.  \n-  Gradient Accents: Cool gradient lines add flair to the tooltip.  \n-  Group Layout: Stack avatars for a neat overlapping look.  \n-  Responsive Images: Next.js Image takes care of loading and optimizing images.  \n\nExample Use Cases:  \n-  Team Member Display: Show team info when you hover.  \n-  User Lists: Highlight user details in social features.  \n-  Contributor Sections: Feature project contributors.  \n-  Member Grids: Showcase community or organization members.  \n\nProps:  \n-  id: A unique identifier.  \n-  name: The display name.  \n-  designation: The role or title.  \n-  image: The avatar image URL.  ",
+ "what_it_does": "Renders a horizontal stack of overlapping avatar images (-mr-4 negative margin). On hover, a tooltip pops above the avatar showing name + designation; the tooltip follows the cursor's X position within the avatar via useSpring-bound rotate and translateX (springConfig stiffness 100, damping 5). Avatars scale 1.05 and lift z-30 on hover.",
+ "design_language": "Avatar-stack tooltip in the Aceternity neutral palette — circular 14×14 avatars with border-2 border-background, stacked tightly. The tooltip uses bg-foreground / text-background (inverted) with gradient hairlines (emerald-500, sky-500) at the bottom edge for a 'tech' accent.",
+ "aesthetic": "Avatar stack with spring tooltip, team showcase.",
+ "components_breakdown": [
+  "AnimatedTooltip — main component receiving items[] (id, name, designation, image)",
+  "Spring chain — useMotionValue x → useSpring rotate (-45° to 45°) + translateX (-50 to 50)",
+  "Tooltip — AnimatePresence motion.div with opacity/scale/y entry, styled as inverted pill",
+  "Avatar Image — next/image 14×14 rounded-full with onMouseMove updating x"
+ ],
+ "key_features": [
+  "Spring-driven tooltip rotation (-45° to +45°) and translateX (-50 to +50) based on cursor X within avatar",
+  "Stiff spring (stiffness 100, damping 5) for snappy follow",
+  "AnimatePresence mode='popLayout' for smooth tooltip enter/exit",
+  "Stacked avatars with -mr-4 overlap and group-hover scale 1.05 + z-30",
+  "Gradient hairline accents (emerald-500, sky-500) at tooltip bottom"
+ ],
+ "interactions": [
+  "Mouse enter on avatar shows the tooltip and scales the avatar",
+  "Mouse move within avatar rotates/translates the tooltip to follow cursor",
+  "Mouse leave hides the tooltip and resets avatar"
+ ],
+ "when_to_use": [
+  "Team showcases on About pages",
+  "Contributor lists on open-source project pages",
+  "User mention stacks in comment systems"
+ ],
+ "when_not_to_use": [
+  "Touch-only interfaces — hover doesn't translate",
+  "Long name/designation strings (tooltip is whitespace-nowrap)",
+  "Sections with many avatars (each tooltip is hover-blocking)"
+ ],
+ "accessibility_notes": "Avatars are real <Image> elements with alt text. The tooltip is not announced to screen readers (no aria-describedby, no role=tooltip). No keyboard handler — tooltip only appears on mouse hover. Consider adding focus handlers for keyboard parity.",
+ "customization_guide": "Pass items=[{id, name, designation, image}]. Adjust springConfig (stiffness 100, damping 5) for snappier/softer follow. Change the rotate/translateX ranges in useTransform. The avatar size (h-14 w-14) and overlap (-mr-4) are tunable. Recolor the tooltip via bg-foreground text-background.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 94,
+ "tags": [
+  "tooltip",
+  "avatar",
+  "hover",
+  "spring",
+  "team",
+  "framer-motion",
+  "next-image",
+  "marketing",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/animated-testimonials",
+  "aceternity/link-preview",
+  "aceternity/focus-cards"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

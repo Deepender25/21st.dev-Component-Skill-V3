@@ -1,0 +1,87 @@
+{
+ "uid": "shugar/components/shugar/award-badge",
+ "name": "AwardBadge",
+ "slug": "award-badge",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__award-badge.tsx",
+ "url": "https://21st.dev/@shugar/components/award-badge",
+ "preview_url": "https://cdn.21st.dev/shugar/award-badge/default/preview.1751968744644.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 89,
+ "likes": 0,
+ "bookmarks": 2,
+ "created_at": "2025-07-08T09:59:24.582725",
+ "original_prompt": "Award badge, similar to Product Hunt award badges.",
+ "what_it_does": "Renders a Product-Hunt-style award badge as an SVG inside an anchor, with four award types (golden-kitty, product-of-the-day/week/month) and an optional place number (1-3) that picks a metallic gold/silver/bronze background. On mouse enter/move/leave, the badge performs a 3D matrix3d tilt tracked to the cursor and reveals a rotating rainbow overlay made of 10 blurred polygons that chase the pointer.",
+ "design_language": "Polished promotional award badge — metallic gold/silver/bronze base with a Helvetica-bold engraved label, framed by a thin inner stroke. On hover the badge tilts in 3D (perspective 700px + matrix3d) and a blurred HSL rainbow overlay fades in with mix-blend-mode overlay, giving a holographic shimmer.",
+ "aesthetic": "Marketing-style trophy badge with holographic hover animation.",
+ "components_breakdown": [
+  "AwardBadge — exported anchor component",
+  "getMatrix / getOppositeMatrix — compute cursor-driven 3D matrix3d transforms",
+  "onMouseEnter / onMouseMove / onMouseLeave — handlers driving tilt and overlay rotation",
+  "overlayAnimations — inline <style> with 10 @keyframes for staggered polygon rotation"
+ ],
+ "key_features": [
+  "Four award types (golden-kitty, product-of-the-day/week/month)",
+  "Three metallic background colors (gold/silver/bronze) auto-picked by `place`",
+  "3D mouse-tracking tilt via computed matrix3d",
+  "Holographic rainbow overlay (10 blurred HSL polygons with mix-blend-mode overlay)",
+  "Staggered enter/leave timeouts smooth the transition",
+  "Responsive 180px → 260px width at the sm breakpoint"
+ ],
+ "interactions": [
+  "Mouse enter triggers a 350ms overlay-in animation and resets the tilt",
+  "Mouse move updates the matrix3d based on cursor position relative to badge center",
+  "Mouse leave animates the overlay out and resets to identity matrix",
+  "Click navigates to the provided `link` in a new tab"
+ ],
+ "when_to_use": [
+  "Product Hunt landing pages showcasing award wins",
+  "Marketing hero sections where a trophy-style badge builds credibility",
+  "Footer / about pages highlighting press recognition"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages with many badges — each one runs continuous rAF and DOM-measure work on mouse move",
+  "Apps without pointer events (touch-only) — the 3D tilt won't trigger",
+  "Accessibility-sensitive contexts — the holographic motion may be distracting"
+ ],
+ "accessibility_notes": "The badge is wrapped in a real <a target=\"_blank\"> so it is keyboard-focusable and reachable. However, the 3D tilt and overlay animations are pointer-only and provide no reduced-motion fallback — consider gating on `prefers-reduced-motion`.",
+ "customization_guide": "Award types, titles, and metallic colors are defined in lookup tables at the top of the file. The tilt math (maxRotate, minScale constants) is tunable. Adding a new award type requires extending both the `title` map and the AwardBadgeType union.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 329,
+ "tags": [
+  "badge",
+  "award",
+  "product-hunt",
+  "3d-tilt",
+  "mouse-tracking",
+  "holographic",
+  "marketing",
+  "tailwind",
+  "svg",
+  "animation",
+  "shugar"
+ ],
+ "similar_components": [
+  "shugar/badge-1",
+  "magicui/shimmer-button",
+  "shadcn/badge"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

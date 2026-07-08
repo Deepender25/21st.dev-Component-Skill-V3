@@ -1,0 +1,91 @@
+{
+ "uid": "vaib215/components/vaib215/live-sales-dashboard",
+ "name": "live-sales-dashboard",
+ "slug": "live-sales-dashboard",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__live-sales-dashboard.tsx",
+ "url": "https://21st.dev/@vaib215/components/live-sales-dashboard",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A real-time sales dashboard powered by a `useRealtimeSalesData` hook. Renders four metric cards (Total Revenue, Total Transactions, Average Sale, Activity Status with pulsing green dot), two Recharts LineCharts (Sales per Second, Cumulative Revenue Trend) that filter to the last 2 minutes of data, and a Latest Payments scrollable list. The Activity Status card shows a pulsing 'Live' indicator with animate-ping.",
+ "design_language": "Shadcn/ui dashboard cards with Recharts charts. Metric cards use flex-row CardHeader with icon + CardTitle, then large text-2xl bold value with optional description. Charts use theme-aware colors (checked via window.matchMedia prefers-color-scheme). Live indicator uses animate-ping + animate-pulse from Tailwind. Latest Payments list uses divide-y divide-border with hover:bg-muted/50.",
+ "aesthetic": "Real-time SaaS sales dashboard — clean, metric-forward, live-updating.",
+ "components_breakdown": [
+  "SalesDashboard: main component consuming useRealtimeSalesData hook",
+  "MetricCard: reusable metric tile with title, value (currency formatted), unit, icon, description, valueClassName",
+  "RealtimeChart: React.memoized Recharts LineChart with 2-minute window filter, theme-aware colors, custom tooltip formatter",
+  "Latest Payments list: ScrollArea with per-payment rows (amount, product by customer, time)",
+  "formatCurrency: Intl.NumberFormat USD helper"
+ ],
+ "key_features": [
+  "Real-time data via useRealtimeSalesData hook (assumed external)",
+  "Four metric cards: Total Revenue (emerald), Transactions, Average Sale (blue), Activity Status (live pulsing dot)",
+  "Two Recharts LineCharts filtering to last 2 minutes of data (with fallback to last 10 points)",
+  "Theme-aware chart colors via window.matchMedia prefers-color-scheme check",
+  "Latest Payments ScrollArea list with hover:bg-muted/50 rows",
+  "Currency formatting via Intl.NumberFormat USD"
+ ],
+ "interactions": [
+  "Continuous: data streams in via the hook; charts and lists update",
+  "Hover payment row: bg-muted/50",
+  "Tooltip on chart hover: theme-aware colors with shadow",
+  "Activity Status: pulsing green dot (animate-ping + bg-green-500)"
+ ],
+ "when_to_use": [
+  "SaaS dashboards showing live sales or revenue metrics",
+  "Admin panels monitoring real-time transaction activity",
+  "Stripe/Shopify-style live sales displays"
+ ],
+ "when_not_to_use": [
+  "Without the `@/demos/hooks/useRealtimeSalesData` hook installed (it's an external dependency not in the file)",
+  "For static data display — the live polling is the whole point",
+  "Where Recharts is too heavy (consider a lighter charting lib)"
+ ],
+ "accessibility_notes": "Metric values are real text. Charts are Recharts SVGs — they have default ARIA but custom tooltips may need aria-live. The pulsing 'Live' indicator may be distracting for motion-sensitive users; consider gating behind prefers-reduced-motion.",
+ "customization_guide": "Replace `useRealtimeSalesData` with your own data source (must return totalRevenue, cumulativeRevenueData, salesCount, averageSale, salesChartData, latestPayments). Edit the MetricCard and RealtimeChart props for custom metrics. Adjust the 2-minute filter window in the chartData useMemo.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "recharts"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 293,
+ "tags": [
+  "dashboard",
+  "sales",
+  "realtime",
+  "recharts",
+  "shadcn",
+  "tailwind",
+  "lucide",
+  "metrics",
+  "live-data",
+  "saas",
+  "line-chart",
+  "design-system"
+ ],
+ "similar_components": [
+  "vaib215/event-manager",
+  "vaib215/todo-task-management"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

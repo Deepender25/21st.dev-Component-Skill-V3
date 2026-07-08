@@ -1,0 +1,83 @@
+{
+ "uid": "mlshv/components/mlshv/animated-modal",
+ "name": "AnimatedModal",
+ "slug": "animated-modal",
+ "author": "mlshv",
+ "source_path": "components/mlshv/mlshv__animated-modal.tsx",
+ "url": "https://21st.dev/@mlshv/components/animated-modal",
+ "preview_url": "https://cdn.21st.dev/user_2taZMReOxS1dYefqZIrUskDmov6/animated-modal/demo/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 46,
+ "likes": 1,
+ "bookmarks": 23,
+ "created_at": "2025-02-26T17:54:43.087059",
+ "original_prompt": "A modal with arc-shaped appear trajectory",
+ "what_it_does": "Renders a Radix Dialog modal whose trigger button is recorded with getBoundingClientRect() on open, so the panel can spring out from the trigger's exact screen position with a slight rotateX tilt — creating an arc-shaped appear/disappear trajectory. The overlay fades in via motion, the close button uses Lucide's X icon, and clicking the backdrop closes the dialog.",
+ "design_language": "Clean Radix Dialog primitives with an indigo accent, white card, soft rounded-lg corners and shadow-xl. The motion uses spring physics (damping 25, stiffness 300) so the modal swoops along an arc from trigger to center rather than scaling in place. Minimalist SaaS-modal aesthetic with subtle 3D rotateX for depth.",
+ "aesthetic": "SaaS product modal with spring arc animation",
+ "components_breakdown": [
+  "AnimatedModal (named export) — wraps Radix Dialog.Root, manages open state and triggerRect capture",
+  "Dialog.Overlay — motion.div fading the backdrop from black/40",
+  "Dialog.Content — motion.div animating scale/translate/rotateX from trigger origin to center"
+ ],
+ "key_features": [
+  "Trigger-origin spring animation using captured getBoundingClientRect()",
+  "Radix Dialog primitives for portal, focus trap and a11y",
+  "Arc-like trajectory via combined x/y/scale/rotateX motion",
+  "Animated overlay with click-to-close",
+  "Close button with Lucide X icon and aria-label='Close'"
+ ],
+ "interactions": [
+  "Click trigger -> dialog opens, panel springs from trigger position with rotateX tilt",
+  "Click backdrop or X button -> dialog closes, panel reverses the arc",
+  "Focus is managed by Radix Dialog internally"
+ ],
+ "when_to_use": [
+  "Detail panels that should feel connected to the trigger element",
+  "Form or settings modals in SaaS dashboards",
+  "Image previews launched from a thumbnail grid",
+  "Anywhere a spring-arc open/close beat elevates the feel"
+ ],
+ "when_not_to_use": [
+  "Mobile devices where trigger-rect math may be offscreen",
+  "Server-rendered contexts (relies on window.innerWidth/innerHeight at render time)",
+  "Apps that need to avoid framer-motion bundle cost"
+ ],
+ "accessibility_notes": "Built on Radix Dialog so it inherits focus trapping, Escape-to-close and aria attributes; the close button has aria-label='Close' and the trigger has focus-visible rings. The animation is decorative and does not block keyboard users.",
+ "customization_guide": "Pass any trigger ReactNode, title string and children. Colors are baked into Tailwind classes (indigo-600 trigger, white card) so retheming means editing the JSX. Spring feel can be tuned via the `transition` prop's damping/stiffness, and the arc intensity via rotateX values.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-dialog",
+   "motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 127,
+ "tags": [
+  "modal",
+  "dialog",
+  "framer-motion",
+  "radix-ui",
+  "spring-animation",
+  "saas",
+  "accessibility",
+  "lucide-react",
+  "focus-management"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

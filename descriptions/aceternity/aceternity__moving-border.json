@@ -1,0 +1,84 @@
+{
+ "uid": "aceternity/aceternity/moving-border",
+ "name": "Button",
+ "slug": "moving-border",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__moving-border.tsx",
+ "url": "https://21st.dev/@aceternity/components/moving-border",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/moving-border.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/moving-border.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 1540,
+ "likes": 55,
+ "bookmarks": 675,
+ "created_at": "2024-12-23T13:33:30.965474",
+ "original_prompt": "A border that moves around the container. Perfect for making your buttons stand out.",
+ "what_it_does": "Renders a button with a small radial-gradient 'comet' that continuously orbits the button's perimeter along an SVG <rect> path. The comet position is computed each frame via useAnimationFrame + getPointAtLength on the rect, then translated via useMotionTemplate. The button body sits over the top with a slate-900 backdrop-blur fill.",
+ "design_language": "Animated-border button in the Aceternity dark glass style — transparent outer container with a 1px overflow-hidden mask, an inner slate-900/[0.8] backdrop-blur-xl fill, and a sky-500 radial comet circling the perimeter. The border radius is configurable (default 1.75rem) and applied to both container and inner.",
+ "aesthetic": "Glassmorphic button, animated orbiting border.",
+ "components_breakdown": [
+  "Button — main export accepting borderRadius, as, containerClassName, borderClassName, duration, className",
+  "MovingBorder — inner component that draws an SVG <rect>, tracks progress via useAnimationFrame, and translates a motion.div along the path",
+  "Comet — radial-gradient div (sky-500 40%, transparent 60%) positioned by useMotionTemplate translateX/Y"
+ ],
+ "key_features": [
+  "useAnimationFrame-driven comet orbiting an SVG rect path via getPointAtLength",
+  "useMotionValue + useTransform + useMotionTemplate chain for smooth position interpolation",
+  "Configurable duration (default 2000ms per orbit)",
+  "Polymorphic `as` prop (defaults to 'button')",
+  "Backdrop-blur glass inner with slate-900/[0.8] fill"
+ ],
+ "interactions": [
+  "Continuous animation (no user input drives the comet)",
+  "Click triggers any onClick handler via ...otherProps"
+ ],
+ "when_to_use": [
+  "Primary CTAs that should feel premium and animated",
+  "Auth/signup buttons where the orbiting comet signals interactivity",
+  "Hero section buttons that pair well with dark glass UI"
+ ],
+ "when_not_to_use": [
+  "Secondary or tertiary buttons — the effect is loud",
+  "Forms with many buttons (animation noise)",
+  "Performance-critical pages — useAnimationFrame runs continuously"
+ ],
+ "accessibility_notes": "Renders a real <button> by default with proper focus support. The comet is decorative (pointer-events-none implied by absolute inset-0). No aria-label beyond children text. No prefers-reduced-motion guard — the comet animates regardless of user preference.",
+ "customization_guide": "Change borderRadius (default 1.75rem) for different shapes. Pass a different as (e.g. 'a' for links). Override borderClassName to swap the comet gradient (default sky-500). Set duration (ms) for slower/faster orbit. The inner fill (slate-900/[0.8]) is hardcoded — override via className.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 139,
+ "tags": [
+  "button",
+  "animated-border",
+  "moving-border",
+  "svg-path",
+  "useAnimationFrame",
+  "glassmorphism",
+  "framer-motion",
+  "cta",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/hover-border-gradient",
+  "aceternity/background-gradient",
+  "aceternity/meteors"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,94 @@
+{
+ "uid": "40973894/components/40973894/siri-wave",
+ "name": "siri-wave",
+ "slug": "siri-wave",
+ "author": "40973894",
+ "source_path": "components/40973894/40973894__siri-wave.tsx",
+ "url": "https://21st.dev/@40973894/components/siri-wave",
+ "preview_url": "https://cdn.21st.dev/larsen66/siri-wave/default/preview.1782168892470.png",
+ "video_url": "https://cdn.21st.dev/larsen66/siri-wave/default/video.1782168892470.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 200,
+ "created_at": "2026-06-22T22:44:15.557044",
+ "original_prompt": "Siri-style GLSL shaders on a raw WebGL canvas — an iOS voice waveform with chromatic aberration and a fluid-dots metaball orb that merges, scatters and gathers. Dependency-free, two variants via a single `variant` prop.",
+ "what_it_does": "Renders a square WebGL canvas driven by hand-written GLSL fragment shaders, selectable through a single `variant` prop: `wave` (an iOS-Siri-style chromatic voice waveform with chromatic aberration) or `fluid-dots` (six metaball dots that merge, scatter and gather on a periodic choreography). A single fullscreen triangle feeds the shader; a requestAnimationFrame loop pumps `iTime` and `iResolution` uniforms every frame and the component fully tears down its GL program, shaders and buffers on unmount. `size` controls CSS dimensions and `renderScale` controls internal render resolution for quality/perf tradeoff.",
+ "design_language": "Pure-black rounded canvas with neon-spectral color emitted directly from the shaders. Chromatic aberration fringes the waveform; the metaballs cycle through a constrained hue span. No surrounding chrome — the entire visual is the shader output, evoking the iOS Siri keynote bloom.",
+ "aesthetic": "Dark-mode hero shader / ambient screen-saver aesthetic; mobile-assistant voice visualizer.",
+ "components_breakdown": [
+  "SiriWave — main canvas component with `variant`, `size`, `renderScale` props",
+  "WAVE_SHADER — GLSL fragment shader for the chromatic Siri waveform",
+  "FLUID_DOTS_SHADER — GLSL fragment shader for the merging/scattering metaball dots",
+  "VERTEX_SHADER — minimal fullscreen-triangle vertex shader",
+  "FRAGMENT_SHADERS — record mapping each variant to its shader source"
+ ],
+ "key_features": [
+  "Two visual modes via `variant` prop (wave / fluid-dots)",
+  "Self-contained raw WebGL, no three.js or external GL wrapper",
+  "Adjustable canvas size and internal render scale for perf/quality tradeoff",
+  "Proper GL cleanup (deleteProgram, deleteShader, deleteBuffer) on unmount",
+  "Falls back silently if WebGL context is unavailable",
+  "Passes through arbitrary canvas props/className via spread"
+ ],
+ "interactions": [
+  "Purely ambient animation — no user input is wired up; the shaders animate on their own timeline"
+ ],
+ "when_to_use": [
+  "Voice-assistant loading or listening state on a hero section",
+  "AI/chatbot 'thinking' ambient animation",
+  "Splash screens, screen-saver-style marketing surfaces",
+  "Dark-mode product pages that need a focal animated centerpiece"
+ ],
+ "when_not_to_use": [
+  "Light-themed UIs — the canvas is hard-coded to bg-black",
+  "Anywhere the animation must react to real microphone input (no audio analysis is wired)",
+  "Pages where the WebGL/RAF cost would compete with other heavy animations"
+ ],
+ "accessibility_notes": "The canvas is decorative with no semantic role, ARIA label, or fallback text. Screen readers will simply ignore it; pair with a visually-hidden status message if the animation conveys state.",
+ "customization_guide": "Tweak `size` and `renderScale` props for dimensions and perf. For color/timing changes you must edit the GLSL constants inside WAVE_SHADER or FLUID_DOTS_SHADER (AMPLITUDE, ABERRATION, HUE_SPEED, MERGE_PERIOD, etc.). The black background is baked into the canvas className — override the className to restyle the surround.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 363,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "webgl",
+  "glsl-shader",
+  "voice-visualizer",
+  "ambient-animation",
+  "siri-style",
+  "metaball",
+  "dark-mode",
+  "hero-animation"
+ ],
+ "similar_components": [
+  "40973894/siri-wave__fluid-dots"
+ ],
+ "variants": [
+  {
+   "uid": "40973894/40973894__siri-wave__fluid-dots",
+   "author": "40973894",
+   "name": "siri-wave",
+   "slug": "siri-wave",
+   "url": "https://21st.dev/@40973894/components/siri-wave/fluid-dots",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 32
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

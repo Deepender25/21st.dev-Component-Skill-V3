@@ -1,0 +1,86 @@
+{
+ "uid": "aceternity/components/aceternity/text-hover-effect",
+ "name": "TextHoverEffect",
+ "slug": "text-hover-effect",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__text-hover-effect.tsx",
+ "url": "https://21st.dev/@aceternity/components/text-hover-effect",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/text-hover-effect.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 98,
+ "likes": 6,
+ "bookmarks": 60,
+ "created_at": "2024-12-03T17:56:31.089656",
+ "original_prompt": "A text hover effect that animates and outlines gradient on hover, as seen on x.ai",
+ "what_it_does": "Renders a single text string as an SVG with three stacked layers: a stroke-outline text whose strokeDashoffset animates from 1000 to 0 (drawing the outline over 4s), a transparent fill text masked by a radial-gradient that follows the cursor, and a multicolor linearGradient fill that only renders while hovered. On hover, the radial mask tracks the cursor across the SVG to reveal the rainbow fill underneath.",
+ "design_language": "x.ai-style outline headline: large Helvetica-bold text-7xl with a hairline 0.3 stroke that draws itself in over 4s. On hover, a rainbow linear gradient (yellow → red → blue → cyan → violet) is revealed through a radial cursor-following mask. The base stroke is neutral-200/neutral-800 for light/dark.",
+ "aesthetic": "outline headline with cursor-reveal rainbow fill",
+ "components_breakdown": [
+  "TextHoverEffect — main export; owns svgRef, cursor, hovered, maskPosition state",
+  "useEffect — converts clientX/Y to percentage cx/cy relative to the SVG rect",
+  "Three SVG text layers — outline (animated stroke), outline (static stroke), and gradient+mask fill",
+  "radialGradient revealMask — animated cx/cy following cursor",
+  "linearGradient textGradient — 5-stop rainbow (yellow/red/blue/cyan/violet)"
+ ],
+ "key_features": [
+  "Stroke-draw animation: strokeDasharray/offset 1000 → 0 over 4s easeInOut",
+  "Cursor-following radial mask reveals the rainbow gradient on hover",
+  "Five-stop linear gradient (yellow, red, blue, cyan, violet) only renders while hovered",
+  "Mask position updates as percentage of SVG rect, so it scales with size",
+  "Plain SVG with no canvas/WebGL"
+ ],
+ "interactions": [
+  "Mouse enter: hovered=true, rainbow gradient appears",
+  "Mouse move: maskPosition cx/cy follow cursor in percentage",
+  "Mouse leave: hovered=false, gradient disappears"
+ ],
+ "when_to_use": [
+  "Hero headlines that want a single-word showcase effect",
+  "Brand reveals where a rainbow cursor-follow fits the identity",
+  "Marketing pages inspired by x.ai's outline type"
+ ],
+ "when_not_to_use": [
+  "Long phrases — the SVG viewBox is 300×100, designed for short words",
+  "Apps where prefers-reduced-motion matters (the 4s stroke-draw has no guard)"
+ ],
+ "accessibility_notes": "The text is rendered as SVG <text>, which screen readers handle inconsistently. There is no <title> or aria-label, and the hover-revealed gradient is decorative.",
+ "customization_guide": "Pass a text string and optional duration for the mask transition. The 5 gradient stops can be re-colored in the linearGradient block. The 4s stroke-draw duration lives in the motion.text transition. Swap font-[helvetica] for any font family.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 125,
+ "tags": [
+  "text-effect",
+  "svg",
+  "hover-animation",
+  "gradient",
+  "rainbow",
+  "outline",
+  "cursor-tracking",
+  "framer-motion",
+  "marketing",
+  "headline"
+ ],
+ "similar_components": [
+  "aceternity/container-text-flip",
+  "aceternity/colourful-text",
+  "aceternity/cover"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

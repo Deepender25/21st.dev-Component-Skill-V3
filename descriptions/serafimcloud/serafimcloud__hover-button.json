@@ -1,0 +1,78 @@
+{
+ "uid": "serafimcloud/components/serafimcloud/hover-button",
+ "name": "hover-button",
+ "slug": "hover-button",
+ "author": "serafimcloud",
+ "source_path": "components/serafimcloud/serafimcloud__hover-button.tsx",
+ "url": "https://21st.dev/@serafimcloud/components/hover-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A pill button that emits small blurred gradient 'circles' trailing the cursor as it moves across the surface. Each circle is created at most every 100ms while the pointer is over the button, fades in to 75% opacity, holds, then fades out over 1.2s and is removed. The button itself uses a translucent blurred background and an inset-light ::before pseudo-element for a glassy 3D press effect.",
+ "design_language": "Glassmorphic soft-UI button with backdrop-blur, translucent fill, and layered inset shadows (rgba(170,202,255,…) light blue) for a frosted-glass bezel. The trailing circles use a left-to-right linear gradient that shifts color based on the cursor's x position.",
+ "aesthetic": "Glassmorphic interactive button with cursor trail, futuristic.",
+ "components_breakdown": [
+  "HoverButton — forwardRef button that tracks pointer position and renders fading gradient circles"
+ ],
+ "key_features": [
+  "Pointer-move trail of blurred gradient circles (throttled to 100ms)",
+  "Per-circle fade-in / hold / fade-out lifecycle (0ms → 1000ms → 2200ms)",
+  "Cursor x-position drives the gradient color stop",
+  "Inset-shadow ::before pseudo for glass bezel",
+  "active:before:scale-[0.975] press feedback",
+  "Configurable via --tw-gradient-from / --tw-gradient-to CSS vars"
+ ],
+ "interactions": [
+  "Pointer enter: start listening for moves",
+  "Pointer move: spawn a fading circle every 100ms",
+  "Pointer leave: stop spawning (existing circles continue fading)",
+  "Active press: pseudo-element scales down for tactile feedback"
+ ],
+ "when_to_use": [
+  "Hero CTAs that want a playful, premium cursor trail",
+  "Futuristic/glassmorphic landing pages",
+  "Marketing buttons where the interaction itself is the delight"
+ ],
+ "when_not_to_use": [
+  "Mobile/touch contexts where there's no pointer move",
+  "Accessibility-critical forms (motion can distract; trail is decorative)",
+  "Apps that don't want a heavy per-frame setState workload"
+ ],
+ "accessibility_notes": "The trail is purely decorative; the underlying button is a standard button element with forwarded ref. No reduced-motion guard is implemented — circles always animate. Consider gating on prefers-reduced-motion for production use.",
+ "customization_guide": "Set --tw-gradient-from and --tw-gradient-to CSS variables (or the --circle-start/--circle-end aliases) to recolor the trail. Override padding, radius and backdrop via className. The 100ms throttle and 2200ms cleanup are constants in the source — change them to tune density.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 135,
+ "tags": [
+  "button",
+  "cursor-trail",
+  "glassmorphism",
+  "hover-animation",
+  "pointer-tracking",
+  "gradient",
+  "interactive",
+  "marketing",
+  "futuristic"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

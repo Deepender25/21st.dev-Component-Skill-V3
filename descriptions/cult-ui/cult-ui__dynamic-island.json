@@ -1,0 +1,91 @@
+{
+ "uid": "cult-ui/components/cult-ui/dynamic-island",
+ "name": "dynamic-island",
+ "slug": "dynamic-island",
+ "author": "cult-ui",
+ "source_path": "components/cult-ui/cult-ui__dynamic-island.tsx",
+ "url": "https://21st.dev/@cult-ui/components/dynamic-island",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A faithful recreation of iOS Dynamic Island: a black pill that morphs between 14 size presets (default, compact, long, medium, large, tall, ultra, massive, etc.) using a reducer-driven animation queue. A provider exposes setSize and scheduleAnimation; subcomponents (DynamicContainer, DynamicDiv, DynamicTitle, DynamicDescription) animate opacity/scale on size change. Responsive: ultra/massive presets clamp on mobile, and width is capped at 691px on desktop.",
+ "design_language": "Pure-black pill with rounded corners that morph between aspect-ratio-driven sizes, applying a squircle clip-path at animation end. Springs (stiffness 400, damping 30) drive the morph. The system mimics iOS 14+ Dynamic Island behavior precisely, with size presets matching Apple's official aspect ratios and border radii.",
+ "aesthetic": "iOS Dynamic Island recreation, system-UI morphing pill, Apple-accurate.",
+ "components_breakdown": [
+  "DynamicIslandProvider — context provider with reducer + animation queue processing",
+  "Component (DynamicIsland) — top-level pill that morphs width/height/borderRadius",
+  "DynamicIslandContent — inner animated div with squircle clipPath",
+  "DynamicContainer — content wrapper that animates opacity/scale on size change",
+  "DynamicDiv — motion div that fades between previous and current size",
+  "DynamicTitle / DynamicDescription — semantic heading/paragraph with size-change animation",
+  "useDynamicIslandSize / useScheduledAnimations — context hooks",
+  "DynamicIslandSizePresets — 14 size presets with width/aspectRatio/borderRadius"
+ ],
+ "key_features": [
+  "14 size presets (reset, empty, default, compact, long, medium, large, tall, ultra, massive, etc.)",
+  "Reducer-driven animation queue with delays",
+  "Spring morphs (stiffness 400, damping 30)",
+  "Squircle clipPath applied at animation end",
+  "Responsive: ultra/massive clamp on mobile (350px width, 400-700px height)",
+  "Width cap at 691px on desktop",
+  "Per-element size-change animations (opacity/scale)",
+  "Screen-size detection (mobile/tablet/desktop)"
+ ],
+ "interactions": [
+  "Call setSize(preset) to morph the island to a new shape",
+  "Call scheduleAnimation([{size, delay}]) to queue a sequence of morphs",
+  "Content fades/scales between size changes"
+ ],
+ "when_to_use": [
+  "Recreating iOS-style notifications or status morphs on web",
+  "Showcase pieces that want Apple-accurate Dynamic Island behavior",
+  "Notification systems with multiple morphing size states"
+ ],
+ "when_not_to_use": [
+  "When you need a simple notification toast",
+  "On platforms where the iOS aesthetic feels out of place",
+  "When the squircle clipPath filter is unsupported"
+ ],
+ "accessibility_notes": "The island uses semantic h3/p elements via DynamicTitle/DynamicDescription, but the morphing animation has no reduced-motion guard. The black-on-black text style would be unreadable without contrast — content is expected to be light inside.",
+ "customization_guide": "Wrap your app in DynamicIslandProvider, then use Component (the island) with children built from DynamicContainer/Div/Title/Description. Drive sizes via useDynamicIslandSize(). The 14 presets are tunable in DynamicIslandSizePresets; the spring (400/30) is a module constant.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 529,
+ "tags": [
+  "dynamic-island",
+  "ios",
+  "morph",
+  "framer-motion",
+  "spring-animation",
+  "context-api",
+  "reducer",
+  "notification",
+  "size-presets",
+  "apple"
+ ],
+ "similar_components": [
+  "cult-ui/dock"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

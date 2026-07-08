@@ -1,0 +1,94 @@
+{
+ "uid": "isaiahbjork/components/isaiahbjork/card-status-list",
+ "name": "card-status-list",
+ "slug": "card-status-list",
+ "author": "isaiahbjork",
+ "source_path": "components/isaiahbjork/isaiahbjork__card-status-list.tsx",
+ "url": "https://21st.dev/@isaiahbjork/components/card-status-list",
+ "preview_url": "https://cdn.21st.dev/isaiahbjork/card-status-list/default/preview.png?v=1",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-31T20:14:19.590506",
+ "original_prompt": null,
+ "what_it_does": "A list of fundamental setup cards (e.g. 'Import products from your store') each with one of three statuses: completed (green check), updates-found (yellow warning triangle), or syncing (animated 8-dash spinner). Completed cards sort to the top and pulse briefly. Hovering an updates-found card reveals a Synchronize button that, on click, transitions the card to syncing for 2.5s then to completed. A back chevron and plus button sit in the header.",
+ "design_language": "Clean SaaS onboarding list with hairline borders, muted card backgrounds, and status-specific gradient overlays (red for updates-found, green for syncing). The 8-dash spinner cycles a white active dash around a gray ring every 100ms.",
+ "aesthetic": "SaaS fundamentals checklist, onboarding sync list",
+ "components_breakdown": [
+  "AnimatedCardStatusList (named export): container with header and sorted card list",
+  "Header: back chevron button, title, plus button",
+  "Card row: status icon, title, status text or Synchronize button",
+  "Status icons: SVG green check, yellow warning triangle, 8-dash spinner",
+  "Spinner: 8 SVG lines with activeDashIndex cycling every 100ms"
+ ],
+ "key_features": [
+  "Three-state status machine: completed, updates-found, syncing",
+  "Auto-sorting with completed cards rising to top via layout animation",
+  "Hover-reveal Synchronize button on updates-found cards",
+  "Simulated sync: clicking Synchronize sets syncing for 2.5s then completed",
+  "8-dash spinner cycling active dash every 100ms",
+  "Completed-card pulse animation on settle",
+  "Reduced motion fallback"
+ ],
+ "interactions": [
+  "Hover an updates-found card to reveal the Synchronize button",
+  "Click Synchronize to trigger the syncing state",
+  "Click back chevron or plus button for parent callbacks",
+  "Watch completed cards sort to the top with layout animation"
+ ],
+ "when_to_use": [
+  "SaaS onboarding checklists with sync/fundamental steps",
+  "Data import or integration setup flows",
+  "Settings panels where items can be re-synced",
+  "Admin dashboards listing setup task status"
+ ],
+ "when_not_to_use": [
+  "Simple static checklists without sync semantics",
+  "Mobile layouts where hover-reveal of Synchronize is inaccessible",
+  "Lists needing more than 3 statuses (the icon mapper is fixed)"
+ ],
+ "accessibility_notes": "Cards are divs with cursor-pointer and no role/tabindex/keyboard handler. The Synchronize button is a real button but only appears on hover, making it keyboard-inaccessible. Status icons are decorative SVGs without text alternatives.",
+ "customization_guide": "Pass cards via the cards prop with the Card interface (id, title, status). onSynchronize, onAddCard, onBack callbacks wire to parent logic. The 2.5s sync simulation is hardcoded in handleSynchronize — replace with real sync API calls.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 384,
+ "tags": [
+  "status-list",
+  "checklist",
+  "onboarding",
+  "saas",
+  "framer-motion",
+  "layout-animation",
+  "spinner",
+  "sync",
+  "hover-animation",
+  "interactive",
+  "fundamentals",
+  "settings"
+ ],
+ "similar_components": [
+  "isaiahbjork/agent-plan",
+  "isaiahbjork/onboarding-stages",
+  "isaiahbjork/animated-download"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,86 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/parallax-scrolling-effect",
+ "name": "parallax-scrolling-effect",
+ "slug": "parallax-scrolling-effect",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__parallax-scrolling-effect.tsx",
+ "url": "https://21st.dev/@thanh/components/parallax-scrolling-effect",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/parallax-scrolling-effect/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/parallax-scrolling-effect/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 590,
+ "likes": 0,
+ "bookmarks": 892,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a fixed full-bleed background image that zooms in, blurs, and fades as you scroll, with lorem ipsum content overlapping",
+ "what_it_does": "Renders a fixed full-bleed Unsplash background image at 250% background-size. On scroll, the image zooms out (size shrinks by scrollTop/3), blurs (filter blur(scrollTop/100 px)), and fades (opacity = 1 - scrollTop/scrollHeight × 1.3) — until it reaches the element width, at which point updates stop. A non-Chrome/Safari opaque overlay (#d2d6f1) fades in for cross-browser fallback. Long lorem-ipsum content scrolls over the fixed background.",
+ "design_language": "Editorial parallax with a dark #232323 base, fixed Unsplash hero image at 250% zoom that de-zooms/blurs/fades on scroll, and a long lorem-ipsum content column (90% on mobile, 60% on sm+) that scrolls over the fixed backdrop. The inset box-shadow (-50px 20px -20px #232323) creates a darkening effect at the top.",
+ "aesthetic": "Editorial parallax with a de-zooming, blurring, fading fixed background image.",
+ "components_breakdown": [
+  "ParallaxPage (default export) — top-level page with fixed background image (featureRef), optional opaque overlay (opaqueRef for non-Chrome/Safari), and a scrolling content column with lorem ipsum"
+ ],
+ "key_features": [
+  "Fixed full-bleed background image with 250% initial background-size",
+  "Scroll-driven: backgroundSize = initialSizePx - scrollTop/3, filter blur(scrollTop/100 px), opacity = 1 - (scrollTop/scrollHeight) * 1.3",
+  "Browser detection: Chrome/Safari skip the opaque overlay; others show #d2d6f1 overlay with opacity = min(1, scrollTop/5000)",
+  "Stops updating once newSize <= featureWidth (image reaches native size)",
+  "Inset box-shadow (-50px 20px -20px #232323) for top darkening",
+  "Responsive content column: w-[90%] pt-[45%] on mobile, sm:w-[60%] sm:pt-[35%] on sm+",
+  "passive: true scroll listener for performance",
+  "Initial computed-style read of background-size to derive zoomFactor"
+ ],
+ "interactions": [
+  "Scroll down — background image de-zooms, blurs, and fades",
+  "Continue scrolling — opaque overlay fades in (non-Chrome/Safari only)",
+  "Scroll up — background image re-zooms, un-blurs, and re-appears"
+ ],
+ "when_to_use": [
+  "Editorial storytelling pages with a hero image that should fade as content takes over",
+  "Portfolio case studies where the hero image transitions into long-form content",
+  "Marketing pages with a parallax narrative",
+  "Anywhere a de-zooming/blurring/fading fixed background fits"
+ ],
+ "when_not_to_use": [
+  "Apps that disallow direct DOM style manipulation (anti-pattern in React)",
+  "Mobile contexts where the 250% initial zoom hurts initial paint performance",
+  "Pages requiring strict reduced-motion support (no fallback)",
+  "Production without testing the cross-browser opaque overlay behavior"
+ ],
+ "accessibility_notes": "Content uses semantic h2 and p tags. The background image is decorative but has no role='img' or aria-label. The scroll-driven filter/opacity changes have no reduced-motion fallback. The 250% initial zoom may cause layout shift on slow connections. The lorem-ipsum is placeholder content that should be replaced.",
+ "customization_guide": "Swap the Unsplash image URL for your own. Adjust the initial backgroundSize (250%) and the scrollTop/3 divisor for different parallax speed. The blurAmount formula (scrollTop/100) and opacity formula (1 - scrollTop/scrollHeight * 1.3) can be tuned. The opaque overlay color (#d2d6f1) is for non-Chrome/Safari fallback. Replace the lorem-ipsum content with your real copy.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 145,
+ "tags": [
+  "parallax",
+  "scroll-animation",
+  "background-effect",
+  "image",
+  "blur",
+  "marketing",
+  "editorial",
+  "tailwind",
+  "interactive",
+  "fade"
+ ],
+ "similar_components": [
+  "minhxthanh/images-scrolling-animation",
+  "minhxthanh/sticky-scroll-cards-section",
+  "minhxthanh/animated-scroll"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

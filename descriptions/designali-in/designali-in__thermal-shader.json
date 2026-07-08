@@ -1,0 +1,105 @@
+{
+ "uid": "designali-in/components/designali-in/thermal-shader",
+ "name": "thermal-shader",
+ "slug": "thermal-shader",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__thermal-shader.tsx",
+ "url": "https://21st.dev/@aliimam/components/thermal-shader",
+ "preview_url": "https://cdn.21st.dev/designali-in/thermal-shader/default/preview.1757414971848.png",
+ "video_url": "https://cdn.21st.dev/designali-in/thermal-shader/default/video.1757414971848.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 44,
+ "likes": 0,
+ "bookmarks": 91,
+ "created_at": "2025-09-09T10:46:53.736914",
+ "original_prompt": "Thermal Shader, You can customised and update with your png logo.",
+ "what_it_does": "Renders a Three.js thermal-printer effect: a PNG logo (configurable via logoUrl) is hidden behind a thermal-sensitive material that is 'developed' by mouse movement. A DrawRenderer paint-brushes a heat texture where the cursor moves; a custom GLSL ThermalMaterial uses the heat texture, mask and logo textures to reveal the logo with bloom, glow and color displacement. An InteractionManager lerps mouse position, hold/release states, and scroll-driven opacity/scale/power, while the animation loop updates uniforms each frame.",
+ "design_language": "Cinematic thermal-reveal aesthetic — a flat black canvas where mouse motion develops the logo with hot-glow highlights, soft bloom and color fringing. Industrial IR-camera vibe with a hint of analog film development.",
+ "aesthetic": "WebGL thermal-reveal shader where the cursor develops a hidden logo.",
+ "components_breakdown": [
+  "ThermalEffect: exported React component with width, height, className, logoUrl props; mounts a ThermalEffectEngine in a ref'd div",
+  "ThermalEffectEngine: orchestrates renderer, scene, camera, draw renderer, interaction manager and thermal material; runs the rAF loop and disposes on unmount",
+  "DrawRenderer: off-screen render target that paint-brushes a heat texture following the cursor with direction",
+  "ThermalMaterial: custom ShaderMaterial with uniforms for drawTexture, maskTexture, glowRadius, glowIntensity, time and a uHeatUp factor; exposes getUniforms and updateTime",
+  "InteractionManager: tracks pointer position, direction, and hold/release state, calling back into the engine to drive mouse target and move/power targets",
+  "AnimationValues: lerped values for blendVideo, amount, mouse position, move and scrollAnimation (opacity/scale/power)"
+ ],
+ "key_features": [
+  "Three.js WebGLRenderer with orthographic camera",
+  "Custom GLSL thermal material with mask + logo + heat textures",
+  "DrawRenderer brush that follows cursor with directional flow",
+  "Smooth lerp-based mouse, scroll, opacity, scale and power interpolation",
+  "Touch-device aware (DrawRenderer switches to mobile radius)",
+  "Configurable logo URL, dimensions, className",
+  "Proper dispose() for renderer, textures, listeners and animation frame"
+ ],
+ "interactions": [
+  "Mousemove 'develops' the logo by painting heat where the cursor goes",
+  "Hold/release of pointer changes move target and power target",
+  "Window resize re-renders at new size"
+ ],
+ "when_to_use": [
+  "Brand reveal hero where the logo should feel 'developed' by interaction",
+  "Premium product pages wanting a cinematic WebGL moment",
+  "Portfolio showpieces comfortable with Three.js and custom shaders"
+ ],
+ "when_not_to_use": [
+  "Apps without three installed (~1330 LOC of WebGL code)",
+  "Mobile-first pages where WebGL battery cost is a concern",
+  "Accessibility-critical contexts — the reveal is purely visual"
+ ],
+ "accessibility_notes": "The canvas is decorative (pointer-events-none on the renderer's domElement) but the underlying logo content is never announced to screen readers since it lives only in a shader. Provide an off-screen text equivalent of the brand name for a11y.",
+ "customization_guide": "Pass your own `logoUrl` PNG (ideally on transparent background) and adjust `width`/`height`. The thermal look (glow, bloom, color displacement) is controlled by uniforms inside ThermalMaterial — tweak glowRadius, glowIntensity and the shader source to taste. Default parameters live in DEFAULT_PARAMETERS.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 1333,
+ "tags": [
+  "background-effect",
+  "three-js",
+  "webgl",
+  "shader",
+  "thermal",
+  "reveal",
+  "mouse-tracking",
+  "logo",
+  "advanced",
+  "client-only"
+ ],
+ "similar_components": [
+  "designali-in/gradient-mesh",
+  "designali-in/graaadeints"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.2126729,0.7151522,0.0721750)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

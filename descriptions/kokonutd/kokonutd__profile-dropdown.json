@@ -1,0 +1,91 @@
+{
+ "uid": "kokonutd/components/kokonutd/profile-dropdown",
+ "name": "profile-dropdown",
+ "slug": "profile-dropdown",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__profile-dropdown.tsx",
+ "url": "https://21st.dev/@kokonutd/components/profile-dropdown",
+ "preview_url": "https://cdn.21st.dev/kokonutd/profile-dropdown/default/preview.1759675196471.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 103,
+ "likes": 0,
+ "bookmarks": 228,
+ "created_at": "2025-10-05T14:40:00.020951",
+ "original_prompt": "A profile dropdown for Users.",
+ "what_it_does": "Renders a profile dropdown trigger (avatar with purple-pink-orange gradient ring + name + email + a bending-line SVG indicator at right) that opens a shadcn DropdownMenu with 5 menu items (Profile, Model with blue value badge, Subscription with purple value badge, Settings, Terms & Policies) and a red Sign Out button. Each menu item is a Next.js Link opening in a new tab. Defaults to a Eugene An / KokonutUI sample profile.",
+ "design_language": "Polished shadcn profile menu — rounded-2xl trigger card with hairline zinc borders, gradient ring (purple→pink→orange) around the avatar, bending-line SVG indicator at right that scales + turns blue when open. Dropdown content is rounded-2xl with backdrop-blur, per-item rounded-xl hover with hairline border, value badges in blue/purple, gradient separator, and a red Sign Out button. Animation utilities (animate-in/out, fade, zoom, slide) on the dropdown.",
+ "aesthetic": "Polished shadcn profile dropdown with gradient avatar ring and value badges.",
+ "components_breakdown": [
+  "ProfileDropdown (named export) — accepts data: Profile (name/email/avatar/subscription?/model?) + showTopbar? prop, manages isOpen state, renders trigger + shadcn DropdownMenu with 5 menu items + Sign Out",
+  "Gemini (internal SVG) — gradient-filled Gemini logo SVG used as the Model item icon",
+  "MenuItem (interface) — label/value?/href/icon/external?",
+  "SAMPLE_PROFILE_DATA — Eugene An / eugene@kokonutui.com / PRO / Gemini 2.0 Flash defaults"
+ ],
+ "key_features": [
+  "shadcn DropdownMenu with 5 menu items (Profile, Model, Subscription, Settings, Terms & Policies) + Sign Out",
+  "Trigger: avatar with purple→pink→orange gradient p-0.5 ring + name + email + bending-line SVG indicator",
+  "Bending-line indicator scales 1.1× + turns blue when open, zinc/hover otherwise",
+  "Per-item value badges: Model in blue-50/blue-600, Subscription in purple-50/purple-600",
+  "Dropdown has backdrop-blur-sm, rounded-2xl, shadow-xl, animate-in/out + fade/zoom/slide utilities",
+  "Gradient separator (transparent → zinc-200 → transparent)",
+  "Red Sign Out button in a red-500/10 background with hover red-500/20 + red-500/30 border",
+  "Each menu item is a Next.js Link opening in a new tab"
+ ],
+ "interactions": [
+  "Click trigger — toggles the dropdown",
+  "Hover trigger — border lightens + shadow grows",
+  "Click a menu item — navigates to its href in a new tab",
+  "Click Sign Out — fires (no handler wired)"
+ ],
+ "when_to_use": [
+  "App header / sidebar profile menus",
+  "AI product menus with model/subscription value badges",
+  "Pages wanting a polished shadcn profile dropdown"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn DropdownMenu + Next.js Image + Next.js Link + cn utility",
+  "Pages needing controlled open state from outside (isOpen is internal)"
+ ],
+ "accessibility_notes": "shadcn DropdownMenu is built on Radix — proper aria-expanded, aria-haspopup, keyboard arrow navigation, ESC to close are inherited. Trigger is a real <button>. Avatar img has alt=data.name. Bending-line SVG is aria-hidden='true' (good). Menu items are wrapped in <Link> inside DropdownMenuItem asChild — proper role='menuitem'. Sign Out is a <button> (good).",
+ "customization_guide": "Pass a data: Profile prop (name/email/avatar/subscription?/model?) to swap the profile. The menuItems array (Profile/Model/Subscription/Settings/Terms) is hard-coded with kokonutui.com hrefs — edit to wire to your routes. Value badge colors (blue for Model, purple for Subscription) are keyed off item.label — extend for more badges. The gradient ring (from-purple-500 via-pink-500 to-orange-400) is Tailwind utilities. Sign Out has no handler — wire to your auth.logout.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "next/image",
+   "next/link"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 241,
+ "tags": [
+  "profile-dropdown",
+  "dropdown",
+  "shadcn",
+  "user-menu",
+  "avatar",
+  "gradient-ring",
+  "tailwind",
+  "dark-mode",
+  "nextjs",
+  "accessible"
+ ],
+ "similar_components": [
+  "kokonutd/avatar-picker",
+  "kokonutd/toolbar",
+  "kokonutd/team-invitation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

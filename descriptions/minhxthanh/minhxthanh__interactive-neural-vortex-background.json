@@ -1,0 +1,112 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/interactive-neural-vortex-background",
+ "name": "interactive-neural-vortex-background",
+ "slug": "interactive-neural-vortex-background",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__interactive-neural-vortex-background.tsx",
+ "url": "https://21st.dev/@thanh/components/interactive-neural-vortex-background",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/interactive-neural-vortex-background/default/preview.1749003393329.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/interactive-neural-vortex-background/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 935,
+ "likes": 0,
+ "bookmarks": 1400,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "an interactive WebGL neural vortex background that responds to pointer and scroll",
+ "what_it_does": "Renders a full-viewport fixed-position WebGL canvas running a custom fragment shader that produces a swirling neural-vortex pattern in violet/cyan. The shader takes pointer position and scroll progress as uniforms; the pointer is smoothed (lerp 0.2) for buttery motion and the scroll progress subtly shifts the color palette. A centered hero card with backdrop-blur overlays it, containing a headline, subcopy, and Get Started CTA.",
+ "design_language": "Cinematic VR-product hero with a dark canvas backdrop, glassmorphism card with backdrop-blur-md, white outline-style borders (rgba(255,255,255,0.10)), and Geist-font light typography. Custom styled-jsx injects slideInLeft/Right/Up keyframes and a global color override forcing all text to #fff. The vortex shader palette mixes violet (0.5, 0.15, 0.65) and cyan (0.02, 0.7, 0.9).",
+ "aesthetic": "VR / metaverse product hero with a mouse-reactive neural vortex shader.",
+ "components_breakdown": [
+  "InteractiveNeuralVortex (default export) — full-screen WebGL canvas with pointer/scroll uniforms + glass hero card + styled-jsx custom CSS"
+ ],
+ "key_features": [
+  "Custom WebGL fragment shader with 15-iteration neuro_shape function (rotated UV + sine accumulation)",
+  "Pointer smoothing via lerp (0.2 factor) for fluid cursor reaction",
+  "u_scroll_progress uniform shifts the color palette over scroll position",
+  "Device-pixel-ratio-aware canvas sizing (capped at 2 for perf)",
+  "Pointer + touch event listeners with cleanup",
+  "Glass card with backdrop-blur-md and outline-style border (rgba(255,255,255,0.10))",
+  "Geist font family with -0.02em letter-spacing",
+  "slideInUp entrance animation on the hero card via animate-seq class"
+ ],
+ "interactions": [
+  "Move mouse or touch — shader's neural pattern distorts toward the pointer with smoothing",
+  "Scroll — color palette shifts subtly based on pageYOffset / (2 * innerHeight)",
+  "Hover Get Started link — no specific hover state defined in this CSS"
+ ],
+ "when_to_use": [
+  "VR, metaverse, or AI product hero sections that want a striking backdrop",
+  "Creative agency sites showcasing shader/interactive work",
+  "Launch pages where the shader itself reinforces the product story",
+  "Premium dark-mode product pages with a single CTA"
+ ],
+ "when_not_to_use": [
+  "Performance-critical mobile — 15-iteration fragment shader is GPU-heavy",
+  "Pages requiring reduced-motion — there's no pause",
+  "Apps that cannot inject styled-jsx (the global text-color override is heavy-handed)"
+ ],
+ "accessibility_notes": "The canvas is pointer-events-none and has no aria-hidden. The hero card uses semantic h1/p and a real anchor link. The global !important color override in styled-jsx is aggressive and may affect other page content. No reduced-motion fallback exists.",
+ "customization_guide": "Tune the shader's color palette by editing the `color = vec3(0.5, 0.15, 0.65)` and mix target `vec3(0.02, 0.7, 0.9)`. Adjust the 15-iteration loop count for performance vs detail. The pointer lerp factor (0.2) controls cursor responsiveness. Replace the hero card copy and CTA href inline.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 267,
+ "tags": [
+  "background-effect",
+  "shader",
+  "webgl",
+  "neural",
+  "vortex",
+  "interactive",
+  "mouse-tracking",
+  "scroll-animation",
+  "vr",
+  "hero",
+  "marketing"
+ ],
+ "similar_components": [
+  "minhxthanh/shader-background",
+  "minhxthanh/animated-shader-background",
+  "minhxthanh/black-hole-vortex-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.02,0.7,0.9)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.15,0.0,0.6)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.5,0.15,0.65)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 3
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/celestial-bloom-shader",
+ "name": "celestial-bloom-shader",
+ "slug": "celestial-bloom-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__celestial-bloom-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/celestial-bloom-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Fixed full-viewport Three.js background with a fragment shader that renders a 5-petal bloom shape whose radius is distorted by FBM noise, layered with a deep-space palette, a star-white core glow at the center, and scattered twinkling stars across the field. Includes a WebGL-unsupported fallback message.",
+ "design_language": "Cosmic floral aesthetic with a polar-coordinate 5-petal bloom (sin(angle*5 + t)) distorted by 6-octave FBM noise. The palette transitions from deep-space purple vec3(0.05,0,0.1) to nebula purple vec3(0.5,0.2,0.8), with a warm star-white core glow vec3(1,1,0.9) and twinkle stars sampled above the FBM threshold (0.98-0.99).",
+ "aesthetic": "Cosmic floral-bloom shader with a star-white core and scattered twinkles.",
+ "components_breakdown": [
+  "CelestialBloomShader — full-viewport Three.js plane with a fragment shader rendering a 5-petal FBM-distorted bloom, deep-space palette, core glow and twinkle stars; WebGL-unsupported fallback; full cleanup on unmount"
+ ],
+ "key_features": [
+  "5-petal bloom shape driven by sin(angle * 5 + t) and distorted by 6-octave FBM noise",
+  "Deep-space purple to nebula purple palette via smoothstep(0.1, 0.6, distorted)",
+  "Star-white core glow via smoothstep(0.1, 0.0, radius)",
+  "Scattered twinkle stars via smoothstep(0.98, 0.99, fbm(uv * 10))",
+  "WebGL-unsupported fallback injecting a user-facing message",
+  "Proper Three.js disposal (renderer, material, geometry, animation loop)"
+ ],
+ "interactions": [
+  "Window resize updates renderer size and iResolution uniform"
+ ],
+ "when_to_use": [
+  "Cosmic or floral-themed landing backdrops",
+  "Wellness or meditation apps wanting a calm, blooming nebula",
+  "Sci-fi product heroes with a deep-space motif",
+  "Portfolio pieces showcasing polar + FBM shader craft"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices where 6-octave FBM is too costly",
+  "Light or editorial sites that clash with the purple palette",
+  "Accessibility-critical contexts (no pause control)"
+ ],
+ "accessibility_notes": "The container carries aria-label='Celestial Bloom animated background' and pointerEvents:none, and the component gracefully falls back to a text message if WebGL is unsupported. The animation cannot be paused and prefers-reduced-motion is not honored.",
+ "customization_guide": "Petal count (5), bloom amplitude (0.1), FBM octave count (6), twinkle threshold (0.98-0.99) and the three palette colors are inline constants in the fragmentShader string. The container is fixed full-viewport with zIndex:-1; change those style values to embed it inline rather than as a fixed backdrop.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 148,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "webgl",
+  "floral",
+  "bloom",
+  "fbm-noise",
+  "cosmic",
+  "dark-mode",
+  "generative"
+ ],
+ "similar_components": [
+  "dhileepkumargm/digital-petals-shader",
+  "dhileepkumargm/celestial-ink-shader",
+  "dhileepkumargm/celestial-sphere"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.05,0.0,0.1)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.5,0.2,0.8)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,1.0,0.9)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 3
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "uid": "dillionverma/components/dillionverma/morphing-text",
+ "name": "MorphingText",
+ "slug": "morphing-text",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__morphing-text.tsx",
+ "url": "https://21st.dev/@dillionverma/components/morphing-text",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Cycles through an array of words with a blur-and-fade morph transition driven by requestAnimationFrame. Two overlapping spans cross-fade with reciprocal blur and opacity (powered by a `Math.pow(fraction, 0.4)` curve and `8/fraction - 8` blur). An SVG threshold filter (`feColorMatrix`) gives the morph a gooey/blobby look. The morph cycle is 1.5s with a 0.5s cooldown between transitions.",
+ "design_language": "MagicUI morphing text — large bold display text (40pt → 6rem) with a gooey blur-and-fade morph between words. The SVG threshold filter creates a liquid/blobby cross-fade rather than a hard swap.",
+ "aesthetic": "magicui gooey morphing-text",
+ "components_breakdown": [
+  "MorphingText — main container applying the SVG threshold filter and hosting two overlapping spans",
+  "useMorphingText — internal hook managing the requestAnimationFrame morph loop, text index, and cooldown",
+  "Texts — two overlapping spans that cross-fade with reciprocal blur/opacity",
+  "SvgFilters — hidden SVG with a threshold feColorMatrix filter for the gooey effect"
+ ],
+ "key_features": [
+  "requestAnimationFrame-driven morph with delta time",
+  "Cross-fading spans with reciprocal blur (8/fraction - 8) and opacity (pow(fraction, 0.4))",
+  "SVG threshold filter for gooey/blobby cross-fade",
+  "1.5s morph time with 0.5s cooldown between cycles",
+  "Cycles through `texts` array indefinitely",
+  "Responsive font sizes (40pt → 6rem across breakpoints)"
+ ],
+ "interactions": [
+  "Idle — words continuously morph from one to the next",
+  "No user interaction"
+ ],
+ "when_to_use": [
+  "Hero headlines emphasizing multiple concepts that morph into each other",
+  "Brand or product name displays with a liquid feel",
+  "Creative portfolios wanting a memorable text animation",
+  "Anywhere a gooey morph beats a hard swap"
+ ],
+ "when_not_to_use": [
+  "Reading-critical headings — the blur transition is hostile to comprehension",
+  "Mobile contexts — SVG filters can be GPU-expensive",
+  "Apps requiring prefers-reduced-motion support (no fallback)"
+ ],
+ "accessibility_notes": "Both spans contain text, so screen readers may announce both the current and next word simultaneously. Consider aria-hidden on one of the spans. The continuous animation has no reduced-motion fallback.",
+ "customization_guide": "Pass `texts: string[]` (required) and optional `className`. The morph time (1.5s), cooldown (0.5s), blur formula, and opacity curve are hardcoded in the hook — edit the source to change. The SVG threshold filter value (-140) controls the gooey edge softness.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 141,
+ "tags": [
+  "text",
+  "morph",
+  "gooey",
+  "svg-filter",
+  "magicui",
+  "animation",
+  "headline",
+  "hero",
+  "marketing",
+  "blur"
+ ],
+ "similar_components": [
+  "dillionverma/word-rotate",
+  "dillionverma/hyper-text",
+  "dillionverma/flip-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

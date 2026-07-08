@@ -1,0 +1,89 @@
+{
+ "uid": "koustubhayadiyala36/components/koustubhayadiyala36/trello-kanban-board",
+ "name": "trello-kanban-board",
+ "slug": "trello-kanban-board",
+ "author": "koustubhayadiyala36",
+ "source_path": "components/koustubhayadiyala36/koustubhayadiyala36__trello-kanban-board.tsx",
+ "url": "https://21st.dev/@kousthubha_sky_/components/trello-kanban-board",
+ "preview_url": "",
+ "video_url": "",
+ "license": "",
+ "registry": "ui",
+ "downloads": 46,
+ "likes": 0,
+ "bookmarks": 263,
+ "created_at": "2025-12-09T16:11:19.798521",
+ "original_prompt": "Trello Kanban Board drag and drop material component, project overview tasks boards",
+ "what_it_does": "A horizontal kanban board with columns (Backlog, Todo, In Progress, Review, Done) and draggable task cards. Native HTML5 drag-and-drop moves cards between columns with a dashed highlight on the drop target and a tilted/translucent state for the dragged card. Each column has an inline 'Add a card' input that creates new tasks on Enter, and cards can show labels, descriptions, and assignee avatars.",
+ "design_language": "Shadcn-style tokens (muted, primary, card, border, foreground) with rounded-xl columns, rounded-lg cards, soft shadows on hover, and color-coded status dots (slate, blue, amber, violet, emerald). Labels are uppercase pill badges in pink, violet, blue, emerald, amber, slate, or red.",
+ "aesthetic": "Clean Trello-style project board for engineering dashboards.",
+ "components_breakdown": [
+  "Component (KanbanBoard): main board that owns columns state, draggedTask, dropTarget, and addingCardTo/newCardTitle",
+  "KanbanTask interface: id, title, description, labels, assignee",
+  "KanbanColumn interface: id, title, tasks array",
+  "KanbanBoardProps: includes onColumnsChange, onTaskMove, onTaskAdd callbacks plus labelColors/columnColors maps and allowAddTask flag",
+  "handleDragStart/DragOver/Drop: native DnD handlers that move tasks across columns and notify parents",
+  "handleAddCard: creates a new task with id task-{Date.now()} and appends to the target column",
+  "defaultLabelColors / defaultColumnColors: status-to-Tailwind-class lookup maps"
+ ],
+ "key_features": [
+  "Native HTML5 drag-and-drop with cross-column task moves",
+  "Drop target visual feedback (dashed border + primary tint)",
+  "Inline add-card input per column with Enter-to-confirm and Esc/X to cancel",
+  "Color-coded column status dots and task labels with sensible defaults",
+  "Controlled callbacks (onColumnsChange, onTaskMove, onTaskAdd) for parent sync",
+  "Horizontal overflow scrolling for many columns",
+  "Assignee avatar rendered as initials circle when provided"
+ ],
+ "interactions": [
+  "Drag a card: tilts 2 degrees and dims to 50% opacity",
+  "Drag over a column: highlights that column with a dashed primary border and tint",
+  "Drop on a column: moves the card and fires onTaskMove and onColumnsChange",
+  "Click 'Add a card': reveals an inline input; Enter creates the card, X cancels",
+  "Hover a card: lifts up 0.5 with a stronger shadow",
+  "Drag within the same column: no-op (only cross-column moves are supported)"
+ ],
+ "when_to_use": [
+  "Project management dashboards with Trello-style workflow columns",
+  "Sprint or kanban views where drag-and-drop reassignment is core UX",
+  "Team task boards with labels and assignees"
+ ],
+ "when_not_to_use": [
+  "Mobile-first contexts where native HTML5 drag is unreliable",
+  "Boards that need intra-column reordering (this only supports cross-column moves)",
+  "Accessibility-critical apps (drag interactions are not keyboard-accessible here)"
+ ],
+ "accessibility_notes": "Cards are draggable divs without keyboard equivalents, and there are no aria-* drag states, role='list'/'listitem', or focus management for the add-card flow. Column option buttons and cancel buttons have aria-labels, which is the only a11y touch.",
+ "customization_guide": "Pass your own columns array and either let the component own state or sync via onColumnsChange. Override labelColors and columnColors maps to remap status accents. Set allowAddTask=false to hide the inline add UI. Intra-column reordering would require extending the drop logic with positional index tracking.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 281,
+ "tags": [
+  "kanban",
+  "board",
+  "drag-and-drop",
+  "task",
+  "project-management",
+  "trello",
+  "shadcn",
+  "dashboard",
+  "interactive",
+  "columns",
+  "cards"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

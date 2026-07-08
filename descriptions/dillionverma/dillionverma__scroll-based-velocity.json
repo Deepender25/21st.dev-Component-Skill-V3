@@ -1,0 +1,88 @@
+{
+ "uid": "dillionverma/components/dillionverma/scroll-based-velocity",
+ "name": "wrap",
+ "slug": "scroll-based-velocity",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__scroll-based-velocity.tsx",
+ "url": "https://21st.dev/@dillionverma/components/scroll-based-velocity",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders two rows of horizontally scrolling text that move in opposite directions at a configurable base velocity, with the speed intensifying based on the user's scroll velocity. Uses Framer Motion's `useVelocity(scrollY)` smoothed via a spring, multiplied into the per-frame movement via `useAnimationFrame`. The text repeats enough times to fill the container width (calculated via ResizeObserver-style effect), and a `wrap()` helper creates a seamless infinite scroll.",
+ "design_language": "MagicUI velocity scroll — large horizontal text marquee that reacts to scroll speed. Two rows moving in opposite directions create a parallax feel. Minimal wrapper, whitespace-nowrap, overflow-hidden.",
+ "aesthetic": "magicui scroll-reactive marquee",
+ "components_breakdown": [
+  "VelocityScroll — top-level section rendering two ParallaxText rows in opposite directions",
+  "ParallaxText (internal) — single row driven by useAnimationFrame + useVelocity(scrollY) + useSpring",
+  "wrap — exported helper that wraps a value into a [min, max) range for seamless looping"
+ ],
+ "key_features": [
+  "Scroll-velocity-reactive horizontal marquee via useVelocity(scrollY) + useSpring",
+  "Two rows moving in opposite directions for parallax",
+  "Per-frame movement scaled by scroll velocity factor",
+  "Auto-calculated text repetitions to fill container width",
+  "Recomputes repetitions on window resize",
+  "Configurable default_velocity (default 5)",
+  "Direction reverses when scroll direction reverses"
+ ],
+ "interactions": [
+  "Idle — text scrolls slowly at base velocity",
+  "Scroll down — top row speeds up forward, bottom row speeds up backward",
+  "Scroll up — directions reverse",
+  "Scroll faster — velocity factor multiplies the movement"
+ ],
+ "when_to_use": [
+  "Marketing sections emphasizing a tagline or value prop",
+  "Portfolio hero strips with brand statements",
+  "Anywhere a marquee that reacts to scroll adds energy",
+  "Section dividers between major content blocks"
+ ],
+ "when_not_to_use": [
+  "Reading-critical contexts — moving text is hard to read",
+  "Mobile contexts where scroll hijacking feels janky",
+  "Apps requiring prefers-reduced-motion support (no fallback)"
+ ],
+ "accessibility_notes": "Repeated text in spans without aria-hidden, so screen readers may announce the text multiple times. The continuous motion has no reduced-motion fallback. Consider aria-hidden on duplicate repetitions.",
+ "customization_guide": "Pass `text` (required) and `default_velocity` (default 5). Override styling via `className` (applied to each motion.div). The spring physics (damping 50, stiffness 400) and velocity factor range ([0, 1000] → [0, 5]) are hardcoded.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 118,
+ "tags": [
+  "marquee",
+  "scroll-animation",
+  "velocity",
+  "framer-motion",
+  "magicui",
+  "text",
+  "parallax",
+  "marketing",
+  "reactive",
+  "hero"
+ ],
+ "similar_components": [
+  "dillionverma/marquee",
+  "dillionverma/text-reveal"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

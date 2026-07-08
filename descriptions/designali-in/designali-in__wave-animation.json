@@ -1,0 +1,83 @@
+{
+ "uid": "designali-in/components/designali-in/wave-animation",
+ "name": "wave-animation",
+ "slug": "wave-animation",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__wave-animation.tsx",
+ "url": "https://21st.dev/@aliimam/components/wave-animation",
+ "preview_url": "https://cdn.21st.dev/designali-in/wave-animation/default/preview.1755237600903.png",
+ "video_url": "https://cdn.21st.dev/designali-in/wave-animation/default/video.1755237600903.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 20,
+ "likes": 0,
+ "bookmarks": 89,
+ "created_at": "2025-08-15T06:00:07.970568",
+ "original_prompt": "The animation creates beautiful flowing waves using different colored bars that oscillate based on sine wave calculations",
+ "what_it_does": "Renders a fixed full-window canvas animation of 20 vertical colored bars that oscillate up and down based on sin(i + time/200), with colors cycling through a 9-color earth-tones palette. Two parallel animation loops run with different time offsets, and a semi-transparent black overlay (alpha 0.03) each frame creates a trailing motion-blur effect. Bars are 100px wide, centered vertically, and oscillate around the canvas center.",
+ "design_language": "Generative audio-spectrum-style wave bars — 20 vertical bars in earth tones (teal, mint, sand, amber, rust, red-brown) oscillating in sin-wave formation with motion-blur trails. The look is retro-equalizer-meets-geological-strata.",
+ "aesthetic": "Sinusoidal colored-bar wave with motion-blur trails.",
+ "components_breakdown": [
+  "WaveAnimation: exported component with a useRef canvas and a single useEffect",
+  "palette: 9-color earth-tones array (#005f73, #0a9396, #94d2bd, #e9d8a6, #ee9b00, #ca6702, #bb3e03, #ae2012, #9b2226)",
+  "animate(timeStart): curried function that recursively schedules rAF and draws 20 bars per frame",
+  "Per-frame draw: fills canvas with rgba(0,0,0,0.03) for trail, then draws 20 bars at x += 100 with height = 2 - sin(i + time/200) * canvas.height",
+  "Two simultaneous animations started with timeStart 0 and 100"
+ ],
+ "key_features": [
+  "20 oscillating vertical bars driven by sin(i + time/200)",
+  "9-color earth-tones palette cycling with time",
+  "Motion-blur trail via 3% black overlay each frame",
+  "Two parallel animation loops with offset start times",
+  "Full-window fixed canvas with resize handler"
+ ],
+ "interactions": [
+  "Purely ambient — no direct interaction"
+ ],
+ "when_to_use": [
+  "Audio-reactive or music-release hero backgrounds",
+  "Creative portfolio sections wanting an earthy wave motion",
+  "Loading or splash screens with a generative feel"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical pages without reduced-motion guard",
+  "Pages with text content over the canvas — bars oscillate through the center, hurting legibility",
+  "Apps wanting configurable bars (no props exposed)"
+ ],
+ "accessibility_notes": "Decorative canvas with no aria-hidden or role. No prefers-reduced-motion guard. Should be marked aria-hidden when used as a background.",
+ "customization_guide": "The component exposes no props — to customize, edit the palette array, bar count (arr.length=20), bar width (w=100), or the sin formula. The trail alpha (0.03) is hardcoded — adjust for different motion-blur intensity. Adding props for these would be a small refactor.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 73,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "wave",
+  "sine",
+  "bars",
+  "animation",
+  "client-only",
+  "retro"
+ ],
+ "similar_components": [
+  "designali-in/mechanical-waves",
+  "designali-in/wave",
+  "designali-in/cosmos-spectrum"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,87 @@
+{
+ "uid": "info-mdshakeeb/components/info-mdshakeeb/responsive-modal",
+ "name": "responsive-modal",
+ "slug": "responsive-modal",
+ "author": "info-mdshakeeb",
+ "source_path": "components/info-mdshakeeb/info-mdshakeeb__responsive-modal.tsx",
+ "url": "https://21st.dev/@info-mdshakeeb/components/responsive-modal",
+ "preview_url": "https://cdn.21st.dev/info-mdshakeeb/responsive-modal/default/preview.1756353074763.png",
+ "video_url": "https://cdn.21st.dev/info-mdshakeeb/responsive-modal/default/video.1756353074763.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 16,
+ "likes": 0,
+ "bookmarks": 14,
+ "created_at": "2025-08-28T03:51:26.25252",
+ "original_prompt": "This is a responsive modal component system that automatically switches between Dialog (desktop) and Drawer (mobile) using a media query.\nIt provides reusable subcomponents like Header, Body, Footer, Trigger, and Close for consistent structure.\nIncludes a built-in FormFooter with cancel and submit (with loader) support for common form use cases.",
+ "what_it_does": "Provides a compound Modal component that automatically renders as a shadcn Dialog on desktop and a Drawer on mobile based on a min-width:768px media query. It exposes Root, Trigger, Close, Content, Header, Title, Description, Body, Footer, and a ready-made FormFooter (cancel button + submit button with spinner). The Root wraps everything in a context so each subcomponent transparently picks the right primitive.",
+ "design_language": "Shadcn-style compound component built on top of Dialog and Drawer primitives, sharing the same spacing, border, and shadow tokens. The desktop variant is a centered card with header/footer; the mobile variant becomes a bottom sheet with a border-t footer. Designed to be drop-in indistinguishable from a regular Dialog at md+ and a regular Drawer below.",
+ "aesthetic": "Responsive shadcn modal/drawer hybrid for form-driven UIs",
+ "components_breakdown": [
+  "Modal.Root: context provider that picks Dialog or Drawer via useMediaQuery(min-width:768px)",
+  "Modal.Trigger / Modal.Close: forward to DialogTrigger/DrawerTrigger and DialogClose/DrawerClose",
+  "Modal.Content: wrapper with p-0 overflow-hidden and gap-0 to normalize both layouts",
+  "Modal.Header / Modal.Title / Modal.Description: header primitives with desktop/mobile border treatment",
+  "Modal.Body: scrollable flex column with faded-bottom and max-height constraints on desktop",
+  "Modal.Footer: delegates to DialogFooter / DrawerFooter with bg-background and gap",
+  "Modal.FormFooter: ready-made cancel (destructive) + submit button with a Lucide Loader spinner shown when isPending"
+ ],
+ "key_features": [
+  "Automatic Dialog/Drawer switch at the md breakpoint via useMediaQuery",
+  "Compound API with shared context so children inherit desktop/mobile mode",
+  "Scrollable body with faded-bottom affordance and dvh-aware max-heights",
+  "FormFooter supports isPending spinner, custom submitLabel, and an optional formId for remote forms",
+  "Mobile variant gets autoFocus and a border-t footer for sheet-style ergonomics"
+ ],
+ "interactions": [
+  "Trigger opens the modal; Close dismisses it",
+  "FormFooter cancel button closes via DialogClose/DrawerClose",
+  "FormFooter submit shows a spinning loader and disables while isPending is true"
+ ],
+ "when_to_use": [
+  "Form dialogs (create/edit) that must work on both desktop and mobile",
+  "Settings panels where desktop wants a centered modal and mobile wants a sheet",
+  "Any shadcn-based app tired of maintaining separate Dialog and Drawer for the same content"
+ ],
+ "when_not_to_use": [
+  "Apps not using shadcn Dialog + Drawer + useMediaQuery hooks",
+  "Cases where you need different content layouts on mobile vs desktop (this only swaps the shell)",
+  "Custom modal portals that bypass Radix primitives"
+ ],
+ "accessibility_notes": "Built on Radix Dialog and Vaul Drawer so it inherits focus trapping, Escape-to-close, and ARIA semantics, plus an aria-hidden spinner icon. The cancel/submit buttons use proper button types and the destructive variant is communicated visually rather than via aria.",
+ "customization_guide": "Compose any subset of Modal.Root/Trigger/Content/Header/Body/Footer like a regular shadcn compound component. Pass isPending and submitLabel to FormFooter to wire async submission, and use formId when the form lives outside the footer itself.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 248,
+ "tags": [
+  "modal",
+  "drawer",
+  "dialog",
+  "responsive",
+  "shadcn",
+  "compound-component",
+  "form-modal",
+  "mobile-sheet",
+  "tailwind",
+  "lucide-react",
+  "use-media-query",
+  "context"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

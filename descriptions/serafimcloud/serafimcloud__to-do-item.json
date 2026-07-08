@@ -1,0 +1,87 @@
+{
+ "uid": "serafimcloud/components/serafimcloud/to-do-item",
+ "name": "to-do-item",
+ "slug": "to-do-item",
+ "author": "serafimcloud",
+ "source_path": "components/serafimcloud/serafimcloud__to-do-item.tsx",
+ "url": "https://21st.dev/@serafimcloud/components/to-do-item",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A draggable todo item: a 4x4 checkbox that draws an SVG check with pathLength animation when completed, a label that you can drag horizontally (with a sigmoid-decayed offset on the checkbox) to either complete (drag right >50px) or reveal action buttons (drag left >20px when not completed). Completing also dims the label to 30% opacity and animates a strikethrough line across it.",
+ "design_language": "Framer Motion todo row with motion.button, motion.p (drag='x' with elastic 0.12), useMotionValue for the checkbox offset, and AnimatePresence for the action buttons. The strikethrough is an absolute h-px bg-foreground span that animates width from 0 to 100%.",
+ "aesthetic": "Touch-friendly todo item with drag gestures, modern, playful.",
+ "components_breakdown": [
+  "TodoItem — exported component accepting todo, onComplete, onDelete, onShowActions, showActions and className",
+  "Todo — exported interface describing {id, title, completed}",
+  "decay — internal sigmoid helper that flattens drag offset past a max value"
+ ],
+ "key_features": [
+  "Drag-right (>50px) completes the todo; drag-left (>20px) reveals action buttons",
+  "SVG check mark with pathLength animation (0→1, spring)",
+  "Strikethrough line animates width 0→100% when completed",
+  "Label dims to 30% opacity when completed",
+  "Action buttons slide in from the right with staggered delay",
+  "useMotionValue + animate for smooth return-to-zero after drag",
+  "decay() sigmoid flattens the checkbox offset past 30px max"
+ ],
+ "interactions": [
+  "Click checkbox: completes the todo and hides action buttons",
+  "Drag label right >50px: completes the todo",
+  "Drag label left >20px (when not completed): reveals action buttons",
+  "Click CircleCheck action: completes the todo",
+  "Click Trash action: deletes the todo",
+  "Drag is constrained to x-axis with elastic 0.12"
+ ],
+ "when_to_use": [
+  "Todo list apps wanting swipe-to-complete UX",
+  "Task managers with drag-to-reveal-actions patterns",
+  "Mobile-first lists where drag gestures feel natural"
+ ],
+ "when_not_to_use": [
+  "Static todo displays without interactions",
+  "Apps without framer-motion",
+  "Lists where drag conflicts with horizontal scroll"
+ ],
+ "accessibility_notes": "The checkbox is a motion.button so it's keyboard-focusable, but the drag interactions are pointer-only — keyboard users can only toggle complete via the checkbox. Action buttons are real buttons. Consider adding keyboard shortcuts for the swipe actions.",
+ "customization_guide": "Pass a todo ({id, title, completed}), onComplete(id), onDelete(id), onShowActions(id|null) and showActions (controlled by parent). The drag thresholds (50px / -20px) and decay max (30) are constants in the source — tune for your UX. The checkbox size (h-4 w-4) and checkmark SVG path are also editable.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 135,
+ "tags": [
+  "todo",
+  "todo-item",
+  "drag",
+  "swipe",
+  "framer-motion",
+  "lucide-react",
+  "interactive",
+  "shadcn",
+  "gesture",
+  "animation"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

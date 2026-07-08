@@ -1,0 +1,81 @@
+{
+ "uid": "designali-in/components/designali-in/color-picker",
+ "name": "color-picker",
+ "slug": "color-picker",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__color-picker.tsx",
+ "url": "https://21st.dev/@aliimam/components/color-picker",
+ "preview_url": "https://cdn.21st.dev/designali-in/color-picker/default/preview.1755489592163.png",
+ "video_url": "https://cdn.21st.dev/designali-in/color-picker/default/video.1755489592163.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 3,
+ "likes": 0,
+ "bookmarks": 7,
+ "created_at": "2025-08-18T03:59:59.208975",
+ "original_prompt": "The component features a full-screen canvas with a rainbow gradient overlay, displays the hex color value that follows your mouse cursor, and shows a notification when you click to copy a color to your clipboard.",
+ "what_it_does": "Renders a canvas painted with a horizontal rainbow gradient (red → magenta → blue → cyan → green → yellow → red) overlaid by a vertical white-to-black gradient, producing a full HSL picker surface. Moving the mouse samples a 1x1 pixel via getImageData and shows the resulting hex value floating above the cursor; clicking copies the current hex to the clipboard and expands a bottom notification bar with the copied color.",
+ "design_language": "Full-bleed HSL color-picker aesthetic with a crosshair cursor, mono hex label, and a slide-up bottom notification that fills with the picked color. Functional, screen-real-estate-heavy UI.",
+ "aesthetic": "Full-screen HSL color picker.",
+ "components_breakdown": [
+  "ColorPicker: stateful component owning the canvas, hex, mousePos, and showCopied state",
+  "Canvas painter: draws a horizontal rainbow gradient then a vertical white-to-black overlay",
+  "rgbToHex: helper that packs RGB into a 6-digit hex string",
+  "Hex label: fixed-position h1 that follows the cursor",
+  "Copied notification: bottom bar that expands from h-1 to h-24 and fills with the copied color"
+ ],
+ "key_features": [
+  "Horizontal rainbow gradient + vertical white-to-black overlay produces a full HSL picker",
+  "1x1 getImageData sampling reads the exact pixel under the cursor",
+  "Hex label follows the cursor with pointer-events-none",
+  "Click copies the current hex to the clipboard via navigator.clipboard.writeText",
+  "Bottom notification expands to show the copied hex with a matching background color",
+  "Auto-hides the notification after 3 seconds"
+ ],
+ "interactions": [
+  "Move the mouse to sample the pixel under the cursor and update the hex label",
+  "Click to copy the current hex to the clipboard",
+  "Notification auto-hides after 3 seconds"
+ ],
+ "when_to_use": [
+  "Design-tool demos that need a fullscreen HSL picker",
+  "Creative sites where color sampling is part of the experience",
+  "Brand-color explorer pages"
+ ],
+ "when_not_to_use": [
+  "Production color picker UIs (no keyboard or screen-reader support, fixed sizing)",
+  "Apps where a full-bleed canvas would overwhelm the layout"
+ ],
+ "accessibility_notes": "The picker is mouse-only with no keyboard or ARIA support; the canvas has no role or label. The copied notification appears without aria-live so screen readers won't announce it. Add keyboard navigation and an sr-only live region before using in production.",
+ "customization_guide": "The canvas height is fixed at 500px via the h-[500px] Tailwind class — override to change. The gradient color stops are hardcoded in the canvas painter; edit them to restrict or expand the palette.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 115,
+ "tags": [
+  "color-picker",
+  "canvas",
+  "interactive",
+  "mouse-tracking",
+  "clipboard",
+  "rainbow",
+  "tailwind",
+  "form",
+  "utility",
+  "marketing"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

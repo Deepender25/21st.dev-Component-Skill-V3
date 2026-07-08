@@ -1,0 +1,78 @@
+{
+ "uid": "shailendrakumar19999/components/shailendrakumar19999/animated-shape",
+ "name": "animated-shape",
+ "slug": "animated-shape",
+ "author": "shailendrakumar19999",
+ "source_path": "components/shailendrakumar19999/shailendrakumar19999__animated-shape.tsx",
+ "url": "https://21st.dev/@shailendrakumar19999/components/animated-shape",
+ "preview_url": "https://cdn.21st.dev/shailendrakumar19999/animated-shape/default/preview.1755943078348.png",
+ "video_url": "https://cdn.21st.dev/shailendrakumar19999/animated-shape/default/video.1755943078348.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 6,
+ "likes": 0,
+ "bookmarks": 35,
+ "created_at": "2025-08-23T09:58:02.739382",
+ "original_prompt": "This is animated shape",
+ "what_it_does": "Renders an SVG with two polygon elements: a visible `path-1` polygon (an 8-pointed star) and a hidden `path-2` polygon whose points are continuously regenerated with random radii (4-56) and counts (4-64). On each iteration, anime.js morphs `path-1`'s points to match `path-2`'s new random shape via svg.morphTo with inOutCirc easing over 500ms, then recurses — producing an endlessly morphing organic shape.",
+ "design_language": "Line-art SVG morphing animation. Stroke-currentColor with strokeWidth=2, fill=none, strokeLinejoin=round. The viewBox 0 0 304 112 gives a wide canvas for the morphing polygon.",
+ "aesthetic": "Hypnotic morphing star/polygon animation, decorative background element.",
+ "components_breakdown": [
+  "Shadow — exported component with svgRef, path1Ref, path2Ref, and a useEffect that starts the animateRandomPoints loop",
+  "generatePoints — utility generating random polygon points on alternating radii (r1, r2) around a center",
+  "animateRandomPoints — recursive function that sets new points on path-2 and morphs path-1 to match via anime.js"
+ ],
+ "key_features": [
+  "Continuous polygon morphing via anime.js svg.morphTo",
+  "Random point generation (4-64 points, alternating 4-56 / 56 radii)",
+  "inOutCirc easing over 500ms per morph",
+  "Recursive onComplete callback for endless animation",
+  "Cleanup via animate.remove on unmount"
+ ],
+ "interactions": [
+  "Continuous — no user input drives the morphing"
+ ],
+ "when_to_use": [
+  "Decorative background / hero accent for creative portfolios",
+  "Loading or 'thinking' visual that benefits from organic motion",
+  "Anywhere you want an anime.js-driven morphing SVG shape",
+  "Brands whose aesthetic embraces abstract animation"
+ ],
+ "when_not_to_use": [
+  "Performance-critical contexts — recursive morphing runs forever",
+  "Where motion must respect prefers-reduced-motion (not handled here)",
+  "Apps without animejs installed"
+ ],
+ "accessibility_notes": "The morphing shape is purely decorative — it has no role='img' or aria-label. Consider marking it aria-hidden='true' and ensuring it doesn't distract screen reader users. Motion is not paused for prefers-reduced-motion.",
+ "customization_guide": "Tune generatePoints: total range (4-64), r1 range (4-56), and the center (152, 56). Adjust duration (500ms) and ease (inOutCirc) in the animate call. The stroke color comes from currentColor — set color on a parent. The viewBox can be resized.",
+ "dependencies": {
+  "runtime": [
+   "animejs"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 89,
+ "tags": [
+  "svg",
+  "morph",
+  "animejs",
+  "animation",
+  "decorative",
+  "polygon",
+  "background-effect",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

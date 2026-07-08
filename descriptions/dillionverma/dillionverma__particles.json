@@ -1,0 +1,94 @@
+{
+ "uid": "dillionverma/components/dillionverma/particles",
+ "name": "Particles",
+ "slug": "particles",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__particles.tsx",
+ "url": "https://21st.dev/@dillionverma/components/particles",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-bleed HTML5 canvas that animates N floating particles (default 100) with mouse-reactive magnetism, edge-fading alpha, drifting velocity, and respawn-on-exit. Particles are drawn as soft circles whose translation lerps toward the cursor scaled by per-particle magnetism, creating a subtle parallax field. The canvas is DPR-aware, resizes with its container, and accepts props for color, quantity, size, staticity, ease, and base velocity.",
+ "design_language": "MagicUI particle background — minimal dot field on transparent canvas with subtle motion parallax. Decorative and non-interactive visually, intended to sit behind content with `pointer-events-none`.",
+ "aesthetic": "magicui ambient particle-background",
+ "components_breakdown": [
+  "Particles — canvas component that initializes, resizes, draws, and animates particles with mouse parallax",
+  "MousePosition (internal hook) — global mousemove listener returning {x, y}"
+ ],
+ "key_features": [
+  "Canvas-based rendering with devicePixelRatio scaling",
+  "Per-particle magnetism creates parallax depth toward the cursor",
+  "Edge-aware alpha fade so particles softly appear/disappear at canvas bounds",
+  "Particles recycle (respawn) when they drift off-canvas",
+  "Configurable quantity, size, color, staticity, ease, vx, vy, and refresh flag",
+  "Container-relative mouse tracking (only reacts when cursor is over the canvas)",
+  "aria-hidden for accessibility"
+ ],
+ "interactions": [
+  "Mouse move — particles drift toward cursor with magnetism-scaled parallax",
+  "Window resize — canvas reinitializes to new container dimensions",
+  "Scroll — no direct scroll interaction, but particles continue animating"
+ ],
+ "when_to_use": [
+  "Hero sections needing a subtle living background",
+  "Dark-themed landing pages with a starry/cosmic vibe",
+  "Portfolio sites wanting ambient motion without distraction",
+  "Anywhere a low-cost canvas particle field adds depth"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained mobile pages — 100 particles with rAF can cost frames",
+  "Light backgrounds with light particles — default white on white is invisible",
+  "Sections where motion should be explicit and meaningful rather than ambient",
+  "Apps that must respect prefers-reduced-motion (no fallback)"
+ ],
+ "accessibility_notes": "Canvas is `aria-hidden=\"true\"` and `pointer-events-none`, so it's correctly treated as decoration by assistive tech. No reduced-motion fallback exists.",
+ "customization_guide": "Tune the field via props: `quantity`, `size`, `color`, `staticity` (lower = more magnetic), `ease` (higher = slower lerp), `vx`/`vy` for base drift. The canvas fills its parent container, so wrap it in a sized div. Use the `refresh` prop to force a particle regeneration on demand.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 283,
+ "tags": [
+  "background-effect",
+  "particles",
+  "canvas",
+  "magicui",
+  "mouse-parallax",
+  "ambient",
+  "hero",
+  "dark-mode",
+  "request-animation-frame",
+  "decorative"
+ ],
+ "similar_components": [
+  "dillionverma/flickering-grid",
+  "dillionverma/animated-grid-pattern",
+  "dillionverma/dot-pattern"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

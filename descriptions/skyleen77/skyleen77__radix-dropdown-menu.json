@@ -1,0 +1,89 @@
+{
+ "uid": "skyleen77/components/skyleen77/radix-dropdown-menu",
+ "name": "DropdownMenu",
+ "slug": "radix-dropdown-menu",
+ "author": "skyleen77",
+ "source_path": "components/skyleen77/skyleen77__radix-dropdown-menu.tsx",
+ "url": "https://21st.dev/@animate-ui/components/radix-dropdown-menu",
+ "preview_url": "https://cdn.21st.dev/user_2vJfh2NfFGAPdS5oQXlSpccjJvB/radix-dropdown-menu/default/preview.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 69,
+ "likes": 0,
+ "bookmarks": 89,
+ "created_at": "2025-04-08T09:38:48.603",
+ "original_prompt": "Displays a menu to the user — such as a set of actions or functions — triggered by a button.",
+ "what_it_does": "An animated Radix dropdown menu primitive set wrapped with motion-driven hover highlights. A shared context tracks the currently hovered item, slides a layoutId='dropdown-menu-item-background' pill between items with a spring transition, and delays active-value reset by 300ms so the highlight glides smoothly between options. The content panel animates in via opacity/scale/clipPath, and submenus, checkbox items, radio items, labels, separators, and shortcuts are all exported as full shadcn-style building blocks.",
+ "design_language": "Shadcn-inspired popover styling with bg-popover, rounded-md, shadow-md, and slide-in-from directional Tailwind animations. Each item is a relative span holding a motion.span highlight layer behind z-[1] content, giving an iOS-menu-like gliding selection effect.",
+ "aesthetic": "Modern animated design-system dropdown, iOS-settings gliding highlight.",
+ "components_breakdown": [
+  "DropdownMenu — Root wrapper that owns isOpen and activeValue state, plus scheduleReset/clearReset timers",
+  "DropdownMenuTrigger — passthrough forwardRef of Radix Trigger",
+  "DropdownMenuContent — Portal+AnimatePresence-wrapped motion.div with clipPath reveal animation",
+  "DropdownMenuItem / SubTrigger / CheckboxItem / RadioItem — each renders a layoutId highlight pill on hover with spring transition and whileTap scale 0.95",
+  "DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut — plain styled span/separator primitives",
+  "DropdownMenuGroup, Portal, Sub, SubContent, RadioGroup — passthrough Radix primitives",
+  "useDropdownMenu — context hook with helpful error if used outside the provider"
+ ],
+ "key_features": [
+  "Layout-id shared highlight that glides between items with a spring transition",
+  "300ms exit delay (EXIT_DELAY) so the highlight animates cleanly when leaving items",
+  "Animated content panel using opacity/scale/clipPath inset reveal",
+  "whileTap scale 0.95 micro-interaction on every interactive item",
+  "Full Radix API surface including submenus, checkbox, radio, and shortcut items"
+ ],
+ "interactions": [
+  "Hover an item — the shared highlight pill slides to it via layoutId animation",
+  "Tap an item — scales to 95% as a press feedback",
+  "Open the menu — content fades/scales in with a clip-path wipe",
+  "Close the menu — content reverses the reveal animation"
+ ],
+ "when_to_use": [
+  "App menus needing a polished, animated shadcn-style dropdown",
+  "Contextual action menus where the gliding highlight improves perceived quality",
+  "Forms/admin UIs with checkbox/radio item groups inside a dropdown"
+ ],
+ "when_not_to_use": [
+  "Minimalist projects that don't want motion or framer-motion in the bundle",
+  "Highly custom menu layouts where the shared layoutId highlight would fight the design",
+  "Apps not already using Radix primitives"
+ ],
+ "accessibility_notes": "Built on Radix DropdownMenu so it inherits full keyboard navigation (arrow keys, Enter, Escape, type-ahead) and proper ARIA roles. The motion layers are pointer-events-none and do not interfere with focus.",
+ "customization_guide": "Override per-item transition via the transition prop on each item component. Style the highlight via the className prop on items (the bg-muted background) and the panel via DropdownMenuContent's className. The EXIT_DELAY constant governs hover-leave smoothing and can be tuned.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@radix-ui/react-dropdown-menu",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 671,
+ "tags": [
+  "dropdown",
+  "menu",
+  "radix",
+  "shadcn",
+  "framer-motion",
+  "animation",
+  "hover-animation",
+  "spring",
+  "design-system",
+  "popover",
+  "accessibility"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

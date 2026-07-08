@@ -1,0 +1,92 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/expand-map",
+ "name": "expand-map",
+ "slug": "expand-map",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__expand-map.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/expand-map",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a compact location card showing a map icon, live status badge, and city name. On hover the card tilts in 3D toward the cursor with a spring, and a 'Click to expand' hint appears. On click the card expands to a larger size, revealing an animated SVG street grid with main roads, secondary streets, building blocks, a green location pin at center, and the coordinates string with an emerald underline.",
+ "design_language": "Soft-UI location widget with monochrome map graphics — hairline SVG streets with pathLength draw-on animation, muted building blocks with subtle borders, and an emerald accent for the location pin and underline. The 3D tilt uses useSpring for smooth rotation, and the expand transition uses spring physics on width/height.",
+ "aesthetic": "Minimalist map widget with 3D tilt and expand reveal.",
+ "components_breakdown": [
+  "LocationMap (named export): main card accepting location, coordinates, className props",
+  "3D tilt wrapper: motion.div with rotateX/rotateY driven by spring-smoothed mouse position",
+  "Animated map content (expanded only): SVG roads with pathLength animation + building blocks + location pin",
+  "Grid pattern (collapsed only): subtle SVG grid background at 3% opacity",
+  "Status badge: 'LIVE' pill with emerald dot and backdrop-blur",
+  "Bottom content: city name, coordinates (expanded), animated emerald underline",
+  "Click hint: 'Click to expand' label that fades in on hover when collapsed"
+ ],
+ "key_features": [
+  "Mouse-driven 3D tilt (±8deg) with useSpring smoothing",
+  "Spring-animated width/height expand from 240x140 to 360x280",
+  "SVG road draw-on with pathLength from 0 to 1 and staggered delays",
+  "Animated building blocks with scale-in entrance",
+  "Spring-driven location pin drop at center",
+  "Emerald status badge with hover scale",
+  "Animated emerald underline that grows on hover/expand"
+ ],
+ "interactions": [
+  "Hover card: 3D tilt toward cursor, status badge scales, underline grows, 'Click to expand' hint appears",
+  "Click card: expands to reveal map with animated streets, buildings, and pin",
+  "Mouse leave: tilt resets, hint hides"
+ ],
+ "when_to_use": [
+  "Contact pages showing office locations with an interactive reveal",
+  "Portfolio or About sections highlighting a home base",
+  "Event pages with venue maps in a compact card"
+ ],
+ "when_not_to_use": [
+  "Real-world navigation apps requiring actual maps (this is stylized)",
+  "Mobile contexts where 3D tilt and expand may feel cramped",
+  "Apps needing many location cards in a grid"
+ ],
+ "accessibility_notes": "The card is a div with onClick but no button role or keyboard handler — screen readers and keyboard users can't trigger expand. The 'Live' badge and status are decorative. Adding role='button' tabIndex={0} and onKeyDown would be needed for a11y.",
+ "customization_guide": "Pass location and coordinates strings via props. The emerald accent color is hardcoded (#34D399, emerald-400). Building positions and street layout are hardcoded in the SVG — extend the arrays to add more. Card sizes (240x140 → 360x280) are inline in the animate prop.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 359,
+ "tags": [
+  "map",
+  "location-card",
+  "expand",
+  "3d-tilt",
+  "svg",
+  "hover-animation",
+  "click-animation",
+  "framer-motion",
+  "minimalist",
+  "interactive",
+  "marketing",
+  "contact"
+ ],
+ "similar_components": [
+  "jatin-yadav05/location-tag",
+  "jatin-yadav05/quick-look-overlay"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

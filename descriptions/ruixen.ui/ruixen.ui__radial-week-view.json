@@ -1,0 +1,92 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/radial-week-view",
+ "name": "radial-week-view",
+ "slug": "radial-week-view",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__radial-week-view.tsx",
+ "url": "https://21st.dev/@ruixenui/components/radial-week-view",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/radial-week-view/default/preview.1758446482275.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/radial-week-view/default/video.1758446482275.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-21T09:21:26.235752",
+ "original_prompt": null,
+ "what_it_does": "Renders a 24-hour clock face as a 400x400 circle with hour tick marks around the rim. Week-events are plotted as blue dots positioned by their hour using polar coordinates; clicking a dot opens a popover with the title and a delete button. Below the dial is an add-event form with title and 0-23 hour inputs.",
+ "design_language": "Polar/clock-face visualisation with gray tick marks at each hour angle and blue dots for events placed 150px from center. The dial sits on a bordered rounded-full canvas with dark-mode variants.",
+ "aesthetic": "Radial week planner, time-as-clock visualisation.",
+ "components_breakdown": [
+  "RadialWeekView — main exported component owning selectedDate, title and hour state",
+  "CalendarEvent (type) — id/title/date(ISO)/hour shape",
+  "Hour ticks — 24 absolutely-positioned 1x3px gray bars rotated by hour angle",
+  "Event dots — Popover-wrapped 24px blue circles positioned by hour angle and 150px radius",
+  "Add-event form — title Input + hour Input (0-23) + Add Event button"
+ ],
+ "key_features": [
+  "24-hour clock face with tick marks at every hour",
+  "Events plotted at polar coordinates based on hour",
+  "Per-event Popover showing title and delete button",
+  "Week scope via startOfWeek + 7-day interval",
+  "Hour input clamped to 0-23",
+  "Add-event form sets event hour via setHours on selectedDate",
+  "400x400 fixed dial with dark-mode border colors"
+ ],
+ "interactions": [
+  "Click an event dot to open its popover",
+  "Click Trash2 in the popover to remove the event",
+  "Type a title and hour, then Add Event to push"
+ ],
+ "when_to_use": [
+  "Creative time-of-day visualisations for a week",
+  "Dashboard focal widgets showing event density by hour",
+  "Scheduling tools wanting a non-grid overview",
+  "Marketing micro-sites with an astrological/clock vibe"
+ ],
+ "when_not_to_use": [
+  "Functional scheduling needing precise day-grid layouts",
+  "Mobile screens where 400x400 fixed dial overflows",
+  "Accessibility-critical contexts (dots are divs without button role)"
+ ],
+ "accessibility_notes": "Event dots are absolutely-positioned divs with cursor-pointer rather than semantic buttons, so keyboard users cannot reach them. The tick marks are decorative. There is no tablist or tabpanel semantics for the dial — authors should add a fallback list view for screen readers.",
+ "customization_guide": "Adjust the 150px radius or 400x40 dial size for different layouts. Swap the blue dot classes for status-based colors. Extend CalendarEvent with duration to render arcs instead of dots. The hour input clamp logic prevents out-of-range values.",
+ "dependencies": {
+  "runtime": [
+   "date-fns",
+   "uuid",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 127,
+ "tags": [
+  "calendar",
+  "radial",
+  "clock-face",
+  "week-view",
+  "events",
+  "shadcn",
+  "tailwind",
+  "date-fns",
+  "visualization",
+  "scheduling"
+ ],
+ "similar_components": [
+  "ruixen.ui/event-constellation-calendar",
+  "ruixen.ui/event-path-calendar",
+  "ruixen.ai/daily-timeline-scheduler"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

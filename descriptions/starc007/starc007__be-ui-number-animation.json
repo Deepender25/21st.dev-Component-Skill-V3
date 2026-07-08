@@ -1,0 +1,89 @@
+{
+ "uid": "starc007/components/starc007/be-ui-number-animation",
+ "name": "be-ui-number-animation",
+ "slug": "be-ui-number-animation",
+ "author": "starc007",
+ "source_path": "components/starc007/starc007__be-ui-number-animation.tsx",
+ "url": "https://21st.dev/@starc007/components/be-ui-number-animation",
+ "preview_url": "https://cdn.21st.dev/larsen66/be-ui-number-animation/default/preview.1782312060296.png",
+ "video_url": "https://cdn.21st.dev/larsen66/be-ui-number-animation/default/video.1782312060296.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 22,
+ "created_at": "2026-06-24T14:33:38.107701",
+ "original_prompt": "",
+ "what_it_does": "A NumberTicker that animates an integer by sliding vertical digit columns. Each digit has a stack of 0–9 it translates through; supports padding, locale formatting, custom formatters, prefix/suffix, optional blur entry per digit, and startOnView gating. Reduced-motion users get instant display.",
+ "design_language": "Tabular-nums slot-machine feel: each digit is a fixed-height 1ch-wide overflow-hidden window with a flex column of 0–9 glyphs underneath that translates Y to land on the right digit. Optional per-digit blur entry adds a 'camera focus pull' quality.",
+ "aesthetic": "Animated counter with slot-machine digit roll.",
+ "components_breakdown": [
+  "NumberTicker — main exported component",
+  "Digit — per-digit column with motion.span translating to the target digit",
+  "useInView — gates the animation start to viewport entry (startOnView)",
+  "sr-only readable text — prefix+text+suffix announced to assistive tech"
+ ],
+ "key_features": [
+  "Per-digit stagger via `stagger` prop",
+  "Optional blur entry per digit",
+  "Padding to fixed width via `pad` prop",
+  "Locale formatting (toLocaleString) or custom format fn",
+  "prefix/suffix slots",
+  "startOnView delays animation until 60% visible",
+  "Reduced-motion collapses to instant set",
+  "Tabular-nums and sr-only for accessibility"
+ ],
+ "interactions": [
+  "On mount (or viewport entry): digits slide to target value",
+  "Value change re-rolls only the affected digits"
+ ],
+ "when_to_use": [
+  "Hero stats (users, revenue, downloads)",
+  "Dashboard KPIs",
+  "Pricing page counters",
+  "Anywhere a number needs to feel alive on scroll-in"
+ ],
+ "when_not_to_use": [
+  "Editable numeric inputs (display only)",
+  "High-frequency updating values (the roll animation isn't designed for streaming)"
+ ],
+ "accessibility_notes": "sr-only span announces the full readable text including prefix and suffix, so screen readers don't read each animated digit. Reduced-motion users see the final value immediately. The visible animated layer is aria-hidden.",
+ "customization_guide": "Set value, duration, stagger, blur, pad, prefix, suffix, locale, format. Use digitClassName to style the digit windows. The DIGIT_HEIGHT_EM (1.1em) is a local constant — change carefully as it affects vertical alignment.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 228,
+ "tags": [
+  "counter",
+  "number-animation",
+  "slot-machine",
+  "scroll-animation",
+  "framer-motion",
+  "tailwind",
+  "reduced-motion",
+  "saas",
+  "marketing",
+  "design-system",
+  "accessibility"
+ ],
+ "similar_components": [
+  "starc007/be-ui-text-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

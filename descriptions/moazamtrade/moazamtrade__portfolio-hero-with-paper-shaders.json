@@ -1,0 +1,111 @@
+{
+ "uid": "moazamtrade/components/moazamtrade/portfolio-hero-with-paper-shaders",
+ "name": "portfolio-hero-with-paper-shaders",
+ "slug": "portfolio-hero-with-paper-shaders",
+ "author": "moazamtrade",
+ "source_path": "components/moazamtrade/moazamtrade__portfolio-hero-with-paper-shaders.tsx",
+ "url": "https://21st.dev/@moazamtrade/components/portfolio-hero-with-paper-shaders",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a split-screen resume/portfolio page: a left panel with monospace CV text (name, role, four experience rows, links footer) and a theme-toggle button, plus a right panel filled with a `Dithering` shader from @paper-design/shaders-react using the 'cat' shape. The theme toggle swaps both the text panel background and the shader's front/back HSL colors (pink-on-black for dark, blue-on-light for light).",
+ "design_language": "Editorial brutalist resume aesthetic — left half is monospace CV text on a flat black/white panel; right half is a dithered 'cat' pattern shader that color-shifts with the theme. Toggling themes re-tints both halves coherently, evoking a 'designer's personal site' feel.",
+ "aesthetic": "Designer portfolio / resume hero with dithering shader",
+ "components_breakdown": [
+  "ResumePage (default export) — split-screen layout, holds isDarkMode state, renders CV text panel and Dithering shader panel",
+  "Theme toggle button — top-right sun/moon SVG that flips isDarkMode",
+  "Dithering shader (external) — paper-design 'cat' dithering shader with pxSize 3, speed 0.1"
+ ],
+ "key_features": [
+  "Split-screen 50/50 layout (CV text + shader)",
+  "Light/dark theme toggle that re-tints both the text panel and the shader palette",
+  "@paper-design Dithering shader with 'cat' shape and 4x4 type",
+  "Monospace font CV content with experience rows and links footer",
+  "Sun/moon SVG icons swap with theme"
+ ],
+ "interactions": [
+  "Click theme toggle -> isDarkMode flips, both panels re-tint",
+  "Hover theme toggle -> subtle bg-white/10 or bg-black/10"
+ ],
+ "when_to_use": [
+  "Designer or developer portfolio/resume landing",
+  "Personal sites that benefit from a striking shader half",
+  "Editorial CV pages with a theme toggle",
+  "Showcase pieces pairing typography with paper shaders"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained pages (Dithering shader runs continuously)",
+  "Templates requiring printable resume layouts",
+  "Sites needing semantic, screen-reader-rich CV markup (the CV uses generic divs/spans)"
+ ],
+ "accessibility_notes": "The theme toggle button has aria-label='Toggle theme' but the CV content uses non-semantic divs and spans instead of headings/lists, which hurts screen-reader navigation. No reduced-motion fallback for the shader.",
+ "customization_guide": "Edit the inline CV text (name, role, experience rows, links). Swap the Dithering shape ('cat' -> 'warp', 'checks', etc.) or color pair via the colorFront/colorBack HSL strings. The split is hardcoded w-1/2; restructure for different ratios.",
+ "dependencies": {
+  "runtime": [
+   "@paper-design/shaders-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 96,
+ "tags": [
+  "portfolio",
+  "resume",
+  "hero",
+  "shader",
+  "dithering",
+  "paper-design",
+  "dark-mode",
+  "toggle",
+  "editorial",
+  "minimalist",
+  "personal-site"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "hsl(0,0%,0%)",
+    "format": "hsl",
+    "role": "accent"
+   },
+   {
+    "value": "hsl(0,0%,95%)",
+    "format": "hsl",
+    "role": "accent"
+   },
+   {
+    "value": "hsl(220,100%,70%)",
+    "format": "hsl",
+    "role": "accent"
+   },
+   {
+    "value": "hsl(320,100%,70%)",
+    "format": "hsl",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 4
+ }
+}

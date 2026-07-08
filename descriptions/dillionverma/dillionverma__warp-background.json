@@ -1,0 +1,105 @@
+{
+ "uid": "dillionverma/components/dillionverma/warp-background",
+ "name": "WarpBackground",
+ "slug": "warp-background",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__warp-background.tsx",
+ "url": "https://21st.dev/@dillionverma/components/warp-background",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a 3D perspective box with grid-textured walls on all four sides, with colored light beams descending from each wall to the floor. Each beam has a random HSL hue, random aspect ratio, and a motion-driven y-axis animation that makes them appear to travel through the perspective space. Designed to wrap arbitrary children inside a 'warp tunnel' effect.",
+ "design_language": "MagicUI warp background — perspective-rotated grid walls (using `transform-style: preserve-3d` and `rotateX(-90deg)`) with a `--grid-color` hairline grid. Colored light beams in random hues fall through the space, evoking a hyperspace/warp-drive tunnel.",
+ "aesthetic": "magicui warp-drive 3d-background",
+ "components_breakdown": [
+  "WarpBackground — wrapper with 4 perspective-rotated grid walls, each populated with falling Beam children",
+  "Beam — single motion.div with random HSL hue and aspect ratio, animated from y:100cqmax to y:-100%"
+ ],
+ "key_features": [
+  "4-sided 3D perspective box via `perspective` and `transform-style: preserve-3d`",
+  "Grid-textured walls using layered linear-gradients",
+  "Per-side configurable beam count (default 3 per side)",
+  "Random HSL hue and aspect ratio per beam",
+  "Motion-driven y-axis beam travel with configurable duration and delay",
+  "Configurable perspective, beamSize, beamDelayMax/Min, beamDuration, gridColor"
+ ],
+ "interactions": [
+  "Idle — beams continuously fall through the perspective space",
+  "No user interaction"
+ ],
+ "when_to_use": [
+  "Sci-fi / cyberpunk themed hero sections",
+  "Product launches wanting a hyperspace feel",
+  "Gaming or music landing pages with a futuristic vibe",
+  "Anywhere a dramatic 3D background adds depth"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained pages — many simultaneous motion divs with 3D transforms",
+  "Reading-focused content — the falling beams distract",
+  "Apps requiring prefers-reduced-motion support (no fallback)",
+  "Browsers without container query unit support"
+ ],
+ "accessibility_notes": "Background layer is `pointer-events-none` but lacks `aria-hidden`. The continuous motion has no reduced-motion fallback. Add aria-hidden explicitly when integrating.",
+ "customization_guide": "Tune via props: `perspective` (default 100px), `beamsPerSide` (default 3), `beamSize` (default 5%), `beamDelayMax/Min`, `beamDuration` (default 3s), `gridColor` (default `hsl(var(--border))`). The wrapper has `p-20` hardcoded — override via className.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 150,
+ "tags": [
+  "background-effect",
+  "warp",
+  "3d",
+  "perspective",
+  "magicui",
+  "motion",
+  "beams",
+  "hero",
+  "cyberpunk",
+  "decorative"
+ ],
+ "similar_components": [
+  "dillionverma/retro-grid",
+  "dillionverma/grid-pattern",
+  "dillionverma/particles"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "--background",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--grid-color",
+    "format": "css-var",
+    "role": "theme-token"
+   }
+  ],
+  "customizable_via": [
+   "css-variables"
+  ],
+  "customization_notes": "Uses CSS variables (--background, --grid-color). Override these in your globals.css to recolor.",
+  "color_count_detected": 2
+ }
+}

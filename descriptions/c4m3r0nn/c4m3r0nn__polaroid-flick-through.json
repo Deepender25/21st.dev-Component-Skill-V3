@@ -1,0 +1,91 @@
+{
+ "uid": "c4m3r0nn/components/c4m3r0nn/polaroid-flick-through",
+ "name": "polaroid-flick-through",
+ "slug": "polaroid-flick-through",
+ "author": "c4m3r0nn",
+ "source_path": "components/c4m3r0nn/c4m3r0nn__polaroid-flick-through.tsx",
+ "url": "https://21st.dev/@c4m3r0nn/components/polaroid-flick-through",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a stack of polaroid-style image cards that scatter into a fanned arrangement with a 1.5-second stagger when scrolled into view. Each card carries a white polaroid frame with a caption beneath the image, and a reshuffle ref lets you re-deal the stack with new random positions, rotations, and scales. Images are preloaded before the scatter animation triggers, with a fallback for broken images.",
+ "design_language": "Nostalgic polaroid pile — white-bordered cards with subtle shadows, randomly rotated and slightly offset, as if dropped on a table. The seeded RNG keeps the scatter reproducible per seed, and the spring physics (stiffness 100, damping 20) give the cards a tactile settle.",
+ "aesthetic": "Photo-pile polaroid scatter with spring physics and reshuffle",
+ "components_breakdown": [
+  "ImageStack (forwardRef): main component that preloads images, observes intersection, generates seeded scatter positions, and animates each card via framer-motion variants",
+  "ImageStackDemo (default export): example usage with five Unsplash landscape images",
+  "SeededRandom: LCG-based pseudo-random generator for reproducible scatter positions",
+  "containerVariants / cardVariants: framer-motion variant definitions for staggered children and per-card spring transitions",
+  "reshuffle (exposed via ref): picks a new random seed, hides, then re-reveals the stack"
+ ],
+ "key_features": [
+  "Seeded random scatter positions (reproducible per seed)",
+  "1.5-second stagger between cards on reveal",
+  "Image preloading with Promise.all and per-image load tracking",
+  "IntersectionObserver triggers animation only when in view and images are loaded",
+  "Reshuffle exposed via useImperativeHandle ref",
+  "Respects prefers-reduced-motion (uses tween instead of spring)",
+  "Fallback SVG placeholder for broken images",
+  "Perspective container for 3D depth feel"
+ ],
+ "interactions": [
+  "Scroll into view: cards scatter into fanned positions with stagger",
+  "Call reshuffle via ref: cards re-deal with new random positions",
+  "Hover cards: no explicit hover state (consumer-extensible)"
+ ],
+ "when_to_use": [
+  "Portfolio galleries that want a tactile photo-pile feel",
+  "Travel or memory-book sections where nostalgia matters",
+  "Product showcases that benefit from a playful scattered layout"
+ ],
+ "when_not_to_use": [
+  "Grid-based galleries where order and alignment matter",
+  "Mobile contexts — the 1400px min-width container is desktop-first",
+  "Apps that need clickable cards with navigation (no click handler is wired)"
+ ],
+ "accessibility_notes": "Each image has an alt and a visible caption, so screen readers get both. However, the scatter animation has no reduced-motion guard beyond framer-motion's useReducedMotion spring swap, and the reshuffle button is not keyboard-accessible from the component itself (consumers must wire it).",
+ "customization_guide": "Pass an images array of {id, src, alt}, plus optional maxRotation, scatterRadius, seed, className, and onReshuffle. To trigger reshuffle, obtain a ref and call ref.current.reshuffle(). The card dimensions (w-80 h-96) and 1.5s stagger are hard-coded — edit them in the JSX and containerVariants.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 346,
+ "tags": [
+  "gallery",
+  "polaroid",
+  "image-stack",
+  "scatter",
+  "framer-motion",
+  "spring",
+  "stagger",
+  "intersection-observer",
+  "reshuffle",
+  "portfolio",
+  "playful"
+ ],
+ "similar_components": [
+  "aceternity/card-stack",
+  "magicui/image-stack"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

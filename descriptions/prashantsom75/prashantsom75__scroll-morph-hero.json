@@ -1,0 +1,89 @@
+{
+ "uid": "prashantsom75/components/prashantsom75/scroll-morph-hero",
+ "name": "scroll-morph-hero",
+ "slug": "scroll-morph-hero",
+ "author": "prashantsom75",
+ "source_path": "components/prashantsom75/prashantsom75__scroll-morph-hero.tsx",
+ "url": "https://21st.dev/@prashantsom75/components/scroll-morph-hero",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an interactive hero that takes 20 Unsplash images and morphs them through three phases: scatter (random off-screen positions) -> line (horizontal row) -> circle (radial arrangement) -> bottom arc (rainbow arch), driven by an internal virtual scroll wheel/touch handler. Hovering a FlipCard flips it 180 degrees to reveal a 'View Details' back face. Mouse parallax shifts the arc horizontally while an intro headline fades in/out.",
+ "design_language": "Editorial scroll-driven hero using a light gray (#FAFAFA) background, 60x85 image flip cards with rounded-xl shadow-lg, gray-800 headlines, and a 3D perspective container. Springs (stiffness 40, damping 15-20) drive the morph transitions; an easeOut fade carries the intro and arc-active text.",
+ "aesthetic": "Scroll-morphing flip-card hero showcase",
+ "components_breakdown": [
+  "IntroAnimation: default export managing introPhase state, containerSize, virtualScroll, mouse parallax, morph/rotate springs and the per-image target calculation",
+  "FlipCard: motion.div with absolute position, preserve-3d and rotateY 180deg on hover, rendering front image face and back details face",
+  "Intro text block: motion.h1 + motion.p that fade based on introPhase and morphValue",
+  "Arc-active content: motion.div fading in when morphValue > 0.8",
+  "Image map: 20 hardcoded Unsplash URLs"
+ ],
+ "key_features": [
+  "Three intro phases (scatter, line, circle) auto-advance via setTimeouts (500ms, 2500ms)",
+  "Virtual scroll (wheel + touch) drives morph from circle to bottom arc over 0-600 units, then scroll-rotation over 600-3000",
+  "Per-image target computed via lerp between circle position and arc position based on morphValue",
+  "Responsive arc: mobile vs desktop radius, apex Y, spread angle and scale differ",
+  "Mouse parallax shifts arc X by ±100px based on cursor",
+  "FlipCard 3D flip on hover with backface-visibility hidden, front (image) and back (View Details) faces",
+  "Spring-smoothed morph, rotate and parallax via useSpring + useMotionValue subscriptions"
+ ],
+ "interactions": [
+  "Scroll wheel / touch drag inside container drives virtual scroll (clamped 0-3000)",
+  "Mouse move shifts the arc horizontally via parallax",
+  "Hover a card flips it 180 degrees to reveal details back face",
+  "Auto-advancing intro phases on mount"
+ ],
+ "when_to_use": [
+  "Portfolio or agency hero wanting a scroll-driven morphing gallery",
+  "Product showcase pages with a curated image set",
+  "Anywhere an editorial flip-card carousel fits the brand"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical pages (virtual scroll hijacks wheel and has no keyboard equivalent)",
+  "Mobile pages with limited GPU (20 absolutely-positioned images with springs + 3D transforms is heavy)",
+  "Apps needing SSR-only output (the component relies heavily on client effects and window events)"
+ ],
+ "accessibility_notes": "The virtual scroll hijacks wheel and touch events with preventDefault and provides no keyboard navigation. Flip cards reveal details only on hover, excluding keyboard and touch users. The component does not honor prefers-reduced-motion. Production use would need keyboard alternatives and reduced-motion guards.",
+ "customization_guide": "Replace the IMAGES array with your own Unsplash URLs. Tune TOTAL_IMAGES (20), MAX_SCROLL (3000), the morph/rotate input ranges in useTransform, scatter positions in scatterPositions, and arc parameters (arcRadius, arcApexY, spreadAngle) for different layouts. FlipCard dimensions (IMG_WIDTH 60, IMG_HEIGHT 85) and back-face copy can be edited inline.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 414,
+ "tags": [
+  "hero",
+  "scroll-animation",
+  "morph",
+  "flip-card",
+  "3d",
+  "framer-motion",
+  "parallax",
+  "gallery",
+  "editorial",
+  "carousel",
+  "marketing"
+ ],
+ "similar_components": [
+  "prashantsom75/perspective-scroll-showcase"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

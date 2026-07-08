@@ -1,0 +1,83 @@
+{
+ "uid": "paceui/components/paceui/profile-peek",
+ "name": "profile-peek",
+ "slug": "profile-peek",
+ "author": "paceui",
+ "source_path": "components/paceui/paceui__profile-peek.tsx",
+ "url": "https://21st.dev/@paceui/components/profile-peek",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a trigger element that, on hover, animates an adjacent profile card into view with a 3D rotation (rotationX -25deg, rotationY 25deg) unfolding from a scaled-down hidden state, while the trigger itself scales up slightly. On mouse leave the timeline reverses, tucking the card back into its origin.",
+ "design_language": "3D-perspective hover card using preserve-3d and perspective:800px on the wrapper. Card springs in with back.out(3) ease over 0.6s; content fades in 0.3s with x/y reset; trigger scales to 1.1.",
+ "aesthetic": "Spatial profile peek on hover",
+ "components_breakdown": [
+  "ProfilePeek: wrapper with perspective, holds the triggerRef element and an absolute cardRef layer",
+  "Trigger slot: relative div wrapping the trigger prop content",
+  "Card layer: absolute preserve-3d div containing the content slot, initially display:none"
+ ],
+ "key_features": [
+  "Pre-built gsap timeline (paused) with back.out(3) card reveal: y 0, rotationX/Y 0, scale 1, opacity 1, position offset -16/-16",
+  "Trigger scales to 1.1 in parallel with card reveal",
+  "Content slot display:block -> opacity 1 with x/y reset to 0",
+  "mouseEnter on trigger plays timeline; mouseLeave on component reverses",
+  "useGSAP scope and event listener cleanup on unmount",
+  "Perspective 800px and transform-style preserve-3d enable the spatial effect"
+ ],
+ "interactions": [
+  "Mouse enter on trigger plays the reveal timeline",
+  "Mouse leave on the component reverses it",
+  "No click handling; purely hover-driven"
+ ],
+ "when_to_use": [
+  "User cards on social or collaboration surfaces",
+  "Hover-to-peek profile previews in lists or comments",
+  "Anywhere a spatial 3D reveal fits the brand"
+ ],
+ "when_not_to_use": [
+  "Touch-first mobile UIs (hover is unavailable)",
+  "Dense lists where many simultaneous peeks would overlap",
+  "Accessibility contexts where hover-only reveals exclude keyboard users"
+ ],
+ "accessibility_notes": "The reveal is hover-only with no keyboard focus equivalent, so keyboard users cannot trigger the peek. Consider adding focus-within handling or exposing the content slot permanently for screen readers.",
+ "customization_guide": "Pass trigger and content as ReactNode props. The card origin (top left transformOrigin), reveal offsets (-16/-16), rotation amounts (-25/25 degrees), scales and durations all live in the useGSAP callback and can be retuned. Styles rely on inline gsap.set calls plus Tailwind perspective utilities.",
+ "dependencies": {
+  "runtime": [
+   "gsap",
+   "@gsap/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 116,
+ "tags": [
+  "card",
+  "profile",
+  "hover-animation",
+  "3d",
+  "gsap",
+  "perspective",
+  "reveal",
+  "social",
+  "collaboration",
+  "spatial"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

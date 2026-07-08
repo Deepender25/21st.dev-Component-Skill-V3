@@ -1,0 +1,95 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/quick-look-overlay",
+ "name": "quick-look-overlay",
+ "slug": "quick-look-overlay",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__quick-look-overlay.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/quick-look-overlay",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a macOS Quick Look-style file preview system with a responsive grid (PreviewGrid) of items (image/code/text/video) and a modal overlay (QuickLookOverlay) that opens on click or Space. The overlay has a toolbar with title + index/total + keyboard hints + Close button, a content area rendering the appropriate preview per kind, and a footer with Prev/Next navigation. Keyboard: Arrow Left/Right to navigate, Escape or Space to close, focus moves to Close on open.",
+ "design_language": "Clean macOS Quick Look aesthetic — bordered grid cards with aspect-4/3 thumbnails, secondary-tinted toolbar/footer with kbd hints (← → and Space), and a centered modal with backdrop-blur. Per-kind content rendering: image (object-cover), code (pre/code with muted bg), text (prose), video (native controls).",
+ "aesthetic": "macOS Quick Look-style file preview grid + modal overlay.",
+ "components_breakdown": [
+  "PreviewItem type: id, title, kind (image/code/video/text), src?, content?",
+  "PreviewGrid (named export): responsive 2/3/4-column grid of preview buttons",
+  "Grid button: aspect-4/3 thumbnail with kind-specific rendering + title + 'Space ▸ Quick Look' hint",
+  "QuickLookOverlay (named export): modal with toolbar + content + footer",
+  "Toolbar: title + index/total + kbd hints + Close button (auto-focused on open)",
+  "Content area: kind-specific rendering (image/code/text/video)",
+  "Footer: Prev/Next buttons + tip text"
+ ],
+ "key_features": [
+  "Four preview kinds: image, code, text, video",
+  "Click or Space to open Quick Look from grid",
+  "Keyboard nav: Arrow Left/Right, Escape/Space to close",
+  "Focus moves to Close button on open",
+  "role='dialog' aria-modal='true' aria-label on overlay",
+  "aria-label on grid buttons and nav buttons",
+  "kbd hints in toolbar (← → navigate, Space close)",
+  "Responsive grid (2/3/4 cols at md/lg)",
+  "Hover scale on image thumbnails",
+  "Index/total counter in toolbar"
+ ],
+ "interactions": [
+  "Click grid item: opens Quick Look",
+  "Space on focused grid item: opens Quick Look (prevents page scroll)",
+  "Arrow Left/Right: navigate prev/next",
+  "Escape or Space: close Quick Look",
+  "Click Close/Prev/Next buttons: respective actions"
+ ],
+ "when_to_use": [
+  "File/media gallery apps needing macOS-style preview",
+  "Documentation or asset browsers",
+  "Any UI wanting a polished preview overlay with keyboard support"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn Card/Button/Input/Badge (the grid uses native elements but imports shadcn types)",
+  "Apps requiring inline preview only (this opens a modal)",
+  "Mobile-only contexts (keyboard hints are desktop-oriented)"
+ ],
+ "accessibility_notes": "Excellent a11y — role='dialog' aria-modal='true', aria-label on dialog/buttons/grid items, keyboard nav (Arrows/Escape/Space), focus moves to Close on open, focus:ring-2 on all buttons, Space prevented from scrolling page. Meets WAI-ARIA dialog pattern best practices.",
+ "customization_guide": "Pass items[] (id, title, kind, src?, content?) and onOpen callback to PreviewGrid. Pass open, item, index, total, onClose, onPrev, onNext to QuickLookOverlay. The grid columns (2/3/4) and aspect ratio (4/3) are in className. Modal max-width (max-w-5xl) and max-height (86vh) are inline.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 271,
+ "tags": [
+  "modal",
+  "quick-look",
+  "preview",
+  "grid",
+  "macos",
+  "accessibility",
+  "keyboard-nav",
+  "image",
+  "code",
+  "video",
+  "interactive"
+ ],
+ "similar_components": [
+  "jatin-yadav05/3d-folder",
+  "jatin-yadav05/vertical-image-stack",
+  "jatin-yadav05/command-palette"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

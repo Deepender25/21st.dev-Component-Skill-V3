@@ -1,0 +1,97 @@
+{
+ "uid": "OrcDev/components/OrcDev/8bit-menubar",
+ "name": "8bit-menubar",
+ "slug": "8bit-menubar",
+ "author": "OrcDev",
+ "source_path": "components/OrcDev/OrcDev__8bit-menubar.tsx",
+ "url": "https://21st.dev/@OrcDev/components/8bit-menubar",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-01T00:00:00",
+ "original_prompt": null,
+ "what_it_does": "An 8-bit themed Menubar built on Radix UI Menubar. Wraps every subcomponent (Menu, Group, Portal, RadioGroup, Sub, Trigger, SubTrigger, SubContent, Content, Item, CheckboxItem, RadioItem, Label, Separator, Shortcut) and applies the `retro` font, chunky pixel borders (border-y-6 + inset border-x-6 on the root; border-6 on content), and dashed-border focus/open state on triggers and items. SubTrigger uses a hand-drawn pixel-art chevron-right SVG.",
+ "design_language": "Pixel-art reskin of the shadcn Menubar. The root Menubar uses border-y-6 + inset border-x-6 decorations like the 8bit Select/Command wrappers. Triggers and items swap to border-y-4 border-dashed border-foreground on focus/open — matching the 8bit Command palette's selection pattern. Content panels use border-6 + animate-in/animate-out zoom/fade transitions. CheckboxItem uses a hand-drawn pixel check SVG (8 rotated rects) and RadioItem uses lucide-react Circle.",
+ "aesthetic": "8-bit / 16-bit console menu bar — pixel-bordered dropdowns with dashed-focus selection.",
+ "components_breakdown": [
+  "Menubar (forwardRef): root with border-y-6 + inset border-x-6 pixel decorations",
+  "MenubarTrigger: trigger with border-b-4 default + border-y-4 dashed border on focus/open",
+  "MenubarSubTrigger: sub-trigger with pixel chevron-right SVG (8 rects)",
+  "MenubarContent / MenubarSubContent: border-6 dropdown panels with animate-in/out + slide transitions",
+  "MenubarItem: standard item with border-y-4 dashed focus state",
+  "MenubarCheckboxItem: item with pixel-art check SVG (8 rotated rects) in ItemIndicator",
+  "MenubarRadioItem: item with lucide-react Circle in ItemIndicator",
+  "MenubarLabel / MenubarSeparator / MenubarShortcut / MenubarMenu / MenubarGroup / MenubarPortal / MenubarRadioGroup / MenubarSub: pass-throughs and thin wrappers",
+  "menubarVariants (cva): font variant ('retro' default)"
+ ],
+ "key_features": [
+  "Pixel-bordered root (border-y-6 + inset border-x-6) matching other 8bitcn primitives",
+  "Dashed-border focus/open state on triggers and items (border-y-4 border-dashed border-foreground)",
+  "Hand-drawn pixel-art chevron-right SVG on SubTrigger (8 rects on 14px grid)",
+  "Hand-drawn pixel-art checkmark SVG on CheckboxItem (8 rotated rects)",
+  "cva-driven font variant ('retro' default)",
+  "Dark-mode aware borders (border-foreground light, border-ring dark)",
+  "Full Radix Menubar a11y (keyboard nav, focus management, aria-* attributes)",
+  "Content/sub-content use animate-in/animate-out zoom + slide transitions"
+ ],
+ "interactions": [
+  "Click a trigger to open its dropdown",
+  "Hover/click items; submenus open on hover/click of SubTrigger",
+  "Full keyboard navigation (ArrowUp/Down/Left/Right, Enter, Space, Escape) via Radix",
+  "CheckboxItem toggles checked state; RadioItem selects within RadioGroup",
+  "Focus/open state shows dashed-border pixel selection effect"
+ ],
+ "when_to_use": [
+  "Application menu bar in a retro-themed desktop-style app",
+  "Editor / IDE / creative-tool UI with File/Edit/View/Help style menus",
+  "Apps already using shadcn Menubar that want a pixel-art reskin"
+ ],
+ "when_not_to_use": [
+  "Apps without @radix-ui/react-menubar, lucide-react, and class-variance-authority installed",
+  "Mobile-first flows — Menubar is desktop-oriented; consider a Drawer or DropdownMenu instead",
+  "Minimalist designs where the chunky pixel borders would clash"
+ ],
+ "accessibility_notes": "Inherits Radix Menubar's full a11y: role='menubar' on root, role='menuitem' on items, keyboard navigation, focus trap when open, aria-expanded on triggers. The pixel-corner decorations are correctly marked aria-hidden. The pixel SVG icons have aria-labels ('chevron-right', 'check').",
+ "customization_guide": "The cva font variant defaults to 'retro'; override per subcomponent via the `font` prop where supported. Border thickness (border-y-6, border-6, border-y-4) is hardcoded — adjust by editing className. The pixel chevron/check SVGs are inline — swap for lucide-react icons if a cleaner look is desired.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-menubar",
+   "class-variance-authority",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 379,
+ "tags": [
+  "menubar",
+  "8bit",
+  "retro",
+  "pixel-art",
+  "radix",
+  "cva-variants",
+  "pixel-border",
+  "menu",
+  "client-component",
+  "dropdown"
+ ],
+ "similar_components": [
+  "OrcDev/8bit-command",
+  "OrcDev/8bit-select"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,101 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/section-component",
+ "name": "section-component",
+ "slug": "section-component",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__section-component.tsx",
+ "url": "https://21st.dev/@thanh/components/section-component",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/section-component/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/section-component/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 389,
+ "likes": 0,
+ "bookmarks": 601,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "an AI product showcase section with 3 selectable demos (NLP, Predictive Analytics, Computer Vision), code blocks in JS/Python/cURL, live result panel, and staggered scroll-reveal animations",
+ "what_it_does": "Renders an AI product showcase section with a centered headline ('Intelligence in Action'), a 3-button demo selector (Natural Language Processing, Predictive Analytics, Computer Vision) with animated active state, and a right-side code demo panel with language tabs (javascript, python, cURL), a code block with terminal-style traffic lights, an animated gradient border, and a 'Live Result' JSON panel with pulse background. Uses FadeInOnScroll and StaggeredContainer wrappers for scroll-triggered reveals.",
+ "design_language": "Clean SaaS marketing aesthetic with white dark:bg-gray-900 background, radial-gradient dot pattern (cyan + green at 5% opacity), per-demo color theming (blue, green, purple — though some classes use template literals that may not work in Tailwind JIT), and a macOS-style code window with red/yellow/green traffic lights. The active demo button animates its icon (scale 1↔1.1 + rotate 0↔5°) and the language tab uses framer-motion layoutId for shared-layout transitions.",
+ "aesthetic": "AI product showcase with 3 demos, multi-language code blocks, and scroll-triggered stagger reveals.",
+ "components_breakdown": [
+  "IntelligenceSection (default export) — top-level section with activeDemo state, selectedLanguage state, demos array (3 items with code in JS/Python/cURL + result JSON), and three sub-render areas",
+  "FadeInOnScroll — wrapper using framer-motion useInView with once:true, margin:-100px, and direction-aware variants",
+  "StaggeredContainer — wrapper with staggerChildren containerVariants and per-child itemVariants",
+  "Code demo panel — language tabs with layoutId shared-layout, code <pre> with key={activeDemo-language} for re-animate, traffic-light header with pulse, copy button",
+  "Live Result panel — JSON.stringify result with green pulse background animation"
+ ],
+ "key_features": [
+  "3 demos (NLP, Predictive Analytics, Computer Vision) with per-demo code in javascript/python/curl + result JSON",
+  "Language tabs (javascript, python, curl) with framer-motion layoutId='activeLanguage' for shared-layout slide",
+  "Active demo button animates icon: scale [1, 1.1, 1] + rotate [0, 5, 0] over 2s infinite",
+  "Code window with macOS traffic lights (red/yellow/green) that pulse opacity [0.5, 1, 0.5]",
+  "Animated gradient border: linear-gradient(45/135/225/315deg, transparent, color, transparent) cycling over 6s",
+  "Live Result panel with green gradient pulse: opacity [0, 0.5, 0] over 3s infinite",
+  "Code <pre> re-animates on demo/lang change via key={activeDemo-selectedLanguage} with opacity 0 y 10 → 1 0",
+  "FadeInOnScroll with direction-aware variants (up/down/left/right) and cubic-bezier easing",
+  "StaggeredContainer with staggerChildren (0.1s default) and per-child y 20→0 over 0.6s",
+  "Per-demo color theming via template literals (bg-${demo.color}-100 etc.) — may require Tailwind safelist",
+  "Copy button (lucide-react Copy icon) with whileHover scale 1.1, whileTap scale 0.9",
+  "Custom .no-scrollbar CSS for hiding scrollbars on code blocks",
+  "Dark mode supported throughout"
+ ],
+ "interactions": [
+  "Click a demo button — switches activeDemo, re-animates code + result",
+  "Click a language tab — switches selectedLanguage with shared-layout slide",
+  "Hover a demo button — scales to 1.02, adds shadow, reveals gradient bg",
+  "Hover language tab — scales to 1.05, lifts -2px",
+  "Tap language tab — scales to 0.95",
+  "Scroll into view — FadeInOnScroll + StaggeredContainer trigger reveals"
+ ],
+ "when_to_use": [
+  "AI / ML product marketing pages with multi-language code examples",
+  "Developer tool docs sites showcasing API usage in JS/Python/cURL",
+  "Anywhere a tabbed code demo with live result fits",
+  "SaaS sections that want scroll-triggered stagger reveals"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion and lucide-react installed",
+  "Production without verifying the template-literal Tailwind classes (bg-${demo.color}-100) work — they typically need safelisting",
+  "Mobile-only contexts — the 3-column grid collapses but the code blocks are wide",
+  "Pages where the heavy animation (traffic lights, gradient border, pulse) hurts performance"
+ ],
+ "accessibility_notes": "Buttons are real <button> elements with onClick. Headlines use h2/h3. However, the demo selector and language tabs lack role='tab'/aria-selected. The code <pre> has no aria-label. The Live Result panel has no aria-live. There's a typo in the className 'hover=text-gray-800' (should be hover:text-gray-800) and 'space-x=2 mb=4' (should be space-x-2 mb-4). Substantial a11y work needed.",
+ "customization_guide": "Edit the `demos` array (title, description, icon, color, code.{javascript,python,curl}, result) for your own demos. The per-demo color theming via template literals (bg-${color}-100) requires Tailwind safelisting or a fixed color mapping. Adjust the FadeInOnScroll direction prop and StaggeredContainer staggerDelay for different reveal timings. The code <pre> re-animation key can be tuned. Fix the className typos (hover=text → hover:text, space-x=2 → space-x-2).",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 517,
+ "tags": [
+  "section",
+  "ai",
+  "code-demo",
+  "marketing",
+  "saas",
+  "framer-motion",
+  "scroll-animation",
+  "tailwind",
+  "dark-mode",
+  "interactive"
+ ],
+ "similar_components": [
+  "minhxthanh/animated-feature-carousel",
+  "minhxthanh/terminal-control-section-animated",
+  "minhxthanh/sticky-scroll-cards-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

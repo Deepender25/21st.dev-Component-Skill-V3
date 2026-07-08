@@ -1,0 +1,91 @@
+{
+ "uid": "OrcDev/components/OrcDev/8bit-drawer",
+ "name": "8bit-drawer",
+ "slug": "8bit-drawer",
+ "author": "OrcDev",
+ "source_path": "components/OrcDev/OrcDev__8bit-drawer.tsx",
+ "url": "https://21st.dev/@OrcDev/components/8bit-drawer",
+ "preview_url": "https://cdn.21st.dev/larsen66/8bit-drawer/default/preview.1780359587590.png",
+ "video_url": "https://cdn.21st.dev/larsen66/8bit-drawer/default/video.1780359587590.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 3,
+ "likes": 0,
+ "bookmarks": 6,
+ "created_at": "2026-06-01T00:00:00.000000",
+ "original_prompt": null,
+ "what_it_does": "An 8-bit themed Drawer component built on top of Vaul and shadcn's Drawer primitives. Wraps every subcomponent (Trigger, Content, Header, Footer, Title, Description, Close, Overlay, Portal) and applies the `retro` font plus chunky pixel borders. DrawerContent supports three sides (bottom, left, right) with slide-in/out animations and the trigger gets a pixel border-4 default style.",
+ "design_language": "Pixel-art reskin of the shadcn Drawer (Vaul-based). The trigger gets border-4 border-foreground (or border-ring in dark) with rounded-none and transparent background — only applied when not using asChild. The content panel uses rounded-none with a side-specific border (border-t-4 / border-l-4 / border-r-4) and Tailwind data-state animation classes (slide-in-from-bottom, slide-in-from-right, slide-in-from-left).",
+ "aesthetic": "8-bit / 16-bit console drawer panel — chunky pixel borders and slide animations from a NES menu.",
+ "components_breakdown": [
+  "Drawer / DrawerPortal / DrawerOverlay / DrawerClose: thin re-exports of shadcn Drawer primitives",
+  "DrawerTitle / DrawerDescription: shadcn wrappers that add the `retro` font class",
+  "DrawerTrigger: shadcn trigger with conditional border-4 retro styling (only when !asChild)",
+  "DrawerContent: the main wrapper — supports `side` prop ('bottom' | 'left' | 'right', default 'bottom') with side-specific borders + slide animations + bottom-side grab handle",
+  "DrawerHeader / DrawerFooter: shadcn wrappers with `retro` class",
+  "drawerVariants (cva): font variant ('retro' default)",
+  "Re-exports Button from @/components/ui/8bit/button for convenience"
+ ],
+ "key_features": [
+  "Three-side support: bottom (default), left, right — each with appropriate border + slide animation",
+  "Conditional trigger styling — applies border-4 retro chrome only when not using asChild",
+  "Bottom-side grab handle (h-2 w-[100px] bg-muted) shown only when direction is bottom",
+  "Dark-mode aware borders (border-foreground light, border-ring dark)",
+  "cva-driven font variant on DrawerProps (default retro)",
+  "Convenience re-export of 8bit Button"
+ ],
+ "interactions": [
+  "Open/close with slide-in / slide-out animations via data-[state=open/closed] classes",
+  "Drag-to-dismiss handled natively by Vaul (bottom side)",
+  "Click overlay or press Escape to close (Vaul defaults)",
+  "Trigger hover/focus state changes border colour"
+ ],
+ "when_to_use": [
+  "Mobile-first filters / settings panel in an 8bitcn-themed app",
+  "Retro game inventory or character sheet drawer",
+  "Notifications panel, cart drawer, or quick-actions sheet"
+ ],
+ "when_not_to_use": [
+  "Apps without `vaul` and shadcn Drawer installed",
+  "Desktop-only flows where a side drawer would feel cramped — consider Dialog or Sheet instead",
+  "Apps needing top-side drawers — only bottom/left/right are supported"
+ ],
+ "accessibility_notes": "Inherits Vaul + shadcn Drawer a11y (role=dialog, focus trap, Escape to close, aria-labelledby/describedby via Title/Description). The grab handle is decorative. The conditional trigger styling is applied via className so it doesn't break the underlying button semantics.",
+ "customization_guide": "Use the `side` prop on DrawerContent to switch between bottom/left/right. Use `asChild` on DrawerTrigger to wrap a custom trigger (the retro border styling is skipped in that case). The cva font variant on DrawerProps can opt out of the retro font. Animation classes are Tailwind data-state utilities — override in className if needed.",
+ "dependencies": {
+  "runtime": [
+   "vaul",
+   "class-variance-authority"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 163,
+ "tags": [
+  "drawer",
+  "8bit",
+  "retro",
+  "pixel-art",
+  "vaul",
+  "shadcn",
+  "slide-animation",
+  "panel",
+  "cva-variants",
+  "responsive"
+ ],
+ "similar_components": [
+  "OrcDev/8bit-resizable",
+  "OrcDev/8bit-command"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,119 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/animated-background-lines",
+ "name": "animated-background-lines",
+ "slug": "animated-background-lines",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__animated-background-lines.tsx",
+ "url": "https://21st.dev/@thanh/components/animated-background-lines",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/animated-background-lines/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/animated-background-lines/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 543,
+ "likes": 0,
+ "bookmarks": 824,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a black hero with 5 horizontal orange-gold light beams that travel back and forth, animated corner SVG lines, and a gradient-text headline",
+ "what_it_does": "Renders a full-screen black hero with: an orange-tinted 50×50 grid background that scrolls infinitely, 5 horizontal light beams at 10/30/50/70/90% top offsets that travel left-right (or right-left for odd-indexed) over 4s, two animated SVG corner-bracket paths that draw themselves via stroke-dashoffset over 6s, a 'Ready to build / the software of the future?' headline with an orange-gold gradient text, and a 'Start building' CTA button with hover lift and shadow.",
+ "design_language": "Dark tech-product hero with an orange (#ff9500) and gold (#ffd700) accent palette. The grid background uses 7% opacity orange lines at 50px spacing. The horizontal beams use a 5-stop linear-gradient (transparent → orange → gold → orange → transparent). The headline's second line is a 3-stop orange gradient (45° #ff9500 → #ffb347 → #ffd700) with hue-rotate animation. The corner SVGs use stroke-dasharray:50 with multi-stop dashoffset keyframes.",
+ "aesthetic": "Dark tech-product hero with traveling orange light beams, animated grid, and gradient text.",
+ "components_breakdown": [
+  "AnimatedCTASection (default export of AnimatedCTASection) — top-level section with grid bg, 5 light beams, 2 corner SVGs, headline + CTA, and an inline <style jsx global> with 4 keyframes",
+  "CtaPage (default export) — minimal wrapper adding bg-black around AnimatedCTASection"
+ ],
+ "key_features": [
+  "50×50px orange-grid background with gridMove 20s linear infinite",
+  "5 horizontal light beams at 10/30/50/70/90% top, each 100px tall with linear-gradient (transparent → #ff9500 → #ffd700 → #ff9500 → transparent)",
+  "Beams alternate direction via [animation-direction:reverse] [animation-delay:2s] on odd indices",
+  "lineMove keyframe: translateX(-100%) → translateX(100%) over 4s linear infinite",
+  "Two corner-bracket SVG paths with strokeDasharray:50 and cornerLineAnimation (5-stop stroke-dashoffset) over 6s",
+  "Right corner SVG uses scale-x-[-1] and 3s delay",
+  "Orange-gold gradient text on headline second line (45deg #ff9500 → #ffb347 → #ffd700) with hue-rotate(0→30deg) 3s alternate",
+  "Mobile-responsive: text-[clamp(2.5rem,5vw,4rem)] headline, CTA scales padding across sm breakpoint",
+  "CTA hover: -translate-y-0.5 + shadow-[0_10px_30px_rgba(255,255,255,0.15)]"
+ ],
+ "interactions": [
+  "On mount — grid scrolls, 5 beams travel horizontally, 2 corner SVGs draw themselves, gradient text hue-rotates",
+  "Hover CTA — lifts 0.5px and gains white glow shadow",
+  "Active CTA — returns to y=0 with smaller shadow"
+ ],
+ "when_to_use": [
+  "Dev tool or SaaS hero sections that want a tech-futurist feel",
+  "Product launches with an orange/gold accent palette",
+  "Marketing pages where moving light beams reinforce the 'building' metaphor",
+  "Anywhere a dark hero with traveling-line motion fits"
+ ],
+ "when_not_to_use": [
+  "Apps that disallow styled-jsx (<style jsx global>)",
+  "Reduced-motion contexts — multiple infinite animations with no pause",
+  "Light-mode-only products that don't want a dark hero",
+  "Mobile contexts where 5 traveling beams + animated grid hurts performance"
+ ],
+ "accessibility_notes": "Headline uses semantic h1. CTA is a real <a href='#'>. The grid and beams are decorative but not marked aria-hidden. The corner SVGs are decorative but not aria-hidden. No reduced-motion fallback exists. The clamp() headline scales responsibly.",
+ "customization_guide": "Edit the headline ('Ready to build' / 'the software of the future?') and CTA ('Start building') inline. Adjust the orange/gold palette (#ff9500, #ffd700) across the grid background, beam gradients, corner SVG strokes, and headline gradient. Tune beam positions (10/30/50/70/90%) and animation durations (4s lineMove, 6s cornerLineAnimation, 20s gridMove) in the className literals and keyframes.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 129,
+ "tags": [
+  "hero",
+  "background-effect",
+  "animation",
+  "gradient",
+  "light-beam",
+  "grid",
+  "marketing",
+  "tailwind",
+  "dark-ui",
+  "styled-jsx"
+ ],
+ "similar_components": [
+  "minhxthanh/dynamic-animated-hero-section-with-gradient",
+  "minhxthanh/background-grid-beam",
+  "minhxthanh/animated-section-with-gradient-and-dynamic-lines"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#ff9500",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ffb347",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ffd700",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(255,149,0,0.07)",
+    "format": "rgb",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#ff9500, #ffb347, #ffd700). Find/replace in source.",
+  "color_count_detected": 4
+ }
+}

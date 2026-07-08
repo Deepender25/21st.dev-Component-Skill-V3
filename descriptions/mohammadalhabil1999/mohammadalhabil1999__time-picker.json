@@ -1,0 +1,91 @@
+{
+ "uid": "mohammadalhabil1999/components/mohammadalhabil1999/time-picker",
+ "name": "time-picker",
+ "slug": "time-picker",
+ "author": "mohammadalhabil1999",
+ "source_path": "components/mohammadalhabil1999/mohammadalhabil1999__time-picker.tsx",
+ "url": "https://21st.dev/@mohammadalhabil1999/components/time-picker",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a shadcn-based time picker popover with three or four side-by-side scrollable columns (hours, minutes, seconds, and optional AM/PM). Each column lists all valid values, disabling those outside the optional min/max range; selecting an hour, minute, second or AM/PM recomputes the Date and clamps dependent fields to stay within range. A Clock icon button opens the popover.",
+ "design_language": "Clean shadcn-style time picker built on Popover + ScrollArea + Button primitives. The trigger is a combobox-style 9h pill with a Clock lucide icon; the popover content is a 56-height row of three (or four) ScrollArea columns with ghost buttons and CheckIcon for the selected value. Uses date-fns for all date math.",
+ "aesthetic": "Shadcn-style time picker popover with multi-column scroll areas",
+ "components_breakdown": [
+  "TimePicker (named export) — top-level component, manages hour/minute/second/ampm state and min/max clamping",
+  "TimeItem — single ghost Button with CheckIcon for selected state and disabled state",
+  "buildTime — pure helper that composes a Date from the parts, using either string manipulation (12h) or setHours/Minutes/Seconds (24h)"
+ ],
+ "key_features": [
+  "12-hour or 24-hour mode via use12HourFormat prop",
+  "Optional min/max Date clamping at hour, minute, second and AM/PM granularity",
+  "Side-by-side ScrollArea columns (3 for 24h, 4 for 12h with AM/PM)",
+  "Auto-scrollIntoView of selected hour/minute/second on open (1ms timeout)",
+  "Dependent-field clamping: changing hour/minute/AM-PM may adjust minute/second to stay in range",
+  "CheckIcon indicator for the currently selected value",
+  "date-fns format/parse/setHours/setMinutes/setSeconds for all date math",
+  "Configurable disabled, modal, hasError flags",
+  "Combobox role trigger with aria-expanded"
+ ],
+ "interactions": [
+  "Click trigger (combobox) -> popover opens, scrollIntoView fires for selected values",
+  "Click hour item -> setHour, possibly clamp minute/second to min/max",
+  "Click minute item -> setMinute, possibly clamp second to min/max",
+  "Click second item -> setSecond",
+  "Click AM/PM item -> setAmpm, possibly clamp hour/minute/second",
+  "onChange fires on every state change via useEffect"
+ ],
+ "when_to_use": [
+  "Booking / scheduling forms needing time selection with min/max bounds",
+  "Calendar widgets requiring AM/PM and seconds granularity",
+  "Scheduling dashboards in shadcn-style design systems",
+  "Anywhere users need to pick a precise time of day"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn Popover/ScrollArea/Button installed",
+  "Mobile time pickers (the multi-column scroll approach is desktop-friendly)",
+  "Apps that don't need seconds granularity (the picker always shows hours/minutes/seconds)"
+ ],
+ "accessibility_notes": "Trigger uses role='combobox' aria-expanded and tabIndex=0; selected item gets a CheckIcon (no aria-selected on the rows themselves). Popover manages focus and Escape via shadcn primitives. hasError prop adds border-destructive. No aria-live announcement when the time changes.",
+ "customization_guide": "Pass value (Date), onChange, use12HourFormat, min, max, disabled, modal and hasError props. The column count is automatic based on use12HourFormat. To hide seconds you'd need to remove the seconds column. The 12-hour buildTime uses string manipulation that may need adjustment for non-default formatStr patterns.",
+ "dependencies": {
+  "runtime": [
+   "date-fns",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 474,
+ "tags": [
+  "time-picker",
+  "popover",
+  "shadcn",
+  "date-fns",
+  "form",
+  "accessibility",
+  "scroll-area",
+  "lucide-react",
+  "schedule",
+  "booking",
+  "input"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

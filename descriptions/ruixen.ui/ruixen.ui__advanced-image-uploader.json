@@ -1,0 +1,92 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/advanced-image-uploader",
+ "name": "advanced-image-uploader",
+ "slug": "advanced-image-uploader",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__advanced-image-uploader.tsx",
+ "url": "https://21st.dev/@ruixenui/components/advanced-image-uploader",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/advanced-image-uploader/default/preview.1758446482275.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/advanced-image-uploader/default/video.1758446482275.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-21T09:21:26.235752",
+ "original_prompt": null,
+ "what_it_does": "Renders a drag-and-drop image uploader Card that previews uploaded images in a 3-column grid. Each preview has hover-revealed Crop and Trash2 buttons; clicking Crop opens a full-screen modal with react-easy-crop for 1:1 cropping, and Save Crop generates a PNG via canvas and replaces the preview with the cropped version.",
+ "design_language": "Standard uploader Card with dashed-border dropzone, hover-overlay icon buttons, and a black/50 backdrop modal containing the cropper. Previews use object-cover 24px-tall thumbnails inside bordered rounded-lg containers.",
+ "aesthetic": "Media manager uploader, functional and crop-enabled.",
+ "components_breakdown": [
+  "AdvancedImageUploader (default export) — Card with dropzone, grid and cropper modal state",
+  "UploadedImage (type) — file, preview URL, optional cropped URL",
+  "getCroppedImg (helper) — async canvas-based crop returning a PNG blob URL",
+  "Dropzone — dashed-border div with hidden file input and drag/drop handlers",
+  "Cropper modal — react-easy-crop with zoom, aspect 1, Cancel/Save buttons"
+ ],
+ "key_features": [
+  "Drag-and-drop or click-to-select file input (multiple images)",
+  "3-column preview grid with hover-revealed Crop and Trash2",
+  "1:1 aspect cropping via react-easy-crop with zoom control",
+  "Canvas-based getCroppedImg generating a PNG blob URL",
+  "Cropped preview replaces original on Save Crop",
+  "Object URL previews with cleanup-free usage"
+ ],
+ "interactions": [
+  "Drag files onto the dropzone or click to open the file picker",
+  "Hover a preview to reveal Crop and Delete buttons",
+  "Click Crop to open the full-screen cropper modal",
+  "Drag and zoom the cropper, then Save Crop to update the preview",
+  "Click Trash2 to remove an image from the list"
+ ],
+ "when_to_use": [
+  "Profile avatar uploaders needing 1:1 cropping",
+  "Product image managers with per-image crop",
+  "Form flows requiring multiple image uploads with previews",
+  "Admin tools needing client-side crop before upload"
+ ],
+ "when_not_to_use": [
+  "Apps that cannot ship react-easy-crop dependency",
+  "Mobile-first flows where the modal cropper may feel heavy",
+  "Server-side crop pipelines (this is purely client-side)"
+ ],
+ "accessibility_notes": "The dropzone is a clickable div without a button role or keyboard handler, so keyboard users cannot trigger the file picker without tabbing to the hidden input. The cropper modal lacks focus trap and Escape-to-close. Authors should add aria-labels and keyboard handlers.",
+ "customization_guide": "Swap the aspect prop on Cropper for non-square crops. Replace getCroppedImg with your server upload logic. The grid columns and thumbnail height are Tailwind utilities you can adjust. To restrict file types or sizes, validate inside handleFiles.",
+ "dependencies": {
+  "runtime": [
+   "react-easy-crop",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 170,
+ "tags": [
+  "upload",
+  "image",
+  "cropper",
+  "drag-and-drop",
+  "shadcn",
+  "tailwind",
+  "forms",
+  "media-manager",
+  "canvas",
+  "interactive"
+ ],
+ "similar_components": [
+  "ruixen.ui/stacked-cards-upload",
+  "ruixen.ui/ruixen-upload-input",
+  "ruixen.ui/sketchpad-dropzone"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

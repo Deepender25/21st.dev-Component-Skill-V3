@@ -1,0 +1,91 @@
+{
+ "uid": "abishek1512/components/abishek1512/carousel-card-1",
+ "name": "carousel-card-1",
+ "slug": "carousel-card-1",
+ "author": "abishek1512",
+ "source_path": "components/abishek1512/abishek1512__carousel-card-1.tsx",
+ "url": "https://21st.dev/@abishek1512/components/carousel-card-1",
+ "preview_url": "https://cdn.21st.dev/user_2wnqnvX2yOglGP4CzRypdJkeHrv/carousel-card-1/default/preview.1747163845462.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 238,
+ "likes": 0,
+ "bookmarks": 225,
+ "created_at": "2025-05-10T12:37:19.380003",
+ "original_prompt": "UI component for card with carousel effects",
+ "what_it_does": "Renders a horizontal image-card carousel driven by direct DOM transform mutations. Accepts a data array of {id, imgUrl, content} and shows cardsPerView+1 cards at a time (default 4 visible slots for cardsPerView=3). Prev/Next buttons trigger a 500ms translateX slide; the next animation slides left and updates the index, the prev animation jumps back one position instantly then animates back to center. Each card has an image on top and a black/80 content overlay that slides up from below on hover.",
+ "design_language": "Image-card carousel with hover-reveal content panels — overflow-hidden viewport, rounded-lg shadow-md cards, hover scale-105 image zoom, and a translate-y-full → translate-y-0 dark overlay that rises on group-hover. Buttons are circular black/50 → black/70 pills at the viewport edges with arrow glyphs. The carousel logic uses cardWidth = 75 / cardsPerView (%) so each card occupies a precise share of the viewport.",
+ "aesthetic": "Editorial image carousel with hover-reveal captions — clean, dark-overlay, marketing-friendly.",
+ "components_breakdown": [
+  "Card (default export): owns currentIndex / isSingleCard / isAnimating state, containerRef, and the next/prev slide logic that mutates containerRef.current.style.transform directly",
+  "CardData / CardProps interfaces: typed contract for data (id, imgUrl, content) and props (data, showCarousel=true, cardsPerView=3)",
+  "nextSlide(): sets isAnimating, translates container -cardWidth%, waits 500ms, updates index, resets transition to 'none' + transform to 0, forces reflow, clears isAnimating",
+  "prevSlide(): sets isAnimating, instantly translates -cardWidth% with no transition, updates index, forces reflow, animates transform back to 0 over 500ms, clears isAnimating",
+  "getVisibleCards(): returns cardsPerView+1 cards starting at currentIndex, wrapping around via modulo",
+  "Rendered card: image with group-hover:scale-105 zoom + absolute bottom overlay with translate-y-full → group-hover:translate-y-0 transition"
+ ],
+ "key_features": [
+  "Infinite wrap-around carousel via modulo indexing on the data array",
+  "Configurable cardsPerView (default 3) controlling the visible slot count",
+  "showCarousel toggle: when false, renders cards as a static grid without buttons",
+  "500ms transform-based slide animations driven by direct DOM style mutation (no animation library)",
+  "isAnimating lock prevents overlapping transitions",
+  "Forced reflow (void containerRef.current.offsetWidth) between no-transition and animated states",
+  "Hover-reveal black/80 content overlay per card",
+  "Prev/Next buttons auto-hidden when data.length ≤ cardsPerView",
+  "aria-label='Previous slide' / 'Next slide' on the controls"
+ ],
+ "interactions": [
+  "Click Next → carousel slides left by one card, index advances with wrap-around",
+  "Click Prev → carousel jumps back one (no transition), then animates forward to center",
+  "Hover a card → image scales 1.05 + black overlay rises from bottom (translate-y-full → 0)",
+  "Buttons disabled (isAnimating) during a 500ms slide to prevent overlap"
+ ],
+ "when_to_use": [
+  "Marketing / portfolio image carousels that need a hover-reveal caption pattern",
+  "Product gallery sections with 3-4 cards visible at a time",
+  "Cases where you want a dependency-free carousel (no framer-motion / swiper)",
+  "Editorial sites where each card has an image plus a short text caption hidden until hover"
+ ],
+ "when_not_to_use": [
+  "Apps that need SSR — the carousel mutates containerRef.style directly so it only animates client-side",
+  "Touch-first designs: there's no swipe / drag gesture support, only prev/next buttons",
+  "Cases where you need many cards or virtualization — the approach renders cardsPerView+1 cards only but recomputes getVisibleCards on every render",
+  "Accessibility-critical contexts: the cards themselves are not focusable and arrow-key navigation isn't implemented"
+ ],
+ "accessibility_notes": "Prev/Next buttons have aria-label and disabled states (good), but the card images use alt='' (empty) which means screen readers won't describe them. There is no keyboard equivalent to advancing slides (no arrow-key handler on the carousel root). The hover-reveal caption is only visible on hover, leaving keyboard users without access to the content.",
+ "customization_guide": "Pass a data array of { id, imgUrl, content } and optionally tune cardsPerView (default 3). Set showCarousel=false to disable buttons and render as a static grid. The 64-px image height (h-64), card border radius (rounded-lg), and overlay opacity (bg-black/80) are inline utilities easy to tweak. To add swipe support or arrow-key navigation you'd need to extend the component with touch handlers and a onKeyDown on the root. To support more than 3 visible cards, increase cardsPerView (the cardWidth = 75/cardsPerView math auto-adjusts).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 173,
+ "tags": [
+  "carousel",
+  "card",
+  "image-gallery",
+  "hover-overlay",
+  "infinite-scroll",
+  "responsive",
+  "client-component",
+  "marketing",
+  "editorial",
+  "transform-animation",
+  "prev-next",
+  "modular-arithmetic"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

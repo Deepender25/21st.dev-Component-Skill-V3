@@ -1,0 +1,86 @@
+{
+ "uid": "muntazirzaidi/components/muntazirzaidi/neon-maze/neon-maze",
+ "name": "neon-maze",
+ "slug": "neon-maze",
+ "author": "muntazirzaidi",
+ "source_path": "components/muntazirzaidi/muntazirzaidi__neon-maze__neon-maze.tsx",
+ "url": "https://21st.dev/@muntazirzaidi/components/neon-maze",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen Canvas2D neon maze animation — an isometric grid of cube-like cells with heights driven by a radial sine wave (Math.sin(distance * 0.5 + time)). Each cell is filled with a cyan→magenta linear gradient, stroked in yellow, and connected with white edge lines. A trailing fade (rgba(0,0,0,.1)) creates motion blur as the wave propagates outward.",
+ "design_language": "Cyberpunk neon maze — isometric cube grid with cyan→magenta linear-gradient fills, yellow stroke outlines, and white edge connectors. The radial sine wave creates a pulsing 'ripple from center' effect. Trailing motion blur via semi-transparent black fill each frame.",
+ "aesthetic": "Cyberpunk background-effect for synthwave or gaming pages.",
+ "components_breakdown": [
+  "NeonMaze — root component owning canvasRef and animation lifecycle",
+  "r() — resize handler that sets canvas to window dimensions and redraws",
+  "d() — draw function: computes isometric grid (s = min(w,h)/15), iterates cells, draws cube shapes with gradient fill + yellow stroke + white edges",
+  "a() — animation loop: fills bg with rgba(0,0,0,.1) trail, calls d(), increments t by 0.05, requests next frame",
+  "Cube cell — moveTo/lineTo path creating an isometric cube with height f driven by sin(distance * 0.5 + t)"
+ ],
+ "key_features": [
+  "Canvas2D isometric cube grid animation",
+  "Radial sine wave drives cell heights (Math.sin(distance * 0.5 + t))",
+  "Cyan→magenta linear-gradient fill per cell",
+  "Yellow stroke outline + white edge connectors",
+  "Trailing motion blur via rgba(0,0,0,.1) fill",
+  "Responsive (resizes with window)",
+  "requestAnimationFrame loop with cleanup",
+  "Time variable t increments by 0.05 per frame"
+ ],
+ "interactions": [
+  "Continuous animation (no user input)",
+  "Window resize updates canvas dimensions"
+ ],
+ "when_to_use": [
+  "Synthwave or cyberpunk background-effect",
+  "Gaming landing pages with neon aesthetics",
+  "Demos of Canvas2D isometric grid + sine wave techniques",
+  "Full-screen ambient backgrounds for event or music pages"
+ ],
+ "when_not_to_use": [
+  "Content-dense pages where the animation would distract",
+  "Performance-constrained devices (per-frame Canvas2D redraw)",
+  "Pages needing reduced-motion support (no prefers-reduced-motion guard)"
+ ],
+ "accessibility_notes": "The canvas has no role='img' or aria-label; it's purely decorative and should be aria-hidden='true'. No prefers-reduced-motion guard — the animation runs continuously regardless of user preference.",
+ "customization_guide": "Edit the cell size (s = min/15), the wave frequency (0.5) and time step (0.05), and the gradient colors (cyan rgba(0,255,255,.8) → magenta rgba(255,0,255,.8)) in the d() function. The trail opacity (0.1) controls motion-blur intensity.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 98,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "neon",
+  "maze",
+  "isometric",
+  "sine-wave",
+  "cyberpunk",
+  "animation",
+  "gradient"
+ ],
+ "similar_components": [
+  "muhammad-binsalman/ethereal-beams-hero",
+  "muhammad-binsalman/light-saas-hero-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

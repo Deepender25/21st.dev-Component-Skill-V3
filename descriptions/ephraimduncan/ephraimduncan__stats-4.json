@@ -1,0 +1,96 @@
+{
+ "uid": "ephraimduncan/components/ephraimduncan/stats-4",
+ "name": "stats-4",
+ "slug": "stats-4",
+ "author": "ephraimduncan",
+ "source_path": "components/ephraimduncan/ephraimduncan__stats-4.tsx",
+ "url": "https://21st.dev/@ephraimduncan/components/stats-4",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-05T19:47:40.894812",
+ "original_prompt": "",
+ "what_it_does": "Renders a 3-column grid of stock-ticker stats cards (Alpha Corp, Beta Solutions, Gamma Industries), each showing the company name + ticker symbol, current value, change and percentage change (green for positive, red for negative), and a small Recharts AreaChart sparkline of 15 days of price data with a gradient fill. Bundles inline Card, CardContent, ChartContainer, ChartStyle, and ChartConfig primitives.",
+ "design_language": "shadcn stats grid with sparkline area charts: rounded-xl bordered cards, dt/dd semantic structure, colored value and percentage (green-600/red-600 with dark variants), and a 64px-tall Recharts AreaChart with a vertical gradient fill (5% to 95% opacity). Uses hsl colors for positive (142.1 76.2% 36.3%) and negative (0 72.2% 50.6%).",
+ "aesthetic": "Modern fintech dashboard stats grid with sparklines; clean, color-coded, data-dense.",
+ "components_breakdown": [
+  "Stats10 (default export) — 3-column responsive grid of stock-ticker stats cards with sparkline area charts",
+  "Card / CardContent — inline shadcn Card primitives",
+  "ChartContainer — inline shadcn chart wrapper with ChartContext and ChartStyle for scoped CSS color variables",
+  "ChartStyle — injects per-chart --color-* CSS variables for light/dark themes",
+  "useChart — context hook with helpful error",
+  "data — 15-day price history for 3 stocks",
+  "summary — 3 stock summary objects with name, ticker, value, change, percentageChange, changeType",
+  "sanitizeName — converts company name to a valid SVG gradient id"
+ ],
+ "key_features": [
+  "Responsive 1/2/3-column grid (sm:grid-cols-2 lg:grid-cols-3)",
+  "Colored value and percentage (green for positive, red for negative)",
+  "Recharts AreaChart sparkline per card with vertical gradient fill",
+  "Per-chart scoped CSS color variables via ChartStyle",
+  "dt/dd semantic structure for screen readers",
+  "Ticker symbol in muted-foreground",
+  "Hard-coded 15-day dataset for 3 stocks",
+  "Inline shadcn chart primitives (no external @/components/ui imports)"
+ ],
+ "interactions": [
+  "No interactive behavior — presentational stats grid"
+ ],
+ "when_to_use": [
+  "Fintech dashboards showing stock or asset performance",
+  "Stats grids where a sparkline adds context to a single value",
+  "Anywhere a responsive 3-column data viz card grid fits"
+ ],
+ "when_not_to_use": [
+  "Production without wiring up real data (data is hard-coded)",
+  "Apps with an existing shadcn chart primitive (use external import instead of inline)",
+  "Performance-sensitive pages with many simultaneous charts"
+ ],
+ "accessibility_notes": "Uses semantic dl/dt/dd for the stat list. The chart is decorative and not screen-reader-friendly by default (Recharts SVG). Authors should add aria-label or a visually-hidden data table for critical data. The color (green/red) is the only change cue, which may be insufficient for color-blind users.",
+ "customization_guide": "Edit the data (price history) and summary (stat metadata) arrays. The ChartContainer and ChartStyle primitives can be replaced with imports from your shadcn ui/chart. The change colors (hsl values) are hard-coded — edit for custom palettes.",
+ "dependencies": {
+  "runtime": [
+   "recharts",
+   "lucide-react",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 361,
+ "tags": [
+  "stats",
+  "chart",
+  "area-chart",
+  "sparkline",
+  "recharts",
+  "fintech",
+  "dashboard",
+  "shadcn",
+  "saas",
+  "responsive",
+  "data-viz",
+  "self-contained"
+ ],
+ "similar_components": [
+  "ephraimduncan/stats",
+  "ephraimduncan/stats-cards-with-links",
+  "edwinvakayil/charts"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

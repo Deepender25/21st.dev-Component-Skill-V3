@@ -1,0 +1,77 @@
+{
+ "uid": "gonzalochale/components/gonzalochale/commits-grid",
+ "name": "CommitsGrid",
+ "slug": "CommitsGrid",
+ "author": "gonzalochale",
+ "source_path": "components/gonzalochale/gonzalochale__commits-grid.tsx",
+ "url": "https://21st.dev/@gonzalochale/components/CommitsGrid",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders text as a GitHub-style contribution grid — each character is mapped to a 5x7 pixel pattern (defined in letterPatterns) of highlighted cells inside a CSS-grid of square cells. Non-highlighted cells randomly flash or stay dark, and highlighted cells animate in with random greens (GitHub commit colors) and random animation delays.",
+ "design_language": "GitHub contributions-graph aesthetic — small square cells with subtle borders on a card, green shades (#48d55d, #016d32, #0d4429) for highlighted 'commit' cells, random flash animation on background cells.",
+ "aesthetic": "Developer portfolio Easter egg, GitHub-style",
+ "components_breakdown": [
+  "CommitsGrid: Takes text prop, cleans it (uppercase, strip accents, filter to supported chars), computes grid dimensions, renders the grid of cells with highlight/flash logic",
+  "letterPatterns: Lookup table mapping A–Z, 0–9, Ñ, and space to cell-index arrays for a 5-column-wide 7-row-tall pixel font"
+ ],
+ "key_features": [
+  "Pixel-font rendering using a hardcoded 5x7 letter patterns table",
+  "Random green tints per highlighted cell (--highlight CSS var)",
+  "Random animation delays per cell",
+  "Random 'flash' animation on ~30% of non-highlighted cells",
+  "Accent-insensitive text cleaning (NFD normalize + diacritic strip)",
+  "Responsive grid (smaller gaps and radii on mobile)"
+ ],
+ "interactions": [
+  "Purely visual — no user interaction",
+  "Animations play automatically on mount"
+ ],
+ "when_to_use": [
+  "Developer portfolios with a fun GitHub-themed Easter egg",
+  "Marketing pages for dev tools wanting a recognizable contribution-graph motif",
+  "Open-source project landing pages"
+ ],
+ "when_not_to_use": [
+  "Production text rendering — this is decorative, not legible at small sizes",
+  "Accessibility-critical content (screen readers see nothing meaningful)",
+  "Long strings — grid width scales linearly with text length"
+ ],
+ "accessibility_notes": "The text is rendered purely visually as grid cells with no semantic text node, so screen readers cannot read it. There is no aria-label on the section. Consider adding a visually-hidden text equivalent.",
+ "customization_guide": "Pass any text via the text prop; unsupported characters are silently dropped. Animate-highlight and animate-flash classes must be defined in your CSS (keyframes). Swap commitColors array for different palettes. The pixel font is hardcoded — extending it requires editing letterPatterns.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 179,
+ "tags": [
+  "pixel-art",
+  "github-contributions",
+  "text-effect",
+  "background-effect",
+  "developer",
+  "portfolio",
+  "animation",
+  "grid",
+  "easter-egg"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

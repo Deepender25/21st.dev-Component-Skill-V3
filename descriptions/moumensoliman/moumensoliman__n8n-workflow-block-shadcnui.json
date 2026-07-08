@@ -1,0 +1,92 @@
+{
+ "uid": "moumensoliman/components/moumensoliman/n8n-workflow-block-shadcnui",
+ "name": "n8n-workflow-block-shadcnui",
+ "slug": "n8n-workflow-block-shadcnui",
+ "author": "moumensoliman",
+ "source_path": "components/moumensoliman/moumensoliman__n8n-workflow-block-shadcnui.tsx",
+ "url": "https://21st.dev/@moumensoliman/components/n8n-workflow-block-shadcnui",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders an n8n-style workflow builder canvas where trigger, action, and condition nodes are draggable cards connected by dashed SVG bezier paths. Clicking 'Add Node' appends a random node template (webhook, database query, condition, send email, log event) connected to the previous node, and the canvas grows to fit. Dragging a node uses framer-motion's drag with flushSync to update positions and recompute the connecting lines in real time.",
+ "design_language": "Workflow-studio aesthetic reminiscent of n8n and Zapier — small translucent cards with color-coded borders (emerald/blue/amber/purple/indigo) denoting node type, dashed connection lines, and an uppercase-tracked studio header. Glassy backdrop-blur surfaces sit over a quiet background so the colorful nodes pop. Hover scales nodes by 1.02 and drag scales by 1.05 with a primary ring.",
+ "aesthetic": "Visual automation builder for ops and integration teams.",
+ "components_breakdown": [
+  "N8nWorkflowBlock — root component owning nodes, connections, drag state, and content size",
+  "WorkflowConnectionLine — renders a single dashed cubic-bezier path between two node edges",
+  "Node card — drag handle card with icon, type badge, title, description, and a Connected footer",
+  "Add Node button — appends a random template node and auto-scrolls the canvas to it",
+  "Footer stats — node and connection counts with live aria-live status region"
+ ],
+ "key_features": [
+  "Framer Motion drag with flushSync for synchronous position updates",
+  "SVG dashed bezier connection lines that re-route as nodes move",
+  "Auto-growing canvas content area based on node positions",
+  "Random node template insertion on Add Node click",
+  "Auto-scroll to newly appended nodes",
+  "Color-coded node types via a colorClasses map",
+  "Drag constraints keep nodes within positive coordinates",
+  "Active state badge and live node/connection counters"
+ ],
+ "interactions": [
+  "Drag any node to reposition it; the connecting lines follow in real time",
+  "Click Add Node to append a new connected node and scroll into view",
+  "Hover a node to scale it slightly and reveal a gradient overlay",
+  "Tab to the canvas region (tabIndex=0) for keyboard focus"
+ ],
+ "when_to_use": [
+  "Visual workflow or pipeline builders in SaaS products",
+  "Integration editors where users compose trigger → action chains",
+  "Demos of node-graph interfaces without needing a full graph library",
+  "Educational showcases of framer-motion drag with SVG connectors"
+ ],
+ "when_not_to_use": [
+  "Production graph editors needing hundreds of nodes (no virtualization)",
+  "Workflows requiring node-to-node connection drawing by the user (only Add Node connects)",
+  "Scenes where keyboard-only node manipulation is required"
+ ],
+ "accessibility_notes": "The canvas has role='region' with aria-label and tabIndex=0, nodes use role='article' with descriptive aria-label, and the footer stats use aria-live='polite'; however node dragging is mouse-only with no keyboard move support and the Add Node button is the only fully operable control via keyboard.",
+ "customization_guide": "Extend nodeTemplates to add new node types and update colorClasses to register new accent colors; initialNodes and initialConnections define the seed workflow. The NODE_WIDTH/NODE_HEIGHT constants drive both card sizing and connection-line geometry, so change them together.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 427,
+ "tags": [
+  "workflow",
+  "canvas",
+  "drag-and-drop",
+  "node-graph",
+  "framer-motion",
+  "shadcn",
+  "automation",
+  "devtools",
+  "builder",
+  "svg",
+  "glassmorphism"
+ ],
+ "similar_components": [
+  "moumensoliman/interactive-logs-table-shadcnui"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

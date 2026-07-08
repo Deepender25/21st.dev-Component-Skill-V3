@@ -1,0 +1,88 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/multi-accordion",
+ "name": "multi-accordion",
+ "slug": "multi-accordion",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__multi-accordion.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/multi-accordion",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A compound-component accordion system supporting both single and multiple open modes. Accordion wraps AccordionItem children, cloning each with context-driven isActive state; AccordionHeader toggles via onClick; AccordionPanel animates open with a height spring plus a clip-path polygon reveal on its inner article. Optional AccordionContainer and AccordionWrapper provide layout helpers.",
+ "design_language": "Dark-blue/purple themed accordion: items have a 2px border that highlights indigo on active, headers use a ChevronDown that rotates 180° on open, and panels animate open with a height spring plus a clip-path 'wipe' from top to bottom. The aesthetic leans SaaS-dashboard with dark-mode-first colors (#11112b, #1e2a78, #656fe2).",
+ "aesthetic": "dark SaaS accordion with clip-path reveal",
+ "components_breakdown": [
+  "Accordion: context provider owning activeIndex state; supports `multiple` mode and string/string[] defaultValue",
+  "AccordionItem: bordered container that reads isActive from context and applies active/hover classes",
+  "AccordionHeader: motion.div with onClick toggle, ChevronDown rotation, and optional customIcon",
+  "AccordionPanel: AnimatePresence-wrapped motion.div with height spring + inner motion.article that wipes in via clipPath polygon",
+  "AccordionContainer: optional 2-column grid layout helper",
+  "AccordionWrapper: optional plain div wrapper"
+ ],
+ "key_features": [
+  "Single or multiple open modes via the `multiple` prop",
+  "String or string[] defaultValue for initial open items",
+  "AccordionItem active state highlights indigo border + background",
+  "AccordionHeader ChevronDown rotates 180° on open",
+  "AccordionPanel animates height with a spring (0.3s, no bounce)",
+  "Inner article wipes in via clip-path polygon (top→bottom reveal)",
+  "Compound components with React context — fully composable layout"
+ ],
+ "interactions": [
+  "Click an AccordionHeader to toggle its panel (single mode closes others; multiple mode allows multiple open)",
+  "Panels animate open/closed with height spring + clip-path wipe"
+ ],
+ "when_to_use": [
+  "FAQ sections needing single-open or multi-open accordions",
+  "SaaS dashboard sidebars or settings panels with collapsible groups",
+  "Apps wanting a clip-path reveal animation on accordion panels"
+ ],
+ "when_not_to_use": [
+  "Apps that don't already use motion/react for AnimatePresence",
+  "Cases requiring strict accessibility — headers are motion.div with onClick, no role/tabindex/keyboard handler",
+  "Light-themed sites where the dark-mode-first colors would clash"
+ ],
+ "accessibility_notes": "Headers use motion.div with onClick, not <button>, so they have no keyboard focus, no Enter/Space handler, and no aria-expanded. There is no role='region' on panels, no aria-controls wiring. This is a clear a11y regression — wrap headers in a real <button> or add role/tabindex/onKeyDown if accessibility matters.",
+ "customization_guide": "Compose with <Accordion multiple defaultValue='1'><AccordionItem value='1'><AccordionHeader>…</AccordionHeader><AccordionPanel>…</AccordionPanel></AccordionItem>…</Accordion>. Toggle multiple-open via the `multiple` prop. Style items via the AccordionItem className (active vs inactive border/bg classes). Use AccordionHeader's customIcon prop to replace the ChevronDown. The clip-path reveal timings live in AccordionPanel's two transition objects.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 184,
+ "tags": [
+  "accordion",
+  "collapsible",
+  "compound-components",
+  "react-context",
+  "framer-motion",
+  "clip-path",
+  "dark-theme",
+  "saas",
+  "faq",
+  "animation"
+ ],
+ "similar_components": [
+  "uilayout.contact/multi-selector"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

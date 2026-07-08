@@ -1,0 +1,98 @@
+{
+ "uid": "ElevenLabs/components/ElevenLabs/conversation-bar",
+ "name": "conversation-bar",
+ "slug": "conversation-bar",
+ "author": "ElevenLabs",
+ "source_path": "components/ElevenLabs/ElevenLabs__conversation-bar.tsx",
+ "url": "https://21st.dev/@ElevenLabs/components/conversation-bar",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "Renders a bottom-anchored Card containing a LiveWaveform status pill, mute toggle, keyboard-input toggle, and call/hang-up button — wired to the ElevenLabs `useConversation` hook for WebRTC voice sessions. Toggling the keyboard reveals a textarea that sends user messages and contextual updates to the agent; Enter sends, Shift+Enter inserts a newline.",
+ "design_language": "Restrained shadcn Card with a horizontal control row: a small waveform pill on the left ('Customer Support' label when idle), and a cluster of ghost icon buttons (mute / keyboard / end-call) on the right separated by a vertical divider. The textarea slides in above with a max-height transition. All motion uses cubic-bezier easings for a polished feel.",
+ "aesthetic": "ElevenLabs-style voice-conversation control bar with optional text input.",
+ "components_breakdown": [
+  "ConversationBar — forwardRef component that owns connection state, mute, keyboard-open, and text input",
+  "useConversation hook (from @elevenlabs/react) — manages the WebRTC session lifecycle and message callbacks",
+  "LiveWaveform status pill — shows 'Customer Support' when disconnected, live mic waveform when connected",
+  "Mute toggle button — Mic / MicOff icons with aria-pressed",
+  "Keyboard toggle button — animates between Keyboard and ChevronDown icons with cubic-bezier transitions",
+  "End-call / start-call button — PhoneIcon / XIcon depending on connection state",
+  "Collapsible Textarea — slides in when keyboard is toggled; sends user message on Enter, contextual update while typing"
+ ],
+ "key_features": [
+  "Wraps ElevenLabs `useConversation` WebRTC session management",
+  "Connection state machine: disconnected → connecting → connected → disconnecting",
+  "Live microphone capture via getUserMedia with proper teardown on unmount",
+  "Mute toggle (micMuted prop wired to useConversation)",
+  "Collapsible text input area with smooth max-height transition",
+  "Send-on-Enter, newline-on-Shift+Enter, contextual updates while typing",
+  "LiveWaveform with state-aware opacity (hidden when disconnected, visible when connected)",
+  "Keyboard icon morphs to ChevronDown with dual cubic-bezier transitions",
+  "Callbacks for onConnect, onDisconnect, onError, onMessage, onSendMessage"
+ ],
+ "interactions": [
+  "Click phone icon to start a WebRTC voice session with the configured agentId",
+  "Click X icon to end the active session",
+  "Click mic icon to toggle mute",
+  "Click keyboard icon to reveal/hide the text input area",
+  "Type in the textarea to send contextual updates; press Enter to send as a user message"
+ ],
+ "when_to_use": [
+  "Voice-agent chat interfaces built on ElevenLabs Conversational AI",
+  "Customer support widgets that combine voice + text input",
+  "Any app that needs a single bottom-anchored voice-call control bar",
+  "Demos / prototypes of voice agent UIs with text fallback"
+ ],
+ "when_not_to_use": [
+  "Apps without the `@elevenlabs/react` SDK and a valid agentId",
+  "Use cases needing only text chat (use a plain chat input instead)",
+  "Pages served over HTTP (WebRTC + getUserMedia require a secure context)",
+  "Apps without shadcn Card / Button / Separator / Textarea / LiveWaveform available"
+ ],
+ "accessibility_notes": "Mute and keyboard toggle buttons expose aria-pressed. The textarea is keyboard-navigable with Enter-to-send. The connection state is conveyed visually only — authors should add an aria-live region to announce 'connecting', 'connected', 'disconnected' transitions for screen-reader users.",
+ "customization_guide": "Pass an `agentId` to connect to a specific ElevenLabs agent. The waveform pill label ('Customer Support') is hardcoded — edit the JSX to rebrand. Waveform dimensions, sensitivity, and bar styling inherit from LiveWaveform's defaults; pass through via `waveformClassName`. The keyboard icon transition timing can be tuned via the inline cubic-bezier strings.",
+ "dependencies": {
+  "runtime": [
+   "@elevenlabs/react",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 346,
+ "tags": [
+  "voice-agent",
+  "conversation",
+  "webrtc",
+  "shadcn",
+  "elevenlabs",
+  "microphone",
+  "chat",
+  "media",
+  "card",
+  "voice-ui"
+ ],
+ "similar_components": [
+  "ElevenLabs/voice-button",
+  "ElevenLabs/live-waveform",
+  "ElevenLabs/bar-visualizer"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

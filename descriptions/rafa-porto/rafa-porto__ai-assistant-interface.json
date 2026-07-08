@@ -1,0 +1,95 @@
+{
+ "uid": "rafa-porto/components/rafa-porto/ai-assistant-interface",
+ "name": "AIAssistantInterface",
+ "slug": "ai-assistant-interface",
+ "author": "rafa-porto",
+ "source_path": "components/rafa-porto/rafa-porto__ai-assistant-interface.tsx",
+ "url": "https://21st.dev/@rafa-porto/components/AIAssistantInterface",
+ "preview_url": "https://cdn.21st.dev/rafa-porto/AIAssistantInterface/default/preview.1782988322583.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 11,
+ "created_at": "2026-06-30T06:39:18.646475",
+ "original_prompt": "Pre-built AI assistant / chat input interfaces — Perplexity/ChatGPT-style with command categories and file upload.",
+ "what_it_does": "An AI assistant landing screen with a circular animated gradient logo (SVG with feGaussianBlur filter), a 'Ready to assist you' headline, a chat input box with three toggle-able mode pills (Search, Deep Research, Reason), a mic button, a send button, and an 'Upload Files' row that simulates a 1.5s file upload with three bouncing dots. Below the input are three command category buttons (Learn, Code, Write) that expand a list of clickable prompt suggestions.",
+ "design_language": "Perplexity / ChatGPT-style minimalist white interface with blue-600 accents, soft gray-100/200 borders, and AnimatePresence-driven staggered suggestion reveals. The logo uses an animated SVG gradient with feGaussianBlur for an aurora-blob effect. Mode pills toggle between gray-100 and blue-50/blue-600.",
+ "aesthetic": "Perplexity-style AI assistant landing with animated logo and command categories.",
+ "components_breakdown": [
+  "AIAssistantInterface (named export) — main screen with logo, headline, input, mode toggles, upload, command categories, and suggestion list",
+  "CommandButton — internal motion.button for the Learn/Code/Write category buttons",
+  "commandSuggestions — object with learn/code/write prompt arrays"
+ ],
+ "key_features": [
+  "Animated SVG logo with feGaussianBlur + 'animate-gradient' class for aurora effect",
+  "Three toggle pills: Search, Deep Research, Reason (each toggles a colored state)",
+  "Mic + send buttons; send disabled until input has text",
+  "Simulated file upload with three staggered bouncing dots (1.5s timeout adds 'Document.pdf')",
+  "Removable uploaded-file chips with FileText icon",
+  "Three command category buttons (Learn / Code / Write) that expand a list of clickable suggestions",
+  "AnimatePresence height animation for the suggestions panel"
+ ],
+ "interactions": [
+  "Type in the input field",
+  "Toggle Search / Deep Research / Reason pills",
+  "Click mic button (no handler)",
+  "Click send (logs message, clears input)",
+  "Click Upload Files → 1.5s animated dots → file chip appears",
+  "Click X on a file chip to remove it",
+  "Click Learn / Code / Write to toggle the suggestion panel",
+  "Click a suggestion to populate the input"
+ ],
+ "when_to_use": [
+  "AI assistant product landings (Perplexity / ChatGPT / Claude style)",
+  "Tool launch pages with prompt-suggestion discovery",
+  "Anywhere you want a polished 'ask anything' interface mockup"
+ ],
+ "when_not_to_use": [
+  "Production chat UIs (the send/upload are stubs, not wired to a backend)",
+  "Apps without framer-motion (heavy use of motion + AnimatePresence)",
+  "Mobile-first UIs (the 3-column command grid is desktop-tuned)"
+ ],
+ "accessibility_notes": "Input is a real <input type='text'> with placeholder. Mode pills and command buttons are real <button>s. Suggestions are clickable <li>s but not keyboard-navigable as a listbox. No aria-live for the upload animation or suggestion reveal. The animated logo SVG lacks role='img' and aria-label.",
+ "customization_guide": "commandSuggestions object holds the learn/code/write arrays — edit to add your own prompts. The 1.5s upload simulation is in handleUploadFile; replace with a real file input + fetch. The logo SVG path can be swapped for your brand mark. The mode pills (searchEnabled/deepResearchEnabled/reasonEnabled) only toggle visual state — wire to actual API params.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 513,
+ "tags": [
+  "ai-assistant",
+  "chat",
+  "input",
+  "perplexity",
+  "chatgpt",
+  "framer-motion",
+  "marketing",
+  "landing-page",
+  "minimalist",
+  "blue",
+  "animated",
+  "command-palette"
+ ],
+ "similar_components": [
+  "rafa-porto/CommandPalette",
+  "rafa-porto/LightLogin",
+  "pulseawan/modern-login-signup"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

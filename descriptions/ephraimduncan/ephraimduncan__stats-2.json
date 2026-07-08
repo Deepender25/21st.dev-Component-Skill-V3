@@ -1,0 +1,94 @@
+{
+ "uid": "ephraimduncan/components/ephraimduncan/stats-2",
+ "name": "stats-2",
+ "slug": "stats-2",
+ "author": "ephraimduncan",
+ "source_path": "components/ephraimduncan/ephraimduncan__stats-2.tsx",
+ "url": "https://21st.dev/@ephraimduncan/components/stats-2",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-05T19:47:40.894812",
+ "original_prompt": "",
+ "what_it_does": "Renders a 'Plan overview' header with a starter-plan note and a 'View other plans' link, followed by a 4-column grid of plan-capacity stats cards (Workspaces, Dashboards, Chart widgets, Storage), each showing a Recharts RadialBarChart circular progress ring (capacity %) with the percentage in the center and an 'X of Y used' label beside it.",
+ "design_language": "shadcn plan-overview layout with a heading, muted starter-plan note + external-link, and a responsive 4-column grid of small bordered cards. Each card has an 80x80 RadialBarChart ring (startAngle 90, endAngle -270, barSize 6, cornerRadius 10) with a centered percentage and a side label.",
+ "aesthetic": "Modern SaaS plan-capacity dashboard; clean, ring-chart-driven, link-aware.",
+ "components_breakdown": [
+  "Stats07 (default export) — plan-overview header + 4-column grid of capacity cards with radial bar rings",
+  "Card / CardContent — inline shadcn Card primitives",
+  "ChartContainer — inline shadcn chart wrapper with ChartContext and ChartStyle",
+  "ChartStyle — injects per-chart --color-* CSS variables",
+  "useChart — context hook with helpful error",
+  "data — 4 plan-capacity objects (Workspaces/Dashboards/Chart widgets/Storage) with capacity, current, allowed, and fill",
+  "chartConfig — ChartConfig with capacity label and color"
+ ],
+ "key_features": [
+  "Plan-overview heading with starter-plan note and 'View other plans' external link",
+  "Responsive 1/2/4-column grid (sm:grid-cols-2 lg:grid-cols-4)",
+  "80x80 Recharts RadialBarChart per card with circular progress ring",
+  "Centered percentage label inside each ring",
+  "'X of Y used' label beside each ring",
+  "Per-chart scoped CSS color variables via ChartStyle",
+  "Hard-coded 4-capacity dataset",
+  "Inline shadcn chart primitives (no external @/components/ui imports)"
+ ],
+ "interactions": [
+  "Click 'View other plans' navigates to href"
+ ],
+ "when_to_use": [
+  "Plan-capacity dashboards showing usage vs limits",
+  "SaaS billing or settings pages highlighting quota",
+  "Anywhere a responsive radial-progress stats grid fits"
+ ],
+ "when_not_to_use": [
+  "Production without wiring up real data (data is hard-coded)",
+  "Apps with an existing shadcn chart primitive (use external import instead of inline)",
+  "Cases needing trend over time (only a single capacity % is shown)"
+ ],
+ "accessibility_notes": "Uses semantic dl/dt/dd for the stat list. The radial chart is decorative and not screen-reader-friendly by default. The percentage and 'X of Y used' text are readable. Authors should add aria-label to the chart for completeness.",
+ "customization_guide": "Edit the data array for your plan capacities. The ChartContainer and ChartStyle primitives can be replaced with imports from your shadcn ui/chart. The chart color is var(--primary) — edit for custom palettes.",
+ "dependencies": {
+  "runtime": [
+   "recharts",
+   "lucide-react",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 240,
+ "tags": [
+  "stats",
+  "radial-chart",
+  "progress-ring",
+  "plan-capacity",
+  "recharts",
+  "shadcn",
+  "saas",
+  "dashboard",
+  "responsive",
+  "self-contained",
+  "data-viz"
+ ],
+ "similar_components": [
+  "ephraimduncan/stats-4",
+  "ephraimduncan/stats-cards-with-links",
+  "edwinvakayil/charts"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

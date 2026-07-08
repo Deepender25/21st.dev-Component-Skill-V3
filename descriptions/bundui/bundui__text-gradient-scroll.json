@@ -1,0 +1,86 @@
+{
+ "uid": "bundui/components/bundui/text-gradient-scroll",
+ "name": "TextGradientScroll",
+ "slug": "text-gradient-scroll",
+ "author": "bundui",
+ "source_path": "components/bundui/bundui__text-gradient-scroll.tsx",
+ "url": "https://21st.dev/@bundui/components/text-gradient-scroll",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a paragraph of text where each word (or letter, by type='letter') fades from a faint ghost to full opacity as the user scrolls the element through the viewport. A context provides shared opacity settings, and each Char/Word uses framer-motion's useTransform on scrollYProgress to map its slice of the scroll range to a 0..1 opacity.",
+ "design_language": "Editorial scroll-reveal typography — each character has a ghosted twin underneath that fades from 10% to invisible, while the active character fades in from 0 to 100%. The effect is restrained and book-like rather than flashy.",
+ "aesthetic": "Subtle scroll-driven text fade-in with ghost underlay",
+ "components_breakdown": [
+  "TextGradientScroll (named export): top-level paragraph that splits text into words and provides a context with textOpacity and type",
+  "Word: renders a word with a ghosted absolute copy and a motion.span whose opacity tracks the scroll range",
+  "Letter: splits a word into characters and renders each as a Char",
+  "Char: per-character ghost + motion.span with opacity driven by useTransform",
+  "useGradientScroll: hook to read textOpacity from context",
+  "TextGradientScrollContext: React context for sharing opacity settings"
+ ],
+ "key_features": [
+  "Two granularity modes: word or letter (default)",
+  "Three ghost opacity levels: none, soft (10%), medium (30%)",
+  "Per-character scroll range mapping via useTransform",
+  "scrollYProgress offset start center / end center for mid-viewport activation",
+  "CSS transition on opacity for smooth interpolation"
+ ],
+ "interactions": [
+  "Scroll vertically: characters fade in progressively as they cross the viewport center",
+  "No hover or click interactions"
+ ],
+ "when_to_use": [
+  "Long-form article intros or manifestos where each line should feel earned",
+  "Editorial landing pages with a strong typographic statement",
+  "Storytelling sections that benefit from scroll-driven pacing"
+ ],
+ "when_not_to_use": [
+  "Short labels or buttons where the effect is overkill",
+  "Body copy that users need to skim quickly",
+  "Mobile pages with momentum scroll — the effect can lag behind fast scrolls"
+ ],
+ "accessibility_notes": "The ghosted duplicate text is rendered in the DOM, so screen readers may announce each character or word twice. Consider adding aria-hidden to the ghost layer or rendering the full text in a visually-hidden element for assistive tech.",
+ "customization_guide": "Pass text, optional type ('word' or 'letter'), and textOpacity ('none' | 'soft' | 'medium'). Style the paragraph via className. The scroll offset and opacity range are hard-coded — adjust the useScroll offset prop to change when activation begins.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 146,
+ "tags": [
+  "text-effect",
+  "scroll-animation",
+  "fade",
+  "typography",
+  "framer-motion",
+  "editorial",
+  "reveal",
+  "opacity",
+  "interactive",
+  "tailwind"
+ ],
+ "similar_components": [
+  "bucharitesh/split-text-effect",
+  "magicui/text-reveal"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

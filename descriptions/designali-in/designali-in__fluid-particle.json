@@ -1,0 +1,89 @@
+{
+ "uid": "designali-in/components/designali-in/fluid-particle",
+ "name": "FluidParticles",
+ "slug": "fluid-particle",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__fluid-particle.tsx",
+ "url": "https://21st.dev/@aliimam/components/fluid-particle",
+ "preview_url": "https://cdn.21st.dev/user_2rO0IUQINTfBex4xN8Ghho5dpr4/fluid-particle/default/preview.1745329321946.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 44,
+ "likes": 0,
+ "bookmarks": 190,
+ "created_at": "2025-04-20T16:59:56.864938",
+ "original_prompt": "A fluid particle background made with SVGs, fully customizable using Tailwind CSS.",
+ "what_it_does": "Renders a full-window canvas particle field where particles repel away from the cursor within an interaction distance and spring back to their base positions. Particles change color when active; clicking or holding the cursor still for `hoverDelay` ms triggers an expanding circular 'blast' that shoves nearby particles outward with extra velocity and a hot blue tint. Density, particle size, colors, blast radius, hover delay and interaction distance are all configurable.",
+ "design_language": "Generative particle playground on a 2D canvas with 'lighter' compositing for additive glow. The look is reactive-ink — quiet dots that spring to life and color near the cursor, then settle back.",
+ "aesthetic": "Interactive fluid-particle field with mouse-repel and click-to-blast.",
+ "components_breakdown": [
+  "FluidParticles: exported component with particleDensity, particleSize, particleColor, activeColor, maxBlastRadius, hoverDelay, interactionDistance props",
+  "Particle class: position, base position, density, velocity, friction; update() handles mouse repel, spring-back, blast force and color",
+  "init: sets up canvas (with DPR scaling), resize handler, mousemove (throttled), touchmove/touchstart/touchend, click listeners, and starts the rAF loop",
+  "triggerBlast: animates an expanding blast radius using easeOutQuad over 300ms",
+  "animate: clears canvas and updates every particle each frame"
+ ],
+ "key_features": [
+  "Particles repel from cursor within interactionDistance with density-weighted force",
+  "Spring-back to base position when far from cursor",
+  "Click or hover-still triggers an expanding blast with eased radius and hot-color tint",
+  "Mousemove throttled to 10ms; touch events for mobile",
+  "Device pixel ratio aware for crisp rendering",
+  "Additive 'lighter' compositing for glow",
+  "Configurable density, sizes, colors, blast radius, hover delay, interaction distance"
+ ],
+ "interactions": [
+  "Mousemove repels nearby particles and tints them activeColor",
+  "Click triggers a blast at the cursor",
+  "Hovering still for hoverDelay also triggers a blast",
+  "Touch drag and touchstart supported on mobile"
+ ],
+ "when_to_use": [
+  "Interactive hero backgrounds that respond to cursor and click",
+  "Playful product landing pages wanting a tactile, alive feel",
+  "Creative portfolio sections that reward exploration"
+ ],
+ "when_not_to_use": [
+  "Performance-tight pages — particles scale with window area divided by density",
+  "Accessibility-sensitive contexts (no reduced-motion guard)",
+  "Apps that need SSR-friendly content (mouse/canvas only work client-side)"
+ ],
+ "accessibility_notes": "Decorative canvas with no aria-hidden or role. No prefers-reduced-motion guard. The click-blast may surprise keyboard-only users since it's pointer-driven.",
+ "customization_guide": "Tune particleDensity (lower = more particles), particleSize, particleColor/activeColor, maxBlastRadius, hoverDelay and interactionDistance via props. Adjust friction, density and spring easing by editing the Particle class. The window-level event listeners don't clean up properly (removeEventListener with new arrow functions) — fix for production.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 327,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "particle",
+  "interactive",
+  "mouse-tracking",
+  "blast",
+  "fluid",
+  "physics",
+  "client-only"
+ ],
+ "similar_components": [
+  "designali-in/bouncing-balls",
+  "designali-in/particle-animation",
+  "designali-in/spark-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

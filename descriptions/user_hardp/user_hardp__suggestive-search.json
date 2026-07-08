@@ -1,0 +1,95 @@
+{
+ "uid": "user_hardp/components/user_hardp/suggestive-search",
+ "name": "suggestive-search",
+ "slug": "suggestive-search",
+ "author": "user_hardp",
+ "source_path": "components/user_hardp/user_hardp__suggestive-search.tsx",
+ "url": "https://21st.dev/@user_hardp/components/suggestive-search",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A pill-shaped search input that overlays an animated placeholder suggestion onto an empty, unfocused input. Cycles through a list of suggestion strings with three built-in effects — typewriter (reveal-mask width animation + blinking cursor), slide (text enters from top, exits to bottom), or fade (crossfade in/out). Uses a canvas measureText call to compute the longest suggestion's pixel width and sets a min-width so the input never collapses mid-cycle. Honors `prefers-reduced-motion` by skipping animation and just cycling suggestions on a timer.",
+ "design_language": "Minimal shadcn-influenced aesthetic — `border border-border rounded-full py-2 px-4`, muted-foreground suggestion text, optional leading/trailing icons. The overlay is absolutely positioned between the leading icon and trailing icon using measured offsets from `getComputedStyle` so the typewriter cursor aligns with the input text.",
+ "aesthetic": "Marketing-hero or app-header search bar with animated placeholder suggestions.",
+ "components_breakdown": [
+  "SuggestiveSearch: main orchestrator — handles input state, focus, suggestion cycling, overlay positioning, and reduced-motion",
+  "TypewriterEffect: width-mask animation with blinking cursor (typing → paused → deleting)",
+  "SlideEffect: vertical slide enter/exit (enter → pause → exit)",
+  "FadeEffect: opacity crossfade (fadeIn → hold → fadeOut)",
+  "EffectRendererProps: shared contract for built-in or custom effects",
+  "BuiltinEffect: 'typewriter' | 'slide' | 'fade' | 'none'"
+ ],
+ "key_features": [
+  "Three built-in effects (typewriter, slide, fade) plus custom EffectComponent override",
+  "Canvas measureText computes min-width to prevent input collapsing during animation",
+  "ResizeObserver keeps overlay offsets in sync with layout changes",
+  "Honors prefers-reduced-motion (skips animation, cycles on a timer)",
+  "Configurable type/delete/pause durations",
+  "animateMode 'infinite' (loop forever) or 'once' (stop on last suggestion)",
+  "Optional leading/trailing icon props"
+ ],
+ "interactions": [
+  "Input empty + unfocused: overlay shows animated suggestions",
+  "Input focused or has text: overlay disappears",
+  "Each effect has its own enter/pause/exit phases wired via onAnimationComplete",
+  "Reduced-motion users see plain text cycling without animation"
+ ],
+ "when_to_use": [
+  "Hero search bars on landing pages where example queries guide users",
+  "App-header search that hints at available search types ('Search movies', 'Search users')",
+  "Empty states in search-driven UIs where examples reduce blank-page friction"
+ ],
+ "when_not_to_use": [
+  "In forms where the placeholder carries actual field instructions (the animation is distracting)",
+  "On mobile where canvas measurement adds overhead",
+  "Where keyboard-only users would miss the cycling suggestions (they still see the first one)"
+ ],
+ "accessibility_notes": "Input has `aria-label=\"search\"` and the overlay is `aria-hidden` so screen readers announce the input cleanly. Reduced-motion users get a non-animated text cycle. The overlay is pointer-events-none so it doesn't intercept focus.",
+ "customization_guide": "Pass `suggestions` (string array), `effect` ('typewriter'|'slide'|'fade'|'none'), or `EffectComponent` for a custom effect. Tune timing with `typeDurationMs`, `deleteDurationMs`, `pauseAfterTypeMs`. Use `animateMode='once'` to stop on the last suggestion. Override styling via `className` on the pill container.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 635,
+ "tags": [
+  "search",
+  "input",
+  "typewriter",
+  "animation",
+  "framer-motion",
+  "tailwind",
+  "shadcn",
+  "placeholder",
+  "reduced-motion",
+  "marketing",
+  "hero-search",
+  "accessibility",
+  "form-input",
+  "motion"
+ ],
+ "similar_components": [
+  "user_hardp/switch-button",
+  "user_hardp/sparkle-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

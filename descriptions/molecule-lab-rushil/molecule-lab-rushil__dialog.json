@@ -1,0 +1,93 @@
+{
+ "uid": "molecule-lab-rushil/components/molecule-lab-rushil/dialog",
+ "name": "dialog",
+ "slug": "dialog",
+ "author": "molecule-lab-rushil",
+ "source_path": "components/molecule-lab-rushil/molecule-lab-rushil__dialog.tsx",
+ "url": "https://21st.dev/@molecule-lab-rushil/components/dialog",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Exports a complete shadcn-style Dialog primitive family (Dialog, DialogTrigger, DialogPortal, DialogOverlay, DialogClose, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription) built on Radix Dialog with framer-motion entrance/exit animations: overlay fades + blurs in, content springs in with perspective(500px) rotateY(30deg) scale(0.8) → identity. Includes a configurable close button (X) with sr-only label.",
+ "design_language": "Animated shadcn Dialog with a 3D perspective entrance — overlay fades with a 4px blur, content springs from rotateY(30deg) scale(0.8) with blur(4px) to identity. Close button is a top-right X with sr-only 'Close' label. Built on Radix Dialog primitives + motion/react.",
+ "aesthetic": "Animated shadcn dialog with 3D perspective entrance",
+ "components_breakdown": [
+  "Dialog — context provider wrapping Radix DialogPrimitive.Root with controlled/uncontrolled state + animated flag",
+  "DialogTrigger / DialogPortal / DialogClose — Radix primitives with data-slot attributes",
+  "DialogOverlay — motion.div with opacity + filter:blur entrance/exit (animated toggle)",
+  "DialogContent — AnimatePresence-driven motion.div with perspective(500px) rotateY(30deg) scale(0.8) entrance, optional X close button",
+  "DialogHeader / DialogFooter — layout helpers (header center→left, footer column→row)",
+  "DialogTitle / DialogDescription — Radix Title + Description with shadcn classes"
+ ],
+ "key_features": [
+  "Built on Radix Dialog (aria, focus trap, Escape, portal)",
+  "Controlled (open + onOpenChange) or uncontrolled state",
+  "Optional `animated` flag (default true) to disable motion",
+  "Overlay: opacity 0→1 + filter blur(4px)→blur(0px) over 0.2s easeInOut",
+  "Content: perspective(500px) rotateY(30deg) scale(0.8) + blur(4px) → identity spring (stiffness 150, damping 25)",
+  "Optional showCloseButton (default true) with X icon + sr-only 'Close' label",
+  "DialogHeader/Footer/Title/Description with shadcn classes",
+  "data-slot attributes for downstream styling hooks"
+ ],
+ "interactions": [
+  "Click trigger -> opens dialog with 3D spring entrance",
+  "Click X close button -> closes dialog with reverse animation",
+  "Click backdrop -> closes dialog (Radix behavior)",
+  "Press Escape -> closes dialog (Radix behavior)",
+  "Focus is trapped inside the dialog (Radix behavior)"
+ ],
+ "when_to_use": [
+  "SaaS apps needing an animated modal/dialog primitive",
+  "Design systems built on shadcn + Radix + motion/react",
+  "Anywhere a polished 3D-perspective dialog entrance fits",
+  "Apps needing controlled or uncontrolled open state"
+ ],
+ "when_not_to_use": [
+  "Apps without @radix-ui/react-dialog or motion/react",
+  "Reduced-motion contexts (the `animated=false` flag is the only fallback)",
+  "Apps where the 3D rotateY entrance would feel out of place"
+ ],
+ "accessibility_notes": "Built on Radix Dialog so it inherits role='dialog', aria-modal, focus trap, Escape-to-close and portal rendering. The close button has sr-only 'Close' text. DialogTitle and DialogDescription use Radix primitives with proper aria. The `animated` flag lets consumers disable motion.",
+ "customization_guide": "Pass open + onOpenChange for controlled mode, or leave uncontrolled. Set animated={false} to disable motion. Set showCloseButton={false} to hide the X. Override content classes via className. The spring (stiffness 150, damping 25) and entrance transform (rotateY 30deg, scale 0.8) are in DialogContent.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-dialog",
+   "lucide-react",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 251,
+ "tags": [
+  "dialog",
+  "modal",
+  "radix-ui",
+  "framer-motion",
+  "motion",
+  "shadcn",
+  "spring-animation",
+  "3d-perspective",
+  "accessibility",
+  "primitive",
+  "design-system"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

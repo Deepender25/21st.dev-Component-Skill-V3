@@ -1,0 +1,75 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/moving-dot-card",
+ "name": "moving-dot-card",
+ "slug": "moving-dot-card",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__moving-dot-card.tsx",
+ "url": "https://21st.dev/@thanh/components/moving-dot-card",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/moving-dot-card/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/moving-dot-card/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 926,
+ "likes": 0,
+ "bookmarks": 1302,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a stat card with an animated count-up number and decorative dot + ray",
+ "what_it_does": "Renders a small stat card showing a count-up number (default target 777000, duration 2000ms) formatted as 'k' for thousands. The card has an outer moving dot, an inner card with a ray accent, four hairline corner brackets (.line.topl/leftl/bottoml/rightl), a 'Views' label, and the formatted number. All visual styling is referenced via class names (outer, dot, card, ray, etc.) but the actual CSS is not in this file.",
+ "design_language": "Minimalist stat card with hairline corner brackets and a single decorative dot/ray — looks like a Cyberpunk/HUD telemetry tile. The component only renders markup; the actual visual styling lives in an external stylesheet (not included in source). The aesthetic is reminiscent of sci-fi dashboards.",
+ "aesthetic": "Sci-fi HUD stat card with a count-up number and corner brackets.",
+ "components_breakdown": [
+  "DotCard (default export) — count-up animation hook + JSX card with dot, ray, count, label, and four corner lines"
+ ],
+ "key_features": [
+  "Count-up animation from 0 to target (default 777000) over duration ms with 50ms tick interval",
+  "Number formatting: <1000 shown as-is, ≥1000 shown as `${count/1000}k`",
+  "Decrement-aware interval with cleanup on unmount",
+  "Configurable target and duration props",
+  "Markup for dot, ray, and four corner brackets (CSS-dependent)"
+ ],
+ "interactions": [
+  "On mount — count animates from 0 to target over the duration",
+  "No other interactions (visual-only card)"
+ ],
+ "when_to_use": [
+  "Stat cards on dashboards or landing pages that want a count-up reveal",
+  "Social proof widgets showing views, downloads, or followers",
+  "Anywhere a sci-fi/HUD telemetry tile aesthetic fits"
+ ],
+ "when_not_to_use": [
+  "Without the missing CSS file — the visual styling (.outer, .dot, .card, .ray, .line) is undefined",
+  "Apps that need accessibility for the count-up (no aria-live region)",
+  "Performance-critical contexts where many cards animate simultaneously"
+ ],
+ "accessibility_notes": "The number is plain text, but the count-up animation runs every 50ms and has no aria-live region, so screen-reader users would hear either nothing or noisy updates. There are no semantic landmarks beyond the wrapping div.",
+ "customization_guide": "Pass target and duration props to control the count-up. The class names (.outer, .dot, .card, .ray, .line.topl, etc.) imply an external stylesheet you'll need to provide or replicate. The display logic formats values ≥1000 as 'k'.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 39,
+ "tags": [
+  "card",
+  "stat",
+  "count-up",
+  "animation",
+  "dashboard",
+  "hud",
+  "sci-fi",
+  "marketing",
+  "minimalist"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

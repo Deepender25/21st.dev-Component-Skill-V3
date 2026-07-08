@@ -1,0 +1,82 @@
+{
+ "uid": "montekkundan/components/montekkundan/knot-animation",
+ "name": "knot-animation",
+ "slug": "knot-animation",
+ "author": "montekkundan",
+ "source_path": "components/montekkundan/montekkundan__knot-animation.tsx",
+ "url": "https://21st.dev/@montekkundan/components/knot-animation",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an ASCII-art rotating trefoil knot in an 80x40 character grid by sampling the parametric trefoil curve, building a tube around it via tangent/normal/binormal frames, and projecting each tube point with 2-axis rotation (X + Y) and a z-buffer. Per-point lighting via dot product with a (-1, 1, -1) light maps to an 11-char brightness ramp (.,-~:;=!*#$@). Optional colored tube segments cycle through an 8-color palette.",
+ "design_language": "Retro terminal / demoscene aesthetic — ASCII art trefoil knot in a monospace <pre> with an 11-character brightness ramp for shading and optional 8-color palette cycling through tube segments. The math: trefoil curve C(u) = (sin u + 2 sin 2u, cos u - 2 cos 2u, -sin 3u), with a tube of radius 0.3 built via Frenet-like frame (tangent, normal, binormal).",
+ "aesthetic": "Retro terminal ASCII-art trefoil knot",
+ "components_breakdown": [
+  "KnotAnimation (named export) — main component with A/B rotation state and renderFrame function",
+  "Vector helpers (vadd, vmul, vdot, vnorm, cross) — 3D vector math for the Frenet frame",
+  "renderFrame — samples trefoil curve, builds tube via T/N/B frame, 2-axis rotation, perspective projection, z-buffer, lighting → ASCII ramp → JSX",
+  "Interval loop — setInterval(30ms) increments A and B and re-renders"
+ ],
+ "key_features": [
+  "80x40 character ASCII grid in a monospace <pre>",
+  "Parametric trefoil knot curve (sin u + 2 sin 2u, cos u - 2 cos 2u, -sin 3u)",
+  "Tube of radius 0.3 built via tangent/normal/binormal frame",
+  "11-character brightness ramp (.,-~:;=!*#$@) for shading",
+  "Per-point lighting via dot product with (-1, 1, -1) light",
+  "2-axis rotation (X + Y) with configurable speedA (default 0.04) and speedB (default 0.02)",
+  "Z-buffer for correct depth sorting",
+  "Optional 8-color palette cycling through tube segments (red/green/yellow/blue/purple/orange/teal/lime)",
+  "u step 0.06, v step 0.2 for tube sampling density"
+ ],
+ "interactions": [],
+ "when_to_use": [
+  "Retro / terminal-themed hero backgrounds",
+  "Math / physics demos showcasing parametric curves",
+  "Demoscene-style portfolio pieces",
+  "Anywhere an ASCII-art trefoil knot fits the brand"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices (setInterval re-renders 3200 spans every 30ms)",
+  "Apps where the retro aesthetic clashes with the brand",
+  "Pages requiring reduced-motion (no fallback)"
+ ],
+ "accessibility_notes": "The knot is purely decorative ASCII art in a <pre> with no semantic content or aria-label. The continuous setInterval re-render has no prefers-reduced-motion fallback. Consider adding aria-hidden='true' and a reduced-motion check that disables the interval.",
+ "customization_guide": "Tune color, speedA and speedB props. The COLOR_PALETTE array (8 colors), ramp string (11 chars), R (tube radius 0.3) and the u/v step sizes (0.06, 0.2) at the top control the knot's appearance. Adjust W and H for a different grid size.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 180,
+ "tags": [
+  "ascii-art",
+  "3d",
+  "knot",
+  "trefoil",
+  "retro",
+  "terminal",
+  "demoscene",
+  "animation",
+  "background-effect",
+  "software-3d",
+  "parametric"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

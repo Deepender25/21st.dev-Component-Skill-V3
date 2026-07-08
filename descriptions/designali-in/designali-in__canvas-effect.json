@@ -1,0 +1,98 @@
+{
+ "uid": "designali-in/components/designali-in/canvas-effect",
+ "name": "CanvasRevealEffect",
+ "slug": "canvas-effect",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__canvas-effect.tsx",
+ "url": "https://21st.dev/@aliimam/components/canvas-effect",
+ "preview_url": "https://cdn.21st.dev/designali-in/canvas-effect/default/preview.1755486352962.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2340,
+ "likes": 0,
+ "bookmarks": 2780,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "A MagicUI-style canvas reveal effect that renders a Three.js full-viewport Canvas running a custom GLSL3 dot-matrix shader. The shader draws dots at u_total_size grid intervals, colors them from up to 3 input colors, varies opacity across 10 u_opacities slots selected by a random per-cell offset, and applies a reveal-from-center animation driven by u_time. Accepts animationSpeed, opacities, colors, containerClassName, dotSize props.",
+ "design_language": "MagicUI CanvasRevealEffect — full-bleed Three.js canvas rendering a dot-matrix shader that reveals outward from center. The shader uses center-x/center-y grid offset, random per-cell show_offset for jittered reveal timing, and a custom intro_offset math for the radial reveal sweep.",
+ "aesthetic": "Dot-matrix canvas reveal effect — MagicUI-style.",
+ "components_breakdown": [
+  "CanvasRevealEffect: exported component accepting animationSpeed, opacities, colors, containerClassName, dotSize.",
+  "DotMatrix: inner component managing uniforms (u_colors, u_opacities, u_total_size, u_dot_size) and rendering a Shader.",
+  "Shader: Three.js <Canvas> wrapper instantiating ShaderMaterial.",
+  "ShaderMaterial: useFrame-driven mesh that updates u_time uniform; uses GLSL3, CustomBlending, SrcAlphaFactor, OneFactor for additive-like blending.",
+  "GLSL vertex shader: maps position to fragCoord via u_resolution.",
+  "GLSL fragment shader: dot grid + random per-cell offset + opacity selection from u_opacities[10] + color selection from u_colors[6].",
+  "Custom shader snippet: intro_offset radial reveal math injected via shader prop."
+ ],
+ "key_features": [
+  "Three.js GLSL3 shader with custom blending (SrcAlphaFactor + OneFactor)",
+  "Up to 3 input colors mapped to 6 color slots for variation",
+  "10 opacity slots selected per-cell by random show_offset",
+  "Radial reveal-from-center animation via intro_offset and u_time",
+  "Configurable animationSpeed (0.1 slow - 1.0 fast)",
+  "60fps maxFps cap on the rAF loop",
+  "MagicUI-style API for drop-in usage"
+ ],
+ "interactions": [
+  "Passive — reveal animation runs continuously"
+ ],
+ "when_to_use": [
+  "Card hover backgrounds that reveal a dot-matrix pattern from center",
+  "Hero section dividers needing a kinetic visual",
+  "MagicUI-style feature accents"
+ ],
+ "when_not_to_use": [
+  "Apps without @react-three/fiber and three installed",
+  "Performance-constrained devices — full-canvas shader is GPU-heavy",
+  "Sections needing many small instances — each Canvas has its own WebGL context"
+ ],
+ "accessibility_notes": "Pure decorative canvas; no semantics, no aria. Mark aria-hidden='true'. The animation has no prefers-reduced-motion guard — add one for vestibular safety.",
+ "customization_guide": "Pass colors as [[r,g,b], ...] (default [[0,255,255]]). Pass opacities as a 10-element number array (default gradients from 0.3 to 1). Pass animationSpeed (0.1 slow - 1.0 fast). Pass dotSize (default 3) for dot radius. The custom shader snippet (intro_offset math) can be overridden via the inner DotMatrix's shader prop.",
+ "dependencies": {
+  "runtime": [
+   "@react-three/fiber",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 309,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "three-js",
+  "glsl",
+  "dot-matrix",
+  "magicui",
+  "reveal-animation",
+  "shader",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/shader-animation",
+  "designali-in/gradient-wave",
+  "designali-in/pixel-grid"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props",
+   "tailwind-classes"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

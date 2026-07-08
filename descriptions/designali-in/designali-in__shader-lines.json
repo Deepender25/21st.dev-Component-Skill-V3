@@ -1,0 +1,90 @@
+{
+ "uid": "designali-in/components/designali-in/shader-lines",
+ "name": "shader-lines",
+ "slug": "shader-lines",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__shader-lines.tsx",
+ "url": "https://21st.dev/@aliimam/components/shader-lines",
+ "preview_url": "https://cdn.21st.dev/designali-in/shader-lines/default/preview.1755486352921.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 1987,
+ "likes": 0,
+ "bookmarks": 2245,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "Dynamically loads Three.js from a CDN (cdnjs r89), then renders a full-screen fragment shader that mosaics the UV space into a 4x2 grid and draws fract-driven concentric line patterns inside each cell. The result is a tiled, animated grid of colored ripples whose hue channels are swapped relative to the sister shader-animation component.",
+ "design_language": "Generative pixel-tiled shader art. Dark canvas, additive concentric ripples inside coarse mosaic cells — reads as a low-res CRT or retrowave mosaic.",
+ "aesthetic": "Mosaic / pixelated shader art with retro-arcade color cycling.",
+ "components_breakdown": [
+  "ShaderAnimation: client component that injects a <script> tag to load Three.js r89 from cdnjs.",
+  "initThreeJS: builds camera, scene, PlaneBufferGeometry, ShaderMaterial, renderer, and resize handler.",
+  "Fragment shader: random() helpers, mosaic UV floor() quantization, then a 5x3 RGB-channel ring loop.",
+  "Mouse/touch handlers (onMousemove) scaffold trails system but unused without external renderCanvas caller."
+ ],
+ "key_features": [
+  "CDN-loaded Three.js r89 (no npm install required)",
+  "Mosaic pixelization via vScreenSize floor() quantization in fragment shader",
+  "Per-channel fract-based ring pattern with random phase offset",
+  "Window-resize aware renderer with resolution uniform sync"
+ ],
+ "interactions": [
+  "Passive — animation only; no user-input hooks"
+ ],
+ "when_to_use": [
+  "Quick ambient shader demos without bundling three.js",
+  "Retro-arcade themed backgrounds with low-resolution mosaic feel",
+  "Showcase pages that lean into demoscene aesthetics"
+ ],
+ "when_not_to_use": [
+  "Production apps — CDN script injection is fragile and r89 is ancient",
+  "Apps with strict CSP that disallows inline external scripts",
+  "Performance-sensitive mobile contexts"
+ ],
+ "accessibility_notes": "Decorative canvas only; no semantics, no aria. Provide static alternative content for screen readers.",
+ "customization_guide": "Adjust the fMosaicScal and vScreenSize vec2 in the fragment shader to change tile density. The lineWidth (0.0008) controls ring thinness; the fract() multiplier changes ripple count per cell. Swap CDN url for a pinned Three.js version to lock behavior.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "moderate",
+ "lines_of_code": 177,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "glsl",
+  "mosaic",
+  "pixelation",
+  "generative-art",
+  "cdn-loaded",
+  "retro",
+  "ambient",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/shader-animation",
+  "designali-in/web-gl-shader",
+  "designali-in/dithering-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

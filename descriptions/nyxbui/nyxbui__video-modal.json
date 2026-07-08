@@ -1,0 +1,96 @@
+{
+ "uid": "nyxbui/components/nyxbui/video-modal",
+ "name": "VideoModal",
+ "slug": "video-modal",
+ "author": "nyxbui",
+ "source_path": "components/nyxbui/nyxbui__video-modal.tsx",
+ "url": "https://21st.dev/@nyxbui/components/video-modal",
+ "preview_url": "https://cdn.21st.dev/nyxbui/video-modal/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A full-screen video modal built on Radix Dialog with a backdrop-blur-xl overlay, mobile and desktop close buttons (X icons), a VideoPlayer that switches to 'playing' state on click (hiding preview/play button), VideoPreview and VideoPlayButton overlays that fade out during playback, and a max-w-5xl aspect-video player container.",
+ "design_language": "Cinematic full-screen video modal with backdrop-blur-xl overlay, subtle border treatment (gray-950/[.1] / dark:gray-50/[.1]), rounded-2xl, and shadow-xl on the video itself. Mobile and desktop close button placement differs (top-right on mobile, hidden on lg with desktop close button visible).",
+ "aesthetic": "cinematic full-screen video modal with play state transitions",
+ "components_breakdown": [
+  "VideoModal (Root), VideoModalTrigger, VideoModalPortal, VideoModalClose: re-exports of Radix Dialog primitives",
+  "VideoModalOverlay: backdrop-blur-xl fixed inset-0 z-50 with fade animations",
+  "VideoModalContent: centered full-screen content with desktop + mobile CloseIcon, max-w-5xl inner container",
+  "VideoModalTitle / VideoModalDescription: styled title/description with responsive font sizes",
+  "VideoPreview: absolute overlay shown when not playing (z-10, fades out when .playing)",
+  "VideoPlayButton: absolute overlay with play button (z-20, fades out when .playing)",
+  "VideoPlayer: group container with isPlaying state, applies 'playing' class to trigger preview/play-button hiding",
+  "VideoModalVideo: static video container (no play state)",
+  "CloseIcon: rounded-full close button with responsive mobile/desktop visibility"
+ ],
+ "key_features": [
+  "Built on @radix-ui/react-dialog (accessible, focus-trapped)",
+  "Backdrop-blur-xl overlay with custom fade animations (animate-modal-fade-in/out)",
+  "Slide-in/out animations on content (slide-in-from-left/top 50%)",
+  "VideoPlayer click sets isPlaying=true, applies 'playing' class to group",
+  "VideoPreview + VideoPlayButton fade out (opacity 0, pointer-events-none) when .playing",
+  "Separate mobile (top-right lg:hidden) and desktop (hidden lg:block) close buttons",
+  "sr-only 'Close' label on close button",
+  "Aspect-video max-w-4xl video containers with rounded-xl + shadow-xl"
+ ],
+ "interactions": [
+  "Click VideoModalTrigger opens modal",
+  "Click VideoPlayer area starts playback (sets isPlaying=true, hides preview/play button)",
+  "Click CloseIcon (mobile or desktop) closes modal",
+  "Press Escape closes modal (Radix Dialog default)",
+  "Backdrop click closes modal (Radix Dialog default)"
+ ],
+ "when_to_use": [
+  "Product demo video showcases",
+  "Marketing landing page video CTAs",
+  "Tutorial/onboarding video modals",
+  "Portfolio video reel popups"
+ ],
+ "when_not_to_use": [
+  "Apps without @radix-ui/react-dialog installed",
+  "Inline video players (this is a modal)",
+  "Mobile-required autoplay (modal is full-screen and play is click-triggered)"
+ ],
+ "accessibility_notes": "Built on Radix Dialog which provides focus trapping, Escape-to-close, and proper ARIA. CloseIcon has sr-only 'Close' label. VideoPlayButton lacks aria-label for the play action. Video element itself should have captions/transcript for accessibility.",
+ "customization_guide": "Compose as: <VideoModal><VideoModalTrigger>Open</VideoModalTrigger><VideoModalContent><VideoModalTitle>...</VideoModalTitle><VideoModalDescription>...</VideoModalDescription><VideoPlayer><VideoPreview>...</VideoPreview><VideoPlayButton>...</VideoPlayButton>{video element}</VideoPlayer></VideoModalContent></VideoModal>. Adjust max-w-5xl container for wider/narrower modals. Customize close icon by editing the SVG path.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-dialog"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 217,
+ "tags": [
+  "modal",
+  "video",
+  "radix-ui",
+  "dialog",
+  "backdrop-blur",
+  "dark-mode",
+  "tailwind",
+  "cinematic",
+  "play-button",
+  "responsive"
+ ],
+ "similar_components": [
+  "n38693842/gallery-animation",
+  "nayan_radadiya6/testimonial"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

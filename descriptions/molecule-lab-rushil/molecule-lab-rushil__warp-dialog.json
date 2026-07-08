@@ -1,0 +1,89 @@
+{
+ "uid": "molecule-lab-rushil/components/molecule-lab-rushil/warp-dialog",
+ "name": "warp-dialog",
+ "slug": "warp-dialog",
+ "author": "molecule-lab-rushil",
+ "source_path": "components/molecule-lab-rushil/molecule-lab-rushil__warp-dialog.tsx",
+ "url": "https://21st.dev/@molecule-lab-rushil/components/warp-dialog",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a custom (non-Radix) dialog whose content warps in from below: skewed (skewY -1.5), tall (scaleY 2), narrow (scaleX 0.4), rotated (rotateX -5) and translated 100px down, then springs to identity. The overlay features three red/orange blurred radial blobs that scale and pulse during the enter/exit animation. Built on Radix Slot + motion/react with a controlled or uncontrolled open state.",
+ "design_language": "Dramatic warp-in dialog with a red/orange ambient overlay — three blurred radial blobs (hsl 10 64% 77% → hsl 6 93% 56% + red-500/90 + red-500/80) that scale and breathe behind the panel. The panel itself uses transformPerspective 1000 with originY 0 for a 'rising from below' warp effect. Custom WarpDialogContext replaces Radix Dialog primitives.",
+ "aesthetic": "Dramatic warp-in dialog with red ambient glow",
+ "components_breakdown": [
+  "WarpDialog — context provider with controlled (open/onOpenChange) or uncontrolled state",
+  "WarpDialogTrigger — Slot or div that toggles open on click",
+  "WarpDialogContent — AnimatePresence-driven overlay + motion.div panel with warp entrance/exit",
+  "WarpDialogOverlay — bg-red-500/10 overlay that hosts the WarpAnimations",
+  "WarpAnimations — three motion.div blobs (orange scale-10, red-500/90 pulsing, red-500/80 pulsing) with enter/exit transitions"
+ ],
+ "key_features": [
+  "Controlled (open + onOpenChange) or uncontrolled internal state",
+  "Radix Slot asChild support on the trigger",
+  "Warp entrance: rotateX -5, skewY -1.5, scaleY 2, scaleX 0.4, y 100 → identity",
+  "Spring on the Y component (visualDuration 0.7, bounce 0.2)",
+  "transformPerspective 1000 with originY 0 for rising-from-below feel",
+  "Three red/orange blurred radial blobs that scale + pulse",
+  "Click backdrop or panel toggles open state",
+  "stopPropagation on inner panel prevents close-on-content-click"
+ ],
+ "interactions": [
+  "Click trigger -> opens dialog with warp-in animation",
+  "Click backdrop or panel -> closes dialog with reverse warp",
+  "Click inside panel -> does NOT close (stopPropagation)"
+ ],
+ "when_to_use": [
+  "Dramatic CTA confirmation dialogs (delete, sign-out, upgrade)",
+  "Brand launches wanting a memorable dialog entrance",
+  "Marketing modal reveals with a red/orange palette",
+  "Apps using motion/react for custom dialog animations"
+ ],
+ "when_not_to_use": [
+  "Apps needing Radix Dialog's accessibility primitives (this is custom)",
+  "Reduced-motion contexts (no fallback for the warp)",
+  "Light/friendly brand voices that don't fit a dramatic red glow"
+ ],
+ "accessibility_notes": "Not built on Radix Dialog — no built-in focus trap, Escape-to-close or aria-modal. The trigger uses Slot for asChild but the panel itself is a plain motion.div. Consumers must add aria-modal, role='dialog', focus management and Escape handling manually.",
+ "customization_guide": "Pass open + onOpenChange for controlled mode, or leave uncontrolled. The warp entrance values (rotateX, skewY, scaleY, scaleX, y) and spring config are in WarpDialogContent's animate prop. The three blob colors and sizes are in WarpAnimations.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-slot",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 236,
+ "tags": [
+  "dialog",
+  "modal",
+  "warp",
+  "framer-motion",
+  "motion",
+  "radix-slot",
+  "spring-animation",
+  "dramatic",
+  "red-glow",
+  "cta",
+  "animation"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,77 @@
+{
+ "uid": "designali-in/components/designali-in/interactive-canvas",
+ "name": "interactive-canvas",
+ "slug": "interactive-canvas",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__interactive-canvas.tsx",
+ "url": "https://21st.dev/@aliimam/components/interactive-canvas",
+ "preview_url": "https://cdn.21st.dev/designali-in/interactive-canvas/default/preview.1760762627334.png",
+ "video_url": "https://cdn.21st.dev/designali-in/interactive-canvas/default/video.1760762627334.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 12,
+ "likes": 0,
+ "bookmarks": 96,
+ "created_at": "2025-10-18T04:43:53.435416",
+ "original_prompt": "Interactive Canvas with dot pattern frid",
+ "what_it_does": "Renders a full-viewport fixed canvas covered by a grid of dots that each draw a short line pointing toward the cursor, growing in size based on proximity. Mouse position is tracked globally and the grid reflows on window resize with proper devicePixelRatio scaling. The component is fully configurable via props (grid dimensions, dot/line colors, max distance, dot size multiplier, padding, background).",
+ "design_language": "Minimalist generative-art canvas with monochrome dots and translucent connecting vectors. Uses transparent background by default so it overlays any page; prefers clean blue dot strokes with hairline 1px line work.",
+ "aesthetic": "Interactive data-art background effect.",
+ "components_breakdown": [
+  "InteractiveCanvas: full-viewport canvas component with prop-driven grid, dot, and line configuration",
+  "Internal helpers: createDots, getDistance, getAngle, getVector drive the per-frame vector math",
+  "circleMethod: monkey-patched canvas helper for drawing dots"
+ ],
+ "key_features": [
+  "Per-pointer vector field with distance- and angle-based displacement",
+  "devicePixelRatio-aware scaling for crisp rendering on retina displays",
+  "Transparent background by default for composable overlay usage",
+  "Resize listener rebuilds the dot grid to fill the new viewport",
+  "Cleanup removes resize and mousemove listeners on unmount"
+ ],
+ "interactions": [
+  "Mouse movement across the page displaces nearby dots toward the cursor and grows them by proximity",
+  "Window resize re-creates the dot grid to match new dimensions"
+ ],
+ "when_to_use": [
+  "Hero sections that need an interactive ambient background",
+  "Creative agency landing pages with generative-art flair",
+  "Product pages that benefit from a subtle mouse-driven field"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages on mobile (full-viewport rAF loop)",
+  "Sections where the fixed overlay would intercept pointer events needed by content"
+ ],
+ "accessibility_notes": "The canvas is purely decorative and has no role or aria-label; consider adding aria-hidden='true' and ensuring content remains usable without the visual effect.",
+ "customization_guide": "Tune grid density (gridWidth/gridHeight), proximity radius (maxDistance), dot size multiplier, and colors through props. The canvas is position:fixed and inset-0 — restructure the JSX to embed it inside a sized container instead of the viewport.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 168,
+ "tags": [
+  "canvas",
+  "background-effect",
+  "interactive",
+  "vector-field",
+  "dot-grid",
+  "mouse-tracking",
+  "animation",
+  "generative-art",
+  "minimalist",
+  "hero"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

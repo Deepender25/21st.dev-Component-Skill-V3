@@ -1,0 +1,84 @@
+{
+ "uid": "aceternity/aceternity/shooting-stars",
+ "name": "ShootingStars",
+ "slug": "shooting-stars",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__shooting-stars.tsx",
+ "url": "https://21st.dev/@aceternity/components/shooting-stars",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/shooting-stars.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 608,
+ "likes": 17,
+ "bookmarks": 258,
+ "created_at": "2024-12-03T19:10:47.258812",
+ "original_prompt": "A shooting star animation, as seen on figmaplug.in",
+ "what_it_does": "Spawns shooting-star SVG <rect> elements at random screen edges (one at a time), each traveling at a random speed (10-30) and angle (45°/135°/225°/315° based on which edge). The star scales with distance traveled and is removed when it leaves the viewport. A new star spawns after a random delay (1.2-4.2s).",
+ "design_language": "Minimal shooting-star animation — single SVG rect per star with a linear gradient trail (trailColor → starColor, default #2EB9DF → #9E00FF). The aesthetic is 'night sky with occasional shooting stars' — sparse, slow, and elegant. The rect is rotated by the angle for directional motion.",
+ "aesthetic": "Shooting stars night sky, dark hero accent.",
+ "components_breakdown": [
+  "ShootingStars — main component with minSpeed/maxSpeed/minDelay/maxDelay/starColor/trailColor/starWidth/starHeight props",
+  "getRandomStartPoint — picks one of 4 screen edges with random offset and matching angle (45/135/225/315)",
+  "Star state — single ShootingStar | null, replaced on each spawn",
+  "moveStar loop — requestAnimationFrame updating x/y by speed*cos/sin(angle), distance + scale growth",
+  "SVG gradient — linearGradient trailColor (0% opacity) → starColor (100%)"
+ ],
+ "key_features": [
+  "One star at a time (sparse, not overwhelming)",
+  "Random spawn from any of 4 screen edges with matching 45°/135°/225°/315° angle",
+  "Star scales with distance traveled (1 + distance/100)",
+  "Configurable speed (10-30), delay (1200-4200ms), color (purple/cyan default), and dimensions",
+  "Auto-removal when star leaves viewport bounds (±20px)",
+  "Pure SVG (no canvas, no GL)"
+ ],
+ "interactions": [
+  "Purely ambient — no user interaction",
+  "Stars spawn on a random timer, travel, and despawn"
+ ],
+ "when_to_use": [
+  "Night-sky hero backgrounds paired with StarsBackground",
+  "Wish-form or dreamy product landing pages",
+  "Sections wanting occasional celestial motion"
+ ],
+ "when_not_to_use": [
+  "Daytime/light-mode scenes — the dark gradient trails assume dark canvas",
+  "Sections needing dense motion (only 1 star at a time)",
+  "Performance-critical pages (rAF runs continuously)"
+ ],
+ "accessibility_notes": "Purely decorative SVG with no ARIA. The rAF loop runs continuously and will drain battery on laptops. No prefers-reduced-motion guard.",
+ "customization_guide": "Tune minSpeed/maxSpeed for slower/faster stars, minDelay/maxDelay for spawn frequency, starColor/trailColor for palette, and starWidth/starHeight for star size. The 4-edge spawn logic is in getRandomStartPoint — modify for different spawn patterns. The scale growth (1 + distance/100) is tunable.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 146,
+ "tags": [
+  "background-effect",
+  "shooting-stars",
+  "svg",
+  "night-sky",
+  "celestial",
+  "dark-mode",
+  "ambient",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/stars-background",
+  "aceternity/meteors",
+  "aceternity/sparkles"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

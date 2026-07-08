@@ -1,0 +1,101 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/aura-core",
+ "name": "aura-core",
+ "slug": "aura-core",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__aura-core.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/aura-core",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/aura-core/default/preview.1756395981744.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/aura-core/default/video.1756395981744.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 45,
+ "created_at": "2025-08-28T15:46:21.744246",
+ "original_prompt": null,
+ "what_it_does": "A self-contained WebGL shader playground that inlines a minimal OGL-style renderer (Vec2, Color, Geometry, Program, Mesh, Renderer) and renders a glowing aura core: fBm noise drives a soft core texture, 10 rotating sine rays form spokes, and shimmering particles add depth. Mouse distance intensifies the core and boosts the rays. Four sliders (Hue, Power, Ray Focus, Distortion) live-tune the shader.",
+ "design_language": "Cosmic-aura aesthetic with an HSV-driven color (uColor from hue slider), 10 sine-ray spokes that fade from center, and an fBm-shimmering core. A glass control panel (bg-black/30, backdrop-blur-md, white/10 border) with yellow-accent sliders and a pulsing yellow status dot anchors the bottom-left.",
+ "aesthetic": "WebGL shader playground / spiritual-core visualization.",
+ "components_breakdown": [
+  "AuraCore (default): owns the WebGL canvas + four slider state values (hue, power, focus, distortion)",
+  "Inlined OGL library: Vec2, Color, Geometry, Program, Mesh, Renderer and Triangle helper (no external dep)",
+  "Inline GLSL fragment shader: hsv2rgb(), random(), noise(), fbm() and 10-ray spoke loop",
+  "Slider (internal): labeled range input component"
+ ],
+ "key_features": [
+  "Self-contained: inlines a minimal OGL-style renderer (no external dep)",
+  "10 rotating sine-ray spokes with adjustable focus (uFocus)",
+  "fBm-shimmering core with adjustable distortion (uDistortion)",
+  "Mouse-distance intensity boost (uPower + smoothstep)",
+  "Four live-tunable uniforms (hue, power, focus, distortion)",
+  "Pulsing yellow status dot in the control panel header"
+ ],
+ "interactions": [
+  "Drag sliders to retune Hue, Power, Ray Focus, Distortion in real time",
+  "Mouse move boosts the core brightness and ray intensity based on distance",
+  "Window resize updates renderer size and uResolution"
+ ],
+ "when_to_use": [
+  "Spiritual / wellness / cosmic product heroes",
+  "Educational demos of self-contained WebGL renderers",
+  "Generative-art playgrounds with mouse-reactive glow"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts where 5-octave fBm + 10-ray loop per pixel is costly",
+  "Production pages needing accessibility (sliders lack labelled units, canvas is decorative)",
+  "Strict bundle-size pages (the inlined OGL adds weight)"
+ ],
+ "accessibility_notes": "Sliders use proper label/value text. The canvas has no role or aria-label; treat as decorative. Continuous motion is not reduced-motion aware.",
+ "customization_guide": "Swap the fragmentShader string for a different generative pattern while keeping the uniform names (uTime, uResolution, uMouse, uColor, uPower, uFocus, uDistortion). Add or remove Slider entries to match your uniform set. Adjust the ray count (10) in the for-loop for more/fewer spokes.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 473,
+ "tags": [
+  "background-effect",
+  "shader",
+  "webgl",
+  "control-panel",
+  "aura",
+  "rays",
+  "noise",
+  "interactive",
+  "generative-art",
+  "playground"
+ ],
+ "similar_components": [
+  "dhileepkumargm/interactive-shader",
+  "dhileepkumargm/liquid-crystal",
+  "dhileepkumargm/ethereal-ink"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "bg-yellow-400",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes"
+  ],
+  "customization_notes": "Uses Tailwind color classes (bg-yellow-400). Find/replace these strings in the source.",
+  "color_count_detected": 1
+ }
+}

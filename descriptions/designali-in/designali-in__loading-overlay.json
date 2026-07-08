@@ -1,0 +1,82 @@
+{
+ "uid": "designali-in/components/designali-in/loading-overlay",
+ "name": "loading-overlay",
+ "slug": "loading-overlay",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__loading-overlay.tsx",
+ "url": "https://21st.dev/@aliimam/components/loading-overlay",
+ "preview_url": "https://cdn.21st.dev/designali-in/loading-overlay/default/preview.1755533080748.png",
+ "video_url": "https://cdn.21st.dev/designali-in/loading-overlay/default/video.1755533080748.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 36,
+ "likes": 0,
+ "bookmarks": 48,
+ "created_at": "2025-08-18T16:04:48.042648",
+ "original_prompt": "The component animates a percentage counter from 0% to 100% over 2 seconds, then clips out the overlay and reveals the content with a smooth fade-in effect.",
+ "what_it_does": "Renders a fixed full-screen loading overlay that animates a percentage counter from 0 to 100 over 2 seconds, then plays a clip-path reveal that wipes the overlay upward (inset 0 0 100% 0) over 400ms, and finally fades in the wrapped children with a translateY(100px → 0) motion. Calls an optional onComplete callback after the reveal completes.",
+ "design_language": "Minimalist loader — a single huge percentage counter anchored bottom-right with clamp() responsive font sizes, no spinner, no chrome. The reveal uses CSS clip-path transitions for a clean wipe.",
+ "aesthetic": "Minimalist percentage counter loader with clip-path reveal.",
+ "components_breakdown": [
+  "LoadingOverlay: exported component accepting onComplete callback and children",
+  "useEffect: rAF loop animating percentage 0→100 over 2000ms",
+  "Overlay div: fixed full-screen, clip-path transitions from inset(0 0 0% 0) to inset(0 0 100% 0)",
+  "Percentage counter: bottom-right text with clamp(3rem, 8vw, 12rem) font size",
+  "Content wrapper: opacity + translateY transition triggered by showContent"
+ ],
+ "key_features": [
+  "0-100% counter over 2 seconds using requestAnimationFrame",
+  "Clip-path wipe reveal (overlay collapses from bottom-up)",
+  "Content fade-in with 100px translate-up motion",
+  "onComplete callback fired after reveal",
+  "Responsive percentage font-size via clamp()",
+  "z-index 11 to overlay page content"
+ ],
+ "interactions": [
+  "Purely automatic — no user interaction",
+  "Fires onComplete at end of the reveal sequence"
+ ],
+ "when_to_use": [
+  "Hero or splash screens wanting a percentage loader reveal",
+  "Marketing pages where a brief loader adds drama",
+  "Demo/onboarding flows that need a 2-second pre-content build-up"
+ ],
+ "when_not_to_use": [
+  "Apps where 2 seconds of forced waiting harms UX",
+  "Accessibility-critical flows without a skip mechanism",
+  "Cases needing real progress (this is fake — it always runs 2s)"
+ ],
+ "accessibility_notes": "The overlay has no role or aria-label; screen readers will encounter a number ticking up. Consider adding role='progressbar' with aria-valuenow/min/max and a 'skip' affordance for keyboard users.",
+ "customization_guide": "Adjust the `duration` (currently 2000ms) for longer/shorter counters; tweak the clip-path and content transitions (0.4s and 0.6s). The percentage font-size uses clamp() — edit for different responsive scaling. Children are revealed inside the content wrapper, so wrap your page content as a child.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 90,
+ "tags": [
+  "loading",
+  "overlay",
+  "percentage-counter",
+  "clip-path",
+  "reveal",
+  "client-only",
+  "splash"
+ ],
+ "similar_components": [
+  "designali-in/animated-canvas"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,94 @@
+{
+ "uid": "cult-ui/components/cult-ui/floating-panel",
+ "name": "FloatingPanelRoot",
+ "slug": "floating-panel",
+ "author": "cult-ui",
+ "source_path": "components/cult-ui/cult-ui__floating-panel.tsx",
+ "url": "https://21st.dev/@cult-ui/components/floating-panel",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A compound component system for a floating note-taking panel that morphs open from a trigger button using shared layoutId animations. Root provides context, Trigger expands into Content anchored below the trigger, and Form/Textarea/Label/Header/Body/Footer/SubmitButton/CloseButton compose the inner UI. It supports Escape-to-close, click-outside-to-close, and a backdrop blur overlay while open.",
+ "design_language": "Linear/Vercel-inspired floating panel with a 12px border radius, subtle zinc borders, white-on-zinc-700 dark surfaces, and a 4px backdrop blur overlay. Springs drive the open/close, with sequential y/opacity reveals on Header, Body, and Footer. Hover/tap scale micro-interactions are applied to all interactive elements.",
+ "aesthetic": "modern SaaS floating dialog, Notion/Linear-style quick-action panel.",
+ "components_breakdown": [
+  "FloatingPanelRoot (Root) — context provider with MotionConfig",
+  "FloatingPanelTrigger (Trigger) — button that opens the panel at its position",
+  "FloatingPanelContent (Content) — anchored dialog with backdrop blur and Escape/click-outside handling",
+  "FloatingPanelTitle — shared-layout title that morphs from trigger label",
+  "FloatingPanelForm (Form) — form wrapper that calls onSubmit with the note",
+  "FloatingPanelLabel (Label) — label that fades out when note has content",
+  "FloatingPanelTextarea (Textarea) — controlled textarea bound to context note",
+  "FloatingPanelHeader / Body / Footer — layout slots with staggered reveal",
+  "FloatingPanelCloseButton / SubmitButton / Button — action buttons"
+ ],
+ "key_features": [
+  "Compound component API with context-based state",
+  "Shared layoutId morph from trigger to panel",
+  "Backdrop blur overlay when open",
+  "Escape key and click-outside to close",
+  "Spring-based staggered reveal of header/body/footer",
+  "Dark-mode aware zinc color system",
+  "Auto-focus textarea on open"
+ ],
+ "interactions": [
+  "Click trigger to morph open the panel",
+  "Click outside or press Escape to close",
+  "Type into the textarea to update the note (label fades out)",
+  "Submit triggers onSubmit callback and closes",
+  "Hover/tap scale on all buttons"
+ ],
+ "when_to_use": [
+  "Quick-add note or comment panels in productivity apps",
+  "Inline feedback or annotation tools",
+  "Anywhere a small floating form beats a full modal"
+ ],
+ "when_not_to_use": [
+  "For complex multi-step forms requiring full-screen attention",
+  "When you need true modal focus-trap semantics",
+  "On mobile where anchored floating panels are awkward"
+ ],
+ "accessibility_notes": "Content has role='dialog' and aria-modal='true' with aria-labelledby tied to the title; Trigger has aria-haspopup. Escape and click-outside are handled. However, there is no focus trap restoring focus to the trigger on close.",
+ "customization_guide": "Compose Root, Trigger (with title), Content, and the inner Form/Textarea/Footer. Wire onSubmit to your data layer. Style overrides via className props on each subcomponent; the zinc color system and 12px radius are the main design tokens to override.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 482,
+ "tags": [
+  "floating-panel",
+  "compound-component",
+  "dialog",
+  "note-taking",
+  "framer-motion",
+  "shared-layout",
+  "context-api",
+  "backdrop-blur",
+  "saas",
+  "quick-action"
+ ],
+ "similar_components": [
+  "cult-ui/popover-form"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

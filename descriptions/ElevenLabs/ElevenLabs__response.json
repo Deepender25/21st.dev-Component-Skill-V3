@@ -1,0 +1,77 @@
+{
+ "uid": "ElevenLabs/components/ElevenLabs/response",
+ "name": "response",
+ "slug": "response",
+ "author": "ElevenLabs",
+ "source_path": "components/ElevenLabs/ElevenLabs__response.tsx",
+ "url": "https://21st.dev/@ElevenLabs/components/response",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "A tiny memoized wrapper around the `streamdown` library's `<Streamdown>` component that renders streaming Markdown content as it arrives. The wrapper strips top/bottom margins from the first/last child and re-renders only when the `children` prop actually changes, making it well-suited to streaming AI/LLM response text.",
+ "design_language": "Pass-through Markdown styling inherited from the `streamdown` library — the wrapper adds no visual chrome of its own, just margin normalization so the response sits flush inside any container. The aesthetic is whatever the parent typographic context provides.",
+ "aesthetic": "Minimal streaming-Markdown renderer for LLM / chat response UIs.",
+ "components_breakdown": [
+  "Response — memoized wrapper around Streamdown; only re-renders when children change"
+ ],
+ "key_features": [
+  "Streams Markdown content via the `streamdown` package",
+  "Memoized with custom comparator — only re-renders when `children` reference changes",
+  "Strips top margin from first child and bottom margin from last child for flush layout",
+  "Passes through all other Streamdown props",
+  "Accepts className override via cn() merge"
+ ],
+ "interactions": [
+  "Re-renders only when the children string changes (i.e. new tokens arrive in a stream)",
+  "All other Streamdown interactions (links, code blocks, etc.) inherit from the underlying library"
+ ],
+ "when_to_use": [
+  "Chat / LLM response panels that stream Markdown tokens incrementally",
+  "Anywhere you want to render streaming Markdown with margin normalization",
+  "Apps already using the streamdown library that want a memoized wrapper"
+ ],
+ "when_not_to_use": [
+  "Apps without the `streamdown` npm dependency",
+  "Use cases needing full Markdown customization (use Streamdown directly instead)",
+  "Static Markdown rendering where a one-shot parser like react-markdown would be simpler"
+ ],
+ "accessibility_notes": "Renders semantic Markdown (headings, paragraphs, lists, code) so screen readers receive proper structure. The wrapper itself adds no ARIA; any required labelling should be added by the parent chat container (e.g. role=\"log\" aria-live=\"polite\").",
+ "customization_guide": "Pass any prop accepted by Streamdown (e.g. URL allow-list, code highlighting options). Override typography via the `className` prop or by styling the parent container. The memo comparator is children-only — pass a stable reference if you want to prevent re-renders during parent updates.",
+ "dependencies": {
+  "runtime": [
+   "streamdown"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 23,
+ "tags": [
+  "markdown",
+  "streaming",
+  "llm-response",
+  "chat",
+  "memoized",
+  "streamdown",
+  "renderer",
+  "text",
+  "ai"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

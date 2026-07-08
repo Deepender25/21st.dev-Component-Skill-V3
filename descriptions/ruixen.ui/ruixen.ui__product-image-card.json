@@ -1,0 +1,89 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/product-image-card",
+ "name": "product-image-card",
+ "slug": "product-image-card",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__product-image-card.tsx",
+ "url": "https://21st.dev/@ruixenui/components/product-image-card",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/product-image-card/default/preview.1757275090196.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-07T19:58:14.871885",
+ "original_prompt": null,
+ "what_it_does": "An e-commerce-style image gallery card with back/favorite buttons in the header, a thumbnail strip (vertical on sm+, horizontal on mobile) on the left, a 4:5 AspectRatio main image on the right, and prev/next floating controls. Keyboard arrows (ArrowLeft/ArrowRight) navigate the gallery; the active image cycles with wraparound modulo.",
+ "design_language": "Polished product card — rounded-3xl bg-card/70 with shadow, circular outline icon buttons, vertical ScrollArea thumbnail list, AspectRatio-locked main image, and bg-background/80 backdrop-blur floating prev/next buttons over the main image. Thumbnails highlight with border-foreground when active.",
+ "aesthetic": "E-commerce product gallery, PDP (product detail page) image switcher.",
+ "components_breakdown": [
+  "Header row — back button (Link), title, favorite button",
+  "Thumbnail strip — ScrollArea with vertical (sm+) or horizontal (mobile) thumbnail buttons",
+  "Main image — AspectRatio 4/5 with object-contain image",
+  "Prev/Next controls — circular backdrop-blur secondary buttons"
+ ],
+ "key_features": [
+  "Wraparound navigation (modulo on images.length)",
+  "Keyboard arrow-key support (global keydown listener)",
+  "Responsive thumbnail layout (vertical sm+, horizontal mobile)",
+  "Active thumbnail border highlight + aria-pressed",
+  "Optional smaller thumbSrc per image (falls back to src)",
+  "Lazy-loads thumbnails after the first (loading='eager' for first)",
+  "onIndexChange callback for controlled use"
+ ],
+ "interactions": [
+  "Click a thumbnail to select that image",
+  "Click prev/next floating buttons to navigate",
+  "Press ArrowLeft / ArrowRight anywhere to navigate",
+  "Click back / favorite buttons (placeholder href / no handler)"
+ ],
+ "when_to_use": [
+  "E-commerce product detail pages",
+  "Portfolio / case-study image galleries",
+  "Anywhere a thumbnail + main-image gallery fits"
+ ],
+ "when_not_to_use": [
+  "Single-image product cards (overkill)",
+  "Apps where the global keydown listener would conflict with other shortcuts"
+ ],
+ "accessibility_notes": "Thumbnails are real <button> elements with aria-pressed for active state; prev/next buttons have aria-labels. The favorite and back buttons also have aria-labels. Images have alt text from img.alt or fallback 'Thumbnail N' / 'Selected view'. The global keydown listener could intercept arrows from other inputs — scope it to the card if needed.",
+ "customization_guide": "Pass images as [{src, alt?, thumbSrc?}], optional initialIndex and onIndexChange. The 4/5 aspect ratio is on the AspectRatio component — change to 1/1 or 16/9 as needed. The favorite button has no handler — wire onClick to your wishlist state.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 158,
+ "tags": [
+  "product",
+  "image-gallery",
+  "thumbnail",
+  "ecommerce",
+  "shadcn",
+  "tailwind",
+  "next-image",
+  "carousel",
+  "aspect-ratio",
+  "pdp"
+ ],
+ "similar_components": [
+  "ruixen.ui/multi-media-testimonial",
+  "ruixen.ui/shirt-parallax-card",
+  "ruixen.ui/testimonials-carousel"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

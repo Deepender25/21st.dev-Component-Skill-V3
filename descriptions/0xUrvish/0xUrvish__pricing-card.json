@@ -1,0 +1,93 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/pricing-card",
+ "name": "Pricing Card",
+ "slug": "pricing-card",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__pricing-card.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/pricing-card",
+ "preview_url": "https://cdn.21st.dev/larsen66/pricing-card/demos/default/preview.1773273314891.png",
+ "video_url": "https://cdn.21st.dev/larsen66/pricing-card/demos/default/video-smart.1773300478782.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 66,
+ "likes": 0,
+ "bookmarks": 467,
+ "created_at": "2026-03-11T23:55:02.37208",
+ "original_prompt": "An animated pricing card with interactive hover effects.",
+ "what_it_does": "A pricing card with a monthly/yearly billing toggle (animated sliding pill via layoutId), three plan rows (Plus, Standard, Advanced), each selectable by clicking. Selecting a plan reveals an animated feature list with staggered entrance, a divider, and a user counter with +/- buttons that uses NumberFlow for smooth numeric tweens. The yearly option shows a '20% OFF' badge.",
+ "design_language": "Modern SaaS pricing card with rounded-2xl/4xl corners, hairline borders, and a single primary accent color. Selected plan gets a 2px primary border and a filled radio dot that springs in. Pricing digits animate via NumberFlow, a Linear/Stripe-style polish. Restrained muted-foreground palette with a clear hierarchy.",
+ "aesthetic": "SaaS pricing panel with Stripe-grade numeric animation polish.",
+ "components_breakdown": [
+  "PricingCard: default export; manages billingCycle, selectedPlan, userCount",
+  "plans: static data array (id, name, description, monthlyPrice, yearlyPrice, features)",
+  "TRANSITION: shared spring config (stiffness 300, damping 30)",
+  "NumberFlow: external component for tweening price and userCount"
+ ],
+ "key_features": [
+  "Monthly/Yearly billing toggle with sliding layoutId pill and '20% OFF' badge",
+  "Three selectable plan rows with animated radio-dot selection",
+  "Selected plan expands to reveal staggered feature list with checkmark icons",
+  "User count stepper with +/- buttons and NumberFlow numeric tweening",
+  "Price value uses NumberFlow to smoothly tween between monthly/yearly amounts",
+  "Spring physics throughout with a shared TRANSITION config"
+ ],
+ "interactions": [
+  "Click Monthly/Yearly: slides pill, retween prices",
+  "Click a plan row: selects it, expands feature list",
+  "Click +/- buttons: increments or decrements user count (min 1)"
+ ],
+ "when_to_use": [
+  "SaaS pricing pages with per-seat pricing",
+  "Plan comparison cards where one plan should be expandable",
+  "Subscription flows with monthly/yearly billing toggle",
+  "Anywhere smooth numeric tweening is a brand signal"
+ ],
+ "when_not_to_use": [
+  "Pages requiring plan comparison tables (only one plan expands at a time)",
+  "Forms where user count needs validation or limits beyond min 1",
+  "Mobile-constrained layouts (the expanded feature list + stepper is wide)"
+ ],
+ "accessibility_notes": "Plan rows are clickable <div>s without role='radio' or keyboard support, which is a significant a11y gap. The +/- buttons are real <button> elements with stopPropagation. The billing toggle is a real button but lacks aria-pressed. NumberFlow renders are not announced to screen readers.",
+ "customization_guide": "Edit the plans array to change names, prices, descriptions, and features. The TRANSITION constant controls all spring timing. The user count minimum (1) is hard-coded in the decrement handler. Theming uses Tailwind primary/muted tokens so dark mode and brand color follow the design system.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@number-flow/react",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 281,
+ "tags": [
+  "pricing",
+  "card",
+  "billing-toggle",
+  "saas",
+  "subscription",
+  "framer-motion",
+  "spring",
+  "number-flow",
+  "stepper",
+  "hugeicons",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/bento-card",
+  "0xUrvish/discrete-tab",
+  "0xUrvish/smooth-dropdown"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,92 @@
+{
+ "uid": "LegionWebDev/components/LegionWebDev/legion-web-dev",
+ "name": "legion-web-dev",
+ "slug": "legion-web-dev",
+ "author": "LegionWebDev",
+ "source_path": "components/LegionWebDev/LegionWebDev__legion-web-dev.tsx",
+ "url": "https://21st.dev/@LegionWebDev/components/legion-web-dev",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "Renders a full interactive glowing-key Mac-style keyboard rendered entirely in React with framer-motion. Each key is a rounded motion.div with an icon and label; when the parent is hovered (or always-active mode is on), highlight groups cause matching keys to glow in a configurable color (default rose #f43f5d) with a drop-shadow and label swap. Special key blocks include a fingerprint sensor, four-way arrow cluster, function row with media icons, and a full QWERTY layout.",
+ "design_language": "Dark, tactile, glassy keyboard aesthetic — keys are translucent black with hairline borders, inset shadows, and a top-heavy 1.5px border-t for a backlit look. On hover, matching highlight keys glow rose-red with drop-shadows and a 6-second blur-in animation. The overall feel is premium hardware-mockup meets cyberpunk backlighting.",
+ "aesthetic": "Interactive glowing Mac keyboard — cyberpunk backlight keycap hero with framer-motion glow.",
+ "components_breakdown": [
+  "GlowingKeyboard — memoized main exported component that lays out all six rows and manages hover state",
+  "IconKeyboardKey — memoized individual keycap with icon, label, highlight matching, and glow animation",
+  "FingerPrintKey — circular fingerprint sensor keycap",
+  "ArrowKeys — four-key arrow cluster (left, up/down stacked, right)",
+  "getKeyData — helper that checks highlight groups and returns text + shouldGlow flag per key",
+  "keysData — six rows of hardcoded Mac-style key layout data (function row, number row, QWERTY, home row, bottom row, spacebar row)"
+ ],
+ "key_features": [
+  "Full six-row Mac-style keyboard layout (function row with media icons, number row, QWERTY, home row, bottom row, modifier + spacebar row)",
+  "Per-key framer-motion border-color animation with staggered delay by index and row",
+  "Highlight groups: define startRow, startIndex, and text array — matched keys glow and swap their label when hovered",
+  "Configurable keySize (default 40px), glowColor (default #f43f5d), transparentKey (default true), isAlwaysActive (default false)",
+  "Fingerprint sensor keycap (FingerPrintKey) with inset radial shadow",
+  "Four-key arrow cluster (ArrowKeys) with custom layout",
+  "Drop-shadow + 6-second blur-in animation on glowing keys",
+  "Active scale (0.98) for press feedback"
+ ],
+ "interactions": [
+  "Hover the keyboard to trigger the highlight-group glow animation on matched keys",
+  "Each key scales to 0.98 on active (press)",
+  "isAlwaysActive prop forces all highlights on without hover",
+  "Highlight groups can swap the visible text of matched keys"
+ ],
+ "when_to_use": [
+  "Marketing hero for developer tools, IDE extensions, or keyboard-centric apps",
+  "Landing pages for keyboards, mechanical switches, or productivity software",
+  "Interactive shortcut cheat-sheet that highlights key combos on hover",
+  "Conference / portfolio splash with a tactile hardware vibe"
+ ],
+ "when_not_to_use": [
+  "Functional keyboard input UIs (this is decorative, not a real input)",
+  "Touch-only / mobile contexts (hover doesn't translate)",
+  "Accessibility-critical pages — the keycaps are divs with no role or keyboard interaction",
+  "Apps without framer-motion installed"
+ ],
+ "accessibility_notes": "The component is purely decorative — keys are motion.div elements with no role, tabindex, or keyboard handlers. Authors should add `aria-hidden=\"true\"` and provide a textual alternative for any shortcut information the visual conveys. The glow animation has no `prefers-reduced-motion` opt-out.",
+ "customization_guide": "Pass an array of highlight groups ({ startRow, startIndex, text[] }) to control which keys glow and what labels they show on hover. Tune `keySize`, `glowColor`, `transparentKey`, and `isAlwaysActive` for global look. To retheme beyond rose, also update the hardcoded `#f43f5d` in the drop-shadow class string. The full key layout (keysData) is hardcoded at the bottom of the file — edit it to add/remove keys.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 731,
+ "tags": [
+  "keyboard",
+  "illustration",
+  "glow",
+  "motion",
+  "framer-motion",
+  "interactive",
+  "mac",
+  "hero",
+  "marketing",
+  "neon",
+  "developer-tools"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

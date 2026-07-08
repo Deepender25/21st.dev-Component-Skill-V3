@@ -1,0 +1,82 @@
+{
+ "uid": "youcefbnm/components/youcefbnm/wavy-text-block",
+ "name": "wavy-text-block",
+ "slug": "wavy-text-block",
+ "author": "youcefbnm",
+ "source_path": "components/youcefbnm/youcefbnm__wavy-text-block.tsx",
+ "url": "https://21st.dev/@YoucefBnm/components/wavy-text-block",
+ "preview_url": "https://cdn.21st.dev/youcefbnm/wavy-text-block/default/preview.1762272281418.png",
+ "video_url": "https://cdn.21st.dev/youcefbnm/wavy-text-block/default/video.1762272281418.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 49,
+ "likes": 0,
+ "bookmarks": 240,
+ "created_at": "2025-11-04T16:04:49.097772",
+ "original_prompt": "Wavy Block animates its children in waves pattern on scroll.",
+ "what_it_does": "Renders a wavy-text block where each child translates X along a cosine wave as the user scrolls: WavyBlock owns the scrollYProgress via context (default offset ['start end', 'end start']) and computes maxLen from its children, then each WavyBlockItem calculates its X position from a configurable config (baseOffsetFactor, baseAmplitude, frequency, progressScale, phaseShiftDeg) and applies a spring for smoothness. Honors useReducedMotion to skip the spring.",
+ "design_language": "Generative-art wavy-text block with cosine-wave X translation per child. The aesthetic is closest to a creative-coding / festival poster where text drifts in waves as you scroll.",
+ "aesthetic": "scroll-driven wavy text block",
+ "components_breakdown": [
+  "WavyBlock — context provider owning scrollYProgress via useScroll and maxLen from children",
+  "WavyBlockItem — motion.div that calculates X from a cosine wave based on its index and scrollYProgress, with a spring for smoothing",
+  "useWavyBlockContext — context hook that throws if used outside WavyBlock"
+ ],
+ "key_features": [
+  "Per-child cosine-wave X translation driven by scrollYProgress",
+  "Configurable WavyTextsConfig (baseOffsetFactor, baseAmplitude, frequency, progressScale, phaseShiftDeg, spring)",
+  "useSpring for smooth X movement (damping 22, stiffness 300 default)",
+  "useReducedMotion respected — skips the spring when set",
+  "maxLen-derived lengthEffect scales amplitude per item count",
+  "useLayoutEffect mount guard to avoid SSR window access"
+ ],
+ "interactions": [
+  "Scroll the page to translate each child in a wavy cosine pattern",
+  "No direct user input — pure scroll-driven wave"
+ ],
+ "when_to_use": [
+  "Hero or section heading with a wavy drift on scroll",
+  "Generative-art text showcase",
+  "Festival / music brand sections",
+  "Anywhere a creative scroll-driven wave fits"
+ ],
+ "when_not_to_use": [
+  "Pages that must respect prefers-reduced-motion (though useReducedMotion is checked, the wave still translates)",
+  "Long-form text — the wave works best for short labels",
+  "Sections where the wavy motion would hurt legibility"
+ ],
+ "accessibility_notes": "Pure animation primitive — semantic structure depends on children. useReducedMotion is respected for the spring but the raw X translation still applies. Consider fully disabling the wave when prefers-reduced-motion is set.",
+ "customization_guide": "Pass a config prop to each WavyBlockItem to retune baseOffsetFactor, baseAmplitude, frequency, progressScale, phaseShiftDeg and spring. Pass an offset prop to WavyBlock to change the scroll mapping (default ['start end', 'end start']).",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 144,
+ "tags": [
+  "text-effect",
+  "wavy",
+  "scroll-animation",
+  "motion",
+  "block",
+  "generative-art",
+  "cosine-wave",
+  "interactive",
+  "kinetic-typography",
+  "ui"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,86 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/pixel-trail",
+ "name": "pixel-trail",
+ "slug": "pixel-trail",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__pixel-trail.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/pixel-trail",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen fixed overlay that hides the system cursor and emits a trail of foreground-colored squares as the user moves the mouse. Each pixel spawns when the cursor moves more than 12px from the last position, fades out at 0.04/frame via RAF, and shrinks based on age. A faint 'Move cursor' hint is centered on the screen.",
+ "design_language": "Minimalist cursor-follow pixel trail — pure background color, no fancy gradients or glows. Pixels shrink with age (sizeMultiplier = max(0.3, 1 - age/100)) creating a tapered tail. The container uses cursor-none so only the trail is visible.",
+ "aesthetic": "Minimal pixelated cursor trail with fade-out.",
+ "components_breakdown": [
+  "PixelCursorTrail (named export): main full-screen overlay with pixel state array",
+  "Pixel interface: id, x, y, opacity, age",
+  "createPixel: factory for new trail pixels at mouse position",
+  "RAF animation loop: decrements opacity by 0.04/frame and filters out dead pixels",
+  "Pixel render: absolute div with size based on age and 0.1s ease-out transition"
+ ],
+ "key_features": [
+  "Pixel spawns when cursor moves >12px from last position",
+  "Trail capped at 40 pixels (slice(-TRAIL_LENGTH))",
+  "RAF-based fade-out at 0.04/frame opacity decrement",
+  "Pixels shrink with age (sizeMultiplier = max(0.3, 1 - age/100))",
+  "cursor-none on container hides system cursor",
+  "Fixed inset-0 full-screen overlay",
+  "Centered 'Move cursor' hint at foreground/20"
+ ],
+ "interactions": [
+  "Move mouse: spawns pixel trail at cursor position",
+  "Idle: trail fades out and disappears"
+ ],
+ "when_to_use": [
+  "Interactive landing pages wanting a custom cursor effect",
+  "Creative agency sites with playful cursor interactions",
+  "Demo pages showcasing custom cursor trails"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts (cursor:none + mouse tracking doesn't work on touch)",
+  "Accessibility-critical apps (cursor replacement is disorienting)",
+  "Production apps where the trail could distract from content"
+ ],
+ "accessibility_notes": "Hides the system cursor (cursor:none) which is disorienting for users with motor impairments. No keyboard interaction. The 'Move cursor' hint is decorative. Consider respecting prefers-reduced-motion and providing a way to disable.",
+ "customization_guide": "PIXEL_SIZE (12), TRAIL_LENGTH (40), and FADE_SPEED (0.04) are constants at the top — tune for different trail densities. Color uses Tailwind foreground token. The full-screen fixed overlay can be scoped to a relative container instead by changing the className.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 110,
+ "tags": [
+  "cursor",
+  "trail",
+  "pixel",
+  "interactive",
+  "raf",
+  "animation",
+  "minimal",
+  "background-effect",
+  "hover-animation",
+  "playful"
+ ],
+ "similar_components": [
+  "jatin-yadav05/morphing-cursor",
+  "jatin-yadav05/click-trigger-particles",
+  "jatin-yadav05/fluid-canvas"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

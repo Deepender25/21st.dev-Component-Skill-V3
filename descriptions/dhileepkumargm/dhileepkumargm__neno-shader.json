@@ -1,0 +1,103 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/neno-shader",
+ "name": "neno-shader",
+ "slug": "neno-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__neno-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/neno-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Three.js shader component that fills its container with 7 concentric animated rings whose UVs are warped (sin/cos breathing + slow rotation) and whose intensity is computed as lineWidth / abs(wave - length(uv)). The palette mixes electric blue and magenta based on radius and time, with a subtle random grain overlay.",
+ "design_language": "Generative neon-ring aesthetic with breathing UV distortion, slow scene rotation, and a 7-iteration ring-stack that pulses via normalized sine waves. Colors transition between electric blue vec3(0,0.5,1) and magenta vec3(1,0.2,0.5) based on sin(length(uv)*2 - t), with a subtle per-pixel grain for texture.",
+ "aesthetic": "Neon concentric-ring shader with breathing UV warp and blue-magenta palette.",
+ "components_breakdown": [
+  "ShaderAnimation — Three.js orthographic plane with a fragment shader rendering 7 animated rings, UV warp, slow rotation, dual-color mix and grain; full cleanup via sceneRef"
+ ],
+ "key_features": [
+  "7-iteration ring stack with lineWidth / abs(wave - length(uv)) intensity",
+  "Breathing UV warp via sin(uv.y*4 + t*2), cos(uv.x*4 + t*2) * 0.1",
+  "Slow scene rotation via rotate2d(t * 0.25)",
+  "Electric-blue-to-magenta palette mix based on sin(length(uv)*2 - t)",
+  "Subtle random grain overlay (random(uv + t) - 0.5) * 0.08",
+  "sceneRef pattern for safe cleanup of camera/renderer/geometry/material"
+ ],
+ "interactions": [
+  "Window resize updates renderer size and resolution uniform"
+ ],
+ "when_to_use": [
+  "Hero backdrops wanting pulsing neon rings",
+  "Audio-visualizer or synthwave brand sections",
+  "Portfolio pieces showcasing GLSL ring craft",
+  "Meditation/focus app backgrounds with ambient motion"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices where 7-iteration fragment work is too costly",
+  "Light or editorial sites that clash with the neon palette",
+  "Pages requiring static, screenshot-friendly backgrounds"
+ ],
+ "accessibility_notes": "The container has no role or aria-label; consumers should add aria-hidden for purely decorative use. The animation cannot be paused and prefers-reduced-motion is not honored.",
+ "customization_guide": "Ring count (7), line width (0.02), rotation speed (0.25), warp amplitude (0.1) and the blue/magenta colors are inline constants in the fragmentShader string. The container defaults to w-full h-full with a black background; pass a className to reposition or resize.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 174,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "webgl",
+  "neon",
+  "rings",
+  "generative",
+  "dark-mode",
+  "interactive",
+  "glsl"
+ ],
+ "similar_components": [
+  "dhileepkumargm/flowing-waves-shader",
+  "dhileepkumargm/spiral-shader",
+  "dhileepkumargm/light-up-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.0,0.5,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,0.2,0.5)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 2
+ }
+}

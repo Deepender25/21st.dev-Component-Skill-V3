@@ -1,0 +1,96 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/github-inline-diff",
+ "name": "github-inline-diff",
+ "slug": "github-inline-diff",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__github-inline-diff.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/github-inline-diff",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a GitHub-style inline diff viewer for a file (src/server.ts) showing hunk headers, context lines, added lines (green), and deleted lines (red) with old/new line numbers in a 2-column gutter. Hovering any non-hunk line reveals an 'Add comment' button on the left; clicking opens an inline comment thread with avatar, body, draft textarea, Resolve/Reopen toggle, and Close button. Pressing Escape closes the thread.",
+ "design_language": "Faithful GitHub diff aesthetic — monospace 12px lines, hairline dividers, emerald-50/rose-50 row tints (emerald-950/rose-950 in dark), '+'/'-' prefix markers in emerald-600/rose-600, muted-foreground line numbers in tabular-nums, and rounded-md border card. Avatars use shadcn Avatar with initials fallback.",
+ "aesthetic": "GitHub-style inline diff viewer with comment threads.",
+ "components_breakdown": [
+  "Page (default export): header + DiffList with hardcoded diff array",
+  "Line union type: hunk | context | add | del with optional old/new line numbers",
+  "DiffList: table-rendered diff with file header, badge, and per-line hover comment button",
+  "Add comment button: Tooltip-wrapped MessageSquarePlus button at -left-4",
+  "InlineThread: comment list + draft textarea + Resolve/Reopen toggle + Close",
+  "Comment: avatar + author + timestamp + body",
+  "Status badge: 'Open' or 'Resolved' with CheckCircle2 icon when resolved"
+ ],
+ "key_features": [
+  "Hardcoded diff array with hunk/context/add/del line kinds",
+  "Per-line hover-reveal add-comment button with Tooltip",
+  "Inline thread with comments list, draft textarea, Resolve/Reopen toggle",
+  "Escape key closes the open thread",
+  "aria-pressed state on Resolve button",
+  "role=table/rowgroup/row/cell semantics for the diff",
+  "Dark-mode-aware row tints (emerald-950/rose-950)",
+  "crypto.randomUUID for new comment IDs",
+  "requestAnimationFrame refocus on textarea after submit"
+ ],
+ "interactions": [
+  "Hover line: 'Add comment' button appears at -left-4",
+  "Click add comment: opens inline thread for that line",
+  "Type + click Comment: adds comment to thread, refocuses textarea",
+  "Click Resolve/Reopen: toggles resolved state with badge update",
+  "Click Close or press Escape: closes the thread",
+  "Click Cancel: closes the thread"
+ ],
+ "when_to_use": [
+  "Code review UIs showing diffs with inline comments",
+  "Pull request review interfaces",
+  "Documentation showing code changes with annotation threads"
+ ],
+ "when_not_to_use": [
+  "Production code review (hardcoded diff, no real backend)",
+  "Apps needing multi-file diffs (single file only)",
+  "Mobile contexts (diff line numbers may overflow)"
+ ],
+ "accessibility_notes": "Strong a11y — uses role=table/row/cell, aria-label on table and add-comment button, aria-pressed on Resolve, sr-only label on textarea. Escape closes thread. Keyboard focus is managed via requestAnimationFrame refocus. Excellent a11y baseline.",
+ "customization_guide": "Replace the diff array with your own Line[] (kind, content, optional old/new). The fileName prop sets the header. Initial comments are hardcoded in InlineThread — wire to a real API for production. Resolve state is per-line via resolvedMap.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 313,
+ "tags": [
+  "diff",
+  "github",
+  "code-review",
+  "inline-comment",
+  "shadcn",
+  "monospace",
+  "interactive",
+  "tooltip",
+  "thread",
+  "dark-mode",
+  "accessibility"
+ ],
+ "similar_components": [
+  "jatin-yadav05/file-tree",
+  "jatin-yadav05/command-palette"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

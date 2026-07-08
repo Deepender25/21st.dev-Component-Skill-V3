@@ -1,0 +1,91 @@
+{
+ "uid": "chowlol202/components/chowlol202/onboarding-checklist",
+ "name": "onboarding-checklist",
+ "slug": "onboarding-checklist",
+ "author": "chowlol202",
+ "source_path": "components/chowlol202/chowlol202__onboarding-checklist.tsx",
+ "url": "https://21st.dev/@chow-stack/components/onboarding-checklist",
+ "preview_url": "https://cdn.21st.dev/chowlol202/onboarding-checklist/default/preview.1755809722660.png",
+ "video_url": "https://cdn.21st.dev/chowlol202/onboarding-checklist/default/video.1755809722660.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-21T20:55:26.387723",
+ "original_prompt": null,
+ "what_it_does": "Renders an interactive onboarding checklist that floats in the bottom-right corner as a Radix Dialog panel. Each step targets a DOM selector on the page; clicking a step opens a coachmark overlay with a radial-gradient spotlight highlighting the target element, and a floating info card auto-positions itself (above/below/left/right) to avoid clipping. Steps can be marked complete, navigated via prev/next, and the dialog tracks completion progress with an animated progress bar.",
+ "design_language": "Pragmatic product UI — the checklist panel uses card surfaces with subtle borders, while the coachmark overlay is a fixed full-screen mask with a radial cutout revealing only the target. The info card uses spring-based scale/translate transitions for entrance. Colors inherit theme tokens (--primary, --success, --muted) so it slots into any design system.",
+ "aesthetic": "In-app onboarding coachmark system, similar to what tools like Appcues or Userflow produce — utility-driven and unobtrusive.",
+ "components_breakdown": [
+  "InteractiveOnboardingChecklist — main exported component, manages open state, completed steps, active coachmark, and progress",
+  "CoachmarkOverlay — renders the spotlight mask, target border, and auto-positioned info card with prev/next/complete buttons",
+  "getElementPosition — helper to read a target element's rect + scroll offset"
+ ],
+ "key_features": [
+  "Radix Dialog-based floating panel (modal=false) anchored bottom-right",
+  "Radial-gradient spotlight cutout over the target DOM element",
+  "Auto-positioning coachmark card (priority: bottom/top/right/left) with viewport-fit fallback",
+  "Controlled or uncontrolled open state",
+  "Step completion tracking with animated progress bar",
+  "Auto-advance to next incomplete step",
+  "ResizeObserver + scroll/resize listeners keep the spotlight aligned",
+  "Finish Setup CTA appears once all steps complete"
+ ],
+ "interactions": [
+  "Click a step row to open its coachmark",
+  "Prev/Next buttons jump between incomplete steps",
+  "Mark Complete button completes the current step and auto-advances",
+  "Keyboard: Escape closes, ArrowLeft/ArrowRight navigates, Enter/Space completes",
+  "Hovering a step row highlights with ring"
+ ],
+ "when_to_use": [
+  "SaaS onboarding flows guiding users through key UI areas",
+  "Product tours for first-time users",
+  "Feature announcements tied to specific page elements",
+  "Setup wizards that need to point at multiple targets"
+ ],
+ "when_not_to_use": [
+  "Static documentation pages with no interactive targets",
+  "Mobile apps where pointer math and viewport math are brittle",
+  "Flows requiring step branching or conditional logic"
+ ],
+ "accessibility_notes": "Coachmark uses role='dialog' aria-modal='true' and labels the title via aria-labelledby. Keyboard navigation (Escape, arrows, Enter/Space) is implemented globally. Buttons have aria-labels. However, focus is not explicitly trapped and the Radix Dialog has onOpenAutoFocus prevented, so screen-reader users may not be moved to the coachmark when it opens.",
+ "customization_guide": "Pass a steps array with {id, title, description, targetSelector, completed}. Toggle controlled/uncontrolled mode via the open prop. Change accentColorVar (defaults to --primary) to recolor the spotlight border. The card width/height are hardcoded in the positioning logic — adjust cardWidth/cardHeight constants to resize.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "@radix-ui/react-dialog",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 610,
+ "tags": [
+  "onboarding",
+  "coachmark",
+  "spotlight",
+  "framer-motion",
+  "radix-ui",
+  "saas",
+  "product-tour",
+  "checklist",
+  "progress",
+  "interactive"
+ ],
+ "similar_components": [
+  "chowlol202/modern-timeline"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

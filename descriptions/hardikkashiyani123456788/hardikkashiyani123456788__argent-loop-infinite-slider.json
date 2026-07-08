@@ -1,0 +1,84 @@
+{
+ "uid": "hardikkashiyani123456788/components/hardikkashiyani123456788/argent-loop-infinite-slider",
+ "name": "argent-loop-infinite-slider",
+ "slug": "argent-loop-infinite-slider",
+ "author": "hardikkashiyani123456788",
+ "source_path": "components/hardikkashiyani123456788/hardikkashiyani123456788__argent-loop-infinite-slider.tsx",
+ "url": "https://21st.dev/@hardikkashiyani123456788/components/argent-loop-infinite-slider",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "An infinite vertical parallax slider showing full-height project images alongside a minimap of the same images and an info panel that snaps to project boundaries. Wheel and touch input drive a target Y position; an animation loop lerps current Y toward target, snaps to nearest project after 100ms idle, and applies parallax (×0.2 lerp) to inner images. Only a buffer of ±5 items is rendered around the current index for performance.",
+ "design_language": "Editorial portfolio carousel — full-bleed project images on the left, compact minimap thumbnails on the right with a metadata column (number, title, category, year, description). Sharp, image-first Swiss layout.",
+ "aesthetic": "Photography / portfolio carousel",
+ "components_breakdown": [
+  "Component: Renders parallax-container with project-list, minimap-img-preview, and minimap-info-list; manages rAF animation loop, wheel/touch handlers, and visible range state",
+  "PROJECT_DATA: 5 hardcoded project entries (Unsplash portraits with title, category, year, description)",
+  "CONFIG: SCROLL_SPEED 0.75, LERP_FACTOR 0.05, BUFFER_SIZE 5, MAX_VELOCITY 150, SNAP_DURATION 500ms",
+  "Helper functions: lerp, getProjectData (modulo wrap for infinite loop), getProjectNumber (zero-padded)"
+ ],
+ "key_features": [
+  "Infinite vertical scroll with modulo-wrap around the project list",
+  "Wheel input with velocity capping (MAX_VELOCITY 150)",
+  "Touch drag with 1.5× multiplier",
+  "Snap-to-project after 100ms idle (500ms easeOut cubic)",
+  "Per-image parallax (0.2× factor, 0.1 lerp) with scale(1.5) to avoid edge gaps",
+  "Buffered rendering (±5 items around current index) for performance",
+  "Synchronized minimap and info panel with their own parallax",
+  "Resize handler keeps project height = window.innerHeight"
+ ],
+ "interactions": [
+  "Scroll wheel drives vertical navigation with velocity cap",
+  "Touch drag moves the list (1.5× multiplier)",
+  "Release snaps to nearest project after 100ms",
+  "Window resize updates project height"
+ ],
+ "when_to_use": [
+  "Photography / portfolio sites wanting an immersive vertical carousel",
+  "Editorial showcases where each project gets full-screen real estate",
+  "Demos of physics-based scroll snapping"
+ ],
+ "when_not_to_use": [
+  "Apps needing standard scrollbar behavior — this overrides wheel entirely",
+  "Mobile-only contexts — touch works but no native momentum scrolling",
+  "Accessibility-critical contexts — keyboard nav not implemented"
+ ],
+ "accessibility_notes": "Wheel events are preventDefault'd, blocking normal page scroll — keyboard users have no way to navigate. No focus management or aria-live for current project. Images have alt text. Consider providing keyboard arrows and a non-JS fallback.",
+ "customization_guide": "Replace PROJECT_DATA with your project list. Tweak CONFIG values for scroll feel (LERP_FACTOR for smoothness, MAX_VELOCITY for sensitivity, BUFFER_SIZE for render window). The component uses external CSS classes (.parallax-container, .project, .minimap, etc.) — needs a matching stylesheet.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 394,
+ "tags": [
+  "carousel",
+  "slider",
+  "infinite-scroll",
+  "parallax",
+  "portfolio",
+  "editorial",
+  "drag-and-drop",
+  "snap",
+  "wheel",
+  "image-gallery"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

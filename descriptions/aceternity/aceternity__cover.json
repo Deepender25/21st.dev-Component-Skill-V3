@@ -1,0 +1,85 @@
+{
+ "uid": "aceternity/components/aceternity/cover",
+ "name": "Cover",
+ "slug": "cover",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__cover.tsx",
+ "url": "https://21st.dev/@aceternity/components/cover",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/cover.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/cover.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 114,
+ "likes": 5,
+ "bookmarks": 226,
+ "created_at": "2024-12-03T10:39:55.064379",
+ "original_prompt": "A Cover component that wraps any children, providing beams and space effect, hover to reveal speed.",
+ "what_it_does": "Wraps children in an inline-block cover that, on hover, ignites a sparkle-storm backdrop (two stacked SparklesCore layers translating -50%→0% on a 10s loop), spawns horizontal SVG beams with animated linear gradients flowing across the card width, and shimmies the inner text in a 30px figure-eight loop. Four pulsing CircleIcon dots sit in the corners and vanish on hover.",
+ "design_language": "Tech-noir cover: neutral-100/neutral-900 background that flips on hover, blue-3b82f6 beam gradients sweeping horizontally, white SparklesCore particle layer, and corner CircleIcon pulse dots. The inner text wobbles in a ±30 x/y loop while scaling to 0.8 — a 'speed reveal' gesture. Beams use a per-instance useId gradient to avoid SVG id collisions.",
+ "aesthetic": "animated marketing highlight with beams and particle storm",
+ "components_breakdown": [
+  "Cover — main component, owns hovered state, containerWidth, beamPositions, and the sparkle layer",
+  "Beam — motion.svg horizontal line with an animated linearGradient that sweeps across width",
+  "CircleIcon — pulsing 2×2 dot in each corner, hidden on group-hover/cover",
+  "SparklesCore (from @/components/ui/sparkles) — two stacked particle layers for the moving starfield"
+ ],
+ "key_features": [
+  "Hover triggers: sparkle storm appears, beams sweep, text wobbles, corner dots hide",
+  "Beams computed from container height (Math.floor(height/10)) with random duration/delay",
+  "Two SparklesCore layers (200% width) translate -50%→0% for an infinite horizontal starfield",
+  "Inner text animates x:[0,-30,30,-30,30,0] and y:[0,30,-30,30,-30,0] in a 0.2s loop",
+  "useId ensures each Beam's SVG gradient id is unique"
+ ],
+ "interactions": [
+  "Mouse enter: hovered=true, sparkles fade in, beams animate, text shakes",
+  "Mouse leave: hovered=false, sparkles exit, beams slow, text settles",
+  "Hover also flips bg from neutral-100 to neutral-900 (light) and stays neutral-900 in dark"
+ ],
+ "when_to_use": [
+  "Pricing or feature highlights that need a flashy hover payoff",
+  "Marketing CTAs where the 'speed reveal' text wobble fits the brand",
+  "Hero sections with a single word or short label"
+ ],
+ "when_not_to_use": [
+  "Dense content lists — the hover effect competes with readability",
+  "Pages that must respect prefers-reduced-motion (no guard, heavy particle animation)"
+ ],
+ "accessibility_notes": "The text wobble and particle storm are purely decorative motion with no reduced-motion fallback. The hover state is mouse-only; keyboard focus does not trigger the effect.",
+ "customization_guide": "Swap SparklesCore particleColor (#FFFFFF) and the Beam gradient stops (#2EB9DF / #3b82f6) to recolor. The 10s sparkle translate duration and 0.2s text wobble are tunable. Beam count is derived from container height / 10 — lower the divisor for more beams.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 229,
+ "tags": [
+  "cover",
+  "hover-animation",
+  "sparkles",
+  "beams",
+  "framer-motion",
+  "shadcn",
+  "marketing",
+  "particle-effect",
+  "dark-mode",
+  "cta"
+ ],
+ "similar_components": [
+  "aceternity/glowing-background-stars-card",
+  "aceternity/glowing-stars",
+  "aceternity/text-hover-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

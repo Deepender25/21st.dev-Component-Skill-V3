@@ -1,0 +1,110 @@
+{
+ "uid": "hardikkashiyani123456788/components/hardikkashiyani123456788/flow-gradient-hero-section",
+ "name": "flow-gradient-hero-section",
+ "slug": "flow-gradient-hero-section",
+ "author": "hardikkashiyani123456788",
+ "source_path": "components/hardikkashiyani123456788/hardikkashiyani123456788__flow-gradient-hero-section.tsx",
+ "url": "https://21st.dev/@hardikkashiyani123456788/components/flow-gradient-hero-section",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A WebGL liquid-gradient hero section built on raw Three.js. A custom shader renders six animated radial gradient blobs in orange and dark-navy that drift over time, with a touch/mouse trail texture that warps the gradient under the cursor and adds ripple feedback. Includes a custom lerp-driven ring+dot cursor, dark/light theme detection via MutationObserver, and pause/play controls.",
+ "design_language": "Liquid metal aesthetic — warm orange (#f15a21) blobs flowing through dark navy (#0a0e27), film grain overlay, subtle saturation boost, and a ripple effect on touch. Custom cursor with ring and dot trailing at different lerp speeds.",
+ "aesthetic": "Creative-agency / art-directed hero",
+ "components_breakdown": [
+  "LiquidGradient (default export): React wrapper managing theme detection, cursor follow, play/pause, and CTA button — also re-exported as Component",
+  "App class: Three.js scene/camera/renderer orchestrator with mousemove/touchmove → TouchTexture mapping",
+  "GradientBackground class: ShaderMaterial with 6-color gradient uniforms, grain noise, touch-texture UV displacement, ripple, theme switching, and resize handling",
+  "TouchTexture class: 64x64 canvas trail accumulator that draws point splats with velocity-based color and shadow blur"
+ ],
+ "key_features": [
+  "Six-color animated radial gradient blob field with drifting centers",
+  "Mouse/touch trail warps gradient via custom TouchTexture",
+  "Ripple distortion centered on cursor",
+  "Film grain noise overlay (uGrainIntensity 0.08)",
+  "Saturation/gamma post-processing in-shader (mix luminance, pow 0.92)",
+  "Dark/light theme auto-detection via DOM MutationObserver + prefers-color-scheme media query",
+  "Custom cursor: lerp-followed ring (0.12) and dot (0.3) with opacity toggle on hover",
+  "Pause/play button toggles uTime accumulation"
+ ],
+ "interactions": [
+  "Mouse move leaves a trail that displaces the gradient and creates ripples",
+  "Touch move does the same on mobile",
+  "Click pause button freezes the animation (uTime stops accumulating)",
+  "Cursor follows mouse with two-speed ring+dot parallax",
+  "Theme switches when document.documentElement.dark class or data-theme changes"
+ ],
+ "when_to_use": [
+  "Creative agency / art-directed hero sections needing a signature visual",
+  "Portfolio sites showcasing WebGL/shader expertise",
+  "Marketing pages where motion and interaction are core to the brand"
+ ],
+ "when_not_to_use": [
+  "Apps without Three.js — heavy dependency",
+  "Performance-critical or mobile-first contexts — full-screen shader + trail texture is GPU-heavy",
+  "Sites needing reduced-motion support (none provided)"
+ ],
+ "accessibility_notes": "Pause button has aria-label and toggle icon. Theme auto-detection respects prefers-color-scheme. The custom cursor does not replace the native cursor (both are visible). No reduced-motion gate on the shader animation. Foreground text contrast depends on theme.",
+ "customization_guide": "Pass title, ctaText, showPauseButton, and onCtaClick as props. Tweak uniforms in GradientBackground constructor (uColor1–6, uSpeed, uIntensity, uGradientSize, uGradientCount, uGrainIntensity). Theme colors are set in setTheme. All overlay UI styling (.liquid-container, .cursor-ring, .cta-btn, etc.) is external — needs a matching CSS file.",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 372,
+ "tags": [
+  "hero",
+  "webgl",
+  "three-js",
+  "shader",
+  "gradient",
+  "liquid",
+  "background-effect",
+  "touch",
+  "creative-agency",
+  "custom-cursor"
+ ],
+ "similar_components": [
+  "hammamikhairi/animated-gradient-background",
+  "hardikkashiyani123456788/experience-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "rgba(255,0,0,1)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(0.299,0.587,0.114)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 2
+ }
+}

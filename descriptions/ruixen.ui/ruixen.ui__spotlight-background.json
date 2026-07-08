@@ -1,0 +1,93 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/spotlight-background",
+ "name": "spotlight-background",
+ "slug": "spotlight-background",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__spotlight-background.tsx",
+ "url": "https://21st.dev/@ruixenui/components/spotlight-background",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/spotlight-background/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/spotlight-background/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 17,
+ "likes": 0,
+ "bookmarks": 75,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A mouse-following spotlight background. A radial-gradient circle (sky-blue) follows the cursor across the full container. The spotlight shrinks to 220px while moving and expands to 280px after 150ms idle. transition-all duration-300 ease-out smooths the motion.",
+ "what_it_does": "A mouse-following spotlight overlay. A radial-gradient circle (sky-blue rgba(56,189,248,0.7) fading to transparent at 70%) follows the cursor across the absolute inset-0 container. While the mouse is moving, the circle shrinks to 220px; after 150ms of idle it expands to 280px. A transition-all duration-300 ease-out smooths both position and size changes. Pointer-events-none so it never blocks interaction.",
+ "design_language": "Single soft radial-gradient spotlight over an absolute inset-0 layer. The shrink-while-moving / expand-when-idle behavior gives the spotlight a tactile, breathing quality. Sky-blue color sits well on dark or light backgrounds.",
+ "aesthetic": "Mouse-following spotlight with idle breathing resize",
+ "components_breakdown": [
+  "SpotlightBackground (default export): absolute overlay tracking mouse position",
+  "Mouse listener: window mousemove updates position and isMoving flag",
+  "Idle timeout: 150ms after last move, isMoving flips false (expands circle)",
+  "Spotlight div: radial-gradient circle, transition-all duration-300 ease-out"
+ ],
+ "key_features": [
+  "Cursor-following radial-gradient spotlight",
+  "Shrinks (220px) while moving, expands (280px) when idle",
+  "150ms idle debounce",
+  "transition-all duration-300 ease-out smoothing",
+  "pointer-events-none so it never blocks clicks",
+  "Cleans up mousemove listener on unmount"
+ ],
+ "interactions": [
+  "Move mouse: spotlight follows cursor and shrinks",
+  "Stop moving (150ms): spotlight expands"
+ ],
+ "when_to_use": [
+  "Hero sections needing an ambient cursor effect",
+  "Dark landing pages wanting a focused-light feel",
+  "Background layers behind glassmorphic cards"
+ ],
+ "when_not_to_use": [
+  "Mobile-only contexts — there's no mouse",
+  "Accessibility-strict pages — pure decoration with no a11y value",
+  "Performance-sensitive pages — continuous mousemove re-renders"
+ ],
+ "accessibility_notes": "Purely decorative — pointer-events-none, no role, no aria-label. The spotlight is invisible to screen readers and to keyboard-only users. Ensure foreground content meets contrast regardless of spotlight position.",
+ "customization_guide": "The spotlight color (rgba(56,189,248,0.7)) and falloff (70%) are in the background style. The moving (220px) and idle (280px) sizes, idle timeout (150ms) and transition duration (300ms) are all hardcoded — edit in the JSX. Wrap in a parent with position: relative for the inset-0 to anchor correctly.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 42,
+ "tags": [
+  "background-effect",
+  "spotlight",
+  "mouse-tracking",
+  "cursor-effect",
+  "ambient",
+  "radial-gradient",
+  "decorative",
+  "hero",
+  "minimal"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "rgba(56,189,248,0.7)",
+    "format": "rgb",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 1
+ }
+}

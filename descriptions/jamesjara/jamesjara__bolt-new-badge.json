@@ -1,0 +1,85 @@
+{
+ "uid": "jamesjara/components/jamesjara/bolt-new-badge",
+ "name": "bolt-new-badge",
+ "slug": "bolt-new-badge",
+ "author": "jamesjara",
+ "source_path": "components/jamesjara/jamesjara__bolt-new-badge.tsx",
+ "url": "https://21st.dev/@jamesjara/components/bolt-new-badge",
+ "preview_url": "https://cdn.21st.dev/jamesjara/bolt-new-badge/default/preview.1749786769789.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 57,
+ "likes": 0,
+ "bookmarks": 22,
+ "created_at": "2025-06-13T03:52:54.920132",
+ "original_prompt": "The BoltNewBadge is a responsive UI component that displays the official Bolt.new badge on your application. It ensures proper attribution and visibility for projects built with Bolt.new, following community and branding guidelines.\n\nProps:\nposition - Controls badge placement (4 corner options)\nvariant - Badge appearance with auto-detection capability\nsize - Three responsive size options\nclassName - Custom styling support",
+ "what_it_does": "A floating attribution badge that links to bolt.new and renders one of three remote badge images (dark circle, light circle, or text logo) loaded from ImageKit. The 'auto' variant reads document.body's computed background-color on mount and on resize, computes its brightness, and picks the light or dark badge accordingly. The badge is position:fixed in one of four corners with responsive sizing, a hover scale-up, and a glow blur behind circular variants.",
+ "design_language": "Branded attribution chrome — circular badges use bg-white/10 backdrop-blur with border-white/20 and shadow-lg for a glassy floating tile; the text variant drops the chrome for a clean logo lockup. Hover scales the badge 110% with active 95% press, and circular variants grow a blue-500/20 glow blur behind them.",
+ "aesthetic": "Floating product attribution badge, marketing/attribution corner widget.",
+ "components_breakdown": [
+  "BoltNewBadge — default exported FC that renders a fixed anchor with badge image and glow",
+  "Position helper — getPositionClasses returns fixed corner classes for 4 positions",
+  "Size helper — getSizeClasses returns responsive w/h classes (square for circle, width-based for text)",
+  "Auto-detect effect — useEffect that reads body bg color and computes brightness to pick light/dark variant",
+  "Badge image selector — getBadgeImage returns the correct ImageKit URL per variant"
+ ],
+ "key_features": [
+  "Four corner positions (top/bottom-left/right) with responsive offsets",
+  "Auto-detect variant reads body background brightness and re-detects on resize",
+  "Three variants (light circle, dark circle, text logo) loaded from ImageKit",
+  "Three responsive sizes (small/medium/large) with different scaling for circle vs text",
+  "Hover glow blur, scale 110%, and active scale 95% micro-interactions",
+  "Focus ring with blue-500 offset for keyboard accessibility"
+ ],
+ "interactions": [
+  "Click opens https://bolt.new/ in a new tab (noopener noreferrer)",
+  "Hover scales the badge 110% and grows a blue glow for circular variants",
+  "Active press scales the badge to 95%",
+  "Resize re-runs the auto-detect brightness check"
+ ],
+ "when_to_use": [
+  "Projects built with Bolt.new that need to display attribution per branding guidelines",
+  "Marketing or demo sites that want a subtle 'built with' badge in the corner",
+  "Landing pages where the badge should adapt to light or dark backgrounds automatically"
+ ],
+ "when_not_to_use": [
+  "Internal apps where attribution is unnecessary",
+  "Pages where a fixed-position corner widget would overlap critical UI",
+  "Offline or air-gapped apps (badge images load from ImageKit CDN)"
+ ],
+ "accessibility_notes": "The badge is a real anchor with aria-label='Built with Bolt.new - Click to visit' and a title attribute, plus a focus-visible blue ring. The image has alt='Bolt.new' and lazy/async decoding. The auto-detect logic runs against document.body, so it may mis-pick when the badge sits over a section with a different background.",
+ "customization_guide": "Position, variant, and size are all props — set variant to 'light', 'dark', or 'text' to bypass auto-detection. Swap the ImageKit URLs in getBadgeImage to use locally hosted assets. The className prop appends to the anchor so additional Tailwind utilities can adjust z-index or visibility. Hover scale and glow are hard-coded in the className template strings.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 173,
+ "tags": [
+  "badge",
+  "attribution",
+  "bolt-new",
+  "floating",
+  "marketing",
+  "auto-detect",
+  "responsive",
+  "tailwind",
+  "ui-component",
+  "image",
+  "hover-animation",
+  "accessibility"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

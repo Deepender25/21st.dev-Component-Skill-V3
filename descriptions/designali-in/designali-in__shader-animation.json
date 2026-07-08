@@ -1,0 +1,92 @@
+{
+ "uid": "designali-in/components/designali-in/shader-animation",
+ "name": "shader-animation",
+ "slug": "shader-animation",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__shader-animation.tsx",
+ "url": "https://21st.dev/@aliimam/components/shader-animation",
+ "preview_url": "https://cdn.21st.dev/designali-in/shader-animation/default/preview.1755486352919.png",
+ "video_url": "https://cdn.21st.dev/designali-in/shader-animation/default/video.1755486352919.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 2586,
+ "likes": 0,
+ "bookmarks": 2913,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": "The page will now show the beautiful animated ripple effect that fills the entire screen with the mesmerizing concentric circles and color gradients from your original Three.js shader code.",
+ "what_it_does": "Renders a full-screen Three.js WebGL canvas that runs a custom GLSL fragment shader. The shader draws concentric animated rings computed from a fract() loop over normalized UV coordinates, layered three times for RGB channels with offset phase to produce a hypnotic color-graded ripple pattern. Animation advances time uniform by 0.05 each frame and the renderer resizes with the container.",
+ "design_language": "Pure shader art — full-bleed black canvas with additive rainbow-tinted concentric ripples that subtly shift hue and radius. Stripped of all chrome, it leans into the demoscene/WebGL-art tradition of math-driven color.",
+ "aesthetic": "Generative shader art, full-bleed ambient background.",
+ "components_breakdown": [
+  "ShaderAnimation: top-level client component owning the Three.js scene/camera/renderer refs and animation loop.",
+  "Vertex shader: trivial passthrough writing gl_Position = vec4(position, 1.0).",
+  "Fragment shader: concentric-ring loop over 5 indices x 3 RGB channels with phase and UV-length math.",
+  "Cleanup: cancels animation frame, removes renderer DOM, disposes geometry/material/renderer."
+ ],
+ "key_features": [
+  "Custom GLSL fragment shader with RGB-channel loop",
+  "Resize-aware renderer that adapts resolution uniform to container",
+  "requestAnimationFrame loop with proper cleanup on unmount",
+  "Full-viewport black background with overflow:hidden"
+ ],
+ "interactions": [
+  "Passive — no user input hooks; purely time-driven animation"
+ ],
+ "when_to_use": [
+  "Hero section backgrounds that need an ever-moving ambient texture",
+  "Generative-art landing pages",
+  "Demo or showcase sites that benefit from a 'wow' effect on load"
+ ],
+ "when_not_to_use": [
+  "Content-heavy pages where the shader competes with foreground readability",
+  "Mobile-first contexts — full-screen shader rendering is GPU-intensive",
+  "Apps that cannot ship the three.js runtime weight"
+ ],
+ "accessibility_notes": "Pure decorative canvas; no semantics, no aria. Should be marked aria-hidden or wrapped with a static equivalent for screen readers when used as a background.",
+ "customization_guide": "The shader math lives entirely in the fragmentShader string — adjust the loop count, lineWidth, or fract() arguments to change ripple density and hue cycling. Animation speed is controlled by uniforms.time.value += 0.05 per frame. Color channels are independent so per-channel phase shifts create color separation.",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "moderate",
+ "lines_of_code": 143,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "webgl",
+  "glsl",
+  "ripple",
+  "generative-art",
+  "ambient",
+  "hero-background",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/web-gl-shader",
+  "designali-in/shader-lines",
+  "designali-in/glsl-hills",
+  "designali-in/dithering-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

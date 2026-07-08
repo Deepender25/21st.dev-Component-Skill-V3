@@ -1,0 +1,95 @@
+{
+ "uid": "haydenbleasel/components/haydenbleasel/color-picker",
+ "name": "useColorPicker",
+ "slug": "useColorPicker",
+ "author": "haydenbleasel",
+ "source_path": "components/haydenbleasel/haydenbleasel__color-picker.tsx",
+ "url": "https://21st.dev/@haydenbleasel/components/useColorPicker",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A composable color picker built on the `color` library and Radix Slider, exposing a context provider holding HSL+alpha state plus subcomponents: a saturation/lightness selection pad, a hue slider, an alpha slider with checkerboard background, an EyeDropper button (using the experimental EyeDropper API), a format selector (HEX/RGB/CSS/HSL), and a format-aware output input that lets users type or copy the color string.",
+ "design_language": "Shadcn-style minimal — crosshair-cursor 4/3 aspect selection pad with hue-gradient background, full-width hue and alpha sliders with rounded-full tracks and small thumb circles, select for format mode, and a row of small text inputs with % suffix for alpha.",
+ "aesthetic": "SaaS / design-tool color picker",
+ "components_breakdown": [
+  "ColorPicker: Context provider with hue/saturation/lightness/alpha/mode state, calls onChange with [r,g,b,a]",
+  "ColorPickerSelection: 2D pointer-draggable pad (saturation × lightness) with crosshair thumb",
+  "ColorPickerHue: Radix Slider 0–360 with rainbow gradient track",
+  "ColorPickerAlpha: Radix Slider 0–100 with checkerboard PNG + primary/50 gradient overlay",
+  "ColorPickerEyeDropper: Button that opens the EyeDropper API and converts sRGBHex to HSL",
+  "ColorPickerOutput: Select for hex/rgb/css/hsl mode",
+  "ColorPickerFormat: Mode-aware input row (hex editable; rgb/css/hsl read-only with percentage alpha input)",
+  "PercentageInput: Small input with trailing % suffix",
+  "useColorPicker: Hook to read context values"
+ ],
+ "key_features": [
+  "HSL + alpha state model via React context",
+  "2D saturation/lightness pad with pointer dragging and clamped 0–1 coordinates",
+  "Hue slider with rainbow linear-gradient track",
+  "Alpha slider with checkerboard PNG + primary/50 gradient",
+  "Experimental EyeDropper API integration for screen-wide color picking",
+  "Four output formats: HEX (editable), RGB, CSS rgba string, HSL",
+  "Controlled or uncontrolled via value/defaultValue",
+  "Uses `color` library for all color space conversions"
+ ],
+ "interactions": [
+  "Drag on selection pad updates saturation (and lightness via y axis)",
+  "Drag hue slider changes hue",
+  "Drag alpha slider changes alpha",
+  "Click eye-dropper opens native picker (Chrome/Edge) and sets color",
+  "Select format from dropdown",
+  "Type a new hex value to update color (other modes are read-only)"
+ ],
+ "when_to_use": [
+  "Design tools and editors needing a full-featured color picker",
+  "Theme customization UIs in SaaS apps",
+  "Anywhere users need precise HSL/RGB/alpha control with EyeDropper support"
+ ],
+ "when_not_to_use": [
+  "Apps without the `color` npm dependency",
+  "Simple color swatches — this is a full editor",
+  "Apps targeting browsers without EyeDropper API (the button errors gracefully but won't work)"
+ ],
+ "accessibility_notes": "Hue and alpha sliders use Radix Slider which provides keyboard support and ARIA semantics. The 2D selection pad is a div with pointer handlers — not keyboard accessible and lacks role=slider/aria-valuenow. EyeDropper button is a real <button>. Format select uses Radix Select.",
+ "customization_guide": "Wrap subcomponents inside <ColorPicker value=... onChange=...>. Pick and arrange subcomponents (Selection, Hue, Alpha, EyeDropper, Output, Format) to build your UI. Pass defaultValue for uncontrolled use. The selection pad uses pointer events — for keyboard control you'd need to extend it.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-slider",
+   "color",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 473,
+ "tags": [
+  "color-picker",
+  "form",
+  "shadcn",
+  "radix",
+  "hsl",
+  "eye-dropper",
+  "design-tool",
+  "saas",
+  "compound-component",
+  "controlled-component"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

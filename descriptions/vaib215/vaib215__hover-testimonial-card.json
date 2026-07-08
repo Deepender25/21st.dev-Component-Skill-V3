@@ -1,0 +1,91 @@
+{
+ "uid": "vaib215/components/vaib215/hover-testimonial-card",
+ "name": "hover-testimonial-card",
+ "slug": "hover-testimonial-card",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__hover-testimonial-card.tsx",
+ "url": "https://21st.dev/@vaib215/components/hover-testimonial-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A testimonial showcase with a large main card that auto-plays through testimonials and a grid of small avatar buttons below. The main card has a mouse-following golden glow (radial-gradient at cursor position), a dotted texture overlay on hover, and an aspect-video layout with a large quote and author/company info. Clicking any avatar in the grid switches the main card with a blur+translate animation. Auto-play pauses on hover.",
+ "design_language": "Premium dark-card aesthetic — bg-background/80 backdrop-blur-sm, border-border/20, with a yellow-400/60 border and yellow-400 golden glow on hover. Quote is text-3xl/5xl/6xl font-medium. Avatars are square (rounded-none) with yellow-400 borders when active. Dotted texture overlay uses radial-gradient 20×20 grid.",
+ "aesthetic": "Premium testimonial showcase with mouse-following golden glow — tactile and editorial.",
+ "components_breakdown": [
+  "TestimonialShowcase: main component with activeIndex, isAnimating, mousePosition, isHovered state",
+  "Main card: aspect-video with quote, author avatar, name/title, optional company logo",
+  "Mouse-following golden glow: radial-gradient at mousePosition.x/y in rgba(251,191,36,0.15)",
+  "Dotted texture overlay: radial-gradient 20×20 grid at 30% opacity on hover",
+  "Avatar grid: 8/12/16-column grid of square avatar buttons with hover tooltips",
+  "Auto-play: setInterval (4s default) advancing activeIndex; pauses on hover"
+ ],
+ "key_features": [
+  "Mouse-following golden glow (radial-gradient at cursor position)",
+  "Auto-play through testimonials (4s default, pauses on hover)",
+  "Blur+translate animation when switching testimonials",
+  "Dotted texture overlay on hover (radial-gradient 20×20 grid)",
+  "Avatar grid below main card with per-avatar hover tooltips",
+  "Active avatar has yellow-400 border + shadow-lg shadow-yellow-400/25",
+  "Optional company name or logo on each testimonial"
+ ],
+ "interactions": [
+  "Mousemove on main card: updates mousePosition, glow follows cursor",
+  "Mouseenter main card: pauses auto-play",
+  "Click main card: switches to next testimonial",
+  "Click avatar in grid: switches to that testimonial",
+  "Hover avatar: shows tooltip with author name",
+  "Continuous (when not hovered): auto-advance every 4s"
+ ],
+ "when_to_use": [
+  "Premium testimonial sections on SaaS or agency sites",
+  "Marketing pages where a featured quote rotates with golden-glow polish",
+  "Anywhere mouse-following ambient effects fit the brand"
+ ],
+ "when_not_to_use": [
+  "On touch devices (the mouse-following glow doesn't work)",
+  "Without an avatar image set (the avatar grid is core to the UX)",
+  "Where the golden glow clashes with brand colors"
+ ],
+ "accessibility_notes": "Main card has onClick but no role/tabIndex/aria-label — not keyboard accessible. Avatars are buttons with hover tooltips but no aria-label. The blur animation during transitions may be jarring for motion-sensitive users. Consider adding keyboard handlers and aria-live='polite' for the active testimonial.",
+ "customization_guide": "Pass `testimonials: Testimonial[]` ({ id, quote, author: { name, title?, avatar?, initials? }, company?: { name, logo? } }), `defaultTestimonialId`, `autoPlayInterval` (default 4000), and `className`. Adjust the golden glow color via the `rgba(251, 191, 36, 0.15)` value. Change the avatar grid columns via `grid-cols-8 sm:grid-cols-12 md:grid-cols-16`.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 213,
+ "tags": [
+  "testimonial",
+  "carousel",
+  "mouse-tracking",
+  "golden-glow",
+  "tailwind",
+  "shadcn",
+  "auto-play",
+  "marketing",
+  "editorial",
+  "premium",
+  "design-system"
+ ],
+ "similar_components": [
+  "vaib215/stagger-testimonials",
+  "vaib215/testimonial-cards"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

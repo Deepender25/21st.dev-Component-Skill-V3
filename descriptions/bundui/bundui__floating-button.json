@@ -1,0 +1,86 @@
+{
+ "uid": "bundui/components/bundui/floating-button",
+ "name": "FloatingButton",
+ "slug": "floating-button",
+ "author": "bundui",
+ "source_path": "components/bundui/bundui__floating-button.tsx",
+ "url": "https://21st.dev/@bundui/components/floating-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A floating action button with a stack of expandable items that pop up above the trigger. When clicked, the trigger rotates 45 degrees and the item list springs in with a reverse stagger; clicking outside closes it. Each FloatingButtonItem animates its opacity and y position via shared framer-motion variants.",
+ "design_language": "Material-style FAB expanded into a vertical stack — the trigger sits at the bottom and items float upward in a column. The reverse stagger on open gives it a 'popping' rhythm, and the 45deg trigger rotation implies a plus-to-close transformation.",
+ "aesthetic": "Playful floating action menu with staggered item reveal",
+ "components_breakdown": [
+  "FloatingButton (named export): container managing isOpen state, click-outside handling, and the trigger + list animation",
+  "FloatingButtonItem (named export): motion.li that consumes shared variants for opacity + y animation",
+  "list / item / btn variant objects: framer-motion variant definitions for staggered list, individual items, and trigger rotation"
+ ],
+ "key_features": [
+  "Staggered open (reverse direction) and close (afterChildren) animations",
+  "Trigger rotates 45deg when open (plus-to-close affordance)",
+  "Click-outside dismissal via useOnClickOutside from usehooks-ts",
+  "Composable — pass any FloatingButtonItem children",
+  "framer-motion AnimatePresence for enter/exit"
+ ],
+ "interactions": [
+  "Click trigger: opens menu, trigger rotates 45deg, items stagger in upward",
+  "Click trigger again: closes menu, items stagger out, trigger rotates back",
+  "Click outside: closes menu",
+  "Hover items: no explicit hover state (consumer-styled)"
+ ],
+ "when_to_use": [
+  "Mobile-first apps needing a quick-action FAB",
+  "Dashboards with secondary actions that shouldn't clutter the toolbar",
+  "Inbox or messaging UIs with compose / new-thread actions"
+ ],
+ "when_not_to_use": [
+  "Apps that need a horizontal menu or dropdown instead of vertical stack",
+  "Pages where the FAB would overlap critical content (it's fixed-positioned by consumer)",
+  "Forms with many actions — consider a toolbar instead"
+ ],
+ "accessibility_notes": "The trigger is a div with onClick — it lacks role='button', tabindex, and keyboard event handlers, so keyboard and screen-reader users cannot activate it. This is a significant a11y gap that should be fixed before production use.",
+ "customization_guide": "Pass triggerContent (the FAB icon) and a list of FloatingButtonItem children. The list positioning (bottom-14) and the variant timings are hard-coded — edit them to adjust spacing and animation speed. Style the trigger and items via className on their respective components.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "usehooks-ts"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 77,
+ "tags": [
+  "floating-button",
+  "fab",
+  "menu",
+  "framer-motion",
+  "stagger",
+  "animation",
+  "interactive",
+  "tailwind",
+  "usehooks-ts",
+  "click-outside"
+ ],
+ "similar_components": [
+  "shadcn/floating-button",
+  "magicui/fab"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

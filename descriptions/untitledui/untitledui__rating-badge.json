@@ -1,0 +1,86 @@
+{
+ "uid": "untitledui/components/untitledui/rating-badge",
+ "name": "rating-badge",
+ "slug": "rating-badge",
+ "author": "untitledui",
+ "source_path": "components/untitledui/untitledui__rating-badge.tsx",
+ "url": "https://21st.dev/@untitledui/components/rating-badge",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "Renders a horizontal row of star icons representing a fractional rating (default 5 stars, default rating 5). Each `StarIcon` clips a colored star path against a gray background star using an SVG `<clipPath>` whose width is set to a percentage based on the rating's fractional position. The `getStarProgress` helper maps a continuous rating value (e.g. 4.3) to per-star fill percentages (100/100/100/100/30).",
+ "design_language": "Untitled UI design system — uses warning-400 amber for the filled star, fill-bg-tertiary for the empty track. Stars are 20×20 in a 20×20 viewBox with a precise 10-pointed star path. The clipPath approach means fractional fills render crisply at any DPI without overlaps or seams.",
+ "aesthetic": "Enterprise SaaS design-system primitive — clean fractional star rating.",
+ "components_breakdown": [
+  "RatingStars: container that maps over the requested star count, calling getStarProgress per star",
+  "StarIcon: 20×20 SVG that draws an empty track star and a currentColor-filled star clipped to a percentage width",
+  "getStarProgress: pure function mapping (starIndex, rating, maxRating) → 0-100 fill percentage",
+  "cx / sortCx: tailwind-merge wrapper and class-sorting helper"
+ ],
+ "key_features": [
+  "Fractional ratings supported (e.g. 4.3 → 4 full + 1 partial star)",
+  "Pure SVG with clipPath for crisp partial fills at any DPI",
+  "Default color warning-400 with fill-bg-tertiary empty track",
+  "Configurable star count via `stars` prop (default 5)",
+  "Uses React's useId for unique clipPath IDs (safe in concurrent rendering)",
+  "Star size and color customizable via starClassName prop"
+ ],
+ "interactions": [
+  "Purely display-oriented — no hover, click, or keyboard interactions built in"
+ ],
+ "when_to_use": [
+  "Product cards, review snippets, and testimonial blocks showing aggregate ratings",
+  "Anywhere a fractional 5-star rating needs to render compactly",
+  "As a read-only companion to a separate interactive rating input"
+ ],
+ "when_not_to_use": [
+  "As an interactive star rating picker — this component is display-only",
+  "Where you need ratings above 5 stars (would require passing a non-default `stars` prop)",
+  "Outside an Untitled UI Tailwind theme — warning-400 and fill-bg-tertiary tokens won't resolve"
+ ],
+ "accessibility_notes": "Renders a plain <div> with no role or aria-label. For accessibility, wrap in an element with `role=\"img\"` and `aria-label` like \"Rated 4.3 out of 5\" so screen readers don't announce five separate decorative SVGs.",
+ "customization_guide": "Pass `rating` (number) and `stars` (count) to control the display. Use `starClassName` to override star size or color (e.g. `size-4 text-error-500`). To change the empty-track color, edit the `fill-bg-tertiary` class on the empty star path.",
+ "dependencies": {
+  "runtime": [
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 102,
+ "tags": [
+  "rating",
+  "stars",
+  "badge",
+  "design-system",
+  "untitledui",
+  "tailwind",
+  "svg",
+  "fractional",
+  "display-only",
+  "saas",
+  "primitive",
+  "review"
+ ],
+ "similar_components": [
+  "untitledui/featured-icons",
+  "untitledui/button-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

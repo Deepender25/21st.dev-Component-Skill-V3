@@ -1,0 +1,81 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/currency-exchange-card",
+ "name": "currency-exchange-card",
+ "slug": "currency-exchange-card",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__currency-exchange-card.tsx",
+ "url": "https://21st.dev/@ravikatiyar/components/currency-exchange-card",
+ "preview_url": "https://cdn.21st.dev/ravikatiyar162/currency-exchange-card/default/preview.1758261848803.png",
+ "video_url": "https://cdn.21st.dev/ravikatiyar162/currency-exchange-card/default/video.1758261848803.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 33,
+ "likes": 0,
+ "bookmarks": 153,
+ "created_at": "2025-09-20T11:50:48.803",
+ "original_prompt": null,
+ "what_it_does": "A client-side currency exchange card with two flag-bearing currency selectors, a large centered amount input, a swap button in the middle that animates both sides sliding past each other, and a live fee/tax/total breakdown. The amount is restricted to digits with two decimal places and the total is computed via useMemo from the input, exchange rate, tax rate and fee rate. A bottom button fires onExchange with the chosen currencies, amount and total.",
+ "design_language": "Fintech conversion panel with a borderless shadcn Card, oversized 6xl bold centered input, muted backdrop for the rate strip, and a circular swap knob floating between two transparent Select triggers. Motion is used sparingly to cross-fade the from/to selectors on swap.",
+ "aesthetic": "Crypto / neobank conversion widget.",
+ "components_breakdown": [
+  "CurrencySelector: shadcn Select trigger showing flag + code with a dropdown of all currencies",
+  "CurrencyExchangeCard: main client component with state for amount, from/to currencies and swap animation, plus computed tax/fee/total"
+ ],
+ "key_features": [
+  "Two-way currency swap with staggered Framer Motion entrance animation",
+  "Input restricted to digits with up to two decimals via regex",
+  "Live tax, fee and total breakdown calculated via useMemo",
+  "Currency-aware Intl currency formatting for balance and total",
+  "Configurable exchangeRate, taxRate and feeRate props"
+ ],
+ "interactions": [
+  "Swap button triggers a delayed state swap with an opacity/slide animation",
+  "Amount input filters invalid characters in real time",
+  "Exchange button fires onExchange({from,to,amount,total})"
+ ],
+ "when_to_use": [
+  "Crypto or fiat exchange UIs",
+  "Cross-border payment flows",
+  "Travel wallet apps",
+  "Landing pages for fintech conversion products"
+ ],
+ "when_not_to_use": [
+  "Multi-leg or multi-currency baskets (only supports 1:1 conversion)",
+  "Forms requiring strict accessibility on the custom-styled select (shadcn Select handles it but the giant input lacks a label)"
+ ],
+ "accessibility_notes": "The huge amount Input has no associated label element and the currency flags rely on the Select's accessible name; swap and exchange buttons are real buttons. The decorative oversized currency watermark behind the input is set to pointer-events-none and opacity-10.",
+ "customization_guide": "Pass a `currencies` array of {code,name,flag}, set `exchangeRate`, `taxRate`, `feeRate` and `availableBalance`. The onExchange callback receives the full transaction object. To re-theme the card use Tailwind utility overrides; to change the input typography edit the className on the Input.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 211,
+ "tags": [
+  "card",
+  "fintech",
+  "currency-exchange",
+  "crypto",
+  "swap",
+  "framer-motion",
+  "shadcn",
+  "form",
+  "neobank",
+  "wallet"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

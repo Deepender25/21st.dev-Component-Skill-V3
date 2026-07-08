@@ -1,0 +1,97 @@
+{
+ "uid": "vaib215/components/vaib215/link-shortner",
+ "name": "link-shortner",
+ "slug": "link-shortner",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__link-shortner.tsx",
+ "url": "https://21st.dev/@vaib215/components/link-shortner",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A link shortener widget with URL input, validation, simulated shortening (1.5s delay), copy-to-clipboard, and toast notifications via sonner. Validates URLs with `new URL()` and shows inline error states. The simulated short link is `https://short.url/{random-6-char-code}`. After shortening, the result appears with a Copy button that uses `navigator.clipboard.writeText` and shows a 'Copied!' check for 2 seconds. AnimatePresence drives the result fade-in/out.",
+ "design_language": "Shadcn/ui Card with CardHeader (CardTitle + description), CardContent (input + button + error), and result row. Primary button is bg-primary; copy button is outline. Error text is text-red-500. Loading state shows a spinner with 'Shortening...'. Result row uses flex with truncate and copy/check icon swap on success.",
+ "aesthetic": "Functional SaaS link-shortener widget — clean, form-forward, toast-driven.",
+ "components_breakdown": [
+  "LinkShortenerWidget: main component with longLink, shortLink, isLoading, isCopied, error state",
+  "isValidUrl: uses `new URL()` try/catch for validation",
+  "simulateShortenLink: 1.5s setTimeout returning `https://short.url/{random-6-char}`",
+  "handleShorten: validates URL, simulates API, shows toast success/error",
+  "handleCopy: navigator.clipboard.writeText + 2s isCopied state + toast",
+  "toast (sonner): success and error toasts with descriptions",
+  "AnimatePresence: drives the result row fade in/out"
+ ],
+ "key_features": [
+  "URL validation via `new URL()`",
+  "Simulated shortening API (1.5s delay, random 6-char code)",
+  "Copy to clipboard via navigator.clipboard.writeText",
+  "Toast notifications via sonner (success + error)",
+  "Loading state with 'Shortening...' button text",
+  "Copied state with CheckIcon for 2 seconds",
+  "AnimatePresence-driven result fade in/out",
+  "Inline error display for invalid URLs"
+ ],
+ "interactions": [
+  "Type URL + click Shorten: validates, simulates API, shows result + toast",
+  "Click Copy: copies short link to clipboard, shows CheckIcon + toast",
+  "Click Reset (RotateCcw): clears all state",
+  "Hover copy button: bg-secondary",
+  "Loading: button disabled + 'Shortening...' text"
+ ],
+ "when_to_use": [
+  "SaaS dashboards needing a quick link-shortener widget",
+  "Marketing tools with URL sharing features",
+  "Internal tools where short links are useful"
+ ],
+ "when_not_to_use": [
+  "For production shortening — the simulate function returns a dummy URL; you'd need to wire a real API",
+  "Without sonner installed (toast notifications are core to the UX)",
+  "Without shadcn/ui setup (Input, Button, Card, Label all required)"
+ ],
+ "accessibility_notes": "Input has a Label. Error text is shown visually. Copy button swaps icon + text but no aria-live region for screen readers. Consider adding aria-live='polite' to the result region. Toasts from sonner are typically accessible by default.",
+ "customization_guide": "Replace `simulateShortenLink` with your real API call (Bitly, TinyURL, etc.). Pass the long link to your endpoint and await the short URL. Adjust the 1.5s delay or remove it for real APIs. Replace the dummy `https://short.url/` domain with your own. Wire handleCopy to your analytics if needed.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "sonner"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 273,
+ "tags": [
+  "link-shortener",
+  "form",
+  "shadcn",
+  "tailwind",
+  "lucide",
+  "sonner",
+  "toast",
+  "clipboard",
+  "framer-motion",
+  "saas",
+  "utility",
+  "design-system"
+ ],
+ "similar_components": [
+  "vaib215/auth-form",
+  "vaib215/qr-code-generator"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

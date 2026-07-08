@@ -1,0 +1,139 @@
+{
+ "uid": "designali-in/components/designali-in/background-gradient-animation/background-gradient-animation",
+ "name": "BackgroundGradientAnimation",
+ "slug": "background-gradient-animation",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__background-gradient-animation__background-gradient-animation.tsx",
+ "url": "https://21st.dev/@aliimam/components/background-gradient-animation",
+ "preview_url": "https://cdn.21st.dev/designali-in/background-gradient-animation/default/preview.1755486352968.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 3120,
+ "likes": 0,
+ "bookmarks": 3580,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "A MagicUI-style animated gradient background component that renders 5 radial-gradient color blobs (default magenta/purple/blue palette) plus an interactive pointer-following blob. Each blob animates via custom Tailwind keyframes (animate-first through animate-fifth) with hard-light blend mode. The pointer blob follows the cursor via a ref-driven rAF loop with eased lerp. Theme-aware background gradient via next-themes; Safari falls back to blur-2xl instead of the SVG gooey filter.",
+ "design_language": "MagicUI BackgroundGradientAnimation — full-viewport 5-blob radial gradient field with hard-light blend mode and an interactive cursor blob. The optional SVG #blurMe filter (feGaussianBlur + feColorMatrix threshold) creates a gooey melting effect; Safari gets a blur-2xl fallback. The blobs animate from center with offset transform-origins to create motion parallax.",
+ "aesthetic": "Animated multi-blob gradient field with cursor interaction — MagicUI classic.",
+ "components_breakdown": [
+  "BackgroundGradientAnimation: exported client component with extensive props (firstColor..fifthColor, pointerColor, size, blendingValue, interactive, etc.).",
+  "SVG gooey filter: feGaussianBlur stdDeviation=10 + feColorMatrix threshold 18 -8.",
+  "5 color blobs: absolute radial-gradient circles at center, each with animate-first..fifth keyframes and offset transform-origins.",
+  "Interactive pointer blob: full-size blob that follows cursor via curX/curY/tgX/tgY refs + rAF lerp (divide by 20).",
+  "Theme-aware gradient background: gradientBackgroundStart/End set to #ffffff or #000000 based on next-themes.",
+  "Safari detection: regex test on navigator.userAgent to switch filter strategy."
+ ],
+ "key_features": [
+  "5 configurable color blobs (firstColor..fifthColor) + pointerColor",
+  "Hard-light blend mode (configurable via blendingValue)",
+  "SVG #blurMe gooey filter (feGaussianBlur + feColorMatrix threshold)",
+  "Interactive pointer blob with rAF-driven eased lerp follow",
+  "Theme-aware gradient background via next-themes",
+  "Safari fallback to blur-2xl when SVG filter unsupported",
+  "CSS vars set on document.body for cross-component reuse"
+ ],
+ "interactions": [
+  "Mouse move over container: pointer blob follows cursor with eased lerp",
+  "Passive otherwise — blobs animate via keyframes"
+ ],
+ "when_to_use": [
+  "Full-bleed hero backgrounds needing colorful animated motion",
+  "Marketing pages wanting MagicUI BackgroundGradientAnimation aesthetic",
+  "Dark-themed sites where the gooey blob melting effect shines"
+ ],
+ "when_not_to_use": [
+  "Apps without classnames and next-themes installed",
+  "Light-themed pages — the dark default palette clashes",
+  "Performance-constrained devices — 5 animated blobs + rAF pointer loop is GPU-heavy"
+ ],
+ "accessibility_notes": "Pure decorative background; no semantics. The interactive pointer blob uses mouse events only — no keyboard equivalent. The animation has no prefers-reduced-motion guard. Mark the container aria-hidden='true' when used purely as background.",
+ "customization_guide": "Pass firstColor..fifthColor and pointerColor as 'r, g, b' strings. Pass size (default '50%') for blob dimensions. Pass blendingValue (default 'hard-light') for blend mode. Set interactive=false to disable pointer blob. Pass children to render content above the gradient. Safari detection is automatic; edit the regex for stricter matching.",
+ "dependencies": {
+  "runtime": [
+   "classnames",
+   "next-themes"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 225,
+ "tags": [
+  "background-effect",
+  "gradient",
+  "magicui",
+  "blobs",
+  "interactive",
+  "cursor-follow",
+  "gooey-filter",
+  "hard-light",
+  "next-themes",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/gradient-wave",
+  "designali-in/blobs",
+  "designali-in/glowing-shadow"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "--fifth-color",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--first-color",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--fourth-color",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--gradient-background-end",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--gradient-background-start",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--pointer-color",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--second-color",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--third-color",
+    "format": "css-var",
+    "role": "theme-token"
+   }
+  ],
+  "customizable_via": [
+   "css-variables"
+  ],
+  "customization_notes": "Uses CSS variables (--fifth-color, --first-color, --fourth-color, --gradient-background-end, --gradient-background-start). Override these in your globals.css to recolor.",
+  "color_count_detected": 8
+ }
+}

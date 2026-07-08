@@ -1,0 +1,89 @@
+{
+ "uid": "youcefbnm/components/youcefbnm/hero-gallery-scroll-animation",
+ "name": "ContainerScroll",
+ "slug": "hero-gallery-scroll-animation",
+ "author": "youcefbnm",
+ "source_path": "components/youcefbnm/youcefbnm__hero-gallery-scroll-animation.tsx",
+ "url": "https://21st.dev/@YoucefBnm/components/hero-gallery-scroll-animation",
+ "preview_url": "https://cdn.21st.dev/user_2sdAd21yCZlZRkVtZyf4K8ogkBh/hero-gallery-scroll-animation/default/preview.1746088112500.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 485,
+ "likes": 0,
+ "bookmarks": 1034,
+ "created_at": "2025-04-30T22:30:37.400976",
+ "original_prompt": "ℹ️ Hero section with scroll trigger animation, that animate images on scroll.",
+ "what_it_does": "Renders a scroll-driven hero gallery composed of a ContainerScroll wrapper that exposes a scrollYProgress motion value via React context, a BentoGrid layout (default 5-cell, threeCells, or fourCells variants) and BentoCell children that translate-Y and scale based on scroll progress. A ContainerScale child can pin and scale-fade out as the user scrolls past. The bento layout uses CSS nth-child origin hints so cells rotate around their natural corners during the scroll reveal.",
+ "design_language": "Modern editorial bento-grid hero with scroll-driven translate/scale choreography, gap-4 spacing and per-cell transform origins. The motion vocabulary is closest to Vercel/Linear-style scroll-tied marketing pages — restrained, premium, fully responsive.",
+ "aesthetic": "editorial bento-grid scroll hero",
+ "components_breakdown": [
+  "ContainerScroll — context provider that owns the scrollYProgress motion value via useScroll on a ref",
+  "BentoGrid — cva-powered grid wrapper with default/threeCells/fourCells variants and per-child origin hints",
+  "BentoCell — motion.div that translates Y (-35% to 0%) and scales (0.5 to 1) on scroll",
+  "ContainerScale — motion.div that pins as fixed then un-pins to absolute, scaling from 1 to 0 and fading out",
+  "useContainerScrollContext — context hook that throws if used outside ContainerScroll"
+ ],
+ "key_features": [
+  "Scroll-driven bento grid with shared scrollYProgress via context",
+  "Three grid variants (default 5-cell, threeCells, fourCells) via cva",
+  "Per-cell nth-child transform-origin hints (top-right, bottom-right)",
+  "ContainerScale pins as fixed then un-pins at 60% scroll",
+  "Responsive col-span and row-span across md breakpoints",
+  "Composable — each cell is a separate motion.div with its own scroll mapping"
+ ],
+ "interactions": [
+  "Scroll the page to translate and scale each bento cell into view",
+  "ContainerScale fades out and unpins as scroll passes 60%",
+  "Cells use scroll-mapped transforms (no direct user input)"
+ ],
+ "when_to_use": [
+  "Hero section for marketing / agency / portfolio sites",
+  "Showcase gallery that needs a premium scroll reveal",
+  "Product feature pages wanting a bento-style grid",
+  "Editorial landing pages with multiple image assets"
+ ],
+ "when_not_to_use": [
+  "Mobile-only apps — the bento layout depends on md: breakpoints for full effect",
+  "Pages that must respect prefers-reduced-motion (no fallback)",
+  "Simple landing pages where a single hero image would suffice"
+ ],
+ "accessibility_notes": "Semantic HTML is preserved (real <div> structure) but the scroll-tied transforms have no prefers-reduced-motion fallback. BentoCell relies on context and will throw if misused outside ContainerScroll.",
+ "customization_guide": "Wrap your cells in <ContainerScroll>, render a <BentoGrid variant='default|threeCells|fourCells'>, then add <BentoCell> children with your own content. The transform mappings (0.1→0.9, 0→0.9) are constants inside BentoCell/ContainerScale — edit them to retune the reveal timing.",
+ "dependencies": {
+  "runtime": [
+   "class-variance-authority",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 142,
+ "tags": [
+  "hero",
+  "bento-grid",
+  "scroll-animation",
+  "gallery",
+  "motion",
+  "marketing",
+  "editorial",
+  "responsive",
+  "context",
+  "block"
+ ],
+ "similar_components": [
+  "youcefbnm/animated-cards-stack",
+  "youcefbnm/cards-stack"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

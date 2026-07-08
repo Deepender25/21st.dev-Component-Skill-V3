@@ -1,0 +1,82 @@
+{
+ "uid": "larsen66/larsen66/text-shimmer",
+ "name": "Text Shimmer",
+ "slug": "text-shimmer",
+ "author": "larsen66",
+ "source_path": "components/larsen66/larsen66__text-shimmer.tsx",
+ "url": "https://21st.dev/@reapollo/components/text-shimmer",
+ "preview_url": "https://cdn.21st.dev/larsen66/text-shimmer/demos/default/preview.1773182951368.png",
+ "video_url": "https://cdn.21st.dev/larsen66/text-shimmer/demos/default/video.1773227227011.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 1,
+ "created_at": "2026-03-10T22:49:00.507485",
+ "original_prompt": "A text component with an animated shimmer gradient effect that sweeps across the text surface.",
+ "what_it_does": "Renders a text element with a sweeping shimmer effect: a linear gradient slides across the text horizontally, making a brighter band sweep from one side to the other on an infinite loop. The component accepts any HTML tag via the 'as' prop, configurable duration (seconds per sweep) and spread (how wide the bright band is, clamped to 5–55). Uses background-clip: text with transparent fill so the gradient shows through the glyphs only.",
+ "design_language": "Minimal shimmer / skeleton-text aesthetic — a single muted-foreground to foreground to muted-foreground gradient masked to text glyphs, animated by background-position. No borders, no shadows, no container — just typography with motion. The bright band's width is tunable via spread and the sweep speed via duration.",
+ "aesthetic": "Subtle animated text shimmer for loading or attention states.",
+ "components_breakdown": [
+  "TextShimmer: exported component; renders the chosen tag with the shimmer gradient and animation",
+  "cn: internal utility merging clsx + tailwind-merge for className composition",
+  "TextShimmerDemo: default-exported demo rendering two TextShimmer instances (default + fast)"
+ ],
+ "key_features": [
+  "Background-clip:text gradient masked through the glyphs",
+  "Configurable duration (default 4s) and spread (default 20, clamped 5–55)",
+  "Polymorphic 'as' prop renders any HTML tag (default span)",
+  "Tailwind animate-[shimmer_4s_infinite_linear] keyframe animation (requires user-defined @keyframes shimmer in Tailwind config)",
+  "Includes a demo component showing default and fast variants"
+ ],
+ "interactions": [
+  "Purely visual animation — no hover, click, or focus interaction",
+  "Animation loops infinitely with linear timing"
+ ],
+ "when_to_use": [
+  "Loading / pending text states where a full skeleton would be too heavy",
+  "Marketing headlines that need a subtle premium shimmer",
+  "Brand or product names that deserve a gentle animated highlight",
+  "Anywhere you want to draw the eye to text without color shifts"
+ ],
+ "when_not_to_use": [
+  "Body text or long paragraphs — the constant motion becomes distracting",
+  "Accessibility-critical content where motion must be disabled (no reduced-motion guard in code)",
+  "When you can't add the @keyframes shimmer to your Tailwind config — the animation depends on it"
+ ],
+ "accessibility_notes": "No reduced-motion guard is implemented — the shimmer will keep animating even when prefers-reduced-motion is set, which may be problematic for motion-sensitive users. The text itself remains readable (the muted-foreground base color is always present) but the perpetual motion is a concern.",
+ "customization_guide": "Easily tweakable via props: duration (sweep speed in seconds), spread (bright-band width), as (rendered tag), and className for additional styling. The gradient colors come from CSS variables --muted-foreground and --foreground, so theme variables drive the look. Requires adding the @keyframes shimmer definition to your Tailwind utilities layer (commented in the source).",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 72,
+ "tags": [
+  "shimmer",
+  "text-effect",
+  "animation",
+  "tailwind",
+  "clsx",
+  "tailwind-merge",
+  "loading",
+  "client-component",
+  "gradient",
+  "background-clip-text"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

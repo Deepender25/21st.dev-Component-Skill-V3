@@ -1,0 +1,90 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/inline-edit",
+ "name": "Inline Edit",
+ "slug": "inline-edit",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__inline-edit.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/inline-edit",
+ "preview_url": "https://cdn.21st.dev/larsen66/inline-edit/demos/default/preview.1773274740843.png",
+ "video_url": "https://cdn.21st.dev/larsen66/inline-edit/demos/default/video.1773274740843.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 12,
+ "likes": 0,
+ "bookmarks": 49,
+ "created_at": "2026-03-11T23:52:32.751721",
+ "original_prompt": "An inline text editor with smooth transition animations.",
+ "what_it_does": "A pill-shaped inline-editable text field with a default value ('this.urvish'). In read mode, the field shows muted text with a pen-icon button on the right. Clicking the pen enters edit mode: the input becomes editable, gets a focus ring, and the pen morphs into a primary-colored check button via AnimatePresence layout animation. Clicking the check saves and returns to read mode.",
+ "design_language": "Minimalist pill input with rounded-[60px] corners, a 2px border, and a soft box-shadow in read mode. Edit mode swaps the shadow for a ring-2 ring-ring ring-offset-2 focus ring. The pen/check button is a 40x40 circular button that springs in from x:50 on swap. Single primary accent for the check button. Restrained Linear / GitHub username-edit aesthetic.",
+ "aesthetic": "Inline editable username pill with pen/check morph.",
+ "components_breakdown": [
+  "SaveInput: default export; manages isEditing and value state",
+  "shadcn Input: imported from @/components/ui/input for the text field",
+  "Edit01Icon, Tick02Icon: Hugeicons for pen and check states",
+  "cn: class merge helper from @/lib/cn"
+ ],
+ "key_features": [
+  "Two-state input: read-only with pen button, editable with check button",
+  "Pen and check buttons swap via AnimatePresence with layout='position'",
+  "Spring transition (bounce 0.1) for button x-axis slide-in",
+  "Edit mode adds ring-2 ring-ring ring-offset-2 ring-offset-background",
+  "Click pen also selects all text in the input via inputRef.current.select()",
+  "Read-mode text uses text-muted-foreground; edit-mode uses text-foreground"
+ ],
+ "interactions": [
+  "Click the pen button: enters edit mode, selects all text",
+  "Click the check button: saves and returns to read mode",
+  "Type in the input: updates value state (when in edit mode)"
+ ],
+ "when_to_use": [
+  "Username / display name editing in profile pages",
+  "Inline-editable fields in settings or tables",
+  "Anywhere a click-to-edit pill input fits",
+  "Showcases for AnimatePresence button-swap animation"
+ ],
+ "when_not_to_use": [
+  "Forms requiring validation before save (no validation, click-check saves immediately)",
+  "Multi-line text editing (single-line input only)",
+  "Apps needing Escape-to-cancel (no keyboard handler)"
+ ],
+ "accessibility_notes": "The pen and check are motion.span elements with onClick, not buttons — no keyboard activation, no aria-label, no role. The shadcn Input is real and editable. No Escape key to cancel edit mode, no Enter key to save. Significant a11y gaps for production use.",
+ "customization_guide": "Change the default value ('this.urvish') in useState initializer. The pen and check icons (Edit01Icon, Tick02Icon) can be swapped for any Hugeicons. Border radius (60), ring offset, and shadow are inline-styled or via Tailwind. The cn helper is imported from @/lib/cn (note: not the standard @/lib/utils path).",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 84,
+ "tags": [
+  "input",
+  "inline-edit",
+  "pill",
+  "username",
+  "framer-motion",
+  "spring",
+  "shadcn",
+  "hugeicons",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/morphing-input",
+  "0xUrvish/day-picker",
+  "0xUrvish/discrete-tab"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

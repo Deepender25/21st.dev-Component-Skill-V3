@@ -1,0 +1,85 @@
+{
+ "uid": "extend-hq/components/extend-hq/file-thumbnail",
+ "name": "file-thumbnail",
+ "slug": "file-thumbnail",
+ "author": "extend-hq",
+ "source_path": "components/extend-hq/extend-hq__file-thumbnail.tsx",
+ "url": "https://21st.dev/@extend-hq/components/file-thumbnail",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a square (or custom aspect) file thumbnail that shows a preview image, custom preview content, a loading overlay, or a muted fallback depending on the file state. Tracks per-URL 'revealed' status in a module-level Set so already-loaded previews skip the blur-in animation on remount. Detects image load success via naturalWidth and handles errors with a fallback surface.",
+ "design_language": "Minimalist file thumbnail with rounded-lg border, muted background placeholder, and a blur-in reveal transition (160ms cubic-bezier) for images. Loading overlay uses a pulsing background/55 layer. The component composes cleanly into file lists, viewers, and upload UIs.",
+ "aesthetic": "polished file-preview primitive with image blur-in reveal",
+ "components_breakdown": [
+  "FileThumbnail — exported thumbnail component with preview image, custom content, loading and fallback states",
+  "FileThumbnailLoadingOverlay — exported pulsing overlay shown while loading",
+  "ThumbnailFile — type for { name, type } file shape",
+  "FileThumbnailProps — type for thumbnail configuration",
+  "revealedPreviewImageUrls — module-level Set tracking which URLs have already revealed"
+ ],
+ "key_features": [
+  "Square aspect ratio by default with configurable previewAspectRatio",
+  "Preview image with blur-in reveal animation (160ms cubic-bezier(0.22,1,0.36,1))",
+  "Module-level Set tracks revealed URLs to skip replay on remount",
+  "Loading overlay with pulse animation and motion-reduce guard",
+  "Error fallback to muted background",
+  "Lazy loaded image with loading=lazy and decoding=async",
+  "Custom preview content slot (previewContent) alternative to image",
+  "Draggable disabled and aria-hidden on decorative img"
+ ],
+ "interactions": [
+  "Image loads asynchronously and reveals via blur-in transition",
+  "On load error, falls back to muted surface",
+  "Re-renders of same URL skip the animation"
+ ],
+ "when_to_use": [
+  "File managers and document viewers showing thumbnails",
+  "Upload UIs needing loading states and error fallbacks",
+  "Image galleries where smooth blur-in reveal is desired"
+ ],
+ "when_not_to_use": [
+  "Apps needing Next.js Image optimization (uses raw <img>)",
+  "Layouts requiring aspect ratios other than square or custom ratio",
+  "Tiny avatar-style images — overkill for that use case"
+ ],
+ "accessibility_notes": "The preview <img> has alt='' (decorative) since the file name is expected to be conveyed elsewhere. Loading overlay is aria-hidden. motion-reduce guards disable animations for users with reduced-motion preference.",
+ "customization_guide": "Pass file or previewImageUrl to drive preview; override aspect via previewAspectRatio; provide previewContent for non-image previews (e.g., PDF icon). Toggle isLoading and hasError to control state externally. Style overrides via className and previewClassName — uses a local cx helper (no cn dependency).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 186,
+ "tags": [
+  "file",
+  "thumbnail",
+  "image",
+  "preview",
+  "loading",
+  "blur-in",
+  "tailwind",
+  "use-client",
+  "ui-primitive",
+  "fallback",
+  "motion-reduce"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

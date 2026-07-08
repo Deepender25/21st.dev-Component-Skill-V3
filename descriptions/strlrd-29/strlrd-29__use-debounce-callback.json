@@ -1,0 +1,81 @@
+{
+ "uid": "strlrd-29/components/strlrd-29/use-debounce-callback",
+ "name": "useDebounceCallback",
+ "slug": "use-debounce-callback",
+ "author": "strlrd-29",
+ "source_path": "components/strlrd-29/strlrd-29__use-debounce-callback.tsx",
+ "url": "https://21st.dev/@strlrd-29/components/use-debounce-callback",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-26T15:30:15.319972",
+ "original_prompt": "",
+ "what_it_does": "A hook that wraps a callback in lodash.debounce and returns the debounced function plus cancel/flush/isPending control methods. Supports leading, trailing, and maxWait options. Cleans up by cancelling on unmount.",
+ "design_language": "Functional hook with no UI. Wraps lodash.debounce and exposes ControlFunctions on the returned function for ergonomic access (debounced.cancel(), .flush(), .isPending()).",
+ "aesthetic": "Utility hook.",
+ "components_breakdown": [
+  "useDebounceCallback — exported hook returning DebouncedState<T>",
+  "useUnmount — internal hook for cleanup on unmount"
+ ],
+ "key_features": [
+  "Wraps lodash.debounce with leading/trailing/maxWait options",
+  "Returns a callable with attached cancel, flush, isPending methods",
+  "Cancels pending debounced call on unmount",
+  "Configurable delay (default 500ms)",
+  "Re-creates the debounced instance when func/delay/options change"
+ ],
+ "interactions": [
+  "Call debouncedFn(...args) to schedule the debounced call",
+  "Call .cancel() to clear pending",
+  "Call .flush() to invoke immediately",
+  "Call .isPending() to check pending state"
+ ],
+ "when_to_use": [
+  "Search inputs that should wait for typing to pause",
+  "Resize/scroll handlers that should debounce",
+  "Auto-save on form change",
+  "Anywhere a callback fires too often"
+ ],
+ "when_not_to_use": [
+  "Bundles without lodash.debounce",
+  "Synchronous-only flows where debounce adds latency"
+ ],
+ "accessibility_notes": "Pure logic; no a11y surface.",
+ "customization_guide": "Call useDebounceCallback(fn, delay, options) and use the returned function. Tune delay (default 500), leading/trailing, maxWait. Note: the returned function is memoised on [func, delay, options] — pass stable values to avoid re-creating.",
+ "dependencies": {
+  "runtime": [
+   "lodash.debounce"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 65,
+ "tags": [
+  "hook",
+  "debounce",
+  "utility",
+  "react",
+  "lodash",
+  "performance",
+  "input-handling"
+ ],
+ "similar_components": [
+  "strlrd-29/use-copy-to-clipboard",
+  "strlrd-29/use-toggle"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

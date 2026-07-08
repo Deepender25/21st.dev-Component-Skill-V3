@@ -1,0 +1,102 @@
+{
+ "uid": "vaib215/components/vaib215/3d-gallery-photography",
+ "name": "3d-gallery-photography",
+ "slug": "3d-gallery-photography",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__3d-gallery-photography.tsx",
+ "url": "https://21st.dev/@vaib215/components/3d-gallery-photography",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A WebGL infinite photography gallery that flies the viewer through a 3D tunnel of image planes. Built on @react-three/fiber and drei, it uses a custom ShaderMaterial (`createClothMaterial`) with GLSL vertex/fragment shaders for opacity fade, blur, cloth-folding ripples based on scroll force, and a flag-wave hover effect. The camera advances through Z-space on scroll, planes recycle as they pass behind the camera, and opacity/blur fade in/out based on depth.",
+ "design_language": "WebGL shader-driven photo gallery — planes positioned along Z with horizontal/vertical offsets, fading and blurring based on depth percentage ranges (fadeIn 5-15%, fadeOut 85-95%, blurIn 0-10%, blurOut 90-100%). Hover triggers a flag-wave vertex displacement. The custom shader supports scrollForce, time, isHovered uniforms for animated cloth/flag effects.",
+ "aesthetic": "Immersive 3D photo tunnel with shader-driven depth, blur, and cloth physics — gallery-as-journey.",
+ "components_breakdown": [
+  "InfiniteGallery (default export): R3F Canvas wrapper with scroll/wheel handlers, camera positioning, and plane recycling logic",
+  "createClothMaterial: THREE.ShaderMaterial factory with vertex shader for cloth ripples + flag-wave hover, fragment shader for opacity + blur",
+  "FadeSettings + BlurSettings interfaces: configurable depth-percentage ranges for opacity/blur easing",
+  "PlaneData: per-plane { index, z, imageIndex, x, y }",
+  "DEFAULT_DEPTH_RANGE, MAX_HORIZONTAL_OFFSET, MAX_VERTICAL_OFFSET: tuning constants"
+ ],
+ "key_features": [
+  "Infinite Z-axis scroll through image planes (planes recycle as they pass)",
+  "Custom GLSL ShaderMaterial with cloth-folding ripples based on scroll force",
+  "Flag-wave vertex displacement on hover (sin waves with dampening toward free edge)",
+  "Depth-driven opacity fade (5-15% in, 85-95% out) and blur (0-10% in, 90-100% out, maxBlur 3.0)",
+  "Configurable speed multiplier, Z-spacing, visible count, and falloff near/far distances",
+  "Horizontal and vertical random offsets per plane (MAX_HORIZONTAL_OFFSET 8, MAX_VERTICAL_OFFSET 8)"
+ ],
+ "interactions": [
+  "Scroll/wheel: advances camera through Z-space; planes recycle when out of view",
+  "Hover plane: triggers flag-wave vertex displacement in the shader (isHovered uniform)",
+  "Continuous: cloth ripples animate based on scrollForce and time uniforms"
+ ],
+ "when_to_use": [
+  "Photography portfolio sites wanting an immersive, scroll-driven gallery",
+  "Hero showcases for visual-heavy brands (fashion, travel, architecture)",
+  "Experimental marketing pages that wow with WebGL"
+ ],
+ "when_not_to_use": [
+  "On low-power or mobile devices — the custom shader is GPU-heavy",
+  "For accessible content-first galleries (the WebGL canvas is opaque to screen readers)",
+  "Without @react-three/fiber, @react-three/drei, and three installed"
+ ],
+ "accessibility_notes": "The entire gallery is a WebGL canvas — screen readers see nothing. Provide a fallback HTML gallery for accessibility. No prefers-reduced-motion check; the shader animation runs regardless.",
+ "customization_guide": "Pass `images` (string[] or { src, alt? }[]), plus optional `speed`, `zSpacing`, `visibleCount`, `falloff`, `fadeSettings`, `blurSettings`, `className`, `style`. Tune the shader uniforms (scrollForce, time, isHovered) by editing createClothMaterial. Adjust MAX_HORIZONTAL_OFFSET and MAX_VERTICAL_OFFSET for spread.",
+ "dependencies": {
+  "runtime": [
+   "@react-three/fiber",
+   "@react-three/drei",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 587,
+ "tags": [
+  "gallery",
+  "webgl",
+  "three-js",
+  "react-three-fiber",
+  "shader",
+  "scroll-animation",
+  "cloth-physics",
+  "flag-wave",
+  "photography",
+  "immersive",
+  "3d",
+  "glsl",
+  "advanced"
+ ],
+ "similar_components": [
+  "vaib215/cosmos-3d-orbit-gallery",
+  "vaib215/3d-orb",
+  "vaib215/shaders-hero-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props",
+   "tailwind-classes"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

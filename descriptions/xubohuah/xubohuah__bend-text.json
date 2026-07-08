@@ -1,0 +1,91 @@
+{
+ "uid": "xubohuah/components/xubohuah/bend-text",
+ "name": "bend-text",
+ "slug": "bend-text",
+ "author": "xubohuah",
+ "source_path": "components/xubohuah/xubohuah__bend-text.tsx",
+ "url": "https://21st.dev/@Kain0127/components/bend-text",
+ "preview_url": "https://cdn.21st.dev/xubohuah/bend-text/default/preview.1753685263298.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 41,
+ "likes": 0,
+ "bookmarks": 135,
+ "created_at": "2025-07-28T06:34:41.682723",
+ "original_prompt": "Interactive text displacement effect using Three.js shaders. Mouse interaction creates dynamic 3D deformation with real-time shadow rendering.",
+ "what_it_does": "Renders a full-screen Three.js scene where the text '21st.dev' is drawn on a 150x150-subdivided plane using a canvas-generated texture, with a separate blurred-shadow texture plane behind it. A custom vertex shader pushes the plane's Z position upward (easeInOutCubic) within a 2.5-unit radius around the mouse, creating a 3D bend/warp in the text. The shadow fragment shader modulates alpha by the same distance field so the shadow only appears where the mouse interacts. Theme-aware via next-themes.",
+ "design_language": "Minimalist 3D typography on a plain background, white-on-dark or black-on-light depending on the active theme. The displacement and shadow read as a soft 'finger pressing into gel' deform, closer to neumorphic 3D than to brutalist shader art.",
+ "aesthetic": "minimalist 3d gel-text displacement",
+ "components_breakdown": [
+  "BendText — main component that owns the Three.js scene, shader materials, raycaster and animation loop"
+ ],
+ "key_features": [
+  "Custom vertex shader with easeInOutCubic displacement within a 2.5-unit mouse radius",
+  "Separate shadow shader material with blurred canvas texture and alpha-modulated shadow falloff",
+  "150x150 subdivided plane geometry for smooth deformation",
+  "Raycaster against an invisible hit plane to map mouse to world-space displacement point",
+  "Theme-aware text color via next-themes (white on dark, black on light)",
+  "Proper Three.js resource cleanup (geometries, materials, textures, renderer)",
+  "DPR-capped pixel ratio and aspect-aware orthographic camera"
+ ],
+ "interactions": [
+  "Mouse move deforms the text in a soft Z-push bubble around the cursor",
+  "Mouse leave resets the displacement to a far point",
+  "Window resize updates camera aspect and renderer size"
+ ],
+ "when_to_use": [
+  "Hero centerpiece for a 3D-savvy brand",
+  "Interactive product reveal with kinetic typography",
+  "Portfolio showpiece for WebGL craft",
+  "Theme-aware sections that need light/dark variants"
+ ],
+ "when_not_to_use": [
+  "Mobile-first contexts — WebGL is heavy and pointer events may be janky",
+  "Pages that must respect prefers-reduced-motion",
+  "Sites without next-themes (would need refactoring)"
+ ],
+ "accessibility_notes": "The text is rendered as a texture, so it is invisible to screen readers. A sighted-user instruction 'Move your mouse to interact with the text' is shown but the actual text content is not exposed in the DOM. Consider adding an aria-label with the text content.",
+ "customization_guide": "Change the text by editing the createTextTexture('21st.dev') calls (call it twice — once for the main texture, once for the shadow). Tune the displacement radius (minDistance = 2.5) and strength (the * 1.5 multiplier) in the vertex shader. Theme detection relies on next-themes' useTheme hook.",
+ "dependencies": {
+  "runtime": [
+   "three",
+   "next-themes"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 314,
+ "tags": [
+  "text-effect",
+  "3d",
+  "three-js",
+  "shader",
+  "displacement",
+  "interactive",
+  "minimalist",
+  "neumorphic",
+  "mouse-tracking",
+  "hero"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

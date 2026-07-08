@@ -1,0 +1,86 @@
+{
+ "uid": "designali-in/components/designali-in/text-color",
+ "name": "TextColor",
+ "slug": "text-color",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__text-color.tsx",
+ "url": "https://21st.dev/@aliimam/components/text-color",
+ "preview_url": "https://cdn.21st.dev/designali-in/text-color/default/preview.1755486352947.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2010,
+ "likes": 0,
+ "bookmarks": 2340,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "Renders a centered hero-style heading with three large stacked words ('Develop.', 'Preview.', 'Ship.') each with its own animated gradient text fill (from-gradient-N-start to-gradient-N-end) and a corresponding ::before pseudo-element that mirrors the word with a gradient background animation. Four Plus icons accent the corners, and a radial mask softens the outer edges of the border container.",
+ "design_language": "Vercel-style hero typography — extra-bold 7xl/8xl tracking-tighter heading with per-word gradient text fill, four Plus corner icons, and a radial mask that fades the border container toward the edges. Heavy use of @keyframes gradient-background-N and gradient-foreground-N animations.",
+ "aesthetic": "Vercel 'Develop. Preview. Ship.' hero with per-word gradient animation.",
+ "components_breakdown": [
+  "TextColor: client component rendering the heading.",
+  "Three <span> elements each with data-content='Develop.'/'Preview.'/'Ship.'.",
+  "Each span has a ::before pseudo-element mirroring the word via content-[attr(data-content)].",
+  "Inner <span> uses from-gradient-N-start to-gradient-N-end bg-clip-text text-transparent with animate-gradient-foreground-N.",
+  "::before uses before:animate-gradient-background-N for the moving backdrop.",
+  "Four Plus icons (lucide-react) absolutely positioned at the four corners in indigo-500.",
+  "Outer container uses [mask-image:radial-gradient(200rem_24rem_at_center,white,transparent)]."
+ ],
+ "key_features": [
+  "Per-word gradient text fill with bg-clip-text text-transparent",
+  "::before pseudo mirrors each word with its own gradient animation",
+  "Three independent gradient animations (gradient-1, gradient-2, gradient-3 for fg + bg)",
+  "Four Plus corner icons for Vercel-style decorative accents",
+  "Radial mask softens the border container edges",
+  "Responsive: flex-col on mobile, flex-row on lg+"
+ ],
+ "interactions": [
+  "Passive — animation runs continuously"
+ ],
+ "when_to_use": [
+  "Hero sections echoing Vercel's 'Develop. Preview. Ship.' brand",
+  "Marketing pages needing per-word gradient animation",
+  "Showcase of advanced CSS gradient-text + pseudo-element animation"
+ ],
+ "when_not_to_use": [
+  "Apps without the gradient-1/2/3 + gradient-background-1/2/3 Tailwind keyframes defined",
+  "Pages where the Vercel-style branding would be confusing",
+  "Body copy — the gradient text is hard to read at small sizes"
+ ],
+ "accessibility_notes": "Text is in the DOM via inner span content. The data-content attribute duplicates the word on ::before for the gradient backdrop — screen readers will see the inner span text only (correct). Color contrast depends on gradient colors; verify WCAG AA at the chosen gradient stops.",
+ "customization_guide": "Replace the three words by editing the data-content attribute and inner span text. Gradient colors come from CSS vars --gradient-N-start/end (defined in your theme). Animation keyframes (gradient-background-N, gradient-foreground-N) must exist in tailwind.config. Remove or recolor the four Plus corner icons as needed.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 49,
+ "tags": [
+  "hero",
+  "gradient-text",
+  "vercel",
+  "typography",
+  "animation",
+  "marketing",
+  "plus-icons",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/gradient-text",
+  "designali-in/vercel-hero",
+  "designali-in/liquid-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

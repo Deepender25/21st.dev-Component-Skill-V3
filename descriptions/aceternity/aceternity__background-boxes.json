@@ -1,0 +1,107 @@
+{
+ "uid": "aceternity/aceternity/background-boxes",
+ "name": "BoxesCore",
+ "slug": "background-boxes",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__background-boxes.tsx",
+ "url": "https://21st.dev/@aceternity/components/background-boxes",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/background-boxes.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/background-boxes.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 960,
+ "likes": 29,
+ "bookmarks": 956,
+ "created_at": "2024-12-03T09:17:02.605769",
+ "original_prompt": "A full width background box container that highlights on hover",
+ "what_it_does": "Renders a 150-row × 100-col grid of small skewed cells (skewX(-48deg) skewY(14deg) scale(0.675)) forming a 3D-feeling wall of tiles. Each cell animates to a random color from a 9-color palette on hover (instant transition) and fades back over 2s. Some cells (even i/j) carry a plus-icon SVG.",
+ "design_language": "Isometric grid wall of pastel tiles in the Aceternity sky/pink/green/yellow/red/purple/blue/indigo/violet 300-shade palette. The skew + scale transform gives the wall a 3D oblique perspective; per-tile hover-random-color creates a 'pixel reveal' interactive field.",
+ "aesthetic": "Isometric tile wall background, playful 3D grid.",
+ "components_breakdown": [
+  "BoxesCore — main component generating rows[] and cols[] arrays",
+  "Outer container — skewX(-48deg) skewY(14deg) scale(0.675) transform for isometric view",
+  "Row motion.div — horizontal strip of cells",
+  "Cell motion.div — whileHover changes to random color (instant), animate fades back over 2s",
+  "Plus-icon SVG — overlaid on even/even cells for visual variety",
+  "Boxes — React.memo wrapper around BoxesCore"
+ ],
+ "key_features": [
+  "150 × 100 = 15,000-cell grid (heavy DOM but memoized)",
+  "9-color pastel palette (sky/pink/green/yellow/red/purple/blue/indigo/violet 300)",
+  "Isometric transform: skewX(-48deg) skewY(14deg) scale(0.675)",
+  "Per-tile whileHover random color (instant) with 2s fade back",
+  "Plus-icon SVGs on alternating cells for visual texture"
+ ],
+ "interactions": [
+  "Hover on any tile instantly fills it with a random pastel color",
+  "Leaving the tile fades the color back over 2s"
+ ],
+ "when_to_use": [
+  "Playful hero backgrounds for creative agencies or game studios",
+  "Sections where the user exploring the grid reveals color",
+  "Dark-mode pages wanting an interactive mosaic backdrop"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages — 15,000 motion.divs is extreme DOM weight",
+  "Mobile — hover doesn't translate to touch",
+  "Sections with content overlay (tiles distract from text)"
+ ],
+ "accessibility_notes": "Purely decorative — tiles have no role or aria-label. No keyboard interaction. The 15k DOM nodes will severely impact screen reader traversal time. No prefers-reduced-motion guard.",
+ "customization_guide": "Adjust the colors[] array to recolor. Reduce rows/cols (currently 150/100) for better performance — 30×30 is plenty for most uses. The isometric skew values can be tuned for different angles. Swap the plus-icon for any SVG path. The fade-back duration (2s) is in the animate transition.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 78,
+ "tags": [
+  "background-effect",
+  "grid",
+  "isometric",
+  "interactive",
+  "hover-animation",
+  "framer-motion",
+  "playful",
+  "dark-mode",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/background-ripple-effect",
+  "aceternity/sparkles",
+  "aceternity/background-beams"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "border-slate-700",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "text-slate-700",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses Tailwind color classes (border-slate-700, text-slate-700). Find/replace these strings in the source.",
+  "color_count_detected": 2
+ }
+}

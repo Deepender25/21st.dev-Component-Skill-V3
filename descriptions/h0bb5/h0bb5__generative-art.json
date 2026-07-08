@@ -1,0 +1,83 @@
+{
+ "uid": "h0bb5/components/h0bb5/generative-art",
+ "name": "generative-art",
+ "slug": "generative-art",
+ "author": "h0bb5",
+ "source_path": "components/h0bb5/h0bb5__generative-art.tsx",
+ "url": "https://21st.dev/@h0bb5/components/generative-art",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A bundled (webpack-compiled) generative-art sketchbook that injects and runs ten canvas-based scenes on mount, each rendering a field of dots that drift/permute over time with various velocity and circular layouts (introduction, multiple, memory, velocity, sums-of-velocities, more-nodes-again, history, different-dimensions, new-beginnings, more-random). Each canvas animates only while in viewport and pauses on scroll-out, with click-to-restart.",
+ "design_language": "Minimal black-and-white dot-field studies — gray dots on white canvas with thin stroke lines suggesting velocity. The scenes progressively introduce more nodes, dimensions, and randomness as the narrative title suggests.",
+ "aesthetic": "Generative art / data-art essay",
+ "components_breakdown": [
+  "Component: Renders a section with 10 .canvas-container divs (one per scene) and injects the webpack-bundled script in useEffect",
+  "Bundled module (utils): printInfo/printWarn, updateAndStartCanvas (creates canvas, attaches scroll/click handlers, animloop), getCanvasSize, isInViewport, requestAnimationFrame polyfill",
+  "Bundled module (scenes): Ten scene factories (getSceneUniformSingle, Multi, Local, Vel, XVel, XVelHigh, XVelExpose, XYVelExpose, CircVelExpose, RndCircVelExpose)",
+  "Bundled module (array): getNs, getRnd, getRndYLinspaceX, getLinspaceYLinspaceX, getCirc, getRndCirc, permuteY, permute, limit",
+  "Bundled module (draw): drawPath, drawDots, drawPathDots, clear"
+ ],
+ "key_features": [
+  "Ten distinct generative-art scenes narrated as a progression",
+  "Per-canvas viewport-based animation start/stop",
+  "Click canvas to restart its scene",
+  "Custom requestAnimationFrame polyfill for older browsers",
+  "Velocity-driven dot motion with sum/limit clamping at boundaries",
+  "Circle and random-circle initial layouts for later scenes"
+ ],
+ "interactions": [
+  "Scroll to bring canvas into view — animation starts automatically",
+  "Scroll away — animation stops to save CPU",
+  "Click canvas to restart its scene"
+ ],
+ "when_to_use": [
+  "Editorial data-art essays explaining generative concepts",
+  "Creative coding portfolio showcases",
+  "Long-form articles that benefit from progressive visual narrative"
+ ],
+ "when_not_to_use": [
+  "Apps needing maintainable source — the inlined webpack bundle is unmaintainable",
+  "Mobile contexts — many simultaneous canvases will hurt performance",
+  "Anywhere the broken `class` attribute (instead of className) on container divs will throw"
+ ],
+ "accessibility_notes": "Purely decorative canvas animations with no text alternatives, no role=img, and no aria-labels. The containers also use raw `class` attributes which makes the JSX invalid.",
+ "customization_guide": "Effectively un-customizable without rebuilding the source — the bundled JS is minified/compiled and embedded as a string. To change scenes you would need the original unbundled source.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 42,
+ "tags": [
+  "generative-art",
+  "canvas",
+  "background-effect",
+  "data-art",
+  "dots",
+  "animation",
+  "editorial",
+  "bundle",
+  "experimental"
+ ],
+ "similar_components": [
+  "h0bb5/zima-blue"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

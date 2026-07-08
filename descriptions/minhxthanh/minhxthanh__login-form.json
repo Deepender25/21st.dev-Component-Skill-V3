@@ -1,0 +1,154 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/login-form",
+ "name": "login-form",
+ "slug": "login-form",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__login-form.tsx",
+ "url": "https://21st.dev/@thanh/components/login-form",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/login-form/default/preview.1749003393329.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/login-form/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 1540,
+ "likes": 0,
+ "bookmarks": 1793,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a glassmorphism login form with a smokey WebGL background",
+ "what_it_does": "Exports two components: SmokeyBackground, a raw-WebGL canvas that runs a fragment shader producing a mouse-reactive smokey wave pattern in a configurable color; and LoginForm, a glassmorphism card with floating-label email and password fields, a Sign In button, an OR divider, and a Sign in with Google button. Together they form a complete auth screen.",
+ "design_language": "Glassmorphism login card with backdrop-blur-lg, white/10 fill, white/20 border, and shadow-2xl floating over an animated WebGL smoke shader. Inputs use the classic peer-focus floating-label pattern with animated transform. The default shader color is dark blue (#1E40AF) but is configurable via prop.",
+ "aesthetic": "Glassmorphism auth form with a mouse-reactive smokey WebGL backdrop.",
+ "components_breakdown": [
+  "SmokeyBackground (named export) — raw-WebGL canvas with vertex+fragment shaders, mouse-tracking iMouse uniform, hex-to-RGB color helper, and a backdrop-blur overlay layer",
+  "LoginForm (named export) — glass card with floating-label email + password inputs, Sign In button with arrow icon, OR divider, Google sign-in button with brand SVG, and a Sign Up link"
+ ],
+ "key_features": [
+  "Custom GLSL fragment shader with 8-iteration cos-based distortion creating a smokey wave glow",
+  "iMouse uniform that tracks cursor position (defaults to center when not hovering)",
+  "Hex-to-RGB conversion for the u_color uniform",
+  "Floating-label inputs using peer/peer-focus Tailwind classes",
+  "Backdrop blur overlay with configurable Tailwind blur size (none/sm/md/lg/xl/2xl/3xl)",
+  "Google sign-in button with four-color (yellow/red/green/blue) inline SVG brand logo",
+  "lucide-react icons (User, Lock, ArrowRight) inline with labels and buttons"
+ ],
+ "interactions": [
+  "Mouse over the canvas — the smoke ripple center follows the cursor",
+  "Focus the email/password inputs — labels float up and shrink, border turns blue",
+  "Hover Sign In button — background darkens, ArrowRight icon translates x+1",
+  "Hover Sign in with Google button — background changes from white/90 to white"
+ ],
+ "when_to_use": [
+  "Auth screens for SaaS or AI products that want a striking visual backdrop",
+  "Marketing-driven login pages where the smoke effect reinforces brand mood",
+  "Anywhere a glassmorphism login is appropriate and WebGL is acceptable"
+ ],
+ "when_not_to_use": [
+  "Performance-critical mobile auth — WebGL shader + backdrop-blur can be heavy",
+  "Apps without a fallback for browsers that don't support WebGL",
+  "Strict reduced-motion contexts — the smoke shader has no pause"
+ ],
+ "accessibility_notes": "Inputs have proper id/label associations via htmlFor, the form has required fields, and focus states are visible (peer-focus:border-blue-500). The Sign In button is type='submit'. The Google button uses an inline SVG with no aria-label, and the smoke canvas is purely decorative without aria-hidden.",
+ "customization_guide": "Change the SmokeyBackground `color` prop (hex string) and `backdropBlurAmount` prop (Tailwind blur size) to retune the backdrop. LoginForm copy, button colors, and the Google SVG can be edited inline. The shader's distortion iteration count (8) and glow smoothstep range (0.9, 0.2) are tweakable in the fragment source.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 284,
+ "tags": [
+  "login",
+  "auth",
+  "form",
+  "glassmorphism",
+  "webgl",
+  "shader",
+  "marketing",
+  "smoke",
+  "tailwind",
+  "floating-label",
+  "dark-ui"
+ ],
+ "similar_components": [
+  "minhxthanh/animated-glowing-search-bar",
+  "minhxthanh/glowing-input",
+  "minhxthanh/otp-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#1976d2",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#1e40af",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#4caf50",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ff3d00",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ffc107",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "bg-blue-600",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-blue-700",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "border-blue-500",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "ring-blue-500",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "text-blue-300",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "text-blue-400",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses Tailwind color classes (bg-blue-600, bg-blue-700, border-blue-500, ring-blue-500, text-blue-300). Find/replace these strings in the source. Contains inline hex colors (#1976d2, #1e40af, #4caf50, #ff3d00, #ffc107). Find/replace in source.",
+  "color_count_detected": 11
+ }
+}

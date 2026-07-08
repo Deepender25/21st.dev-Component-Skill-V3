@@ -1,0 +1,139 @@
+{
+ "uid": "rahil1202/components/rahil1202/scanner-card-stream",
+ "name": "scanner-card-stream",
+ "slug": "scanner-card-stream",
+ "author": "rahil1202",
+ "source_path": "components/rahil1202/rahil1202__scanner-card-stream.tsx",
+ "url": "https://21st.dev/@rahil1202/components/scanner-card-stream",
+ "preview_url": "https://cdn.21st.dev/rahil1202/scanner-card-stream/default/preview.1782988322864.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 14,
+ "created_at": "2026-06-30T06:39:18.709591",
+ "original_prompt": "Pre-built creative hero components — scanner card stream with Three.js + ASCII scramble, drag/scroll controls.",
+ "what_it_does": "A full-screen horizontally-scrolling card stream where each card has a normal image layer and an ASCII-text layer. A vertical violet scanner line in the center scans across the cards as they drift; when a card intersects the scanner, its image is clipped away to reveal the ASCII version underneath (with optional scramble-text effect), and a canvas of white particles bursts out. Cards can be dragged or scrolled to navigate; velocity decays with friction. Three.js renders background particle field; a 2D canvas renders scanner particles.",
+ "design_language": "Cyberpunk / hacker terminal aesthetic — black bg, violet #a78bfa / indigo #6366f1 scanner glow, monospace ASCII text overlays with linear-gradient mask, additive-blended white particle field via Three.js ShaderMaterial. Glitch animation flickers the ASCII text. Cards have shadow-[0_15px_40px_rgba(0,0,0,0.4)] for depth.",
+ "aesthetic": "Cyberpunk scanner card stream with ASCII reveal and particle bursts.",
+ "components_breakdown": [
+  "ScannerCardStream (named export) — main component with Three.js + canvas + card stream",
+  "defaultCardImages — 5 fallback card image URLs",
+  "ASCII_CHARS / generateCode — ASCII text generator for card overlays",
+  "cardStreamState ref — tracks position, velocity, direction, drag state",
+  "scannerState ref — tracks whether the scanner is currently intersecting a card",
+  "Three.js scene with 400 particles using ShaderMaterial + AdditiveBlending",
+  "2D canvas with up to 2500 scanner particles when scanning"
+ ],
+ "key_features": [
+  "Horizontal card stream with friction-based velocity decay (0.95)",
+  "Vertical violet scanner line (8px wide) with multi-layer box-shadow glow",
+  "Clip-path inset reveals ASCII text under each card as scanner passes",
+  "Optional scramble effect: ASCII text regenerates 10 times at 30ms intervals when scanned",
+  "Three.js additive-blended particle field (400 particles) drifts behind the cards",
+  "Scanner particle burst (up to 2500 particles) emits when a card is being scanned",
+  "Drag (mouse/touch) and wheel navigation; cards wrap around the container",
+  "Optional controls: pause, reset, reverse direction (rendered conditionally on showControls/showSpeed)",
+  "Card images, repeat count, gap, friction, scan effect all configurable via props"
+ ],
+ "interactions": [
+  "Cards auto-drift horizontally with velocity decay",
+  "Drag with mouse/touch to fling the stream",
+  "Wheel to scroll horizontally through the stream",
+  "Scanner line pulses (1.5s alternate animation)",
+  "Cards intersecting the scanner reveal ASCII text and emit particles"
+ ],
+ "when_to_use": [
+  "Creative agency or product showcase landings needing a 'wow' moment",
+  "Hacker / cyberpunk themed hero sections",
+  "Portfolio sites for designers/developers that want interactive 3D",
+  "Anywhere you want to reveal technical detail (ASCII) behind visual content"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages (runs Three.js + 2D canvas + rAF + scramble intervals)",
+  "Mobile-only UIs (touch drag works but scanner effect is heavy on low-end devices)",
+  "Apps without three installed (imports * as THREE)",
+  "Accessibility-critical contexts (no keyboard navigation)"
+ ],
+ "accessibility_notes": "Card images lack alt text. No keyboard navigation for the card stream. Three.js canvas and scanner canvas are not marked aria-hidden. The scramble effect rapidly changes text content which can be problematic for screen readers. No focus management.",
+ "customization_guide": "Props: showControls, showSpeed, initialSpeed (default 150), direction (-1 or 1), cardImages, repeat (default 6), cardGap (default 60), friction (default 0.95), scanEffect ('clip' or 'scramble'). The BAYER-like ASCII generation uses ASCII_CHARS constant. Three.js particle shader uniforms (pointTexture, alphas) can be tweaked. The scanner line glow shadow is a multi-layer box-shadow inline style.",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 326,
+ "tags": [
+  "hero",
+  "carousel",
+  "scanner",
+  "three-js",
+  "ascii",
+  "cyberpunk",
+  "particles",
+  "drag",
+  "scroll",
+  "shader",
+  "interactive",
+  "creative"
+ ],
+ "similar_components": [
+  "rahil1202/fire-sphere",
+  "rahil1202/star-shockwaves",
+  "rahil1202/aurora-flux"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#6366f1",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#8b5cf6",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#a78bfa",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "hsl(217,61%,33%)",
+    "format": "hsl",
+    "role": "accent"
+   },
+   {
+    "value": "hsl(217,64%,6%)",
+    "format": "hsl",
+    "role": "accent"
+   },
+   {
+    "value": "via-violet-500",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes",
+   "inline-hex"
+  ],
+  "customization_notes": "Uses Tailwind color classes (via-violet-500). Find/replace these strings in the source. Contains inline hex colors (#6366f1, #8b5cf6, #a78bfa). Find/replace in source.",
+  "color_count_detected": 6
+ }
+}

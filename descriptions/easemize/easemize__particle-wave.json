@@ -1,0 +1,96 @@
+{
+ "uid": "easemize/components/easemize/particle-wave",
+ "name": "particle-wave",
+ "slug": "particle-wave",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__particle-wave.tsx",
+ "url": "https://21st.dev/@easemize/components/particle-wave",
+ "preview_url": "https://cdn.21st.dev/easemize/particle-wave/default/preview.1749657531648.png",
+ "video_url": "https://cdn.21st.dev/easemize/particle-wave/default/video.1749657531648.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 54,
+ "likes": 0,
+ "bookmarks": 161,
+ "created_at": "2025-06-11T15:58:59.194538",
+ "original_prompt": "A dynamic and interactive background component for React that renders a mesmerizing wave of particles. Built with three.js for high-performance, GPU-accelerated animation, this component provides a beautiful and engaging visual experience. It's fully responsive and theme-aware, automatically switching between light and dark modes to match your application's design. As part of the EaseMize UI library, it's easy to integrate and great to customize.",
+ "what_it_does": "A three.js WebGL background that renders 200×200 (40,000) particles as a THREE.Points cloud with a custom shader that animates each particle's y position and scale using sin/cos of x/y + uTime, producing a rippling wave. Particle color and background clear color swap automatically based on the .dark class on <html>, rendering white-on-black in dark mode and black-on-white in light mode. Mouse position is tracked but only stored (not currently wired into uniforms).",
+ "design_language": "Generative point-cloud wave with theme-aware inversion — black particles on white in light mode, white particles on black in dark mode. The vertex shader uses sin/cos with multipliers for organic ripple; point size attenuates with perspective distance (1/-mvPosition.z).",
+ "aesthetic": "Three.js particle wave that ripples infinitely and inverts with theme.",
+ "components_breakdown": [
+  "ParticleWave — exported component owning sceneRef with scene/camera/renderer/particles",
+  "particleVertex — GLSL vertex shader animating y position and point scale",
+  "particleFragment — GLSL fragment shader outputting uColor with 0.5 alpha",
+  "initScene — builds 40,000-particle BufferGeometry with positions and scales",
+  "animate — requestAnimationFrame loop updating uTime and theme-aware colors",
+  "handleResize / handleMouseMove — window listeners"
+ ],
+ "key_features": [
+  "40,000-particle THREE.Points cloud (200×200 grid)",
+  "Custom vertex shader with sin/cos ripple on y and scale",
+  "Theme-aware particle + background color via .dark class check",
+  "DPR-aware renderer with antialiasing",
+  "Perspective camera at (0,6,5) looking at origin",
+  "Proper three.js cleanup (dispose geometry, material, renderer)"
+ ],
+ "interactions": [
+  "Continuous ambient animation via requestAnimationFrame",
+  "Window resize updates camera aspect and renderer size",
+  "Mouse position is tracked (stored in sceneRef.mouse) but not wired to uniforms"
+ ],
+ "when_to_use": [
+  "Hero backgrounds wanting a three.js particle wave",
+  "Sites with light/dark themes that want the wave to invert automatically",
+  "Creative agency or product pages with a generative aesthetic"
+ ],
+ "when_not_to_use": [
+  "Apps without three.js installed (heavy dependency)",
+  "Mobile pages sensitive to 40,000-particle rendering cost",
+  "Surfaces requiring the mouse to actually affect the wave (currently stored only)"
+ ],
+ "accessibility_notes": "Purely decorative canvas — add aria-hidden='true'. Theme switching via .dark class polling happens every frame (cheap but continuous). Respect prefers-reduced-motion by pausing the animation loop.",
+ "customization_guide": "The particle grid (200×200), gap (0.3), camera position, and shader constants are hardcoded inside initScene and the shader strings. Tune the sin/cos multipliers in particleVertex for different ripple shapes. The theme detection reads document.documentElement.classList directly.",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 224,
+ "tags": [
+  "background-effect",
+  "three-js",
+  "particles",
+  "wave",
+  "shader",
+  "webgl",
+  "theme-aware",
+  "dark-mode",
+  "generative-art",
+  "animated"
+ ],
+ "similar_components": [
+  "easemize/spiral-animation",
+  "easemize/flow-field-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/draw-with-cursor",
+ "name": "draw-with-cursor",
+ "slug": "draw-with-cursor",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__draw-with-cursor.tsx",
+ "url": "https://21st.dev/@erikx/components/draw-with-cursor",
+ "preview_url": "https://cdn.21st.dev/user_2wRb2ACTQ44hvI4zlLmE3zYQQZU/draw-with-cursor/draw/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 9,
+ "likes": 0,
+ "bookmarks": 28,
+ "created_at": "2025-05-05T22:31:07.66032",
+ "original_prompt": "A React component that adds an interactive drawing effect following the user's mouse cursor within a specified area.",
+ "what_it_does": "Renders a full-viewport container that draws SVG lines following the cursor. Two modes: 'drawOnHold' (lines drawn while mouse is held down) or 'drawAlways' (lines drawn on every mouse move). An optional 'followEffect' makes lines fade out via GSAP after drawing. Supports a background image and arbitrary children overlay.",
+ "design_language": "Minimalist drawing canvas — full-viewport container with mix-blend-difference on the SVG layer (lines invert underlying colors). Default stroke color is #FF9900 (orange) with 15px width. Children overlay is z-20 pointer-events-none. Background image is object-cover absolute inset-0.",
+ "aesthetic": "Cursor-drawing SVG effect with optional fade-out follow mode.",
+ "components_breakdown": [
+  "DrawingCursorEffect — default export, manages SVG root + line creation + mouse handlers",
+  "supportsTouch — utility to detect touch devices (effect disabled on touch)"
+ ],
+ "key_features": [
+  "Two drawing modes: 'drawOnHold' (mouse held) or 'drawAlways' (always)",
+  "Optional followEffect: lines fade out via GSAP (opacity 0, 0.4s power1.out)",
+  "Interpolated line segments for smooth curves (stepSize = strokeWidth * 0.5)",
+  "mix-blend-difference on SVG layer for color-inverting effect",
+  "Touch device detection disables effect (no touch support)",
+  "Background image support via bgImageSrc prop",
+  "Children overlay layer (z-20 pointer-events-none)",
+  "GSAP cleanup on unmount (killTweensOf)",
+  "Mouse leave: lines fade out with stagger (no followEffect) or stay (followEffect)"
+ ],
+ "interactions": [
+  "Mouse move (drawAlways) — draws lines continuously",
+  "Mouse down + move (drawOnHold) — draws lines while held",
+  "Mouse up (drawOnHold) — stops drawing",
+  "Mouse leave — fades out lines (or kills tweens if followEffect)"
+ ],
+ "when_to_use": [
+  "Creative/agency sites wanting a cursor drawing effect",
+  "Hero sections with interactive cursor trails",
+  "Portfolio pieces demonstrating SVG + GSAP integration"
+ ],
+ "when_not_to_use": [
+  "Mobile-first UX (touch devices are explicitly disabled)",
+  "Apps needing reduced-motion (drawing has no guard)",
+  "Performance-critical pages (many SVG lines can slow rendering)"
+ ],
+ "accessibility_notes": "The drawing effect is purely decorative and doesn't affect content accessibility. Children overlay is pointer-events-none, so underlying content remains interactive. The mix-blend-difference may cause visual issues for low-vision users. No reduced-motion guard on GSAP fades.",
+ "customization_guide": "Props: children, bgImageSrc, strokeColor (default #FF9900), strokeWidth (default 15), type ('drawOnHold'|'drawAlways'), followEffect (boolean). The SVG root is created dynamically and appended to the container. GSAP fade duration (0.4s) and ease (power1.out) are in the gsap.to calls.",
+ "dependencies": {
+  "runtime": [
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 250,
+ "tags": [
+  "cursor-effect",
+  "drawing",
+  "svg",
+  "gsap",
+  "mouse-tracking",
+  "background-effect",
+  "tailwind",
+  "client-component",
+  "creative"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/rainbow-matrix-shader",
+  "aghasisahakyan1/waves-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

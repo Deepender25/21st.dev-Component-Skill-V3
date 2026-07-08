@@ -1,0 +1,88 @@
+{
+ "uid": "moazamtrade/components/moazamtrade/feature",
+ "name": "feature",
+ "slug": "feature",
+ "author": "moazamtrade",
+ "source_path": "components/moazamtrade/moazamtrade__feature.tsx",
+ "url": "https://21st.dev/@moazamtrade/components/feature",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Exports a FeaturesSection component with a 3-column grid of feature cards (Typography, Layouts, Speed), each containing an auto-animating demo: a serif 'Aa' that scales 1↔1.5 every 2s, a 3-tile grid that cycles through 3 layouts every 2.5s (2x2, 3x1, 1x3) with layout animations, and a '100ms Load Time' progress bar that fills from 0→100% in 0.1s on mount. Cards fade up via whileInView with staggered delays.",
+ "design_language": "Editorial 3-card features section with serif headings (font-serif text-xl) and animated demos inside each card. Cards use bg-secondary, rounded-xl, min-h-[280px] with whileHover scale 0.98 and whileTap scale 0.96 micro-interactions. Each demo is auto-animating via setInterval/setTimeout, no user interaction needed.",
+ "aesthetic": "Editorial animated features section with self-demoing cards",
+ "components_breakdown": [
+  "FeaturesSection (named export) — section with 'Features' eyebrow + 3-card grid",
+  "TypeTester (internal) — serif 'Aa' that scales 1↔1.5 every 2s via setInterval",
+  "LayoutAnimation (default export too) — 3-tile grid that cycles through 3 layouts every 2.5s with motion layout animation",
+  "SpeedIndicator (internal) — '100ms Load Time' with progress bar that fills 0→100% in 0.1s on mount"
+ ],
+ "key_features": [
+  "3 feature cards (Typography, Layouts, Speed) with serif headings",
+  "TypeTester: serif 'Aa' auto-scales 1↔1.5 every 2s (0.8s ease [0.16, 1, 0.3, 1])",
+  "LayoutAnimation: 3-tile grid cycles through grid-cols-2 grid-rows-2 / grid-cols-3 grid-rows-1 / grid-cols-1 grid-rows-3 every 2.5s with layout animation",
+  "SpeedIndicator: progress bar fills 0→100% in 0.1s on mount after 500ms delay",
+  "whileInView fade-up with staggered delays (0, 0.1, 0.2s) and viewport once",
+  "whileHover scale 0.98 + whileTap scale 0.96 on cards",
+  "data-clickable attribute on cards (likely for cursor styling)",
+  "Responsive grid (1 col mobile, 3 col md)"
+ ],
+ "interactions": [
+  "Cards fade up on scroll into view (whileInView, once)",
+  "Hover card -> scale 0.98",
+  "Tap card -> scale 0.96",
+  "Auto-animations run continuously (no user trigger)"
+ ],
+ "when_to_use": [
+  "SaaS / portfolio features sections wanting self-demoing cards",
+  "Editorial marketing pages with serif typography",
+  "Anywhere a 3-card features grid with auto-animating demos fits",
+  "Apps using framer-motion for layout + whileInView animations"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion (whileInView and layout are integral)",
+  "Reduced-motion contexts (the auto-animations have no fallback)",
+  "Pages where 3 auto-animating cards would be distracting"
+ ],
+ "accessibility_notes": "Uses semantic section/p/h3; the cards are motion.div without role or aria-label. The auto-animations have no prefers-reduced-motion fallback. The data-clickable attribute suggests interactive but there's no onClick handler.",
+ "customization_guide": "Edit the three feature titles/descriptions inline. The TypeTester scale (1↔1.5), LayoutAnimation layout list (3 grid configurations), SpeedIndicator text ('100ms') and progress timing (0.1s after 500ms) are all in their respective internal components. The card hover/tap scales are on each motion.div.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 157,
+ "tags": [
+  "features",
+  "card",
+  "framer-motion",
+  "animation",
+  "editorial",
+  "serif",
+  "saas",
+  "marketing",
+  "layout-animation",
+  "auto-animation",
+  "while-in-view"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

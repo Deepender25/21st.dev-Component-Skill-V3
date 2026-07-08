@@ -1,0 +1,90 @@
+{
+ "uid": "preetsuthar17/components/preetsuthar17/animated-dock",
+ "name": "AnimatedDock",
+ "slug": "animated-dock",
+ "author": "preetsuthar17",
+ "source_path": "components/preetsuthar17/preetsuthar17__animated-dock.tsx",
+ "url": "https://21st.dev/@hextaui/components/animated-dock",
+ "preview_url": "https://cdn.21st.dev/user_2rWolCuRnJW3DRiuQ5JHrl5kj8a/animated-dock/animated-dock/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 107,
+ "likes": 0,
+ "bookmarks": 336,
+ "created_at": "2025-05-09T04:26:11.69143",
+ "original_prompt": "A dock with animated icons that grow on hover.",
+ "what_it_does": "A macOS-style animated dock that magnifies icons based on mouse proximity. Tracks the mouse X position via useMotionValue and uses useTransform to map each DockItem's distance from the cursor to a width (40-80px) and icon scale (1-1.5). Springs smooth the magnification. Each item is a Link wrapping the provided Icon, rendered as an aspect-square rounded-full primary-colored tile. Items are arranged in a horizontal flex with gap-4.",
+ "design_language": "macOS Big Sur dock aesthetic: bg-secondary/50 with border-primary/10 hairline, rounded-2xl, shadow-md, primary-colored icon tiles with secondary-foreground icons. The magnification uses spring physics (mass:0.1, stiffness:150, damping:12) for a snappy but smooth feel.",
+ "aesthetic": "macOS-style magnifying dock — playful, premium, and instantly familiar.",
+ "components_breakdown": [
+  "AnimatedDock — exported component accepting className and items: DockItemData[]",
+  "DockItem — internal component mapping mouseX distance to width + icon scale springs",
+  "DockItemData — interface with link, Icon (ReactNode), target"
+ ],
+ "key_features": [
+  "Proximity-based icon magnification (40→80px width, 1→1.5x icon scale)",
+  "useMotionValue + useTransform + useSpring for smooth magnification",
+  "Spring physics (mass:0.1, stiffness:150, damping:12)",
+  "Each item is a next/link wrapping the icon",
+  "Resets magnification on mouse leave (mouseX → Infinity)",
+  "Configurable items array with link, Icon, target"
+ ],
+ "interactions": [
+  "Mouse move: items closest to cursor magnify smoothly",
+  "Mouse leave: all items shrink back to 40px",
+  "Click navigates to item.link (with optional target)"
+ ],
+ "when_to_use": [
+  "Portfolio or personal site footers",
+  "App launchers / dashboard quick-access bars",
+  "Creative agency sites wanting playful navigation",
+  "macOS-style product landing pages"
+ ],
+ "when_not_to_use": [
+  "Mobile layouts (proximity magnification needs a mouse)",
+  "Apps not using next/link (the Link import requires Next.js)",
+  "Forms or content pages where dock navigation is distracting"
+ ],
+ "accessibility_notes": "Items are anchor tags (via next/link) so they're keyboard-focusable. However, the magnification is mouse-only — keyboard users see a static dock. No aria-label on the dock container. The icon-only items rely on the consumer to provide accessible names via aria-label on the Link.",
+ "customization_guide": "Pass an items array of {link, Icon, target?}. The Icon is any ReactNode (typically a lucide-react icon or SVG). Adjust magnification range via the useTransform ranges [40, 80] for width and [1, 1.5] for iconScale. Tune spring physics via mass, stiffness, damping in useSpring options. Recolor via bg-secondary, bg-primary, text-primary-foreground tokens.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "clsx",
+   "tailwind-merge",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 100,
+ "tags": [
+  "dock",
+  "magnification",
+  "macos",
+  "framer-motion",
+  "spring",
+  "hover-animation",
+  "navigation",
+  "portfolio",
+  "playful",
+  "interactive"
+ ],
+ "similar_components": [
+  "preetsuthar17/sidebar",
+  "preetsuthar17/navbar-1",
+  "preetsuthar17/expandable-tabs-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

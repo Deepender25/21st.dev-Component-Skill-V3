@@ -1,0 +1,84 @@
+{
+ "uid": "aceternity/aceternity/tracing-beam",
+ "name": "TracingBeam",
+ "slug": "tracing-beam",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__tracing-beam.tsx",
+ "url": "https://21st.dev/@aceternity/components/tracing-beam",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/tracing-beam.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 519,
+ "likes": 7,
+ "bookmarks": 50,
+ "created_at": "2024-12-03T17:42:11.207697",
+ "original_prompt": "A Beam that follows the path of an SVG as the user scrolls. Adjusts beam length with scroll speed.",
+ "what_it_does": "Wraps children in a relative container with a left-side vertical SVG that traces a zigzag beam path. A motion.linearGradient (cyan → indigo → violet) has its y1/y2 driven by useSpring-smoothed scroll progress, creating a 'trace' effect as the user scrolls. A status dot at the top turns from emerald-500 to white once scrolling begins.",
+ "design_language": "Scroll-driven beam trace in the Aceternity dark/glass style — a 20px-wide SVG with a zigzag path (M 1 0 V -36 l 18 24 V 80% l -18 24 V height) sits absolutely on the left. A motion.linearGradient (cyan #18CCFC → indigo #6344F5 → violet #AE48FF) animates its y1/y2 via useSpring (stiffness 500, damping 90).",
+ "aesthetic": "Scroll-tracing beam rail, editorial long-form.",
+ "components_breakdown": [
+  "TracingBeam — main component receiving children and className",
+  "useScroll — target ref, offset start start → end start",
+  "Status dot — motion.div that switches from emerald-500 to white once scrollYProgress > 0",
+  "SVG paths — base gray path (9091A0, opacity 0.16) + gradient-traced motion.path",
+  "motion.linearGradient — y1/y2 driven by useSpring useTransform (50 → svgHeight, 50 → svgHeight-200)"
+ ],
+ "key_features": [
+  "useScroll + useSpring (stiffness 500, damping 90) for smooth beam tracing",
+  "Zigzag SVG path geometry (M 1 0 V -36 l 18 24 V 80% l -18 24 V height)",
+  "Status dot color transition (emerald-500 → white) when scrolling begins",
+  "Gradient stops: cyan #18CCFC (0%) → indigo #6344F5 (32.5%) → violet #AE48FF (100%, 0 opacity)",
+  "motion-reduce:hidden on the gradient path"
+ ],
+ "interactions": [
+  "Scrolling the page drives the gradient y1/y2 down the SVG, tracing the beam",
+  "Status dot transitions color once scrollYProgress > 0"
+ ],
+ "when_to_use": [
+  "Long-form article or blog post rails where reading progress should be visualized",
+  "Documentation side rails tracking section progress",
+  "Case studies with a 'journey' or 'process' narrative"
+ ],
+ "when_not_to_use": [
+  "Short content — the beam barely traces",
+  "Mobile contexts where the left rail may be clipped (-left-4 md:-left-20)",
+  "Pages where reading progress is already shown in another way"
+ ],
+ "accessibility_notes": "SVG paths have aria-hidden='true' on the parent SVG via the `aria-hidden` attribute. The gradient path has motion-reduce:hidden so reduced-motion users see only the static gray base. Status dot is decorative.",
+ "customization_guide": "Adjust the useSpring config (stiffness 500, damping 90) for snappier/softer tracing. The y1/y2 ranges (50 → svgHeight, 50 → svgHeight-200) control how far the gradient travels. Recolor the gradient stops (cyan, indigo, violet). The status dot colors (emerald-500, white) are tunable. The -left-4 md:-left-20 offset can be adjusted for different rail positions.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 126,
+ "tags": [
+  "scroll-animation",
+  "beam",
+  "tracing",
+  "reading-progress",
+  "editorial",
+  "framer-motion",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/timeline",
+  "aceternity/sticky-scroll-reveal",
+  "aceternity/google-gemini-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

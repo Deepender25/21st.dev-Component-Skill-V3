@@ -1,0 +1,90 @@
+{
+ "uid": "larsen66/components/larsen66/table-of-contents",
+ "name": "table-of-contents",
+ "slug": "table-of-contents",
+ "author": "larsen66",
+ "source_path": "components/larsen66/larsen66__table-of-contents.tsx",
+ "url": "https://21st.dev/@reapollo/components/table-of-contents",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 27,
+ "likes": 0,
+ "bookmarks": 53,
+ "created_at": "2025-09-12T14:10:10.468629",
+ "original_prompt": "Here is expand on hover ",
+ "what_it_does": "Renders a Table of Contents navigation that draws an SVG path connecting item bullets, with an active track that grows via a CSS clip-path as the active item changes. Includes a desktop version (TableOfContents with header, separator and list) and a mobile version (TableOfContentsMobile as a sticky collapsible header with a progress ring). Active item is provided by the parent via activeId; clicking an item smooth-scrolls to that section.",
+ "design_language": "Documentation-site TOC aesthetic (shadcn/MagicUI adjacent): mono uppercase micro-labels, muted-foreground track with foreground active track, small dots at each item, and a radial progress ring on mobile. The SVG path is built from measured link metrics and clipped to the active range via CSS variables.",
+ "aesthetic": "Documentation table-of-contents with animated SVG track and mobile collapsible.",
+ "components_breakdown": [
+  "TableOfContents — top-level nav with items, activeId, onItemClick props and a context provider",
+  "TableOfContentsContent — default header + separator + list layout",
+  "TableOfContentsHeader — title with ListTree icon",
+  "TableOfContentsList — renders the SVG track, clip overlay and item group, measures DOM on resize",
+  "TableOfContentsItem — single anchor with depth-based padding and active/trail states",
+  "TableOfContentsProgress — small SVG progress ring with strokeDasharray",
+  "TableOfContentsMobile — sticky collapsible header for mobile with progress ring and ScrollArea",
+  "TableOfContentsContext — context exposing items, activeId, activeIndex, onItemClick"
+ ],
+ "key_features": [
+  "SVG path built from measured item metrics (buildTocPath)",
+  "Active track clipped via CSS variables (--toc-top, --toc-height) for smooth growth",
+  "ResizeObserver re-measures on container resize",
+  "Depth-based padding via getDepthPadding",
+  "Active and in-trail item styling",
+  "Smooth-scroll on item click via scrollIntoView",
+  "Mobile collapsible with progress ring and outside-click-to-close",
+  "Hooks exported: useScrollSpy from @/hooks/use-table-of-contents"
+ ],
+ "interactions": [
+  "Click an item to smooth-scroll to that section",
+  "Active item updates the SVG track clip and item styles",
+  "Mobile: click the header to expand/collapse the list",
+  "Mobile: click outside to close"
+ ],
+ "when_to_use": [
+  "Documentation sites needing a sidebar TOC",
+  "Long-form articles with section anchors",
+  "Blog posts that want a mobile-collapsible TOC"
+ ],
+ "when_not_to_use": [
+  "Apps without the @/hooks/use-table-of-contents and @/lib/toc-path dependencies",
+  "Pages with only a few sections (overkill)",
+  "Apps that don't want to ship ResizeObserver and SVG measurement logic"
+ ],
+ "accessibility_notes": "The nav has aria-label='Table of contents', items use role='listitem' on anchors, the progress ring has role='progressbar' with aria-valuenow/min/max. The mobile collapsible uses Radix Collapsible which provides keyboard support.",
+ "customization_guide": "Pass `items` (array of {id, title, depth}), `activeId`, and `onItemClick` to TableOfContents. Customize title via the `title` prop on TableOfContentsHeader/Mobile. Tweak track styling via the `tableOfContentsStyles` object (track, activeTrack, itemActive, etc.).",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 721,
+ "tags": [
+  "table-of-contents",
+  "navigation",
+  "documentation",
+  "shadcn",
+  "scroll-spy",
+  "svg",
+  "responsive",
+  "collapsible",
+  "accessible",
+  "radix"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

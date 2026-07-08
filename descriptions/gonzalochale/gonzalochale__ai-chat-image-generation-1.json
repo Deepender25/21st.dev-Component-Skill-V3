@@ -1,0 +1,79 @@
+{
+ "uid": "gonzalochale/components/gonzalochale/ai-chat-image-generation-1",
+ "name": "ai-chat-image-generation-1",
+ "slug": "ai-chat-image-generation-1",
+ "author": "gonzalochale",
+ "source_path": "components/gonzalochale/gonzalochale__ai-chat-image-generation-1.tsx",
+ "url": "https://21st.dev/@gonzalochale/components/ai-chat-image-generation-1",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A simulated AI image-generation progress card with three phases (starting, generating, completed) driven by a 3s delay then a 30s progress interval at 60fps. A shimmering gradient status label animates horizontally during loading and stops on completion. The child image is revealed progressively from top to bottom via an animated backdrop-blur overlay whose clip-path shrinks with progress.",
+ "design_language": "Modern AI chat card — rounded-xl border, bg-card surface, animated shimmer gradient text using bg-clip-text, and a backdrop-blur-3xl overlay that wipes downward as progress increases.",
+ "aesthetic": "AI assistant image-generation UI",
+ "components_breakdown": [
+  "ImageGeneration: Container with progress state machine and animated status label + reveal overlay",
+  "Status label: motion.span with linear-gradient backgroundPosition animation that loops during loading",
+  "Reveal overlay: backdrop-blur-3xl motion.div whose clipPath polygon top edge follows progress %, with a soft linear-gradient mask for a feathered edge"
+ ],
+ "key_features": [
+  "Three-phase state machine: starting → generating → completed",
+  "Shimmering gradient status text with looping backgroundPosition animation",
+  "Progressive image reveal via animated clip-path polygon",
+  "Feathered mask edge so the wipe line is soft, not hard",
+  "60fps progress interval (16ms tick) over a 30s total duration",
+  "3-second 'starting' delay before generation begins"
+ ],
+ "interactions": [
+  "Auto-progresses through phases on mount (no user interaction)",
+  "Completed state stops the shimmer animation"
+ ],
+ "when_to_use": [
+  "AI image-generation chat UIs needing a polished progress reveal",
+  "Anywhere a long-running task should show a graceful top-down reveal",
+  "Demos of AI workflows with simulated latency"
+ ],
+ "when_not_to_use": [
+  "Real generation where actual progress isn't known — this is timed, not real",
+  "Static image galleries (the reveal is the whole point)"
+ ],
+ "accessibility_notes": "Status text updates are visible but not announced via aria-live. The reveal overlay is purely decorative. No reduced-motion handling for the shimmer.",
+ "customization_guide": "Pass children as the image content. Adjust duration (default 30000ms) to change generation time. Status copy is hardcoded — edit the strings to customize. The overlay uses backdrop-blur-3xl which may be GPU-heavy on low-end devices.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 92,
+ "tags": [
+  "ai",
+  "image-generation",
+  "progress",
+  "shimmer",
+  "clip-path",
+  "reveal-animation",
+  "motion",
+  "chat-ui",
+  "marketing"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

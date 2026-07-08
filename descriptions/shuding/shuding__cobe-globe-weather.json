@@ -1,0 +1,97 @@
+{
+ "uid": "shuding/cobe-globe-weather",
+ "name": "Globe Weather",
+ "slug": "cobe-globe-weather",
+ "author": "shuding",
+ "source_path": "components/shuding/shuding__cobe-globe-weather.tsx",
+ "url": "https://21st.dev/@shuding/components/cobe-globe-weather",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": "A WebGL globe with floating weather emoji markers across the world. Emojis gently bob up and down.",
+ "what_it_does": "Renders a WebGL globe via the cobe library with drag-to-rotate, auto-rotation when not dragging, and per-marker HTML overlays anchored via CSS Anchor Positioning (--cobe-{id} positionAnchor). This variant ('cobe-globe-weather') places large weather emoji (1.8rem) with a white SVG outline filter and a 3s ease-in-out float animation. Overlays fade and blur based on the --cobe-visible-{id} custom property set by cobe as markers rotate in and out of view.",
+ "design_language": "Dark globe. The marker overlays use CSS Anchor Positioning to pin to globe marker positions, with opacity and blur driven by --cobe-visible-{id} so they fade gracefully as the globe rotates. Canvas has a 1.2s opacity transition for a smooth load-in and touchAction: none for clean dragging.",
+ "aesthetic": "dark WebGL globe with floating weather emoji markers",
+ "components_breakdown": [
+  "CobeGlobeWeather — named-export globe composing the cobe canvas and per-marker HTML overlays",
+  "Pointer drag handlers (inline) — pointerdown/up/move tracking phi/theta offsets via refs",
+  "Cobe init effect (inline) — ResizeObserver-gated createGlobe call with rAF animation loop"
+ ],
+ "key_features": [
+  "cobe-powered WebGL globe with 16000 map samples",
+  "Drag-to-rotate via pointer events with phi/theta offset tracking",
+  "Auto-rotation when not dragging (speed prop, default 0.003)",
+  "ResizeObserver gates createGlobe until canvas has nonzero width",
+  "CSS Anchor Positioning pins overlays to marker locations (--cobe-{id} positionAnchor)",
+  "Opacity and blur fade tied to --cobe-visible-{id} custom property",
+  "Cursor swaps grab → grabbing during drag",
+  "1.2s canvas opacity transition for smooth load-in",
+  "touchAction: none on canvas for clean touch dragging",
+  "Large weather emoji (1.8rem) per marker",
+  "SVG feMorphology + feFlood white outline filter (sticker-outline-weather)",
+  "drop-shadow(0 2px 6px rgba(100,150,220,0.4)) for soft blue glow",
+  "3s ease-in-out infinite weather-float animation (-4px translateY)",
+  "Configurable markers, className and speed props"
+ ],
+ "interactions": [
+  "Drag the globe to rotate it (cursor: grab → grabbing); auto-rotation pauses during drag and resumes on pointer up",
+  "Marker overlays fade in/out with blur as they rotate into and out of view",
+  "No click handlers — overlays are pointer-events: none (display only)"
+ ],
+ "when_to_use": [
+  "Weather or climate dashboards showing conditions across cities",
+  "Global marketing or about-us sections wanting an interactive 3D globe",
+  "Dashboards visualizing geographic data with marker overlays"
+ ],
+ "when_not_to_use": [
+  "Apps that don't want the cobe runtime dependency",
+  "Mobile-first contexts where WebGL may be heavy and drag conflicts with page scroll",
+  "Browsers without CSS Anchor Positioning support — overlays rely on it"
+ ],
+ "accessibility_notes": "The globe is a canvas with no role or alt text — consider adding role='img' with an aria-label. Marker overlays are divs/spans; in the interactive variant they're clickable but lack keyboard support. CSS Anchor Positioning is cutting-edge and not universally supported. Drag interaction is mouse/touch only with no keyboard equivalent.",
+ "customization_guide": "Pass markers (array with location, id and variant-specific fields), className and speed (default 0.003). Marker-specific fields (delay, rotate, image, caption, emoji, color, label, value, etc.) vary per variant. The globe's appearance (baseColor, markerColor, glowColor, dark) is configured in the createGlobe call inside the init function. The 16000 mapSamples value can be tuned for performance vs detail.",
+ "dependencies": {
+  "runtime": [
+   "cobe",
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 189,
+ "tags": [
+  "globe",
+  "webgl",
+  "cobe",
+  "3d",
+  "interactive",
+  "drag",
+  "css-anchor-positioning",
+  "weather",
+  "emoji",
+  "float-animation",
+  "svg-outline"
+ ],
+ "similar_components": [
+  "shuding/cobe-globe-analytics",
+  "shuding/cobe-globe-bars",
+  "shuding/cobe-globe-flights",
+  "shuding/cobe-globe-interactive"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

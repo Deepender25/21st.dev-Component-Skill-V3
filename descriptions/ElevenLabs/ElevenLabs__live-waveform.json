@@ -1,0 +1,89 @@
+{
+ "uid": "ElevenLabs/components/ElevenLabs/live-waveform",
+ "name": "live-waveform",
+ "slug": "live-waveform",
+ "author": "ElevenLabs",
+ "source_path": "components/ElevenLabs/ElevenLabs__live-waveform.tsx",
+ "url": "https://21st.dev/@ElevenLabs/components/live-waveform",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "Renders a real-time microphone waveform on a canvas with two modes: `static` (symmetric mirrored bars updated in place) and `scrolling` (history that pushes the latest average volume to the right). When `active` is false but `processing` is true, it morphs from the last live data into a center-weighted multi-sine 'thinking' animation; when both are false it fades out to a dotted idle line.",
+ "design_language": "Restrained, ElevenLabs-voice-UI aesthetic with thin rounded bars centered vertically. The processing animation uses three superimposed sine waves with a center weight to feel alive without screaming for attention. Idle state shows a subtle dashed midline so the component never appears broken.",
+ "aesthetic": "Voice-AI live microphone waveform with smooth idle/active/processing transitions.",
+ "components_breakdown": [
+  "LiveWaveform — exported canvas component with `active` and `processing` props plus streaming lifecycle",
+  "Internal microphone setup effect — requests getUserMedia, creates AnalyserNode, cleans up on teardown",
+  "Internal animation loop — reads frequency data at a throttled `updateRate`, renders bars, applies edge-fade gradient",
+  "Internal processing animation — generates center-weighted sine-wave data that smoothly transitions from last live frame"
+ ],
+ "key_features": [
+  "Two display modes: `static` (mirrored in-place bars) and `scrolling` (right-to-left history)",
+  "Live microphone via Web Audio API AnalyserNode with configurable fftSize, smoothing, sensitivity, historySize, updateRate",
+  "Processing state morphs from last live data to a multi-sine 'thinking' animation via transitionProgressRef",
+  "Idle state fades bars to zero and shows a dashed midline",
+  "DPR-aware canvas with ResizeObserver, cached edge-fade gradient for performance",
+  "Proper teardown: stops media tracks, cancels animation frames, closes AudioContext",
+  "Callbacks for onError, onStreamReady, onStreamEnd",
+  "Accessible role=img with state-aware aria-label"
+ ],
+ "interactions": [
+  "Set `active` to true to start microphone capture and live animation",
+  "Set `processing` to true (with active false) to show the sine-wave 'thinking' animation",
+  "Set both false to fade out and show the idle dashed line",
+  "Switch `mode` between 'static' and 'scrolling' to choose display style"
+ ],
+ "when_to_use": [
+  "Voice chat / conversational AI interfaces needing live mic feedback",
+  "Voice message recording UIs that show a 'processing' state after recording",
+  "Any app where you want a real-time microphone visualizer with smooth idle/active/processing transitions",
+  "Embedded as the visual core of a voice button (see ElevenLabs VoiceButton)"
+ ],
+ "when_not_to_use": [
+  "Pages served over HTTP (getUserMedia requires a secure context)",
+  "Apps that need recorded audio scrubbing — use RecordingWaveform instead",
+  "Strict low-motion accessibility contexts without a way to disable the animation"
+ ],
+ "accessibility_notes": "Sets role=\"img\" with an aria-label that updates based on state ('Live audio waveform' / 'Processing audio' / 'Audio waveform idle'). The canvas itself is marked aria-hidden. Authors should still expose the broader recording state in surrounding UI for screen-reader users.",
+ "customization_guide": "Visual props (barWidth, barGap, barRadius, barColor, fadeEdges, fadeWidth, height) cover most styling needs; barColor falls back to the canvas's computed color. Audio behavior is tuned via fftSize, smoothingTimeConstant, sensitivity, historySize, updateRate. To change the processing animation, edit the three-sine coefficients inside the processing effect.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 547,
+ "tags": [
+  "waveform",
+  "audio-visualizer",
+  "microphone",
+  "canvas",
+  "voice-ui",
+  "web-audio-api",
+  "live",
+  "elevenlabs",
+  "media",
+  "processing"
+ ],
+ "similar_components": [
+  "ElevenLabs/waveform",
+  "ElevenLabs/bar-visualizer",
+  "ElevenLabs/voice-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

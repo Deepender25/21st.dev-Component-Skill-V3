@@ -1,0 +1,106 @@
+{
+ "uid": "larsen66/components/larsen66/marquee-effect",
+ "name": "marquee-effect",
+ "slug": "marquee-effect",
+ "author": "larsen66",
+ "source_path": "components/larsen66/larsen66__marquee-effect.tsx",
+ "url": "https://21st.dev/@reapollo/components/marquee-effect",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-14T14:45:47.750704",
+ "original_prompt": null,
+ "what_it_does": "Renders an infinite marquee slider that duplicates its children and animates them horizontally or vertically with configurable speed, gap, direction, and reverse. Uses motion/react's useMotionValue and animate with linear easing and Infinity repeat. When speedOnHover is set, hovering transitions to the new speed smoothly via a key-bump re-mount of the animation. The component is fully generic and accepts any React children.",
+ "design_language": "Utility-first infinite marquee primitive with overflow-hidden container and flex w-max inner track. No visual styling beyond layout — consumers provide child content. Direction flips between horizontal (x translation) and vertical (y translation) with matching flex-direction.",
+ "aesthetic": "Motion-driven infinite marquee primitive, unstyled foundation.",
+ "components_breakdown": [
+  "MarqueeEffect — Main export accepting children, gap, speed, speedOnHover, direction, reverse, className",
+  "useMeasure ref — Measures content width/height via react-use-measure for duration calculation",
+  "translation motion value — useMotionValue animated from 0 to -contentSize/2 (or reversed) with linear easing",
+  "isTransitioning state — Triggers a one-shot transition to new speed on hover, then key-bumps for infinite loop"
+ ],
+ "key_features": [
+  "Infinite linear marquee via motion/react animate with Infinity repeat",
+  "Horizontal (x) and vertical (y) direction support",
+  "Configurable speed (px/s), gap, and reverse direction",
+  "speedOnHover prop smoothly transitions to a different speed on hover via key bump",
+  "Content duplication (children rendered twice) for seamless loop",
+  "react-use-measure for accurate content sizing"
+ ],
+ "interactions": [
+  "Hover (when speedOnHover set) transitions to hover speed and back on hover end",
+  "Animation runs continuously in the background"
+ ],
+ "when_to_use": [
+  "Logo walls, testimonial strips, or feature carousels needing continuous scroll",
+  "Marquee-style announcements or partner brand rows",
+  "Vertical scrollers for tickers or step lists"
+ ],
+ "when_not_to_use": [
+  "Snap-scrolling carousels (use a carousel primitive instead)",
+  "Performance-critical mobile pages where continuous animation is costly",
+  "Pages where prefers-reduced-motion must be strictly honored (no built-in guard)"
+ ],
+ "accessibility_notes": "The marquee animation has no prefers-reduced-motion guard, which could be problematic for motion-sensitive users. Duplicated children may confuse screen readers — consider aria-hidden on the duplicate set. No semantic role is set on the container.",
+ "customization_guide": "Pass speed (px/s), gap (px), direction ('horizontal'|'vertical'), reverse (boolean), and optional speedOnHover as props. Style the container via className. The children are rendered twice automatically; do not duplicate content manually.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "react-use-measure"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 114,
+ "tags": [
+  "marquee",
+  "infinite-scroll",
+  "motion",
+  "slider",
+  "horizontal",
+  "vertical",
+  "animation",
+  "marketing",
+  "primitive"
+ ],
+ "similar_components": [
+  "larsen66/marquee-effect-reverse",
+  "larsen66/marquee-effect-vertical"
+ ],
+ "variants": [
+  {
+   "uid": "larsen66/larsen66__marquee-effect__marquee-effect-vertical",
+   "author": "larsen66",
+   "name": "marquee-effect",
+   "slug": "marquee-effect",
+   "url": "https://21st.dev/@reapollo/components/marquee-effect/marquee-effect-vertical",
+   "downloads": 43,
+   "likes": 0,
+   "bookmarks": 16
+  },
+  {
+   "uid": "larsen66/larsen66__marquee-effect__marquee-effect-reverse",
+   "author": "larsen66",
+   "name": "marquee-effect",
+   "slug": "marquee-effect",
+   "url": "https://21st.dev/@reapollo/components/marquee-effect/marquee-effect-reverse",
+   "downloads": 43,
+   "likes": 0,
+   "bookmarks": 12
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

@@ -1,0 +1,87 @@
+{
+ "uid": "designali-in/components/designali-in/particle-animation",
+ "name": "particle-animation",
+ "slug": "particle-animation",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__particle-animation.tsx",
+ "url": "https://21st.dev/@aliimam/components/particle-animation",
+ "preview_url": "https://cdn.21st.dev/designali-in/particle-animation/default/preview.1755742437897.png",
+ "video_url": "https://cdn.21st.dev/designali-in/particle-animation/default/video.1755742437897.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 19,
+ "likes": 0,
+ "bookmarks": 141,
+ "created_at": "2025-08-21T02:14:05.149993",
+ "original_prompt": "he component includes all styling inline and maintains the interactive mouse/touch controls that adjust the animation progress based on cursor position around the circular path.",
+ "what_it_does": "Renders an interactive p5.js + GSAP particle sketch inside a container. ~1000-2000 particles (responsive) are distributed around a circular path; a GSAP timeline animates a `progress` proxy that each particle samples with an offset, producing a coordinated shrink/grow elastic-and-back motion. Mouse/touch position around the circle scrubs the GSAP timeline via progress.time(mouseAngle). p5's SCREEN blend mode and a CSS drop-shadow filter add a teal glow.",
+ "design_language": "Generative circular particle choreography — flat circles in a 5-color dark theme (#393e46, #00adb5, #e6eeef), SCREEN blend mode (except Firefox), drop-shadow glow filter. The look is audio-reactive-bloom-adjacent.",
+ "aesthetic": "p5.js + GSAP circular particle choreography with cursor scrub.",
+ "components_breakdown": [
+  "ParticleAnimation: exported React component that loads p5.js and GSAP from cdnjs, then mounts a p5 sketch",
+  "Particle class: i, cos, sin, r, offset, color; draw() samples interpolator at (progress + i) % 1 and positions on a varying-radius circle",
+  "p.setup: creates a square canvas sized to min(window), noStroke, SCREEN blend (non-Firefox), initializes GSAP timeline (elastic.in + back.in) and 1000-2000 particles",
+  "p.mouseMoved / p.touchMoved: compute mouse angle around center and call progress.time(mouseAngle) to scrub the timeline",
+  "p.windowResized: resizes the square canvas",
+  "Cleanup: removes the p5 sketch on unmount"
+ ],
+ "key_features": [
+  "p5.js sketch loaded dynamically from cdnjs (no npm dep)",
+  "GSAP timeline with elastic.in and back.in eases drives the choreography",
+  "1000-2000 particles (responsive) on a circular path",
+  "Mouse/touch angle scrubs the timeline via progress.time()",
+  "SCREEN blend mode (skipped on Firefox) and drop-shadow glow filter",
+  "Square canvas sized to min(windowWidth, windowHeight)"
+ ],
+ "interactions": [
+  "Mousemove / touchmove scrubs the particle animation progress based on cursor angle around the center"
+ ],
+ "when_to_use": [
+  "Creative hero backgrounds wanting audio-reactive-bloom-style motion",
+  "Showcase pages comfortable loading p5.js and GSAP from CDN",
+  "Interactive portfolio sections that reward cursor movement"
+ ],
+ "when_not_to_use": [
+  "Apps that can't depend on external CDN scripts at runtime",
+  "SSR-only contexts (p5 + GSAP are loaded client-side)",
+  "Performance-tight mobile pages — 1000-2000 particles × GSAP"
+ ],
+ "accessibility_notes": "Decorative canvas with no aria-hidden or role. No prefers-reduced-motion guard. The cursor-scrub interaction has no keyboard equivalent.",
+ "customization_guide": "Edit the `theme` array for different palette colors. Adjust `amount` (responsive breakpoints), `durationShrink`/`durationGrow` (8s each by default) and the GSAP eases (elastic.in, back.in) for different motion. The drop-shadow color (rgba(0,228,233,0.7)) is in the styled-jsx block.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "p5",
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 178,
+ "tags": [
+  "background-effect",
+  "particle",
+  "p5",
+  "gsap",
+  "interactive",
+  "mouse-tracking",
+  "client-only",
+  "circular"
+ ],
+ "similar_components": [
+  "designali-in/floating-particles",
+  "designali-in/particle-animation-1",
+  "designali-in/dot-sphere"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

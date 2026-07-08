@@ -1,0 +1,88 @@
+{
+ "uid": "Adurotimi/components/Adurotimi/save-button",
+ "name": "SaveButton",
+ "slug": "save-button",
+ "author": "Adurotimi",
+ "source_path": "components/Adurotimi/Adurotimi__save-button.tsx",
+ "url": "https://21st.dev/@Adurotimi/components/save-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A pill-shaped Save button that cycles through three states — idle, saving, saved — driven by an async `onSave` callback (or a 2-second simulated delay if none is provided). On success it fires a confetti burst from canvas-confetti, plays a sparkle animation in the corner, then resets to idle after two seconds. The idle state shows a conic-gradient shimmer sweep across the top of the pill; the saving state shows a spinning loader; the saved state shows a check and a green pulse.",
+ "design_language": "Neumorphic-adjacent rounded pill with an inset shadow on idle that lifts on hover, accented by a rotating conic-gradient shimmer masked to the top half. Framer-motion drives color/scale transitions between states, picking up dark/light theme via next-themes. Confetti colors are primary RGB+CMY for a celebration pop against the otherwise muted neutral palette.",
+ "aesthetic": "Playful SaaS micro-interaction button; celebratory delight moment.",
+ "components_breakdown": [
+  "SaveButton — root component, manages `status` state machine and the async save flow",
+  "buttonVariants — framer-motion variants driving idle/saving/saved background color, text color and scale",
+  "sparkleVariants — framer-motion variants for the corner sparkle that appears on saved",
+  "Idle shimmer span — conic-gradient masked sweep that rotates while idle"
+ ],
+ "key_features": [
+  "Three-state machine: idle → saving → saved → idle (auto-reset after 2s)",
+  "Confetti burst with mixed primary colors and star/circle shapes on success",
+  "Spinning Loader2 icon during saving, Check icon on saved",
+  "Theme-aware (next-themes) idle background and shimmer mask colors",
+  "Customizable copy via `text` prop for each state",
+  "Async error handling — resets to idle on rejection"
+ ],
+ "interactions": [
+  "Click — triggers the save flow when idle",
+  "Hover — button scales 1.05 and lifts shadow when idle",
+  "Tap — scales 0.95 when idle",
+  "Auto-reset — saved state reverts to idle after 2 seconds"
+ ],
+ "when_to_use": [
+  "Form submit buttons where a brief celebration reinforces the action",
+  "Bookmark / favorite / save-this-item CTAs in a content app",
+  "Onboarding flows that want a delight moment on first save",
+  "Personalization settings panels where changes need feedback"
+ ],
+ "when_not_to_use": [
+  "High-stakes destructive actions where confetti would feel tone-deaf",
+  "Apps without next-themes or framer-motion already installed (heavy deps to add)",
+  "Enterprise contexts that demand restrained, monochrome interactions"
+ ],
+ "accessibility_notes": "Renders a `<button>` element so it is keyboard-focusable and Enter/Space activated, but provides no `aria-live` announcement for the saving/saved state changes — screen-reader users won't know the save succeeded. Color alone (green) signals success.",
+ "customization_guide": "Swap copy easily via the `text` prop (idle/saving/saved strings). Background and accent colors are hard-coded inside `buttonVariants` — edit those framer-motion variant objects to recolor. The confetti config is inline in handleSave; tune particleCount, spread, colors and shapes there. The shimmer requires the `animate-flip` / `animate-rotate` Tailwind keyframes to exist in the host Tailwind config.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "canvas-confetti",
+   "next-themes"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 184,
+ "tags": [
+  "button",
+  "save-action",
+  "framer-motion",
+  "confetti",
+  "state-machine",
+  "micro-interaction",
+  "celebration",
+  "pill-button",
+  "shimmer",
+  "saas"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,99 @@
+{
+ "uid": "moazamtrade/components/moazamtrade/3d-image-gallery",
+ "name": "3d-image-gallery",
+ "slug": "3d-image-gallery",
+ "author": "moazamtrade",
+ "source_path": "components/moazamtrade/moazamtrade__3d-image-gallery.tsx",
+ "url": "https://21st.dev/@moazamtrade/components/3d-image-gallery",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a 'Stellar Card Gallery' — a black 3D scene with a hand-built 10,000-point rotating starfield, four concentric wireframe spheres, and 20 image cards distributed on a Fibonacci sphere (golden-ratio distribution). OrbitControls let users drag/zoom/pan; clicking a card opens a modal with a mouse-following 3D tilt and Download/Favorite actions.",
+ "design_language": "Cosmic / stellar gallery aesthetic on pure black with cyan (#31b8c6) accent glow on hovered cards. The 3D scene combines a raw three.js starfield (10000 points) with react-three-fiber cards positioned via golden-ratio spherical distribution, then layered with four translucent wireframe spheres for depth cues.",
+ "aesthetic": "Cosmic / stellar 3D card gallery showcase",
+ "components_breakdown": [
+  "StellarCardGallerySingle (default export) — wraps everything in CardProvider, mounts StarfieldBackground + Canvas + CardModal + hint overlay",
+  "CardProvider / useCard — React context holding selectedCard state and the hardcoded 20-card array",
+  "StarfieldBackground — manual three.js scene with 10000 points, requestAnimationFrame loop, resize handler",
+  "FloatingCard — drei Plane + Html card that billboard-looks at camera and scales 1.15x on hover",
+  "CardModal — fixed overlay with mouse-move 3D tilt, Download and Favorite (Heart) buttons",
+  "CardGalaxy — positions all cards on a Fibonacci sphere with 4 nested wireframe spheres"
+ ],
+ "key_features": [
+  "10,000-point three.js starfield with slow x/y rotation",
+  "Fibonacci-sphere distribution of 20 image cards across 3 concentric layers",
+  "Four nested wireframe spheres (2/12/16/20 radius) for depth framing",
+  "OrbitControls with min/max distance 5-40, pan/zoom/rotate enabled",
+  "Hover -> card scales 1.15x with cyan glow shadow and border",
+  "Click card -> modal opens with mouse-following 3D perspective tilt",
+  "Modal Download button + Favorite (Heart) toggle, X close, backdrop click to close",
+  "Hardcoded 20 remote image URLs (i.ibb.co) for 'design template' showcase"
+ ],
+ "interactions": [
+  "Drag -> OrbitControls rotates the scene",
+  "Scroll -> zoom between minDistance 5 and maxDistance 40",
+  "Right-drag -> pan",
+  "Hover card -> scale 1.15x with cyan glow, cursor=pointer",
+  "Click card -> open modal with mouse-following tilt",
+  "Mouse over modal -> perspective(1000px) rotateX/Y based on cursor position",
+  "Mouse leave modal -> smooth tilt reset over 0.5s",
+  "Click Favorite -> toggles heart fill",
+  "Click X or backdrop -> close modal"
+ ],
+ "when_to_use": [
+  "Design-template marketplaces showcasing many visuals at once",
+  "Portfolio pieces that benefit from a cosmic/stellar aesthetic",
+  "Gallery hero sections with high 'wow' factor",
+  "Interactive showrooms for digital assets (NFTs, templates, invitations)"
+ ],
+ "when_not_to_use": [
+  "Mobile-first pages (heavy WebGL + cursor-driven modal tilt)",
+  "Performance-constrained devices (10k stars + 20 cards + 4 wireframe spheres)",
+  "Galleries that need pagination or filtering (none here)"
+ ],
+ "accessibility_notes": "3D scene is not keyboard-navigable; the modal close button is an SVG X without aria-label and the backdrop click is the only escape besides the close button. The hint overlay text is decorative and pointer-events-none. No focus trap in the modal.",
+ "customization_guide": "Replace the hardcoded `cards` array in CardProvider with your own {id, imageUrl, alt, title} objects. Tweak starfield count, sphere radii, and card layer radius (12 + (i%3)*4) in CardGalaxy. The accent color (#31b8c6) appears in multiple className strings.",
+ "dependencies": {
+  "runtime": [
+   "three",
+   "@react-three/fiber",
+   "@react-three/drei",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 430,
+ "tags": [
+  "gallery",
+  "three-js",
+  "3d",
+  "starfield",
+  "react-three-fiber",
+  "drei",
+  "card",
+  "modal",
+  "orbit-controls",
+  "cosmic",
+  "showcase",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

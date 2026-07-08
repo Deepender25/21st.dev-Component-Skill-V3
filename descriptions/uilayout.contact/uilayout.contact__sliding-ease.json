@@ -1,0 +1,89 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/sliding-ease",
+ "name": "sliding-ease",
+ "slug": "sliding-ease",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__sliding-ease.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/sliding-ease",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A canvas-based generative background that smoothly eases between two noise-generated bar patterns along vertical lines. A cubic ease-in-out factor (driven by a sine cycle + mouse influence) interpolates each bar's y, height and width between pattern1 and pattern2, with additional wave offsets from time, mouse proximity (180px) and click transition-bursts (~2.5s expansion). Optional burst outlines can be drawn on top.",
+ "design_language": "Generative sliding-bar aesthetic: warm cream background (#F0EEE6) with dark hairlines and mid-gray (#5E5D59) bars that smoothly slide between two noise patterns via a cubic ease. The visual feel is between a barcode scanner, a flowing topographic map and a soft fabric simulation — calm, mathematical and quietly responsive.",
+ "aesthetic": "generative easing sliding-bar canvas background",
+ "components_breakdown": [
+  "SlidingEaseVerticalBars (default): canvas component owning refs for time, mouse and transition bursts; runs a rAF loop drawing vertical hairlines + interpolated bars between two generated patterns",
+  "generatePattern: noise-driven bar-pattern generator producing Bar[][] (y, height, width per bar)",
+  "noise: sine+cosine pseudo-noise function returning 0–1",
+  "getMouseInfluence: linear falloff within 180px of the mouse",
+  "getTransitionBurstInfluence: expanding ring influence within 60px of the burst radius, capped at 1.5"
+ ],
+ "key_features": [
+  "Two noise-generated bar patterns interpolated via a cubic ease-in-out factor",
+  "Easing factor driven by a sine cycle (0 → 1 → 0) plus mouse influence",
+  "Vertical hairlines (width/15 spacing) with mouse-coupled line width",
+  "Per-bar wave offsets from time, mouse (180px) and click transition-bursts (~2.5s)",
+  "Click emits an expanding burst (~2.5s, 60px width) that perturbs bars",
+  "DPR-aware canvas resize for crisp rendering on retina",
+  "Optional burst outline rendering (toggle via removeWaveLine prop)",
+  "Configurable backgroundColor, lineColor, barColor, lineWidth, animationSpeed"
+ ],
+ "interactions": [
+  "Move the mouse to perturb nearby bars and brighten nearby hairlines",
+  "Click to emit an expanding transition burst that perturbs bars for ~2.5 seconds",
+  "Window resize triggers canvas resize"
+ ],
+ "when_to_use": [
+  "Hero or section background that wants a generative easing sliding-bar aesthetic",
+  "Creative portfolio or about page that responds to mouse and click",
+  "Pages wanting a calm, meditative animated background with subtle interaction"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages — many bars + hairlines redrawn per frame",
+  "Accessibility-critical contexts — no reduced-motion fallback and no keyboard interaction",
+  "Pages preferring conventional imagery over generative art"
+ ],
+ "accessibility_notes": "The canvas is purely decorative but has no aria-hidden attribute. There is no reduced-motion fallback; the rAF loop runs regardless of prefers-reduced-motion. Mouse-only interaction — no keyboard, no touch fallback beyond mouse events.",
+ "customization_guide": "Tune colors via backgroundColor, lineColor and barColor props (all hex strings). Adjust hairline count via the `numLines = Math.floor(width / 15)` formula. Adjust loop speed with animationSpeed. Toggle burst outline rendering with removeWaveLine (true = hide outlines, false = show). Tweak the easing math in the adjustedCycleTime branches.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 321,
+ "tags": [
+  "canvas",
+  "background-effect",
+  "sliding-bars",
+  "easing",
+  "noise",
+  "generative",
+  "mouse-interaction",
+  "click-burst",
+  "creative-coding",
+  "marketing"
+ ],
+ "similar_components": [
+  "uilayout.contact/vertical-bars",
+  "uilayout.contact/smooth-wavy-canvas",
+  "uilayout.contact/flowing-ribbons-effect",
+  "uilayout.contact/dots-pattern"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

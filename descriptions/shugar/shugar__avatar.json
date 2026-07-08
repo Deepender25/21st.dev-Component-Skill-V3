@@ -1,0 +1,99 @@
+{
+ "uid": "shugar/components/shugar/avatar",
+ "name": "Avatar",
+ "slug": "avatar",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__avatar.tsx",
+ "url": "https://21st.dev/@shugar/components/avatar",
+ "preview_url": "https://cdn.21st.dev/user_2uAqrF8oLIpxBVD9ZqYRYLfhKZ1/avatar/default/preview.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 39,
+ "likes": 0,
+ "bookmarks": 18,
+ "created_at": "2025-04-06T22:54:13.310212",
+ "original_prompt": "Avatars represent a user or a team. Stacked avatars represent a group of people",
+ "what_it_does": "Renders a suite of avatar components: a plain Avatar (image or Skeleton placeholder), Git-provider avatars (GitHubAvatar, GitLabAvatar, BitbucketAvatar) that overlay a small provider logo badge on the bottom-left, and an AvatarGroup that stacks up to `limit` members with a \"+N more\" overflow chip. All avatars are sized in pixels and use rounded-full overflow-hidden shapes with hairline gray-alpha borders.",
+ "design_language": "Vercel/Geist avatar — rounded-full overflow-hidden spans with hairline border-gray-alpha-400 and a 200ms duration transition. Git-provider avatars overlay a small white circle with the provider's logo on the bottom-left, sized at -left-[3px] -bottom-[5px]. AvatarGroup stacks with -ml-2 overlap and ascending z-index.",
+ "aesthetic": "Calm SaaS avatar system.",
+ "components_breakdown": [
+  "Avatar — plain avatar; renders a Skeleton placeholder when placeholder=true, otherwise an <img> in a rounded-full span",
+  "GitHubAvatar — avatar with a small white circle containing the GitHub logo badge",
+  "GitLabAvatar — same shape with a purple (#6b4fbb) badge containing the GitLab logo",
+  "BitbucketAvatar — same shape with a blue (#0052cc) badge containing the Bitbucket logo",
+  "AvatarGroup — stacks members with -ml-2 overlap; shows \"+N more\" chip when count exceeds limit (default 3)"
+ ],
+ "key_features": [
+  "Plain Avatar with placeholder mode (renders Skeleton)",
+  "Three Git-provider variants with branded logo badges",
+  "AvatarGroup with limit-based overflow (default 3) and \"+N more\" chip",
+  "All avatars accept a numeric size (px) and src",
+  "Hairline gray-alpha border and 200ms duration transition",
+  "AvatarGroup uses ascending z-index so first avatar sits on top",
+  "Special case: when members.length === limit, shows a fixed extra avatar (hardcoded rauchg URL)"
+ ],
+ "interactions": [
+  "Pure display — no built-in interactions",
+  "AvatarGroup chips are non-clickable by default"
+ ],
+ "when_to_use": [
+  "User profile cards, comment threads, and team member lists",
+  "GitHub/GitLab/Bitbucket-integrated UIs where the provider badge adds context",
+  "Anywhere you need to show a stack of team members with overflow handling"
+ ],
+ "when_not_to_use": [
+  "When you need clickable avatars (e.g. to open a profile) — wrap with your own onClick",
+  "For non-Git provider badges — extend the GitAvatarProps pattern to add new providers",
+  "When you need avatar status indicators (online/offline) — not built in"
+ ],
+ "accessibility_notes": "Avatars render with alt text via the `alt` attribute on the <img>, including \"Avatar for ${username}\" for git-provider variants. AvatarGroup uses aria-label per member and on the \"+N more\" chip. The placeholder Skeleton lacks an alt text — add aria-label when used as a placeholder.",
+ "customization_guide": "Size is a numeric prop in pixels. Git-provider badge backgrounds are hardcoded (#6b4fbb, #0052cc) — swap to retheme. AvatarGroup's limit defaults to 3; the special case at members.length===limit uses a hardcoded rauchg avatar URL — replace with your own overflow logic.",
+ "dependencies": {
+  "runtime": [
+   "clsx"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 239,
+ "tags": [
+  "avatar",
+  "user-avatar",
+  "avatar-group",
+  "git-provider",
+  "github",
+  "geist",
+  "vercel-style",
+  "tailwind",
+  "shadcn-pattern",
+  "team"
+ ],
+ "similar_components": [
+  "shugar/skeleton",
+  "shugar/button",
+  "shugar/table"
+ ],
+ "variants": [
+  {
+   "uid": "shugar/shugar__avatar__with-logo",
+   "author": "shugar",
+   "name": "Avatar",
+   "slug": "avatar",
+   "url": "https://21st.dev/@shugar/components/avatar/with-logo",
+   "downloads": 39,
+   "likes": 0,
+   "bookmarks": 8
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

@@ -1,0 +1,89 @@
+{
+ "uid": "starc007/components/starc007/be-ui-create-menu",
+ "name": "be-ui-create-menu",
+ "slug": "be-ui-create-menu",
+ "author": "starc007",
+ "source_path": "components/starc007/starc007__be-ui-create-menu.tsx",
+ "url": "https://21st.dev/@starc007/components/be-ui-create-menu",
+ "preview_url": "https://cdn.21st.dev/larsen66/be-ui-create-menu/default/preview.1782311707461.png",
+ "video_url": "https://cdn.21st.dev/larsen66/be-ui-dynamic-island/default/video.1782311737575.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 23,
+ "created_at": "2026-06-24T14:33:36.342251",
+ "original_prompt": "",
+ "what_it_does": "A 'Create new' trigger button that morphs (via shared layoutId) into a centered modal grid of menu items. Items stagger in with blur+scale, the panel reveals via clip-path, and clicking an item or pressing Escape closes the menu back into the trigger.",
+ "design_language": "Notion/Linear-style command surface: a flat w-44 trigger button expands into a 3-column grid with hairline dividers, muted-foreground icons that brighten on hover. The morph from trigger to panel is the signature interaction — shared layoutId animates between the two.",
+ "aesthetic": "Productivity-app create menu with morphing layout.",
+ "components_breakdown": [
+  "CreateMenu — main component managing open state, Escape/outside-click, morph",
+  "Default items — Project, Notebook, Notes, Goal, Milestone, Event with lucide icons",
+  "Trigger button — motion.button with layoutId shared with the panel"
+ ],
+ "key_features": [
+  "Shared layout morph between trigger and panel via layoutId",
+  "Staggered item entrance (0.04s per item, blur+scale+opacity)",
+  "Clip-path reveal of the grid container",
+  "Escape and outside-pointer-down dismiss",
+  "Configurable items and onSelect callback",
+  "Reduced-motion path collapses morph to a 0.15s fade"
+ ],
+ "interactions": [
+  "Click trigger expands to modal grid",
+  "Click an item fires onSelect(label) and closes",
+  "Escape or outside click closes the menu",
+  "X button in the header closes the menu"
+ ],
+ "when_to_use": [
+  "Project-management apps with multiple 'create' actions",
+  "Linear/Notion-style quick-create flows",
+  "Anywhere a single CTA needs to expand into N choices"
+ ],
+ "when_not_to_use": [
+  "Apps that need keyboard navigation through the grid (not implemented)",
+  "Pages where a dropdown would suffice — the morph is overkill"
+ ],
+ "accessibility_notes": "Trigger sets aria-haspopup='menu' aria-expanded. The close button has aria-label='Close menu'. Outside-click is a pointerdown listener; no keyboard focus trap is implemented — consumers should add one.",
+ "customization_guide": "Pass items=[{label, icon}] to override the default six. Provide onSelect(label) to handle clicks. The trigger is fixed at h-12 w-44; the panel is w-[min(86vw,520px)] — override via className. Item icons must accept className.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 233,
+ "tags": [
+  "menu",
+  "command",
+  "morph",
+  "framer-motion",
+  "tailwind",
+  "lucide-react",
+  "saas",
+  "productivity",
+  "notion-like",
+  "shared-layout",
+  "design-system"
+ ],
+ "similar_components": [
+  "starc007/be-ui-command-palette",
+  "starc007/be-ui-dynamic-island"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

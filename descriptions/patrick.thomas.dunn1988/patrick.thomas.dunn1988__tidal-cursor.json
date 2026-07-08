@@ -1,0 +1,80 @@
+{
+ "uid": "patrick.thomas.dunn1988/components/patrick.thomas.dunn1988/tidal-cursor",
+ "name": "tidal-cursor",
+ "slug": "tidal-cursor",
+ "author": "patrick.thomas.dunn1988",
+ "source_path": "components/patrick.thomas.dunn1988/patrick.thomas.dunn1988__tidal-cursor.tsx",
+ "url": "https://21st.dev/@patrick.thomas.dunn1988/components/tidal-cursor",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen canvas overlay that emits an expanding ripple ring on every mousemove at the cursor's position. Each ripple grows by 1.5px per frame and fades by 0.01 alpha until invisible, drawn in cyan (dark mode) or blue (light mode). A centered heading and instruction text sit above the canvas.",
+ "design_language": "Minimalist canvas ripple demo: black or transparent canvas with thin 2px stroke rings, dark-mode cyan (0,255,255) vs light-mode blue (0,128,255). Centered headline uses dark:text-cyan-300 / text-blue-600.",
+ "aesthetic": "Tidal wave cursor ripple effect",
+ "components_breakdown": [
+  "Component: full-screen relative div containing a pointer-events-none absolute canvas and a centered text block",
+  "Ripple engine: ripples ref array, addRipple on mousemove, animation loop expands radius and decrements alpha",
+  "Theme detection: checks document.documentElement.classList.contains('dark') or prefers-color-scheme for color"
+ ],
+ "key_features": [
+  "Per-mousemove ripple emission at cursor position with 0.8 starting alpha",
+  "Ripples expand 1.5px/frame and fade 0.01 alpha/frame, removed when invisible",
+  "Dark-mode cyan (0,255,255) vs light-mode blue (0,128,255) stroke colors",
+  "Canvas resizes to window dimensions on resize event",
+  "Cleanup removes resize and mousemove listeners",
+  "Centered headline and instruction text overlay"
+ ],
+ "interactions": [
+  "Mouse move anywhere spawns a new ripple at cursor position",
+  "No click or keyboard interactions"
+ ],
+ "when_to_use": [
+  "Playful landing pages wanting a cursor trail effect",
+  "Demo or experimental surfaces showing canvas craft",
+  "Anywhere a calm ripple cursor fits the brand"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages (ripple per mousemove can flood on fast movement)",
+  "Apps with strict accessibility needs (the effect is decorative and mouse-only)",
+  "Touch-first interfaces (no mousemove on touch)"
+ ],
+ "accessibility_notes": "The canvas is pointer-events-none and purely decorative. The headline and instruction text are real DOM elements so they are accessible. No prefers-reduced-motion guard, so motion-sensitive users still see ripples.",
+ "customization_guide": "Adjust ripple growth rate (1.5), alpha decay (0.01), stroke width (2) and starting alpha (0.8) in the animate loop. Theme colors are hardcoded as rgba strings; swap for any color. The headline text and Tailwind classes can be edited inline.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 85,
+ "tags": [
+  "cursor",
+  "ripple",
+  "canvas",
+  "background-effect",
+  "mouse-tracking",
+  "decorative",
+  "playful",
+  "tidal",
+  "animation"
+ ],
+ "similar_components": [
+  "patrick.thomas.dunn1988/cursor"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

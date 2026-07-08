@@ -1,0 +1,116 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/fire-nightmare-shader",
+ "name": "fire-nightmare-shader",
+ "slug": "fire-nightmare-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__fire-nightmare-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/fire-nightmare-shader",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/fire-nightmare-shader/default/preview.1756396732954.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/fire-nightmare-shader/default/video.1756396732954.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 41,
+ "created_at": "2025-08-28T15:58:52.954324",
+ "original_prompt": null,
+ "what_it_does": "A WebGL (with WebGL2 fallback) raymarched background that flies the camera forward through a turbulent fire tunnel. The fragment shader implements a tunnel SDF (length(p.xy) - radius) where the radius is perturbed by fBm noise and the walls are displaced by sin(p.z + u_time); a fire gradient (dark-red → orange → yellow) is mixed via smoothstep and sparks are added via high-frequency fBm. Mouse position drives camera look.",
+ "design_language": "Infernal-tunnel aesthetic with a dark-red → orange → yellow fire gradient, glowing wall pattern, white-orange sparks and depth fog. The camera continuously flies forward through the twisting tunnel.",
+ "aesthetic": "Nightmare / infernal shader background.",
+ "components_breakdown": [
+  "ShaderCanvas (default): full-viewport canvas + error overlay wrapper",
+  "Inline GLSL: random(), noise(), fbm() (6 octaves), mapScene() (tunnel SDF + sin/turbulence displacement), rayMarch() (100 steps), and a fire-gradient + sparks main()"
+ ],
+ "key_features": [
+  "Tunnel SDF with fBm-perturbed radius and sin(z) wall displacement",
+  "100-step raymarching",
+  "Fire gradient (dark-red → orange → yellow) via smoothstep",
+  "Sparks via high-frequency fBm (p.xz * 20 + u_time * 5) with smoothstep(0.8, 0.81)",
+  "Mouse-look via rotX/rotY matrices",
+  "Depth fog (smoothstep(0, 15, d))",
+  "WebGL2 with WebGL1 fallback and inline error overlay"
+ ],
+ "interactions": [
+  "Camera continuously flies forward (z = -u_time * 3.0)",
+  "Mouse position drives camera look (rotX + rotY matrices)",
+  "Window resize updates canvas dimensions, DPR and viewport"
+ ],
+ "when_to_use": [
+  "Halloween / horror / gaming product heroes",
+  "Backgrounds for high-intensity call-to-action pages",
+  "Showcases of WebGL raymarched tunnel techniques"
+ ],
+ "when_not_to_use": [
+  "Browsers without WebGL (fallback is a static error overlay)",
+  "Reading-focused pages where continuous fire motion distracts",
+  "Mobile contexts where 100-step raymarching per pixel is costly"
+ ],
+ "accessibility_notes": "The container has an error overlay when WebGL is unavailable but the canvas itself has no role or aria-label. Continuous fire motion may be problematic for motion-sensitive users — wrap with prefers-reduced-motion at integration.",
+ "customization_guide": "Recolor the fire by editing the vec3 fire mix stops in the shader. Adjust the tunnel radius (1.0 + fbm*0.5) or wall displacement (sin(p.z * 0.5 + u_time) * 0.2) for different geometry. Tune spark frequency (smoothstep(0.8, 0.81)) for more/fewer sparks.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 249,
+ "tags": [
+  "background-effect",
+  "shader",
+  "webgl",
+  "raymarching",
+  "sdf",
+  "fire",
+  "tunnel",
+  "nightmare",
+  "interactive",
+  "mouse-tracking"
+ ],
+ "similar_components": [
+  "dhileepkumargm/molten-core-shader",
+  "dhileepkumargm/neon-crystal-city",
+  "dhileepkumargm/infinite-plane"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.1,0.0,0.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,0.2,0.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,0.8,0.3)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,0.9,0.2)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 4
+ }
+}

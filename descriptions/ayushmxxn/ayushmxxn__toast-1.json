@@ -1,0 +1,91 @@
+{
+ "uid": "ayushmxxn/components/ayushmxxn/toast-1",
+ "name": "toast-1",
+ "slug": "toast-1",
+ "author": "ayushmxxn",
+ "source_path": "components/ayushmxxn/ayushmxxn__toast-1.tsx",
+ "url": "https://21st.dev/@ayushmxxn/components/toast-1",
+ "preview_url": "https://cdn.21st.dev/larsen66/toast-1/default/preview.1753311227356.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 68,
+ "likes": 0,
+ "bookmarks": 50,
+ "created_at": "2025-07-23T22:53:50.762975",
+ "original_prompt": "Here is Toast component",
+ "what_it_does": "Provides a ToastProvider context that exposes a useToast hook for firing dismissible toast notifications of type success/error/warning/info at any of five positions (top-left, top-right, bottom-left, bottom-right, center). Each toast auto-dismisses after 5 seconds and animates in/out via framer-motion AnimatePresence with a vertical slide keyed to its position. Mobile collapses top/bottom positions to centered strips.",
+ "design_language": "Tailwind utility-driven alert cards: bg-green-50/red-50/yellow-50/blue-50 with matching text and border colors per type, plus a lucide icon (CircleCheck, AlertCircle, AlertTriangle, Info). The container is fixed with sm:max-w-sm constraint and standard Tailwind shadow-lg, rounded-lg, p-4 styling — no design-system dependency, all utility classes.",
+ "aesthetic": "Lightweight notification system, shadcn-adjacent color palette with conventional semantic colors.",
+ "components_breakdown": [
+  "ToastProvider (named export): React context provider that holds the toast queue and renders a ToastContainer per position slot",
+  "useToast (named export): context hook returning showToast(message, type?, position?)",
+  "ToastContainer (internal): renders the toasts for one position with AnimatePresence + slide animation",
+  "ToastComponent (internal): the visual toast card with type-driven icon, colors, and message"
+ ],
+ "key_features": [
+  "Four toast types (success/error/warning/info) with distinct icon + color pairs from lucide-react",
+  "Five positions (top-left/top-right/bottom-left/bottom-right/center) rendered in parallel",
+  "Auto-dismiss after 5 seconds via setTimeout",
+  "Mobile-aware: positions starting with top/bottom collapse to centered top/bottom strips under 640px",
+  "framer-motion AnimatePresence enter/exit slides (initial y -50 for top, +50 for bottom, 0 for center)",
+  "Mounted guard: provider renders null until isMounted is true (avoids SSR mismatch)"
+ ],
+ "interactions": [
+  "Call showToast(message, type, position) to push a toast into the matching slot",
+  "Toast animates in with opacity 0 + vertical slide, settles at y:0 opacity:1",
+  "After 5s the toast is removed from state and AnimatePresence animates it out"
+ ],
+ "when_to_use": [
+  "App-wide success/error/warning/info feedback without a heavier toast lib",
+  "Forms that need confirmation of save/error",
+  "Apps that already use framer-motion and want consistent animations",
+  "Surfaces needing multiple simultaneous positions (e.g. errors bottom-right, info top-center)"
+ ],
+ "when_not_to_use": [
+  "Server components (uses 'use client' and window.innerWidth)",
+  "Apps that need promise-based toasts, swipe-to-dismiss, or stacking policies beyond 5s",
+  "SSR-strict environments — the window.innerWidth call in ToastContainer runs on every render and is not SSR-safe"
+ ],
+ "accessibility_notes": "Toasts are not announced to screen readers (no role='alert' / role='status' / aria-live), and the type icons have no aria-label. Add role='status' aria-live='polite' to the container and aria-label to the icons for full a11y. They auto-dismiss so timing is not user-controlled.",
+ "customization_guide": "Wrap your tree in <ToastProvider> and call const { showToast } = useToast() anywhere inside. Type colors and icons live in the typeConfig object — swap colors or icons there. The 5s timeout is hardcoded in showToast; parameterize it if you need per-toast duration. Note: the window.innerWidth check inside ToastContainer should be moved into a useEffect for SSR safety.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 136,
+ "tags": [
+  "toast",
+  "notification",
+  "context",
+  "framer-motion",
+  "animate-presence",
+  "lucide-react",
+  "feedback",
+  "provider",
+  "positionable",
+  "auto-dismiss",
+  "alert",
+  "ui"
+ ],
+ "similar_components": [
+  "avanishverma4/animated-modal-1",
+  "avanishverma4/dropdown-01",
+  "ayushmxxn/newsletter"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

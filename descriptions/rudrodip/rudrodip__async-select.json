@@ -1,0 +1,92 @@
+{
+ "uid": "rudrodip/components/rudrodip/async-select",
+ "name": "AsyncSelect",
+ "slug": "AsyncSelect",
+ "author": "rudrodip",
+ "source_path": "components/rudrodip/rudrodip__async-select.tsx",
+ "url": "https://21st.dev/@rudrodip/components/AsyncSelect",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A generic AsyncSelect component built on shadcn Popover + Command primitives. It accepts a fetcher (async function returning options), supports preload-all-with-client-filter or on-demand-fetch modes (debounced 300ms), renders a searchable combobox with a loading skeleton, error state, no-results message, and clearable selection. Each option is rendered via renderOption prop and selected via getOptionValue/getDisplayValue accessors.",
+ "design_language": "Clean shadcn combobox with ChevronsUpDown trigger, Search icon input, optional Loader2 spinner during refetch, Check icon on selected item, and a 3-row pulsing skeleton loading state.",
+ "aesthetic": "shadcn async combobox with search and loading skeleton.",
+ "components_breakdown": [
+  "AsyncSelect<T> (generic): main component with full prop surface (fetcher, preload, filterFn, renderOption, getOptionValue, getDisplayValue, value, onChange, etc.).",
+  "Option/AsyncSelectProps: type interfaces.",
+  "useDebounce hook (imported): debounces the search term (300ms when not preloading).",
+  "Popover + PopoverTrigger + PopoverContent: shadcn popover shell.",
+  "Command + CommandList + CommandGroup + CommandItem + CommandEmpty: shadcn command list.",
+  "Search input with Loader2 spinner during loading.",
+  "DefaultLoadingSkeleton: 3 rows of pulsing avatar + 2-line text."
+ ],
+ "key_features": [
+  "Generic over option type T",
+  "Two modes: preload + client filter, or on-demand fetch with debounce",
+  "Custom renderOption, getOptionValue, getDisplayValue accessors",
+  "Loading skeleton, error message, no-results message all customizable",
+  "Clearable selection (clearable=true by default)",
+  "Custom width, trigger className, popover className",
+  "Disabled state",
+  "Check icon indicates selected option"
+ ],
+ "interactions": [
+  "Click trigger: opens popover",
+  "Type in search: debounced fetch (or client filter if preloaded)",
+  "Click option: selects and closes",
+  "Click selected option again: clears (if clearable)"
+ ],
+ "when_to_use": [
+  "Async data lookups (users, products, cities)",
+  "Searchable dropdowns backed by an API",
+  "Forms with large option sets that can't all be preloaded",
+  "Anywhere shadcn Popover + Command primitives fit"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn Popover/Command/Input/Button configured",
+  "Simple selects with under ~20 options (use a plain Select)",
+  "Contexts needing multi-select (this is single-select only)"
+ ],
+ "accessibility_notes": "Uses shadcn's accessible Popover + Command primitives with role='combobox' and aria-expanded on the trigger. The CommandList is keyboard-navigable. Loading and error states are visually clear but lack aria-live announcement.",
+ "customization_guide": "Pass fetcher, renderOption, getOptionValue, getDisplayValue as required props. Toggle preload for client-side filtering. Provide loadingSkeleton, notFound, noResultsMessage for custom states. Set width, className, triggerClassName for sizing.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 231,
+ "tags": [
+  "select",
+  "combobox",
+  "async",
+  "searchable",
+  "shadcn",
+  "form",
+  "ui",
+  "debounce",
+  "popover",
+  "command"
+ ],
+ "similar_components": [
+  "reuno-ui/ai-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

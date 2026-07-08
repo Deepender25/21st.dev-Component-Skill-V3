@@ -1,0 +1,99 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/advanced-file-upload",
+ "name": "advanced-file-upload",
+ "slug": "advanced-file-upload",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__advanced-file-upload.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/advanced-file-upload",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/advanced-file-upload/default/preview.1755223425215.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 461,
+ "likes": 0,
+ "bookmarks": 272,
+ "created_at": "2025-08-14T13:23:45.205489",
+ "original_prompt": null,
+ "what_it_does": "A full-featured file upload component with click-to-upload and drag-and-drop, file type/size validation, image preview generation, multiple/single mode, a per-file list with emoji icons (🖼️🎥🎵📄📝📊📎) and remove buttons, and error messages for invalid files. The demo adds controls for file type (any/images/documents/media), multiple toggle, disabled toggle, plus Clear All + Upload buttons.",
+ "design_language": "Clean admin upload aesthetic — dashed-border drop zone with hover/drag-over states, muted-foreground helper text, hairline-border file list rows with emoji icons, and a primary Upload button + secondary Clear All. Ships its own shadcn-style CSS variables for both light and dark.",
+ "aesthetic": "Full-featured file upload with drag-and-drop, validation, and preview.",
+ "components_breakdown": [
+  "FileUpload — the component, owns files/isDragOver/errors state and all handlers",
+  "validateFile — checks size against maxSize and type against accept",
+  "processFiles — validates, generates image previews via URL.createObjectURL, respects single/multiple mode",
+  "handleDragEnter/Leave/Over/Drop — drag-and-drop handlers",
+  "handleFileSelect — click-to-upload handler",
+  "removeFile — removes a file and revokes its preview URL",
+  "formatFileSize — Bytes/KB/MB/GB formatter",
+  "getFileIcon — emoji picker based on MIME type",
+  "FileUploadDemo — default export, owns demo state (uploadType, isMultiple, isDisabled) and renders controls + FileUpload + Clear All/Upload buttons",
+  "Inline <style jsx global> — defines all shadcn CSS variables for :root and .dark"
+ ],
+ "key_features": [
+  "Click-to-upload + drag-and-drop with drag-over highlight",
+  "File type validation (accept prop, e.g. 'image/*', '.pdf,.doc,.docx,.txt')",
+  "File size validation with configurable maxSize (default 5MB, demo 10MB)",
+  "Image preview generation via URL.createObjectURL with cleanup on remove",
+  "Single or multiple file mode (multiple prop)",
+  "Per-file emoji icon based on MIME type (🖼️🎥🎵📄📝📊📎)",
+  "Per-file remove button",
+  "Error messages for invalid files",
+  "Disabled state with cursor-not-allowed + opacity-50",
+  "Demo controls: file type select, multiple toggle, disabled toggle, Clear All, Upload N files"
+ ],
+ "interactions": [
+  "Clicking the drop zone opens the file picker",
+  "Dragging files over the drop zone highlights it (border-ring + bg-muted/50)",
+  "Dropping files processes them through validation",
+  "Invalid files show error messages",
+  "Image files generate previews",
+  "Clicking a file's X button removes it (and revokes the preview URL)",
+  "Toggling the multiple control switches between single and multi mode",
+  "Clicking Clear All clears all files; clicking Upload N files is the demo CTA"
+ ],
+ "when_to_use": [
+  "File upload forms that need drag-and-drop + validation + preview",
+  "Apps using shadcn-style CSS variables",
+  "Sections where multiple file types should be supported with per-type icons",
+  "Pages that need a typed, reusable upload component with a demo"
+ ],
+ "when_not_to_use": [
+  "Projects that already ship shadcn CSS variables (the inline <style> may conflict)",
+  "Simple single-file uploaders (this is feature-heavy)",
+  "Apps needing progress bars for upload (this only handles selection, not upload itself)"
+ ],
+ "accessibility_notes": "The drop zone is keyboard-clickable and the file input is real. The remove buttons are real buttons. However, the drop zone lacks keyboard support for drag-and-drop (only click). The error messages are real text but lack aria-live. The disabled state is conveyed visually.",
+ "customization_guide": "Pass accept, multiple, maxSize, onFilesSelect, onFilesRemove, disabled, and className to FileUpload. The validateFile function checks size and type — extend with custom logic. The demo's acceptTypes map shows the file-type options. The inline <style> defines shadcn CSS variables — remove it if your project already provides them.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 432,
+ "tags": [
+  "file-upload",
+  "drag-and-drop",
+  "validation",
+  "image-preview",
+  "form",
+  "accessible",
+  "shadcn",
+  "typed"
+ ],
+ "similar_components": [
+  "uniquesonu/auto-resizing-ai-input",
+  "uniquesonu/otp-input-component",
+  "uniquesonu/draggable-modal-component"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

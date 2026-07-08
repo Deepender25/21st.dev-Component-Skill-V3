@@ -1,0 +1,87 @@
+{
+ "uid": "designali-in/components/designali-in/mechanical-waves",
+ "name": "mechanical-waves",
+ "slug": "mechanical-waves",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__mechanical-waves.tsx",
+ "url": "https://21st.dev/@aliimam/components/mechanical-waves",
+ "preview_url": "https://cdn.21st.dev/designali-in/mechanical-waves/default/preview.1761035992760.png",
+ "video_url": "https://cdn.21st.dev/designali-in/mechanical-waves/default/video.1761035992760.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 22,
+ "likes": 0,
+ "bookmarks": 108,
+ "created_at": "2025-10-21T08:40:05.84714",
+ "original_prompt": " Mechanical Waves with props",
+ "what_it_does": "Renders a canvas of horizontal wavy lines driven by an inlined SimplexNoise 3D implementation; each line wobbles continuously and rises into peaks where the cursor hovers (peaks grow, then decay with gaussian falloff). Click toggles the line-scroll motion on/off. Width, height, background/foreground colors, speed, amplitude and peak height are configurable.",
+ "design_language": "Generative topographic-line art — thin blue strokes on transparent background forming flowing horizontal waves with gaussian-bell peaks rising toward the cursor. The look is mathematical-organic, like a topographic map in motion.",
+ "aesthetic": "Generative mechanical-waves canvas with cursor-driven gaussian peaks.",
+ "components_breakdown": [
+  "MechanicalWaves: exported component with width, height, backgroundColor, foregroundColor, speed, amplitude, peakHeight props",
+  "SimplexNoise class: full inlined 3D simplex noise implementation (perm tables, grad3, noise3D)",
+  "State: t, baselineOffset, phase, isMoving, peak {x,y}",
+  "lines / linePeaks: Int16Array and Uint16Array grids storing per-line per-node amplitude and peak age",
+  "gaussian2d: 2D gaussian helper for peak falloff",
+  "handleMouseMove / handleClick: track peak position and toggle isMoving",
+  "step: rAF loop drawing quadratic-curve wavy lines with simplex noise + cursor peaks"
+ ],
+ "key_features": [
+  "Inlined SimplexNoise 3D for smooth organic wobble",
+  "Cursor-driven gaussian peaks that grow then decay",
+  "Click to pause/resume the line-scroll motion",
+  "Quadratic curve smoothing between nodes",
+  "Configurable width, height, colors, speed, amplitude, peak height",
+  "Int16Array / Uint16Array for compact per-line state"
+ ],
+ "interactions": [
+  "Mousemove positions the gaussian peak origin",
+  "Click toggles animation pause/resume"
+ ],
+ "when_to_use": [
+  "Creative hero backgrounds wanting a mathematical-organic vibe",
+  "Interactive data-viz or audio-reactive placeholder visuals",
+  "Showcase pages that reward cursor interaction"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical pages without reduced-motion guard",
+  "Performance-tight pages — numLines × numNodes simplex calls per frame",
+  "Apps wanting SSR-only content (canvas + listeners are client-only)"
+ ],
+ "accessibility_notes": "Decorative canvas with no aria-hidden or role. No prefers-reduced-motion guard. The click-to-pause feature is mouse-only — no keyboard equivalent.",
+ "customization_guide": "Tune width/height, speed, amplitude, peakHeight, foregroundColor via props. Adjust LINE_SPACING_PX, NODE_SPACING_PX, NEIGHBOR_GAP, PEAK_AGE and DECAY constants for different wave/peak character. The SimplexNoise seed is randomized per mount — pass a custom random function for deterministic output.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 346,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "wave",
+  "simplex-noise",
+  "interactive",
+  "mouse-tracking",
+  "generative",
+  "client-only"
+ ],
+ "similar_components": [
+  "designali-in/wave-animation",
+  "designali-in/wave",
+  "designali-in/interactive-grid"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,121 @@
+{
+ "uid": "sean0205/components/sean0205/tree/line",
+ "name": "tree",
+ "slug": "tree",
+ "author": "sean0205",
+ "source_path": "components/sean0205/sean0205__tree.tsx",
+ "url": "https://21st.dev/@reui/components/tree/line",
+ "preview_url": "",
+ "video_url": "",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-06T10:16:25.863281",
+ "original_prompt": null,
+ "what_it_does": "Renders a headless-tree-backed Tree view with indented items, drag-and-drop drop lines, and folder/leaf awareness. The TreeItem component reads its level from the headless-tree ItemInstance to compute left padding via a CSS variable, and emits data-attributes for focus, selected, drag-target, and search-match states so consumers can style purely with CSS. The file represents the 'line' variant of the tree registry entry — the same source used to power all tree variants.",
+ "design_language": "Minimal file-explorer aesthetic with hairline rows, accent-colored backgrounds for selected/hovered states, and a 2px blue drag indicator line with a circular knob handled by the headless-tree getDragLineStyle method.",
+ "aesthetic": "IDE-style file tree or content sidebar.",
+ "components_breakdown": [
+  "Tree — root container that establishes TreeContext (indent, toggleIconType) and merges headless-tree container props",
+  "TreeItem — button-based row with level-based indent, exposes data-attributes for state",
+  "TreeItemLabel — content span with folder toggle icon (chevron or plus/minus) and item name",
+  "TreeDragLine — visual drop indicator rendered above/below an item during drag"
+ ],
+ "key_features": [
+  "Powered by @headless-tree/core ItemInstance API",
+  "Configurable toggleIconType ('chevron' or 'plus-minus')",
+  "Drag-and-drop support via tree.getDragLineStyle()",
+  "Search-match and selection state exposed as data-attributes",
+  "asChild polymorphism via Radix Slot",
+  "Configurable indent (default 20px) via CSS variable --tree-indent"
+ ],
+ "interactions": [
+  "Click a folder row to expand or collapse",
+  "Keyboard focus moves through items; focus state reflected in data-focus",
+  "Drag items to reorder; drag line appears at drop target"
+ ],
+ "when_to_use": [
+  "File explorers and project sidebars",
+  "Categorization trees with nested folders",
+  "Tag or taxonomy managers with drag-to-reorder",
+  "Settings panels with collapsible groups"
+ ],
+ "when_not_to_use": [
+  "Flat lists without hierarchy (use a regular list)",
+  "Read-only hierarchies with no interactivity"
+ ],
+ "accessibility_notes": "TreeItem is rendered as a button with aria-expanded reflecting the folder state, but full WAI-ARIA treeview semantics (role=tree, role=treeitem, aria-level, aria-setsize) are not declared here — the headless-tree layer is expected to provide those.",
+ "customization_guide": "Indent and toggleIconType are the two main props; all colors use design tokens (accent, background, primary, muted-foreground) so theme overrides propagate automatically. Replacing the chevron/plus-minus icons requires editing TreeItemLabel directly.",
+ "dependencies": {
+  "runtime": [
+   "@headless-tree/core",
+   "lucide-react",
+   "radix-ui"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 163,
+ "tags": [
+  "tree",
+  "file-explorer",
+  "drag-and-drop",
+  "headless-tree",
+  "collapsible",
+  "sidebar",
+  "radix",
+  "lucide",
+  "design-system",
+  "tailwind",
+  "saas",
+  "minimal"
+ ],
+ "similar_components": [
+  "shadcn/tree",
+  "ark-ui/tree"
+ ],
+ "variants": [
+  {
+   "uid": "sean0205/sean0205__tree__icon",
+   "author": "sean0205",
+   "name": "tree",
+   "slug": "tree",
+   "url": "https://21st.dev/@reui/components/tree/icon",
+   "downloads": 14,
+   "likes": 0,
+   "bookmarks": 7
+  },
+  {
+   "uid": "sean0205/sean0205__tree__plus-minus",
+   "author": "sean0205",
+   "name": "tree",
+   "slug": "tree",
+   "url": "https://21st.dev/@reui/components/tree/plus-minus",
+   "downloads": 14,
+   "likes": 0,
+   "bookmarks": 7
+  },
+  {
+   "uid": "sean0205/sean0205__tree",
+   "author": "sean0205",
+   "name": "tree",
+   "slug": "tree",
+   "url": "https://21st.dev/@reui/components/tree",
+   "downloads": 14,
+   "likes": 0,
+   "bookmarks": 0
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 4
+}

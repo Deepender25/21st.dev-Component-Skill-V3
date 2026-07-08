@@ -1,0 +1,86 @@
+{
+ "uid": "designali-in/components/designali-in/git-hub-calendar",
+ "name": "git-hub-calendar",
+ "slug": "git-hub-calendar",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__git-hub-calendar.tsx",
+ "url": "https://21st.dev/@aliimam/components/git-hub-calendar",
+ "preview_url": "https://cdn.21st.dev/designali-in/git-hub-calendar/default/preview.1755486352953.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 1890,
+ "likes": 0,
+ "bookmarks": 2210,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "Renders a GitHub-style contribution heatmap for the last 53 weeks using date-fns for date math. Accepts a data prop of {date, count} entries and a custom colors array (default GitHub greens). Renders day-of-week labels (Sun-Sat), 12 month labels, 53 weekly columns of 7 day cells each (3×3px rounded), and a 'Less → More' legend at the bottom. Each cell has a title attribute with formatted date and contribution count.",
+ "design_language": "Faithful GitHub contribution graph — 3px rounded cells in green scale (#ebedf0 → #216e39), spaced with gap-1, day labels on the left, month labels across the top, and a 'Less → More' legend. Bordered card container with p-4 rounded-lg.",
+ "aesthetic": "GitHub contribution calendar — developer portfolio staple.",
+ "components_breakdown": [
+  "GitHubCalendar: main client component accepting data (ContributionDay[]) and colors (string[]).",
+  "ContributionDay interface: {date: string, count: number}.",
+  "getColor: maps count (0/1/2/3/4+) to colors array index.",
+  "renderWeeks: builds 53 weekly columns using startOfWeek/endOfWeek/eachDayOfInterval.",
+  "renderMonthLabels: 12 month abbreviation labels at ~30-day intervals.",
+  "dayLabels: Sun/Mon/Tue/Wed/Thu/Fri/Sat column on the left.",
+  "Legend: 'Less' + color swatches + 'More' at the bottom."
+ ],
+ "key_features": [
+  "53 weeks × 7 days contribution grid (364 days back from today)",
+  "date-fns for startOfWeek, endOfWeek, eachDayOfInterval, subDays, addDays, isSameDay, format",
+  "Configurable colors array (default GitHub greens: ebedf0/9be9a8/40c463/30a14e/216e39)",
+  "Day-of-week labels (Sun-Sat) and 12 month labels",
+  "Per-cell title attribute with formatted date and count for native tooltip",
+  "'Less → More' color legend at bottom"
+ ],
+ "interactions": [
+  "Hover any cell: native browser tooltip with date + count (via title attribute)"
+ ],
+ "when_to_use": [
+  "Developer portfolios showing GitHub activity",
+  "Open-source project landing pages highlighting contributor cadence",
+  "Habit-tracking dashboards that want the familiar GitHub contribution metaphor"
+ ],
+ "when_not_to_use": [
+  "Apps without date-fns installed",
+  "Pages where the 53-week grid is too wide for mobile (no responsive collapse)",
+  "Apps wanting click-to-detail interactivity (this is hover-tooltip only)"
+ ],
+ "accessibility_notes": "Each cell has a title attribute (native tooltip) but no role or aria-label. For screen readers, consider adding an sr-only summary like 'X contributions in the last year'. The grid is not a real <table> so semantic table roles are missing.",
+ "customization_guide": "Pass data as [{date: 'YYYY-MM-DD', count: number}, ...]. Pass colors as a 5-element string array for custom palette. The cell size (3×3), gap (1), border radius (4px), and container padding (p-4) are hardcoded — edit for larger cells. The 53-week count is hardcoded; reduce for shorter time windows.",
+ "dependencies": {
+  "runtime": [
+   "date-fns"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 115,
+ "tags": [
+  "calendar",
+  "github",
+  "contributions",
+  "heatmap",
+  "date-fns",
+  "developer-portfolio",
+  "data-visualization",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/calendar",
+  "designali-in/gauge",
+  "designali-in/bento-grid"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

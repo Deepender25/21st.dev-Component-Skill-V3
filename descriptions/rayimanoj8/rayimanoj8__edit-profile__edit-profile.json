@@ -1,0 +1,90 @@
+{
+ "uid": "rayimanoj8/components/rayimanoj8/edit-profile/edit-profile",
+ "name": "EditProfile",
+ "slug": "edit-profile",
+ "author": "rayimanoj8",
+ "source_path": "components/rayimanoj8/rayimanoj8__edit-profile__edit-profile.tsx",
+ "url": "https://21st.dev/@rayimanoj8/components/edit-profile",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-02-24T05:54:33.925424",
+ "original_prompt": null,
+ "what_it_does": "Renders an Edit Profile dialog driven by controlled state: a trigger button (or custom trigger prop) opens a shadcn Dialog containing labeled inputs for Image URL, Full Name, User Id, and a Summary textarea. A local `formData` state mirrors the supplied `profile` prop on open and writes back via `setProfile` on Save, then closes the dialog.",
+ "design_language": "Compact shadcn dialog form using a 4-column grid (label-right, input-span-3) with consistent gap spacing and a single primary 'Save changes' button in the footer. Light, neutral form styling with no decoration.",
+ "aesthetic": "minimal settings form, dialog-based profile editor, shadcn form",
+ "components_breakdown": [
+  "EditProfile — controlled dialog component with profile/setProfile props and optional trigger",
+  "Dialog + DialogTrigger + DialogContent — shadcn dialog shell",
+  "Form fields — Image URL, Full Name, User Id inputs + Summary Textarea in a 4-col grid",
+  "Save button — writes formData back to parent via setProfile and closes"
+ ],
+ "key_features": [
+  "Controlled open state synced to parent via onOpenChange",
+  "Local formData mirrors profile when dialog opens (cancel-safe edits)",
+  "Generic handleChange updates any field by input id",
+  "Custom trigger support via `trigger` prop, falls back to ghost Edit button",
+  "Standard shadcn Dialog/Label/Input/Textarea composition"
+ ],
+ "interactions": [
+  "Click trigger → opens dialog, seeds formData from current profile",
+  "Type in any field → updates formData[id]",
+  "Click 'Save changes' → calls setProfile(formData) and closes dialog",
+  "Close without saving → parent profile untouched"
+ ],
+ "when_to_use": [
+  "Profile/account settings dialogs in any dashboard or app",
+  "Forms needing a cancel-safe edit flow with save-on-commit",
+  "Reusable dialog editor pattern with custom trigger"
+ ],
+ "when_not_to_use": [
+  "Forms requiring validation (none implemented here)",
+  "Multi-step or wizard-style edits",
+  "Inline (non-dialog) editing"
+ ],
+ "accessibility_notes": "Uses shadcn Label with htmlFor associations and Dialog semantics from Radix, so labels and focus trapping are handled. No field validation or error messages are exposed to assistive tech.",
+ "customization_guide": "Extend the `profile` shape and add matching grid rows to include more fields; swap the trigger prop for any custom element. To add validation you'd need to extend handleChange/handleSave with error state — currently minimal.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "@/components/ui/button",
+   "@/components/ui/dialog",
+   "@/components/ui/label",
+   "@/components/ui/input",
+   "@/components/ui/textarea"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 110,
+ "tags": [
+  "form",
+  "dialog",
+  "profile-editor",
+  "settings",
+  "shadcn",
+  "controlled-component",
+  "modal",
+  "input",
+  "textarea"
+ ],
+ "similar_components": [
+  "rayimanoj8/chat-template",
+  "rbzdev/dialog-modal-drawer"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

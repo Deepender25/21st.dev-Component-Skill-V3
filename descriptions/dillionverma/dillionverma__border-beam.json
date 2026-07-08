@@ -1,0 +1,82 @@
+{
+ "uid": "dillionverma/components/dillionverma/border-beam",
+ "name": "BorderBeam",
+ "slug": "border-beam",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__border-beam.tsx",
+ "url": "https://21st.dev/@dillionverma/components/border-beam",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an absolutely-positioned decorative overlay that animates a colored beam along the perimeter of its parent (which must have `position: relative` and a border radius). The beam is a `::after` pseudo-element with a linear gradient that travels around the rect via `offset-path: rect(...)` and `animate-border-beam`. A mask composite ensures the gradient only shows on the border itself.",
+ "design_language": "MagicUI animated-border effect — subtle warm-to-cool gradient (default #ffaa40 → #9c40ff) traveling along a hairline border. Designed to layer over cards, buttons, or containers with `rounded-[inherit]`.",
+ "aesthetic": "magicui animated-border decorative",
+ "components_breakdown": [
+  "BorderBeam — overlay div with mask-composited gradient beam traveling along border via offset-path animation"
+ ],
+ "key_features": [
+  "Travels along parent border via CSS `offset-path: rect(...)`",
+  "Dual-stop linear gradient (default orange → purple)",
+  "Mask composite (intersect) restricts beam to border only",
+  "Configurable size, duration, anchor, borderWidth, colorFrom, colorTo, delay",
+  "Inherits parent border radius via `rounded-[inherit]`",
+  "pointer-events-none so it never blocks interaction"
+ ],
+ "interactions": [
+  "Continuous loop — beam travels around the border at the configured duration (default 15s)",
+  "No user interaction; purely decorative"
+ ],
+ "when_to_use": [
+  "Highlighting a featured card on a pricing or features grid",
+  "Adding motion to a CTA container without changing layout",
+  "Drawing attention to a focused element (selected tier, active step)",
+  "MagicUI-style hero cards that need a subtle living border"
+ ],
+ "when_not_to_use": [
+  "Sections with multiple bordered elements — the animation becomes noisy",
+  "Performance-sensitive pages with many simultaneously animating beams",
+  "Apps requiring prefers-reduced-motion support (no fallback)"
+ ],
+ "accessibility_notes": "Purely decorative with `pointer-events-none` and no semantic content, so it's safe for screen readers. The continuous animation lacks a reduced-motion fallback.",
+ "customization_guide": "Tweak `size` (beam length), `duration` (loop time), `anchor` (start position %), `borderWidth`, `colorFrom`/`colorTo`, and `delay`. The parent must be `position: relative` with a border radius for the offset-path rect to align. Animation keyframes (`animate-border-beam`) must be defined in the host Tailwind config.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 49,
+ "tags": [
+  "border",
+  "animation",
+  "magicui",
+  "gradient",
+  "decorative",
+  "card",
+  "highlight",
+  "css-variables",
+  "offset-path",
+  "hover-animation"
+ ],
+ "similar_components": [
+  "dillionverma/shine-border",
+  "dillionverma/rainbow-button",
+  "dillionverma/neon-gradient-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

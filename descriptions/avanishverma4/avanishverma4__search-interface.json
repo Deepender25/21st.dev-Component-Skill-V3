@@ -1,0 +1,96 @@
+{
+ "uid": "avanishverma4/components/avanishverma4/search-interface",
+ "name": "search-interface",
+ "slug": "search-interface",
+ "author": "avanishverma4",
+ "source_path": "components/avanishverma4/avanishverma4__search-interface.tsx",
+ "url": "https://21st.dev/@avanishverma4/components/search-interface",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-12-18T13:22:02.464133",
+ "original_prompt": null,
+ "what_it_does": "Renders a search input with a hamburger menu button (left), microphone button (right), and a small avatar with a green online badge. Clicking the mic triggers browser SpeechRecognition (webkit prefix supported) which transcribes speech into the input. Clicking the menu opens a left-side drawer overlay with Recent Searches, Saved Items, Settings, and Help links. Includes a fixed recording indicator while listening.",
+ "design_language": "Modular component library: Search, SearchInput, SearchItem, LinkBox, IconButton, Avatar, Divider are all reusable pieces. Surfaces use white/gray-800 with gray-300/600 borders, rounded-lg, and hover states. Active state uses blue-100/blue-700 tint. Recording indicator is a fixed red pill with a pulsing white dot.",
+ "aesthetic": "AI search bar with voice input, modern assistant UI.",
+ "components_breakdown": [
+  "Divider: thin border-t separator",
+  "SearchItem: row with left element, label/children, and right element",
+  "LinkBox: themed anchor link",
+  "IconButton: variant-based (surface or default) icon button with active state",
+  "Avatar: sized avatar with optional small badge (online indicator)",
+  "SearchInput: input row with left/right slots",
+  "Search: max-w-2xl container with children and optional result panel",
+  "SearchComponent (default export): composes the search bar, menu drawer, mic handler, and recording indicator"
+ ],
+ "key_features": [
+  "SpeechRecognition integration (window.SpeechRecognition || webkitSpeechRecognition) with continuous:false, interimResults:false, lang en-US",
+  "Microphone permission request via getUserMedia",
+  "Auto-stop after 10 seconds if still recording",
+  "Hamburger menu opens left-side drawer overlay (z-50, bg-black/50 backdrop)",
+  "Drawer contains four nav links (Recent Searches, Saved Items, Settings, Help & Support)",
+  "Avatar with online badge (small lime-green dot)",
+  "Recording state: mic icon turns red and pulses, fixed bottom-right red indicator",
+  "Full dark mode classes (dark: variants) throughout"
+ ],
+ "interactions": [
+  "Type into the search input (controlled)",
+  "Click the mic to start speech recognition; click again to stop",
+  "Click the hamburger to open the drawer; click backdrop to close",
+  "Click nav links in the drawer (no handlers wired)"
+ ],
+ "when_to_use": [
+  "Voice-enabled search bars for AI assistants",
+  "Apps needing a search bar with a slide-in menu",
+  "Demos of browser SpeechRecognition API",
+  "Anywhere a Perplexity/ChatGPT-style search interface fits"
+ ],
+ "when_not_to_use": [
+  "Production apps without permission fallbacks (SpeechRecognition is Chrome-only)",
+  "Mobile apps (drawer may overlap content)",
+  "Apps not supporting dark mode (heavy dark: class usage)"
+ ],
+ "accessibility_notes": "Inputs have id/name attributes but no associated <label>. Icon-only buttons have no aria-label. Drawer has no focus trap or Escape-to-close. Recording indicator has no role=status. SpeechRecognition errors are alerted via alert() which is jarring.",
+ "customization_guide": "Swap the drawer nav links for your own. Wire the search input onChange to your search API. The Avatar, IconButton, SearchItem, and LinkBox components are reusable — extract them into separate files for a real component library. Replace alert() calls with toast notifications for a better UX.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 272,
+ "tags": [
+  "search",
+  "voice-input",
+  "speech-recognition",
+  "menu",
+  "drawer",
+  "dark-mode",
+  "interactive",
+  "form",
+  "input",
+  "ai",
+  "marketing",
+  "ui"
+ ],
+ "similar_components": [
+  "avanishverma4/combo-box",
+  "avanishverma4/file-upload-and-chat"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

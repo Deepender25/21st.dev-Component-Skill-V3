@@ -1,0 +1,92 @@
+{
+ "uid": "Daniela_Muntyan/components/Daniela_Muntyan/shader-clock",
+ "name": "shader-clock",
+ "slug": "shader-clock",
+ "author": "Daniela_Muntyan",
+ "source_path": "components/Daniela_Muntyan/Daniela_Muntyan__shader-clock.tsx",
+ "url": "https://21st.dev/@Daniela_Muntyan/components/shader-clock",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen WebGL shader background that swirls through a continuously shifting spectral color palette, overlaid with a centered time/city/temperature widget. The clock updates every second, the city name is auto-detected from the browser's timezone (and click-to-edit), and the temperature is mock-generated with a click-to-toggle °C/°F unit switch.",
+ "design_language": "Bold full-bleed generative-art backdrop driven by a hand-written fragment shader producing flowing spectral color fields. The foreground widget uses translucent glassmorphism (backdrop-blur, black/30 fill) with simple typographic hierarchy — large time, smaller city, smaller temperature — all in white.",
+ "aesthetic": "Generative-art dashboard / lockscreen with psychedelic shader backdrop and glassy minimal overlay.",
+ "components_breakdown": [
+  "ShaderBackground — full-screen WebGL canvas running a custom fragment shader with spectral color mapping and 8-iteration coordinate warping",
+  "TimeDisplay — clock widget with live time, editable city field, and toggleable mock temperature",
+  "Dashboard (default export) — composes the shader background with the centered time display"
+ ],
+ "key_features": [
+  "Custom WebGL fragment shader with 8-iteration domain warping for liquid motion",
+  "Spectral wavelength-to-RGB color mapping (400–700nm) for vivid flowing palette",
+  "Live clock that updates every second with hour:minute 12-hour formatting",
+  "Auto-detected city from `Intl.DateTimeFormat().resolvedOptions().timeZone`",
+  "Editable city input with Enter/Escape keyboard handling",
+  "Mock temperature with click-to-toggle °C ⇄ °F conversion",
+  "Responsive canvas resizing on window resize",
+  "Proper WebGL cleanup on unmount (deletes program, shaders, buffers)"
+ ],
+ "interactions": [
+  "Click on the city name to enter edit mode, type a new city, Enter to save / Escape to cancel",
+  "Click on the temperature to toggle between Celsius and Fahrenheit",
+  "Background continuously animates via requestAnimationFrame"
+ ],
+ "when_to_use": [
+  "Eye-catching landing page hero or lockscreen-style widget",
+  "Creative portfolio splash with a generative art backdrop",
+  "Demo of raw WebGL shader integration with React",
+  "Conference or event kiosk display with time and location"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages (the shader runs every frame on the GPU)",
+  "Accessibility-critical apps where the swirling background could cause motion sensitivity issues",
+  "Any product that needs real weather data (temperature is mocked here)"
+ ],
+ "accessibility_notes": "Foreground text is plain HTML and keyboard-editable, but there is no `prefers-reduced-motion` guard for the shader animation. The swirling background may be a concern for users with vestibular sensitivities.",
+ "customization_guide": "The shader's color and motion are controlled by constants inside the fragment shader source (wavelength range, iteration count, time multipliers) — tweak those strings to change the look. Time/temperature logic is mock data; replace the temperature effect with a real weather API call to make it production-ready. Typography and overlay styling can be changed via the Tailwind classes on TimeDisplay.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 248,
+ "tags": [
+  "shader",
+  "webgl",
+  "background-effect",
+  "clock",
+  "weather",
+  "generative-art",
+  "spectral",
+  "glassmorphism",
+  "dashboard",
+  "fullscreen",
+  "react-canvas"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "tailwind-classes"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

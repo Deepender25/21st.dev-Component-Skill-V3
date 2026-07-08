@@ -1,0 +1,117 @@
+{
+ "uid": "21stdev/21stdev/tool-group",
+ "name": "ToolGroup",
+ "slug": "tool-group",
+ "author": "21stdev",
+ "source_path": "components/21stdev/21stdev__tool-group.tsx",
+ "url": "https://21st.dev/@21st.dev/components/tool-group",
+ "preview_url": "https://cdn.21st.dev/21st.dev/tool-group/default/preview.1777646295812.png",
+ "video_url": "https://cdn.21st.dev/21st.dev/tool-group/default/video.1777646295812.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 55,
+ "created_at": "2026-05-01T14:38:11.303527",
+ "original_prompt": "Collapsible header summarizing nested tool calls (files / searches / commands). State-driven (completed / pending streaming / interrupted) with shimmer label and elapsed time. Self-contained port from 21st.dev Agent Elements.",
+ "what_it_does": "Renders a collapsible header summarizing nested tool calls (files / searches / commands). Three states: completed (static label + count summary like \"3 files and 2 searches\"), pending (shimmering label + tools revealed one-by-one at 450ms intervals with auto-scroll), and interrupted (muted interruptedLabel span). The completed/pending header is a button that toggles a nested tool list (each row has an icon by category, title, optional subtitle, and optional error red). Up to maxVisibleTools (default 5) are shown at once with a gradient mask and scroll when exceeded during streaming.",
+ "design_language": "Compact collapsible group header in the agent-trace idiom: 32px-tall button row with hairline chevron that rotates 90° on expand. Nested tool rows are 28px-tall with 14px category icons (file/search/terminal/generic). Pending rows shimmer with the standard 21st.dev gradient-mask text effect. Streaming list auto-scrolls with a top gradient mask when overflowing.",
+ "aesthetic": "Minimal collapsible agent tool-group with streaming reveal.",
+ "components_breakdown": [
+  "ToolGroup: stateful collapsible group header with nested tool list",
+  "NestedToolRow: per-row icon + title + optional subtitle (red on error)",
+  "summarizeCounts: humanizes nested-tool counts to \"3 files and 2 searches\"",
+  "streamingCountsLabel: same but for the streaming state",
+  "formatCount: pluralizes a count + label",
+  "ensureShimmerStyles: idempotent shimmer keyframe injector (with dark-mode CSS vars)",
+  "CATEGORY_ICONS: maps file/search/command/generic to inline SVG icons"
+ ],
+ "key_features": [
+  "Three states: completed, pending (streaming shimmer + reveal), interrupted",
+  "Per-tool category icons (file/search/terminal/generic) or custom icon override",
+  "Auto-reveal nested tools one-by-one at 450ms intervals while pending",
+  "Auto-scroll to bottom during streaming",
+  "Gradient mask + scrollable list when streaming tools exceed maxVisibleTools",
+  "Count summary in completed state (\"3 files and 2 searches\")",
+  "Per-tool error state (red title + red icon)",
+  "Optional elapsed time tabular-nums suffix",
+  "Dark-mode aware (with CSS var overrides for shimmer)"
+ ],
+ "interactions": [
+  "Click the header to expand/collapse the nested tool list",
+  "Chevron rotates 90° on expand",
+  "Streaming reveal animates nested tools in one-by-one",
+  "Disabled (no toggle) when there are no nested tools"
+ ],
+ "when_to_use": [
+  "Summarizing a group of related tool calls in an agent transcript",
+  "Visualizing the streaming lifecycle of a tool group (pending → completed)",
+  "Anywhere you need a collapsible nested-tool list with count summary"
+ ],
+ "when_not_to_use": [
+  "Single tool calls (use McpTool, BashTool, or GenericTool instead)",
+  "Apps that need clickable nested rows",
+  "Apps not using Tailwind"
+ ],
+ "accessibility_notes": "Toggle is a real <button> with disabled state but no aria-expanded (an oversight). Nested tool rows are pure divs with no role or tabIndex. The streaming reveal auto-scrolls the list which may disorient screen-reader users without an aria-live region.",
+ "customization_guide": "Pass state, completeLabel, shimmerLabel, interruptedLabel, nestedTools (array of { category?, icon?, title, subtitle?, isError? }), optional description, elapsedTime, defaultOpen, maxVisibleTools (default 5), and showElapsed. To rebrand, edit the shimmer CSS variables (--an-tg-shimmer-base / --an-tg-shimmer-hi) or the utility classes.",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 381,
+ "tags": [
+  "tool-card",
+  "collapsible",
+  "tool-group",
+  "shimmer",
+  "ai-agent",
+  "streaming-reveal",
+  "nested-tools",
+  "tailwind",
+  "dark-mode",
+  "minimalist"
+ ],
+ "similar_components": [
+  "21stdev/mcp-tool",
+  "21stdev/bash-tool",
+  "21stdev/edit-tool",
+  "21stdev/subagent-tool"
+ ],
+ "variants": [
+  {
+   "uid": "21stdev/21stdev__tool-group__streaming",
+   "author": "21stdev",
+   "name": "ToolGroup",
+   "slug": "tool-group",
+   "url": "https://21st.dev/@21st.dev/components/tool-group/streaming",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 27
+  },
+  {
+   "uid": "21stdev/21stdev__tool-group__interrupted",
+   "author": "21stdev",
+   "name": "ToolGroup",
+   "slug": "tool-group",
+   "url": "https://21st.dev/@21st.dev/components/tool-group/interrupted",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 0
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

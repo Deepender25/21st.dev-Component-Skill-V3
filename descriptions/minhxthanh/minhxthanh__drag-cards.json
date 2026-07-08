@@ -1,0 +1,95 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/drag-cards",
+ "name": "drag-cards",
+ "slug": "drag-cards",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__drag-cards.tsx",
+ "url": "https://21st.dev/@thanh/components/drag-cards",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/drag-cards/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/drag-cards/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 583,
+ "likes": 0,
+ "bookmarks": 883,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a travel-destination card pile with 6 draggable photo cards you can rearrange; clicking a card brings it to the front",
+ "what_it_does": "Renders 6 travel-destination photo cards (Mountain Retreat, Coastal Village, Desert Adventure, Lakeside Serenity, Ancient Ruins, Canyon Exploration) scattered around a centered 'Plan Your Next Adventure' title. Each card is fully draggable via mouse or touch, constrained to the container bounds, and clicking/dragging brings it to the front via z-index management. Cards have per-card initial rotations (-8° to +8°) for a natural pile feel.",
+ "design_language": "Clean travel-planning aesthetic on white dark:bg-black with photo cards (rounded-xl, shadow-lg hover:shadow-xl), per-card rotations for a pile feel, and a centered faded title (opacity-40) behind the cards. Cards use a 2/3 aspect-ratio image with placehold.co fallback. The cursor changes between grab and grabbing.",
+ "aesthetic": "Travel-destination card pile with 6 draggable photo cards and centered faded title.",
+ "components_breakdown": [
+  "DraggableCard — per-card component with position state, isDragging state, dragOffset ref, mouse+touch handlers, container-bounds clamping, and z-index from parent",
+  "CardDrag (named export) — top-level container with containerRef, initialLayouts state, cardZIndices state, bringToFront function, and a centered title"
+ ],
+ "key_features": [
+  "6 travel-destination cards with Unsplash photos and titles",
+  "Per-card static initial positions and rotations (-8° to +8°) defined in `layouts` array",
+  "Mouse drag (mousedown/mousemove/mouseup) and touch drag (touchstart/touchmove/touchend) support",
+  "Container-bounds clamping: newX/Y clamped to [0, containerWidth-cardWidth] and [0, containerHeight-cardHeight]",
+  "dragOffset ref stores the cursor-to-card-top-left offset for smooth dragging",
+  "document.body.style.userSelect = 'none' during drag, restored on end",
+  "touchAction: 'none' on each card to prevent default touch behaviors",
+  "Z-index management: bringToFront gives the clicked card maxZ + 1",
+  "Image onError fallback to placehold.co",
+  "Hover: shadow-lg → shadow-xl with 300ms transition",
+  "cursor: grab → active:cursor-grabbing",
+  "Per-card rotation applied via inline transform",
+  "Centered title with opacity-40 and pointer-events-none",
+  "Responsive card width: w-48 md:w-56",
+  "Dark mode supported (dark:bg-black, dark:text-gray-400)"
+ ],
+ "interactions": [
+  "Click/drag a card — brings it to front (z-index), follows cursor with bounds clamping",
+  "Touch and drag — same as mouse, with touchAction:none preventing scroll",
+  "Hover a card — shadow grows from lg to xl",
+  "Active (pressing) — cursor becomes grabbing"
+ ],
+ "when_to_use": [
+  "Travel, real estate, or product card piles where users rearrange items",
+  "Portfolio or gallery showcases with draggable photo cards",
+  "Planning or mood-board interfaces where card order matters",
+  "Anywhere a tactile drag-to-rearrange card pile fits"
+ ],
+ "when_not_to_use": [
+  "Keyboard-only contexts — cards are draggable via mouse/touch only, no keyboard equivalent",
+  "Mobile contexts where touch drag conflicts with page scroll (touchAction:none helps but test thoroughly)",
+  "Apps where the 6-card count is too many/few (the layouts array is hardcoded)",
+  "Accessibility-critical contexts — see notes"
+ ],
+ "accessibility_notes": "Cards are bare <div> elements without role/tabindex/aria-label — keyboard users cannot drag or rearrange them. Images have alt text. The title uses semantic h1/p. Substantial a11y work needed: consider adding a list view fallback or keyboard-accessible rearrange controls. The drag is mouse/touch only.",
+ "customization_guide": "Edit the `travelDestinations` array (id, title, imageUrl) for your own cards. Adjust the `layouts` array (id, x, y, rotation) for different initial positions. The containerWidth-based right-side calculations (containerWidth - cardWidth - 100) can be tuned. The card width (224px = w-56) is used in the bounds calculation. The placehold.co fallback URL can be swapped.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 243,
+ "tags": [
+  "card",
+  "drag-and-drop",
+  "image-gallery",
+  "interactive",
+  "travel",
+  "marketing",
+  "tailwind",
+  "dark-mode",
+  "mouse",
+  "touch"
+ ],
+ "similar_components": [
+  "minhxthanh/flip-gallery",
+  "minhxthanh/circular-flip-card-gallery",
+  "minhxthanh/images-scrolling-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

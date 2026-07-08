@@ -1,0 +1,83 @@
+{
+ "uid": "voxlet-ui/components/voxlet-ui/flip-coin-button",
+ "name": "flip-coin-button",
+ "slug": "flip-coin-button",
+ "author": "voxlet-ui",
+ "source_path": "components/voxlet-ui/voxlet-ui__flip-coin-button.tsx",
+ "url": "https://21st.dev/@voxlet-ui/components/flip-coin-button",
+ "preview_url": "https://cdn.21st.dev/0b1d0c1b-772c-4ab6-a3eb-1f90f48cd97f/default/preview/1738266117070.png",
+ "video_url": "https://cdn.21st.dev/0b1d0c1b-772c-4ab6-a3eb-1f90f48cd97f/default/video.1738266117070.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 726,
+ "likes": 33,
+ "bookmarks": 44,
+ "created_at": "2025-01-30T18:21:57.058653",
+ "original_prompt": "Flip coin button",
+ "what_it_does": "A theatrical button that launches a 3D-flipping coin animation on click. The button tilts, then a coin (with front/middle/back faces rendered as CSS-styled divs) launches into the air, scaling and rotating through Y-axis with realistic parabolic motion driven by `requestAnimationFrame` math. After landing, a 'Thank you!' message appears for 1.5s before the button resets.",
+ "design_language": "Skeuomorphic navy button (#031032) with a coin rendered via stacked CSS gradients — front face has alternating metallic stripes, back face has radial dot pattern, middle is the edge cylinder. A 'shine' overlay sweeps across during flip. Heavy use of CSS custom properties (--coin-y-multiplier, --coin-rotation-multiplier, etc.) driven from JS.",
+ "aesthetic": "playful skeuomorphic coin-toss interaction, Quicksand typography",
+ "components_breakdown": [
+  "FlipCoinButton — React component with click → flip → land → thank-you state machine",
+  "Coin element — three-layer div (coinFront, coinMiddle, coinBack) with complex CSS gradients",
+  "CSS template string (injectStyles) — full stylesheet injected into document.head on mount",
+  "Animation loop (flipCoinLoop) — rAF-driven physics with quadratic arc and sin/cos face scaling"
+ ],
+ "key_features": [
+  "Physics-based animation: parabolic Y arc (4th-power curve), face scaling via cos(angle), mid-air rotation",
+  "Randomized per-click: rotation count (0–4 × 90°), max flip angle (3–6π)",
+  "Multi-phase state machine: clicked → shrinkLanding → coinLanded → reset",
+  "Coin edge 'shine' overlay with custom gradient position multiplier",
+  "Self-contained — injects its own CSS at runtime"
+ ],
+ "interactions": [
+  "Click button — tilts 4°, then coin launches with random rotation",
+  "Coin lands — 'Thank you!' overlay scales in",
+  "Auto-resets after 1.5s"
+ ],
+ "when_to_use": [
+  "Playful CTAs where delight matters more than speed",
+  "Tip/donate buttons that should feel celebratory",
+  "Demo/showcase components emphasizing interaction craft"
+ ],
+ "when_not_to_use": [
+  "Forms where the user needs rapid feedback — 1.5s reset is slow",
+  "Performance-critical mobile — heavy CSS gradients + rAF",
+  "Accessibility-first contexts — the animation provides no semantic feedback"
+ ],
+ "accessibility_notes": "The button is a real `<button>` so it's keyboard-accessible, but the visual state changes (clicked/shrinkLanding/coinLanded) carry no ARIA announcements. SR users get only the button label. No `prefers-reduced-motion` respect.",
+ "customization_guide": "Pass any children as the button label. The CSS is inlined as a template string — edit colors, sizes, and the 'Thank you!' text directly. Randomization ranges are in `handleClick` (rotation count, flip angle).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 407,
+ "tags": [
+  "button",
+  "coin",
+  "flip",
+  "animation",
+  "physics",
+  "request-animation-frame",
+  "skeuomorphic",
+  "playful",
+  "cta",
+  "3d-css"
+ ],
+ "similar_components": [
+  "voxlet-ui/button-download",
+  "waleedkibhen/glow-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

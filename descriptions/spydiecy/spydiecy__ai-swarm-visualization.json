@@ -1,0 +1,86 @@
+{
+ "uid": "spydiecy/components/spydiecy/ai-swarm-visualization",
+ "name": "ai-swarm-visualization",
+ "slug": "ai-swarm-visualization",
+ "author": "spydiecy",
+ "source_path": "components/spydiecy/spydiecy__ai-swarm-visualization.tsx",
+ "url": "https://21st.dev/@spydiecy/components/ai-swarm-visualization",
+ "preview_url": "https://cdn.21st.dev/spydiecy/ai-swarm-visualization/default/preview.1747302364734.png",
+ "video_url": "https://cdn.21st.dev/spydiecy/ai-swarm-visualization/default/video.1747302364734.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 126,
+ "likes": 0,
+ "bookmarks": 67,
+ "created_at": "2025-05-15T09:46:13.249906",
+ "original_prompt": "An interactive particle system that visualizes AI behavior with three distinct simulation modes: neural network connections, swarm intelligence, and data clustering. Features adjustable parameters, theme switching, and real-time visualization.",
+ "what_it_does": "A canvas-based AI behavior visualization with three simulation modes: Neural Network (particles connect with lines when within a connection distance), Swarm Intelligence (particles coalesce toward a collective center), and Data Clustering (particles form clusters). Users can toggle run/pause, adjust particle count, speed, and connection distance via a settings panel, switch between light/dark themes, and cycle through the three rules via clickable cards. The canvas resizes responsively and repositions particles proportionally.",
+ "design_language": "Dark sci-fi dashboard: near-black canvas with purple (#8B5CF6 dark / #6D28D9 light) particles and connecting lines of varying opacity. The control panel is a glassmorphic dark card with sliders and pill buttons; rule cards show a small icon and description and highlight when active.",
+ "aesthetic": "Cyberpunk AI particle dashboard, neural-net visualization flavor.",
+ "components_breakdown": [
+  "Component — exported root owning isRunning, particleCount, speed, connectionDistance, showSettings, themeMode, activeRule state",
+  "rules — array of three rule descriptors (Neural Network, Swarm Intelligence, Data Clustering) with name + description",
+  "useEffect (init) — initializes particle array with random position, radius, color, velocity, opacity",
+  "useEffect (animate) — rAF loop: clears canvas, applies per-rule behavior, draws connections (neural net) or clusters",
+  "handleResize — resizes canvas to parent and proportionally repositions particles"
+ ],
+ "key_features": [
+  "Three simulation modes: Neural Network (proximity connections), Swarm Intelligence (collective centering), Data Clustering",
+  "Adjustable particle count, speed, connection distance via sliders",
+  "Light/dark theme toggle re-colors particles (#8B5CF6 dark, #6D28D9 light)",
+  "Run/pause toggle to freeze the animation",
+  "Responsive canvas resize with proportional particle repositioning",
+  "Particles bounce off canvas edges"
+ ],
+ "interactions": [
+  "Click a rule card — switches activeRule and re-initializes particles",
+  "Adjust sliders — live-updates particleCount, speed, or connectionDistance",
+  "Toggle theme — particles re-color immediately",
+  "Toggle run/pause — animation freezes or resumes",
+  "Toggle settings icon — shows/hides the control panel"
+ ],
+ "when_to_use": [
+  "AI/ML product landing pages illustrating neural networks or swarm behavior",
+  "Educational dashboards teaching clustering, swarm, or graph algorithms",
+  "Sci-fi themed hero sections or background visualizations"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained pages — every frame iterates all particles and draws connections",
+  "Accessibility-critical contexts — the canvas has no text alternative",
+  "Apps without lucide-react icons or where the dark cyberpunk aesthetic clashes"
+ ],
+ "accessibility_notes": "The canvas visualization is purely visual with no text alternative or aria-label; the controls (sliders, buttons) are native HTML elements with labels but the canvas itself is not announced. Provide a textual description of the visualization for screen reader users.",
+ "customization_guide": "Tweak the rules array to add or rename modes; the per-rule behavior switch in the animate function is the place to inject new physics. Adjust particle color, radius, opacity, and connection-distance logic in the init and animate effects. The control panel uses Tailwind classes that can be re-themed.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 454,
+ "tags": [
+  "particle-system",
+  "canvas",
+  "visualization",
+  "ai",
+  "neural-network",
+  "swarm",
+  "clustering",
+  "cyberpunk",
+  "interactive",
+  "dark-mode"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

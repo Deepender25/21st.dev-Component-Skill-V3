@@ -1,0 +1,107 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/r3f-blob",
+ "name": "r3f-blob",
+ "slug": "r3f-blob",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__r3f-blob.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/r3f-blob",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A React Three Fiber scene that renders a 1.5×-scaled icosahedron displaced by a Perlin-noise vertex shader. The blob lerps its displacement intensity up on pointer hover and follows the mouse via lerped position. Lighting comes from a remote HDRI (dancing hall) plus drei Lightformers (rectangles and circles) for nicer reflections, and a subtle noise.gif overlay sits on top.",
+ "design_language": "Cinematic 3D shader-blob aesthetic: a black icosahedron with Perlin-noise displacement and a fragment shader that mixes black with white based on a sine-driven distortion. Studio + dancing-hall HDRI lighting with rectangular and circular Lightformers creates soft reflections. A 5% opacity noise.gif overlay adds film grain.",
+ "aesthetic": "R3F Perlin-noise shader blob with HDRI lighting",
+ "components_breakdown": [
+  "Blob: R3F mesh with an icosahedronGeometry (radius 2, detail 20) and a custom shaderMaterial; uses useFrame to update uniforms and lerp position toward the mouse",
+  "vertexShader: classic Perlin 3D noise (cnoise) displacing vertices along normals by u_intensity * noise(position + 2*u_time)",
+  "fragmentShader: mixes u_color (black) with white based on 2 * displacement * u_intensity * sin(vUv.y * 10 + u_time)",
+  "Home (default): full-screen Canvas with the Blob, an Environment with studio preset + dancing-hall HDRI + Lightformer rectangles and circles, and a noise.gif overlay"
+ ],
+ "key_features": [
+  "Custom GLSL vertex shader with classic Perlin 3D noise for vertex displacement",
+  "Custom GLSL fragment shader mixing black with white based on sine-driven distortion",
+  "Lerped displacement intensity increases on pointer hover (0.5 → 0.7)",
+  "Blob position lerps toward mouse (R3F state.mouse) for a follow effect",
+  "HDRI environment (dancing hall) + drei Lightformers for cinematic reflections",
+  "Subtle noise.gif overlay at 5% opacity for film grain",
+  "Icosahedron geometry (radius 2, detail 20) scaled to 1.5×"
+ ],
+ "interactions": [
+  "Move the mouse to lerp the blob's position toward it",
+  "Hover the blob to lerp its displacement intensity up",
+  "The blob continuously animates via the shader's u_time uniform"
+ ],
+ "when_to_use": [
+  "Hero or section background that wants a cinematic 3D shader blob",
+  "Creative portfolio or product reveal that needs a tactile, animated centerpiece",
+  "Marketing pages where a Perlin-noise 3D element adds visual interest"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages — Perlin-noise vertex displacement on a detail-20 icosahedron is GPU-heavy",
+  "Apps without @react-three/fiber, @react-three/drei and three installed",
+  "Accessibility-critical contexts — no reduced-motion fallback and the canvas is decorative"
+ ],
+ "accessibility_notes": "The Canvas is purely decorative but has no aria-hidden attribute. There is no reduced-motion fallback; the shader runs regardless of prefers-reduced-motion. The blob responds to pointer hover and mouse move, but there is no keyboard equivalent. The noise.gif overlay is decorative.",
+ "customization_guide": "Change the blob color by editing `new Color(0x000000)` in the uniforms. Adjust displacement intensity range via the lerp targets (0.5 / 0.7). Tweak noise frequency by editing `2.0 * u_time` and the cnoise call in the vertex shader. Swap the HDRI URL or use a different Environment preset. Adjust icosahedron detail via the geometry args.",
+ "dependencies": {
+  "runtime": [
+   "@react-three/fiber",
+   "@react-three/drei",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 235,
+ "tags": [
+  "three-js",
+  "r3f",
+  "shader",
+  "blob",
+  "perlin-noise",
+  "vertex-shader",
+  "fragment-shader",
+  "hdri",
+  "lightformer",
+  "3d",
+  "background-effect",
+  "marketing"
+ ],
+ "similar_components": [
+  "uilayout.contact/button-1",
+  "uilayout.contact/flowing-ribbons-effect",
+  "uilayout.contact/liquid-weather-glass"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(1.0,1.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/animated-infinity-background",
+ "name": "animated-infinity-background",
+ "slug": "animated-infinity-background",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__animated-infinity-background.tsx",
+ "url": "https://21st.dev/@thanh/components/animated-infinity-background",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/animated-infinity-background/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/animated-infinity-background/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 770,
+ "likes": 0,
+ "bookmarks": 1120,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "an infinity-shaped background with 36 figure-8 SVG paths that draw themselves, plus a per-letter spring-revealed title with optional glass/gradient/solid/glow background style",
+ "what_it_does": "Renders a full-screen hero with 36 figure-8 (infinity) SVG paths that animate pathLength 0→1→1→0 and opacity 0→0.6→0.6→0 over 15-33s with per-path staggered delays. An optional animated gradient orb (blue/purple/pink) rotates and scales behind. A centered title (default 'Infinity Background') reveals per-letter with spring (stiffness 150, damping 25), with optional glass/gradient/solid/glow background container, subtitle, animated underline, and 6 floating particles.",
+ "design_language": "Versatile hero with 4 background-style options (glass, gradient, solid, glow) for the title container, a 36-path infinity-shaped SVG background, an animated blue/purple/pink gradient orb, per-letter spring title reveal with bg-clip-text gradient (neutral-900 → neutral-700, dark: white → neutral-400), and decorative top/bottom hairlines for the glass style. Dark mode supported throughout.",
+ "aesthetic": "Versatile infinity-path hero with 36 figure-8 SVG strokes, animated gradient orb, and 4 background-style options.",
+ "components_breakdown": [
+  "FloatingPaths (internal) — generates 36 figure-8 SVG paths via cubic bezier (scale 200 + i*10) with per-path color/width and framer-motion pathLength/opacity animation",
+  "BackgroundPaths (named export) — top-level hero with optional gradient orb, FloatingPaths, title container (4 background styles), per-letter title reveal, optional subtitle, animated underline, and 6 floating particles"
+ ],
+ "key_features": [
+  "36 figure-8 SVG paths via cubic bezier (4-segment, scale 200 + i*10)",
+  "Per-path: color rgba(15,23,42, 0.1 + i*0.03), width 0.5 + i*0.03",
+  "Per-path animation: pathLength [0,1,1,0] + opacity [0,0.6,0.6,0] over 15-33s infinite easeInOut with i*0.2s delay",
+  "Optional animated gradient orb: 600×600 blue/purple/pink blur-3xl, scale [1,1.2,1] + rotate [0,180,360] over 20s linear",
+  "4 background-style options for title container: glass (white/10 + border), gradient (white/20→transparent), solid (white/90), glow (white/5 + shadow)",
+  "Per-letter title reveal: y 100→0 + opacity 0→1 with spring (stiffness 150, damping 25) and per-letter delay (wordIndex*0.1 + letterIndex*0.03)",
+  "Title text: bg-clip-text bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-700 (dark: white → neutral-200 → neutral-400)",
+  "Optional subtitle with delay 0.8s fade-in-up",
+  "Animated underline: width 0→100% over 1.5s with 1s delay",
+  "6 floating particles (white/30 rounded-full) with y [-20,20,-20] + opacity [0.3,0.8,0.3] over 3+i seconds",
+  "Glass style decorative top/bottom hairlines (white/50, white/30)",
+  "Dark mode supported throughout",
+  "Configurable title, titleBackground, backgroundStyle, subtitle, showGradientOrb props"
+ ],
+ "interactions": [
+  "On mount — 36 paths draw themselves with staggered delays, gradient orb rotates/scales, title letters reveal one-by-one, underline grows, particles float",
+  "Hover title container (if titleBackground) — scales to 1.02 with spring"
+ ],
+ "when_to_use": [
+  "Versatile hero sections that want a 36-path infinity background",
+  "Brand or product launches with a 'limitless' or 'infinite' message",
+  "Marketing pages where the 4 background-style options offer flexibility",
+  "Anywhere a per-letter spring title reveal + animated orb fits"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion installed",
+  "Performance-critical mobile pages — 36 SVG motion.paths + orb + particles is heavy",
+  "Reduced-motion contexts — multiple infinite animations with no pause",
+  "Pages where the dark/light palette switching is undesired"
+ ],
+ "accessibility_notes": "The SVG has a <title>Background Paths</title> for screen readers (good). The title uses semantic h1 with per-letter motion.spans. The decorative orb and particles are not marked aria-hidden. The 4 background styles are visual only. No reduced-motion fallback exists. Title and subtitle props are configurable.",
+ "customization_guide": "Pass `title` (default 'Infinity Background'), `titleBackground` (boolean), `backgroundStyle` ('glass'|'gradient'|'solid'|'glow'), `subtitle`, and `showGradientOrb` props. Tune the path count (36) in Array.from for performance vs density. Adjust the path scale (200 + i*10) and animation duration (15 + index*0.5) for different infinity sizes/speeds. The orb colors (blue/purple/pink) can be retuned. The title gradient (neutral-900/700) can be swapped.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 236,
+ "tags": [
+  "hero",
+  "background-effect",
+  "infinity",
+  "svg",
+  "framer-motion",
+  "gradient",
+  "glassmorphism",
+  "marketing",
+  "dark-mode",
+  "animation"
+ ],
+ "similar_components": [
+  "minhxthanh/black-hole-vortex-animation",
+  "minhxthanh/interactive-neural-vortex-background",
+  "minhxthanh/neon-orbs"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "from-blue-500/20",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "text-slate-950",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "to-pink-500/20",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "via-purple-500/20",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses Tailwind color classes (bg-neutral-950, from-blue-500/20, from-neutral-900, text-neutral-400, text-neutral-600). Find/replace these strings in the source.",
+  "color_count_detected": 4
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "uid": "KarrixLee/components/KarrixLee/info-card/with-images",
+ "name": "info-card",
+ "slug": "info-card",
+ "author": "KarrixLee",
+ "source_path": "components/KarrixLee/KarrixLee__info-card__simple.tsx",
+ "url": "https://21st.dev/@KarrixLee/components/info-card/with-images",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "Same dismissible InfoCard system as the simple variant, but the bundled InfoCardMedia subcomponent is showcased with image media items. Up to three images are stacked inside the card body; on hover the container expands, overflow becomes visible, and the images fan out with per-index rotation, translate, and scale for a tactile 'spread' effect. A bottom gradient fades the images when collapsed.",
+ "design_language": "Shadcn-style info card with stacked image thumbnails that fan out on hover. The fan uses spring-animated rotateZ, x/y translate, and per-index scale; a transparent-to-white gradient hides the lower portion when the card is collapsed so the stack reads as a peek.",
+ "aesthetic": "Dismissible info card with hover-revealed image stack that fans out — tactile notification card.",
+ "components_breakdown": [
+  "InfoCard — root component with hover, dismiss, and image-loaded state",
+  "InfoCardTitle / InfoCardDescription / InfoCardContent / InfoCardFooter / InfoCardDismiss / InfoCardAction — same as the simple variant",
+  "InfoCardMedia — the highlight of this variant: takes up to 3 image media items, fans them out on hover with per-index rotation/translate/scale, manages per-image load state, and reveals overflow once hovered"
+ ],
+ "key_features": [
+  "Up to 3 stacked media items with per-index rotateZ, translateX/Y, and scale on hover",
+  "Spring-based height animation between shrinkHeight (default 75) and expandHeight (default 150)",
+  "Bottom gradient overlay (transparent → white) fades the stack when collapsed",
+  "Per-image load tracking — only reveals the card once all visible media have loaded",
+  "Overflow becomes visible 100ms after hover to allow the fan to extend beyond the card",
+  "Configurable loading ('eager' | 'lazy'), shrinkHeight, expandHeight",
+  "Same dismiss semantics ('once' / 'forever' + localStorage) as the simple variant"
+ ],
+ "interactions": [
+  "Hover the card to expand media height and fan out the images",
+  "Images scale and rotate based on their position (0, 1, 2)",
+  "Leave hover to collapse back to the stacked peek with gradient fade",
+  "Click the dismiss control to remove the card (persists if dismissType='forever')"
+ ],
+ "when_to_use": [
+  "Notification cards that preview attached images (e.g. shared photos, attachments)",
+  "Activity feed items where a stack of thumbnails should fan out on hover",
+  "In-app announcement cards with multiple preview images",
+  "Product update cards showing screenshots"
+ ],
+ "when_not_to_use": [
+  "Single-image cards (the fan logic is overkill — use a regular img instead)",
+  "Touch-only contexts (no hover to trigger the fan)",
+  "Apps without motion / framer-motion installed"
+ ],
+ "accessibility_notes": "Images use the provided alt text. The hover fan is decorative and mouse-only; the underlying images remain accessible. The dismiss control is a div with onClick — authors should add proper button semantics. The card reveals only after images load (motion-based opacity), which could delay screen-reader access to content.",
+ "customization_guide": "Pass an array of media items (each with `type`, `src`, `alt`, optional `className`) to InfoCardMedia. Tune `shrinkHeight` and `expandHeight` to control the collapsed and expanded media area heights. Edit the per-index rotation / translate / scale functions (getRotation, getTranslateX, getTranslateY, getScale) inside InfoCardMedia to change the fan shape.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 435,
+ "tags": [
+  "card",
+  "info-card",
+  "image",
+  "stack",
+  "fan",
+  "hover-animation",
+  "dismissible",
+  "shadcn",
+  "motion",
+  "notification"
+ ],
+ "similar_components": [
+  "KarrixLee/info-card/simple",
+  "KarrixLee/info-card/with-video",
+  "KarrixLee/unsave-popup"
+ ],
+ "variants": [
+  {
+   "uid": "KarrixLee/KarrixLee__info-card__with-video",
+   "author": "KarrixLee",
+   "name": "InfoCard",
+   "slug": "info-card",
+   "url": "https://21st.dev/@KL-ui/components/info-card/with-video",
+   "downloads": 94,
+   "likes": 10,
+   "bookmarks": 229
+  },
+  {
+   "uid": "KarrixLee/KarrixLee__info-card__simple",
+   "author": "KarrixLee",
+   "name": "InfoCard",
+   "slug": "info-card",
+   "url": "https://21st.dev/@KL-ui/components/info-card/simple",
+   "downloads": 94,
+   "likes": 10,
+   "bookmarks": 118
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

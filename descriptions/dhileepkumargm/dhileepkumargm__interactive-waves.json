@@ -1,0 +1,88 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/interactive-waves",
+ "name": "interactive-waves",
+ "slug": "interactive-waves",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__interactive-waves.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/interactive-waves",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/interactive-waves/default/preview.1756397122067.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/interactive-waves/default/video.1756397122067.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 51,
+ "created_at": "2025-08-28T16:05:22.067123",
+ "original_prompt": null,
+ "what_it_does": "A 2D-canvas interactive wave-grid component that builds a grid of points (10px x 32px gap) whose positions are wobbled by 2D Perlin noise over time, and whose velocity is displaced by the cursor with smoothing, tension, friction and a max displacement clamp. The grid is stroked as quadratic-curve-connected lines for smooth topographic flow.",
+ "design_language": "Topographic / data-viz aesthetic: thin #000000 lines (configurable via state.lineColor) on a transparent canvas, forming a wobbling grid that ripples around the cursor. The motion is smooth and organic thanks to Perlin noise + physics.",
+ "aesthetic": "Interactive wave-grid / data-viz background.",
+ "components_breakdown": [
+  "Waves (default): container div with .waves-container class + canvas, owns the animation state via a ref",
+  "Noise (internal class): custom Perlin-noise generator (Uint8Array permutation table, fade/lerp/dot helpers)",
+  "animationConfig: object of grid/noise/mouse/physics constants (GRID_X_GAP, WAVE_NOISE_MAGNITUDE, MOUSE_INFLUENCE_RADIUS, TENSION_STRENGTH, FRICTION, etc.)"
+ ],
+ "key_features": [
+  "Custom Perlin-noise generator (no external dep)",
+  "Grid of points wobbled by Perlin noise over time",
+  "Cursor-driven displacement with smoothing, tension (0.005) and friction (0.925)",
+  "Max cursor displacement clamp (100px) prevents runaway displacement",
+  "Quadratic-curve-connected lines for smooth topographic flow",
+  "Touch support via touchmove listener (preventDefault)",
+  "Container --x/--y CSS variables updated each frame for cursor glow"
+ ],
+ "interactions": [
+  "Mouse move updates the cursor position (smoothed via MOUSE_SMOOTHING_FACTOR 0.1)",
+  "Cursor velocity (mouse.vs) drives the influence radius and force factor",
+  "Points spring back to base position via tension and decay velocity via friction",
+  "Touch move updates the cursor position on mobile"
+ ],
+ "when_to_use": [
+  "Tech / data / infrastructure product heroes wanting an interactive wave grid",
+  "Background plates behind centered hero copy",
+  "Showcases of canvas + Perlin-noise + physics-based interaction"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages (large grid + Perlin sampling per frame)",
+  "Reading-focused pages where continuous motion distracts",
+  "Light-themed pages where thin black lines may not be visible (configure state.lineColor)"
+ ],
+ "accessibility_notes": "The canvas has no role or aria-label; treat as decorative and add aria-hidden at integration. The cursor-driven motion is not keyboard-operable, so ensure no information is conveyed solely through the wave response.",
+ "customization_guide": "Tune the animationConfig object for different grid density (GRID_X_GAP / GRID_Y_GAP), wave amplitude/frequency, mouse influence radius and physics constants (tension, friction, max displacement). Recolor via state.lineColor.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 307,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "waves",
+  "perlin-noise",
+  "interactive",
+  "mouse-tracking",
+  "physics",
+  "grid",
+  "topographic",
+  "marketing"
+ ],
+ "similar_components": [
+  "dhileepkumargm/digital-loom-background",
+  "dhileepkumargm/lining-waves-shader",
+  "dhileepkumargm/dynamic-waveform"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

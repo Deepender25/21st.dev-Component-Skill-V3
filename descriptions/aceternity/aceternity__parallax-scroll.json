@@ -1,0 +1,89 @@
+{
+ "uid": "aceternity/aceternity/parallax-scroll",
+ "name": "ParallaxScrollSecond",
+ "slug": "parallax-scroll",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__parallax-scroll.tsx",
+ "url": "https://21st.dev/@aceternity/components/parallax-scroll",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/parallax-scroll.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/parallax-scroll.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 227,
+ "likes": 11,
+ "bookmarks": 287,
+ "created_at": "2024-12-03T19:22:13.593386",
+ "original_prompt": "A grid where two columns scroll in oposite directions, giving a parallax effect.",
+ "what_it_does": "Splits an images[] array into 3 columns, renders each as a vertical stack of motion.div-wrapped Images. The first and third columns translate Y/X and rotate Z based on container scrollYProgress, while the middle column stays static. The container is a fixed 40rem-tall scrollable area with overflow-y-auto.",
+ "design_language": "3-column parallax image grid in the Aceternity minimal style — h-80 w-full object-cover rounded-lg images in 3 columns, with first column translating up-left + rotating -20° and third column translating up-right + rotating +20° based on scroll progress. Middle column is static for visual anchor.",
+ "aesthetic": "Parallax image grid, gallery showcase.",
+ "components_breakdown": [
+  "ParallaxScrollSecond — main component receiving images[] and className",
+  "useScroll — container-scoped (gridRef) with offset start start → end start",
+  "First column transforms — translateYFirst [0, -200], translateXFirst [0, -200], rotateXFirst [0, -20]",
+  "Third column transforms — translateYThird [0, -200], translateXThird [0, 200], rotateXThird [0, 20]",
+  "Middle column — static (no transforms)",
+  "Image — next/image h-80 w-full object-cover object-left-top rounded-lg"
+ ],
+ "key_features": [
+  "Container-scoped useScroll (gridRef, not window)",
+  "3-column responsive grid (1/2/3 cols at md/lg)",
+  "First column: translateY [0,-200] + translateX [0,-200] + rotateZ [0,-20]",
+  "Third column: translateY [0,-200] + translateX [0,200] + rotateZ [0,20]",
+  "Middle column static for visual anchor",
+  "40rem-tall scrollable container with py-40 padding"
+ ],
+ "interactions": [
+  "Scroll within the container drives the first and third column transforms",
+  "Middle column stays static"
+ ],
+ "when_to_use": [
+  "Image gallery sections wanting parallax depth",
+  "Portfolio or showcase grids with 9-15 images",
+  "Anywhere a 3-column parallax image grid fits"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts — the 3-col parallax may stutter on low-end devices",
+  "Sections needing all images visible at once (this is scroll-driven)",
+  "Apps requiring precise image alignment (parallax offsets break alignment)"
+ ],
+ "accessibility_notes": "Images use next/image with alt='thumbnail'. The motion.divs are decorative wrappers. The 40rem scrollable container may confuse screen reader users (nested scroll). No prefers-reduced-motion guard on the transforms.",
+ "customization_guide": "Pass images[] (URLs). The 3-column split is `Math.ceil(images.length / 3)` per column. Adjust the transform ranges ([0, ±200], [0, ±20]) for stronger/weaker parallax. The h-80 image height and 40rem container height are tunable. The py-40 padding gives scroll runway.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 100,
+ "tags": [
+  "parallax",
+  "scroll-animation",
+  "grid",
+  "gallery",
+  "image-grid",
+  "framer-motion",
+  "next-image",
+  "portfolio",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/hero-parallax",
+  "aceternity/infinite-moving-cards",
+  "aceternity/container-scroll-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

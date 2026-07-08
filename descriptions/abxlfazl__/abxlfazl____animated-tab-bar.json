@@ -1,0 +1,89 @@
+{
+ "uid": "abxlfazl__/components/abxlfazl__/animated-tab-bar",
+ "name": "animated-tab-bar",
+ "slug": "animated-tab-bar",
+ "author": "abxlfazl__",
+ "source_path": "components/abxlfazl__/abxlfazl____animated-tab-bar.tsx",
+ "url": "https://21st.dev/@abxlfazl__/components/animated-tab-bar",
+ "preview_url": "https://cdn.21st.dev/larsen66/animated-tab-bar/default/preview.1753801592310.png",
+ "video_url": "https://cdn.21st.dev/larsen66/animated-tab-bar/default/video.1753801592310.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 38,
+ "likes": 0,
+ "bookmarks": 107,
+ "created_at": "2025-07-29T15:06:37.601673",
+ "original_prompt": "Here is Animated Tab Bar component",
+ "what_it_does": "Renders a floating bottom-nav tab bar with a custom SVG clip-path shape (the iconic wavy 'ink tab bar' silhouette). Accepts an items array of {icon, color}; clicking a tab updates activeIndex and a menuBorder element translate3d's to sit behind the active item. The border position is computed via getBoundingClientRect math in a useLayoutEffect that re-runs on resize and on activeIndex change. All visual styling (clip-path, item backgrounds, border-radius) lives in external CSS classes.",
+ "design_language": "The classic 'wavy bottom nav' tab bar — a single SVG-defined clip-path (menu-clip-path) cuts the menu into the iconic curved silhouette with a top notch. Each tab button carries its own --bgColorItem CSS variable (set from item.color), and a separate menu__border element translate3d's horizontally to underline the active tab. The whole thing relies on consumer CSS for the clip-path application, the menu shape, and the smooth border transition (via the --timeOut CSS variable that's toggled during resize to disable transitions).",
+ "aesthetic": "Iconic wavy bottom-nav tab bar with a sliding border highlight — playful, mobile-app-like.",
+ "components_breakdown": [
+  "AnimatedTabBar (named export): owns activeIndex state, menuRef, menuBorderRef, itemRefs array, and the offsetMenuBorder callback that computes the border's translate3d position",
+  "TabItem / AnimatedTabBarProps interfaces: typed contract for items (icon, color) and props (items, defaultIndex, onTabChange)",
+  "offsetMenuBorder(): reads active item's getBoundingClientRect, computes left = item.left - menu.offsetLeft - (borderWidth - itemWidth)/2, sets menuBorder.style.transform = translate3d(left,0,0)",
+  "useLayoutEffect: runs offsetMenuBorder on mount + activeIndex change; also adds a resize listener that sets --timeOut='none' (disables transition) then re-measures",
+  "handleItemClick: removes --timeOut (re-enables transition), sets activeIndex, calls onTabChange",
+  "SVG clip-path def: an inline <svg> with a <clipPath id='menu-clip-path'> that defines the wavy menu silhouette (the path is then applied via external CSS clip-path: url(#menu-clip-path))",
+  "Rendered <menu>: holds item buttons + the menu__border element"
+ ],
+ "key_features": [
+  "Custom SVG clip-path defining the wavy menu silhouette (path with cubic curves forming the iconic notch)",
+  "Sliding menu__border element driven by translate3d computed from getBoundingClientRect",
+  "Per-item theming via --bgColorItem CSS variable (set from item.color)",
+  "Resize handling: sets --timeOut='none' to disable transitions during resize, then re-measures the border position",
+  "Click re-enables transitions by removing --timeOut",
+  "Controlled or uncontrolled: defaultIndex + onTabChange callback",
+  "aria-label='Tab N' on each item button"
+ ],
+ "interactions": [
+  "Click a tab → menuBorder translate3d's to center under the new active item (transition defined in external CSS)",
+  "Window resize → transitions disabled (--timeOut='none'), border re-measured, then transitions re-enabled on next click",
+  "Active tab's --bgColorItem applies (item.color)"
+ ],
+ "when_to_use": [
+  "Mobile-app-style bottom navigation where the wavy clip-path silhouette is the brand signature",
+  "Playful consumer apps that want a distinctive tab bar (versus standard pill or underline indicators)",
+  "Demos showcasing SVG clip-path as a navigation primitive",
+  "Cases where you already ship the companion CSS for .menu / .menu__item / .menu__border / .svg-container"
+ ],
+ "when_not_to_use": [
+  "Apps that don't ship the companion CSS — the clip-path, item styling, border transition, and overall layout all live in external classes; without them the menu renders as an unstyled <menu>",
+  "Apps needing keyboard navigation between tabs — the buttons have aria-label but no role='tab', no roving tabIndex, and no arrow-key handling",
+  "Top-nav or side-nav contexts: this is shaped specifically as a bottom nav with a top notch",
+  "Apps where the active tab must come from the URL/route — there's no built-in router integration, only defaultIndex + onTabChange"
+ ],
+ "accessibility_notes": "Each tab button has aria-label='Tab N' (decent), but the menu element uses a semantic <menu> tag without role='menubar' or 'tablist', the buttons lack role='tab' / aria-selected, and there is no keyboard arrow-key navigation between tabs. The --timeOut CSS-variable-driven transition toggle is invisible to assistive tech (fine, but means the visual state can lag the active state during resize).",
+ "customization_guide": "Pass an items array of { icon: ReactNode, color: string } — color becomes the --bgColorItem CSS variable for that tab. Set defaultIndex and onTabChange to control it externally. To retheme the shape, edit the inline SVG clipPath path. All actual visual styling (clip-path application, border-radius, colors, transitions, item sizing) must be defined in your own CSS targeting .menu, .menu__item, .menu__border, .menu__item.active, and .svg-container — the component only manages state and the border's translate3d position.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 105,
+ "tags": [
+  "tab-bar",
+  "bottom-nav",
+  "clip-path",
+  "svg",
+  "animated",
+  "mobile-app",
+  "sliding-border",
+  "css-variables",
+  "resize-handler",
+  "client-component",
+  "navigation",
+  "playful"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

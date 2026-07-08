@@ -1,0 +1,92 @@
+{
+ "uid": "ncdai/components/ncdai/work-experience",
+ "name": "work-experience",
+ "slug": "work-experience",
+ "author": "ncdai",
+ "source_path": "components/ncdai/ncdai__work-experience.tsx",
+ "url": "https://21st.dev/@ncdai/components/work-experience",
+ "preview_url": "https://cdn.21st.dev/ncdai/work-experience/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A resume-style work experience timeline with company logo/name (with a 'current employer' pulsing dot indicator), collapsible position entries showing title/employment-type/period, expand/collapse chevrons, a Markdown-rendered description (via react-markdown), and a skill tag list. Each position can default to expanded.",
+ "design_language": "LinkedIn/resume-style vertical timeline with hairline left border (before:w-px) and small iconified position rows. Uses shadcn Collapsible primitives, font-mono prose styling, muted color hierarchy. Current employer gets an animate-ping info dot.",
+ "aesthetic": "professional resume timeline with collapsible positions",
+ "components_breakdown": [
+  "WorkExperience (default): container mapping experiences[] to ExperienceItem",
+  "ExperienceItem: company logo/name with current-employer ping dot, vertical timeline line, positions list",
+  "ExperiencePositionItem: collapsible position with icon, title, chevron trigger, employment type/period, description (Markdown), skills list",
+  "Prose: styled wrapper for react-markdown output (prose-sm, font-mono, custom code/link styles)",
+  "Skill: rounded-lg border muted chip",
+  "Types: ExperienceItemType, ExperiencePositionItemType, ExperiencePositionIconType"
+ ],
+ "key_features": [
+  "Collapsible positions via shadcn Collapsible primitive with custom animations (collapsible-up/down)",
+  "Four position icon types: code, design, business, education (lucide-react icons mapped)",
+  "Current employer indicator with animate-ping pulse + bg-info dot",
+  "Markdown descriptions rendered with ReactMarkdown + custom prose styling (links, code blocks)",
+  "Skill tags as font-mono rounded chips",
+  "ChevronUp/Down icons swap based on collapsible state via group-data-[state=open/closed]",
+  "Company logo via next/image (unoptimized, 24x24) with fallback dot"
+ ],
+ "interactions": [
+  "Click position header toggles Collapsible open/closed",
+  "Chevron icon animates between ChevronsDownUp (open) and ChevronsUpDown (closed)",
+  "Default-open positions via isExpanded prop"
+ ],
+ "when_to_use": [
+  "Personal portfolio/resume site work history section",
+  "LinkedIn-style professional profile pages",
+  "About pages detailing career progression",
+  "Team member bios with multiple positions per company"
+ ],
+ "when_not_to_use": [
+  "Apps without next/image, react-markdown, shadcn Collapsible, and Separator installed",
+  "Simple work history displays not needing collapsibility",
+  "Mobile apps where the timeline indent hurts readability"
+ ],
+ "accessibility_notes": "Current employer has sr-only 'Current Employer' text. Position title is h4. Employment type/period use dl/dt/dd with sr-only dt labels. Collapsible provides keyboard support natively. Icons are aria-hidden.",
+ "customization_guide": "Pass experiences[] with {id, companyName, companyLogo?, isCurrentEmployer?, positions[{id, title, employmentPeriod, employmentType?, description? (Markdown), icon?, skills?, isExpanded?}]}. Add new icon types by extending iconMap. Prose styling can be overridden via the Prose component's className.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "next",
+   "react-markdown"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 232,
+ "tags": [
+  "timeline",
+  "resume",
+  "collapsible",
+  "work-experience",
+  "markdown",
+  "shadcn",
+  "lucide-react",
+  "dark-mode",
+  "professional",
+  "tailwind"
+ ],
+ "similar_components": [
+  "nyxbui/timeline",
+  "nayan_radadiya6/timeline-rail"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

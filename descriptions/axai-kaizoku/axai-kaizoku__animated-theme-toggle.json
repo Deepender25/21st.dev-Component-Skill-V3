@@ -1,0 +1,83 @@
+{
+ "uid": "axai-kaizoku/components/axai-kaizoku/animated-theme-toggle",
+ "name": "animated-theme-toggle",
+ "slug": "animated-theme-toggle",
+ "author": "axai-kaizoku",
+ "source_path": "components/axai-kaizoku/axai-kaizoku__animated-theme-toggle.tsx",
+ "url": "https://21st.dev/@axai-kaizoku/components/animated-theme-toggle",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-12-18T13:22:02.464133",
+ "original_prompt": null,
+ "what_it_does": "Renders a shadcn Button that toggles between light and dark themes by morphing a custom SVG sun/moon icon. The sun's eight rays and central circle draw in via pathLength when light, then collapse to scale 0 as the moon's crescent outline draws in via pathLength when dark. All animation driven by motion pathLength and scale.",
+ "design_language": "Shadcn-style outline button (variant='outline') wrapping a 20x20 motion.svg with stroke=currentColor paths. Animation is purely stroke-based: pathLength 0→1 reveals the sun or moon shape with a 0.7s duration.",
+ "aesthetic": "Polished shadcn theme toggle, micro-interaction showcase.",
+ "components_breakdown": [
+  "AnimatedThemeToggle (named export): Button wrapper that holds theme state and renders SolarSwitch",
+  "SolarSwitch: motion.svg with 8 sun-ray paths + 1 sun circle + 1 moon crescent path, all driven by pathLength and scale motion values"
+ ],
+ "key_features": [
+  "Sun rays (8 paths) + sun circle + moon crescent all animate via framer-motion pathLength",
+  "useMotionValue drives scale (0 or 1) for sun and moon separately",
+  "useTransform maps scale [0.6, 1] to pathLength [0, 1] so paths draw in as they scale up",
+  "0.7s duration transitions",
+  "Shadcn Button with variant='outline' and cn() class merging",
+  "Clean SVG icon (25x25 viewBox) with currentColor stroke"
+ ],
+ "interactions": [
+  "Click the button to toggle between sun (light) and moon (dark) with a pathLength draw animation"
+ ],
+ "when_to_use": [
+  "Anywhere a shadcn-style theme toggle with a delightful icon morph fits",
+  "Header or settings panels needing a theme switch",
+  "Demos of framer-motion pathLength animation on SVG paths"
+ ],
+ "when_not_to_use": [
+  "Apps not using shadcn Button or the @/lib/utils cn() helper",
+  "Apps that don't need theme toggling",
+  "Pages where 0.7s transition is too slow for a frequently-used control"
+ ],
+ "accessibility_notes": "Uses a real <button> (via shadcn Button). No aria-label or aria-pressed to indicate theme state — screen readers won't know it's a toggle. Icon-only button needs descriptive label. Color contrast depends on parent theme.",
+ "customization_guide": "Pass a className to override sizing. Wire setTheme to your actual theme system (next-themes, Tailwind dark class, etc.) instead of the local useState. Adjust the duration (0.7s) for faster or slower morph. The SVG paths can be retuned for a different sun/moon style.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 200,
+ "tags": [
+  "theme-toggle",
+  "button",
+  "animation",
+  "framer-motion",
+  "shadcn",
+  "svg",
+  "path-length",
+  "dark-mode",
+  "interactive",
+  "ui",
+  "minimalist"
+ ],
+ "similar_components": [
+  "ayushmxxn/theme-toggle",
+  "avanishverma4/testimonial-v2"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,91 @@
+{
+ "uid": "reaviz/components/reaviz/area-chart-small",
+ "name": "AreaChartSmall",
+ "slug": "area-chart-small",
+ "author": "reaviz",
+ "source_path": "components/reaviz/reaviz__area-chart-small.tsx",
+ "url": "https://21st.dev/@reaviz/components/area-chart-small",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-02-24T05:54:33.925424",
+ "original_prompt": null,
+ "what_it_does": "Exports `IncidentReportHeatmap`: a tiny (200×386) SOC widget card on a black surface with a CUSTOM inline heatmap implementation (NOT reaviz) rendering 5 weeks × 5 incident types as colored grid cells with a yellow glow on the lightest cells, plus a custom inline SequentialLegend gradient (0→100) using the unifyvizWarm palette. Includes stubbed reaviz-like components (HeatmapSeries, LinearYAxis, etc.) that return null — the real rendering uses a CSS-grid-based custom Heatmap.",
+ "design_language": "Tiny SOC widget card on rounded-3xl black surface with the layered shadow stack. Custom CSS-grid heatmap with a 3-color warm scheme (#FFD440 glow → #F8A340 → #E84045) based on value thresholds (0-33, 34-66, 67+). Custom SequentialLegend as a vertical gradient. Yellow cells get a drop-shadow glow.",
+ "aesthetic": "tiny cybersecurity widget, custom DOM heatmap, warm palette, dark-only surface",
+ "components_breakdown": [
+  "IncidentReportHeatmap — named export; 200×386 custom-heatmap card on black",
+  "Heatmap — custom DOM heatmap component using CSS grid (NOT reaviz)",
+  "getColorForValue — module helper mapping value to color by thresholds",
+  "SequentialLegend — custom DOM legend component (vertical gradient 0→100)",
+  "LinearYAxis / LinearXAxis / LinearYAxisTickSeries / LinearXAxisTickSeries / LinearXAxisTickLabel / HeatmapSeries — stub components returning null (reaviz-API-compatible shims)",
+  "schemes — module-level color scheme definitions (unifyvizwarm)",
+  "heatmapXSmallSimpleBlocksData — module-level 5-week × 5-type dataset"
+ ],
+ "key_features": [
+  "CUSTOM inline heatmap implementation using CSS grid (NOT reaviz)",
+  "Value-threshold color mapping (0-33 yellow, 34-66 orange, 67+ red)",
+  "Glow drop-shadow on yellow (lightest) cells",
+  "Custom inline SequentialLegend with vertical gradient",
+  "Reaviz-API-compatible stub components for axis/series (return null)",
+  "5-week × 5-type incident dataset",
+  "Rotated -60° X-axis labels (absolute-positioned)",
+  "Heavy layered drop shadow stack, dark-only surface (bg-black, text-white)",
+  "Tiny 200×386 dimensions"
+ ],
+ "interactions": [],
+ "when_to_use": [
+  "Tiny chart-only widgets in SOC dashboards where reaviz is unavailable or unwanted",
+  "Sidebar/rail cells needing a single heatmap visualization",
+  "Static dark-mode dashboards without stats"
+ ],
+ "when_not_to_use": [
+  "Apps expecting actual reaviz (this uses custom DOM rendering)",
+  "Use cases requiring stats/CountUp or metrics list (none here)",
+  "Light-mode layouts (this card is dark-only)",
+  "Responsive layouts (fixed 200×386 — very small)"
+ ],
+ "accessibility_notes": "Heatmap cells are plain colored divs without text or aria labels — completely inaccessible to screen readers. No interactive controls. The 200px width and 8px font size make labels hard to read.",
+ "customization_guide": "Replace `heatmapXSmallSimpleBlocksData` with real data; color thresholds are hardcoded in `getColorForValue` — adjust for different value ranges. The reaviz-like stubs are decorative — you can ignore them. The fixed 200×386 dimensions can be relaxed for responsive layouts.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 131,
+ "tags": [
+  "heatmap",
+  "custom-implementation",
+  "incident-report",
+  "security",
+  "soc",
+  "data-viz",
+  "dark-mode",
+  "compact",
+  "widget",
+  "warm-palette",
+  "tiny",
+  "css-grid",
+  "no-reaviz"
+ ],
+ "similar_components": [
+  "reaviz/heat-map",
+  "reaviz/heat-map-middle",
+  "reaviz/incident-report"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

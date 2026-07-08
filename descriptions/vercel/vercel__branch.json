@@ -1,0 +1,86 @@
+{
+ "uid": "vercel/components/vercel/branch",
+ "name": "branch",
+ "slug": "branch",
+ "author": "vercel",
+ "source_path": "components/vercel/vercel__branch.tsx",
+ "url": "https://21st.dev/@vercel/components/branch",
+ "preview_url": "https://cdn.21st.dev/larsen66/branch/default/preview.1755159633826.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 31,
+ "likes": 0,
+ "bookmarks": 11,
+ "created_at": "2025-08-14T08:21:22.278191",
+ "original_prompt": "Here is Branch component",
+ "what_it_does": "A branch navigator for AI chat conversations — lets users cycle through alternative assistant responses to the same prompt. A React Context tracks `currentBranch`, `branches`, and `goToPrevious/goToNext` callbacks; `BranchMessages` renders only the active branch (hidden otherwise). A `BranchSelector` (only shown when >1 branch exists) presents prev/next chevron buttons and an 'N of M' pager.",
+ "design_language": "Vercel branch pager — size-7 rounded-full ghost buttons with chevron icons, tabular-nums 'N of M' counter in muted-foreground xs text. Aligned self-end with px-10 indentation to sit under the message bubble.",
+ "aesthetic": "AI conversation branch switcher, minimal pager",
+ "components_breakdown": [
+  "Branch — Context.Provider root tracking currentBranch and branches array",
+  "BranchMessages — renders only the active branch, syncs branches via useEffect",
+  "BranchSelector — flex row hidden when only 1 branch; aligns based on `from` role",
+  "BranchPrevious / BranchNext — size-7 ghost icon buttons with aria-labels and disabled state when ≤1 branch",
+  "BranchPage — tabular-nums 'N of M' span"
+ ],
+ "key_features": [
+  "Context-driven — any child can read/modify branch state via `useBranch`",
+  "Cyclic navigation: prev wraps to last, next wraps to first",
+  "Auto-hides selector when there's only one branch",
+  "Side-aware alignment: assistant branches align start, user aligns end",
+  "onBranchChange callback for parent sync"
+ ],
+ "interactions": [
+  "Click prev/next — switches the visible branch and wraps around",
+  "Branch pager label updates with current index"
+ ],
+ "when_to_use": [
+  "ChatGPT-style 'regenerate response' with branch navigation",
+  "A/B compare multiple AI outputs for the same prompt",
+  "Multi-turn conversation trees with sibling branches"
+ ],
+ "when_not_to_use": [
+  "Linear single-response chats",
+  "When you need full tree visualization — this only does pager nav"
+ ],
+ "accessibility_notes": "Prev/Next buttons have `aria-label='Previous branch'` / `'Next branch'` and disable when only one branch exists. The branch content swap is instant (no animation), so consider adding `aria-live` on the messages container.",
+ "customization_guide": "Pass `defaultBranch` and `onBranchChange` on the root. Buttons accept all shadcn Button props. The pager text format is fixed but easy to override in BranchPage.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "ai"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 213,
+ "tags": [
+  "branch",
+  "ai-sdk",
+  "shadcn",
+  "vercel",
+  "pager",
+  "conversation",
+  "navigation",
+  "context",
+  "primitive",
+  "chat"
+ ],
+ "similar_components": [
+  "vercel/message",
+  "vercel/conversation",
+  "vercel/inline-citation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

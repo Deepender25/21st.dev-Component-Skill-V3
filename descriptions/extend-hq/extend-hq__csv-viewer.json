@@ -1,0 +1,106 @@
+{
+ "uid": "extend-hq/components/extend-hq/csv-viewer",
+ "name": "csv-viewer",
+ "slug": "csv-viewer",
+ "author": "extend-hq",
+ "source_path": "components/extend-hq/extend-hq__csv-viewer.tsx",
+ "url": "https://21st.dev/@extend-hq/components/csv-viewer",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a CSV viewer using @glideapps/glide-data-grid with a Papa.parse-driven header/row model. Features a toolbar with upload, download, zoom (75%-200%), and optional search popover that batches 500 rows at a time and navigates A1-style cell results. Supports light/dark theme detection, single-cell selection, and a styled grid theme. Data is provided either inline via the data prop or via file upload.",
+ "design_language": "Polished shadcn-style viewer with Hugeicons toolbar (ArrowLeft/Right for search nav, Download01, MinusSignCircle, PlusSignCircle, MoreHorizontal, Search01, Upload01), themed Popover for search, DropdownMenu for actions, and a styled Glide data grid with header and row indicators. Dark mode auto-detected from prefers-color-scheme.",
+ "aesthetic": "enterprise data-grid viewer for CSV files",
+ "components_breakdown": [
+  "CsvViewer — exported main viewer component (data, search, className props)",
+  "CsvFileActionsMenu — internal menu for upload/download/clear actions",
+  "ToolbarTooltip — internal tooltip wrapper for toolbar buttons",
+  "CsvSearchPopover — internal popover with input, prev/next nav and result counter",
+  "useIsDarkTheme — internal hook reading prefers-color-scheme",
+  "Helper functions — parseDelimitedText, findCsvSearchResults, cellAddressToA1, downloadTextFile"
+ ],
+ "key_features": [
+  "Glide data grid for performant scrolling of large CSVs",
+  "Papa.parse with header mode for typed parsing",
+  "Debounced (300ms) batched search (500 rows/batch) with A1 cell results",
+  "Prev/next result navigation with current index counter",
+  "Zoom options 0.75x-2x via dropdown",
+  "Auto dark/light theme detection via prefers-color-scheme",
+  "Upload CSV from file and download current data",
+  "Single-cell selection via CompactSelection"
+ ],
+ "interactions": [
+  "Click cells to select (single-cell selection)",
+  "Click upload icon to load a CSV file",
+  "Click download icon to save the data",
+  "Type in search input to find matching cells (debounced)",
+  "Click prev/next to navigate search results",
+  "Zoom in/out via dropdown or +/- buttons"
+ ],
+ "when_to_use": [
+  "Data inspection UIs needing in-browser CSV viewing",
+  "Analytics dashboards that preview uploaded CSVs",
+  "Apps that already use glide-data-grid and want shadcn-style chrome"
+ ],
+ "when_not_to_use": [
+  "Apps not wanting the heavy @glideapps/glide-data-grid dependency",
+  "Read-write spreadsheet editing (this is a viewer)",
+  "Mobile-only contexts where dense data grids are awkward"
+ ],
+ "accessibility_notes": "Uses shadcn Button, Input, Popover, DropdownMenu, Tooltip and Select primitives which provide keyboard support and ARIA. The glide-data-grid component itself provides keyboard navigation. Search results are not announced via aria-live.",
+ "customization_guide": "Pass data as a CSV string and toggle search with the search prop. Override styling via className. The viewer uses csv-viewer-utils/* shadcn primitives — override those for retheming. Zoom options, search batch size and debounce are top-level constants.",
+ "dependencies": {
+  "runtime": [
+   "@glideapps/glide-data-grid",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons",
+   "papaparse"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 928,
+ "tags": [
+  "csv",
+  "data-grid",
+  "document-viewer",
+  "glide-data-grid",
+  "shadcn",
+  "hugeicons",
+  "papaparse",
+  "tailwind",
+  "use-client",
+  "search",
+  "file-viewer",
+  "table"
+ ],
+ "similar_components": [],
+ "variants": [
+  {
+   "uid": "extend-hq/extend-hq__csv-viewer__tsv",
+   "author": "extend-hq",
+   "name": "csv-viewer",
+   "slug": "csv-viewer",
+   "url": "https://21st.dev/@extend-hq/components/csv-viewer/tsv",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 2
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

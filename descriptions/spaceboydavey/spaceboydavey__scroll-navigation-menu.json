@@ -1,0 +1,88 @@
+{
+ "uid": "spaceboydavey/components/spaceboydavey/scroll-navigation-menu",
+ "name": "scroll-navigation-menu",
+ "slug": "scroll-navigation-menu",
+ "author": "spaceboydavey",
+ "source_path": "components/spaceboydavey/spaceboydavey__scroll-navigation-menu.tsx",
+ "url": "https://21st.dev/@spaceboydavey/components/scroll-navigation-menu",
+ "preview_url": "https://cdn.21st.dev/spaceboydavey/scroll-navigation-menu/default/preview.1752094423569.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 54,
+ "likes": 0,
+ "bookmarks": 92,
+ "created_at": "2025-07-09T20:53:46.807338",
+ "original_prompt": "Scroll to see the navbar transform into a floating hamburger menu",
+ "what_it_does": "A responsive navbar that starts as a full top navigation bar with logo, desktop menu items, and a mobile hamburger. When the user scrolls past 100px, the full navbar slides up and fades out while a floating circular hamburger button animates in at the top-right with a 360deg rotation. Clicking the floating button opens a centered modal menu with a backdrop blur, staggered item entrance, decorative pulsing dots, and a close button that rotates on hover.",
+ "design_language": "Modern shadcn-flavored navigation: fixed top navbar with backdrop-blur-md and bg-background/80, full-width border-b. The floating hamburger is a 14×14 bg-primary rounded-full shadow-lg button. The modal menu is a rounded-3xl bg-background border-border p-8 shadow-2xl card with staggered spring item entrance and decorative pulsing dots in two corners.",
+ "aesthetic": "Scroll-aware navbar-to-floating-hamburger transformation, modern SaaS/marketing flavor.",
+ "components_breakdown": [
+  "Component — exported root owning isScrolled (scrollY > 100), isMenuOpen, hoveredItem state and the useScroll listener",
+  "Full Navbar — fixed top motion.nav that slides up and fades when isScrolled",
+  "Floating Hamburger — motion.div that scales in when isScrolled with a 360deg rotation",
+  "Floating Menu — AnimatePresence-driven modal with backdrop, staggered itemVariants, and decorative pulsing dots",
+  "Demo content — 5 placeholder sections to demonstrate scroll behavior"
+ ],
+ "key_features": [
+  "Scroll-aware transformation: full navbar slides up at scrollY > 100, floating hamburger scales in",
+  "Floating hamburger rotates 360deg when scrolled and on hover",
+  "Staggered modal menu entrance with spring itemVariants (stiffness 400, damping 25)",
+  "Backdrop blur with bg-background/80 backdrop-blur-sm",
+  "Decorative pulsing dots in two corners with infinite keyframe animation",
+  "Hover indicator: motion.div with layoutId='navbar-hover' glides between desktop items"
+ ],
+ "interactions": [
+  "Scroll down past 100px — full navbar slides up and fades; floating hamburger appears with a rotation",
+  "Click floating hamburger (or mobile hamburger) — modal menu opens with staggered item entrance",
+  "Click backdrop or close button — modal closes with reverse stagger",
+  "Hover desktop items — muted bg-highlight glides between items via layoutId",
+  "Hover modal items — slides right by 10px and icon rotates 360deg"
+ ],
+ "when_to_use": [
+  "Marketing and SaaS landing pages with long-scroll content",
+  "Portfolios that want a memorable navbar-to-hamburger transformation",
+  "Any site where the navbar should get out of the way during scroll"
+ ],
+ "when_not_to_use": [
+  "Apps without next/link (the component uses Link from 'next/link')",
+  "Bundle-size-sensitive sites without framer-motion",
+  "Single-viewport pages where the scroll transformation never triggers"
+ ],
+ "accessibility_notes": "The floating hamburger is a button with no explicit aria-label or aria-expanded; the modal lacks role='dialog' and focus trap. Keyboard users can tab through but Escape to close is not wired. Add aria-label, aria-expanded, role='dialog', and Escape handling for production use.",
+ "customization_guide": "Pass menuItems[] (id, title, url, icon) to replace the defaults. Tune the scroll threshold (currently 100) inside the useMotionValueEvent callback. Override spring stiffness/damping via the variants objects. The demo sections can be removed for production use.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 357,
+ "tags": [
+  "navbar",
+  "navigation",
+  "scroll-animation",
+  "hamburger-menu",
+  "modal",
+  "framer-motion",
+  "marketing",
+  "responsive",
+  "interactive",
+  "modern"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

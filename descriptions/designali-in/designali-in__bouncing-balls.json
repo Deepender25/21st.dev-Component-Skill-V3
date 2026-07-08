@@ -1,0 +1,86 @@
+{
+ "uid": "designali-in/components/designali-in/bouncing-balls",
+ "name": "bouncing-balls",
+ "slug": "bouncing-balls",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__bouncing-balls.tsx",
+ "url": "https://21st.dev/@aliimam/components/bouncing-balls",
+ "preview_url": "https://cdn.21st.dev/designali-in/bouncing-balls/default/preview.1755877787304.png",
+ "video_url": "https://cdn.21st.dev/designali-in/bouncing-balls/default/video.1755877787304.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 93,
+ "likes": 0,
+ "bookmarks": 484,
+ "created_at": "2025-08-21T14:49:47.712351",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-viewport HTML5 canvas animation of N colored balls bouncing inside the window with configurable gravity, friction and bounce damping. When interactive, balls near the cursor enlarge up to interactionScale; when followMouse is enabled they are gently attracted toward the pointer. An optional trailAlpha < 1 produces motion trails by painting a translucent background each frame instead of clearing.",
+ "design_language": "Pure-canvas generative particle field — flat circles, no glow or shadows, transparent or solid backdrop. The look is determined entirely by the `colors` prop and physics tuning rather than CSS styling.",
+ "aesthetic": "Playful canvas particle playground with mouse-reactive scaling.",
+ "components_breakdown": [
+  "BouncingBalls: React component with a useRef canvas and a single useEffect running the simulation",
+  "Ball interface: shape with position, velocity, scale, rotation and a draw method",
+  "createBall: factory producing a Ball with the given color and radius",
+  "updateBall: per-frame physics (gravity, friction, boundary bounce, optional mouse attraction)",
+  "enlargeBalls: scales balls within interactionRadius of the cursor",
+  "animate: requestAnimationFrame loop drawing the scene with optional trail compositing"
+ ],
+ "key_features": [
+  "Configurable ball count, radius range, color palette and opacity",
+  "Physics knobs: gravity, friction, bounceDamping, speed",
+  "Mouse-reactive scaling within interactionRadius (with a softer 1.5× outer ring)",
+  "Optional mouse-attraction mode (followMouse)",
+  "Motion trails via trailAlpha < 1",
+  "Window resize handling"
+ ],
+ "interactions": [
+  "Mousemove enlarges nearby balls (and optionally attracts them)"
+ ],
+ "when_to_use": [
+  "Ambient interactive background for landing pages or playful product sites",
+  "Creative portfolio hero where motion should respond to the cursor",
+  "Demo / showcase screens that want a tactile, alive feel"
+ ],
+ "when_not_to_use": [
+  "On pages where CPU/GPU budget is tight (150 default balls × 60fps is non-trivial)",
+  "Behind dense text or forms where motion hurts readability",
+  "Accessibility-sensitive contexts without a reduced-motion fallback"
+ ],
+ "accessibility_notes": "Canvas is purely decorative and should be wrapped with aria-hidden; no prefers-reduced-motion guard exists, so it will keep animating regardless of user preference.",
+ "customization_guide": "Tune count, radius range, colors, gravity, friction, damping, interaction radius/scale, followMouse and trailAlpha via props. Restructuring would be needed for ball-to-ball collisions, gravity wells, or canvas sizing other than full window.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 228,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "particle",
+  "physics",
+  "interactive",
+  "mouse-tracking",
+  "playful",
+  "animation",
+  "client-only"
+ ],
+ "similar_components": [
+  "designali-in/floating-particles",
+  "designali-in/particle-animation",
+  "designali-in/animated-dots"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

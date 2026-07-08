@@ -1,0 +1,88 @@
+{
+ "uid": "TomIsLoading/components/TomIsLoading/vertical-accordion",
+ "name": "Vertical Accordion",
+ "slug": "vertical-accordion",
+ "author": "TomIsLoading",
+ "source_path": "components/TomIsLoading/TomIsLoading__vertical-accordion.tsx",
+ "url": "https://21st.dev/@TomIsLoading/components/vertical-accordion",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a horizontal accordion (on lg+) of four panels — Earn more, Play more, Keep track, Grow faster — where each collapsed panel shows a vertical-rotated title, an icon badge, and a diamond accent. Clicking a panel expands it to full width with a background image and a backdrop-blurred description overlay; only one panel is open at a time. On mobile the layout stacks vertically with height-based animations.",
+ "design_language": "Editorial image-driven accordion — collapsed panels are narrow button strips with vertical text and icon badges; expanded panel is a full-bleed image with a dark-blurred description card. Theme-aware (white/black flip) with a 45°-rotated diamond accent bridging collapsed panels.",
+ "aesthetic": "Magazine-style expandable feature panels with image backdrops.",
+ "components_breakdown": [
+  "VerticalAccordion (default export): section with theme-aware bg, renders four Panel instances from the items array",
+  "Panel: button + AnimatePresence-driven motion.div; collapsed shows vertical title, icon badge, diamond accent; expanded shows image bg + description overlay",
+  "useWindowSize: custom hook tracking window.innerWidth/innerHeight for responsive variant selection",
+  "panelVariants / panelVariantsSm: Framer Motion variants for desktop (width-based) vs mobile (height-based) expansion",
+  "descriptionVariants: opacity + y animation for the description overlay",
+  "items: array of four feature panels with id, title, Icon, imgSrc, description"
+ ],
+ "key_features": [
+  "Single-open accordion (clicking a panel closes the others)",
+  "Vertical-rotated titles on collapsed desktop panels (writing-mode: vertical-lr)",
+  "Responsive variants — width-based on lg+, height-based below lg",
+  "Backdrop-blurred description overlay over a background image",
+  "Theme-aware (white/black flip) including icon badge inversion",
+  "45°-rotated diamond accent bridging panels"
+ ],
+ "interactions": [
+  "Click collapsed panel: expands to full width/height with image bg + description",
+  "Click expanded panel: no-op (stays open)",
+  "Click different panel: previous collapses, new one expands"
+ ],
+ "when_to_use": [
+  "Product feature showcases",
+  "Editorial landing sections",
+  "Anywhere a magazine-style image accordion fits",
+  "Hero sections with multiple value props"
+ ],
+ "when_not_to_use": [
+  "Pages with strict reduced-motion requirements (no fallback)",
+  "Mobile-only contexts where vertical-stacking panels take too much height",
+  "Accessibility-strict contexts (panels are buttons but lack aria-expanded)"
+ ],
+ "accessibility_notes": "Each collapsed panel is a real `<button>` so it's keyboard-focusable and Enter/Space-activated, but there is no `aria-expanded` or `aria-controls` to convey state to screen readers. The expanded image has no alt text and the description is plain text without a heading.",
+ "customization_guide": "Replace the `items` array with your own panels (id, title, Icon, imgSrc, description). Tune the panel width/height transitions in `panelVariants`/`panelVariantsSm`. The 450px lg height is hardcoded — adjust to fit your images.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "react-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 218,
+ "tags": [
+  "accordion",
+  "vertical",
+  "image",
+  "framer-motion",
+  "responsive",
+  "editorial",
+  "marketing",
+  "ui",
+  "interactive",
+  "feature-panel",
+  "dark-mode"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

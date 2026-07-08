@@ -1,0 +1,84 @@
+{
+ "uid": "OrcDev/components/OrcDev/8bit-difficulty-select",
+ "name": "8bit-difficulty-select",
+ "slug": "8bit-difficulty-select",
+ "author": "OrcDev",
+ "source_path": "components/OrcDev/OrcDev__8bit-difficulty-select.tsx",
+ "url": "https://21st.dev/@OrcDev/components/8bit-difficulty-select",
+ "preview_url": "https://cdn.21st.dev/larsen66/8bit-difficulty-select/default/preview.1780360343590.png",
+ "video_url": "https://cdn.21st.dev/larsen66/8bit-difficulty-select/default/video.1780360343590.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 2,
+ "likes": 0,
+ "bookmarks": 1,
+ "created_at": "2026-06-01T00:00:00.000000",
+ "original_prompt": null,
+ "what_it_does": "Renders an 8-bit difficulty selector card with three buttons: EASY, NORMAL, HARD. Supports both controlled (value prop + onChange) and uncontrolled (defaultValue) usage. Selected button uses the 'default' button variant; others use 'secondary'. Layout switches between vertical (default) and horizontal via the `vertical` prop.",
+ "design_language": "Pixel-art difficulty picker. 8bitcn Card with centered header (CardTitle + optional CardDescription). Three 8bitcn Buttons in a flex layout (flex-col gap-4 vertical by default, flex-row horizontal). The selected button switches to variant='default' (filled foreground); unselected use variant='secondary' for a clear active/inactive contrast.",
+ "aesthetic": "8-bit RPG difficulty select — three chunky pixel buttons with one selected.",
+ "components_breakdown": [
+  "DifficultySelect (default export): client component managing selected state (controlled or uncontrolled)",
+  "Difficulty type: 'easy' | 'normal' | 'hard'",
+  "DifficultySelectProps: value?, defaultValue?, onChange?, title?, description?, vertical?",
+  "Card / CardHeader / CardTitle / CardDescription / CardContent: 8bitcn card primitives",
+  "Button x3: EASY / NORMAL / HARD 8bitcn buttons with active-state variant switching"
+ ],
+ "key_features": [
+  "Controlled (value + onChange) and uncontrolled (defaultValue) modes auto-detected via `value !== undefined`",
+  "Three difficulty options: easy / normal / hard (default normal)",
+  "Vertical (default) or horizontal (`vertical={false}`) button layout",
+  "Active button uses variant='default' (filled); inactive use variant='secondary'",
+  "Optional description under the title via `description` prop"
+ ],
+ "interactions": [
+  "Click a button to select that difficulty (fires onChange callback)",
+  "In controlled mode the parent drives the selected state via `value`",
+  "Buttons inherit 8bitcn default hover/active/focus states"
+ ],
+ "when_to_use": [
+  "Game start screen letting the player choose difficulty",
+  "Settings panel for retro-themed games",
+  "Any 'pick one of three' selector where the pixel-art aesthetic fits"
+ ],
+ "when_not_to_use": [
+  "Apps without the 8bitcn Card/Button primitives installed",
+  "Selectors needing more than three options — only easy/normal/hard are supported",
+  "Form contexts needing native form semantics — there's no hidden input or name prop"
+ ],
+ "accessibility_notes": "Buttons are real <button> elements but the selected state is only conveyed visually (via variant swap) — should add aria-pressed='true' on the active button or use a radiogroup role for proper screen-reader semantics. No keyboard arrow-key navigation between options.",
+ "customization_guide": "Use as controlled (`value` + `onChange`) or uncontrolled (`defaultValue`). Toggle `vertical` for layout. Override `title` / `description` for the header. To add more difficulty levels, edit the JSX (the three buttons are hard-coded rather than mapped from an array).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 87,
+ "tags": [
+  "difficulty-select",
+  "selector",
+  "8bit",
+  "retro",
+  "pixel-art",
+  "rpg",
+  "game-ui",
+  "card",
+  "button",
+  "controlled-component"
+ ],
+ "similar_components": [
+  "OrcDev/8bit-select",
+  "OrcDev/8bit-main-menu"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,88 @@
+{
+ "uid": "larsen66/components/larsen66/navigation-menu",
+ "name": "navigation-menu",
+ "slug": "navigation-menu",
+ "author": "larsen66",
+ "source_path": "components/larsen66/larsen66__navigation-menu.tsx",
+ "url": "https://21st.dev/@reapollo/components/navigation-menu",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-14T14:45:47.750704",
+ "original_prompt": null,
+ "what_it_does": "Renders a fixed-top centered pill navigation bar that auto-collapses into a small 3rem-wide menu icon when the user scrolls down past 150px, and re-expands when they scroll back up past an 80px threshold. Expanded state shows the brand logo, four nav links (Home, About, Services, Contact) with staggered spring entrance, and a Menu icon that fades in/out. Collapsed state shows only the Menu icon, scales on hover/tap, and re-expands on click.",
+ "design_language": "Floating glassmorphism pill nav with backdrop-blur, border, and shadow. Uses shadcn background/foreground/muted-foreground tokens. Motion is choreographed via framer-motion variants with spring damping for organic expansion and staggered children reveal. The collapsed state resembles a macOS dock item.",
+ "aesthetic": "Floating auto-collapsing glass pill navbar with spring motion.",
+ "components_breakdown": [
+  "AnimatedNavFramer — Main export managing scroll-driven expand/collapse state via useScroll + useMotionValueEvent",
+  "containerVariants — Expanded/collapsed variants for nav width and staggered children",
+  "logoVariants — Brand logo fade/rotate animation between states",
+  "itemVariants — Nav link stagger animation",
+  "collapsedIconVariants — Menu icon scale/fade in collapsed state"
+ ],
+ "key_features": [
+  "Scroll-driven collapse using framer-motion useScroll and useMotionValueEvent",
+  "80px scroll-back threshold to re-expand after collapsing",
+  "Spring-based width and opacity transitions with staggerChildren",
+  "Collapsed nav ignores pointer events on links but re-expands on click anywhere",
+  "whileHover scale 1.1 and whileTap scale 0.95 on collapsed pill",
+  "shadcn/ui Button background tokens for theming"
+ ],
+ "interactions": [
+  "Scroll down past 150px collapses the nav into a 3rem menu icon",
+  "Scroll up past 80px threshold re-expands the nav",
+  "Click on collapsed pill re-expands immediately",
+  "Click on expanded nav link stops propagation and navigates",
+  "Hover on collapsed pill scales up; tap scales down"
+ ],
+ "when_to_use": [
+  "Marketing sites that want a low-profile sticky nav",
+  "Long-scroll landing pages where preserving viewport space matters",
+  "Glassmorphism-themed sites with framer-motion already installed"
+ ],
+ "when_not_to_use": [
+  "Apps requiring always-visible nav links (collapsed state hides all labels)",
+  "Sites without framer-motion or shadcn/ui setup",
+  "Accessibility-critical contexts needing persistent visible navigation"
+ ],
+ "accessibility_notes": "Nav links are real <a> elements with text content, but the collapsed state sets pointer-events-none on the link container, making keyboard users unable to reach links without first clicking the collapsed pill. No aria-expanded is set on the toggle, and the collapsed Menu icon button has no aria-label.",
+ "customization_guide": "Edit the navItems array to change links, and tune EXPAND_SCROLL_THRESHOLD and the 150px collapse threshold for different scroll behaviors. The container width '3rem' in collapsed variant and the spring damping/stiffness values can be adjusted for different motion feel.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 153,
+ "tags": [
+  "navbar",
+  "navigation",
+  "framer-motion",
+  "scroll-animation",
+  "glassmorphism",
+  "pill",
+  "collapsible",
+  "marketing",
+  "shadcn",
+  "sticky",
+  "spring-animation"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

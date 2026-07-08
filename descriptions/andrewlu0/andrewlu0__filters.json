@@ -1,0 +1,90 @@
+{
+ "uid": "andrewlu0/components/andrewlu0/filters",
+ "name": "AnimateChangeInHeight",
+ "slug": "filters",
+ "author": "andrewlu0",
+ "source_path": "components/andrewlu0/andrewlu0__filters.tsx",
+ "url": "https://21st.dev/@andrewlu0/components/filters",
+ "preview_url": "https://cdn.21st.dev/user_2sUpDx8JMTC3m5cKaN6Z3Uhc8Q4/filters/default/preview.1740483874850.png",
+ "video_url": "",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 1023,
+ "likes": 36,
+ "bookmarks": 875,
+ "created_at": "2025-02-23T22:44:23.960591",
+ "original_prompt": "A Linear inspired component to add / edit filters",
+ "what_it_does": "Renders a flexible filter-chip UI for task management (Status, Assignee, Labels, Priority, Due/Created/Updated date) with per-filter operator dropdown (is, is not, is any of, include, exclude, before, after), multi-select value combobox with animated height changes, and a remove button. Includes enums for FilterType, FilterOperator, Status, Assignee, Labels, Priority, DueDate plus a FilterIcon mapper for ~20 icons.",
+ "design_language": "Linear/Notion-inspired minimal filter chips with muted backgrounds, hairline gaps between filter type/operator/value/remove, lucide-react icons (Calendar, Circle*, Signal*, Tag, UserCircle), and AnimateChangeInHeight wrapper for smooth popover resizing.",
+ "aesthetic": "Linear-style filter chips with multi-select combobox.",
+ "components_breakdown": [
+  "Filters (root)",
+  "AnimateChangeInHeight (ResizeObserver-driven height animation wrapper)",
+  "FilterOperatorDropdown (DropdownMenu with type-specific operators)",
+  "FilterValueCombobox (Popover + Command with multi-select)",
+  "FilterValueDateCombobox (Popover + Command with single-select)",
+  "FilterIcon (switch over ~20 enum values to render appropriate lucide icon)"
+ ],
+ "key_features": [
+  "7 filter types × ~11 operators with type-specific operator sets",
+  "multi-select value combobox with animated height changes (AnimateChangeInHeight)",
+  "single-select date combobox variant",
+  "filter-operator mapping based on filter type + value count (e.g. multi-value status → IS_ANY_OF)",
+  "AnimatePresence-driven icon transitions in trigger",
+  "filterViewToFilterOptions lookup table for value lists"
+ ],
+ "interactions": [
+  "click operator dropdown selects operator",
+  "click value combobox opens popover with search + checkbox items",
+  "click checkbox in popover toggles value",
+  "click X button removes filter"
+ ],
+ "when_to_use": [
+  "task/ticket management UIs",
+  "Linear/Notion-style filter bars",
+  "advanced search interfaces"
+ ],
+ "when_not_to_use": [
+  "simple single-filter UIs (overkill)",
+  "mobile (compact desktop-oriented)"
+ ],
+ "accessibility_notes": "Uses shadcn/ui primitives (Popover, DropdownMenu, Command) which provide keyboard navigation. Checkbox is shadcn/ui. Filter chips lack aria-label on the remove button. Combobox search input has placeholder but no label.",
+ "customization_guide": "Pass filters + setFilters (Dispatch<SetStateAction<Filter[]>>). FilterType, FilterOperator, Status, Assignee, Labels, Priority, DueDate enums are exported — extend with your domain values. filterViewToFilterOptions record maps filter types to value lists. filterOperators function defines which operators apply per filter type.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 657,
+ "tags": [
+  "filter",
+  "command-palette",
+  "shadcn",
+  "combobox",
+  "task-management",
+  "linear",
+  "motion",
+  "tailwind",
+  "interactive",
+  "ui-primitive"
+ ],
+ "similar_components": [
+  "al11o/inline-dropdown",
+  "andrewlu0/sidebar",
+  "amanshakya1808/notification-center"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,86 @@
+{
+ "uid": "larsen66/components/larsen66/cobe-globe",
+ "name": "COBE Globe",
+ "slug": "cobe-globe",
+ "author": "larsen66",
+ "source_path": "components/larsen66/larsen66__cobe-globe.tsx",
+ "url": "https://21st.dev/@reapollo/components/cobe-globe",
+ "preview_url": "https://cdn.21st.dev/larsen66/cobe-globe/default/preview.1760453142930.png",
+ "video_url": "https://cdn.21st.dev/larsen66/cobe-globe/default/video.1760453142930.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-14T14:45:47.750704",
+ "original_prompt": null,
+ "what_it_does": "Renders a draggable, auto-rotating 3D globe on a 2D canvas using the cobe library, with configurable markers and arcs rendered as labeled floating tooltips anchored to canvas positions via CSS Anchor Positioning. Dragging the canvas pauses auto-rotation, applies inertia-based velocity, and clamps theta tilt; releasing resumes rotation and fades the canvas in. Marker and arc labels appear/disappear based on visibility CSS variables cobe writes per marker.",
+ "design_language": "Minimal data-visualization aesthetic with a soft off-white glow, monochrome dark markers, and monospace uppercase pill labels with little triangle pointers. The globe is presented on transparent backgrounds so it composes over any backdrop. Subtle 1.2s opacity fade-in gives the canvas a graceful mount.",
+ "aesthetic": "Editorial data-viz globe with monochrome tooltips and CSS Anchor Positioning.",
+ "components_breakdown": [
+  "Globe — Main export; manages canvas, pointer drag handlers, inertia/velocity state, and cobe lifecycle",
+  "Marker tooltip — Absolutely positioned div with bottom-anchor and pointer triangle, opacity-tied to --cobe-visible-<id>",
+  "Arc tooltip — Same pattern but white-background, anchored to --cobe-arc-<id>"
+ ],
+ "key_features": [
+  "cobe-powered WebGL-less globe with markers and arcs",
+  "Drag-to-rotate with pointer events, velocity inertia, and theta clamping",
+  "CSS Anchor Positioning ties HTML labels to globe-space marker positions",
+  "Configurable markerColor, baseColor, arcColor, glowColor, mapBrightness, and more via props",
+  "ResizeObserver fallback defers init until canvas has nonzero width",
+  "Auto-resume rotation on pointer up; grab/grabbing cursor feedback"
+ ],
+ "interactions": [
+  "Pointer down on canvas switches cursor to grabbing and pauses auto-rotation",
+  "Pointer move while dragging updates phi/theta offset based on delta",
+  "Pointer up commits drag offset, resumes rotation, and applies velocity decay",
+  "Touch-action: none prevents browser gesture interference"
+ ],
+ "when_to_use": [
+  "Geographic data dashboards showing office locations or traffic routes",
+  "Marketing heroes that want a tactile, draggable earth visual",
+  "Documentation pages illustrating arc connectivity between regions"
+ ],
+ "when_not_to_use": [
+  "Browsers without CSS Anchor Positioning support — labels will not anchor correctly",
+  "Static infographic contexts where a flat map would be clearer",
+  "Performance-sensitive mobile pages where canvas redraws are costly"
+ ],
+ "accessibility_notes": "The canvas has no role or label and the tooltips are pointer-events-none with opacity-driven visibility, making them inaccessible to screen readers. Keyboard users cannot rotate the globe; consider adding an aria-label and a text alternative list of marker locations.",
+ "customization_guide": "Pass markers and arcs arrays with location tuples and labels, and override any of the color/size/speed props. The label styling (background, font, padding) is hardcoded inline and can be edited per tooltip block, but the CSS Anchor Positioning integration depends on cobe writing the --cobe-visible-<id> variables, which is not configurable.",
+ "dependencies": {
+  "runtime": [
+   "cobe"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 324,
+ "tags": [
+  "globe",
+  "3d",
+  "cobe",
+  "map",
+  "data-viz",
+  "draggable",
+  "markers",
+  "arcs",
+  "css-anchor-positioning",
+  "interactive",
+  "dashboard"
+ ],
+ "similar_components": [
+  "larsen66/cobe-globe-cdn"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

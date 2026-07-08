@@ -1,0 +1,92 @@
+{
+ "uid": "xordev/components/xordev/lanterns",
+ "name": "lanterns",
+ "slug": "lanterns",
+ "author": "xordev",
+ "source_path": "components/xordev/xordev__lanterns.tsx",
+ "url": "https://21st.dev/@xordev/components/lanterns",
+ "preview_url": null,
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 8,
+ "likes": 0,
+ "bookmarks": 25,
+ "created_at": "2025-09-03T09:00:52.620659",
+ "original_prompt": "Here is Lanterns component",
+ "what_it_does": "A WebGL2 fullscreen raymarched 'Lanterns' shader — 50 iterations cast a ray, offset Z by `+t`, compute a 2D SDF from `length(vec2(length(cos(sin(.5*p) + p).xy + 1) - 2, min(d = p.z - t + 9, d*.1)*.5))`. Color accumulates `(sin(p.y + vec4(6,1,2,3)) + 2) / d / z`, tanh-compressed with `/50`.",
+ "design_language": "Black fullscreen canvas. Output is a constellation of lantern-like glowing forms suspended in space — the SDF combines a 2D cosine structure with a Z-modulated min, producing nested orb shapes.",
+ "aesthetic": "raymarched floating lantern constellation, 50 iterations",
+ "components_breakdown": [
+  "Component (default) — fixed inset-0 container",
+  "ShaderCanvas (internal) — robust WebGL2 runner",
+  "SHADER_SRC — 50-iter raymarcher with 2D-cosine SDF + Z-modulated min",
+  "VERT_SRC — fullscreen triangle"
+ ],
+ "key_features": [
+  "50-iter raymarcher with composite 2D SDF",
+  "Z-scroll via `p.z + t` (positive direction)",
+  "Nested sin/cos: `length(cos(sin(.5*p) + p).xy + 1) - 2`",
+  "Z-modulated min: `min(d = p.z - t + 9, d*.1)*.5`",
+  "Color palette: `sin(p.y + vec4(6,1,2,3)) + 2` (sine offset by Y)",
+  "Tanh tonemap `/50`"
+ ],
+ "interactions": [
+  "Auto-animates via iTime",
+  "Mouse tracked (unused)",
+  "Context loss/recovery handled"
+ ],
+ "when_to_use": [
+  "Festival/celebration themed backgrounds",
+  "Showcase of nested sin/cos SDF composition",
+  "Anywhere floating lantern-like orbs fit"
+ ],
+ "when_not_to_use": [
+  "Mobile — 50 iterations with nested trig is heavy",
+  "Where the warm color palette clashes with brand"
+ ],
+ "accessibility_notes": "Decorative canvas. No aria-hidden. No reduced-motion respect.",
+ "customization_guide": "Edit SHADER_SRC. The `.5*p` frequency in `sin(.5*p)` controls lantern size. The `+9` offset in `p.z - t + 9` controls depth. The vec4(6,1,2,3) palette offset changes hue.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 256,
+ "tags": [
+  "shader",
+  "webgl2",
+  "glsl",
+  "raymarching",
+  "lanterns",
+  "constellation",
+  "shadertoy",
+  "fullscreen",
+  "animation",
+  "background"
+ ],
+ "similar_components": [
+  "xordev/raidal-2",
+  "xordev/radial-shader",
+  "xordev/neutrino"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

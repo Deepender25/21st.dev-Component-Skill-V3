@@ -1,0 +1,85 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/product-card",
+ "name": "product-card",
+ "slug": "product-card",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__product-card.tsx",
+ "url": "https://21st.dev/@ravikatiyar/product-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-07-18T08:39:24.159896",
+ "original_prompt": null,
+ "what_it_does": "A forwardRef ProductHighlightCard with a 3D tilt effect that follows the mouse — rotating up to ±10deg on X and Y axes via spring physics. A radial primary-colored glow tracks the mouse inside the card, a diagonal grid texture fills the inner panel with a radial mask, and a product image floats at -right-12 -bottom-12 with translateZ(50px) for parallax depth. On image hover, it scales 1.1x and shifts +10x -20y.",
+ "design_language": "shadcn/ui-flavored 3D tilt card with preserve-3d transforms, a hairline diagonal grid texture masked by a radial ellipse, and a cursor-following radial glow in primary color. Typography uses 4xl tracking-tight bold titles paired with xs muted-foreground descriptions for a modern SaaS product card feel.",
+ "aesthetic": "3D tilt product card, mouse-following glow, shadcn highlight tile",
+ "components_breakdown": [
+  "ProductHighlightCard — forwardRef main card with category+icon, title+description, and floating product image",
+  "Mouse handlers — onMouseMove updates useMotionValue mouseX/Y, onMouseLeave resets to 0",
+  "useTransform hooks — map mouse position to rotateX/Y (±10deg) and glow position/opacity",
+  "useSpring — applies spring physics (stiffness 300, damping 20) to rotation for smoothness"
+ ],
+ "key_features": [
+  "3D tilt via useMotionValue + useSpring + useTransform mapping mouse to rotateX/Y (±10deg)",
+  "Cursor-following radial glow in primary color with opacity tied to mouse X",
+  "Diagonal grid texture with radial-ellipse mask on the inner panel",
+  "Floating product image at translateZ(50px) for parallax depth",
+  "Image hover scales 1.1x and shifts +10x -20y via spring physics",
+  "preserve-3d transformStyle on both card and inner panel"
+ ],
+ "interactions": [
+  "Move the mouse over the card to tilt it in 3D and track the glow",
+  "Hover the product image to scale it 1.1x and shift it diagonally",
+  "Mouse leave resets tilt to neutral"
+ ],
+ "when_to_use": [
+  "Product showcase cards where 3D tilt reinforces premium feel",
+  "Marketing highlight tiles with a hero product image",
+  "shadcn/ui-based sites needing a tactile, mouse-driven hero card"
+ ],
+ "when_not_to_use": [
+  "Mobile-only contexts — tilt and glow rely on mouse movement",
+  "Accessibility-strict contexts — mouse-driven 3D has no keyboard equivalent",
+  "Performance-sensitive grids — multiple spring-driven cards can be GPU-heavy"
+ ],
+ "accessibility_notes": "The 3D tilt and glow are mouse-only with no keyboard equivalent. Image alt text comes from the imageAlt prop. No reduced-motion guard on the spring animations.",
+ "customization_guide": "Pass categoryIcon, category, title, description, imageSrc, and imageAlt via props. Adjust the useTransform ranges ([0, 350] for mouse, ±10 for rotation) to control tilt sensitivity; swap hsl(var(--primary)) in the glow background to recolor.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 108,
+ "tags": [
+  "product-card",
+  "3d-tilt",
+  "mouse-tracking",
+  "framer-motion",
+  "glow-effect",
+  "shadcn",
+  "hover-animation",
+  "spring",
+  "parallax",
+  "marketing",
+  "highlight-card"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

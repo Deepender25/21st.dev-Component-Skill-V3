@@ -1,0 +1,90 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/shader-background",
+ "name": "shader-background",
+ "slug": "shader-background",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__shader-background.tsx",
+ "url": "https://21st.dev/@thanh/components/shader-background",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/shader-background/default/preview.1748699860662.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/shader-background/default/video.1748699860662.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 1446,
+ "likes": 0,
+ "bookmarks": 1602,
+ "created_at": "2025-05-31T13:57:48.806949",
+ "original_prompt": "a raw WebGL animated grid-and-plasma shader background",
+ "what_it_does": "Renders a fixed full-screen background using raw WebGL (no Three.js) running a custom fragment shader that draws a perspective grid plus 16 animated plasma lines with traveling circle markers. The shader is compiled and linked manually with helper functions, then re-rendered each frame via requestAnimationFrame. It fills the viewport and sits behind all other content via a negative z-index canvas.",
+ "design_language": "Synthwave grid aesthetic — a dark indigo-to-violet background with crisp white axis lines, soft-edged plasma ribbons, and a subtle traveling-circle motif. It reads like a Tron / vaporwave hybrid with mathematical precision. No foreground chrome; the shader itself is the design.",
+ "aesthetic": "Vaporwave synthwave grid background for retro-futurist or tech demos.",
+ "components_breakdown": [
+  "ShaderBackground (default export) — initializes raw WebGL context, compiles vertex + fragment shaders, animates a full-screen triangle strip with a time-driven uniform"
+ ],
+ "key_features": [
+  "Hand-rolled WebGL with manual shader compilation, linking, and error reporting",
+  "Fragment shader with 16 plasma lines, grid axis, major/minor periodic grid lines, and circle markers",
+  "Warp distortion via `random()` cosine-sum function applied to both axes",
+  "Canvas resizes to window with proper viewport updates",
+  "Fixed positioning with -z-10 so it sits behind any foreground content"
+ ],
+ "interactions": [
+  "No user interaction — animation runs continuously based on elapsed time",
+  "Window resize updates canvas dimensions and WebGL viewport"
+ ],
+ "when_to_use": [
+  "Retro-futurist marketing pages or synthwave-themed portfolios",
+  "Web3 / crypto landing pages that want a hypnotic moving backdrop",
+  "Demos or product launch pages where the background sets the mood",
+  "Anywhere a lightweight (no Three.js dependency) WebGL background is preferred"
+ ],
+ "when_not_to_use": [
+  "Pages requiring reduced-motion accessibility support",
+  "Battery-sensitive mobile contexts — full-window shaders drain fast",
+  "Information-dense layouts where the busy background competes with text"
+ ],
+ "accessibility_notes": "Purely decorative with no semantic elements or pause for prefers-reduced-motion. The motion is constant and could be distracting for motion-sensitive users.",
+ "customization_guide": "Tune lineColor (vec4), gridColor, bgColor1/bgColor2 in the fragment shader constants block to retheme. Adjust linesPerGroup, scale, warpFrequency, and warpAmplitude to control density and turbulence. Speed is governed by overallSpeed multiplied through lineSpeed, warpSpeed, and offsetSpeed.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 223,
+ "tags": [
+  "background-effect",
+  "shader",
+  "webgl",
+  "grid",
+  "synthwave",
+  "vaporwave",
+  "animated",
+  "marketing",
+  "hero",
+  "canvas",
+  "plasma"
+ ],
+ "similar_components": [
+  "minhxthanh/animated-shader-background",
+  "minhxthanh/background-grid-beam",
+  "minhxthanh/dynamic-wave-canvas-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

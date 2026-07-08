@@ -1,0 +1,106 @@
+{
+ "uid": "xordev/components/xordev/atc-shader",
+ "name": "atc-shader",
+ "slug": "atc-shader",
+ "author": "xordev",
+ "source_path": "components/xordev/xordev__atc-shader.tsx",
+ "url": "https://21st.dev/@xordev/components/atc-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 46,
+ "likes": 0,
+ "bookmarks": 202,
+ "created_at": "2025-09-03T07:45:11.197236",
+ "original_prompt": "Here is ATC shader component",
+ "what_it_does": "A compact WebGL2 fragment shader ('ATC') that raymarches a 50-iteration 3D fractal — each iteration normalizes the fragment coordinate, applies a matrix-rotated XZ slice driven by sine waves, and accumulates color via cos() modulated by depth and exponential decay. The output is tanh-compressed to keep colors in gamut. Rendered to a full-viewport canvas with a `<pre>` overlay for compile errors.",
+ "design_language": "Pure black fullscreen canvas, neon-green-on-black error overlay. No UI chrome — just the shader. The visual output is a flowing organic fractal in shades determined by the cosine palette.",
+ "aesthetic": "demoscene/shadertoy fractal art, fullscreen",
+ "components_breakdown": [
+  "ShaderDemo_ATC (default) — React component with useEffect-driven WebGL2 setup",
+  "vertSrc — minimal passthrough vertex shader (a_pos → gl_Position)",
+  "fragSrc — GLSL ES 3.00 fragment shader with vec3 raymarcher loop",
+  "compile/link helpers — throw-based error reporting to <pre> overlay"
+ ],
+ "key_features": [
+  "WebGL2 with `premultipliedAlpha: false`",
+  "DPR-aware resize (clamped 1–2)",
+  "Custom tanh fallback (`tanh1` / `tanh4`) for compatibility",
+  "mat2 multiplication for XZ plane rotation per iteration",
+  "Error overlay (<pre> with green text) shows shader compile/link failures",
+  "Fullscreen triangle strip (6 vertices, 2 triangles)"
+ ],
+ "interactions": [
+  "Auto-animates via u_time uniform",
+  "Window resize updates u_res uniform",
+  "No user input (mouse, keyboard) wired"
+ ],
+ "when_to_use": [
+  "Fullscreen background art for creative sites",
+  "Shadertoy-style demos in a React app",
+  "Learning reference for raw WebGL2 + GLSL ES 3.00"
+ ],
+ "when_not_to_use": [
+  "Production pages needing broad GPU support — WebGL2 only",
+  "Mobile — 50-iteration raymarching is GPU-heavy",
+  "Anywhere text/content needs to be readable on top"
+ ],
+ "accessibility_notes": "Canvas is purely decorative but has no `aria-hidden='true'`. The animation runs continuously with no `prefers-reduced-motion` respect. Provide a static fallback for SR users.",
+ "customization_guide": "Edit `fragSrc` to swap the shader — the WebGL boilerplate is generic. Adjust the loop iteration count (`5e1` = 50) for performance vs detail. The tanh fallback is only used here for compatibility; native tanh is available in GLSL ES 3.00.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 126,
+ "tags": [
+  "shader",
+  "webgl2",
+  "glsl",
+  "raymarching",
+  "fractal",
+  "demoscene",
+  "shadertoy",
+  "fullscreen",
+  "animation",
+  "background"
+ ],
+ "similar_components": [
+  "xordev/hive",
+  "xordev/shield-shader",
+  "waleedkibhen/silk-background-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#0f0",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(1.0,2.0,6.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#0f0). Find/replace in source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 2
+ }
+}

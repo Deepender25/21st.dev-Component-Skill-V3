@@ -1,0 +1,85 @@
+{
+ "uid": "Codehagen/components/Codehagen/display-cards",
+ "name": "DisplayCards",
+ "slug": "display-cards",
+ "author": "Codehagen",
+ "source_path": "components/Codehagen/Codehagen__display-cards.tsx",
+ "url": "https://21st.dev/@Codehagen/components/display-cards",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a stack of three skewed display cards (icon + title + description + date) that fan out diagonally on hover. The default layout uses CSS grid `[grid-area:stack]` so all cards occupy the same cell, then translates each one outward (translate-x-16/translate-x-32 and matching y offsets) with greyscale and a translucent overlay that fades on hover. The container fades in on mount via Tailwind's `animate-in fade-in-0` utilities. Each card has a `-skew-y-[8deg]` tilt for a dynamic preview-stack feel.",
+ "design_language": "Skewed, fanned-out card stack with a gradient mask on the right edge of each card (the `after:` pseudo creates a left-to-right fade from background to transparent). Muted backdrop-blur surface (`bg-muted/70`) with a 2px border that brightens on hover. The default cards progressively translate outward and rotate into place on hover, with greyscale lifting to full color.",
+ "aesthetic": "Playful marketing hero card stack; iOS-app-store preview aesthetic.",
+ "components_breakdown": [
+  "DisplayCards — default export, accepts an optional cards array (falls back to three defaults)",
+  "DisplayCard — internal card with icon, title, description, date slots and an `after:` gradient pseudo-element"
+ ],
+ "key_features": [
+  "Three stacked cards via CSS grid `[grid-area:stack]`",
+  "Skewed (-skew-y-[8deg]) card tilt for dynamic feel",
+  "Hover fans the stack out diagonally with progressive translate",
+  "Greyscale-to-color reveal on hover via `grayscale-[100%] hover:grayscale-0`",
+  "Translucent overlay (`before:bg-background/50`) that fades on hover",
+  "Container fade-in on mount (animate-in fade-in-0 duration-700)",
+  "Customizable via cards prop (each card is a DisplayCardProps object)"
+ ],
+ "interactions": [
+  "Hover any card — fans the stack outward and reveals full color",
+  "Mouse leave — cards return to the stacked greyscale state"
+ ],
+ "when_to_use": [
+  "Marketing hero sections showcasing app screenshots or feature previews",
+  "Portfolio sites that want a fanned-out card stack",
+  "Product landing pages with multiple highlighted offerings",
+  "Anywhere a playful 3-card reveal-on-hover fits the brand"
+ ],
+ "when_not_to_use": [
+  "Content-heavy cards that need to be readable simultaneously — only one is fully visible at rest",
+  "Mobile UIs where the skewed + translated layout would overflow the viewport",
+  "Serious enterprise contexts where the playful skew feels off-brand"
+ ],
+ "accessibility_notes": "The hover-only reveal means keyboard and touch users can't trigger the fan-out. The skewed transform may cause text rendering issues for users with motion sensitivity. Consider a static alternative for keyboard focus.",
+ "customization_guide": "Pass a `cards` array of DisplayCardProps (icon, title, description, date, plus className for per-card positioning). The default cards' className strings are where the translate/greyscale/before-overlay magic lives — clone and tweak to change the fan-out geometry. The skew angle (`-skew-y-[8deg]`) and gradient direction are in the DisplayCard className.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 70,
+ "tags": [
+  "card-stack",
+  "marketing",
+  "hero",
+  "hover-animation",
+  "skewed",
+  "fanned-out",
+  "display-card",
+  "playful",
+  "landing-page",
+  "tailwind"
+ ],
+ "similar_components": [
+  "Codehagen/hero",
+  "Codehagen/hero-badge"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

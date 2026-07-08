@@ -1,0 +1,90 @@
+{
+ "uid": "sshahaider/components/sshahaider/lazy-image",
+ "name": "lazy-image",
+ "slug": "lazy-image",
+ "author": "sshahaider",
+ "source_path": "components/sshahaider/sshahaider__lazy-image.tsx",
+ "url": "https://21st.dev/@efferd/components/lazy-image",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 61,
+ "likes": 0,
+ "bookmarks": 93,
+ "created_at": "2025-09-07T15:25:34.303783",
+ "original_prompt": "A lightweight lazy-loading image with a skeleton shimmer and smooth fade-in.\nSupports placeholders, in-view loading, and responsive aspect ratios out of the box.",
+ "what_it_does": "A lazy-loading image component that wraps an <img> in an AspectRatio container and shows a pulsing accent-colored skeleton until the image loads. It supports an in-view mode (using framer-motion's useInView with once:true) that defers setting the src until the container enters the viewport, a fallback src on error, and a 2-second opacity fade-in on load.",
+ "design_language": "Functional skeleton-fade aesthetic — bg-accent/30 animate-pulse placeholder behind the image, full-bleed object-cover img with rounded-lg border, and a long 2000ms opacity transition for a soft crossfade once loaded.",
+ "aesthetic": "Quiet utility component for progressive image loading.",
+ "components_breakdown": [
+  "LazyImage — exported image wrapper with in-view loading + skeleton",
+  "AspectRatio — shadcn aspect-ratio container (props: ratio)",
+  "Skeleton layer — absolute pulse div with opacity transition tied to isLoading",
+  "<img> — lazy/async-decoded image with onLoad/onError handlers and fetchPriority"
+ ],
+ "key_features": [
+  "In-view deferring via framer-motion useInView (once: true)",
+  "Pulsing skeleton placeholder (bg-accent/30 animate-pulse)",
+  "2-second opacity fade-in once loaded (duration-2000 transition)",
+  "Fallback src on error",
+  "Configurable aspect ratio via the `ratio` prop",
+  "fetchPriority high when in-view mode, low otherwise",
+  "loading=lazy and decoding=async on the img"
+ ],
+ "interactions": [
+  "Image src is set either immediately or when scrolled into view (in-view mode)",
+  "Skeleton pulses until onLoad fires (or onError triggers fallback)",
+  "Image fades from opacity-0 to opacity-100 over 2s on load",
+  "Cached images are detected via imgRef.current.complete and instantly marked loaded"
+ ],
+ "when_to_use": [
+  "Blog cards, galleries, or any grid of images that should defer loading",
+  "Long landing pages where off-screen images shouldn't fetch eagerly",
+  "Apps needing graceful fallback when remote images 404"
+ ],
+ "when_not_to_use": [
+  "Critical above-the-fold hero images (use eager loading instead)",
+  "Layouts where the AspectRatio wrapper breaks your CSS",
+  "Apps without framer-motion installed (useInView is required)"
+ ],
+ "accessibility_notes": "The <img> carries the consumer-provided alt text, and decorative states (skeleton) are visual-only. fetchPriority and loading=lazy are passed through correctly. Ensure alt text is meaningful when the image conveys content.",
+ "customization_guide": "Pass ratio (e.g. 16/9), src, alt, and optional fallback + inView + className. The skeleton color and the fade duration are tuned via bg-accent/30 and duration-2000 — override via the AspectRatioClassName and className props. To disable in-view deferring, omit the inView prop.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "@/components/ui/aspect-ratio"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 102,
+ "tags": [
+  "image",
+  "lazy-load",
+  "skeleton",
+  "fade-in",
+  "in-view",
+  "framer-motion",
+  "shadcn",
+  "aspect-ratio",
+  "performance",
+  "placeholder",
+  "utility"
+ ],
+ "similar_components": [
+  "sshahaider/blog-section",
+  "sshahaider/avatar-uploader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

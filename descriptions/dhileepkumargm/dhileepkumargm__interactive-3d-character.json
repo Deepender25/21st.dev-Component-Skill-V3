@@ -1,0 +1,87 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/interactive-3d-character",
+ "name": "interactive-3d-character",
+ "slug": "interactive-3d-character",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__interactive-3d-character.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/interactive-3d-character",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/interactive-3d-character/default/preview.1758729456168.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/interactive-3d-character/default/video.1758729456168.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 84,
+ "created_at": "2025-09-24T15:34:32.158654",
+ "original_prompt": "An interactive 3D character that blinks, looks around, and follows the cursor with its head and body.",
+ "what_it_does": "Dynamically loads Zdog (a pseudo-3D canvas library) and GSAP's TweenMax from CDNs, then builds a green-skinned 3D character with head, eyes (with highlights and tear trails), mouth, lips, body, arms and legs. The character blinks randomly, looks around when idle, and tracks the cursor with head/body rotation; it can also be drag-rotated via Zdog's dragRotate option.",
+ "design_language": "Playful, organic 3D mascot with HSL-based green skin tones (hsl(120, 40%, 80%) etc.) and glossy tear-blue tears (hsla(195, 75%, 60%, 0.7)). The character is constructed entirely from Zdog shapes (strokes, beziers, hemispheres) giving it a flat-pseudo-3D toy-like look.",
+ "aesthetic": "Quirky character / mascot animation piece.",
+ "components_breakdown": [
+  "InteractiveCharacter (default): owns the canvas, loads Zdog+GSAP scripts, builds the model, runs the animation frame and registers mouse listeners",
+  "createCharacterModel(illo): assembles head/eye/mouth/lip/body/arm/leg Zdog shapes and returns animatable part refs",
+  "setupAnimations: breathing scale + recursive random blink via TweenMax yoyo",
+  "setupEventListeners: idle look-around + cursor-follow with reset after 2s of inactivity"
+ ],
+ "key_features": [
+  "CDN-loaded Zdog + GSAP/TweenMax (no bundled deps)",
+  "Recursive random-blink tween with random 2-8s delays",
+  "Idle look-around behavior with randomized head/body rotation",
+  "Cursor-follow tracking with reset to look-around after 2s of no movement",
+  "dragRotate enabled for direct model rotation",
+  "Cleanup of animation frame, listeners and TweenMax killAll"
+ ],
+ "interactions": [
+  "Mouse move rotates head and body toward the cursor (with smoothing)",
+  "After 2s of no mouse movement the character returns to idle look-around",
+  "Drag on canvas rotates the entire illustration (Zdog dragRotate)",
+  "Random blinking continues throughout"
+ ],
+ "when_to_use": [
+  "Playful brand mascots on landing pages",
+  "404 / empty-state pages with character presence",
+  "Demo reels for Zdog-based pseudo-3D characters"
+ ],
+ "when_not_to_use": [
+  "Offline or strict-CSP environments (Zdog+GSAP loaded from CDN at runtime)",
+  "Performance-constrained mobile contexts (canvas re-renders every frame)",
+  "Pages where prefers-reduced-motion must be honored (motion is continuous)"
+ ],
+ "accessibility_notes": "The canvas has no role or aria-label; treat as decorative. The character motion is continuous and may be problematic for motion-sensitive users — there is no prefers-reduced-motion handling.",
+ "customization_guide": "Edit the PALETTE object to recolor skin, eyes, tears and lips. Adjust tween durations / delays in setupAnimations and setupEventListeners for different pacing. Add or remove shapes in createCharacterModel to change the character's anatomy.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 222,
+ "tags": [
+  "character",
+  "mascot",
+  "zdog",
+  "gsap",
+  "3d",
+  "interactive",
+  "mouse-tracking",
+  "animation",
+  "playful",
+  "canvas"
+ ],
+ "similar_components": [
+  "dhileepkumargm/poor-ghost",
+  "dhileepkumargm/living-origami-bg"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

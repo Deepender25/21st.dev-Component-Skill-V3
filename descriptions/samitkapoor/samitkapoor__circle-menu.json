@@ -1,0 +1,86 @@
+{
+ "uid": "samitkapoor/components/samitkapoor/circle-menu",
+ "name": "circle-menu",
+ "slug": "circle-menu",
+ "author": "samitkapoor",
+ "source_path": "components/samitkapoor/samitkapoor__circle-menu.tsx",
+ "url": "https://21st.dev/@samitkapoor/components/circle-menu",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": "A circular navigation menu that expands items in a circle around a central button with smooth animations and hover effects.",
+ "what_it_does": "Renders a circular navigation menu where a central trigger button (Menu/X icons) expands items in a ring around it. Items are positioned via pointOnCircle math, animate to their ring position with staggered springs on open, and snap back to center on close. On close, the trigger performs a shake + scale-and-color-morph animation while the item ring rotates -360deg and blurs. Each item shows a label tooltip on hover.",
+ "design_language": "Compact 250px circle menu with bg-foreground trigger (default), bg-muted items, and text-foreground labels. Framer-motion useAnimationControls sequences the close animation: shake on the trigger, scale + color-mix transition on the trigger button, and a -360deg rotate+blur on the item ring. Spring physics (stiffness 300, damping 30) on item movement.",
+ "aesthetic": "circular expanding menu with shake-and-spin close animation",
+ "components_breakdown": [
+  "CircleMenu — named-export wrapper managing isOpen state and the close-rotation animation",
+  "MenuTrigger — central button with shake on close, scale-and-color-morph sequence and icon crossfade",
+  "MenuItem — ring-positioned button with hover label tooltip and spring entrance"
+ ],
+ "key_features": [
+  "Items positioned via pointOnCircle math (theta = 2π·i/n - π/2)",
+  "Staggered spring entrance (openStagger 0.02 per item) and exit (closeStagger 0.07)",
+  "Close animation: trigger shakes (translateX keyframes) + scales up with color-mix toward background",
+  "Item ring rotates -360deg with blur on close, then snaps back",
+  "Hover scale 1.1 on items with label tooltip",
+  "Icon crossfade on trigger (Menu ↔ X) with blur filter transition",
+  "Configurable openIcon and closeIcon props",
+  "Items as anchor links with href"
+ ],
+ "interactions": [
+  "Click the central trigger to expand/collapse the ring",
+  "Hover an item to scale it up and reveal its label",
+  "Click an item to navigate to its href",
+  "Close animation shakes the trigger and rotates the ring -360deg"
+ ],
+ "when_to_use": [
+  "Floating action menus on dashboards or creative apps",
+  "Mobile-style radial menus for quick actions",
+  "Anywhere a memorable expanding circle menu fits the brand"
+ ],
+ "when_not_to_use": [
+  "Apps needing many menu items — the circle layout fits ~5-8 comfortably",
+  "Accessibility-critical contexts — radial layouts are unusual for keyboard users"
+ ],
+ "accessibility_notes": "Items are anchor links with labels that appear on hover (not focus), so keyboard users won't see labels. The trigger is a button but lacks aria-expanded. No keyboard shortcut to toggle. Consider adding aria-expanded and aria-label to the trigger.",
+ "customization_guide": "Pass items as an array of {label, icon, href} plus optional openIcon and closeIcon. Tune CONSTANTS (itemSize 48, containerSize 250, openStagger 0.02, closeStagger 0.07) for different sizing/feel. The close animation sequence in MenuTrigger's closeAnimation is the main 'craft' lever — adjust scaleTransition values or color-mix percentages for a different feel.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 302,
+ "tags": [
+  "menu",
+  "circular",
+  "radial",
+  "framer-motion",
+  "spring-animation",
+  "shake",
+  "rotation",
+  "animation",
+  "lucide-react",
+  "floating"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

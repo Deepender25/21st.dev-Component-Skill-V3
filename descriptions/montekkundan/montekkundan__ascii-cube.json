@@ -1,0 +1,81 @@
+{
+ "uid": "montekkundan/components/montekkundan/ascii-cube",
+ "name": "ascii-cube",
+ "slug": "ascii-cube",
+ "author": "montekkundan",
+ "source_path": "components/montekkundan/montekkundan__ascii-cube.tsx",
+ "url": "https://21st.dev/@montekkundan/components/ascii-cube",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an ASCII-art rotating cube in a 120x60 character grid using a software 3D pipeline: per-face point sampling, 3-axis rotation, perspective projection and a z-buffer. Each of the 6 cube faces uses a distinct ASCII character (@, $, ~, #, ;, +) and optional face color (red/green/yellow/blue/purple/orange). Edges are drawn as '+' characters. Configurable via wireframe, color, axis, backfaceCulling, incrementSpeed and per-axis rotation speeds.",
+ "design_language": "Retro terminal / demoscene aesthetic — ASCII art cube rendered in a monospace <pre> with optional per-face colors. The 6 faces use distinct characters (@$~#;+) so the cube reads even in monochrome, and edges are drawn with '+' for a wireframe overlay. Configurable axis rotation (x/y/z/xy/xz/yz/xyz) and per-axis speeds.",
+ "aesthetic": "Retro terminal ASCII-art rotating cube",
+ "components_breakdown": [
+  "CubeAnimation (default export) — main component holding frame state, A/B/C rotation state, and the renderFrame function",
+  "renderFrame — software 3D pipeline: face sampling → 3-axis rotation → perspective projection → z-buffer → ASCII buffer → JSX",
+  "Interval loop — setInterval(30ms) increments rotation and re-renders"
+ ],
+ "key_features": [
+  "120x60 character ASCII grid in a monospace <pre>",
+  "6 cube faces with distinct ASCII chars (@$~#;+) and optional colors (red/green/yellow/blue/purple/orange)",
+  "3-axis rotation (X, Y, Z) with configurable per-axis speeds (speedA, speedB, speedC)",
+  "Configurable axis selection ('x', 'y', 'z', 'xy', 'xz', 'yz', 'xyz')",
+  "Perspective projection (DISTANCE_FROM_CAM=4, K1=27)",
+  "Z-buffer for correct depth sorting",
+  "Optional backface culling (solid cube vs see-through)",
+  "Optional wireframe mode (edges only)",
+  "Optional edge overlay ('+' chars) on top of filled faces",
+  "Configurable incrementSpeed for face sampling density (lower = denser)"
+ ],
+ "interactions": [],
+ "when_to_use": [
+  "Retro / terminal-themed hero backgrounds",
+  "Demoscene-style portfolio pieces",
+  "404 / loading screens with a nostalgic vibe",
+  "Anywhere an ASCII-art 3D animation fits the brand"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices (setInterval re-renders 7200 spans every 30ms)",
+  "Apps where the retro aesthetic clashes with the brand",
+  "Pages requiring reduced-motion (no fallback — the cube spins unconditionally)"
+ ],
+ "accessibility_notes": "The cube is purely decorative ASCII art in a <pre> with no semantic content or aria-label. The continuous setInterval re-render is heavy and has no prefers-reduced-motion fallback. Consider adding aria-hidden='true' and a reduced-motion check that disables the interval.",
+ "customization_guide": "Tune wireframe, color, speedA/B/C, axis, backfaceCulling, incrementSpeed and edges props. The FACE_CHARS, FACE_COLORS, CUBE_WIDTH, DISTANCE_FROM_CAM and K1 constants at the top of the file control the cube's appearance and projection. Adjust W and H for a different grid size.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 219,
+ "tags": [
+  "ascii-art",
+  "3d",
+  "cube",
+  "retro",
+  "terminal",
+  "demoscene",
+  "animation",
+  "background-effect",
+  "software-3d",
+  "z-buffer"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

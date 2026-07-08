@@ -1,0 +1,80 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/cursor-follower",
+ "name": "cursor-follower",
+ "slug": "cursor-follower",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__cursor-follower.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/cursor-follower",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A two-dot custom cursor: a small solid dot that follows the mouse with 0.2 lerp smoothness, and a larger outline ring that trails more slowly (0.1 lerp). When the mouse enters any a/button/img/input/textarea/select element, the ring expands from 28px to 44px. The component returns null during SSR and mounts a pointer-events-none fixed overlay on the client.",
+ "design_language": "Minimal custom cursor: a tiny solid dot plus a thin outline ring, both using current-color (black on light, white on dark via the dark: variant). The ring grows on hover over interactive elements — classic desktop-app cursor feedback.",
+ "aesthetic": "minimal two-dot custom cursor",
+ "components_breakdown": [
+  "Component (named export): owns mouse, dot and border-dot position refs; runs a requestAnimationFrame lerp loop; attaches mousemove globally and mouseenter/leave on all interactive elements; renders the dot and ring in a fixed overlay"
+ ],
+ "key_features": [
+  "Two-element cursor: solid dot (0.2 lerp) + outline ring (0.1 lerp) for natural trailing",
+  "Ring expands from 28px to 44px when hovering interactive elements (a, button, img, input, textarea, select)",
+  "SSR-safe (returns null when window is undefined)",
+  "pointer-events-none fixed overlay at z-50 so it never blocks clicks",
+  "Dark-mode aware via Tailwind dark: variants"
+ ],
+ "interactions": [
+  "Move the mouse to drive both dots with different lerp speeds",
+  "Hover any a/button/img/input/textarea/select to expand the ring",
+  "Window mousemove drives the positions via a requestAnimationFrame loop"
+ ],
+ "when_to_use": [
+  "Portfolio or agency sites that want a branded custom cursor",
+  "Marketing pages where desktop cursor feedback adds polish",
+  "Pages where hiding the native cursor and replacing it with a custom one fits the brand"
+ ],
+ "when_not_to_use": [
+  "Apps requiring strict accessibility — custom cursors can hurt keyboard and screen-reader users",
+  "Mobile-first sites where the cursor never appears anyway",
+  "Performance-critical pages where a global rAF loop is undesirable"
+ ],
+ "accessibility_notes": "The component does not hide the native cursor (no `cursor: none` is set), which is good for accessibility — both the native and custom cursor will show. However, it adds a global rAF loop and event listeners that never respect prefers-reduced-motion. The hover-detection relies on document.querySelectorAll which can be expensive on large pages.",
+ "customization_guide": "Tune the trailing feel via DOT_SMOOTHNESS (0.2) and BORDER_DOT_SMOOTHNESS (0.1). Change the hover-expand sizes via the 28px / 44px values in the ring style. Adjust colors by editing the dark:bg-white bg-black and dark:border-white border-black Tailwind classes. To hide the native cursor, add `cursor-none` to body or a wrapper, but consider accessibility first.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 101,
+ "tags": [
+  "cursor",
+  "custom-cursor",
+  "mouse-follower",
+  "lerp",
+  "hover-effect",
+  "interaction",
+  "marketing",
+  "portfolio",
+  "client-side"
+ ],
+ "similar_components": [
+  "uilayout.contact/spotlight-cursor",
+  "uilayout.contact/arrow-cursor",
+  "uilayout.contact/cursor-gradient"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

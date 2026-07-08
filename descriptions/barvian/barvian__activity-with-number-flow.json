@@ -1,0 +1,94 @@
+{
+ "uid": "barvian/components/barvian/activity-with-number-flow",
+ "name": "NumberFlow",
+ "slug": "NumberFlow",
+ "author": "barvian",
+ "source_path": "components/barvian/barvian__activity-with-number-flow.tsx",
+ "url": "https://21st.dev/@barvian/components/NumberFlow",
+ "preview_url": "https://cdn.21st.dev/barvian/NumberFlow/default/preview.1747927018820.png",
+ "video_url": "https://cdn.21st.dev/barvian/NumberFlow/default/video.1747927018820.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-22T14:36:59.121977",
+ "original_prompt": "NumberFlow",
+ "what_it_does": "Renders a Twitter/X-style activity bar with four actions (views, reposts, likes, bookmarks) where each metric is a NumberFlow animated number that smoothly counts toward new values. Each action button has a colored hover state (emerald for repost, pink for like, blue for bookmark), a circular hover background, and a spring-bounce active scale. Liked/reposted/bookmarked states fill the icon and tint the color.",
+ "design_language": "Minimal social activity bar with four flex-1 cells, ~size-4/5 icons, ~text-[0.8125rem]/sm text, and per-action accent colors (emerald/pink/blue). Uses clsx for conditional classes, lucide-react for icons (ChartNoAxesColumn, Repeat, Heart, Bookmark, Share). NumberFlow numbers use compact notation with trunc rounding for large counts.",
+ "aesthetic": "Twitter/X-style social activity bar with animated NumberFlow counts.",
+ "components_breakdown": [
+  "Activity (default export) - top-level activity bar",
+  "Views cell - icon + NumberFlow (no button)",
+  "Repost button - Repeat icon + NumberFlow with emerald hover/active",
+  "Like button - Heart icon + NumberFlow with pink hover/active",
+  "Bookmark button - Bookmark icon + NumberFlow with blue hover/active",
+  "Share icon - decorative (no count)"
+ ],
+ "key_features": [
+  "Four action cells: views (display only), repost, like, bookmark",
+  "NumberFlow animated counts with compact notation (e.g. 1.2K, 3.4M) and trunc rounding",
+  "Per-action accent colors (emerald/pink/blue) with circular hover backgrounds",
+  "Spring-bounce active scale on icon press (group-active:scale-80%/85%)",
+  "Liked/reposted/bookmarked states fill the icon (fill-current) and tint the color",
+  "Configurable onLike, onRepost, onBookmark callbacks"
+ ],
+ "interactions": [
+  "Click repost to fire onRepost (toggles reposted state)",
+  "Click like to fire onLike (toggles liked state)",
+  "Click bookmark to fire onBookmark (toggles bookmarked state)",
+  "NumberFlow continuously animates toward new counts"
+ ],
+ "when_to_use": [
+  "Social post activity bars (likes, reposts, views, bookmarks)",
+  "Feed items needing animated count updates",
+  "Engagement UIs with multi-action toggles",
+  "Twitter/X-style social apps"
+ ],
+ "when_not_to_use": [
+  "Apps without @number-flow/react installed",
+  "Static activity displays (no animation needed)",
+  "Non-social contexts where the icon set doesn't apply"
+ ],
+ "accessibility_notes": "Action buttons are real <button> elements with onClick handlers. The circular hover background is decorative. The liked/reposted/bookmarked state is conveyed only via color and fill, which may not be perceivable for color-blind users; consider adding aria-pressed. NumberFlow renders semantic text, so screen readers perceive counts.",
+ "customization_guide": "Pass likes, reposts, views, bookmarks (numbers), liked, reposted, bookmarked (booleans), and onLike, onRepost, onBookmark callbacks. The compact format (notation: 'compact', compactDisplay: 'short', roundingMode: 'trunc') is hard-coded. The accent colors (emerald/pink/blue) can be retuned via className overrides.",
+ "dependencies": {
+  "runtime": [
+   "@number-flow/react",
+   "clsx",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 105,
+ "tags": [
+  "activity",
+  "social",
+  "number-flow",
+  "animation",
+  "likes",
+  "reposts",
+  "bookmarks",
+  "twitter",
+  "minimal",
+  "dark-mode",
+  "interactive",
+  "engagement"
+ ],
+ "similar_components": [
+  "barvian/NumberFlow",
+  "barvian/slider-number-flow"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

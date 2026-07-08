@@ -1,0 +1,170 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/living-fluid-hero",
+ "name": "living-fluid-hero",
+ "slug": "living-fluid-hero",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__living-fluid-hero.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/living-fluid-hero",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/living-fluid-hero/default/preview.1758729093427.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/living-fluid-hero/default/video.1758729093427.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 81,
+ "created_at": "2025-09-24T15:30:03.539701",
+ "original_prompt": "A hero with a living fluid 3D shape that reacts to mouse movement.",
+ "what_it_does": "A full-screen hero that mounts a react-three-fiber canvas rendering a high-poly icosahedron displaced by 3D simplex noise and repelled by the mouse, with a Fresnel-tinted fragment shader and a Bloom post-processing pass. Per-character animated headline ('Experience the Flow') overlays the canvas with a pill-shaped CTA, and colors flip between orange (light) and purple (dark) based on prefers-color-scheme.",
+ "design_language": "Editorial-tech hero with a soft 3D fluid blob (icosahedron, 64 detail) lit by Fresnel, additive-blended in dark mode for a glowing jelly look. Typography is tracking-tight bold sans; the CTA is a pill button in orange (light) or outlined purple (dark).",
+ "aesthetic": "Generative-3D hero with an organic-blob centerpiece.",
+ "components_breakdown": [
+  "LivingFluidHero (default export): composes the r3f Canvas, HeroNav and animated headline/CTA",
+  "HeroNav: top motion-animated minimal nav with a '~' logo and 'Fluid' wordmark",
+  "FluidScene: icosahedron mesh with a custom FluidMaterial (shaderMaterial from drei) and useFrame-driven uTime/uMouse updates",
+  "FluidMaterial (drei shaderMaterial): vertex shader with 3D simplex noise displacement + mouse repulsion; fragment shader with Fresnel + 2-color mix",
+  "Bloom post-processing via @react-three/postprocessing EffectComposer"
+ ],
+ "key_features": [
+  "drei shaderMaterial for the fluid effect (uTime, uMouse, uColorA, uColorB uniforms)",
+  "3D simplex noise vertex displacement with mouse-distance repulsion",
+  "Fresnel-based color mixing in the fragment shader",
+  "Bloom post-processing for glow",
+  "prefers-color-scheme aware colors (orange light / purple dark) and blending mode",
+  "Per-character framer-motion headline cascade"
+ ],
+ "interactions": [
+  "Mouse move lerps uMouse uniform to repel the blob's surface",
+  "Headline letters fade up sequentially after 1.5s delay",
+  "CTA scales/colors on hover via tailwind transitions"
+ ],
+ "when_to_use": [
+  "Creative-tech / AI / Web3 product heroes wanting a 'living' centerpiece",
+  "Showcases of r3f + drei + postprocessing stacks",
+  "Brand sites that want a tactile, organic motion"
+ ],
+ "when_not_to_use": [
+  "Mobile-only contexts where 64-detail icosahedron + bloom is expensive",
+  "Strict CSP / SSR-only environments (Canvas is client-rendered)",
+  "Pages requiring reduced-motion accommodation without extra work"
+ ],
+ "accessibility_notes": "Headline uses semantic h1/p and the CTA is a <button>, but the canvas has no role/aria-label. Continuous noise displacement may be problematic for motion-sensitive users.",
+ "customization_guide": "Swap the headline string in LivingFluidHero's headline variable. Recolor the fluid by editing the uColorA/uColorB THREE.Color values in FluidScene. Adjust the noise scale (2.5) and displacement strength (0.3) in the vertex shader for different surface character.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "@react-three/fiber",
+   "@react-three/drei",
+   "@react-three/postprocessing",
+   "three",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 226,
+ "tags": [
+  "hero",
+  "three-js",
+  "react-three-fiber",
+  "bloom",
+  "shader",
+  "noise",
+  "interactive",
+  "mouse-tracking",
+  "dark-mode",
+  "marketing"
+ ],
+ "similar_components": [
+  "dhileepkumargm/crystal-forge-hero",
+  "dhileepkumargm/retrying",
+  "dhileepkumargm/living-fluid-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#4b0082",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#8a2be2",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ff5e00",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ffae00",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "bg-orange-500",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-orange-600",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-purple-500/10",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-purple-500/20",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "border-purple-400/30",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "text-orange-500",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "text-purple-400",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "text-slate-300",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(0.0,0.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "inline-hex",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses Tailwind color classes (bg-orange-500, bg-orange-600, bg-purple-500/10, bg-purple-500/20, border-purple-400/30). Find/replace these strings in the source. Contains inline hex colors (#4b0082, #8a2be2, #ff5e00, #ffae00). Find/replace in source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 13
+ }
+}

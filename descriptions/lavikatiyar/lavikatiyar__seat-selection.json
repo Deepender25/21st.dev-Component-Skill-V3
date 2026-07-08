@@ -1,0 +1,91 @@
+{
+ "uid": "lavikatiyar/components/lavikatiyar/seat-selection",
+ "name": "seat-selection",
+ "slug": "seat-selection",
+ "author": "lavikatiyar",
+ "source_path": "components/lavikatiyar/lavikatiyar__seat-selection.tsx",
+ "url": "https://21st.dev/@lavikatiyar/components/seat-selection",
+ "preview_url": "https://cdn.21st.dev/lavikatiyar/seat-selection/default/preview.1760843807459.png",
+ "video_url": "https://cdn.21st.dev/lavikatiyar/seat-selection/default/video.1760843807460.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-19T01:30:07.459072",
+ "original_prompt": "",
+ "what_it_does": "A movie/theater seat-selection UI. Renders a curved 'SCREEN' visual at the top, then a vertical list of seat categories (each with name + INR price + GST), and per category a grid of rows with seats. Seats can be available, selected, occupied, or spacers. Clicking an available seat toggles selection via a callback; occupied seats are disabled.",
+ "design_language": "Cinema-booking pattern with a curved screen (border-bottom-radius 50% + glow), category-grouped seat blocks wrapped in cards, and color-coded seat states (card/accent for available, primary for selected, muted+opacity-50 for occupied). Framer Motion staggers rows and seats in, plus spring hover/tap on each seat.",
+ "aesthetic": "Movie theater seat map with curved screen and staggered seats",
+ "components_breakdown": [
+  "SeatSelection: exported component composing Screen + category/row/seat grid",
+  "Screen: internal curved screen visual with 'SCREEN' label",
+  "Seat: internal memoized motion.button for an individual seat (handles available/selected/occupied + spacer)",
+  "SeatInfo/SeatRowInfo/SeatCategoryInfo: exported TypeScript interfaces for layout shape"
+ ],
+ "key_features": [
+  "Curved SCREEN visual with glow shadow",
+  "Category-grouped seat blocks with INR pricing + GST",
+  "Four seat states: available, selected, occupied, spacer",
+  "Spring hover (scale 1.1, y -2) and tap (scale 0.9) feedback on available/selected seats",
+  "Staggered row + seat entrance animation",
+  "aria-label per seat ('Seat A1, available') and aria-pressed for selected",
+  "Spacer seats for aisles (aria-hidden)"
+ ],
+ "interactions": [
+  "Click an available seat: invokes onSeatSelect(seatId) — caller toggles selectedSeats",
+  "Hover an available/selected seat: lifts and scales up",
+  "Tap a seat: scales down (tap feedback)",
+  "Occupied seats: disabled, no interaction"
+ ],
+ "when_to_use": [
+  "Movie or event ticket booking flows",
+  "Theater or auditorium seat maps",
+  "Anywhere a category-grouped seat grid fits",
+  "Booking UI needing visual seat states"
+ ],
+ "when_not_to_use": [
+  "General reservation systems without a physical layout",
+  "Mobile screens too narrow for grids (seats are 8–10px squares)",
+  "Apps avoiding Framer Motion"
+ ],
+ "accessibility_notes": "Strong a11y: each seat is a real button with aria-label including its id and status, aria-pressed when selected, disabled when occupied. Spacers are aria-hidden. Focus-visible ring is wired. Category headings use h3.",
+ "customization_guide": "layout (SeatCategoryInfo[]), selectedSeats[], occupiedSeats[], onSeatSelect, className are props. Seat sizes (w-8/h-8 md:w-10/h-10) and the curved screen styling are fixed in classes. To support other currencies, change the Intl.NumberFormat call.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 170,
+ "tags": [
+  "seat-selection",
+  "booking",
+  "theater",
+  "movie",
+  "grid",
+  "framer-motion",
+  "tailwind",
+  "shadcn",
+  "spring-animation",
+  "stagger-animation",
+  "accessibility"
+ ],
+ "similar_components": [
+  "lavikatiyar/offers-carousel",
+  "lavikatiyar/card-7",
+  "lavikatiyar/form"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

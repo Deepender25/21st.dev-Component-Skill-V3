@@ -1,0 +1,89 @@
+{
+ "uid": "trophyso/components/trophyso/achievement-list",
+ "name": "achievement-list",
+ "slug": "achievement-list",
+ "author": "trophyso",
+ "source_path": "components/trophyso/trophyso__achievement-list.tsx",
+ "url": "https://21st.dev/@trophyso/components/achievement-list",
+ "preview_url": "https://cdn.21st.dev/larsen66/achievement-list/default/preview.1779974055123.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 6,
+ "likes": 0,
+ "bookmarks": 74,
+ "created_at": "2026-05-28T13:14:18.460688",
+ "original_prompt": "",
+ "what_it_does": "Renders a vertical list of achievements, each as a row with a badge image or Trophy icon fallback, achievement name, description, and an optional SVG progress ring showing percentage complete. Locked achievements can be styled via lockedStyle prop (grayscale, silhouette, or hidden), and rows become interactive buttons when onAchievementClick is provided.",
+ "design_language": "Clean list-card pattern with cva-driven gap and column variants. Each row is a bordered rounded-2xl card with flex alignment; progress rings use SVG circles with strokeDasharray to render arcs. Locked achievements are visually muted via grayscale filter or brightness-0 silhouette.",
+ "aesthetic": "Xbox/PlayStation achievement list, trophy cabinet with progress indicators.",
+ "components_breakdown": [
+  "AchievementList (forwardRef) — list container with cva variants",
+  "achievementListVariants — cva config for columns (2/3/4/auto) and gap (sm/default/lg)",
+  "Achievement row — badge image or Trophy fallback, name, description, progress ring",
+  "Progress ring — SVG circle with computed dashOffset"
+ ],
+ "key_features": [
+  "Three badge sizes (sm/default/lg) controlling badge, icon, and progress ring dimensions",
+  "Three locked styles: grayscale, silhouette (brightness-0 opacity-30), hidden",
+  "SVG progress ring with percentage label centered inside",
+  "Keyboard activation via Enter/Space when onAchievementClick is provided",
+  "role=button with tabIndex when clickable, otherwise role=listitem",
+  "Progress clamped to 0-100 with rounding to integer percent"
+ ],
+ "interactions": [
+  "Click row → onAchievementClick callback (when provided)",
+  "Enter/Space on focused row → onAchievementClick callback",
+  "Cursor pointer when clickable"
+ ],
+ "when_to_use": [
+  "Achievement gallery pages on gaming or learning platforms",
+  "Trophy cabinet views where each achievement needs description and progress",
+  "Profile pages showing earned + locked achievements in one list",
+  "Compact mobile layouts where each row gives full context"
+ ],
+ "when_not_to_use": [
+  "Space-constrained grid layouts (use achievement-grid instead)",
+  "Single highlighted achievement (use achievement-badge alone)",
+  "When you need filter/sort controls — this is pure rendering"
+ ],
+ "accessibility_notes": "Uses role=list/listitem with aria-label='Achievements'. When clickable, switches to role=button with tabIndex=0 and keyboard handlers. Badge images have alt text, decorative icons are aria-hidden, and progress rings are aria-hidden with visible percentage text.",
+ "customization_guide": "Columns and gap variants control layout density. badgeSize and lockedStyle props handle most presentation tweaks. The progress ring math (size, stroke) is parameterized by badgeSize maps — to change ring colors edit the stroke values (currently var(--primary) and hsl(var(--muted))).",
+ "dependencies": {
+  "runtime": [
+   "class-variance-authority",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 221,
+ "tags": [
+  "achievement",
+  "list",
+  "gamification",
+  "progress-ring",
+  "badge",
+  "trophy",
+  "cva-variants",
+  "dashboard",
+  "trophyso",
+  "locked-state"
+ ],
+ "similar_components": [
+  "trophyso/achievement-grid",
+  "trophyso/achievement-badge",
+  "trophyso/achievement-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

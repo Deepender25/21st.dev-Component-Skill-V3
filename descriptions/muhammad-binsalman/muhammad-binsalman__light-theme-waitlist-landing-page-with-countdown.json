@@ -1,0 +1,158 @@
+{
+ "uid": "muhammad-binsalman/components/muhammad-binsalman/light-theme-waitlist-landing-page-with-countdown",
+ "name": "light-theme-waitlist-landing-page-with-countdown",
+ "slug": "light-theme-waitlist-landing-page-with-countdown",
+ "author": "muhammad-binsalman",
+ "source_path": "components/muhammad-binsalman/muhammad-binsalman__light-theme-waitlist-landing-page-with-countdown.tsx",
+ "url": "https://21st.dev/@muhammad-binsalman/components/light-theme-waitlist-landing-page-with-countdown",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders a light-themed waitlist landing page (the light variant of the dark waitlist-landing-page) with a Three.js animated curved light-tube background using transparent clear color (#f8fafc alpha 0), an email capture form, a live countdown timer (days/hours/minutes/seconds from 225d 23h 17m 58s), and an isSubmitted success state. Bundles local Input and Button forwardRef primitives. Enhanced with more visible beams and a Color/PlaneGeometry import for additional scene elements.",
+ "design_language": "Light cinematic waitlist page — same Three.js TubeGeometry + ShaderMaterial approach as the dark variant, but with renderer.setClearColor(0xf8fafc, 0) for transparency over a light bg. The UI uses the same shadcn-style Input and Button primitives.",
+ "aesthetic": "Light-themed pre-launch waitlist page with generative 3D light streak.",
+ "components_breakdown": [
+  "WaitlistExperience — root owning email, isSubmitted, timeLeft state",
+  "Input — forwardRef shadcn-style input",
+  "Button — forwardRef shadcn-style button",
+  "Three.js scene — Scene + PerspectiveCamera(75) + WebGLRenderer(alpha) + TubeGeometry + Color + PlaneGeometry",
+  "ShaderMaterial — custom shaders with gradient color stops (enhanced for visibility)",
+  "Countdown timer — days/hours/minutes/seconds with setInterval",
+  "Email form — input + submit with success state"
+ ],
+ "key_features": [
+  "Three.js TubeGeometry from QuadraticBezierCurve3 with enhanced beam visibility",
+  "Custom ShaderMaterial with vertex+fragment shaders",
+  "Transparent clear color (#f8fafc, alpha 0) for light-theme overlay",
+  "Color and PlaneGeometry imported for additional scene elements",
+  "Live countdown timer (225d 23h 17m 58s starting point)",
+  "Email capture with isSubmitted success state",
+  "Bundled Input and Button forwardRef primitives",
+  "Animation loop via requestAnimationFrame",
+  "Resize handler"
+ ],
+ "interactions": [
+  "Type email: updates state",
+  "Submit: sets isSubmitted, shows success state",
+  "Countdown ticks every second"
+ ],
+ "when_to_use": [
+  "Light-themed pre-launch waitlist pages",
+  "Marketing pages with countdown to launch on light backgrounds",
+  "Cinematic light landing pages with 3D backgrounds"
+ ],
+ "when_not_to_use": [
+  "Dark themes (use the dark waitlist-landing-page-with-countdown-timer variant)",
+  "Pages without WebGL support (no fallback)",
+  "Production email capture (no validation or backend wiring)"
+ ],
+ "accessibility_notes": "Input has no label (only placeholder); Button is a real <button>. The 3D canvas is decorative and should be aria-hidden. No prefers-reduced-motion guard.",
+ "customization_guide": "Replace the countdown starting values; tune the curve and shader colors for different light-streak aesthetics. The clear color (0xf8fafc) can be matched to your light theme. Wire the email form to a real backend.",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 459,
+ "tags": [
+  "waitlist",
+  "landing-page",
+  "countdown",
+  "three-js",
+  "webgl",
+  "shader",
+  "email-capture",
+  "marketing",
+  "light-mode",
+  "tube-geometry"
+ ],
+ "similar_components": [
+  "muhammad-binsalman/waitlist-landing-page-with-countdown-timer",
+  "muhammad-binsalman/light-saas-hero-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "bg-blue-700",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-emerald-700",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-purple-700",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-slate-50",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-slate-500",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-slate-700",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-slate-800",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "border-emerald-300",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(0.5,0.75,0.95)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.6,0.8,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.7,0.85,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses Tailwind color classes (bg-blue-700, bg-emerald-700, bg-purple-700, bg-slate-50, bg-slate-500). Find/replace these strings in the source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 11
+ }
+}

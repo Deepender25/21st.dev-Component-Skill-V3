@@ -1,0 +1,95 @@
+{
+ "uid": "redpangilinan/components/redpangilinan/credenza",
+ "name": "Credenza",
+ "slug": "credenza",
+ "author": "redpangilinan",
+ "source_path": "components/redpangilinan/redpangilinan__credenza.tsx",
+ "url": "https://21st.dev/@redpangilinan/components/credenza",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-02-24T05:54:33.925424",
+ "original_prompt": null,
+ "what_it_does": "Exports `Credenza` and a full family of compound subcomponents (CredenzaTrigger, CredenzaClose, CredenzaContent, CredenzaDescription, CredenzaHeader, CredenzaTitle, CredenzaBody, CredenzaFooter) that automatically render as shadcn Dialog on desktop (min-width: 768px) or shadcn Drawer on mobile, decided per-component via the useMediaQuery hook. The root Credenza accepts open/onOpenChange props and forwards them to whichever primitive is active.",
+ "design_language": "Responsive dialog/drawer hybrid built on shadcn/ui primitives. The visual style is delegated entirely to the underlying Dialog (desktop) or Drawer (mobile) — Credenza itself is a structural wrapper that swaps the active primitive based on viewport width. CredenzaBody is a custom div with md:px-0 / px-4 padding for consistent body spacing across both modes.",
+ "aesthetic": "responsive dialog/drawer primitive, shadcn-style, mobile-first swap",
+ "components_breakdown": [
+  "Credenza — root component; renders Dialog (desktop) or Drawer (mobile) based on useMediaQuery",
+  "CredenzaTrigger — renders DialogTrigger or DrawerTrigger based on viewport",
+  "CredenzaClose — renders DialogClose or DrawerClose based on viewport",
+  "CredenzaContent — renders DialogContent or DrawerContent based on viewport",
+  "CredenzaDescription — renders DialogDescription or DrawerDescription based on viewport",
+  "CredenzaHeader — renders DialogHeader or DrawerHeader based on viewport",
+  "CredenzaTitle — renders DialogTitle or DrawerTitle based on viewport",
+  "CredenzaBody — custom div with consistent padding (px-4 md:px-0)",
+  "CredenzaFooter — renders DialogFooter or DrawerFooter based on viewport"
+ ],
+ "key_features": [
+  "Responsive: Dialog on desktop (min-width 768px), Drawer on mobile",
+  "Compound component API mirroring shadcn Dialog/Drawer",
+  "Each subcomponent independently calls useMediaQuery — no context needed",
+  "Controlled open/onOpenChange props on root",
+  "Forwards className and asChild props on subcomponents",
+  "Custom CredenzaBody for consistent body padding across modes",
+  "Drop-in replacement for Dialog or Drawer in responsive apps"
+ ],
+ "interactions": [
+  "Resize viewport across 768px breakpoint → Credenza swaps between Dialog and Drawer primitive",
+  "Open/close via trigger → controlled through parent open/onOpenChange props",
+  "Click close button or overlay → closes via underlying primitive's behavior"
+ ],
+ "when_to_use": [
+  "Responsive forms/modals that should be Dialog on desktop and Drawer on mobile",
+  "Apps wanting a single component API across viewport sizes",
+  "Settings panels, detail views, or action sheets needing breakpoint-aware UX"
+ ],
+ "when_not_to_use": [
+  "Apps that don't bundle shadcn Dialog + Drawer + useMediaQuery hook",
+  "Always-modal or always-drawer use cases (use the underlying primitive directly)",
+  "Use cases requiring the same animation on all viewports"
+ ],
+ "accessibility_notes": "Inherits Radix/shadcn keyboard and ARIA semantics from the underlying Dialog/Drawer primitives — focus trapping, Escape-to-close, and proper roles are handled. Each subcomponent calls useMediaQuery independently, so SSR/first-paint may briefly render the wrong primitive before hydration.",
+ "customization_guide": "Style by passing className to each subcomponent; the underlying Dialog/Drawer primitives determine visual appearance. Replace the @/hooks/use-media-query import path if your project uses a different location. The 768px breakpoint is hardcoded in the `desktop` constant.",
+ "dependencies": {
+  "runtime": [
+   "@/lib/utils",
+   "@/hooks/use-media-query",
+   "@/components/ui/dialog",
+   "@/components/ui/drawer"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 150,
+ "tags": [
+  "dialog",
+  "drawer",
+  "modal",
+  "responsive",
+  "shadcn",
+  "compound-component",
+  "use-media-query",
+  "ui-primitive",
+  "breakpoint",
+  "accessibility"
+ ],
+ "similar_components": [
+  "rbzdev/dialog-modal-drawer",
+  "rayimanoj8/edit-profile"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

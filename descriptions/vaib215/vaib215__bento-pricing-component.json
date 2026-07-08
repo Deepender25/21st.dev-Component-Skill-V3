@@ -1,0 +1,93 @@
+{
+ "uid": "vaib215/components/vaib215/bento-pricing-component",
+ "name": "bento-pricing-component",
+ "slug": "bento-pricing-component",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__bento-pricing-component.tsx",
+ "url": "https://21st.dev/@vaib215/components/bento-pricing-component",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A bento-grid pricing section with a monthly/yearly billing toggle. Plans are sorted so 'isPopular' plans appear first, and each plan accepts custom `gridClasses` for bento layout (e.g., 'md:col-span-2 lg:col-span-2'). The popular plan gets a 2px primary border, shadow-lg, and 1.02 scale. Yearly billing shows a calculated savings percentage. Each plan has features with check/x icons, and a CTA button that logs the selection.",
+ "design_language": "Shadcn/ui Cards in a 4-column responsive bento grid (1/2/3/4 cols at sm/md/lg/xl). Popular plan highlighted with border-2 border-primary + shadow-lg + scale-[1.02]. Billing toggle uses shadcn Switch with Monthly/Yearly labels (Yearly shows 'Save ~17%'). Feature list uses CheckIcon (green-500) for included and XIcon (gray-400) for not-included.",
+ "aesthetic": "Bento-grid pricing with monthly/yearly toggle — clean, configurable, layout-flexible.",
+ "components_breakdown": [
+  "PricingBento: main component with isYearly state, accepts plans + className",
+  "PricingPlan type: { id, name, description, monthlyPrice, yearlyPrice, features: Feature[], isPopular?, ctaText, gridClasses?, popularBadgeText? }",
+  "Feature type: { text, included }",
+  "FeatureItem: per-feature row with CheckIcon (green) or XIcon (gray) + text",
+  "getPriceDisplay: renders price with period + calculated savings percentage for yearly",
+  "sortedPlans: sorts isPopular plans to the front",
+  "handleCtaClick: logs selected plan + billing mode (placeholder for checkout flow)"
+ ],
+ "key_features": [
+  "Bento-grid layout via per-plan `gridClasses` prop (e.g., 'md:col-span-2')",
+  "Monthly/yearly billing toggle with Switch",
+  "Yearly shows calculated savings percentage (e.g., 'Save 17%')",
+  "Popular plan: border-2 border-primary + shadow-lg + scale-[1.02]",
+  "Popular plan gets a 'Most Popular' badge",
+  "Plans sorted so popular appears first",
+  "Responsive grid: 1/2/3/4 columns at sm/md/lg/xl",
+  "Feature list with check/x icons"
+ ],
+ "interactions": [
+  "Click billing toggle: switches isYearly, updates all displayed prices + savings",
+  "Click CTA: logs plan + billing mode (no real handler)",
+  "Hover popular plan: scale + shadow emphasis"
+ ],
+ "when_to_use": [
+  "Pricing pages where some plans should span multiple grid cells (bento style)",
+  "SaaS products with monthly + yearly billing options",
+  "Anywhere a configurable, layout-flexible pricing grid fits"
+ ],
+ "when_not_to_use": [
+  "Without shadcn/ui setup (Card, Button, Switch, Label required)",
+  "For uniform 3-4 column pricing (the bento flexibility is overkill)",
+  "Where the popular-plan emphasis clashes with brand"
+ ],
+ "accessibility_notes": "Switch uses shadcn Switch (Radix) with proper role='switch' and aria-checked. Labels are real <Label> elements with htmlFor. Feature list icons are decorative — the included/excluded state is conveyed visually; consider adding visually-hidden text like 'Included' / 'Not included' for screen readers.",
+ "customization_guide": "Pass `plans: PricingPlan[]` with id, name, description, monthlyPrice, yearlyPrice, features (text + included flag), isPopular flag, ctaText, optional gridClasses (e.g., 'md:col-span-2 lg:col-span-2'), and optional popularBadgeText. Wire handleCtaClick to your checkout flow. Adjust the grid columns by editing the `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4` classes.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 149,
+ "tags": [
+  "pricing",
+  "bento-grid",
+  "billing-toggle",
+  "shadcn",
+  "tailwind",
+  "lucide",
+  "marketing",
+  "saas",
+  "configurable",
+  "design-system"
+ ],
+ "similar_components": [
+  "vaib215/pricing-table",
+  "vaib215/adaptive-pricing-section",
+  "vaib215/dark-gradient-pricing",
+  "vaib215/squishy-pricing"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

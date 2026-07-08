@@ -1,0 +1,93 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/pixel-rocket-voyager",
+ "name": "pixel-rocket-voyager",
+ "slug": "pixel-rocket-voyager",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__pixel-rocket-voyager.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/pixel-rocket-voyager",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/pixel-rocket-voyager/default/preview.1758730772893.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/pixel-rocket-voyager/default/video.1758730772893.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 89,
+ "created_at": "2025-09-24T15:46:27.947398",
+ "original_prompt": "A pixel-art rocket flying through a starfield with floating crypto coins and bloom.",
+ "what_it_does": "A full-screen hero with a Three.js scene containing a 1500-star starfield, a pixel-art rocket (built from BoxGeometry voxels) that lerps toward the mouse, an object-pooled trail of magenta/orange pixel particles, and 20 pixel-art crypto coins that spin on the Z axis. UnrealBloom post-processing adds glow, and a per-character animated 'To the Moon!' headline + 'Launch Mission' button overlays the scene.",
+ "design_language": "Pixel-art / Web3 aesthetic with a Press Start 2P pixel font, flat-shaded voxel rocket and coins, neon-magenta trail particles, and UnrealBloom glow. Light mode uses a sky-100 background; dark mode uses #1a0033 deep purple.",
+ "aesthetic": "Pixel-art crypto/Web3 hero with a playable rocket.",
+ "components_breakdown": [
+  "PixelRocketHero (default): composes the canvas, HeroNav and animated headline + CTA, loads Press Start 2P font at runtime",
+  "HeroNav: top motion-animated nav with rocket emoji + 'Voyager' wordmark",
+  "PixelVoyagerCanvas: Three.js scene with starfield, voxel rocket, object-pooled trail particles, spinning coin group, and EffectComposer + UnrealBloom",
+  "Voxel rocket: BoxGeometry pixels with body/wing/cockpit materials (flatShading)",
+  "Coin group: 20 voxel coins (15 pixels each) rotating on Z"
+ ],
+ "key_features": [
+  "1500-star starfield via BufferGeometry PointsMaterial",
+  "Voxel rocket built from BoxGeometry pixels with flatShading materials",
+  "Object-pooled trail particles (200-slot pool, recycled by trailIndex)",
+  "20 spinning pixel-art crypto coins",
+  "UnrealBloom post-processing (threshold 0, strength 0.6 light / 1.2 dark)",
+  "Per-character framer-motion headline cascade",
+  "prefers-color-scheme aware colors and bloom strength"
+ ],
+ "interactions": [
+  "Mouse move lerps the rocket toward the cursor (0.05 factor) with tilt rotation",
+  "Rocket emits trail particles each frame (probability 0.7) from the pool",
+  "Coins continuously spin on Z (alternating direction per index)",
+  "Headline letters fade up sequentially after 1.5s delay",
+  "Window resize updates camera aspect, renderer and composer sizes"
+ ],
+ "when_to_use": [
+  "Crypto / Web3 / GameFi product heroes with a playful pixel-art vibe",
+  "Launch announcements with a 'to the moon' motif",
+  "Showcases of Three.js voxel + bloom techniques"
+ ],
+ "when_not_to_use": [
+  "Strict CSP environments (Press Start 2P loaded from Google Fonts at runtime)",
+  "Mobile-only contexts where the bloom + 1500-star field is costly",
+  "Corporate pages where pixel-art clashes with brand"
+ ],
+ "accessibility_notes": "Hero uses semantic h1/p and a <button> CTA. The canvas has no role or aria-label; treat as decorative. Continuous rocket motion may be problematic for motion-sensitive users.",
+ "customization_guide": "Swap the headline string in PixelRocketHero's headline variable. Adjust the rocket voxel layout in the body/wing/cockpit loops, or the coin count (20) and pixel count (15). Tune bloomPass.strength for stronger/weaker glow.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 256,
+ "tags": [
+  "hero",
+  "three-js",
+  "pixel-art",
+  "crypto",
+  "web3",
+  "bloom",
+  "voxel",
+  "rocket",
+  "interactive",
+  "marketing"
+ ],
+ "similar_components": [
+  "dhileepkumargm/crystal-forge-hero",
+  "dhileepkumargm/foxy-hero",
+  "dhileepkumargm/crypto-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

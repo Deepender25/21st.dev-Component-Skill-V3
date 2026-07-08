@@ -1,0 +1,81 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/animated-number-flip",
+ "name": "animated-number-flip",
+ "slug": "animated-number-flip",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__animated-number-flip.tsx",
+ "url": "https://21st.dev/@ruixenui/components/animated-number-flip",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/animated-number-flip/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/animated-number-flip/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 20,
+ "likes": 0,
+ "bookmarks": 95,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A 24×24 card showing a single number that flips with a rotateX animation when the value changes. The old number exits downward with rotateX 90, the new number enters from above with rotateX -90. Includes a 300ms debounce before committing the new value.",
+ "what_it_does": "A 24×24 card that displays a single number with a 3D flip animation when the value prop changes. AnimatePresence with mode='popLayout' swaps the motion.span: the new number enters from y:-40 with rotateX:-90 and animates to y:0/rotateX:0, while the old number exits downward with y:40 and rotateX:90. A 300ms setTimeout debounces the display value update so the flip animation has time to play. The card uses shadcn Card with bold 4xl text.",
+ "design_language": "Compact numeric tile with a relative overflow-hidden h-12 w-10 viewport so the flipping span stays clipped. Bold 4xl text on a centered Card. The rotateX flip gives a physical flip-clock feel.",
+ "aesthetic": "Single-digit flip-clock-style number card",
+ "components_breakdown": [
+  "AnimatedNumberFlip (default export): stateful card with displayValue debouncing",
+  "Card: 24×24 shadcn Card centered container",
+  "Flip viewport: relative overflow-hidden h-12 w-10 box",
+  "motion.span: AnimatePresence popLayout swap with rotateX and y animation"
+ ],
+ "key_features": [
+  "3D rotateX flip animation on value change",
+  "AnimatePresence mode='popLayout' for clean enter/exit",
+  "300ms debounce before committing new display value",
+  "Initial=false so first render doesn't animate",
+  "Configurable value and className",
+  "Bold 4xl typography"
+ ],
+ "interactions": [
+  "Value prop changes: old number flips out downward, new number flips in from above"
+ ],
+ "when_to_use": [
+  "Dashboard KPI tiles showing a single changing number",
+  "Flip-clock or counter displays",
+  "Anywhere a tactile number-change animation is wanted"
+ ],
+ "when_not_to_use": [
+  "Multi-digit numbers — the w-10 viewport only fits one digit comfortably",
+  "Rapidly changing values (faster than 300ms) — the debounce would drop updates",
+  "Cases needing counting-up animation rather than a flip"
+ ],
+ "accessibility_notes": "The number is plain text inside a span so screen readers will announce it, but the AnimatePresence swap may cause some screen readers to announce both old and new values briefly. There is no aria-live region. The animation has no prefers-reduced-motion check.",
+ "customization_guide": "Pass a value (number) and optional className. The card size (w-24 h-24), flip viewport (h-12 w-10), debounce delay (300ms) and animation duration (0.3s) are all hardcoded — edit in the JSX. For multi-digit numbers, render multiple AnimatedNumberFlip components per digit.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 46,
+ "tags": [
+  "number",
+  "flip-animation",
+  "framer-motion",
+  "shadcn",
+  "card",
+  "rotate-x",
+  "animate-presence",
+  "kpi",
+  "counter",
+  "dashboard"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

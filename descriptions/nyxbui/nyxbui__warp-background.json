@@ -1,0 +1,110 @@
+{
+ "uid": "nyxbui/components/nyxbui/warp-background",
+ "name": "warp-background",
+ "slug": "warp-background",
+ "author": "nyxbui",
+ "source_path": "components/nyxbui/nyxbui__warp-background.tsx",
+ "url": "https://21st.dev/@nyxbui/components/warp-background",
+ "preview_url": "https://cdn.21st.dev/nyxbui/warp-background/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A 3D perspective background with four grid planes (top/bottom/left/right) rotated via CSS transform-style: preserve-3d, each spawning animated 'beams' (motion.divs with random hue, aspect ratio, and gradient) that travel from one edge to the other in an infinite loop. Configurable perspective, beams per side, beam size, delays, and grid color.",
+ "design_language": "Tron/synthwave aesthetic with 3D-perspective grid floor + walls, hue-randomized beam streaks (linear-gradient hsl to transparent), and container-type:size for proper cqmax/cqi units. Uses CSS variables for perspective, grid-color, and beam-size.",
+ "aesthetic": "futuristic 3D warp speed grid background with light beams",
+ "components_breakdown": [
+  "Component (default export): background with 3D perspective container, 4 grid planes (top/bottom/left/right), each spawning Beam motion.divs",
+  "Beam: motion.div with random hue + aspect-ratio, animated y:100cqmax -> y:-100% infinitely",
+  "generateBeams: helper producing N beams per side with random x position and delay",
+  "useMemo for topBeams/rightBeams/bottomBeams/leftBeams (memoized per props)"
+ ],
+ "key_features": [
+  "Four 3D grid planes rotated via rotateX(-90deg) and rotate(±90deg) for top/bottom/left/right",
+  "Beam motion.divs with random hue (Math.floor(Math.random() * 360)) + random aspect-ratio (1-10)",
+  "Linear-gradient background per beam: hsl(${hue} 80% 60%) -> transparent",
+  "Infinite linear easing animation: y from 100cqmax to -100%",
+  "Configurable: perspective (default 100), beamsPerSide (3), beamSize (5%), beamDelayMax/Min, beamDuration (3s), gridColor (hsl(var(--border)))",
+  "CSS container-type:size on outer + container-type:inline-size on planes for cqmax/cqi units",
+  "Randomized beam delays within [beamDelayMin, beamDelayMax]",
+  "clip-path:inset(0) on outer container",
+  "Renders children inside a relative container on top of the warp background"
+ ],
+ "interactions": [
+  "Continuous beam animation via motion/react (linear infinite)",
+  "Background only — no user interactions",
+  "Re-generates beam positions if beamsPerSide or beamSize props change"
+ ],
+ "when_to_use": [
+  "Hero section backgrounds needing futuristic motion",
+  "Gaming/synthwave-themed landing pages",
+  "Tech product launches with sci-fi aesthetic",
+  "Demo/showcase pages for tech products"
+ ],
+ "when_not_to_use": [
+  "Apps without motion/react installed",
+  "Performance-critical pages (4 planes × N beams × infinite animation = many simultaneous motion divs)",
+  "Accessibility contexts needing reduced motion (no prefers-reduced-motion handling)",
+  "Apps without CSS container-type support"
+ ],
+ "accessibility_notes": "Purely decorative background — should add aria-hidden='true' on the warp container. Beams are motion-animated which may trigger prefers-reduced-motion concerns; no respect for that preference is implemented.",
+ "customization_guide": "Pass children to render on top. Tune perspective, beamsPerSide, beamSize, beamDelayMax/Min, beamDuration, gridColor props. Random hues are generated per beam — to fix colors, remove the Math.random call in Beam. Adjust grid plane transforms by editing the [transform:rotateX(-90deg)] classes.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 150,
+ "tags": [
+  "background-effect",
+  "3d",
+  "warp",
+  "grid",
+  "framer-motion",
+  "synthwave",
+  "futuristic",
+  "tailwind",
+  "css-3d",
+  "animated"
+ ],
+ "similar_components": [
+  "nlace-com/mesh-gradient-shader",
+  "nyxbui/globe"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "--background",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--grid-color",
+    "format": "css-var",
+    "role": "theme-token"
+   }
+  ],
+  "customizable_via": [
+   "css-variables"
+  ],
+  "customization_notes": "Uses CSS variables (--background, --grid-color). Override these in your globals.css to recolor.",
+  "color_count_detected": 2
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "uid": "starc007/components/starc007/be-ui-dynamic-island",
+ "name": "be-ui-dynamic-island",
+ "slug": "be-ui-dynamic-island",
+ "author": "starc007",
+ "source_path": "components/starc007/starc007__be-ui-dynamic-island.tsx",
+ "url": "https://21st.dev/@starc007/components/be-ui-dynamic-island",
+ "preview_url": "https://cdn.21st.dev/larsen66/be-ui-dynamic-island/default/preview.1782311737575.png",
+ "video_url": "https://cdn.21st.dev/larsen66/be-ui-dynamic-island/default/video.1782311737575.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 47,
+ "created_at": "2026-06-24T14:33:36.342251",
+ "original_prompt": "",
+ "what_it_does": "Recreates Apple's Dynamic Island as a self-sizing pill that morphs between a compact resting state and any number of expanded views. A ResizeObserver measures the active child so the outer shell springs to its exact dimensions, while content slots blur-slide in/out via AnimatePresence.",
+ "design_language": "iOS Dynamic Island aesthetic: black bg-foreground pill on bg-background, generous rounded corners (32px), shadow-2xl, and a springy morph between compact and expanded sizes. Slot transitions use vertical blur-slide to echo the native feel.",
+ "aesthetic": "Apple Dynamic Island for the web.",
+ "components_breakdown": [
+  "DynamicIsland — outer motion.div shell with status role, view state, compact slot",
+  "DynamicIslandView — child view gated by id matching ctx.view, with AnimatePresence",
+  "Slot — internal motion.div with blur+slide enter/exit, reduced-motion aware",
+  "NumberTicker — bonus small ticker component for animated value swaps",
+  "useContentSize — internal hook tracking element dimensions via ResizeObserver"
+ ],
+ "key_features": [
+  "Self-measuring shell springs to active child size",
+  "Context-driven view switching (DynamicIslandView id matches ctx.view)",
+  "Reduced-motion falls back to opacity-only slot transitions",
+  "Compact slot shown when view is null",
+  "aria-live=polite, role=status for accessible announcements",
+  "Shared starc007 motion tokens (EASE_OUT, SPRING_PANEL etc.)"
+ ],
+ "interactions": [
+  "Setting `view` prop expands the island to match the named child",
+  "Setting view=null collapses back to compact slot",
+  "Each slot enters/exits with blur+scale+y"
+ ],
+ "when_to_use": [
+  "Marketing sites mimicking iOS patterns",
+  "Productivity apps with ambient notifications (timer, call, music)",
+  "Demo/showcase for live status morphing",
+  "Anywhere you want a focal 'live activity' surface"
+ ],
+ "when_not_to_use": [
+  "Sites that need to support IE or very old browsers without ResizeObserver",
+  "Pages where multiple ambient surfaces compete for attention"
+ ],
+ "accessibility_notes": "Shell has role=status aria-live=polite. Slot content is decorative unless the consumer provides accessible labels. Reduced-motion users get a simpler opacity fade.",
+ "customization_guide": "Wrap DynamicIslandView children with unique ids; toggle the `view` prop to switch. Pass a `compact` node for the resting state. Override shell style via className. The shell width/height are animation targets — don't constrain them or the morph breaks.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 286,
+ "tags": [
+  "dynamic-island",
+  "morph",
+  "ios",
+  "animation",
+  "framer-motion",
+  "tailwind",
+  "reduced-motion",
+  "status",
+  "ambient",
+  "design-system",
+  "live-activity"
+ ],
+ "similar_components": [
+  "starc007/be-ui-morphing-modal",
+  "starc007/beui-dock"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

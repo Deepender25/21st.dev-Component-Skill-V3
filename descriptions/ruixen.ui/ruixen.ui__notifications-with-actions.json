@@ -1,0 +1,90 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/notifications-with-actions",
+ "name": "notifications-with-actions",
+ "slug": "notifications-with-actions",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__notifications-with-actions.tsx",
+ "url": "https://21st.dev/@ruixenui/components/notifications-with-actions",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/notifications-with-actions/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/notifications-with-actions/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 15,
+ "likes": 0,
+ "bookmarks": 65,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A notification dropdown where each row has a GripVertical handle. Clicking the handle slides the text left (x: -40) to reveal Archive, Delete (red) and ChevronRight (collapse) action buttons. Delete removes the notification from state. Trigger is a bell with count badge. Configurable placement.",
+ "what_it_does": "A bell-trigger notification Popover with swipe-to-reveal actions. Each row has a GripVertical handle on the right. Clicking the handle sets activeId and animates the row's text left by 40px (framer-motion x), revealing Archive, Delete (destructive red) and ChevronRight (collapse) buttons. Delete removes the notification from state and clears activeId; Archive just clears activeId (no actual archive). Trigger is a round bell button with a count Badge. Popover placement is configurable (top/right/bottom/left).",
+ "design_language": "iOS-style swipe-to-reveal action pattern in a shadcn Popover. The text slides left via motion x while the action buttons stay in place. Divide-y list with muted/50 hover. Action buttons are tiny p-1 ghost icons with muted or destructive colors.",
+ "aesthetic": "Swipe-to-reveal notification dropdown with archive/delete actions",
+ "components_breakdown": [
+  "NotificationsWithActions (default export): stateful popover with notifications + activeId",
+  "Trigger: round bell button with count Badge",
+  "Notification list: divide-y rows with title/time + description",
+  "GripVertical handle: toggles activeId for that row",
+  "Action buttons (revealed): Archive (Archive icon), Delete (Trash2 destructive), Collapse (ChevronRight)",
+  "Empty state: 'No notifications' muted text"
+ ],
+ "key_features": [
+  "Swipe-to-reveal action pattern via framer-motion x:-40",
+  "Per-row Archive, Delete and Collapse actions",
+  "Delete actually removes from state",
+  "Archive is decorative (just clears activeId)",
+  "Configurable placement (top/right/bottom/left)",
+  "Count badge on trigger",
+  "Empty state handling",
+  "Three default sample notifications"
+ ],
+ "interactions": [
+  "Click bell: opens popover",
+  "Click GripVertical: slides text left, reveals actions",
+  "Click Archive: collapses actions (no archive logic)",
+  "Click Delete: removes that notification and collapses",
+  "Click ChevronRight: collapses actions without deleting"
+ ],
+ "when_to_use": [
+  "Notification centers needing per-item action (archive/delete)",
+  "Mobile-inspired swipe-action UX in web apps",
+  "Cases where quick dismiss without opening detail is valuable"
+ ],
+ "when_not_to_use": [
+  "Cases where Archive should actually archive — it's a no-op here",
+  "Apps where horizontal swipe could conflict with other gestures",
+  "Notification lists with rich content (this layout is compact)"
+ ],
+ "accessibility_notes": "The action buttons are real <button> elements but have no aria-labels — they rely on the icons. The GripVertical handle has no aria-label either. The slide animation has no keyboard equivalent — consider exposing actions via a keyboard shortcut or always-visible menu button. The framer-motion x animation has no reduced-motion guard.",
+ "customization_guide": "Pass items (array of { id, title, description, time }) and an optional placement. Wire handleArchive to your actual archive logic. The slide distance (-40) and animation duration (0.2s) are in the motion.div transition. Action button styling is in the JSX.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 158,
+ "tags": [
+  "notifications",
+  "popover",
+  "swipe-actions",
+  "framer-motion",
+  "shadcn",
+  "archive",
+  "delete",
+  "header",
+  "saas",
+  "ios-style"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

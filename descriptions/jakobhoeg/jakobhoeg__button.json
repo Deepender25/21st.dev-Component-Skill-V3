@@ -1,0 +1,94 @@
+{
+ "uid": "jakobhoeg/components/jakobhoeg/button",
+ "name": "Button",
+ "slug": "button",
+ "author": "jakobhoeg",
+ "source_path": "components/jakobhoeg/jakobhoeg__button.tsx",
+ "url": "https://21st.dev/@jakobhoeg/components/button",
+ "preview_url": "https://cdn.21st.dev/user_jakobhoeg/button.png",
+ "video_url": "https://cdn.21st.dev/user_jakobhoeg/button.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 159,
+ "likes": 3,
+ "bookmarks": 38,
+ "created_at": "2024-12-05T20:11:59.979263",
+ "original_prompt": "An enhanced button component with various animated hover effects and icon support.\n\nFeatures\n- Multiple animation variants\n- Icon support (left/right placement)\n- Gooey effect animations\n- Ring hover effects\n- Link hover animations\n- Expandable icon transitions\n- Fully customizable styles\n- Dark mode compatible",
+ "what_it_does": "An enhanced shadcn-style Button built on cva with twelve variant styles including standard (default, destructive, outline, secondary, ghost, link) plus six animated hover variants (expandIcon, ringHover, shine, gooeyRight, gooeyLeft, linkHover1, linkHover2). It supports an optional Icon prop with left/right placement that animates in on hover by expanding width and opacity. The component uses Radix Slot and Slottable so it can be rendered as a child element via asChild.",
+ "design_language": "shadcn core tokens (bg-primary, ring-ring, destructive) extended with experimental motion variants — gooey effects scale a 2.5x circle from a corner on hover, shine variants animate a 400% gradient across the button, and linkHover variants draw/erase an underline via scaleX transforms. Sizes follow the shadcn default/sm/lg/icon convention.",
+ "aesthetic": "Expressive shadcn button family with playful hover micro-interactions.",
+ "components_breakdown": [
+  "Button — forwardRef button or Slot (when asChild) with cva-driven variants and animated icon slots",
+  "buttonVariants — exported cva function with default, destructive, outline, secondary, ghost, link, expandIcon, ringHover, shine, gooeyRight, gooeyLeft, linkHover1, linkHover2 variants",
+  "Slottable wrapper — enables asChild pattern so children render correctly when Slot is used",
+  "ButtonProps — extends ButtonHTMLAttributes with asChild and ButtonIconProps (Icon + iconPlacement)"
+ ],
+ "key_features": [
+  "12 button variants including 6 animated hover effects",
+  "Optional Icon prop with left/right placement that expands on hover",
+  "asChild support via Radix Slot and Slottable for polymorphic rendering",
+  "Gooey effect variants use scale-2.5 circles that translate from corner on hover",
+  "Shine variant animates a 400% gradient with animate-shine",
+  "linkHover1/2 variants animate an underline via scaleX origin swaps"
+ ],
+ "interactions": [
+  "Hover expands the optional icon from 0 to w-5 width with translateX animation",
+  "Hover on gooey variants translates a 2.5x circle from corner to fill the button",
+  "Hover on ringHover adds an offset primary ring",
+  "Hover on linkHover1/2 animates underline origin and scaleX",
+  "Active and focus-visible states use standard shadcn ring styles"
+ ],
+ "when_to_use": [
+  "Marketing sites needing expressive CTAs beyond the default shadcn button",
+  "Design systems that want optional icon-on-hover reveal patterns",
+  "Landing pages where linkHover or shine effects add personality to CTAs",
+  "Anywhere asChild polymorphism is needed (render Button as a Link)"
+ ],
+ "when_not_to_use": [
+  "Apps that must avoid heavy CSS animations for performance or accessibility",
+  "Projects without the @/lib/utils cn helper or shadcn infrastructure",
+  "Enterprise UIs where a single conservative button style is preferred"
+ ],
+ "accessibility_notes": "Standard shadcn focus-visible ring with ring-offset is preserved across variants, and disabled state pointer-events-none and opacity-50 are inherited. The gooey/shine animations are decorative and do not affect keyboard operability, but reduced-motion users will still see them — consider gating via prefers-reduced-motion if needed.",
+ "customization_guide": "Add or modify variants in the buttonVariants cva config. The Icon hover animation uses w-0/w-5 and translate-x utility classes; adjust durations via the duration-200 class on the icon wrapper. The shine variant depends on an external animate-shine keyframe (not defined in this file), so ensure your Tailwind config or global CSS provides it.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-slot",
+   "class-variance-authority",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 108,
+ "tags": [
+  "button",
+  "shadcn",
+  "variants",
+  "cva",
+  "hover-animation",
+  "gooey",
+  "shine",
+  "as-child",
+  "radix-slot",
+  "dark-mode",
+  "tailwind",
+  "ui-primitive"
+ ],
+ "similar_components": [
+  "ivlev.danich/button",
+  "shadcn/button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

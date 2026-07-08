@@ -1,0 +1,89 @@
+{
+ "uid": "shailendrakumar19999/components/shailendrakumar19999/file-upload",
+ "name": "file-upload",
+ "slug": "file-upload",
+ "author": "shailendrakumar19999",
+ "source_path": "components/shailendrakumar19999/shailendrakumar19999__file-upload.tsx",
+ "url": "https://21st.dev/@shailendrakumar19999/components/file-upload",
+ "preview_url": "https://cdn.21st.dev/shailendrakumar19999/file-upload/default/preview.1750673021122.png",
+ "video_url": "https://cdn.21st.dev/shailendrakumar19999/file-upload/default/video.1750673021122.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 9,
+ "likes": 0,
+ "bookmarks": 20,
+ "created_at": "2025-06-23T10:03:46.714058",
+ "original_prompt": "This is for file upload",
+ "what_it_does": "Renders a full 'File Upload Studio' with a drag-and-drop DropZone (click to browse or drop files), a preview grid of selected files (image thumbnails or file-type emoji icons), per-file remove buttons, a global Clear All action, a simulated upload with progress bar (shimmer animation), and Toast notifications for upload completion or skipped files. Filters out duplicates and files over 10MB; revokes object URLs on cleanup.",
+ "design_language": "Polished upload UI with gradient backgrounds (from-slate-50 via-blue-50 to-indigo-100), white/80 backdrop-blur main card, dashed-2 DropZone that turns blue on drag, aspect-square preview cards with hover overlays, and a shimmer-animated progress bar. Emoji-based file-type icons plus a Toast notification system.",
+ "aesthetic": "Premium file upload studio with drag-drop, previews, and progress, SaaS marketing feel.",
+ "components_breakdown": [
+  "FilePreviewCard — renders a single file with image preview or emoji icon, hover overlay with name/size, remove button, and upload-spinner overlay",
+  "DropZone — dashed-2 zone with emoji folder icon, click/drop handlers, and drag-state styling",
+  "UploadProgress — gradient progress bar with shimmer animation, only visible when uploading",
+  "ToastNotification — fixed top-right toast with success/error/info variants and close button",
+  "getFileIcon — utility returning an emoji for a given file type",
+  "Component — default export orchestrating state (files, dragging, uploading, progress, toast) and wiring all sub-components"
+ ],
+ "key_features": [
+  "Drag-and-drop + click-to-browse file selection",
+  "10MB file size limit with skipped-file toast feedback",
+  "Duplicate detection (name + size)",
+  "Image preview via URL.createObjectURL (with proper revocation)",
+  "Simulated upload with shimmer-animated progress bar",
+  "Toast notifications for success and skipped files",
+  "Per-file remove + global Clear All",
+  "Custom keyframes (fade-in, slide-in-right, shimmer) injected via style jsx global"
+ ],
+ "interactions": [
+  "Drag files over DropZone — zone scales 105% and turns blue",
+  "Drop files — files added to preview grid",
+  "Click DropZone — opens native file picker",
+  "Hover preview card — overlay shows name + size, remove button appears",
+  "Click remove (✕) — removes that file",
+  "Click Clear All — empties the list",
+  "Click Upload — simulates progress, shows toast on completion"
+ ],
+ "when_to_use": [
+  "File upload forms needing a polished UX (images, PDFs, documents)",
+  "SaaS onboarding flows requiring document uploads",
+  "Anywhere you want drag-drop + preview + progress in one component",
+  "Demo of full-featured upload UI patterns"
+ ],
+ "when_not_to_use": [
+  "Production without wiring handleUpload to a real backend — the current implementation only simulates progress",
+  "Performance-critical contexts — the per-card hover overlays and shimmer animation can be heavy with many files"
+ ],
+ "accessibility_notes": "DropZone is keyboard-clickable (div with onClick) but lacks role='button' and keyboard handlers for drop. Remove buttons have aria-label. The hidden file input is properly wired. Toast close button has aria-label. Consider adding drag-drop keyboard support for full a11y.",
+ "customization_guide": "Wire `handleUpload` to your real upload API. Adjust the 10MB limit and accepted file types (currently image/*,.pdf,.doc,.docx,.txt). The grid columns (2/3/4/5) can be tuned. Swap emoji icons in getFileIcon for your own. Toast position and styling can be adjusted.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 576,
+ "tags": [
+  "file-upload",
+  "drag-and-drop",
+  "dropzone",
+  "preview",
+  "progress-bar",
+  "toast",
+  "tailwind",
+  "form",
+  "shimmer",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,87 @@
+{
+ "uid": "user_hardp/components/user_hardp/sparkle-card",
+ "name": "sparkle-card",
+ "slug": "sparkle-card",
+ "author": "user_hardp",
+ "source_path": "components/user_hardp/user_hardp__sparkle-card.tsx",
+ "url": "https://21st.dev/@user_hardp/components/sparkle-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A card wrapper that scatters N tiny (2×2px) twinkling dots across its background. Each dot animates opacity 0→0.8→0 and scale 0.5→1→0.5 over a configurable duration, then respawns at a new random (x%, y%) position — creating an endless sparkle effect. The card content sits on top in a z-10 layer.",
+ "design_language": "Minimal shadcn-influenced card — `rounded-2xl border border-border p-6 bg-background shadow-md`. Sparkle dots are `bg-black dark:bg-white` so they invert with theme. Random respawn + staggered random delay (0 to duration) creates an organic twinkling pattern.",
+ "aesthetic": "Magical / celebratory card with twinkling dots — playful and atmospheric.",
+ "components_breakdown": [
+  "SparkleCard: main component accepting children, className, sparkles (count), duration (cycle seconds)",
+  "getRandomSparkle: returns a random { id, x, y } where x and y are 0-100 percentages",
+  "respawnSparkle: state update that replaces a single sparkle with a new random position on animation complete"
+ ],
+ "key_features": [
+  "Configurable sparkle count (default 15) and cycle duration (default 3s)",
+  "Each sparkle respawns at a new random position after its animation completes",
+  "Random staggered delay (0 to duration) creates organic twinkle pattern",
+  "Theme-aware dots: black in light mode, white in dark mode",
+  "Pure presentational wrapper — any children rendered in a z-10 content layer",
+  "Pointer-events-none on the sparkle layer so it doesn't intercept clicks"
+ ],
+ "interactions": [
+  "No user interaction — purely ambient animation",
+  "Sparkles continuously fade in/out and respawn at new positions"
+ ],
+ "when_to_use": [
+  "Achievement unlocked notifications, milestone celebrations",
+  "Marketing cards that need a touch of magic (premium features, rewards)",
+  "Festive banners or limited-time offer cards"
+ ],
+ "when_not_to_use": [
+  "In data-dense interfaces where ambient motion is distracting",
+  "For users with motion sensitivity (no prefers-reduced-motion check)",
+  "Where the card needs to convey seriousness (finance, legal)"
+ ],
+ "accessibility_notes": "Sparkle layer is `pointer-events-none` and decorative, but the animation runs regardless of prefers-reduced-motion. Consider gating the animation behind a reduced-motion check to be fully accessible.",
+ "customization_guide": "Pass `children` (the card content), `sparkles` (count, default 15), `duration` (seconds per cycle, default 3), and `className` for the card. To change sparkle color, edit the `bg-black dark:bg-white` class on the inner span.",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 81,
+ "tags": [
+  "card",
+  "sparkle",
+  "twinkle",
+  "animation",
+  "framer-motion",
+  "tailwind",
+  "ambient",
+  "playful",
+  "celebration",
+  "design-system",
+  "wrapper",
+  "magical"
+ ],
+ "similar_components": [
+  "user_hardp/interactive-card",
+  "user_hardp/user-avatars"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

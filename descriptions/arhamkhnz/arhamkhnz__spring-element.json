@@ -1,0 +1,87 @@
+{
+ "uid": "arhamkhnz/components/arhamkhnz/spring-element",
+ "name": "spring-element",
+ "slug": "spring-element",
+ "author": "arhamkhnz",
+ "source_path": "components/arhamkhnz/arhamkhnz__spring-element.tsx",
+ "url": "https://21st.dev/@arhamkhnz/components/spring-element",
+ "preview_url": "https://cdn.21st.dev/arhamkhnz/spring-element/default/preview.1748976121623.png",
+ "video_url": "https://cdn.21st.dev/arhamkhnz/spring-element/default/video.1748976121623.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 56,
+ "likes": 0,
+ "bookmarks": 109,
+ "created_at": "2025-06-03T18:42:09.096042",
+ "original_prompt": "A flexible, animated spring component that attaches a draggable element (avatar, text, icon, or any React node) to its origin with a spring line.",
+ "what_it_does": "Wraps any React node in a draggable element that springs back to its origin on release, with a procedurally generated SVG coil/spring drawn between the origin and the dragged element. The spring path is computed from scratch using bezier curves with configurable coil count, amplitude, and curve ratio that adapts to drag distance. The element's position uses two useSpring-tracked motion values so it eases back smoothly when released.",
+ "design_language": "Playful physics-toy aesthetic — a hand-drawn-feel spring coil drawn in a single neutral stroke connects the draggable element to its anchor. The spring amplitude and curve ratio scale down with distance so it looks natural when stretched far. Uses dark/light aware neutral-900/100 stroke. The element itself is unstyled — it inherits whatever you wrap.",
+ "aesthetic": "draggable spring-toy with procedurally drawn coil",
+ "components_breakdown": [
+  "generateSpringPath — pure function generating an SVG path of N coils with bezier curves between two points, with distance-adaptive amplitude and curve ratio",
+  "useMotionValueValue — useSyncExternalStore-based hook that re-renders on motion value changes (used to read springX/springY for the path calc)",
+  "SpringElement (named export) — wraps children in a draggable motion.div, tracks origin via getBoundingClientRect on resize/scroll, and draws the spring SVG in a fixed full-screen overlay"
+ ],
+ "key_features": [
+  "Draggable element that springs back to origin on release",
+  "Procedurally generated SVG coil spring between origin and dragged element",
+  "Spring path adapts: amplitude shrinks with distance, curve ratio interpolates across distance bands",
+  "useSpring-smoothed position (configurable stiffness/damping)",
+  "Cursor switches to grabbing during drag",
+  "Origin recalculated on resize and scroll (capture phase)",
+  "Configurable coil count, amplitude min/max, curve ratio min/max, bezier offset",
+  "Accepts any React child (avatar, text, icon, custom node)"
+ ],
+ "interactions": [
+  "Drag the element to stretch the spring coil",
+  "Spring path redraws every frame as the element moves",
+  "Release snaps the element back to origin via spring physics",
+  "Body cursor becomes 'grabbing' during drag"
+ ],
+ "when_to_use": [
+  "Playful UI accents (draggable avatar, sticker, or mascot)",
+  "Interactive demos where you want a tactile spring-back feel",
+  "Educational/physics-toy interfaces",
+  "Floating action elements that should return to anchor"
+ ],
+ "when_not_to_use": [
+  "Mobile where drag conflicts with scroll gestures",
+  "Accessibility-strict contexts (drag-only, no keyboard)",
+  "Performance-critical pages (every drag frame recomputes the SVG path)",
+  "Anywhere the fixed full-screen SVG overlay could intercept clicks (it's pointer-events-none, so safe, but worth noting)"
+ ],
+ "accessibility_notes": "Drag is mouse/touch only — there is no keyboard equivalent for moving the element. The SVG spring is decorative and marked pointer-events-none so it doesn't intercept interaction. No aria-label or role is set on the draggable element; consumers should add appropriate semantics for their use case.",
+ "customization_guide": "Pass any React element as `children` (it must accept a ref and motion props). Tune spring feel via `springConfig` ({stiffness, damping}) and the coil look via `springPathConfig` ({coilCount, amplitudeMin, amplitudeMax, curveRatioMin, curveRatioMax, bezierOffset}). Use `className` for the element and `springClassName` for the SVG stroke style.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 226,
+ "tags": [
+  "spring",
+  "draggable",
+  "svg",
+  "physics",
+  "coil",
+  "framer-motion",
+  "interactive",
+  "playful",
+  "animation",
+  "procedural"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

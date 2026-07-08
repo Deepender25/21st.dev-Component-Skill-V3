@@ -1,0 +1,93 @@
+{
+ "uid": "mona_biasia/components/mona_biasia/gradient-shimmer",
+ "name": "gradient-shimmer",
+ "slug": "gradient-shimmer",
+ "author": "mona_biasia",
+ "source_path": "components/mona_biasia/mona_biasia__gradient-shimmer.tsx",
+ "url": "https://21st.dev/@mona_biasia/components/gradient-shimmer",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a text element with a multi-stop gradient highlight band that sweeps across the text horizontally at a constant px/s rate, using the Web Animations API (el.animate) for the sweep. Includes 8 built-in gradient presets (sunrise, bubble, peach, tonic, mint, spring, twilight, bay), 3 easing presets, configurable spread/angle/duration/pause, and SSR-safe feature detection for background-clip:text, prefers-reduced-motion, viewport visibility, page visibility and scroll-idle pausing.",
+ "design_language": "Sophisticated text shimmer with a saturated multi-stop gradient band that fades into the base text color via color-mix(in oklab) at the band edges. The band's spread scales with font size and per-character width; the sweep duration is normalized so every shimmer on the page runs at the same frequency. Pure CSS background-clip:text with Web Animations API for the sweep — zero runtime dependencies.",
+ "aesthetic": "Premium multi-stop gradient text shimmer",
+ "components_breakdown": [
+  "GradientShimmer (named export, also default) — main component with all props and the WAAPI sweep logic",
+  "buildBandGradient — pure helper that builds the CSS linear-gradient from stops, angle and base color (via color-mix in oklab)",
+  "observeShimmerActive — wires IntersectionObserver + visibilitychange + scroll-idle gates to a callback",
+  "gradientPresets — 8 named presets (sunrise, bubble, peach, tonic, mint, spring, twilight, bay)",
+  "easingPresets — 3 named easings (smooth, gentle, snappy) mapped to cubic-bezier curves"
+ ],
+ "key_features": [
+  "Web Animations API (el.animate) for the sweep — zero runtime dependencies",
+  "8 built-in gradient presets or custom GradientStop[] arrays",
+  "3 easing presets (smooth, gentle, snappy) — no raw cubic-bezier in public API",
+  "Constant px/s sweep rate (duration is literal seconds, independent of text width)",
+  "Spread scales with font size (per-character × fontScale)",
+  "color-mix(in oklab) for soft fade from base color to band edges",
+  "SSR-safe: feature-detects background-clip:text, falls back to plain text",
+  "prefers-reduced-motion: renders static gradient, no sweep",
+  "Pause on scroll (scroll-idle 120ms), pause when offscreen (IntersectionObserver 160px rootMargin)",
+  "Pause when page hidden (visibilitychange)",
+  "Configurable angle (default 105deg), pauseBetween (default 1000ms), baseColor (default currentColor)",
+  "Configurable `as` ElementType (default span)"
+ ],
+ "interactions": [
+  "Mount -> measures text width, starts sweep animation",
+  "Scroll -> pauses sweep, resumes 120ms after scroll stops",
+  "Offscreen -> pauses sweep via IntersectionObserver",
+  "Tab hidden -> pauses sweep via visibilitychange",
+  "prefers-reduced-motion -> renders static gradient",
+  "No background-clip:text support -> renders plain text in normal color"
+ ],
+ "when_to_use": [
+  "Hero headlines needing a premium shimmer effect",
+  "Brand names or CTAs where a multi-stop gradient sweep fits",
+  "Marketing pages with multiple shimmers that should sync at the same frequency",
+  "Anywhere a dependency-free, SSR-safe, reduced-motion-aware shimmer is needed"
+ ],
+ "when_not_to_use": [
+  "Long paragraphs (the sweep is designed for short text spans)",
+  "Apps where the WAAPI sweep cost matters on low-end devices",
+  "Text where color alone must convey meaning (the shimmer is decorative)"
+ ],
+ "accessibility_notes": "The text remains real DOM text (background-clip:text with WebkitTextFillColor:transparent) so screen readers read it normally. prefers-reduced-motion users get a static gradient instead of the sweep. The fallback for no background-clip:text support renders the text in its normal color. Strong a11y story overall.",
+ "customization_guide": "Pass children (string), gradient (preset name or GradientStop[]), easing, duration, spread, angle, pauseBetween, baseColor, pauseOnScroll, pauseWhenOffscreen, respectReducedMotion and `as`. Extend gradientPresets or pass a custom GradientStop[] array for bespoke gradients. The band's core half-width (BAND_CORE_RATIO = 0.44) controls how concentrated the saturated core is.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 454,
+ "tags": [
+  "text-effect",
+  "shimmer",
+  "gradient",
+  "web-animations-api",
+  "background-clip",
+  "accessibility",
+  "reduced-motion",
+  "ssr-safe",
+  "marketing",
+  "hero",
+  "premium"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

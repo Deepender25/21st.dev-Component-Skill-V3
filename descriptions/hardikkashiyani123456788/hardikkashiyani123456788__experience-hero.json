@@ -1,0 +1,107 @@
+{
+ "uid": "hardikkashiyani123456788/components/hardikkashiyani123456788/experience-hero",
+ "name": "experience-hero",
+ "slug": "experience-hero",
+ "author": "hardikkashiyani123456788",
+ "source_path": "components/hardikkashiyani123456788/hardikkashiyani123456788__experience-hero.tsx",
+ "url": "https://21st.dev/@hardikkashiyani123456788/components/experience-hero",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A creative-agency hero with a fixed WebGL background (a dark metallic distort-monolith icosahedron floating with drei's Float, plus a custom shader-driven liquid-noise plane reacting to mouse), a GSAP blur-reveal headline entrance, magnetic CTA button that follows the cursor within 150px, and a right-side deck of three glass-panel 'command cells' (availability, studio stats, expertise) that slide in with stagger.",
+ "design_language": "Brutalist editorial — pure black (#020202) backdrop, oversized italic-black uppercase headline (clamp up to 11.5rem), text-outline accent, monospace uppercase metadata with extreme letter-spacing (0.2–0.35em), glass-panel cards with translucent borders, and a single white dot with ping pulse.",
+ "aesthetic": "Creative-agency / awwwards-style hero",
+ "components_breakdown": [
+  "Component: Section with fixed WebGL Canvas background and a z-10 revealRef container holding the headline deck and CTA",
+  "LiquidBackground: Full-viewport plane with shaderMaterial using sin-based noise colored near-black, uniforms for uTime and lerp-followed uMouse",
+  "Monolith: icosahedronGeometry with MeshDistortMaterial (metalness 1, roughness 0.05, distort 0.4, speed 4) wrapped in drei Float, rotating slowly",
+  "Command cells: Three glass-panel cards with progress bar, data list, and text variants"
+ ],
+ "key_features": [
+  "WebGL background via @react-three/fiber + drei (Float, MeshDistortMaterial)",
+  "Custom shader plane with mouse-reactive sin noise",
+  "GSAP blur-reveal on container (blur 30→0, opacity 0→1, scale 1.02→1, expo.out)",
+  "Staggered slide-in for command cells (x:60, opacity:0, power4.out, delay 1)",
+  "Magnetic CTA button — follows cursor within 150px, springs back with elastic.out(1, 0.3) beyond range",
+  "Responsive flex layout (column on mobile, row on md+)",
+  "Pinging white dot indicator",
+  "Text-outline class for hollow 'AGENCY' word"
+ ],
+ "interactions": [
+  "Mouse move shifts shader uMouse (lerp 0.05) and pulls CTA button toward cursor if within 150px",
+  "Mouse leaves CTA range — button springs back to origin with elastic ease",
+  "Initial mount triggers blur-reveal + staggered cell entrance"
+ ],
+ "when_to_use": [
+  "Creative agency / awwwards-style hero sections",
+  "Portfolio sites showcasing WebGL + GSAP integration",
+  "Marketing pages for design studios"
+ ],
+ "when_not_to_use": [
+  "Apps without @react-three/fiber, drei, gsap, three installed",
+  "Mobile-first contexts — WebGL + heavy GSAP can be slow",
+  "Sites needing reduced-motion support (none provided)"
+ ],
+ "accessibility_notes": "Foreground text is real semantic HTML. The magnetic CTA uses mousemove only — keyboard users get a normal button. No reduced-motion gate on GSAP or WebGL animations. Color contrast on white/40 metadata text against black may be borderline.",
+ "customization_guide": "Edit the headline copy ('CREATIVE AGENCY'), subtitle, and CTA label. Swap the three command-cell items in the array. Tweak magnetic radius (150) and pull factor (0.4) for stronger/weaker magnetism. Adjust Monolith distort/speed and shader noise frequency for different background feels. All custom CSS classes (.text-outline, .glass-panel, .command-cell, .animate-loading) are external.",
+ "dependencies": {
+  "runtime": [
+   "@react-three/fiber",
+   "@react-three/drei",
+   "three",
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 174,
+ "tags": [
+  "hero",
+  "webgl",
+  "three-js",
+  "react-three-fiber",
+  "drei",
+  "gsap",
+  "magnetic-button",
+  "brutalist",
+  "creative-agency",
+  "shader",
+  "background-effect"
+ ],
+ "similar_components": [
+  "hardikkashiyani123456788/flow-gradient-hero-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#020202",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#020202). Find/replace in source.",
+  "color_count_detected": 1
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "uid": "paceui/components/paceui/flip-reveal",
+ "name": "flip-reveal",
+ "slug": "flip-reveal",
+ "author": "paceui",
+ "source_path": "components/paceui/paceui__flip-reveal.tsx",
+ "url": "https://21st.dev/@paceui/components/flip-reveal",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a Flip-Reveal container that filters child FlipRevealItem elements by a keys array, applying show/hide classes and animating the layout transition with GSAP Flip. Items entering fade-scale in from 0; items leaving fade-scale out. Passing 'all' in keys shows everything.",
+ "design_language": "Filterable grid reveal using GSAP Flip for smooth layout reflow. Items use data-flip attributes to key Flip state captures; transitions use power1.inOut with 0.05 stagger.",
+ "aesthetic": "Animated filter grid",
+ "components_breakdown": [
+  "FlipReveal: wrapper that captures Flip state, toggles show/hide classes per item, and runs Flip.from with onEnter/onLeave callbacks",
+  "FlipRevealItem: simple div that exposes a data-flip attribute for matching against keys"
+ ],
+ "key_features": [
+  "GSAP Flip plugin animates position/size changes when items show or hide",
+  "Keys array supports the special 'all' value to show every item",
+  "showClass/hideClass props let callers define visible/hidden styling",
+  "onEnter animates new items from opacity 0, scale 0 to 1 over 0.8s",
+  "onLeave animates exiting items to opacity 0, scale 0 over 0.8s",
+  "useGSAP scope and dependencies ensure animation re-runs when keys change"
+ ],
+ "interactions": [
+  "Change the keys prop externally to filter which items show",
+  "Items animate in/out with staggered scale+opacity transitions"
+ ],
+ "when_to_use": [
+  "Portfolio or gallery grids with category filters",
+  "Search result lists with animated filtering",
+  "Anywhere Flip-powered layout reflow adds polish"
+ ],
+ "when_not_to_use": [
+  "Static grids where filter animation isn't needed",
+  "Pages where adding GSAP Flip (a premium plugin) is overkill",
+  "Lists that change very frequently (Flip captures can be expensive)"
+ ],
+ "accessibility_notes": "Hidden items still receive show/hide class toggles but no aria-hidden is set, so screen readers may still announce hidden content. Consider adding aria-hidden when an item is filtered out for stricter accessibility.",
+ "customization_guide": "Wrap children in FlipRevealItem with a flipKey prop matching entries in the keys array. Pass showClass and hideClass to control visible/hidden styling (e.g. opacity/scale). The animation duration (0.6s for layout, 0.8s for enter/leave) is hardcoded in the useGSAP callback.",
+ "dependencies": {
+  "runtime": [
+   "gsap",
+   "@gsap/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 72,
+ "tags": [
+  "filter",
+  "grid",
+  "gsap",
+  "flip",
+  "layout-animation",
+  "reveal",
+  "gallery",
+  "portfolio",
+  "animation"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

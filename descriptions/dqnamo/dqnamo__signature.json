@@ -1,0 +1,83 @@
+{
+ "uid": "dqnamo/components/dqnamo/signature",
+ "name": "signature",
+ "slug": "signature",
+ "author": "dqnamo",
+ "source_path": "components/dqnamo/dqnamo__signature.tsx",
+ "url": "https://21st.dev/@dqnamo/components/signature",
+ "preview_url": "https://cdn.21st.dev/larsen66/signature/default/preview.1783004657368.png",
+ "video_url": "https://cdn.21st.dev/larsen66/signature/default/video.1783004657368.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 12,
+ "created_at": "2026-07-02T14:58:28.522227",
+ "original_prompt": "A reusable SVG path component for drawing handwritten marks and signatures. It self-draws any path with a stroke-dashoffset reveal — configurable path, viewBox, size, stroke width, duration, delay, and easing — and respects reduced-motion preferences. Dependency-free; color follows currentColor.",
+ "what_it_does": "Renders an SVG that self-draws a handwritten-style path using a stroke-dashoffset animation from fully hidden to fully revealed. The component accepts a custom SVG path (or uses a default cursive signature), with configurable viewBox, size, strokeWidth, duration, delay, and easing. Color follows currentColor so it inherits theme color, and prefers-reduced-motion users see the final drawing immediately.",
+ "design_language": "Pure SVG line-drawing primitive — single path, pathLength=1 normalization, round line caps and joins for a calligraphic feel. The default path is a flowing cursive signature rendered at viewBox '0 0 900 460' with strokeWidth 10. Scoped CSS keyframes (dqnamo-draw-signature) avoid collisions and a reduced-motion media query collapses duration to 1ms so the path appears instantly.",
+ "aesthetic": "handwritten signature reveal, calligraphic line-draw animation",
+ "components_breakdown": [
+  "Signature (named + default export): SVG container with animated path",
+  "toCssTime helper: accepts number (seconds) or string, normalizes to CSS time",
+  "Scoped CSS: .dqnamo-signature-stroke class with stroke-dasharray:1, dashoffset:1, and keyframes that animate dashoffset to 0",
+  "Reduced-motion media query: forces 1ms duration and 0s delay"
+ ],
+ "key_features": [
+  "Self-drawing path via stroke-dasharray/stroke-dashoffset (pathLength=1 normalization)",
+  "Default cursive signature path included (or supply your own)",
+  "Configurable viewBox, size (number or '100%'), strokeWidth, duration, delay, easing",
+  "currentColor-driven so it inherits theme color",
+  "Respects prefers-reduced-motion (collapses to 1ms so final state is shown immediately)",
+  "Scoped class names to avoid CSS collisions",
+  "aria-label defaults to 'Animated signature'; role=img for screen readers"
+ ],
+ "interactions": [
+  "On mount: path animates from hidden to fully drawn over duration seconds",
+  "Reduced-motion: path is shown fully drawn immediately (1ms animation)",
+  "No user interaction; passive reveal"
+ ],
+ "when_to_use": [
+  "Document signing UIs wanting a signature reveal flourish",
+  "Personal portfolios with a handwritten-name hero animation",
+  "Thank-you / receipt pages where a signature feels personal",
+  "Anywhere a single-path line-draw animation would add craft"
+ ],
+ "when_not_to_use": [
+  "Multi-path drawings — this component animates a single path",
+  "Animated signatures that must loop — animation runs once with fill-mode forwards",
+  "Anywhere the path is interactive or draggable"
+ ],
+ "accessibility_notes": "The SVG has role=img and aria-label (default 'Animated signature', customizable). The drawn path is decorative and the aria-label conveys the meaning. Reduced-motion users see the final signature immediately.",
+ "customization_guide": "Pass your own path string (SVG d attribute), viewBox, strokeWidth, duration, delay, and easing as props. The default path is a cursive signature; swap with any single-path SVG data. Color is currentColor, so wrap in a parent with the desired text color. The animation runs once on mount — to retrigger, key the component by a changing value.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 82,
+ "tags": [
+  "svg",
+  "signature",
+  "path-animation",
+  "stroke-dashoffset",
+  "line-draw",
+  "reduced-motion",
+  "currentcolor",
+  "calligraphy",
+  "decorative",
+  "reveal-animation"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

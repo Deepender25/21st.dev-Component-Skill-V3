@@ -1,0 +1,127 @@
+{
+ "uid": "lovesickfromthe6ix/components/lovesickfromthe6ix/turbulent-flow",
+ "name": "turbulent-flow",
+ "slug": "turbulent-flow",
+ "author": "lovesickfromthe6ix",
+ "source_path": "components/lovesickfromthe6ix/lovesickfromthe6ix__turbulent-flow.tsx",
+ "url": "https://21st.dev/@Scottclayton3d/components/turbulent-flow",
+ "preview_url": "https://cdn.21st.dev/lovesickfromthe6ix/turbulent-flow/default/preview.1756677797262.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 47,
+ "likes": 0,
+ "bookmarks": 188,
+ "created_at": "2025-08-31T14:54:22.929444",
+ "original_prompt": null,
+ "what_it_does": "An organic flowing background using a Three.js ShaderMaterial on a fullscreen plane with 3D simplex noise, fractal Brownian motion, curl noise, and turbulence functions. Five sharp animated gradient centers (orange, cyan, purple, green, yellow) drift over time, distorted by curl and turbulence, with GSAP animating turbulence/scale/distortion/sharpness uniforms in a long cycle. Mouse movement adds extra turbulence.",
+ "design_language": "Vivid organic liquid-color field: intense orange/red, bright cyan, vivid purple, bright green, and golden yellow gradient centers blending over a dark base, with multi-octave turbulence and curl-noise distortion. Subtle vignette and gamma-corrected contrast boost for saturation.",
+ "aesthetic": "Vivid organic flowing gradient background with mouse-reactive turbulence.",
+ "components_breakdown": [
+  "Component: main wrapper that initializes Three.js scene/camera/renderer, mounts the shader mesh, and overlays children",
+  "vertexShader: passthrough",
+  "fragmentShader: 3D simplex noise (snoise), fbm, turbulence, curl noise, five animated gradient centers with smoothstep and color interactions",
+  "GSAP timeline: cycles u_turbulence, u_noise_scale, u_distortion, u_sharpness over ~50 seconds"
+ ],
+ "key_features": [
+  "3D simplex noise (snoise) with proper Ashima/Stark implementation",
+  "Multi-octave fbm and turbulence (4 octaves)",
+  "Curl noise for organic flow distortion",
+  "Five animated gradient centers with sin/cos drift over time",
+  "Sharp smoothstep gradients modulated by turbulence",
+  "Color interaction terms (gradient1*gradient2, etc.) for richer blending",
+  "GSAP timeline cycling uniforms over ~50 seconds",
+  "Mouse movement adds extra turbulence influence",
+  "Subtle vignette and gamma correction",
+  "Children slot with z-index stacking"
+ ],
+ "interactions": [
+  "Mouse movement adds proportional turbulence to the u_turbulence uniform",
+  "Background continuously evolves via GSAP timeline and shader time uniform"
+ ],
+ "when_to_use": [
+  "Creative agency or design-studio hero backgrounds",
+  "Music or art event pages needing a vivid visual identity",
+  "Product launches wanting an organic, ever-changing backdrop",
+  "Abstract poster-style sections"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained mobile (5-octave noise per pixel)",
+  "Pages where the background competes with text legibility",
+  "Accessibility-critical contexts (no reduced-motion guard, intense motion)"
+ ],
+ "accessibility_notes": "Children are rendered above the canvas with pointerEvents: 'auto' on the content wrapper, so foreground content remains interactive. No reduced-motion handling; continuous motion may cause discomfort. The canvas is decorative.",
+ "customization_guide": "Tweak color1-color5 in the fragment shader for different palettes. Adjust u_noise_scale, u_distortion, u_turbulence, u_sharpness defaults in the uniforms object. Modify GSAP timeline keyframes for different motion cycles. Pass children to render foreground content.",
+ "dependencies": {
+  "runtime": [
+   "three",
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 408,
+ "tags": [
+  "background-effect",
+  "shader",
+  "glsl",
+  "simplex-noise",
+  "fbm",
+  "turbulence",
+  "curl-noise",
+  "gradient",
+  "organic",
+  "three-js",
+  "gsap",
+  "marketing"
+ ],
+ "similar_components": [
+  "lovesickfromthe6ix/aurora-flow",
+  "lovesickfromthe6ix/volumetric-beams"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.0,0.8,0.95)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.02,0.02,0.01)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.2,0.9,0.3)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.7,0.1,0.8)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,0.25,0.05)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 5
+ }
+}

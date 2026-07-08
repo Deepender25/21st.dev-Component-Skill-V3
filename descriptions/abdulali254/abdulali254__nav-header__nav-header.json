@@ -1,0 +1,83 @@
+{
+ "uid": "abdulali254/components/abdulali254/nav-header/nav-header",
+ "name": "nav-header",
+ "slug": "nav-header",
+ "author": "abdulali254",
+ "source_path": "components/abdulali254/abdulali254__nav-header__nav-header.tsx",
+ "url": "https://21st.dev/@krittyz/components/nav-header/nav-header",
+ "preview_url": "https://cdn.21st.dev/user_2sL0eM87CfXisyj7dkJIIY1lpEQ/nav-header/default/preview.1738226412065.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 426,
+ "likes": 10,
+ "bookmarks": 552,
+ "created_at": "2025-01-30T08:31:26.019499",
+ "original_prompt": "This is a modern, interactive navigation header component built with React, TypeScript, and Framer Motion. Here's a breakdown of its functionality and design:\n\n1. **Main Features**:\n- An animated navigation menu with a sliding cursor effect\n- Hover interactions that move a black background pill behind menu items\n- Mix-blend-difference effect that makes text appear white over the black background\n- Responsive design with different sizes for mobile/desktop\n- Rounded pill-style container with a border\n\n2. **Component Structure**:\n- `Header`: The main component that manages position state\n- `Tab`: A subcomponent for individual menu items\n- `Cursor`: An animated motion component that slides behind the active tab\n\n3. **Technical Implementation**:\n- Uses Framer Motion for smooth animations\n- Implements mouse event handlers for interactive effects\n- Uses refs to measure and position elements\n- Responsive styling with Tailwind CSS\n- Client-side component (marked with \"use client\")",
+ "what_it_does": "Renders a pill-shaped horizontal navigation with five tabs (Home, Pricing, About, Services, Contact). On mouse enter of any tab, a black motion.li 'cursor' slides underneath it using the tab's measured width and offsetLeft, and the white tab text inverts to readable form via mix-blend-difference. On mouse leave of the whole list, the cursor fades out (opacity 0).",
+ "design_language": "Minimalist high-contrast pill nav — white rounded-full container with a 2-px black border, uppercase tracking-tight labels, and a single sliding black pill that repositions via spring physics. The mix-blend-difference trick means text is always legible whether the cursor is behind it or not, removing the need to swap text colors per state.",
+ "aesthetic": "Editorial Swiss nav with a tactile sliding cursor — modern, restrained, motion-led.",
+ "components_breakdown": [
+  "NavHeader (default export): top-level <ul> container that owns the {left,width,opacity} position state and handles onMouseLeave to fade the cursor",
+  "Tab: <li> with a ref used to read getBoundingClientRect and offsetLeft on hover, then push those values back up to parent state",
+  "Cursor: motion.li absolutely positioned, animated by the parent's position state, sits at z-0 behind the tab text"
+ ],
+ "key_features": [
+  "Spring-animated sliding pill cursor with shared state across all tabs",
+  "mix-blend-difference trick so text reads white over the black cursor without per-tab color logic",
+  "Responsive sizing via md: breakpoints (px-3 py-1.5 text-xs on mobile → px-5 py-3 text-base on desktop)",
+  "Cursor fades to opacity 0 when the mouse leaves the entire nav",
+  "Pure client component — reads layout via refs and getBoundingClientRect"
+ ],
+ "interactions": [
+  "Hover a tab → cursor springs to that tab's position and width",
+  "Leave the nav entirely → cursor opacity fades to 0"
+ ],
+ "when_to_use": [
+  "Marketing or product landing pages that want a single-row, animated primary nav",
+  "Portfolios where a tactile sliding-cursor pill fits the editorial tone",
+  "Demos showcasing mix-blend-difference as an interaction primitive",
+  "Sites that need a fully client-rendered, hover-driven nav without router logic"
+ ],
+ "when_not_to_use": [
+  "Server-rendered nav where you need the active state to come from the URL or route — there is no selected/active state, only hover",
+  "Mobile-first designs: touch devices never fire mouseenter so the cursor effect is invisible",
+  "Apps that need keyboard-only navigation — the tabs are <li> elements without role='tab' or tabIndex"
+ ],
+ "accessibility_notes": "The tabs are plain <li> elements without semantic role, tabIndex, or keyboard handlers — they are not focusable or operable from the keyboard, and there is no aria-current state. Screen-reader users will hear the labels but cannot trigger any navigation; this is essentially a decorative hover widget rather than an accessible nav.",
+ "customization_guide": "Edit the <Tab> children inline (Home / Pricing / About / Services / Contact) to change the labels; add or remove <Tab> entries freely. Restyle by tweaking the rounded-full border, p-1 padding, or per-breakpoint text/padding classes. To make it a real navigation, wrap each Tab's children in an <a href> and add role='tab' / tabIndex / onKeyDown to the Tab component.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 67,
+ "tags": [
+  "navbar",
+  "navigation",
+  "pill",
+  "framer-motion",
+  "hover-animation",
+  "mix-blend",
+  "sliding-cursor",
+  "minimalist",
+  "responsive",
+  "client-component",
+  "tabs",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

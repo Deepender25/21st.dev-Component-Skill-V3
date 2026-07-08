@@ -1,0 +1,94 @@
+{
+ "uid": "feevercz/components/feevercz/kinetic-shatter-box-section",
+ "name": "kinetic-shatter-box-section",
+ "slug": "kinetic-shatter-box-section",
+ "author": "feevercz",
+ "source_path": "components/feevercz/feevercz__kinetic-shatter-box-section.tsx",
+ "url": "https://21st.dev/@feevercz/components/kinetic-shatter-box-section",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a draggable 'breakable' card with physics-based damage accumulation: dragging the card against its movement bounds (clamped to ±45px) builds crackLevel damage proportional to horizontal impact velocity, spawns SVG debris chunks at thresholds (0.3/0.5/0.7/0.9), and progressively reveals crack lines. When damage reaches 100%, the card breaks: it falls offscreen with rotation based on last velocity, debris plays a falling animation, and a respawn timer (7s) brings the card back. Damage heals slowly (10s full heal) when not being dragged.",
+ "design_language": "Neobrutalist card — white card with thick 4px black border, neo-style shadow, uppercase bold typography, monospace footer (Fig. number + DMG percentage). Cracks are SVG paths with non-scaling-stroke. Debris chunks are irregular polygons (4 path variants) filled white with black stroke. Background 'Gone' state uses zinc-900 with dashed border and a respawn progress bar. Custom CSS animation 'debris-fall' and 'hover-wiggle' keyframes are referenced.",
+ "aesthetic": "neobrutalist interactive breakable card with physics damage",
+ "components_breakdown": [
+  "BreakableCard — exported main card component (title, description, className, onBreak)",
+  "Component — alias export of BreakableCard",
+  "SectionCardProps — exported prop type",
+  "useBreakableCard — internal hook controlling drag, velocity, crackLevel, debris, fall, respawn",
+  "DebrisChunk — internal subcomponent rendering a single debris shard with auto-fade",
+  "CrackLines — internal SVG overlay showing progressive cracks at 0.1/0.5/0.9 thresholds",
+  "PHYSICS, CHUNK_PATHS, DEBRIS_THRESHOLDS — internal constants"
+ ],
+ "key_features": [
+  "Mouse and touch drag with clamped position (±45px) and velocity tracking",
+  "Damage accumulates from horizontal impacts (1.5x weight) and vertical impacts (0.5x)",
+  "Crack lines progressively revealed at 0.1, 0.5, 0.9 damage levels",
+  "SVG debris chunks spawn at 0.3, 0.5, 0.7, 0.9 thresholds with random position/rotation/path",
+  "SVG mask punches holes in the card where debris spawned",
+  "Break state: card falls offscreen with rotation derived from last velocity",
+  "10-second slow healing of damage when not dragging",
+  "7-second respawn timer with progress bar after break",
+  "Hover-wiggle animation when idle and not broken",
+  "Red flash and tinted overlay during damaging impacts",
+  "Fig. number and DMG percentage in monospace footer"
+ ],
+ "interactions": [
+  "Mouse down/touch start on card to begin drag",
+  "Drag against bounds (±45px) to accumulate damage and spawn debris",
+  "Release to snap back to center (card only breaks at 100% damage)",
+  "When damage reaches 100%, card falls offscreen with rotation",
+  "After 7 seconds, card respawns fully healed with all state reset",
+  "Idle cards wiggle subtly on hover"
+ ],
+ "when_to_use": [
+  "Playful portfolio or experimental sites wanting a tactile destructive interaction",
+  "Game-like UIs where breakable elements add personality",
+  "Demo showcases of physics-based interactions in React"
+ ],
+ "when_not_to_use": [
+  "Production forms or content cards (drag-to-break is destructive UX)",
+  "Accessibility-critical contexts — no keyboard equivalent for drag/break",
+  "Apps sensitive to layout jitter (uses window mousemove/touchmove listeners)"
+ ],
+ "accessibility_notes": "The card uses mouse and touch handlers with no keyboard equivalent, so keyboard users cannot trigger the drag/break interaction. No aria-live announcement of damage or break state. Consider adding a keyboard-accessible 'Break' button alternative. The DMG percentage is decorative text.",
+ "customization_guide": "Pass title and description text. Tune PHYSICS constants (MAX_RANGE, DAMAGE_THRESHOLD, DAMAGE_INCREMENT, RECOVERY_RATE, RESPAWN_TIME_MS, DEBRIS_DISAPPEAR_MS, HEALING_DURATION_MS) for different feel. Add new chunk paths to CHUNK_PATHS for variety. The hover-wiggle and debris-fall keyframes must be defined in your global CSS. Wrap in a sized container — the card fills 100% width/height.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 479,
+ "tags": [
+  "card",
+  "physics",
+  "drag-and-drop",
+  "neobrutalist",
+  "interactive",
+  "animation",
+  "debris",
+  "crack",
+  "tailwind",
+  "playful",
+  "kinetic",
+  "breakable"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

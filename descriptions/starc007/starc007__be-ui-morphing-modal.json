@@ -1,0 +1,82 @@
+{
+ "uid": "starc007/components/starc007/be-ui-morphing-modal",
+ "name": "be-ui-morphing-modal",
+ "slug": "be-ui-morphing-modal",
+ "author": "starc007",
+ "source_path": "components/starc007/starc007__be-ui-morphing-modal.tsx",
+ "url": "https://21st.dev/@starc007/components/be-ui-morphing-modal",
+ "preview_url": "https://cdn.21st.dev/larsen66/be-ui-morphing-modal/default/preview.1782312095271.png",
+ "video_url": "https://cdn.21st.dev/larsen66/be-ui-morphing-modal/default/video.1782312095271.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 28,
+ "created_at": "2026-06-24T14:33:38.395769",
+ "original_prompt": "",
+ "what_it_does": "A bottom- or center-aligned modal whose content view changes via a key-driven opacity/translateY/blur morph, without unmounting between view switches. The backdrop is a glassy blur+saturate filter; body scroll is locked while open. View transitions are pure CSS (no motion lib) for SSR-friendliness.",
+ "design_language": "Minimal shadcn-style modal: rounded-3xl card with border-border, bg-card, shadow-2xl, max-w-sm. The backdrop uses backdrop-filter:blur(14px) saturate(140%) for a frosted-glass feel. View swaps use EASE_OUT_CSS transitions on opacity/transform/filter.",
+ "aesthetic": "Glassmorphic modal with content morph.",
+ "components_breakdown": [
+  "MorphingModal — main component managing mount/visible state, body lock, backdrop, panel",
+  "Inner content — keyed div with opacity/transform/filter transitions on viewId change"
+ ],
+ "key_features": [
+  "Bottom or center placement via `placement` prop",
+  "Body overflow:hidden lock while open",
+  "Mounts with delay so exit transition can play before unmount",
+  "Glass backdrop with blur+saturate",
+  "CSS-only transitions (no framer-motion dependency)",
+  "aria-hidden toggles when open/close",
+  "Reduced-motion-friendly (CSS handles it via duration)"
+ ],
+ "interactions": [
+  "Click backdrop closes",
+  "Setting viewId swaps content with morph",
+  "Setting viewId=null closes (with delayed unmount)"
+ ],
+ "when_to_use": [
+  "Multi-step modals (auth, onboarding) where steps morph",
+  "Mobile-style bottom sheets",
+  "Confirmation flows with state transitions",
+  "Anywhere a framer-motion-free modal is preferred"
+ ],
+ "when_not_to_use": [
+  "Heavy animation needs (this is CSS-only)",
+  "Stacked modals (z-index is fixed at 80)"
+ ],
+ "accessibility_notes": "Outer div toggles aria-hidden. Backdrop click closes. No focus trap or role=dialog is set — consumers should add aria-modal and role for full a11y compliance. No Escape handler — consumers must add one if needed.",
+ "customization_guide": "Drive via viewId + onClose. Set placement='bottom'|'center'. Override panel styles via className. The morph timing constants (220ms/240ms/260ms) and EASE_OUT_CSS are hardcoded in style strings — retime by editing the inline style literals.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 154,
+ "tags": [
+  "modal",
+  "morph",
+  "glassmorphism",
+  "tailwind",
+  "css-transitions",
+  "saas",
+  "bottom-sheet",
+  "design-system",
+  "ssr-friendly"
+ ],
+ "similar_components": [
+  "starc007/beui-bottom-sheet",
+  "starc007/be-ui-drawer"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

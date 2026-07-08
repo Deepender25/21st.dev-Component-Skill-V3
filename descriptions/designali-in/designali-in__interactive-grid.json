@@ -1,0 +1,85 @@
+{
+ "uid": "designali-in/components/designali-in/interactive-grid",
+ "name": "interactive-grid",
+ "slug": "interactive-grid",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__interactive-grid.tsx",
+ "url": "https://21st.dev/@aliimam/components/interactive-grid",
+ "preview_url": "https://cdn.21st.dev/designali-in/interactive-grid/default/preview.1761227281227.png",
+ "video_url": "https://cdn.21st.dev/designali-in/interactive-grid/default/video.1761227281227.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 32,
+ "likes": 0,
+ "bookmarks": 197,
+ "created_at": "2025-10-23T13:48:08.613695",
+ "original_prompt": "Interactive Grid with props",
+ "what_it_does": "Renders a full-screen canvas dotted grid where each dot within `minProximity` pixels of the cursor lights up in an HSL color whose hue cycles with cursor position, and draws a line from the dot to the cursor. Dots beyond the proximity threshold render as dim neutral dots. The grid is rebuilt on resize, and dot distance, radius, proximity and repaint alpha are configurable via props.",
+ "design_language": "Generative constellation grid — flat dots, transparent background, hue-cycling color for active dots and lines. The look is technical-creative: a quiet grid that lights up around the cursor like a radar sweep.",
+ "aesthetic": "Interactive constellation dot-grid that lights up around the cursor.",
+ "components_breakdown": [
+  "InteractiveGrid: exported component with dotDistance, dotRadius, minProximity, repaintAlpha props",
+  "Dot interface: x, y, and a render(ctx, mouse, params) method",
+  "createDots: builds the dot array across the canvas in dotDistance steps",
+  "Per-dot render: if within minProximity, draws bright HSL dot + line to cursor; else draws dim neutral dot",
+  "Three useEffects: initial canvas sizing/dot creation, mousemove + resize listeners, and the requestAnimationFrame render loop"
+ ],
+ "key_features": [
+  "Configurable dot distance, radius, proximity and repaint alpha",
+  "Hue cycles with cursor x/y position (0-360°) for a rainbow trail effect",
+  "Active dots draw a line to the cursor (constellation effect)",
+  "Distance check uses squared distance for performance",
+  "Window resize rebuilds the grid",
+  "Transparent background — composes over the page"
+ ],
+ "interactions": [
+  "Mousemove lights up nearby dots and draws lines to the cursor",
+  "Hue shifts as cursor moves across the canvas"
+ ],
+ "when_to_use": [
+  "Interactive hero backgrounds that reward cursor movement",
+  "Creative agency or product landing pages wanting a techy constellation vibe",
+  "Behind contact or CTA sections to add ambient interactivity"
+ ],
+ "when_not_to_use": [
+  "Accessibility-sensitive contexts without a reduced-motion fallback",
+  "Performance-tight mobile pages — full-window canvas with per-frame dot loop",
+  "Pages where the rainbow hue cycle clashes with brand colors"
+ ],
+ "accessibility_notes": "Decorative canvas with no aria-hidden or role. No prefers-reduced-motion guard. Should be marked aria-hidden when used as a background.",
+ "customization_guide": "Tune dotDistance, dotRadius, minProximity and repaintAlpha via props. Edit the HSL brightness calculation or the dim-dot color (rgba(34,34,34,0.5)) in the render function for different aesthetics. The mousemove handler runs on window — scope to the canvas for nested usage.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 144,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "grid",
+  "interactive",
+  "mouse-tracking",
+  "constellation",
+  "hue-cycle",
+  "client-only"
+ ],
+ "similar_components": [
+  "designali-in/grid-pattern",
+  "designali-in/animated-dots",
+  "designali-in/interactive-dots-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

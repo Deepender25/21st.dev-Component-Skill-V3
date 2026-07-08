@@ -1,0 +1,90 @@
+{
+ "uid": "ozantekin/components/ozantekin/heart-button/heart-button",
+ "name": "heart-button",
+ "slug": "heart-button",
+ "author": "ozantekin",
+ "source_path": "components/ozantekin/ozantekin__heart-button__heart-button.tsx",
+ "url": "https://21st.dev/@ozantekin/components/heart-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an outline shadcn Button with a Heart icon, a 'Like' label and a count badge that increments on each click up to a max of five clicks. The heart icon progressively fills red based on click percentage and scales up with each click; on the final click a red radial pulse, glow and six outward-flying particles fire, and the count badge animates between values.",
+ "design_language": "Social-media like button with red-500 accent and multi-layer framer-motion reinforcement (fill clipPath, radial pulse, box-shadow glow, particle burst). The count badge uses a vertical slide animation between numbers via AnimatePresence mode='wait'.",
+ "aesthetic": "Instagram-style multi-tap like button",
+ "components_breakdown": [
+  "HeartButton: outline Button with click-count and count state, max-clicks gate, fill-percentage and size-multiplier derivations",
+  "Heart icon stack: muted base Heart plus absolute red-filled Heart with clipPath inset revealing fill from bottom to top",
+  "Completed overlay: AnimatePresence glow (box-shadow) and pulse (radial-gradient) shown when max clicks reached",
+  "Count badge: AnimatePresence span with vertical slide variants animating between values",
+  "Particle layer: six red dots scattered around the button when completed"
+ ],
+ "key_features": [
+  "Progressive heart fill via clipPath inset revealing 0-100% based on clickCount/maxClicks",
+  "Heart scales up by 4% per click (sizeMultiplier = 1 + clickCount * 0.04)",
+  "Six particles arranged hexagonally fly outward 30px with 0.8s duration and staggered 0.05s delay",
+  "Count badge slides vertically (y:-20 -> 0 -> 20) on each increment",
+  "Completion state adds radial pulse (1.2s) and glow (0.8s) plus particle burst",
+  "aria-pressed reflects active state; max-clicks gate prevents further increments"
+ ],
+ "interactions": [
+  "Click increments count and clickCount up to max 5",
+  "whileTap scales 0.8 (or 1 if completed)",
+  "On completion, glow + pulse + particles fire once",
+  "Count badge animates between numeric values"
+ ],
+ "when_to_use": [
+  "Social posts or comments where multi-tap likes are encouraged",
+  "Reactions on user-generated content",
+  "Anywhere a celebratory 'max like' affordance adds delight"
+ ],
+ "when_not_to_use": [
+  "Binary like/unlike semantics (this component only increments)",
+  "Dense feeds where particle bursts on every like are noisy",
+  "Enterprise UIs with strict motion budgets"
+ ],
+ "accessibility_notes": "Button uses shadcn primitive with aria-pressed reflecting active state. Decorative heart icons and particles are aria-hidden. The count is visible as text and updates via AnimatePresence so screen readers should announce changes; no aria-live is set on the badge.",
+ "customization_guide": "Hardcoded red-500 can be swapped for any Tailwind color. maxClicks (5), particle count (6), particle distance (30px) and durations live in the animations object. The 'Like' label and initial count (16) are constants; pass as props or edit inline to customize.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 143,
+ "tags": [
+  "button",
+  "like",
+  "heart",
+  "social",
+  "framer-motion",
+  "particle",
+  "burst",
+  "glow",
+  "micro-interaction",
+  "shadcn",
+  "lucide",
+  "delightful"
+ ],
+ "similar_components": [
+  "ozantekin/bookmark-icon-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

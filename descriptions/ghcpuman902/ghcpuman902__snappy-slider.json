@@ -1,0 +1,86 @@
+{
+ "uid": "ghcpuman902/components/ghcpuman902/snappy-slider",
+ "name": "SnappySlider",
+ "slug": "SnappySlider",
+ "author": "ghcpuman902",
+ "source_path": "components/ghcpuman902/ghcpuman902__snappy-slider.tsx",
+ "url": "https://21st.dev/@ghcpuman902/components/SnappySlider",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A custom range slider with snap-to-point behavior, a numeric input field, and a labeled triangle+square thumb that shows the live value below. Supports mouse drag, touch drag, double-click to reset, keyboard arrow nudge, and Shift+Arrow for ×10 step on the input. Detects out-of-bounds values and dims the thumb with a less-than/greater-than label.",
+ "design_language": "Mark-style slider — thin primary/10 track, white tick marks for each snap point, red zero marker, primary-color triangle thumb with a square base and value label below. Numeric input has a soft primary/5 background and tabular-nums font.",
+ "aesthetic": "Pro-tool / editor inspector slider",
+ "components_breakdown": [
+  "SnappySlider: Main forwardRef component with mouse/touch drag handlers, snapping logic, value formatting, and out-of-bounds detection",
+  "SnappySliderHeader: Flex container for label + value input",
+  "SnappySliderLabel: Small primary/50 label",
+  "SnappySliderValue: Numeric input with prefix/suffix, Enter/Arrow/Shift+Arrow keyboard control"
+ ],
+ "key_features": [
+  "Snap-to-point with configurable snappingThreshold",
+  "Direct numeric input with clamping on blur",
+  "Double-click on slider resets to defaultValue",
+  "Touch and mouse drag with document-level move listeners",
+  "Out-of-bounds indicator (<min or >max) dims thumb and shows inequality label",
+  "Custom labelFormatter and prefix/suffix support",
+  "CSS variables for mark spacing/height customization",
+  "Special-cases Duration labels to use integer step (1) vs default 0.1"
+ ],
+ "interactions": [
+  "Drag thumb (mouse or touch) to change value",
+  "Type into numeric input then blur or Enter to commit",
+  "ArrowUp/ArrowDown in input nudges by computedStep; Shift adds ×10",
+  "Double-click slider track resets to defaultValue"
+ ],
+ "when_to_use": [
+  "Editor/creative tool inspectors (opacity, duration, blur, etc.)",
+  "Anywhere precise numeric + draggable control is needed",
+  "Forms where users want both slider and direct numeric entry"
+ ],
+ "when_not_to_use": [
+  "Simple volume/brightness sliders — the snap + input combo is overkill",
+  "Mobile-only — touch works but the input is small"
+ ],
+ "accessibility_notes": "Numeric input is a real <input type=number> with inputMode=decimal and keyboard handlers, but the slider track itself is a div with no role=slider or aria-valuenow/min/max. Keyboard users can only operate the numeric input, not drag the thumb.",
+ "customization_guide": "Pass values array (snap points), defaultValue, label, optional prefix/suffix, onChange callback. Use config.snappingThreshold to loosen snap, config.labelFormatter for custom labels. Override CSS variables --mark-slider-* to resize the track. Disable snapping with snapping={false}.",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 452,
+ "tags": [
+  "slider",
+  "range-input",
+  "form",
+  "snap",
+  "drag-and-drop",
+  "keyboard",
+  "touch",
+  "inspector",
+  "pro-tool",
+  "controlled-input"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

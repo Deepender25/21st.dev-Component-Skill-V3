@@ -1,0 +1,87 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/glitch-cursor",
+ "name": "glitch-cursor",
+ "slug": "glitch-cursor",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__glitch-cursor.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/glitch-cursor",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/glitch-cursor/default/preview.1756396792432.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/glitch-cursor-shader/default/video.1756396792432.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 38,
+ "created_at": "2025-08-28T15:59:52.432118",
+ "original_prompt": null,
+ "what_it_does": "A full-screen black canvas hero that tracks the mouse and spawns short-lived GlitchBlock rectangles (random size, color, life) at the cursor position, plus click-triggered Scanline objects that copy and offset horizontal strips of the canvas for a CRT-glitch effect. A title, subtitle and caption overlay the canvas with magenta/cyan text-shadow chromatic offset.",
+ "design_language": "Cyberpunk / VHS-glitch aesthetic on a black background with monospace font, cyan-300 title with magenta+cyan text-shadow chromatic offset, and randomly-colored glitch blocks (hsla 180-240) spawning at the cursor.",
+ "aesthetic": "Cyberpunk / glitch-art interactive hero.",
+ "components_breakdown": [
+  "GlitchCursor (default): full-screen div with canvas + centered title/subtitle/caption overlay",
+  "GlitchBlock (internal class): random x/y/width/height/color/life rectangle that wanders and decays",
+  "Scanline (internal class): copies a horizontal canvas strip and re-pastes it at a random offset, then overlays a colored tint"
+ ],
+ "key_features": [
+  "Mouse-spawned GlitchBlocks (random size, color hsla 180-240, life 100)",
+  "Click-spawned Scanlines (20 per click) that copy/offset horizontal strips",
+  "Trail decay via rgba(0,0,0,0.1) fill each frame",
+  "Configurable title/subtitle/caption text and sizes",
+  "Configurable glitchBlockColor and scanlineColor props",
+  "Chromatic-offset text-shadow on title/subtitle"
+ ],
+ "interactions": [
+  "Mouse move has a 50% chance to spawn a GlitchBlock at the cursor",
+  "Click spawns 20 Scanlines at random y positions with random speeds/offsets",
+  "GlitchBlocks wander (±2px) and decay over 100 frames",
+  "Scanlines drift and decay over 15 frames"
+ ],
+ "when_to_use": [
+  "Cyberpunk / glitch-art product heroes",
+  "Hacker / security / tech-noir themed pages",
+  "Interactive landing pages wanting a mouse-reactive glitch motif"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical pages (canvas is decorative, motion is continuous)",
+  "Reading-focused pages where spawning glitch blocks at the cursor distracts",
+  "Mobile-only contexts where mouse tracking is moot"
+ ],
+ "accessibility_notes": "The overlay uses semantic h1/h2/p, but the canvas has no role or aria-label. Treat the canvas as decorative and add aria-hidden at integration. Continuous glitch motion may be problematic for motion-sensitive users.",
+ "customization_guide": "Pass title, subtitle, caption, glitchBlockColor, scanlineColor and font-size class props. Tune the spawn probability (Math.random() > 0.5) and life (100) for more/fewer blocks. Adjust the scanline count per click (20) for stronger/weaker glitch bursts.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 158,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "glitch",
+  "cyberpunk",
+  "mouse-tracking",
+  "click-animation",
+  "interactive",
+  "dark-mode",
+  "vhs",
+  "marketing"
+ ],
+ "similar_components": [
+  "dhileepkumargm/crystal-cursor",
+  "dhileepkumargm/living-vine-background",
+  "dhileepkumargm/digital-glitch"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

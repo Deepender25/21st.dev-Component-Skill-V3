@@ -1,0 +1,114 @@
+{
+ "uid": "larsen66/components/larsen66/checkbox-group",
+ "name": "checkbox-group",
+ "slug": "checkbox-group",
+ "author": "larsen66",
+ "source_path": "components/larsen66/larsen66__checkbox-group.tsx",
+ "url": "https://21st.dev/@reapollo/components/checkbox-group",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 27,
+ "likes": 0,
+ "bookmarks": 53,
+ "created_at": "2025-09-12T14:10:10.468629",
+ "original_prompt": "Here is expand on hover ",
+ "what_it_does": "Renders an animated checkbox group with proximity-hover: as the mouse moves over the container, the nearest item gets a floating rounded background that springs to it. Checked items get merged rounded backgrounds that span contiguous runs, with a separate focus ring that follows keyboard focus. Each CheckboxItem is a custom checkbox with an animated SVG check (pathLength 0->1) and label that thickens its font weight when checked or active.",
+ "design_language": "Linear/Notion-style settings list aesthetic: rounded-[20px] rows, subtle neutral-200/50 backgrounds for selected runs, neutral-200/40 hover pill that springs between items, and an indigo #6B97FF focus ring. Labels use variable font weights (`fontVariationSettings: 'wght' 400/550`) for a refined type-system feel.",
+ "aesthetic": "Settings-style checkbox group with proximity-hover and animated merged selection runs.",
+ "components_breakdown": [
+  "CheckboxGroup — forwardRef container that runs the useProximityHover hook and renders merged/hover/focus background layers",
+  "CheckboxItem — forwardRef checkbox row with custom Radix CheckboxPrimitive, animated SVG check, and variable-font label",
+  "useProximityHover — inlined hook that measures item rects and tracks the closest item to the cursor with rAF",
+  "CheckboxGroupContext — context that exposes registerItem and activeIndex to items"
+ ],
+ "key_features": [
+  "Proximity-hover: floating background springs to the nearest item (rAF-throttled)",
+  "Merged selection runs: contiguous checked items share one rounded background",
+  "Stable group IDs across re-renders so animations don't jump",
+  "Animated SVG check via Framer Motion pathLength",
+  "Variable-font weight tween (400 -> 550) on check/active",
+  "Full keyboard support: ArrowUp/Down, Home, End, Space, Enter",
+  "Dark mode variants",
+  "Skips first-mount animation via hasMounted ref"
+ ],
+ "interactions": [
+  "Mousemove over the group highlights the nearest item",
+  "Click an item to toggle its checked state",
+  "ArrowUp/Down moves focus between items; Home/End jump to first/last",
+  "Space or Enter toggles the focused item",
+  "Selected runs get a merged background; hovering an unselected item dims the merged background"
+ ],
+ "when_to_use": [
+  "Settings panels with grouped toggles (Notifications, Preferences)",
+  "Filter UIs with multi-select options",
+  "Anywhere a Linear/Notion-style proximity-hover list would shine"
+ ],
+ "when_not_to_use": [
+  "Apps that don't want to ship framer-motion + radix-checkbox + tailwind-merge",
+  "Forms needing native <input type=checkbox> semantics (this uses role='checkbox' divs)",
+  "Pages with hundreds of items (proximity-hover measures all rects on every mousemove)"
+ ],
+ "accessibility_notes": "Items use role='checkbox', aria-checked, aria-label, tabIndex=0 and keyboard handlers. The container is role='group'. Focus management is well-handled with arrow-key navigation. The custom checkbox primitive has aria-hidden so the outer div is the accessible element.",
+ "customization_guide": "Pass `checkedIndices` (a Set<number>) and an array of CheckboxItem children. Tweak spring physics in the `springs` object. Change the focus-ring color (#6B97FF) or shape (rounded-[20px]) in the `shape` object. The font weights live in `fontWeights`.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-checkbox",
+   "clsx",
+   "framer-motion",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 390,
+ "tags": [
+  "checkbox",
+  "form",
+  "settings",
+  "framer-motion",
+  "radix-ui",
+  "proximity-hover",
+  "animation",
+  "variable-font",
+  "accessibility",
+  "list"
+ ],
+ "similar_components": [
+  "larsen66/checkbox-group/none-checked",
+  "larsen66/checkbox-group/all-checked"
+ ],
+ "variants": [
+  {
+   "uid": "larsen66/larsen66__checkbox-group__none-checked",
+   "author": "larsen66",
+   "name": "Checkbox Group",
+   "slug": "checkbox-group",
+   "url": "https://21st.dev/@reapollo/components/checkbox-group/none-checked",
+   "downloads": 10,
+   "likes": 0,
+   "bookmarks": 14
+  },
+  {
+   "uid": "larsen66/larsen66__checkbox-group__all-checked",
+   "author": "larsen66",
+   "name": "Checkbox Group",
+   "slug": "checkbox-group",
+   "url": "https://21st.dev/@reapollo/components/checkbox-group/all-checked",
+   "downloads": 10,
+   "likes": 0,
+   "bookmarks": 11
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

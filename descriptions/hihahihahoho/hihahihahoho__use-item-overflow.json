@@ -1,0 +1,79 @@
+{
+ "uid": "hihahihahoho/components/hihahihahoho/use-item-overflow",
+ "name": "useItemOverflow",
+ "slug": "use-item-overflow",
+ "author": "hihahihahoho",
+ "source_path": "components/hihahihahoho/hihahihahoho__use-item-overflow.tsx",
+ "url": "https://21st.dev/@hihahihahoho/components/use-item-overflow",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A React hook (`useOverflow`) that measures a flex container and its children on layout and resize, returning how many items fit before overflow plus a `registerItem` callback ref to attach to each item. It assumes the last registered item is a 'more' indicator and reserves space for it when the count would otherwise exceed the container. The hook uses `useLayoutEffect` for synchronous measuring and `useResizeObserver` from `usehooks-ts` to re-measure on container resize.",
+ "design_language": "No visual layer — pure logic-only hook. Pair with any rendering strategy (e.g. avatar stacks with a '+N more' chip) for the visual styling.",
+ "aesthetic": "headless utility hook for responsive overflow measurement",
+ "components_breakdown": [
+  "useOverflow: hook returning { containerRef, registerItem, visibleCount, hiddenCount, isVisible } for managing responsive item lists"
+ ],
+ "key_features": [
+  "Layout-aware measurement via useLayoutEffect for synchronous renders",
+  "Re-measures on container resize using usehooks-ts useResizeObserver",
+  "Reserves space for a trailing 'more' indicator before deciding the visible count",
+  "Supports a `max` cap on visible items and configurable `gap` between items",
+  "Returns isVisible(index) helper plus hiddenCount for the 'more' badge"
+ ],
+ "interactions": [
+  "Container resize triggers a re-measure",
+  "Changing total/max/gap props re-runs the measure function"
+ ],
+ "when_to_use": [
+  "Avatar stacks that need a '+N more' indicator on narrow screens",
+  "Tag/chip rows that should collapse gracefully when space runs out",
+  "Breadcrumb or pagination trails that hide overflow items",
+  "Any horizontal list where you want a deterministic visible/hidden split"
+ ],
+ "when_not_to_use": [
+  "Vertical lists (the measurement is width-based)",
+  "Dynamic item sizes that change after mount without a resize trigger",
+  "Cases where you'd rather use CSS `flex-wrap` or scroll-snap"
+ ],
+ "accessibility_notes": "The hook is purely behavioural; accessibility depends on how the consumer renders the hidden items (e.g. ensuring the '+N more' indicator is keyboard reachable and that fully hidden items are not focusable).",
+ "customization_guide": "Pass `total`, optional `max`, and optional `gap` (default 8px). The registerItem callback expects an index — call it inside `.map` to attach refs. If your 'more' indicator lives elsewhere, you'll need to adjust the measurement logic since the hook assumes the last item is the indicator.",
+ "dependencies": {
+  "runtime": [
+   "usehooks-ts"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 92,
+ "tags": [
+  "hook",
+  "overflow",
+  "responsive",
+  "avatar-stack",
+  "utility",
+  "layout",
+  "resize-observer",
+  "headless",
+  "react",
+  "usehooks-ts"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

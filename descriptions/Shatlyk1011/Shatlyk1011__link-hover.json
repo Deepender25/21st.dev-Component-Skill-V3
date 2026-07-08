@@ -1,0 +1,84 @@
+{
+ "uid": "Shatlyk1011/components/Shatlyk1011/link-hover",
+ "name": "Link Hover",
+ "slug": "link-hover",
+ "author": "Shatlyk1011",
+ "source_path": "components/Shatlyk1011/Shatlyk1011__link-hover.tsx",
+ "url": "https://21st.dev/@Shatlyk1011/components/link-hover",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a two-column menu: a vertical list of large link titles on the left and a fixed-aspect preview image panel on the right. When the user hovers a list item, a new image is injected into the preview container with a GSAP tween that flies in from below-left at a -30° rotation and snaps upright, then older preview images are cleaned up after a delay.",
+ "design_language": "Editorial navigation with a large typographic link list paired with a tilted preview thumbnail that swaps on hover. The preview has a polygon clip-path and the list uses muted-foreground → foreground hover color transitions.",
+ "aesthetic": "Magazine-style link menu with an animated image preview swapper.",
+ "components_breakdown": [
+  "ImageHover (default export): renders the link list and the rotating image preview, wires GSAP hover handlers per list item",
+  "DefaultItems: demo array of {imgUrl, title} entries",
+  "DefaultImg: fallback image shown in the preview container at rest"
+ ],
+ "key_features": [
+  "Per-link image preview that flies in from below-left at -30° and rotates to 0°",
+  "Polygon clip-path on the preview container for a custom shape",
+  "Cleanup routine removes stale preview images after 2s",
+  "Responsive scaling at md breakpoint",
+  "Configurable items array"
+ ],
+ "interactions": [
+  "Hover list item: corresponding image animates into the preview panel",
+  "Hover leaves: last image remains; subsequent hovers stack and clean up"
+ ],
+ "when_to_use": [
+  "Portfolio navigation that previews work samples",
+  "Product/category menus that benefit from visual previews",
+  "Editorial site navigation where the image-text pairing matters"
+ ],
+ "when_not_to_use": [
+  "Mobile-only layouts — the side-by-side preview requires width",
+  "Strict reduced-motion contexts (no fallback for the GSAP animation)",
+  "Pages where loading many preview images would hurt performance"
+ ],
+ "accessibility_notes": "The link titles are rendered as `<li>` elements, not actual `<a>` tags, so they have no href, role, or keyboard activation. The preview images are decorative with empty alt text. This is not keyboard-accessible in its current form.",
+ "customization_guide": "Pass your own `items=[{imgUrl, title}]` array. To make the list actually navigable, wrap each `<li>` in an `<a href>` with a meaningful target. Adjust the fly-in angle and duration in the GSAP `to()` call.",
+ "dependencies": {
+  "runtime": [
+   "@gsap/react",
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 161,
+ "tags": [
+  "navigation",
+  "links",
+  "image-preview",
+  "gsap",
+  "hover-animation",
+  "editorial",
+  "portfolio",
+  "menu",
+  "ui",
+  "interactive",
+  "clip-path"
+ ],
+ "similar_components": [
+  "Shatlyk1011/fancy-text-hover"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

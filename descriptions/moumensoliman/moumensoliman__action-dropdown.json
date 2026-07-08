@@ -1,0 +1,103 @@
+{
+ "uid": "moumensoliman/components/moumensoliman/action-dropdown",
+ "name": "action-dropdown",
+ "slug": "action-dropdown",
+ "author": "moumensoliman",
+ "source_path": "components/moumensoliman/moumensoliman__action-dropdown.tsx",
+ "url": "https://21st.dev/@moumensoliman/components/action-dropdown",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders a recursive nested action dropdown (cascading menu) that supports arbitrary depth of parent→child option trees with grouping, detail text, meta badges, and summaries. The trigger opens a panel with breadcrumb navigation; clicking a parent opens a submenu to the right, left, or below based on viewport collision. Full keyboard navigation (arrows, Home/End, Enter, Escape, Tab) and ARIA menu semantics are implemented. Selection can be controlled or uncontrolled.",
+ "design_language": "Polished command-menu aesthetic with motion-spec tuned easing (EASE_OUT [0.22,1,0.36,1]) for panel enter/exit and spring highlights (HIGHLIGHT_SPRING) for the active row. Selected leaves get a primary Check icon with spring scale-in; parents on the selected path get a primary dot indicator. Submenu slides in from the side with directional enter x-offset. Compact rounded-lg rows with hover bg-accent/40 and active bg-accent.",
+ "aesthetic": "Cascading command dropdown for settings, navigation, and category pickers.",
+ "components_breakdown": [
+  "NativeActionDropdown — root component owning open state, columns (path), placement, and keyboard handling",
+  "Trigger — button with selected name + summary, opens panel on click or ArrowDown/Up",
+  "Panel — AnimatePresence-driven listbox with breadcrumb header, label, and description",
+  "Option rows — renderOption with role=menuitem/menuitemradio, active highlight via layoutId, meta badge, detail, ChevronRight for parents, Check for selected leaves",
+  "Submenu — renderSubmenu with collision-aware placement (right/left/below) and directional enter animation",
+  "Tree helpers — findChain, resolveSelection, colsForSelection, buildColumns for recursive tree navigation",
+  "Placement logic — computePlacement flips panel above trigger and submenu side based on viewport"
+ ],
+ "key_features": [
+  "Recursive nested option tree with arbitrary depth",
+  "Collision-aware submenu placement (right/left/below) including mobile full-width sheet",
+  "Full keyboard navigation: Arrow keys, Home/End, Enter/Space, Escape, Tab",
+  "ARIA menu semantics: role=menu, menuitem, menuitemradio with aria-checked",
+  "Active row highlight via shared layoutId animation",
+  "Selected-path dot indicator on parent rows",
+  "Spring-animated Check icon on selected leaf",
+  "Group sections rendered in first-seen order",
+  "Controlled (value) or uncontrolled (defaultValue) selection",
+  "useReducedMotion honored for all animations",
+  "Staggered entrance for option rows"
+ ],
+ "interactions": [
+  "Click trigger or press ArrowDown/Up to open",
+  "Click parent row to open submenu; click leaf to select",
+  "Arrow keys navigate within current level",
+  "ArrowRight opens submenu of active parent; ArrowLeft closes current level",
+  "Home/End jump to first/last item in level",
+  "Enter/Space selects active leaf or opens active parent",
+  "Escape closes submenu or panel; Tab blurs and closes",
+  "Click outside or resize recomputes placement"
+ ],
+ "when_to_use": [
+  "Settings menus with nested categories (e.g. theme → mode → variant)",
+  "Navigation pickers with grouped sections",
+  "Category selectors in filter panels",
+  "Anywhere a single-select cascading menu is needed",
+  "Forms requiring accessible nested option selection"
+ ],
+ "when_not_to_use": [
+  "Single-level dropdowns (the tree machinery is overkill)",
+  "Multi-select tag pickers (this is single-select)",
+  "Comboboxes with free-text search (no text input here)"
+ ],
+ "accessibility_notes": "Excellent ARIA wiring: role=menu on the panel, role=menuitem/menuitemradio on options, aria-haspopup=menu and aria-expanded on parents, aria-checked on leaves, aria-label on submenus, focus management to the listbox on open, and full keyboard navigation per WAI-ARIA menu pattern. useReducedMotion is honored for all motion.",
+ "customization_guide": "Provide an items tree of ActionDropdownNode objects (id, name, detail, meta, summary, group, children). Pass value/onValueChange for controlled use or defaultValue for uncontrolled. Customize label, description, and placeholder props. The panel/submenu sizing constants (SUBMENU_W, GAP) and motion specs (EASE_OUT, PANEL_SPRING, HIGHLIGHT_SPRING) are tunable at the top of the file.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 750,
+ "tags": [
+  "dropdown",
+  "menu",
+  "cascading",
+  "nested",
+  "select",
+  "framer-motion",
+  "accessibility",
+  "aria",
+  "keyboard-navigation",
+  "collision-detection",
+  "command-menu"
+ ],
+ "similar_components": [
+  "moumensoliman/floating-chat-widget-shadcnui",
+  "moumensoliman/expanding-search-dock-shadcnui"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

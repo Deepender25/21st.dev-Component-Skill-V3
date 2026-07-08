@@ -1,0 +1,87 @@
+{
+ "uid": "OrcDev/components/OrcDev/8bit-faq3",
+ "name": "8bit-faq3",
+ "slug": "8bit-faq3",
+ "author": "OrcDev",
+ "source_path": "components/OrcDev/OrcDev__8bit-faq3.tsx",
+ "url": "https://21st.dev/@OrcDev/components/8bit-faq3",
+ "preview_url": "https://cdn.21st.dev/larsen66/8bit-faq3/default/preview.1780359893590.png",
+ "video_url": "https://cdn.21st.dev/larsen66/8bit-faq3/default/video.1780359893590.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 3,
+ "likes": 0,
+ "bookmarks": 4,
+ "created_at": "2026-06-01T00:00:00.000000",
+ "original_prompt": null,
+ "what_it_does": "Renders a searchable, categorised 8-bit FAQ section. A search input filters items by question or answer text; results are grouped into category sections (General, Setup, Billing) each with its own Accordion. Shows a 'No results found' message when search yields nothing. Falls back to a single flat accordion when items have no category. Content is data-driven via `items` prop with six defaults.",
+ "design_language": "Pixel-art help-center FAQ. Centered max-w-2xl column with bold retro 2xl/3xl heading, 9px muted-foreground subtitle, an 8bitcn Input search field (text-xs retro), and category sections labelled with text-[10px] uppercase tracking-widest muted-foreground. Each category has its own type='single' collapsible Accordion of Q/A pairs.",
+ "aesthetic": "8-bit retro help-center / support page with search and category-grouped accordions.",
+ "components_breakdown": [
+  "FAQ3 (default export): client component managing search state + rendering filtered/categorised accordions",
+  "FAQItem (interface): { question, answer, category? }",
+  "Search Input: 8bitcn Input with type='search', filters items on every keystroke",
+  "Category section: heading + Accordion per unique category in filtered results",
+  "Empty state: 'No results found. Try a different search.' paragraph",
+  "Fallback accordion: single flat Accordion rendered when items lack categories"
+ ],
+ "key_features": [
+  "Live search filters items by question or answer text (case-insensitive)",
+  "Items grouped by `category` field into separate Accordion sections",
+  "Empty-state message when search yields no results",
+  "Falls back to a flat Accordion when no items have a category",
+  "Six default FAQs across three categories (General, Setup, Billing)",
+  "Single-open collapsible accordion per category"
+ ],
+ "interactions": [
+  "Type in the search field to live-filter Q/A pairs across all categories",
+  "Click AccordionTrigger to expand/collapse an answer within a category",
+  "Keyboard support inherited from 8bitcn Accordion (Radix-based)",
+  "Search input is type='search' so browsers may show a clear button"
+ ],
+ "when_to_use": [
+  "Help center / support page in a retro-themed SaaS or game",
+  "Documentation landing needing both search and category grouping",
+  "FAQ section with enough entries (6+) to justify filtering"
+ ],
+ "when_not_to_use": [
+  "Small FAQ lists (under 5 items) — search and categories add overhead",
+  "Apps without the 8bitcn Accordion and Input primitives installed",
+  "A11y-sensitive surfaces; 9-10px text fails legibility"
+ ],
+ "accessibility_notes": "Search input is a real type='search' input with no associated label (only placeholder) — should add an aria-label for screen readers. Accordions inherit Radix a11y. Empty state is announced as plain text. Tiny text fails legibility.",
+ "customization_guide": "Pass a custom `items` array (FAQItem[]) — items with a `category` field get grouped, items without fall through to a flat accordion. Override `title` / `description` for the header. The search filter is hardcoded to question/answer text; extend the filter predicate to include category.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 163,
+ "tags": [
+  "faq",
+  "accordion",
+  "search",
+  "category",
+  "8bit",
+  "retro",
+  "pixel-art",
+  "help-center",
+  "shadcn",
+  "client-component"
+ ],
+ "similar_components": [
+  "OrcDev/8bit-faq1",
+  "OrcDev/8bit-faq2"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

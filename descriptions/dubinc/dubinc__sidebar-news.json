@@ -1,0 +1,96 @@
+{
+ "uid": "dubinc/components/dubinc/sidebar-news",
+ "name": "News",
+ "slug": "sidebar-news",
+ "author": "dubinc",
+ "source_path": "components/dubinc/dubinc__sidebar-news.tsx",
+ "url": "https://21st.dev/@dubinc/components/sidebar-news",
+ "preview_url": "https://cdn.21st.dev/user_dubinc/sidebar-news.png",
+ "video_url": "https://cdn.21st.dev/user_dubinc/sidebar-news.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 302,
+ "likes": 50,
+ "bookmarks": 451,
+ "created_at": "2024-12-24T10:00:39.95125",
+ "original_prompt": "A stackable news card component that displays updates in an interactive card format. Built for Dub.co's notification system.\n\nFeatures\n- Stacked card layout with hover animations\n- Swipe-to-dismiss functionality\n- Touch-friendly mobile interactions\n- Completion animation state\n- Progressive card reveal on hover",
+ "what_it_does": "Renders a stack of news-article cards in a sidebar where the top card is fully visible and cards behind it peek with shrinking scale and opacity. The active card can be dismissed by swiping (pointer drag) left or right past a threshold, or via a Dismiss button that reveals on hover. After all cards are dismissed, an animated 'You're all caught up!' completion state with a self-drawing Dub logo appears.",
+ "design_language": "Polished sidebar notification stack — cards use shadcn/ui Card primitives with neutral borders and muted backgrounds. The stack effect is computed via CSS custom properties (--y, --scale, --opacity) based on each card's index from the top, with progressive reveal on group-hover. Drag physics use native Web Animations API (element.animate) for translateX + rotation + opacity.",
+ "aesthetic": "sidebar news stack, swipe-to-dismiss notification cards, dub.co-style onboarding",
+ "components_breakdown": [
+  "News (named export): top-level stack container that manages dismissed articles and completion state",
+  "NewsCard: individual card with title, summary, image, drag-to-dismiss, and dismiss button",
+  "AnimatedLogo: SVG of the Dub.co logo with stroke-dashoffset draw animation for the completion state",
+  "Stack positioning layer: per-card wrapper that applies --y, --scale, --opacity based on index"
+ ],
+ "key_features": [
+  "Stacked card layout with up to 6 visible cards (opacity 0 beyond that)",
+  "Progressive card reveal on group-hover (translateY and opacity transition)",
+  "Swipe-to-dismiss via pointer events (translateX + 0.05deg/dx rotation + opacity fade)",
+  "Dismiss threshold: clientWidth/3 for swipe, /2 for cancelled swipe",
+  "Tap-to-open on mobile when drag distance is small and duration is short (<250ms)",
+  "Hover-reveal Dismiss button and Read more link",
+  "Completion state with animated Dub.co logo and 'You're all caught up!' message",
+  "Capped dismissed-history at 50 entries",
+  "Mobile-aware via useMediaQuery hook"
+ ],
+ "interactions": [
+  "Pointer down on active card: starts drag, sets --w CSS var, binds pointermove/up/cancel listeners",
+  "Pointer move during drag: updates --dx CSS var (drives translateX, rotation, opacity)",
+  "Pointer up: if past threshold, dismisses (animate translateX off-screen, opacity 0); else snaps back to 0",
+  "Click on active card (mobile, short tap, small drag): opens href in new tab",
+  "Click Dismiss button: animates card off-screen and removes from stack",
+  "Click Read more link: navigates to article",
+  "Hover stack: reveals cards behind the top card (translateY + opacity)",
+  "All cards dismissed: shows animated completion state after 2.7s timeout"
+ ],
+ "when_to_use": [
+  "Sidebar notification centers with stacked updates",
+  "Onboarding or news feeds where each item should feel tactile",
+  "Mobile-first apps needing swipe-to-dismiss interactions",
+  "Anywhere you want to celebrate 'inbox zero' with an animated completion state"
+ ],
+ "when_not_to_use": [
+  "Static news lists where swipe-to-dismiss isn't desired",
+  "Apps that don't use shadcn/ui Card or the useMediaQuery hook (would need porting)",
+  "Accessibility-critical contexts — drag interactions lack keyboard equivalents and aria-hidden marks non-top cards"
+ ],
+ "accessibility_notes": "Non-top cards are marked aria-hidden={idx !== cardCount - 1}, so screen readers see only the active card. The Dismiss button is a real button with text, and the Read more link is a real anchor. There is no keyboard equivalent for swipe-to-dismiss, so keyboard users must use the Dismiss button. Card images have empty alt text (decorative).",
+ "customization_guide": "Pass an array of NewsArticle objects ({href, title, summary, image}) via the articles prop. The card stack height and overflow behavior come from scrollClassName defaults — override via the parent container. The OFFSET_FACTOR (4), SCALE_FACTOR (0.03), and OPACITY_FACTOR (0.1) constants control stack depth; tweak for tighter or looser stacks. The completion state (AnimatedLogo and message) can be customized by editing the showCompleted branch.",
+ "dependencies": {
+  "runtime": [
+   "next/image",
+   "next/link",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 333,
+ "tags": [
+  "card",
+  "notification",
+  "stack",
+  "swipe-to-dismiss",
+  "drag-and-drop",
+  "hover-animation",
+  "shadcn-ui",
+  "sidebar",
+  "completion-state",
+  "tailwind",
+  "saas",
+  "mobile-first"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

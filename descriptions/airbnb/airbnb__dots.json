@@ -1,0 +1,93 @@
+{
+ "uid": "airbnb/components/airbnb/dots",
+ "name": "dots",
+ "slug": "dots",
+ "author": "airbnb",
+ "source_path": "components/airbnb/airbnb__dots.tsx",
+ "url": "https://21st.dev/@airbnb/components/dots",
+ "preview_url": "https://cdn.21st.dev/larsen66/dots/default/preview.1747945422183.png",
+ "video_url": "",
+ "license": "",
+ "registry": "ui",
+ "downloads": 5,
+ "likes": 0,
+ "bookmarks": 7,
+ "created_at": "2025-05-22T20:23:48.757054",
+ "original_prompt": "dots data visualisation",
+ "what_it_does": "Renders 600 normally-distributed points with a visx Voronoi overlay for nearest-neighbor tooltip detection. Hovering anywhere in the chart highlights the closest point and shows its x/y values in a tooltip; a checkbox toggles the Voronoi polygon overlay visibility.",
+ "design_language": "Pink-to-red gradient background (GradientPinkRed) with mustard-yellow dots that turn white when hovered, and faint white Voronoi cell borders. Tooltip is plain (visx default styles).",
+ "aesthetic": "scatter plot with voronoi-hover tooltip.",
+ "components_breakdown": [
+  "DotsChart (withTooltip-wrapped root)",
+  "Circle (per-point)",
+  "VoronoiPolygon (overlay cells)",
+  "voronoi layout (find nearest)",
+  "Tooltip (x/y readout)"
+ ],
+ "key_features": [
+  "Voronoi-based nearest-point hover (100px radius)",
+  "tooltip with x/y values",
+  "toggleable Voronoi overlay",
+  "300ms hover hide timeout",
+  "mouse + touch support"
+ ],
+ "interactions": [
+  "hover anywhere finds nearest point within 100px",
+  "hovered point turns white",
+  "checkbox toggles Voronoi cells"
+ ],
+ "when_to_use": [
+  "scatter plots needing forgiving hover targets",
+  "exploratory data analysis",
+  "teaching Voronoi overlay pattern"
+ ],
+ "when_not_to_use": [
+  "dense datasets where Voronoi is visual noise",
+  "categorical data (use bar chart)"
+ ],
+ "accessibility_notes": "Tooltip is visual-only, not in aria-live. Points are SVG circles without role/label. Checkbox is keyboard accessible.",
+ "customization_guide": "Replace genRandomNormalPoints with your own data; xScale/yScale domains are hardcoded to the seeded data range — adjust for your data. The 100px neighborRadius controls hover sensitivity.",
+ "dependencies": {
+  "runtime": [
+   "@visx/group",
+   "@visx/shape",
+   "@visx/gradient",
+   "@visx/scale",
+   "@visx/tooltip",
+   "@visx/voronoi",
+   "@visx/event",
+   "@visx/mock-data"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 170,
+ "tags": [
+  "chart",
+  "scatter-plot",
+  "voronoi",
+  "data-visualization",
+  "visx",
+  "tooltip",
+  "svg",
+  "interactive",
+  "hover-detection",
+  "dashboard"
+ ],
+ "similar_components": [
+  "airbnb/heatmaps",
+  "airbnb/voronoi",
+  "airbnb/delaunay-triangulation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,91 @@
+{
+ "uid": "cult-ui/components/cult-ui/dock",
+ "name": "dock",
+ "slug": "dock",
+ "author": "cult-ui",
+ "source_path": "components/cult-ui/cult-ui__dock.tsx",
+ "url": "https://21st.dev/@cult-ui/components/dock",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A macOS-style bottom dock with magnification: as the cursor moves across the dock, each card's width springs between 40px and 80px based on a cosine-distance falloff from the cursor. Cards can be clicked to toggle a bouncing animation (y: -24 with infinite reverse) and swap their inner content between an icon image and custom children via shared layoutId. The dock itself scales subtly while hovered and exposes a DockDivider that can be dragged vertically.",
+ "design_language": "Apple-macOS-Dock aesthetic: rounded-xl floating bar pinned bottom-center, layered inset + drop shadows (white inset + dark drop), neutral-50/900 backgrounds with hover lightening. Cards are rounded-lg squares with aspect-square and subtle border-black/5 ring. Springs (stiffness 150-320, damping 12-20) drive the magnification and bounce.",
+ "aesthetic": "macOS dock with magnification and bounce, dark-mode aware launcher bar.",
+ "components_breakdown": [
+  "Dock (Component) — context provider with mouseX tracking, hovered state, and animatingIndexes",
+  "DockCard — magnifying card with click-to-bounce and layoutId swap",
+  "DockCardInner — inner content slot that swaps between image and custom children when animating",
+  "DockDivider — vertical draggable divider",
+  "useMousePosition — window mouse tracker with onChange callback",
+  "useWindowResize — resize listener hook",
+  "useDock — context consumer hook"
+ ],
+ "key_features": [
+  "Cosine-distance magnification (40-80px width)",
+  "Spring-animated card sizing (stiffness 150, damping 12)",
+  "Click-to-bounce with infinite reverse (y: -24)",
+  "Shared layoutId swap between icon and children",
+  "Draggable DockDivider (drag y, constrained -100 to 50)",
+  "Dark-mode aware neutral palette",
+  "Layered inset + drop shadows",
+  "useMousePosition hook with change subscription"
+ ],
+ "interactions": [
+  "Mouse move across dock magnifies nearby cards",
+  "Mouse leave resets magnification",
+  "Click a card to toggle bounce + content swap",
+  "Drag DockDivider vertically (constrained)"
+ ],
+ "when_to_use": [
+  "App launchers and tool docks needing macOS familiarity",
+  "Bottom navigation bars with icon-based actions",
+  "Showcase/portfolio pieces that want playful magnification"
+ ],
+ "when_not_to_use": [
+  "On touch devices where hover magnification is unavailable",
+  "When you need a simple horizontal menu (this is overengineered)",
+  "In accessibility-critical contexts relying on keyboard navigation"
+ ],
+ "accessibility_notes": "Cards are motion.button elements but lack aria-labels, and the magnification is mouse-only — keyboard users get no equivalent feedback. The DockDivider is drag-only with no keyboard alternative. Screen-reader users would benefit from labels on each DockCard.",
+ "customization_guide": "Provide DockCard children (custom content) and an id for layoutId. The magnification range (40-80px), spring config, and bounce distance (-24) are constants in the hooks — tweak them for a different feel. The dock's bottom-4 left-1/2 positioning is in the className.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 392,
+ "tags": [
+  "dock",
+  "macos",
+  "magnification",
+  "motion",
+  "spring-animation",
+  "launcher",
+  "context-api",
+  "hover-animation",
+  "bounce",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "cult-ui/dynamic-island"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

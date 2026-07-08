@@ -1,0 +1,91 @@
+{
+ "uid": "larsen66/components/larsen66/cobe-globe-cdn",
+ "name": "Globe CDN",
+ "slug": "cobe-globe-cdn",
+ "author": "larsen66",
+ "source_path": "components/larsen66/larsen66__cobe-globe-cdn.tsx",
+ "url": "https://21st.dev/@reapollo/components/cobe-globe-cdn",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-14T14:45:47.750704",
+ "original_prompt": null,
+ "what_it_does": "Renders a draggable, auto-rotating cobe globe preconfigured with 10 default CDN edge markers (iad, sfo, cdg, hnd, syd, gru, sin, arn, dub, bom) and 6 default arcs, plus floating monospace region labels and live traffic request-per-second counts that update every 250ms. Each marker tooltip displays a spinning 3D pyramid built from four CSS-transformed triangular faces. Dragging the canvas pauses rotation, applies inertia, and resumes on release.",
+ "design_language": "Data-viz CDN dashboard aesthetic with a monochrome globe, monospace tooltips on light/dark pill backgrounds, and 3D CSS pyramid markers that spin to suggest active edge nodes. Traffic labels show 'NNNk req/s' in dark pills anchored to arc midpoints via CSS Anchor Positioning. The off-white glow (#f0ede9) gives the globe a paper-like quality.",
+ "aesthetic": "Editorial CDN telemetry globe with spinning CSS pyramid markers and live traffic labels.",
+ "components_breakdown": [
+  "GlobeCdn — Main export with default CDN markers/arcs, drag handlers, traffic state, and cobe lifecycle",
+  "defaultMarkers — Ten hardcoded CDN edge locations with region labels",
+  "defaultArcs — Six hardcoded arcs between major CDN regions",
+  "Pyramid marker — 3D CSS pyramid with four triangular faces animated via pyramid-spin keyframe",
+  "Traffic label — Pill showing live 'NNNk req/s' value, anchored to --cobe-arc-<id>"
+ ],
+ "key_features": [
+  "cobe-powered globe with 10 default CDN markers and 6 arcs",
+  "Live traffic request-per-second values updated every 250ms via setInterval",
+  "Spinning 3D CSS pyramid markers with four transformed triangular faces",
+  "Drag-to-rotate with pointer events, inertia, and cursor feedback",
+  "CSS Anchor Positioning ties HTML labels to globe-space marker/arc positions",
+  "ResizeObserver fallback defers init until canvas has nonzero width",
+  "Configurable markers, arcs, speed via props (with sensible CDN defaults)"
+ ],
+ "interactions": [
+  "Pointer down on canvas switches cursor to grabbing and pauses auto-rotation",
+  "Pointer move while dragging updates phi/theta offset",
+  "Pointer up commits drag offset and resumes rotation",
+  "Traffic values fluctuate randomly every 250ms within +/-10 of current value",
+  "Pyramid markers continuously spin via 4s linear animation"
+ ],
+ "when_to_use": [
+  "CDN or network topology dashboards visualizing edge nodes and traffic",
+  "Marketing heroes for infra/edge-compute products",
+  "Status pages showing live request rates between regions"
+ ],
+ "when_not_to_use": [
+  "Browsers without CSS Anchor Positioning support — labels will not anchor",
+  "Static infographic contexts where a flat map would be clearer",
+  "Performance-sensitive mobile pages where canvas + interval updates are costly"
+ ],
+ "accessibility_notes": "The canvas has no role or label, tooltips are pointer-events-none with opacity-driven visibility, and the spinning pyramids are decorative. Keyboard users cannot rotate the globe or read traffic values. Consider adding aria-label and a text alternative list of CDN regions.",
+ "customization_guide": "Override markers and arcs props to change CDN topology, and adjust speed for rotation pace. The traffic initial values are hardcoded as [420, 380, 290, 185, 156, 134] but the setInterval updates each independently. The pyramid marker colors and size are inline-styled and tunable.",
+ "dependencies": {
+  "runtime": [
+   "cobe"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 265,
+ "tags": [
+  "globe",
+  "3d",
+  "cobe",
+  "cdn",
+  "data-viz",
+  "draggable",
+  "markers",
+  "arcs",
+  "pyramid",
+  "live-data",
+  "dashboard",
+  "css-anchor-positioning"
+ ],
+ "similar_components": [
+  "larsen66/cobe-globe"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

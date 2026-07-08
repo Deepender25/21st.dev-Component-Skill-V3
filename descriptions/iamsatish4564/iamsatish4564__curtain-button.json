@@ -1,0 +1,85 @@
+{
+ "uid": "iamsatish4564/components/iamsatish4564/curtain-button",
+ "name": "curtain-button",
+ "slug": "curtain-button",
+ "author": "iamsatish4564",
+ "source_path": "components/iamsatish4564/iamsatish4564__curtain-button.tsx",
+ "url": "https://21st.dev/@iamsatish4564/components/curtain-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A motion.button with a 'curtain' hover effect — a background panel slides up from below (y: 100% → 0) with an inverted colour while the text label simultaneously slides up to reveal an inverted-colour duplicate. On mouse leave the curtain drops back down. Includes a loading state that slides a Loader2 spinner in from the bottom while the text slides up out of view. Four variants (default, outline, ghost, destructive) and four sizes (default, sm, lg, icon) via static maps.",
+ "design_language": "shadcn-flavoured button with rounded-md corners, ring-offset-background focus styling, and a 0.4s expo-out ease ([0.19,1,0.22,1]) for the curtain slide. The curtain colour inverts the text colour (primary-foreground curtain on primary button, primary curtain on outline, etc.) for a high-contrast reveal.",
+ "aesthetic": "shadcn button with curtain-slide hover effect and text colour inversion",
+ "components_breakdown": [
+  "CurtainButton: forwardRef motion.button with curtain slide-up background, dual-text vertical slide reveal, loading-state spinner slide, four variants, four sizes"
+ ],
+ "key_features": [
+  "Curtain background slides up from y:100% to y:0 on hover with a 0.4s expo-out ease",
+  "Text reveals via a dual-stack vertical slide (initial text → inverted text) — no width jump",
+  "Hidden invisible span preserves button width during the animation",
+  "Loading state slides a Loader2 spinner in from below while the text slides up out of view",
+  "Four variants: default, outline, ghost, destructive — each with button/curtain/textInitial/textHover colours",
+  "Four sizes: default, sm, lg, icon",
+  "Hover and focus both trigger the curtain (mouse + keyboard accessible)",
+  "whileTap scale 0.98 micro-interaction (suppressed when loading or disabled)"
+ ],
+ "interactions": [
+  "Mouse enter / focus slides the curtain up and reveals the inverted text",
+  "Mouse leave / blur slides the curtain back down",
+  "isLoading slides the spinner in and the text out",
+  "Click triggers onClick (suppressed when loading or disabled)"
+ ],
+ "when_to_use": [
+  "Marketing CTAs that want a polished hover micro-interaction",
+  "Form submit buttons with a loading state that should still feel cohesive",
+  "Anywhere a curtain-style colour inversion fits the brand",
+  "Design systems that want a hover effect that also works on focus"
+ ],
+ "when_not_to_use": [
+  "Touch-first mobile (hover doesn't fire reliably; the curtain only animates on focus)",
+  "Buttons with very long text (the dual-stack layout reserves vertical space for two lines)",
+  "Cases where the slide animation may hurt performance"
+ ],
+ "accessibility_notes": "Focus triggers the same curtain animation as hover, so keyboard users see the effect. The duplicate inverted-colour text is marked aria-hidden='true'. The button has focus-visible:ring-2 styling and uses native disabled when loading or isDisabled.",
+ "customization_guide": "Pass `text`, `isLoading`, `isDisabled`, `variant` (default/outline/ghost/destructive), `size` (default/sm/lg/icon), plus standard button props. The variant colours live in the variantStyles map — edit there to retheme. The 0.4s expo-out ease ([0.19,1,0.22,1]) is hard-coded as the transition constant.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 184,
+ "tags": [
+  "button",
+  "motion",
+  "framer-motion",
+  "curtain",
+  "hover-animation",
+  "shadcn",
+  "loading-state",
+  "micro-interaction",
+  "accessible",
+  "animation"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

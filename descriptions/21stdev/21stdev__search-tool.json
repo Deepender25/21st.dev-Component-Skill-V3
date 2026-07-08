@@ -1,0 +1,108 @@
+{
+ "uid": "21stdev/21stdev/search-tool",
+ "name": "SearchTool",
+ "slug": "search-tool",
+ "author": "21stdev",
+ "source_path": "components/21stdev/21stdev__search-tool.tsx",
+ "url": "https://21st.dev/@21st.dev/components/search-tool",
+ "preview_url": "https://cdn.21st.dev/21st.dev/search-tool/default/preview.1777401827359.png",
+ "video_url": "https://cdn.21st.dev/21st.dev/search-tool/default/video.1777401827359.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 32,
+ "created_at": "2026-04-28T18:43:46.188941",
+ "original_prompt": "Render grouped search results as a collapsible tool card. State-driven (searching shimmer / done static). Provide a query and an optional results array. Self-contained port from 21st.dev Agent Elements.",
+ "what_it_does": "Renders a grouped search-results tool card with two states: searching (shimmering \"Searching...\" label) and done (static \"Found N result(s)\" label). When results are present, the header is expandable; expanding reveals a panel with a \"Searched for \\\"<query>\\\"\" subtitle and a scrollable list of result rows (file-text icon + title + date/source). The list caps at 200px height. Controlled or uncontrolled expand.",
+ "design_language": "Compact collapsible tool row in the agent-trace idiom: neutral-500/400 text, hairline chevron that rotates 90° on expand, neutral-100/900 bordered panel with white/neutral-950 body. Result rows have a 4px square file-text icon, truncate title, and a muted date/source suffix. Hover wash on rows.",
+ "aesthetic": "Minimal collapsible search-results card with shimmer state.",
+ "components_breakdown": [
+  "SearchTool: stateful collapsible search-results card (searching/done)",
+  "ensureShimmerStyles: idempotent shimmer keyframe injector"
+ ],
+ "key_features": [
+  "Two states: searching (shimmer) and done (result count)",
+  "Collapsible results panel with chevron rotation",
+  "Result rows show file-text icon + title + date/source",
+  "Scrollable list capped at 200px height",
+  "Controlled (expanded) or uncontrolled (defaultOpen) usage",
+  "aria-expanded on the toggle button",
+  "Dark-mode aware"
+ ],
+ "interactions": [
+  "Click the header to expand/collapse the results panel",
+  "Hover a result row for a background wash (no click handler)",
+  "Chevron rotates 90° on expand"
+ ],
+ "when_to_use": [
+  "Rendering web-search tool calls in an agent transcript",
+  "Anywhere you need a compact collapsible search-results card",
+  "Visualizing the search lifecycle (searching → done)"
+ ],
+ "when_not_to_use": [
+  "Displaying structured JSON output (use McpTool)",
+  "Apps that need clickable result rows (no onClick is wired)",
+  "Apps not using Tailwind or Tabler icons"
+ ],
+ "accessibility_notes": "Toggle is a real <button> with aria-expanded. Result rows are pure divs with no role or tabIndex — not keyboard-focusable. The shimmer header text is transparent-colored but readable to screen readers.",
+ "customization_guide": "Pass state (\"searching\"/\"done\"), query, results (array of { title, source, date? }), defaultOpen or expanded/onToggleExpand. To make result rows clickable you'd add an onClick prop and a callback per row. The 200px list cap is hardcoded.",
+ "dependencies": {
+  "runtime": [
+   "@tabler/icons-react",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 165,
+ "tags": [
+  "tool-card",
+  "search",
+  "collapsible",
+  "shimmer",
+  "ai-agent",
+  "tabler-icons",
+  "tailwind",
+  "dark-mode",
+  "minimalist"
+ ],
+ "similar_components": [
+  "21stdev/mcp-tool",
+  "21stdev/tool-group",
+  "21stdev/generic-tool"
+ ],
+ "variants": [
+  {
+   "uid": "21stdev/21stdev__search-tool__pending-search",
+   "author": "21stdev",
+   "name": "SearchTool",
+   "slug": "search-tool",
+   "url": "https://21st.dev/@21st.dev/components/search-tool/pending-search",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 12
+  },
+  {
+   "uid": "21stdev/21stdev__search-tool__alt-source-set",
+   "author": "21stdev",
+   "name": "SearchTool",
+   "slug": "search-tool",
+   "url": "https://21st.dev/@21st.dev/components/search-tool/alt-source-set",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 5
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

@@ -1,0 +1,92 @@
+{
+ "uid": "reuno-ui/components/reuno-ui/special-card",
+ "name": "special-card",
+ "slug": "special-card",
+ "author": "reuno-ui",
+ "source_path": "components/reuno-ui/reuno-ui__special-card.tsx",
+ "url": "https://21st.dev/@reuno-ui/components/special-card",
+ "preview_url": "https://cdn.21st.dev/muhammadnadeemmn9485134/special-card/default/preview.1755946799770.png",
+ "video_url": "https://cdn.21st.dev/muhammadnadeemmn9485134/special-card/default/video.1755946799779.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 542,
+ "likes": 0,
+ "bookmarks": 1152,
+ "created_at": "2025-08-23T10:08:11.718849",
+ "original_prompt": "Multi-step animated feature card with image crossfade carousel",
+ "what_it_does": "Renders a SkiperCard feature card that cycles through 4 image positions every 3 seconds (auto-incrementing modulo 4), crossfading/translating images via step-bound classes. Mouse-move updates CSS vars (--x, --y) on the card for a spotlight effect. A numbered Steps nav (1-3 with check on completion) and a click-to-advance overlay sit on top. Includes a useNumberCycler hook, useIsMobile hook, IconCheck SVG and a Steps sub-component.",
+ "design_language": "Dark gradient card (neutral-900 -> stone-800) with rounded-3xl border, mouse-tracking spotlight via CSS vars, and step-numbered navigation pills in lime-green (#C6EA7E). The image carousel uses absolute positioning with translate-x and opacity transitions — feels like a polished SaaS feature card.",
+ "aesthetic": "SaaS feature card with mouse spotlight and image carousel.",
+ "components_breakdown": [
+  "SkiperCard: main exported card accepting image (6 step variants), title, description, and per-image class overrides.",
+  "FeatureCard: inner wrapper tracking mouse --x/--y CSS vars for spotlight.",
+  "Steps: nav with numbered pills + check icon for completed steps.",
+  "IconCheck: inline checkmark SVG.",
+  "useNumberCycler: hook returning currentNumber (0-3) and increment, auto-advancing every 3s.",
+  "useIsMobile: hook checking userAgent + matchMedia (max-width: 768px)."
+ ],
+ "key_features": [
+  "4-step image crossfade carousel auto-advancing every 3 seconds",
+  "Mouse-tracking spotlight via CSS custom properties --x/--y",
+  "Step navigation with completed-check states",
+  "Click-to-advance overlay",
+  "Mobile detection (disables mouse spotlight on mobile)",
+  "Per-image class override props for fine-grained positioning",
+  "react-wrap-balancer for description text"
+ ],
+ "interactions": [
+  "Mousemove on card: updates --x/--y CSS vars for spotlight position",
+  "Click overlay: manually advances step",
+  "Auto-advance: every 3 seconds the step changes"
+ ],
+ "when_to_use": [
+  "Marketing feature sections with sequenced product screenshots",
+  "SaaS landing pages highlighting workflow steps",
+  "Onboarding carousels inside a card frame",
+  "Anywhere a step-by-step image reveal fits"
+ ],
+ "when_not_to_use": [
+  "Pages without Next.js Image (uses next/image heavily)",
+  "Contexts needing fully controlled step navigation (auto-advance is built-in)",
+  "Mobile contexts with strict performance budgets (multiple absolute images + transitions)"
+ ],
+ "accessibility_notes": "Click overlay is a div with onClick — not keyboard accessible. Steps nav has aria-label='Progress' and role='list', but pointer-events-none on future/current steps prevents interaction. Images use a single alt for all variants. Significant a11y work needed for keyboard parity.",
+ "customization_guide": "Pass image object with 6 step-light variants and per-step class overrides. Adjust the 3000ms interval in useNumberCycler. The lime accent (#C6EA7E) and neutral gradient are in className — swap via theme tokens.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "react-wrap-balancer",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 363,
+ "tags": [
+  "card",
+  "carousel",
+  "image-carousel",
+  "mouse-spotlight",
+  "framer-motion",
+  "saas",
+  "marketing",
+  "steps",
+  "feature-card",
+  "crossfade"
+ ],
+ "similar_components": [
+  "reuno-ui/card-carousel",
+  "reuno-ui/steps"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

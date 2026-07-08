@@ -1,0 +1,94 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/vertical-image-stack",
+ "name": "vertical-image-stack",
+ "slug": "vertical-image-stack",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__vertical-image-stack.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/vertical-image-stack",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen vertical image carousel where 5 product images are stacked in 3D with the current image centered and adjacent cards offset above/below with rotateX, scale, and opacity falloff. Users navigate by scroll wheel, vertical drag, or clicking side navigation dots. Includes a counter (01/05), navigation dots, and an animated scroll/drag hint.",
+ "design_language": "Premium e-commerce carousel with 3D perspective (1200px), spring-based card transitions (stiffness 300, damping 30), ambient foreground glow, and minimal monochrome UI. Cards use rounded-3xl rings, layered shadows, and gradient overlays for depth.",
+ "aesthetic": "3D product carousel with scroll, drag, and dot navigation.",
+ "components_breakdown": [
+  "VerticalImageStack (named export): main component with currentIndex state and navigation cooldown",
+  "Card stack: 5 motion.div cards positioned via getCardStyle (y/scale/opacity/zIndex/rotateX)",
+  "Ambient glow: 600px blurred foreground blob behind the stack",
+  "Navigation dots: vertical pill column on right with active stretched state",
+  "Counter: large 01 + hairline + small 05 indicator on left",
+  "Scroll/drag hint: animated up/down arrows with 'Scroll or drag' label"
+ ],
+ "key_features": [
+  "Wheel-based navigation with 30px threshold and 400ms cooldown",
+  "Vertical drag-to-navigate via framer-motion drag with 50px threshold",
+  "3D card stack with circular wraparound (diff > total/2 normalization)",
+  "Spring-animated transitions for all transforms",
+  "Navigation dots with active stretched pill",
+  "Counter with tabular numerals",
+  "Next/Image with priority on current card",
+  "Animated scroll/drag hint with infinite y loop"
+ ],
+ "interactions": [
+  "Scroll wheel up/down: navigate to prev/next image",
+  "Drag current card vertically past 50px: navigate",
+  "Click navigation dot: jump to that image",
+  "Hover card: cursor-grab; active drag: cursor-grabbing"
+ ],
+ "when_to_use": [
+  "Product showcases with multiple hero images",
+  "Portfolio pieces demonstrating scroll-driven 3D carousels",
+  "Landing pages with vertical storytelling through images"
+ ],
+ "when_not_to_use": [
+  "Apps where page-level scroll is needed (component hijacks wheel events globally)",
+  "Mobile contexts (drag works but wheel does not; touch needs testing)",
+  "Sections requiring text content alongside each image"
+ ],
+ "accessibility_notes": "Navigation dots have aria-label. However, the wheel-based navigation hijacks page scroll globally which is bad for keyboard users. No keyboard arrow navigation is implemented. The current image alt text is provided but the carousel state is not announced.",
+ "customization_guide": "Replace the images array with your own {id, src, alt} entries. Navigation cooldown (400ms) and drag threshold (50px) are configurable constants. Card dimensions (280x420) and stack offsets (160/280/400px y) are in getCardStyle. Removing the global wheel listener is critical if the component is used in a scrollable page.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 254,
+ "tags": [
+  "carousel",
+  "image-stack",
+  "3d",
+  "scroll-animation",
+  "drag-and-drop",
+  "product",
+  "marketing",
+  "framer-motion",
+  "interactive",
+  "minimalist",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "jatin-yadav05/3d-folder",
+  "jatin-yadav05/quick-look-overlay",
+  "jatin-yadav05/project-showcase"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

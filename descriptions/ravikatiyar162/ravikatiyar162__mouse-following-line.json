@@ -1,0 +1,91 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/mouse-following-line",
+ "name": "mouse-following-line",
+ "slug": "mouse-following-line",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__mouse-following-line.tsx",
+ "url": "https://21st.dev/@ravikatiyar/components/mouse-following-line",
+ "preview_url": "https://cdn.21st.dev/ravikatiyar162/mouse-following-line/default/preview.1756678522352.png",
+ "video_url": "https://cdn.21st.dev/ravikatiyar162/mouse-following-line/default/video.1756678522352.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 14,
+ "likes": 0,
+ "bookmarks": 106,
+ "created_at": "2025-08-31T12:35:22.352845",
+ "original_prompt": null,
+ "what_it_does": "Renders a canvas grid (default 40x40 points, 30px spacing) where each grid point draws a short stroke pointing AWAY from a foreground-colored ball that follows the mouse (snapped to grid). Mouse enter starts the rAF animation loop; mouse leave returns the ball to center and stops the loop.",
+ "design_language": "Interactive canvas-based vector field that responds to mouse position. Foreground color (white in dark theme, black in light) is read via next-themes useTheme for consistent theming. Stroke length and width are configurable.",
+ "aesthetic": "Interactive vector-field / particle grid that reacts to cursor.",
+ "components_breakdown": [
+  "GridAnimation: 'use client' main component",
+  "snapToGrid: helper for nearest grid point",
+  "animateCanvas: rAF loop drawing strokes pointing away from ball",
+  "startAnimationLoop / stopAnimationLoop: lifecycle helpers"
+ ],
+ "key_features": [
+  "'use client' directive",
+  "Canvas 2D rendering with requestAnimationFrame loop",
+  "Mouse position snapped to grid",
+  "Strokes point AWAY from ball (cos/sin angle)",
+  "Strokes skipped within 15px of ball",
+  "Theme-aware via next-themes useTheme",
+  "Configurable cols, rows, spacing, strokeLength, strokeWidth",
+  "Spring-based ball animation via framer-motion useAnimate"
+ ],
+ "interactions": [
+  "Mouse move updates ball position (spring-animated) and canvas redraws",
+  "Mouse enter starts the rAF animation loop",
+  "Mouse leave returns ball to center and stops loop"
+ ],
+ "when_to_use": [
+  "Interactive hero backgrounds for tech/AI products",
+  "Portfolio splash screens",
+  "Creative agency landing pages",
+  "Data-viz demos showing vector fields"
+ ],
+ "when_not_to_use": [
+  "Touch-only devices (mouse move is primary)",
+  "Accessibility-critical pages (no reduced-motion fallback)",
+  "Performance-constrained pages (continuous canvas redraw)"
+ ],
+ "accessibility_notes": "Canvas has no role, aria-label, or fallback text. The animation runs only when mouse is over the component — no keyboard equivalent. No reduced-motion fallback. Theme switching updates stroke color on next frame.",
+ "customization_guide": "Pass cols, rows, spacing, strokeLength, strokeWidth as props. Default 40x40 grid at 30px spacing yields a 1200x1200 canvas. The ball uses framer-motion useAnimate with spring stiffness 300, damping 20.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next-themes"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 221,
+ "tags": [
+  "canvas",
+  "interactive",
+  "vector-field",
+  "mouse-tracking",
+  "framer-motion",
+  "use-client",
+  "animation",
+  "background-effect",
+  "next-themes",
+  "raf",
+  "grid",
+  "particle"
+ ],
+ "similar_components": [
+  "ravikatiyar162/rain-and-lightening-hero-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

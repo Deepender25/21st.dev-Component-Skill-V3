@@ -1,0 +1,97 @@
+{
+ "uid": "reaviz/components/reaviz/bar-chart-medium",
+ "name": "BarChartMedium",
+ "slug": "bar-chart-medium",
+ "author": "reaviz",
+ "source_path": "components/reaviz/reaviz__bar-chart-medium.tsx",
+ "url": "https://21st.dev/@reaviz/components/bar-chart-medium",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-02-24T05:54:33.925424",
+ "original_prompt": null,
+ "what_it_does": "Exports `AdvancedIncidentReportBarChart`: a max-w-2xl SOC dashboard card with a vertical BarChart (reaviz) of 7 security-tool categories (Firewall, IDS/IPS, Endpoint, SIEM, Email Sec, Web Sec, Cloud Sec), per-bar glow, rotated -45° X-axis labels with 5-char truncation, time-period select (7/30/90 days, UI-only), CountUp-animated Critical/Total Incidents stats with trend pills, and a framer-motion staggered detailed-metrics list.",
+ "design_language": "SOC dashboard card in the reaviz incident-report family: rounded-3xl white/black surface, heavy layered shadow stack, monospace numbers. Multi-color bar palette (#5B14C5 / #9152EE / #40E5D1 / #A840E8 / #4C86FF / #0D4ED2 / #40D3F4) with per-bar glow (blur:20, opacity:0.5). Custom hand-coded SVG alert glyphs in red.",
+ "aesthetic": "cybersecurity incident report, vertical bar chart, max-w-2xl card",
+ "components_breakdown": [
+  "AdvancedIncidentReportBarChart — default export; max-w-2xl dashboard card",
+  "Header — title + time-period select (7/30/90 days, UI-only)",
+  "BarChart (reaviz) — vertical layout with hidden Y-axis, category X-axis rotated -45°, per-bar glow",
+  "Summary stats — CountUp Critical/Total incidents with trend pills",
+  "Detailed metrics list — Mean Time to Respond / Incident Response Time / Incident Escalation Rate with SVG icons + motion fade",
+  "DiamondAlertIcon / CircleAlertIcon / TriangleAlertIcon / DetailedTrendUpIcon / DetailedTrendDownIcon / SummaryUpArrowIcon / SummaryDownArrowIcon — custom SVGs"
+ ],
+ "key_features": [
+  "Vertical bar chart via reaviz with per-bar glow",
+  "Rotated -45° X-axis labels with 5-char truncation formatter",
+  "CountUp animated number roll-up for summary stats",
+  "Framer Motion staggered fade-in for metric rows",
+  "CSS variables for theming reaviz tick/gridline colors",
+  "Custom inline SVG alert + trend icons",
+  "Heavy layered drop shadow stack for card depth"
+ ],
+ "interactions": [
+  "Change time-period select → updates local state (data not refetched)",
+  "On mount → metric rows fade/slide in staggered (0 / 0.05 / 0.1s)",
+  "On mount → summary numbers count up from 0 to target over 2.5s"
+ ],
+ "when_to_use": [
+  "SOC dashboards comparing security-tool incident counts",
+  "Vertical bar visualizations with trend KPIs",
+  "Dark-mode-friendly data-viz cards"
+ ],
+ "when_not_to_use": [
+  "Apps without reaviz + framer-motion + react-countup",
+  "Horizontal bar layouts (this is vertical-only)",
+  "Mobile/narrow layouts (max-w-2xl with rotated labels)"
+ ],
+ "accessibility_notes": "Time-period select has aria-label; chart container lacks accessible description and trend pills expose no aria-label. Decorative SVG icons aren't aria-hidden.",
+ "customization_guide": "Replace `initialBarChartData` and the INCIDENT_STATS_DATA / DETAILED_METRICS_DATA arrays with real data; bar colors flow from BAR_CHART_COLOR_SCHEME on BarSeries.",
+ "dependencies": {
+  "runtime": [
+   "reaviz",
+   "framer-motion",
+   "react-countup"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 325,
+ "tags": [
+  "bar-chart",
+  "vertical-bar",
+  "incident-report",
+  "security",
+  "soc",
+  "reaviz",
+  "framer-motion",
+  "countup",
+  "data-viz",
+  "dark-mode",
+  "kpi",
+  "trend",
+  "purple",
+  "teal",
+  "svg-icons"
+ ],
+ "similar_components": [
+  "reaviz/incident-bar-chart",
+  "reaviz/incident-chart",
+  "reaviz/horizontal-bar-big"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,82 @@
+{
+ "uid": "vaib215/components/vaib215/flow-hover-button",
+ "name": "flow-hover-button",
+ "slug": "flow-hover-button",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__flow-hover-button.tsx",
+ "url": "https://21st.dev/@vaib215/components/flow-hover-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A button with a 'flow-in' hover effect where a dark circle (light in dark mode) expands from the bottom-right corner to fill the entire button on hover, inverting the text color. The circle starts at 2.5× scale, translated 150% right and 150% down, then transitions to 0%/0% on hover over 1 second. The button also scales 1.05 on hover and 0.95 on active.",
+ "design_language": "Zinc-on-zinc light/dark button. The flow-in circle uses `before:` pseudo-element with `bg-zinc-800 dark:bg-zinc-200` — the same hue family as the button bg (`bg-zinc-100 dark:bg-zinc-800`), so the hover effect feels like a 'color inversion' rather than a foreign fill.",
+ "aesthetic": "Minimal flow-hover button with smooth color inversion — clean, tactile.",
+ "components_breakdown": [
+  "Button: button element with `before:` pseudo-element flow-in circle, accepts icon and children props",
+  "before: pseudo-element: absolute, -z-10, scale-[2.5], translate-x/y-[150%], bg-zinc-800 dark:bg-zinc-200, transitions transform over 1s"
+ ],
+ "key_features": [
+  "Flow-in hover effect: dark/light circle expands from bottom-right to fill button",
+  "1s transform transition on the pseudo-element for smooth flow",
+  "Color inversion: text color flips between zinc-800/200 and zinc-100/900",
+  "Hover: scale-105; Active: scale-95",
+  "Configurable icon and children",
+  "Zinc palette flips between light/dark mode"
+ ],
+ "interactions": [
+  "Hover: pseudo-element translates from (150%, 150%) to (0%, 0%); text color inverts; button scales 1.05",
+  "Active: button scales 0.95",
+  "Leave: pseudo-element retracts to bottom-right; text returns to original color"
+ ],
+ "when_to_use": [
+  "CTAs wanting a tactile color-inversion hover effect",
+  "Dark-mode-friendly button designs",
+  "Auth form social buttons (this pattern is reused in vaib215/auth-form)"
+ ],
+ "when_not_to_use": [
+  "Where a simpler hover:bg-primary would suffice",
+  "For primary actions that need a constant brand color (the inversion is too playful)",
+  "Without a Tailwind setup (the before: utilities are essential)"
+ ],
+ "accessibility_notes": "Standard <button> element — keyboard accessible. The color inversion on hover should maintain WCAG contrast in both states; verify your zinc token pairings.",
+ "customization_guide": "Pass `icon` (ReactNode) and `children` (text). Override the bg colors by editing the `bg-zinc-100 dark:bg-zinc-800` (button) and `bg-zinc-800 dark:bg-zinc-200` (pseudo-element) classes. Adjust the flow speed by changing `duration-1000`.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 19,
+ "tags": [
+  "button",
+  "hover-animation",
+  "flow-effect",
+  "color-inversion",
+  "tailwind",
+  "shadcn",
+  "minimal",
+  "cta",
+  "design-system",
+  "primitive"
+ ],
+ "similar_components": [
+  "vaib215/wet-paint-button",
+  "vaib215/auth-form"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

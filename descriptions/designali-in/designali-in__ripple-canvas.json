@@ -1,0 +1,80 @@
+{
+ "uid": "designali-in/components/designali-in/ripple-canvas",
+ "name": "ripple-canvas",
+ "slug": "ripple-canvas",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__ripple-canvas.tsx",
+ "url": "https://21st.dev/@aliimam/components/ripple-canvas",
+ "preview_url": "https://cdn.21st.dev/designali-in/ripple-canvas/default/preview.1760876191786.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 8,
+ "likes": 0,
+ "bookmarks": 39,
+ "created_at": "2025-10-19T12:16:38.594408",
+ "original_prompt": "Ripple Canvas with props",
+ "what_it_does": "Renders a full-viewport canvas with a grid of randomly colored dots at fixed spacing. Clicking anywhere spawns a ripple that expands outward at rippleSpeed; dots whose distance from a ripple center falls within the rippleWidth band have their radius doubled (clamped to maxRadius) for that frame, producing expanding rings of enlarged dots. With autoRipple enabled, ripples fire automatically every autoRippleInterval from alternating left/right positions near the canvas center.",
+ "design_language": "Generative dot-grid ripple aesthetic with multicolor random dots on a transparent canvas. The ripple mechanic emphasizes dots within an expanding annulus, giving the impression of waves traveling through a confetti field.",
+ "aesthetic": "Generative interactive ripple background.",
+ "components_breakdown": [
+  "RippleCanvas: stateful canvas component owning the grid, ripples, mouse position, and rAF loop",
+  "Grid: 2D array of {radius, color} initialized with random hex colors",
+  "addRipple: pushes a new ripple with starting distance 0",
+  "render: per-frame expands each ripple's distance and draws every grid dot, doubling radius for dots inside any ripple band"
+ ],
+ "key_features": [
+  "Click anywhere to spawn an expanding ripple",
+  "Auto-ripple mode alternates left/right positions near the canvas center",
+  "Dots inside the ripple-width band double in radius (clamped to maxRadius)",
+  "Configurable gridSize, spacing, rippleSpeed, maxRadius, rippleWidth, autoRipple, autoRippleInterval",
+  "Random per-dot colors initialized once on mount",
+  "Window resize and cleanup handled"
+ ],
+ "interactions": [
+  "Move the mouse (position tracked, though not directly used in render)",
+  "Click to spawn a ripple at the cursor and pause the auto-ripple timer",
+  "Auto-ripple continues at the configured interval when enabled"
+ ],
+ "when_to_use": [
+  "Interactive hero backgrounds that reward clicks",
+  "Generative-art showcases",
+  "Demo screens for grid-based ripple effects"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages with large grids and many active ripples",
+  "Sections where the fixed full-viewport canvas would block content"
+ ],
+ "accessibility_notes": "Purely decorative canvas with no role or label. Mark aria-hidden externally and gate under prefers-reduced-motion since the animation runs continuously.",
+ "customization_guide": "Tune gridSize, spacing, rippleSpeed, maxRadius, rippleWidth, autoRipple, and autoRippleInterval via props. Dot colors are random on mount — overriding them would require restructuring the grid initialization.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 162,
+ "tags": [
+  "canvas",
+  "background-effect",
+  "ripple",
+  "dot-grid",
+  "interactive",
+  "click-animation",
+  "generative-art",
+  "animation",
+  "hero",
+  "rainbow"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

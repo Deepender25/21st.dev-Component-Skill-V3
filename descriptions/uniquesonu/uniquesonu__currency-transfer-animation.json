@@ -1,0 +1,88 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/currency-transfer-animation",
+ "name": "currency-transfer-animation",
+ "slug": "currency-transfer-animation",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__currency-transfer-animation.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/currency-transfer-animation",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/currency-transfer-animation/default/preview.1755223525635.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 311,
+ "likes": 0,
+ "bookmarks": 174,
+ "created_at": "2025-08-14T13:25:25.665801",
+ "original_prompt": null,
+ "what_it_does": "A self-animating currency-transfer success card. On mount it reveals the card (translateY + fade), then a green checkmark SVG draws itself in (circle stroke + checkmark stroke via strokeDashoffset), then the title, transfer details (From USD $500 -> arrow -> To EUR €460), exchange rate / fee / transaction ID, and two action buttons cascade in via staggered CSS transition delays.",
+ "design_language": "Clean fintech success aesthetic — white rounded-2xl card on gray-50, hairline gray-200 borders, green-50 success icon halo with #059669 stroke, gray-50 inner detail panels, gray-900 primary button + gray-100 secondary button. Generous spacing and uppercase tracking-wide labels.",
+ "aesthetic": "Cascading fintech transfer-success card with SVG checkmark draw-in.",
+ "components_breakdown": [
+  "CurrencyTransfer — default export, owns showContent state (set after 100ms) and renders the card",
+  "Checkmark — SVG circle (strokeDashoffset 283 -> 0 over 1s starting at 300ms) + checkmark path (strokeDashoffset 50 -> 0 over 0.6s starting at 1s), with scale-in entrance",
+  "CurrencyIcon — small rounded-lg tile showing $ or € that fades + lifts in with a configurable delay",
+  "Card layout — success icon, title, From/arrow/To transfer rows, exchange-rate details panel, two CTA buttons",
+  "Staggered reveal — each section uses inline transition-delay (1s, 1.2s, 1.6s, 2s, 2.2s) for cascade"
+ ],
+ "key_features": [
+  "Self-drawing green checkmark SVG (circle then checkmark) with staggered strokeDashoffset",
+  "Card-wide reveal animation (translateY 20px + opacity 0 -> 1) over 700ms",
+  "Staggered cascade of title, transfer rows, details, and buttons via inline transition-delay",
+  "From/To currency rows with $ and € icons and amount + currency name",
+  "Exchange rate / fee / transaction ID details panel",
+  "Two action buttons: 'View Receipt' (primary) and 'Make Another Transfer' (secondary)"
+ ],
+ "interactions": [
+  "On mount, the card lifts and fades in",
+  "After 200ms, the checkmark scales in",
+  "The checkmark circle draws itself over 1s starting at 300ms",
+  "The checkmark checkmark draws itself over 0.6s starting at 1s",
+  "The title, transfer rows, arrow separator, details, and buttons cascade in via staggered delays"
+ ],
+ "when_to_use": [
+  "Fintech or payment success screens that want a celebratory reveal",
+  "Money-transfer confirmation pages",
+  "Anywhere a checkmark + transaction details should feel rewarding",
+  "Demos of staggered entrance animations"
+ ],
+ "when_not_to_use": [
+  "Pages where the success state should be instant (no animation budget)",
+  "Apps where users can immediately retry (the 2.2s cascade delays interaction)",
+  "Sites without control over CSS transition-delay (the timing is hardcoded)"
+ ],
+ "accessibility_notes": "The card uses semantic h1, p, and button elements, and the checkmark SVG is decorative. The success message is text-based, so screen-reader users get the full content. The 2.2s cascade may delay button focus visibility for keyboard users.",
+ "customization_guide": "Swap the From/To currencies, amounts, exchange rate, fee, and transaction ID inline. The Checkmark size and strokeWidth are props. The cascade timing is hardcoded in the className delay-{N} and style transition-delay values — adjust together if you change the sequence.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 239,
+ "tags": [
+  "fintech",
+  "success",
+  "card",
+  "animation",
+  "checkmark",
+  "svg",
+  "cascade",
+  "transfer",
+  "payment"
+ ],
+ "similar_components": [
+  "uniquesonu/animated-support-card-component",
+  "uniquesonu/data-card-display",
+  "uniquesonu/hotel-card-ui-component"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

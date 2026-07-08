@@ -1,0 +1,78 @@
+{
+ "uid": "kauasodreas/components/kauasodreas/blur-text-effect",
+ "name": "blur-text-effect",
+ "slug": "blur-text-effect",
+ "author": "kauasodreas",
+ "source_path": "components/kauasodreas/kauasodreas__blur-text-effect.tsx",
+ "url": "https://21st.dev/@kauasodreas/components/blur-text-effect",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an inline span of text where each character is wrapped in its own span and animated by GSAP on mount: each char starts blurred (8px), 10px below its slot and invisible, then staggers in to clear, in-place text over 0.3s with a 0.015s stagger. Re-runs whenever the children string changes.",
+ "design_language": "Pure typographic effect — no layout, no color, just per-character blur and translate. Designed to be dropped into any existing typography stack via className.",
+ "aesthetic": "subtle per-character blur-in for headlines and prose",
+ "components_breakdown": [
+  "BlurTextEffect — inline span wrapping each character in a .char span, animated via gsap.to on layoutEffect"
+ ],
+ "key_features": [
+  "GSAP-powered staggered character reveal (0.015s per char)",
+  "Filter blur clears after animation via clearProps to avoid lingering GPU cost",
+  "Re-runs animation when children prop changes",
+  "Whitespace preserved via \\u00A0 substitution for spaces"
+ ],
+ "interactions": [
+  "Animation triggers on mount and on children change; no user interaction"
+ ],
+ "when_to_use": [
+  "Hero headlines that need a subtle, premium entrance",
+  "Marketing page H1/H2 reveals",
+  "Anywhere GSAP is already in the bundle",
+  "Single-line or short multi-line text where per-char stagger feels intentional"
+ ],
+ "when_not_to_use": [
+  "Long body copy — per-character spans bloat DOM and stagger becomes tedious",
+  "Apps that don't want a GSAP dependency",
+  "Server-rendered text where SSR must be visible immediately (initial state is opacity:0)"
+ ],
+ "accessibility_notes": "Initial state sets opacity:0 on each char via GSAP — if JS fails or GSAP doesn't load, text remains invisible. Pair with a prefers-reduced-motion fallback or ensure children render without JS for screen readers.",
+ "customization_guide": "Pass a className for typography styling; the component is otherwise string-in, span-out. Adjust duration, ease and stagger in the gsap.to call to change timing. The blur (8px) and y (10px) starting values are in gsap.set — tweak there for stronger or softer effects.",
+ "dependencies": {
+  "runtime": [
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 42,
+ "tags": [
+  "text-animation",
+  "blur",
+  "stagger",
+  "gsap",
+  "reveal",
+  "character",
+  "headline",
+  "typography",
+  "entrance"
+ ],
+ "similar_components": [
+  "kauasodreas/whisper-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

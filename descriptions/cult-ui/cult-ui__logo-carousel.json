@@ -1,0 +1,86 @@
+{
+ "uid": "cult-ui/components/cult-ui/logo-carousel",
+ "name": "LogoCarousel",
+ "slug": "logo-carousel",
+ "author": "cult-ui",
+ "source_path": "components/cult-ui/cult-ui__logo-carousel.tsx",
+ "url": "https://21st.dev/@cult-ui/components/logo-carousel",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a configurable number of vertical columns that each cycle through a shuffled set of provided SVG logos, advancing every 2 seconds with a spring-driven vertical slide and blur transition. Logos are evenly distributed across columns and padded with random duplicates so every column has the same length. A 100ms interval drives an internal clock that staggers column cycling by 200ms per column.",
+ "design_language": "Smooth motion-design showcase using framer-motion springs (stiffness 300, damping 20) and a tween exit with blur. Logos live in fixed-size slots (h-14 w-24 on mobile, h-24 w-48 on desktop) with object-contain centering, giving a clean editorial logo-strip rhythm.",
+ "aesthetic": "marketing-page logo cloud with staggered animated columns, modern SaaS.",
+ "components_breakdown": [
+  "LogoCarousel — top-level component accepting logos and columnCount, manages the timer and logo distribution",
+  "LogoColumn — memoized column that picks the current logo based on currentTime and animates transitions",
+  "distributeLogos — helper that shuffles and evenly partitions logos across columns",
+  "shuffleArray — Fisher-Yates shuffle utility"
+ ],
+ "key_features": [
+  "Multi-column animated logo cloud",
+  "Configurable column count (default 2)",
+  "Spring-based enter/exit animation with blur filter",
+  "Per-column staggered timing (200ms offset)",
+  "Responsive slot sizing (mobile vs desktop)",
+  "Fisher-Yates shuffle for randomized logo order",
+  "React.memo optimization on columns"
+ ],
+ "interactions": [
+  "Logos auto-cycle every 2 seconds per column with no user input required",
+  "Each column animates independently with a delay based on its index"
+ ],
+ "when_to_use": [
+  "On SaaS landing pages to showcase customer or partner logos",
+  "In portfolio or case-study sections to imply breadth of integrations",
+  "As a dynamic alternative to a static logo grid"
+ ],
+ "when_not_to_use": [
+  "When logos must be readable simultaneously (this only shows one per column at a time)",
+  "In accessibility-critical contexts where motion should be disabled",
+  "On pages where SEO needs the logos to be statically rendered"
+ ],
+ "accessibility_notes": "Logos are rendered as decorative SVG images with no alt text or aria-labels, and there is no prefers-reduced-motion guard, so the constant animation could be problematic for motion-sensitive users.",
+ "customization_guide": "Pass your own Logo[] (name, id, img component) and adjust columnCount. The 2-second cycleInterval and 200ms column delay are constants inside LogoColumn — change them to speed up or slow down the rotation. Slot sizes are Tailwind classes on the motion.div wrapper.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 145,
+ "tags": [
+  "carousel",
+  "logo-cloud",
+  "marketing",
+  "framer-motion",
+  "spring-animation",
+  "blur-transition",
+  "multi-column",
+  "auto-rotating",
+  "staggered",
+  "saas"
+ ],
+ "similar_components": [
+  "cult-ui/feature-carousel",
+  "cult-ui/loading-carousel"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

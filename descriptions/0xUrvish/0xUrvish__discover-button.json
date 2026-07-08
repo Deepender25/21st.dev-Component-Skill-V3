@@ -1,0 +1,92 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/discover-button",
+ "name": "discover-button",
+ "slug": "discover-button",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__discover-button.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/discover-button",
+ "preview_url": "https://cdn.21st.dev/0xUrvish/discover-button/default/preview.1773296450853.png",
+ "video_url": "https://cdn.21st.dev/larsen66/discover-button/demos/default/video-smart.1773300310411.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 18,
+ "likes": 0,
+ "bookmarks": 192,
+ "created_at": "2026-03-11T23:46:15.305341",
+ "original_prompt": "An animated discover button with smooth hover and spring effects.",
+ "what_it_does": "A two-part pill button group: a search pill on the left that expands into a full-width search input when clicked, and a tab pill on the right with Popular / Favorites tabs that collapses to a close (X) button when the search is expanded. Both pills use spring layout animations; the active tab indicator (layoutId 'bubble') springs between tabs with a bounce.",
+ "design_language": "Playful Webflow/Notion-style white pill buttons with rounded-[3rem] corners, shadow-lg, and monospace uppercase tab labels. Active tab gets a colored bubble background (red-50 for Popular, gray-100 for Favorites) with red/gray icon fills. Spring physics (damping 20, stiffness 230, mass 1.2) throughout. White-on-light aesthetic with subtle blur transitions.",
+ "aesthetic": "Pill-style discover bar with morphing search and tab states.",
+ "components_breakdown": [
+  "DiscoverButton: exported component; manages activeTab and isSearchExpanded",
+  "TABS: static array of two tabs (popular, favorites) with icon, color, fill, bg",
+  "Search pill: motion.div that expands and reveals an input on click",
+  "Tab pill: motion.div with a clipping wrapper that reveals an X button when search is expanded"
+ ],
+ "key_features": [
+  "Search pill expands to fill available width via layout animation",
+  "Tab pill collapses to a 60px close button via width animation",
+  "Active tab indicator (layoutId 'bubble') springs between tabs with bounce 0.19",
+  "Blur transitions on input reveal and tab collapse",
+  "Spring config (damping 20, stiffness 230, mass 1.2) shared across both pills",
+  "Stop propagation on input click to prevent toggle from firing"
+ ],
+ "interactions": [
+  "Click the search pill (collapsed): expands the input",
+  "Click the X button (expanded): collapses the search",
+  "Click a tab: switches active tab with bubble spring",
+  "Click inside the input: does not toggle the search"
+ ],
+ "when_to_use": [
+  "Discovery / explore sections where search and tabs coexist",
+  "Compact toolbars where one pill expands and another yields space",
+  "Marketing hero CTAs with a discover/explore theme",
+  "Showcases for spring layout animation between two pill states"
+ ],
+ "when_not_to_use": [
+  "Search-heavy flows (the input has no submit handler, no real search logic)",
+  "Tabs that need to persist when searching (tabs collapse when search expands)",
+  "Mobile screens where two pills side-by-side get cramped"
+ ],
+ "accessibility_notes": "The search pill is a motion.div with onClick, not a <button> — no keyboard activation. The actual input is a real <input> with stopPropagation. Tab buttons are real <button> elements. The X button is a real button. No aria-expanded on the search pill. Keyboard users cannot expand the search.",
+ "customization_guide": "Edit TABS to swap tab labels, icons, and color schemes (color, fill, bg classes per tab). The spring config (damping 20, stiffness 230, mass 1.2) is repeated four times — extract to a constant. The collapsed width of the tab pill (60px when search expands) is hard-coded in the animate width prop. The input has no onChange handler; wire one for real search.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 190,
+ "tags": [
+  "button",
+  "pill-button",
+  "search",
+  "tabs",
+  "morph",
+  "framer-motion",
+  "spring",
+  "layout-animation",
+  "hugeicons",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/morphing-input",
+  "0xUrvish/discrete-tab",
+  "0xUrvish/dynamic-toolbar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

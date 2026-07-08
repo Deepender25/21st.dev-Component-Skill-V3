@@ -1,0 +1,132 @@
+{
+ "uid": "tom_ui/components/tom_ui/animated-gradient",
+ "name": "animated-gradient",
+ "slug": "animated-gradient",
+ "author": "tom_ui",
+ "source_path": "components/tom_ui/tom_ui__animated-gradient.tsx",
+ "url": "https://21st.dev/@tom_ui/components/animated-gradient",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-09T23:00:00",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-bleed WebGL2 canvas that paints an animated, swirling gradient field driven by a fragment shader. Six built-in presets (Prism, Lava, Plasma, Pulse, Vortex, Mist) provide curated color/shape combinations, or you can pass a fully custom config tuning colors, rotation, distortion, swirl, softness, shape (checks/stripes/edge), and animation speed. An optional noise overlay layer can be composited on top for grain.",
+ "design_language": "Generative shader art with smoothstep color blending, domain-warped noise, and iterative swirl distortion — the visual language is liquid, marble, lava-lamp, and plasma aesthetic. Colors blend through three-stop gradients and the field is rotated/scaled in UV space for kaleidoscopic variety.",
+ "aesthetic": "generative shader art, aurora/plasma, abstract background",
+ "components_breakdown": [
+  "AnimatedGradient — main component managing canvas, WebGL2 context, and RAF loop",
+  "presets — six named PresetParams bundles (Prism, Lava, Plasma, Pulse, Vortex, Mist)",
+  "hexToRgba — color parser supporting hex, rgb, rgba, hsl, hsla inputs",
+  "hslToRgb — HSL→RGB conversion helper",
+  "FRAGMENT_SHADER — GLSL ES 3.00 fragment shader with noise/swirl/blend logic"
+ ],
+ "key_features": [
+  "WebGL2 fragment shader with noise, distortion, swirl, and 3-color blending",
+  "Six curated presets plus fully custom parameter mode",
+  "Three shape modes: checks, stripes, edge gradient",
+  "Optional noise/grain overlay with configurable opacity and scale",
+  "ResizeObserver keeps canvas pixel-perfect with devicePixelRatio",
+  "Cleanup deletes GL program, shaders, and buffer on unmount"
+ ],
+ "interactions": [
+  "Idle: continuous shader animation via requestAnimationFrame",
+  "Resize: canvas and viewport update automatically"
+ ],
+ "when_to_use": [
+  "Hero section backgrounds needing organic motion",
+  "Abstract album covers or music player visualizations",
+  "Marketing landing pages with a premium generative feel",
+  "Dashboard accent panels or card backdrops"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive mobile pages (shader runs continuously)",
+  "Sections where reduced motion must be honored (no guard)",
+  "Backgrounds requiring crisp readable text without overlay"
+ ],
+ "accessibility_notes": "Purely decorative — set `aria-hidden=\"true\"` on the wrapper and ensure any foreground text meets contrast requirements. WebGL2 may not be available on older devices; the component silently returns if context creation fails.",
+ "customization_guide": "Pick a preset via `config.preset` for instant theming, or pass `config.preset: 'custom'` with all params for full control. The `noise` prop adds grain; `radius` rounds the canvas corners. Tuning `speed`, `swirl`, `distortion`, and `softness` yields dramatically different looks.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 563,
+ "tags": [
+  "background-effect",
+  "webgl",
+  "shader",
+  "gradient",
+  "animation",
+  "plasma",
+  "aurora",
+  "generative",
+  "canvas",
+  "fragment-shader",
+  "noise",
+  "swirl",
+  "abstract",
+  "hero"
+ ],
+ "similar_components": [
+  "tom_ui/marquee"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#050505",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#66b3ff",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#66ff85",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#b566ff",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ff0303",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ff66b8",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ff9f21",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "inline-hex"
+  ],
+  "customization_notes": "Contains inline hex colors (#050505, #66b3ff, #66ff85, #b566ff, #ff0303). Find/replace in source.",
+  "color_count_detected": 7
+ }
+}

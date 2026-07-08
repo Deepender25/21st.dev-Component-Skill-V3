@@ -1,0 +1,100 @@
+{
+ "uid": "designali-in/components/designali-in/morphing-light",
+ "name": "morphing-light",
+ "slug": "morphing-light",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__morphing-light.tsx",
+ "url": "https://21st.dev/@aliimam/components/morphing-light",
+ "preview_url": "https://cdn.21st.dev/designali-in/morphing-light/default/preview.1755705888649.png",
+ "video_url": "https://cdn.21st.dev/designali-in/morphing-light/default/video.1755705888650.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 3,
+ "likes": 0,
+ "bookmarks": 69,
+ "created_at": "2025-08-20T15:49:58.602471",
+ "original_prompt": "The component creates a full-screen animated shader effect with beautiful morphing light patterns in pink and cyan colors",
+ "what_it_does": "Renders a full-screen Three.js shader plane that runs a custom GLSL fragment shader producing morphing light patterns in pink and cyan. The shader rotates UVs by -90 degrees, computes concentric distance-based lighting via acos(sin(c × 4/8 + t)), and mixes a magenta-to-cyan hue with the lit source. A Three.Clock drives the u_time uniform and a resize handler keeps the renderer sized to the container.",
+ "design_language": "Generative shader aesthetic with a magenta/pink to cyan palette and concentric ring lighting. The full-screen plane plus the absolute -z-10 positioning make it a true ambient background layer.",
+ "aesthetic": "Generative morphing-light shader background.",
+ "components_breakdown": [
+  "MorphingLight: React component that sets up a Three.js scene, camera, PlaneGeometry, ShaderMaterial, and WebGLRenderer",
+  "Vertex shader: trivial pass-through that emits gl_Position = vec4(position, 1.0)",
+  "Fragment shader: rotates UVs, computes concentric lighting via acos(sin(...)), and mixes a pink/cyan hue",
+  "animate loop: updates u_time from a Three.Clock and re-renders the scene"
+ ],
+ "key_features": [
+  "Three.js ShaderMaterial with custom vertex and fragment shaders",
+  "Concentric distance-based lighting via acos(sin(c × 4/8 + time))",
+  "Magenta-to-cyan hue mixing driven by rotated UV y and sin(u_time)",
+  "devicePixelRatio-aware renderer sizing",
+  "Absolute -z-10 positioning for ambient background use",
+  "Proper cleanup: cancels rAF, disposes renderer/geometry/material, removes canvas"
+ ],
+ "interactions": [
+  "Auto-loops continuously; no user interaction"
+ ],
+ "when_to_use": [
+  "Hero backgrounds for creative or experimental brands",
+  "Generative-art showcases with shader-driven color",
+  "Landing pages that need an ambient non-distracting light show"
+ ],
+ "when_not_to_use": [
+  "Devices without WebGL support",
+  "Performance-sensitive pages where a full-screen shader is too heavy"
+ ],
+ "accessibility_notes": "Purely decorative background with no role or label and -z-10 layering. Mark the container aria-hidden externally and respect prefers-reduced-motion since the animation runs continuously.",
+ "customization_guide": "The shader source is hardcoded in the component — edit the GLSL to change the morphing pattern or color palette. The container is sized to w-full h-screen; override the className to embed it differently.",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 144,
+ "tags": [
+  "three-js",
+  "shader",
+  "background-effect",
+  "webgl",
+  "generative-art",
+  "morphing",
+  "animation",
+  "pink",
+  "cyan",
+  "hero"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.0,1.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,0.41,0.71)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 2
+ }
+}

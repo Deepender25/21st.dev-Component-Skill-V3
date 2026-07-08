@@ -1,0 +1,85 @@
+{
+ "uid": "skyleen77/components/skyleen77/pin-list",
+ "name": "pin-list",
+ "slug": "pin-list",
+ "author": "skyleen77",
+ "source_path": "components/skyleen77/skyleen77__pin-list.tsx",
+ "url": "https://21st.dev/@animate-ui/components/pin-list",
+ "preview_url": "https://cdn.21st.dev/larsen66/pin-list/default/preview.1750170355352.png",
+ "video_url": "https://cdn.21st.dev/larsen66/pin-list/default/video.1750170355352.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 28,
+ "likes": 0,
+ "bookmarks": 43,
+ "created_at": "2025-06-17T14:26:00.914217",
+ "original_prompt": "Here is animated Pin List component",
+ "what_it_does": "A two-section list component where items can be toggled between 'Pinned' and 'All Items' groups. Clicking an item animates it flying between the two sections via framer-motion layoutId (`item-${id}`), with the destination group elevated in z-index during the transition so the moving card renders above static ones. Each item shows an icon, name, info, and a pin badge; pinned items always show a filled pin while unpinned ones reveal a hollow pin on hover.",
+ "design_language": "Soft rounded-2xl cards on a neutral-200/800 background with rounded-lg icon tiles and filled-pin badges. The animate-ui family aesthetic: minimal, springy, dark-mode-ready cards with subtle padding and gap-5 layouts.",
+ "aesthetic": "Animated pinned-items list, Slack-channel-pin or Notion-favorite style.",
+ "components_breakdown": [
+  "PinList — exported component owning listItems state and togglingGroup; splits items into pinned and unpinned arrays",
+  "toggleStatus — moves an item between groups (pushed to end if pinning, unshifted if unpinning) and sets a 500ms z-index reset timer",
+  "Pinned section — always-visible pin badge, z-5 while toggling this group else z-10",
+  "Unpinned section — pin badge fades in on group-hover, same z-index dance",
+  "AnimatePresence + motion.p — section labels mount/unmount as groups become empty"
+ ],
+ "key_features": [
+  "Shared layoutId per item so cards fly between the two sections on pin/unpin",
+  "Z-index elevation of the destination group during the transition (zIndexResetDelay default 500ms)",
+  "Configurable labels, transition, and per-section classNames",
+  "Empty-group labels unmount via AnimatePresence so sections disappear when empty",
+  "Configurable spring transition (default stiffness 320, damping 20, mass 0.8)"
+ ],
+ "interactions": [
+  "Click an unpinned item — it flies up to the pinned section",
+  "Click a pinned item — it flies back to the top of the unpinned section",
+  "Hover an unpinned item — hollow pin icon fades in",
+  "Pinned items always show a filled pin"
+ ],
+ "when_to_use": [
+  "Slack-style channel favorite/pin lists",
+  "Settings UIs to pin frequently-used items to the top",
+  "Notion/Trello-style favorites that re-order with animation"
+ ],
+ "when_not_to_use": [
+  "Static read-only lists with no reordering need",
+  "Apps not using framer-motion",
+  "Drag-and-drop reordering UIs — this is click-to-pin only"
+ ],
+ "accessibility_notes": "The whole card is the click target with no explicit role/aria-label; the pin action is not keyboard-accessible out of the box, and the moving cards are not announced to screen readers. Wrap in buttons and add aria-pressed for production use.",
+ "customization_guide": "Pass items with id, name, info, icon (React.ElementType), and pinned boolean. Override labels (default 'Pinned Items' / 'All Items'), the spring transition, and per-section or label classNames. Tune the z-index reset timing via zIndexResetDelay.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 193,
+ "tags": [
+  "list",
+  "pin",
+  "favorite",
+  "framer-motion",
+  "layout-animation",
+  "spring",
+  "animation",
+  "interactive",
+  "design-system",
+  "reorder"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,85 @@
+{
+ "uid": "kavikatiyar/components/kavikatiyar/order-history",
+ "name": "order-history",
+ "slug": "order-history",
+ "author": "kavikatiyar",
+ "source_path": "components/kavikatiyar/kavikatiyar__order-history.tsx",
+ "url": "https://21st.dev/@kavikatiyar/components/order-history",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a vertical tracking timeline with a left border, status-icon circles (completed=primary with check, in-progress=primary/20 with CircleDot and pulsing ping, pending=muted with empty Circle), title, and date for each item. Items stagger in on mount via framer-motion with a 0.2s per-item delay.",
+ "design_language": "Clean timeline using shadcn theme tokens with a left border-border/50 line, ring-8 ring-background around each status circle for a cutout effect, and color-coded states (primary, primary/20, muted). The pulsing ping animation on in-progress items draws attention without being obtrusive.",
+ "aesthetic": "vertical tracking timeline for order/shipment history",
+ "components_breakdown": [
+  "TrackingTimeline — top-level motion.ol with border-l and staggered children",
+  "StatusIcon — picks Check/CircleDot/Circle based on status, with optional custom icon override",
+  "containerVariants / itemVariants — framer-motion variants for staggered entrance (0.2s)",
+  "Pulsing ping — animate-ping on in-progress status circle"
+ ],
+ "key_features": [
+  "Three statuses: completed (primary + check), in-progress (primary/20 + CircleDot + ping), pending (muted + Circle)",
+  "Optional custom icon override per item",
+  "Pulsing ping animation on in-progress items",
+  "aria-current='step' on in-progress item for screen readers",
+  "Staggered spring entrance (0.2s per item)",
+  "ring-8 ring-background creates a cutout effect around status circles"
+ ],
+ "interactions": [
+  "Items stagger in on mount only; no hover or click behavior"
+ ],
+ "when_to_use": [
+  "Order/shipment tracking pages",
+  "Multi-step process timelines (checkout, onboarding)",
+  "Project task progress visualization",
+  "Anywhere a vertical timeline with status states is needed"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion or shadcn theme tokens",
+  "Horizontal timelines (this is vertical-only)",
+  "Interactive step navigators (no click handlers)"
+ ],
+ "accessibility_notes": "Strong a11y: aria-current='step' on the in-progress item, semantic <ol>/<li> structure, and <time> element for dates. The pulsing ping is decorative; the status icon conveys state. Provide prefers-reduced-motion handling to disable the ping.",
+ "customization_guide": "Pass an items array of {id, title, date, status, icon?}. The status colors are in a cn() conditional — extend for additional states. The ring-8 cutout relies on a solid background color — adjust if your page background is non-solid. Default export, so import accordingly.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 115,
+ "tags": [
+  "timeline",
+  "tracking",
+  "order-history",
+  "stepper",
+  "framer-motion",
+  "lucide-react",
+  "shadcn",
+  "tailwind",
+  "status",
+  "ping"
+ ],
+ "similar_components": [
+  "kavikatiyar/state"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

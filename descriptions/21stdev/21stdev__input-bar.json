@@ -1,0 +1,117 @@
+{
+ "uid": "21stdev/21stdev/input-bar",
+ "name": "InputBar",
+ "slug": "input-bar",
+ "author": "21stdev",
+ "source_path": "components/21stdev/21stdev__input-bar.tsx",
+ "url": "https://21st.dev/@21st.dev/components/input-bar",
+ "preview_url": "https://cdn.21st.dev/21st.dev/input-bar/default/preview.1777454537807.png",
+ "video_url": "https://cdn.21st.dev/21st.dev/input-bar/default/video.1777454537807.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 4,
+ "likes": 0,
+ "bookmarks": 52,
+ "created_at": "2026-04-29T09:22:16.572238",
+ "original_prompt": "Chat composer with auto-resizing textarea, attachment chips for staged images/files, send/stop button, and slot-based left/right toolbar actions for mode pickers, model selectors, etc. Self-contained port from 21st.dev Agent Elements.",
+ "what_it_does": "Renders a self-contained chat composer: a rounded white/dark card with an auto-resizing textarea that grows up to 120px before scrolling, an optional attachment (paperclip) button, and a circular Send button that morphs into a Stop button while streaming. Staged image and file attachments appear as hover-removable chips above the textarea, revealed through an animated grid-rows collapse. Supports controlled or uncontrolled text, left/right toolbar action slots, Enter-to-send / Shift+Enter for newline, and disabled/autoFocus props.",
+ "design_language": "Minimal SaaS chat composer in the Vercel/Linear idiom: hairline ring borders, neutral-900/white inverted send button, generous 16px corner radius, and neutral-gray chip backgrounds. Animations are limited to a 200ms grid-rows collapse for attachments and a 150ms color transform on the send button. Dark mode is first-class via Tailwind dark: variants.",
+ "aesthetic": "Editorial AI-agent composer, neutral-monochrome with a single inverted send affordance.",
+ "components_breakdown": [
+  "InputBar: top-level composer with auto-resize, attachment chips, toolbar slots",
+  "AttachmentButton: circular paperclip trigger button",
+  "SendButton: stateful idle/typing/streaming circular button that swaps send/stop icon",
+  "ImageChip: 48px image thumbnail with hover-revealed X remove button",
+  "FileChip: filename + humanized size chip with hover-revealed remove button"
+ ],
+ "key_features": [
+  "Auto-resizing textarea capped at 120px with scroll fallback",
+  "Stateful send button (idle/typing/streaming) that swaps to a stop icon while streaming",
+  "Animated attachment chip tray via CSS grid-template-rows 0fr/1fr collapse",
+  "Controlled and uncontrolled text input modes",
+  "Slot-based leftActions/rightActions for mode pickers, model selectors, etc.",
+  "Enter to send, Shift+Enter for newline, container-click focuses textarea",
+  "Dark mode via Tailwind dark: variants",
+  "Humanized file size (B/KB/MB)"
+ ],
+ "interactions": [
+  "Type into textarea, height auto-grows up to 120px",
+  "Click send button (or press Enter) to submit; button morphs to Stop while streaming",
+  "Click paperclip button to trigger attachment handler",
+  "Hover image/file chip to reveal remove (X) button",
+  "Click container area outside buttons/textarea to focus the textarea"
+ ],
+ "when_to_use": [
+  "AI chat composer for an agent UI (à la 21st.dev Agent Elements)",
+  "Bottom-anchored message input that needs attachment previews",
+  "Apps that need a single self-contained InputBar without pulling in a full chat shell",
+  "Composers where you want slot-based toolbar actions (mode picker, model selector)"
+ ],
+ "when_not_to_use": [
+  "Simple contact forms or one-line search inputs (overkill)",
+  "Layouts where you need the InputBar to render inside a larger message list (use AgentChat instead)",
+  "Apps not using Tailwind (style is utility-class-bound)"
+ ],
+ "accessibility_notes": "Send and attachment buttons expose aria-labels (\"Send\"/\"Stop\"/\"Attach\"); remove buttons are aria-labeled but only revealed on hover, which is unusable for keyboard-only and touch users. The textarea is a native element with full keyboard support.",
+ "customization_guide": "Pass leftActions/rightActions ReactNodes to inject toolbar buttons; pass attachedImages/attachedFiles arrays and onRemove* callbacks to wire attachment state. Placeholder text, disabled, autoFocus, and status are all props. To rebrand colors you'd edit the Tailwind utility classes (notably the inverted neutral-900/white send button).",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 407,
+ "tags": [
+  "input",
+  "chat-composer",
+  "textarea",
+  "ai-agent",
+  "attachments",
+  "send-button",
+  "shimmer",
+  "tailwind",
+  "dark-mode",
+  "controlled-input",
+  "hover-animation",
+  "minimalist"
+ ],
+ "similar_components": [
+  "21stdev/agent-chat",
+  "21stdev/send-button",
+  "21stdev/file-attachment"
+ ],
+ "variants": [
+  {
+   "uid": "21stdev/21stdev__input-bar__toolbar-actions",
+   "author": "21stdev",
+   "name": "InputBar",
+   "slug": "input-bar",
+   "url": "https://21st.dev/@21st.dev/components/input-bar/toolbar-actions",
+   "downloads": 4,
+   "likes": 0,
+   "bookmarks": 26
+  },
+  {
+   "uid": "21stdev/21stdev__input-bar__with-attachments",
+   "author": "21stdev",
+   "name": "InputBar",
+   "slug": "input-bar",
+   "url": "https://21st.dev/@21st.dev/components/input-bar/with-attachments",
+   "downloads": 4,
+   "likes": 0,
+   "bookmarks": 25
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

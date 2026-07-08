@@ -1,0 +1,91 @@
+{
+ "uid": "sshahaider/components/sshahaider/avatar-uploader",
+ "name": "avatar-uploader",
+ "slug": "avatar-uploader",
+ "author": "sshahaider",
+ "source_path": "components/sshahaider/sshahaider__avatar-uploader.tsx",
+ "url": "https://21st.dev/@efferd/components/avatar-uploader",
+ "preview_url": "https://cdn.21st.dev/sshahaider/avatar-uploader/default/preview.1757506731682.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 128,
+ "likes": 0,
+ "bookmarks": 140,
+ "created_at": "2025-09-10T12:18:57.459118",
+ "original_prompt": "An interactive avatar uploader with image cropping and preview that supports custom aspect ratios, size limits, and file validation. Perfect for profile pictures, user onboarding flows, and account settings pages.",
+ "what_it_does": "A modal-driven avatar uploader that lets the user pick an image file, drag/zoom to crop it with react-easy-crop, and submit the cropped result via an async onUpload callback. It validates file extension and size against configurable props (acceptedTypes, maxSizeMB, aspect), generates a cropped blob via an HTML canvas (with rotation/flip support), and passes a File to the consumer.",
+ "design_language": "Clean shadcn modal aesthetic — bordered rounded modal with header/body/footer sections, square aspect-ratio crop preview on an accent-colored backdrop, and a 2-column footer grid with Cancel/Update buttons. The cropper is dimmed and pointer-events-none while uploading to signal pending state.",
+ "aesthetic": "Functional SaaS settings modal for profile photo upload.",
+ "components_breakdown": [
+  "AvatarUploader — exported modal-based uploader with crop state and validation",
+  "Modal/ModalTrigger/ModalContent/ModalHeader/ModalTitle/ModalBody/ModalFooter — shadcn modal primitives",
+  "File input — shadcn Input with type=file",
+  "Cropper — react-easy-crop instance bound to crop/zoom state",
+  "getCroppedImg / createImage / getRadianAngle / rotateSize — canvas helpers producing a cropped Blob"
+ ],
+ "key_features": [
+  "Drag-and-zoom cropping via react-easy-crop",
+  "Configurable aspect ratio (default 1:1), max file size (default 20MB), and accepted types (jpg/png/webp)",
+  "Canvas-based crop extraction with rotation and flip support",
+  "Async onUpload callback with isPending loading state",
+  "Modal drawerProps disable dismiss while a file is staged",
+  "Built on shadcn Modal, Input, and Button primitives"
+ ],
+ "interactions": [
+  "Click trigger to open the modal",
+  "Pick a file via the file input — extension and size are validated",
+  "Drag the cropper to reposition, change zoom to scale",
+  "Click Cancel to close or Update to upload (button shows 'Uploading...' while pending)",
+  "Modal is non-dismissible while a file is staged"
+ ],
+ "when_to_use": [
+  "Profile picture upload in account settings",
+  "User onboarding flows requiring avatar selection",
+  "SaaS dashboards where users manage their workspace avatar",
+  "Anywhere a square or rounded image must be cropped client-side"
+ ],
+ "when_not_to_use": [
+  "Server-side cropping pipelines (the canvas crop happens client-side)",
+  "Uploaders for non-image files",
+  "Apps that don't already ship shadcn Modal/Input/Button primitives"
+ ],
+ "accessibility_notes": "The modal uses shadcn/Radix dialog primitives that handle focus trap and restore-focus, and ModalTitle gives the dialog an accessible name. The cropper's pointer-events are disabled during upload but the underlying react-easy-crop keyboard controls are not surfaced here — keyboard-only crop adjustment may be limited.",
+ "customization_guide": "Tweak aspect, maxSizeMB, and acceptedTypes via props to fit your use case (e.g. 16/9 for banners). Replace the onUpload implementation with your API call — the component passes a ready-to-POST File. The footer buttons can be relabeled or restyled via the shadcn Button props.",
+ "dependencies": {
+  "runtime": [
+   "react-easy-crop"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 265,
+ "tags": [
+  "avatar",
+  "uploader",
+  "image-crop",
+  "modal",
+  "form",
+  "saas",
+  "settings",
+  "shadcn",
+  "react-easy-crop",
+  "file-upload",
+  "canvas"
+ ],
+ "similar_components": [
+  "sshahaider/account-settings",
+  "sshahaider/create-workspace-modal"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,86 @@
+{
+ "uid": "OrcDev/components/OrcDev/8bit-advanced3",
+ "name": "8bit-advanced3",
+ "slug": "8bit-advanced3",
+ "author": "OrcDev",
+ "source_path": "components/OrcDev/OrcDev__8bit-advanced3.tsx",
+ "url": "https://21st.dev/@OrcDev/components/8bit-advanced3",
+ "preview_url": "https://cdn.21st.dev/larsen66/8bit-advanced3/default/preview.1780360043590.png",
+ "video_url": "https://cdn.21st.dev/larsen66/8bit-advanced3/default/video.1780360043590.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 3,
+ "likes": 0,
+ "bookmarks": 3,
+ "created_at": "2026-06-01T00:00:00.000000",
+ "original_prompt": null,
+ "what_it_does": "Renders an 8-bit newsletter subscription card: a centered FREE badge, a 'Join the Guild' title, a description, an email input plus SUBSCRIBE button (stacked on mobile, row on desktop), and a 'No spam. Unsubscribe anytime.' footnote. NOTE: the source file is a bundled/compiled artefact that inlines the 8bitcn Card/Badge/Input/Button primitives plus the cn/cva/Slot utilities — the actual Advanced3 component lives at the bottom of the file.",
+ "design_language": "Pixel-art newsletter card. Uses the 8bitcn Card2 (border-y-6 + inset border-x-6 pixel frame), Badge2 (with left/right pixel bars), Input2 (border-y-6 pixel input), and Button2 (12-pixel corner decoration system + bg-foreground shadow bars). Centered max-w-xl layout with py-16 vertical rhythm. Headline uses retro font-bold 2xl; description is 9px muted-foreground; footnote is 10px.",
+ "aesthetic": "8-bit / 16-bit 'Join the Guild' newsletter card with pixel-corner buttons and pixel-border input.",
+ "components_breakdown": [
+  "Advanced3 (default export): subscription card section — wraps Card2 + Badge2 + Input2 + Button2",
+  "Card2 / CardContent2 (bundled 8bitcn Card primitives): pixel-bordered card with retro font",
+  "Badge2 (bundled 8bitcn Badge): pixel badge with left/right side bars",
+  "Input2 (bundled 8bitcn Input): pixel-bordered input with retro font",
+  "Button2 (bundled 8bitcn Button): full pixel-corner decoration system + shadow bars"
+ ],
+ "key_features": [
+  "Fully prop-driven: title, description, placeholder, cta, badge, className all overridable",
+  "Responsive input + button layout (flex-col on mobile, flex-row on md+)",
+  "Defaults themed for a retro game community signup ('Join the Guild', 'warrior@email.com', 'SUBSCRIBE', 'FREE')",
+  "Self-contained bundle inlines cn/cva/Slot/clsx + 8bitcn primitives — no external 8bitcn imports at runtime"
+ ],
+ "interactions": [
+  "Form is presentational — no onSubmit handler wired in",
+  "Buttons/inputs inherit 8bitcn default hover/focus/active states",
+  "Native browser email validation via type='email' on the input"
+ ],
+ "when_to_use": [
+  "Newsletter signup CTA in a retro-themed marketing site",
+  "Game community / Discord invite card with pixel-art styling",
+  "Demo / showcase piece for the bundled 8bitcn Button2 + Input2 + Card2 + Badge2 primitives"
+ ],
+ "when_not_to_use": [
+  "Production email capture — there is no form submission, validation messaging, or success state",
+  "Apps that already import 8bitcn primitives normally; this bundle inlines them, causing duplication",
+  "Modern minimalist designs — the 12-pixel-corner Button2 chrome is intentionally busy"
+ ],
+ "accessibility_notes": "Input lacks an associated <label> (only placeholder text) — should add aria-label. Buttons are real <button> elements with text labels. The bundled Button2 adds 12+ decorative absolute-positioned divs per button which is fine for a11y but heavy on the DOM.",
+ "customization_guide": "Override `title`, `description`, `placeholder`, `cta`, `badge` props to rebrand. Wire `onSubmit` on a wrapping form element for actual subscription. Theme tokens (background, foreground, primary) flow through Tailwind. Note: the file is a compiled bundle, so editing individual primitives means editing the inlined copies — easier to import from `@/components/ui/8bit/*` and rewrite.",
+ "dependencies": {
+  "runtime": [
+   "class-variance-authority"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 657,
+ "tags": [
+  "newsletter",
+  "cta",
+  "8bit",
+  "retro",
+  "pixel-art",
+  "card",
+  "input",
+  "button",
+  "badge",
+  "shadcn",
+  "subscription"
+ ],
+ "similar_components": [
+  "OrcDev/8bit-cta1",
+  "OrcDev/8bit-advanced1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

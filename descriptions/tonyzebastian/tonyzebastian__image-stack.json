@@ -1,0 +1,91 @@
+{
+ "uid": "tonyzebastian/components/tonyzebastian/image-stack",
+ "name": "image-stack",
+ "slug": "image-stack",
+ "author": "tonyzebastian",
+ "source_path": "components/tonyzebastian/tonyzebastian__image-stack.tsx",
+ "url": "https://21st.dev/@tonyzebastian/components/image-stack",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-09T23:00:00",
+ "original_prompt": null,
+ "what_it_does": "Renders a draggable card stack where the top card can be dragged and, if dragged beyond a 50px threshold, moves to the back of the stack. Cards are stacked with progressive rotation, horizontal offset, and vertical offset for a tilted pile look. Each card uses Next.js Image with `fill` and 5/7 aspect ratio. The top card scales on hover (1.05) and during drag (1.1 with shadow).",
+ "design_language": "Tilted card stack — cards are positioned absolutely with progressive `x`/`y` offsets and rotation per index, creating a fanned pile. The top card is straight (rotate 0), others tilt progressively (2° base + 3° per card). Drag uses Framer Motion with `dragSnapToOrigin` so short drags snap back, while long drags trigger the cycle-to-back logic.",
+ "aesthetic": "card stack, drag-to-cycle, photo deck",
+ "components_breakdown": [
+  "ImgStack — main component managing cards array, isAnimating state, and drag handlers",
+  "getCardStyles — per-index card position/rotation/scale helper",
+  "handleDragStart / handleDragEnd — track drag distance and cycle cards on threshold"
+ ],
+ "key_features": [
+  "Draggable top card with 50px threshold for cycle-to-back",
+  "Progressive rotation and offset per card index for fanned pile look",
+  "Framer Motion drag with `dragSnapToOrigin` for snap-back on short drags",
+  "Hover scale 1.05 on top card, drag scale 1.1 with elevated shadow",
+  "Next.js Image with `fill` and 5/7 aspect ratio",
+  "Z-index rebalancing after each cycle (50, 40, 30, ...)",
+  "Animation lock (300ms) prevents rapid cycling"
+ ],
+ "interactions": [
+  "Hover top card: scales to 1.05",
+  "Drag top card: scales to 1.1 with elevated shadow and straightens rotation",
+  "Drag < 50px: snaps back to origin",
+  "Drag >= 50px: card cycles to back of stack"
+ ],
+ "when_to_use": [
+  "Card deck interfaces (tarot, flashcards, dating apps)",
+  "Photo browsing with a tactile card-stack feel",
+  "Product image galleries with one-image-at-a-time focus",
+  "Interactive portfolio showcases"
+ ],
+ "when_not_to_use": [
+  "Touch-only contexts without drag support (Framer Motion handles touch but test)",
+  "Pages without framer-motion and next/image",
+  "Grid-style image galleries (use a grid component instead)",
+  "Accessibility-critical contexts (no keyboard cycling)"
+ ],
+ "accessibility_notes": "Cards are not keyboard accessible — only mouse/touch drag can cycle them. Consider adding keyboard arrows or buttons for cycling. Each card's Image has alt text 'Card N'. No ARIA roles for the stack as a whole.",
+ "customization_guide": "Pass an `images` array of src URLs. Tune `minDragDistance` (50px), card rotation/offset increments in `getCardStyles`, and the drag constraints (±150px). The 384px container and 256px card width are hardcoded — adjust className for different sizes.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 131,
+ "tags": [
+  "card-stack",
+  "drag",
+  "framer-motion",
+  "image-gallery",
+  "interactive",
+  "next-image",
+  "tailwind",
+  "tilt",
+  "cycle",
+  "showcase",
+  "photo-deck",
+  "animation"
+ ],
+ "similar_components": [
+  "tonyzebastian/image-tiles"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,92 @@
+{
+ "uid": "smammar100/components/smammar100/music-player-widget",
+ "name": "music-player-widget",
+ "slug": "music-player-widget",
+ "author": "smammar100",
+ "source_path": "components/smammar100/smammar100__music-player-widget.tsx",
+ "url": "https://21st.dev/@smammar100/components/music-player-widget",
+ "preview_url": "https://cdn.21st.dev/smammar100/music-player-widget/default/preview.1779025299241.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 12,
+ "likes": 0,
+ "bookmarks": 263,
+ "created_at": "2026-05-17T13:41:46.139482",
+ "original_prompt": "A sleek modern music player with an audio-reactive dot-grid visualizer, spinning disc, smooth cover/track crossfades, and a Web Audio API beat-sync oscillator. Zero external animation dependencies, pure CSS keyframes and requestAnimationFrame.",
+ "what_it_does": "A complete music player widget with a spinning disc that crossfades between track covers on transition, an audio-reactive dot-grid visualizer driven by a Web Audio API FFT analyser, and a beat-sync oscillator that plays a triangle-wave blip on track change. It supports play/pause, prev/next, shuffle, and a three-state loop (off/all/one). The progress bar is seekable, the disc can be zoomed by clicking the mask, and keyboard shortcuts (Space, arrows, etc.) control playback. Zero animation libraries — pure CSS keyframes + requestAnimationFrame.",
+ "design_language": "Sleek modern dark player: rounded card with a spinning disc that crossfades cover layers, an inline dot-grid visualizer reacting to FFT bass/mid/treble bands, minimal SVG control buttons, and a thin progress bar with current/total time. Custom CSS variables drive theme colors; the disc has a vinyl-style radial groove background.",
+ "aesthetic": "Modern minimalist music player, Spotify-meets-iTunes widget with audio-reactive visualizer.",
+ "components_breakdown": [
+  "useRafLoop — requestAnimationFrame loop hook with delta time",
+  "useTransitionSound — Web Audio API triangle-wave oscillator beep on track change (frequency derived from bassEnergy)",
+  "useAudioAnalyser — sets up AudioContext + AnalyserNode (FFT 256) connected to the audio element for frequency data",
+  "useAudioPlayer — owns the player state machine via useReducer (play/pause, next/prev with direction, shuffle, loop off/all/one)",
+  "useKeyboardShortcuts — binds Space/ArrowLeft/ArrowRight/ArrowUp/ArrowDown/L/S to player actions",
+  "Disc — spinning disc with cover layers that crossfade in/out per direction; click mask toggles isZoomed",
+  "Visualizer — dot-grid canvas that reads analyser frequency data and scales dots in real time",
+  "ProgressBar — seekable bar with current/total time",
+  "Controls — shuffle, prev, play/pause, next, loop buttons with SVG icons",
+  "MusicPlayer — exported root wiring all of the above into a single card"
+ ],
+ "key_features": [
+  "Audio-reactive dot-grid visualizer via Web Audio API FFT (256-bin analyser, bass/mid/treble bands)",
+  "Spinning disc with smooth cover crossfade on track change (layers unmount after 760ms)",
+  "Beat-sync transition oscillator: triangle wave with frequency derived from bassEnergy, exponential ramp",
+  "Full transport: play/pause, prev/next with direction tracking, shuffle, three-state loop (off/all/one)",
+  "Seekable progress bar with formatted current/total time",
+  "Keyboard shortcuts: Space (toggle), Arrows (seek/track), L (loop), S (shuffle)",
+  "Click the disc mask to toggle isZoomed (enlarged view)",
+  "Zero animation dependencies — pure CSS keyframes and requestAnimationFrame"
+ ],
+ "interactions": [
+  "Click play/pause — toggles audio playback and disc spin",
+  "Click next/prev — crossfades the disc cover in the direction of travel; plays the transition beep",
+  "Click shuffle/loop — toggles modes; loop button shows '1' when in loop-one mode",
+  "Click the progress bar — seeks to that position",
+  "Click the disc mask — toggles zoomed view",
+  "Keyboard — Space toggles, ArrowLeft/Right seek 5s, ArrowUp/Down switch tracks, L cycles loop, S toggles shuffle"
+ ],
+ "when_to_use": [
+  "Music streaming apps or podcasts needing a polished player widget",
+  "Portfolio sites showcasing a track or playlist",
+  "Anywhere a self-contained, dependency-free audio player with reactive visuals is desired"
+ ],
+ "when_not_to_use": [
+  "Apps where Web Audio API is unavailable (e.g. older browsers)",
+  "Light-themed UIs without reworking the dark-only CSS variables",
+  "Pages where the rAF visualizer would impact performance (limit concurrent instances)"
+ ],
+ "accessibility_notes": "All buttons have aria-labels (Shuffle, Previous, Pause/Play, Next, Loop). Keyboard shortcuts are wired for power users. The visualizer is decorative and not announced; the disc zoom click target is the .mask element which may need an explicit aria-label.",
+ "customization_guide": "Pass a tracks[] array (title, artist, cover, src) and an optional crossOrigin mode. CSS variables at the top of the component style the player — override --card-bg, --accent, --text, etc. to rebrand. The transition beep oscillator can be disabled by not calling useTransitionSound.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 928,
+ "tags": [
+  "music-player",
+  "audio",
+  "visualizer",
+  "web-audio-api",
+  "canvas",
+  "requestanimationframe",
+  "css-animations",
+  "interactive",
+  "media",
+  "dark-mode"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

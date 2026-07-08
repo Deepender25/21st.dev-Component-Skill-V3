@@ -1,0 +1,88 @@
+{
+ "uid": "ncdai/components/ncdai/apple-hello-effect",
+ "name": "apple-hello-effect",
+ "slug": "apple-hello-effect",
+ "author": "ncdai",
+ "source_path": "components/ncdai/ncdai__apple-hello-effect.tsx",
+ "url": "https://21st.dev/@ncdai/components/apple-hello-effect",
+ "preview_url": "https://cdn.21st.dev/ncdai/apple-hello-effect/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A recreation of Apple's hand-drawn 'hello' / 'xin chào' SVG path animation that progressively draws each stroke using motion's pathLength from 0 to 1, with staggered delays per path. Each path has its own duration and ease. A yellow accent stroke marks a decorative flourish. Speed multiplier scales all timings.",
+ "design_language": "Apple WWDC keynote-style hand-drawn cursive wordmark. Single-weight stroke (14.88px), strokeLinecap round, monochrome currentColor with one yellow accent stroke for the 'sign'.",
+ "aesthetic": "minimalist hand-drawn SVG path-draw animation",
+ "components_breakdown": [
+  "AppleHelloVietnameseEffect: motion.svg with 9 motion.path elements for 'xin chào' (including a yellow sign flourish)",
+  "AppleHelloEnglishEffect: motion.svg with 2 motion.path elements for 'hello'",
+  "Both accept className, speed multiplier, onAnimationComplete callback, and spread props"
+ ],
+ "key_features": [
+  "Per-path pathLength animation from 0 to 1 with staggered delays (0 to 7s)",
+  "Speed multiplier scales all durations and delays via calc(x) helper",
+  "Two language variants: English 'hello' and Vietnamese 'xin chào'",
+  "Yellow accent stroke (stroke-yellow-400) for the sign flourish",
+  "onAnimationComplete callback fires when final path completes",
+  "Initial opacity 0 -> animate opacity 1 per path for fade-in alongside draw",
+  "Exit opacity 0 transition for unmount",
+  "viewBox sized for wordmark proportions (1009x200 VN, 638x200 EN)"
+ ],
+ "interactions": [
+  "On mount: paths draw in sequence via pathLength 0->1",
+  "speed prop adjusts total animation duration (default 1x)",
+  "onAnimationComplete fires when last path finishes"
+ ],
+ "when_to_use": [
+  "Hero section loading animation mimicking Apple keynote",
+  "Splash screens for creative portfolios",
+  "Intro animation for product launches",
+  "Localized greeting displays (English/Vietnamese)"
+ ],
+ "when_not_to_use": [
+  "Production dashboards needing fast load (animation is ~7s at 1x speed)",
+  "Contexts where SVG path animation isn't supported (motion/react required)",
+  "Multi-language apps beyond English/Vietnamese (only two variants included)"
+ ],
+ "accessibility_notes": "Each SVG has a <title> element ('hello' or 'xin chào') for screen readers. No aria-live region announces animation completion. The animation is decorative; ensure surrounding context conveys meaning independently.",
+ "customization_guide": "Pass speed prop to scale all timings (e.g., speed=2 halves duration). Override className to change height (default h-20). Use onAnimationComplete to chain subsequent animations. Stroke color uses currentColor so set text-* class on parent.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 245,
+ "tags": [
+  "svg-animation",
+  "path-draw",
+  "apple-style",
+  "intro",
+  "loading-animation",
+  "framer-motion",
+  "minimalist",
+  "wordmark",
+  "hand-drawn",
+  "tailwind"
+ ],
+ "similar_components": [
+  "ncdai/theme-switcher-1",
+  "n38693842/hero-section-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

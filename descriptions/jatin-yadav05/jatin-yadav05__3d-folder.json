@@ -1,0 +1,93 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/3d-folder",
+ "name": "3d-folder",
+ "slug": "3d-folder",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__3d-folder.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/3d-folder",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a 3D-styled folder card that opens on hover with the back panel rotating back and the front panel rotating forward via rotateX transforms, revealing up to three stacked project thumbnails inside. Clicking a thumbnail opens a lightbox that morphs from the card's position into a centered carousel with prev/next navigation, dot indicators, and keyboard support.",
+ "design_language": "Soft-UI card with CSS 3D perspective — folder front/back/tab layers use rotateX with cubic-bezier overshoot easing to simulate physical opening. The lightbox uses a transform-origin morph animation (scale + translate from sourceRect to viewport center) reminiscent of iOS Photos 'tap to expand' transitions.",
+ "aesthetic": "Tactile 3D folder widget with morphing image lightbox.",
+ "components_breakdown": [
+  "AnimatedFolder (named export): main folder card with hover state and project click handler",
+  "Folder layers: back, tab, front, and shine divs with rotateX transforms on hover",
+  "ProjectCard (forwardRef): rotated/translated thumbnail card with staggered entrance delay",
+  "ImageLightbox (named export): morphing carousel with source-rect-to-center animation, prev/next, dots, keyboard",
+  "Lightbox buttons: close, prev, next with backdrop-blur muted styling"
+ ],
+ "key_features": [
+  "CSS 3D perspective folder open animation with bouncy easing",
+  "Staggered project card reveal (80ms per card)",
+  "Lightbox morphs from clicked card's bounding rect to viewport center",
+  "Carousel slide animation with directional cue and 400ms transition",
+  "Keyboard navigation: Arrow keys to navigate, Esc to close",
+  "Body scroll lock while lightbox is open",
+  "Dot indicators with active scale and click-to-jump"
+ ],
+ "interactions": [
+  "Hover folder: back/front panels rotate open, project cards lift and fan out",
+  "Click project card: lightbox morphs open from card position",
+  "Click outside, close button, or Esc: lightbox closes with scale-down",
+  "Arrow keys or chevron buttons: navigate between images",
+  "Click dots: jump to specific image"
+ ],
+ "when_to_use": [
+  "Portfolio project galleries wanting a memorable folder metaphor",
+  "Creative agency sites showcasing categorized work samples",
+  "Photo or asset browsers where the morph-to-lightbox feels native"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical contexts (folder animation is mouse-hover-only)",
+  "Mobile-first designs (lightbox morph is desktop-tuned)",
+  "Apps needing to display many projects (limited to first 3 visible)"
+ ],
+ "accessibility_notes": "Lightbox has keyboard support (arrows/Esc) and dot indicators are buttons. Folder hover reveal is mouse-only with no keyboard equivalent, and the project thumbnails lack alt text or aria-label. No focus trap is implemented in the lightbox.",
+ "customization_guide": "Pass title and projects[] (id, image, title) via props. The folder only renders the first 3 projects — change projects.slice(0,3) to show more. Colors use CSS variables (--accent, --card, --border, --folder-back/front/tab). Animation timings are inline cubic-bezier values easy to tune.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 614,
+ "tags": [
+  "folder",
+  "3d",
+  "card",
+  "hover-animation",
+  "lightbox",
+  "carousel",
+  "image-gallery",
+  "portfolio",
+  "morph-transition",
+  "keyboard-navigation",
+  "interactive",
+  "marketing"
+ ],
+ "similar_components": [
+  "jatin-yadav05/project-showcase",
+  "jatin-yadav05/vertical-image-stack",
+  "jatin-yadav05/quick-look-overlay"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

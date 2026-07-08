@@ -1,0 +1,96 @@
+{
+ "uid": "sean0205/sean0205/form",
+ "name": "form",
+ "slug": "form",
+ "author": "sean0205",
+ "source_path": "components/sean0205/sean0205__form.tsx",
+ "url": "https://21st.dev/@reui/components/form",
+ "preview_url": "https://cdn.21st.dev/sean0205/form/default/preview.1760593952200.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 22,
+ "likes": 0,
+ "bookmarks": 9,
+ "created_at": "2025-10-16T05:52:38.439889",
+ "original_prompt": "Building forms with React Hook Form and Zod schema validation.",
+ "what_it_does": "A form library that integrates react-hook-form with shadcn-style UI primitives. Exports Form (re-export of FormProvider), FormField (Controller wrapper that injects field name into context), FormItem (id + data-invalid wrapper), FormLabel, FormControl (Slot with aria-describedby wiring), FormDescription, and FormMessage (auto-reads error from field state). The useFormField hook pulls ids, names, and field state for any descendant.",
+ "design_language": "Vertical flex layout: FormItem is flex flex-col gap-2.5; labels are font-medium foreground; descriptions are text-xs muted-foreground; messages are text-xs destructive. FormDescription auto-hides when there's an error to avoid redundancy. data-invalid attribute on FormItem enables parent-driven error styling.",
+ "aesthetic": "Clean SaaS form, monochrome with destructive error text.",
+ "components_breakdown": [
+  "Form — alias for react-hook-form's FormProvider",
+  "FormField — Controller wrapper that provides field name via context",
+  "FormItem — generates a unique id and provides it via FormItemContext; sets data-invalid",
+  "FormLabel — Label wrapper with htmlFor bound to formItemId",
+  "FormControl — Slot wrapper that wires aria-describedby + aria-invalid",
+  "FormDescription — muted helper text; auto-hides on error",
+  "FormMessage — destructive error text; reads message from field state",
+  "useFormField — hook returning id, name, formItemId, formDescriptionId, formMessageId, and field state"
+ ],
+ "key_features": [
+  "Tight react-hook-form integration via Controller + useFormContext",
+  "Auto-generated unique ids per FormItem (React.useId)",
+  "aria-describedby wiring (description + message when erroring)",
+  "aria-invalid set from field state",
+  "FormDescription auto-hides when field has an error",
+  "FormMessage reads error.message from field state (no manual prop passing)",
+  "data-invalid attribute on FormItem for parent-driven styling"
+ ],
+ "interactions": [
+  "Type in FormControl — react-hook-form updates value",
+  "Submit — react-hook-form triggers validation; FormMessage displays error",
+  "Focus field — label and description remain visible"
+ ],
+ "when_to_use": [
+  "Any react-hook-form-powered form (login, registration, settings)",
+  "Forms needing per-field error display with aria wiring",
+  "Design systems that want a consistent form-item layout",
+  "Multi-step wizards with controlled validation"
+ ],
+ "when_not_to_use": [
+  "Forms not using react-hook-form (useFormField would throw without context)",
+  "Simple search boxes (overkill)",
+  "Apps using Formik or yup-schema-driven UI libraries"
+ ],
+ "accessibility_notes": "aria-describedby is correctly wired to description and message ids. aria-invalid is set when the field errors. Label htmlFor binds to the control id. The description auto-hides on error to avoid duplicate info for screen readers.",
+ "customization_guide": "Restyle FormItem/FormLabel/FormMessage via className overrides. Add new helper components (e.g. FormHint) that consume useFormField. The error-hides-description behavior can be removed if you want both visible.",
+ "dependencies": {
+  "runtime": [
+   "react-hook-form",
+   "@radix-ui/react-slot",
+   "radix-ui"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 138,
+ "tags": [
+  "form",
+  "react-hook-form",
+  "shadcn",
+  "tailwind",
+  "validation",
+  "accessibility",
+  "aria",
+  "design-system",
+  "error-handling",
+  "context-api",
+  "radix-ui"
+ ],
+ "similar_components": [
+  "sean0205/input",
+  "sean0205/checkbox",
+  "sean0205/textarea"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,100 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/vertical-bars/horizontal-bars",
+ "name": "vertical-bars",
+ "slug": "vertical-bars",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__vertical-bars.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/vertical-bars",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A canvas-based generative background (sibling of vertical-bars.tsx with identical logic). Horizontal hairlines with noise-driven black bars scattered across them; a sine-based noise function determines where bars appear, bars animate horizontally via sine + time, and the mouse (200px falloff) plus click ripples (~2s expansion) further perturb their position, width and intensity.",
+ "design_language": "Generative scanline/bar aesthetic: warm cream background (#F0EEE6) with dark hairlines and black noise-driven bars that drift horizontally. The visual feel is between an oscilloscope, a barcode scanner and a phosphor terminal — mathematical, technical and quietly responsive.",
+ "aesthetic": "generative noise-driven horizontal bar scanlines",
+ "components_breakdown": [
+  "VerticalBarsNoise (default): canvas component owning refs for time, mouse and ripples; runs a rAF loop drawing horizontal hairlines + noise-driven black bars",
+  "noise: sine+cosine pseudo-noise function returning 0–1",
+  "getMouseInfluence: linear falloff within 200px of the mouse",
+  "getRippleInfluence: expanding ring influence within 50px of the ripple radius, capped at 2"
+ ],
+ "key_features": [
+  "Horizontal hairlines (height/11 spacing) with mouse-coupled alpha + line width",
+  "Noise-driven black bars along each line with sine-animated horizontal drift",
+  "Mouse within 200px perturbs bar width, height and intensity",
+  "Click emits an expanding ripple (~2s, 50px width) that further perturbs bars",
+  "Mouse-down adds an extra sine-driven animation to bars near the cursor",
+  "DPR-aware canvas resize for crisp rendering on retina",
+  "Optional ripple outline rendering (toggle via removeWaveLine prop)",
+  "Configurable backgroundColor, lineColor, barColor, lineWidth, animationSpeed"
+ ],
+ "interactions": [
+  "Move the mouse to perturb nearby bars and brighten nearby hairlines",
+  "Click to emit an expanding ripple that perturbs bars for ~2 seconds",
+  "Mouse-down adds extra horizontal jitter to bars near the cursor",
+  "Window resize triggers canvas resize"
+ ],
+ "when_to_use": [
+  "Hero or section background that wants a generative scanline/bar aesthetic",
+  "Creative portfolio or about page that responds to mouse and click",
+  "Pages wanting a technical, oscilloscope-like animated background"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages — many bars + hairlines redrawn per frame",
+  "Accessibility-critical contexts — no reduced-motion fallback and no keyboard interaction",
+  "Pages preferring conventional imagery over generative art"
+ ],
+ "accessibility_notes": "The canvas is purely decorative but has no aria-hidden attribute. There is no reduced-motion fallback; the rAF loop runs regardless of prefers-reduced-motion. Mouse-only interaction — no keyboard, no touch fallback beyond mouse events.",
+ "customization_guide": "Tune colors via backgroundColor, lineColor and barColor props (all hex strings). Adjust hairline count via the `numLines = Math.floor(canvasHeight / 11)` formula. Adjust loop speed with animationSpeed. Toggle ripple outline rendering with removeWaveLine (true = hide outlines, false = show).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 289,
+ "tags": [
+  "canvas",
+  "background-effect",
+  "scanline",
+  "noise",
+  "bar",
+  "generative",
+  "mouse-interaction",
+  "click-ripple",
+  "creative-coding",
+  "marketing"
+ ],
+ "similar_components": [
+  "uilayout.contact/vertical-bars",
+  "uilayout.contact/smooth-wavy-canvas",
+  "uilayout.contact/flowing-ribbons-effect",
+  "uilayout.contact/dots-pattern"
+ ],
+ "variants": [
+  {
+   "uid": "uilayout.contact/uilayout.contact__vertical-bars",
+   "author": "uilayout.contact",
+   "name": "vertical-bars",
+   "slug": "vertical-bars",
+   "url": "https://21st.dev/@ui-layouts/components/vertical-bars",
+   "downloads": 10,
+   "likes": 0,
+   "bookmarks": 23
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

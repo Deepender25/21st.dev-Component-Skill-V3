@@ -1,0 +1,90 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/neurons-hero",
+ "name": "neurons-hero",
+ "slug": "neurons-hero",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__neurons-hero.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/neurons-hero",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/neurons-hero/default/preview.1758730472188.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/neurons-hero/default/video.1758730472188.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 96,
+ "created_at": "2025-09-24T15:42:39.207439",
+ "original_prompt": "A neural synapse hero with 1000 neurons on a sphere that fire pulses along connections.",
+ "what_it_does": "Renders a full-screen black hero with a 2D canvas simulating 1000 neurons arranged on a sphere (spherical Fibonacci distribution) with 3D projection and mouse-driven parallax rotation. Each neuron has neighbors within distance 40; random neurons fire pulses along their connections, which illuminate target neurons. A 'Neural Synapse' headline, badge and CTA overlay the canvas with a from-black gradient.",
+ "design_language": "Cosmic-AI aesthetic: bright-blue neurons (rgba(191,219,254,...)) on black with white shadowBlur pulses, a cyan-tinted 'AI Framework' badge and a gradient-clipped headline (white to gray-400). A from-black gradient grounds the foreground content.",
+ "aesthetic": "AI / neural-network hero with a cosmic-synapse motif.",
+ "components_breakdown": [
+  "NeuralSynapseHero (default): full-screen section with CosmicSynapseCanvas + gradient overlay + foreground content",
+  "CosmicSynapseCanvas: 2D canvas owning 1000 Neuron instances and Pulse instances; renders with perspective projection",
+  "Neuron (internal class): owns x/y/z + base position, projects with mouse-driven rotation, draws glowing dot, fires pulses to neighbors",
+  "Pulse (internal class): travels from startNeuron to endNeuron over progress 0..1, draws glowing dot with shadowBlur"
+ ],
+ "key_features": [
+  "1000 neurons on a sphere via spherical Fibonacci distribution",
+  "3D projection with mouse-driven parallax rotation",
+  "Neighbor graph (distance < 40) for pulse routing",
+  "Random firing with cascading activation (pulse + 0.5 to target)",
+  "Trail decay via rgba(0,0,0,0.15) fill each frame",
+  "Staggered framer-motion reveal for badge, h1, p, CTA"
+ ],
+ "interactions": [
+  "Mouse move rotates the neuron sphere for parallax",
+  "Random neurons fire pulses that travel to neighbors and activate them",
+  "Window resize rebuilds the neuron graph for the new size",
+  "Foreground content fades up in a staggered cascade"
+ ],
+ "when_to_use": [
+  "AI / ML product heroes wanting a neural-network motif",
+  "Showcases of canvas-based 3D projection + graph animation",
+  "Marketing pages for cognitive / intelligence-themed products"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts where 1000 neurons + neighbor graph is expensive",
+  "Accessibility-critical pages (canvas is decorative, motion is continuous)",
+  "Pages requiring reduced-motion accommodation without extra work"
+ ],
+ "accessibility_notes": "Foreground uses semantic h1/p and a button, but the canvas has no role or aria-label. Continuous firing motion may be problematic for motion-sensitive users.",
+ "customization_guide": "Adjust numNeurons (1000) and neighbor distance (40) for density/performance. Recolor neurons via the rgba(191,219,254,...) string. Tune the firing probability (Math.random() > 0.99) for more/less activity.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 264,
+ "tags": [
+  "hero",
+  "neural-network",
+  "canvas",
+  "ai",
+  "interactive",
+  "mouse-tracking",
+  "graph",
+  "particles",
+  "dark-mode",
+  "marketing"
+ ],
+ "similar_components": [
+  "dhileepkumargm/bioluminescent-grid",
+  "dhileepkumargm/cosmic-aurora",
+  "dhileepkumargm/crystal-forge-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

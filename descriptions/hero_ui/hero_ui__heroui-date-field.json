@@ -1,0 +1,210 @@
+{
+ "uid": "hero_ui/components/hero_ui/heroui-date-field",
+ "name": "DateField",
+ "slug": "heroui-date-field",
+ "author": "hero_ui",
+ "source_path": "components/hero_ui/hero_ui__heroui-date-field.tsx",
+ "url": "https://21st.dev/@hero_ui/components/heroui-date-field",
+ "preview_url": "https://cdn.21st.dev/reapollo/heroui-date-field/default/preview.1780280763850.png",
+ "video_url": "https://cdn.21st.dev/reapollo/heroui-date-field/default/video.1780280763850.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 1,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-01T01:41:43.017597",
+ "original_prompt": "A segmented date input field with keyboard navigation, controlled/uncontrolled state, and accessibility features.",
+ "what_it_does": "A segmented date/time input field that splits a date into per-segment spinbuttons (month/day/year and optional hour/minute/second) the user can navigate with arrow keys, type digits into, or clear with Backspace. Supports controlled and uncontrolled modes, granularity-based time rendering, prefix/suffix icons, in-surface layout, disabled/invalid/required states, and an accessible field-error slot.",
+ "design_language": "Dark-mode-first design system using injected CSS with `data-slot` attribute selectors. Inputs are 36px tall with 12px radius, hairline borders, soft shadow, and a violet focus ring (`oklab(0.62 -0.054 -0.187)`). Light theme overrides are scoped under `.light`/`[data-theme=\"light\"]`. Tokens (`--foreground`, `--field`, `--border`, `--ring`, etc.) make the field restyleable.",
+ "aesthetic": "Modern SaaS dark UI with violet accent focus, React Aria-inspired segmented input.",
+ "components_breakdown": [
+  "DateField (DateFieldRoot) — context provider that holds value/setValue/granularity/disabled/invalid/required state",
+  "DateField.Group (DateInputGroup) — input shell with primary/secondary variants and full-width support",
+  "DateField.Input (DateInput) — segmented input area with keyboard navigation wiring",
+  "DateField.Segment (DateSegment) — individual spinbutton with digit buffering and arrow-key increment/decrement",
+  "DateField.Prefix / Suffix / InputContainer — adornment and layout slots",
+  "Label / Description / FieldError — accessible text slots linked by data-slot selectors",
+  "Surface — elevated container used for in-surface variants",
+  "Button / Select / ListBox / Tooltip — companion primitives bundled in the same file",
+  "CalendarIcon / ChevronDownIcon / CircleQuestionIcon — bundled inline SVG icons",
+  "parseDate / parseZonedDateTime / today / getLocalTimeZone — exported date helpers"
+ ],
+ "key_features": [
+  "Controlled (`value` + `onChange`) and uncontrolled (`defaultValue`) modes",
+  "Granularity prop (day/hour/minute/second) toggles which time segments render",
+  "Per-segment spinbutton with arrow-key increment/decrement, digit-buffer entry, Backspace/Delete to clear",
+  "Arrow Left/Right navigation moves focus between editable segments",
+  "Required asterisk, disabled dimming, invalid red ring and `role=\"alert\"` field error",
+  "Primary and secondary input-group variants plus full-width mode",
+  "Prefix/Suffix icon slots and elevated in-Surface layout",
+  "Light and dark theme tokens via CSS variables",
+  "Custom `DateValue` type with `toString` and `compare`"
+ ],
+ "interactions": [
+  "Click the input group to focus the first editable segment",
+  "Type digits to fill the focused segment; full buffer auto-advances to the next segment",
+  "ArrowUp/ArrowDown increment/decrement the focused segment",
+  "ArrowLeft/ArrowRight move focus between segments",
+  "Backspace/Delete clear the current value and reset the segment buffer",
+  "Hover changes the input group background to `--field-hover`; focus-within adds a violet ring"
+ ],
+ "when_to_use": [
+  "Forms that require precise date entry without a full calendar popover",
+  "Booking flows where the user already knows the exact date and benefits from typing it",
+  "Dashboards with date-range filters that need keyboard-first input",
+  "Settings pages collecting time-of-day values"
+ ],
+ "when_not_to_use": [
+  "When users pick dates visually — use a Calendar or DatePicker instead",
+  "Single-line free-text dates where validation isn't a concern",
+  "Mobile-only flows where a native date input is friendlier"
+ ],
+ "accessibility_notes": "Each editable segment is a `role=\"spinbutton\"` with `aria-label`, `aria-valuetext`, `aria-invalid`, and `aria-disabled`. The trigger button exposes `aria-controls`/`aria-expanded`, and the field-error slot uses `role=\"alert\"`. Keyboard navigation among segments is fully wired, although the bundled Select/Tooltip primitives are simplified and lack full roving-tabindex support.",
+ "customization_guide": "Theme the field by overriding the CSS variables (`--foreground`, `--field`, `--border`, `--ring`, `--field-hover`, `--field-placeholder`) on an ancestor, or by injecting overrides for the `data-slot` selectors. Add new granularity levels by extending the union and the `getSegments` switch. To swap the date model, replace `DateValue`/`parseDate`/`parseZonedDateTime` with your library of choice (Temporal, date-fns, etc.).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 888,
+ "tags": [
+  "date-field",
+  "segmented-input",
+  "spinbutton",
+  "keyboard-navigation",
+  "accessibility",
+  "design-system",
+  "heroui",
+  "dark-mode",
+  "time-input",
+  "form-input",
+  "controlled"
+ ],
+ "similar_components": [
+  "hero_ui/heroui-date-field__controlled",
+  "hero_ui/heroui-date-field__disabled-state",
+  "hero_ui/heroui-date-field__variants"
+ ],
+ "variants": [
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-field__with-icons",
+   "author": "hero_ui",
+   "name": "DateField",
+   "slug": "heroui-date-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-field/with-icons",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 5
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-field__with-description",
+   "author": "hero_ui",
+   "name": "DateField",
+   "slug": "heroui-date-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-field/with-description",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-field__variants",
+   "author": "hero_ui",
+   "name": "DateField",
+   "slug": "heroui-date-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-field/variants",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-field__controlled",
+   "author": "hero_ui",
+   "name": "DateField",
+   "slug": "heroui-date-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-field/controlled",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-field__in-surface",
+   "author": "hero_ui",
+   "name": "DateField",
+   "slug": "heroui-date-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-field/in-surface",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-field__validation",
+   "author": "hero_ui",
+   "name": "DateField",
+   "slug": "heroui-date-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-field/validation",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-field__full-width",
+   "author": "hero_ui",
+   "name": "DateField",
+   "slug": "heroui-date-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-field/full-width",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-field__granularity",
+   "author": "hero_ui",
+   "name": "DateField",
+   "slug": "heroui-date-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-field/granularity",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-field__disabled-state",
+   "author": "hero_ui",
+   "name": "DateField",
+   "slug": "heroui-date-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-field/disabled-state",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-field__required-field",
+   "author": "hero_ui",
+   "name": "DateField",
+   "slug": "heroui-date-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-field/required-field",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-field__with-validation",
+   "author": "hero_ui",
+   "name": "DateField",
+   "slug": "heroui-date-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-field/with-validation",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 0
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 12
+}

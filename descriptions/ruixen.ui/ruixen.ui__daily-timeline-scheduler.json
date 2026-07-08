@@ -1,0 +1,92 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/daily-timeline-scheduler",
+ "name": "daily-timeline-scheduler",
+ "slug": "daily-timeline-scheduler",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__daily-timeline-scheduler.tsx",
+ "url": "https://21st.dev/@ruixenui/components/daily-timeline-scheduler",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/daily-timeline-scheduler/default/preview.1758446482275.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/daily-timeline-scheduler/default/video.1758446482275.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-21T09:21:26.235752",
+ "original_prompt": null,
+ "what_it_does": "Renders a daily timeline of time slots from startHour to endHour at a configurable step (default hourly 06:00-20:00). Each slot has an Add button that opens a popover form to enter an event title, minute and AM/PM; saved events appear under their slot with edit and delete controls. Editing pre-fills the form and switches the button to 'Update Event'.",
+ "design_language": "Functional scheduling card with divide-y slot rows, small outline Add buttons, and bordered event chips with ghost Pencil/Trash2 icons. Popover form stacks an Input plus two Selects (minute, AM/PM) and a primary Save button.",
+ "aesthetic": "Daily planner scheduler, calm and utilitarian.",
+ "components_breakdown": [
+  "DailyTimelineScheduler (default export) — Card owning events, selectedHour, form fields and editIndex",
+  "Event (type) — title and Date shape",
+  "timeSlots generator — loops startHour..endHour producing {hour, minute} per step",
+  "Add-event popover — title Input, minute Select, AM/PM Select, Save/Update button",
+  "Event row — time + title with edit and delete ghost buttons"
+ ],
+ "key_features": [
+  "Configurable startHour, endHour and stepMinutes",
+  "Per-slot Add button opening a popover form",
+  "Minute Select with 00/15/30/45 options",
+  "AM/PM Select with proper 12-hour conversion (12 AM = 0, PM adds 12)",
+  "Edit flow pre-fills form and updates existing event",
+  "Delete per event with ghost Trash2",
+  "Scrollable 400px max-height slot list",
+  "Custom title prop"
+ ],
+ "interactions": [
+  "Click + Add on a slot to open the popover form",
+  "Enter title, pick minute and AM/PM, then Save Event",
+  "Click Pencil on an existing event to edit it",
+  "Click Trash2 to delete an event"
+ ],
+ "when_to_use": [
+  "Day-view scheduling widgets for appointments",
+  "Personal planners with hourly or quarter-hourly slots",
+  "Internal tools for booking resources by time",
+  "Calendar apps needing a single-day timeline editor"
+ ],
+ "when_not_to_use": [
+  "Week or month views needing grid layouts",
+  "Drag-and-drop rescheduling between slots"
+ ],
+ "accessibility_notes": "Built on shadcn Popover, Select, Input and Button so keyboard and ARIA support exists. However, multiple events can share the same time and are matched by title+time string which could cause ambiguous edit/delete behavior for duplicate titles.",
+ "customization_guide": "Adjust startHour, endHour and stepMinutes to control slot granularity. Pass initialEvents to seed the day. The minute Select options are hardcoded to 15-minute increments — extend the array for finer control. To persist events, lift state to a parent store.",
+ "dependencies": {
+  "runtime": [
+   "date-fns",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 213,
+ "tags": [
+  "scheduler",
+  "timeline",
+  "calendar",
+  "scheduling",
+  "shadcn",
+  "tailwind",
+  "date-fns",
+  "popover",
+  "planner",
+  "forms"
+ ],
+ "similar_components": [
+  "ruixen.ui/event-calendar",
+  "ruixen.ai/time-picker",
+  "ruixen.ui/daily-timeline-scheduler"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

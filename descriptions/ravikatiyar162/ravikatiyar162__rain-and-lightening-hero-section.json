@@ -1,0 +1,114 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/rain-and-lightening-hero-section",
+ "name": "rain-and-lightening-hero-section",
+ "slug": "rain-and-lightening-hero-section",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__rain-and-lightening-hero-section.tsx",
+ "url": "https://21st.dev/@ravikatiyar/components/rain-and-lightening-hero-section",
+ "preview_url": "https://cdn.21st.dev/ravikatiyar162/rain-and-lightening-hero-section/default/preview.1756773177975.png",
+ "video_url": "https://cdn.21st.dev/ravikatiyar162/rain-and-lightening-hero-section/default/video.1756773177975.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 14,
+ "likes": 0,
+ "bookmarks": 167,
+ "created_at": "2025-09-01T15:12:57.975661",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-bleed weather effect with three layers: a WebGL lightning shader (FBM-noise bolt) that flashes on intervals, a screen-flash overlay, and a DOM rain layer with N raindrops (random size/duration/opacity) rotated at an angle. Optional thunder audio plays after a delay. Children content sits on top in z-40.",
+ "design_language": "Atmospheric weather hero with custom GLSL fragment shader (FBM noise + HSV-to-RGB conversion) driving the lightning bolt, layered with a radial-gradient flash overlay and CSS-animated rain. Layers z-indexed (lightning 10, rain 20, flash 30, content 40).",
+ "aesthetic": "Cinematic storm hero section with WebGL lightning and CSS rain.",
+ "components_breakdown": [
+  "WeatherEffect: main exported component controlling rain + lightning + thunder",
+  "Lightning: memoized WebGL canvas component with custom fragment shader",
+  "RainDrop / LightningBolt interfaces for internal state"
+ ],
+ "key_features": [
+  "'use client' directive",
+  "Custom WebGL fragment shader with FBM noise and HSV2RGB",
+  "Programmatic raindrop generation (intensity-controlled)",
+  "Lightning trigger with randomized frequency and intensity",
+  "Embedded base64 thunder WAV audio with delayed playback",
+  "Configurable rain angle, color, drop size, lightning hue/xOffset/speed/intensity/size",
+  "Resize-aware canvas"
+ ],
+ "interactions": [
+  "Lightning strikes randomly every [lightningFrequency, 2x lightningFrequency] seconds",
+  "Thunder plays thunderDelay seconds after each strike",
+  "Rain animates continuously"
+ ],
+ "when_to_use": [
+  "Cinematic landing pages for games, films, or weather products",
+  "Halloween / horror themed heroes",
+  "Storm-tracking dashboard headers",
+  "Atmospheric portfolio splash screens"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages (WebGL + many DOM raindrops)",
+  "Accessibility-required contexts (audio + flashing may trigger photosensitivity)",
+  "Mobile low-end devices"
+ ],
+ "accessibility_notes": "Flashing lightning may trigger photosensitive seizures. Auto-playing thunder audio violates WCAG 1.4.2 (audio control). Rain and lightning layers are pointer-events-none but lack aria-hidden. No reduced-motion fallback.",
+ "customization_guide": "Pass rainIntensity, rainSpeed, rainColor, rainAngle, rainDropSize, lightningEnabled, lightningFrequency, lightningHue, lightningXOffset, lightningSpeed, lightningIntensity, lightningSize, thunderEnabled, thunderVolume, thunderDelay, className and children. Disable lightning or thunder for calmer variants.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 446,
+ "tags": [
+  "hero",
+  "weather",
+  "rain",
+  "lightning",
+  "webgl",
+  "shader",
+  "glsl",
+  "fbm-noise",
+  "atmospheric",
+  "cinematic",
+  "use-client",
+  "audio",
+  "canvas",
+  "background-effect"
+ ],
+ "similar_components": [
+  "ravikatiyar162/animated-hero-section-2",
+  "ravikatiyar162/mouse-following-line"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "rgba(174,194,224,0.6)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "--background",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "vec3(0.0,4.0,2.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "css-variables",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses CSS variables (--background). Override these in your globals.css to recolor. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 3
+ }
+}

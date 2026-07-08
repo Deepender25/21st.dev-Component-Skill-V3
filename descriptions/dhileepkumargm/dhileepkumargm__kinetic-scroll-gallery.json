@@ -1,0 +1,84 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/kinetic-scroll-gallery",
+ "name": "kinetic-scroll-gallery",
+ "slug": "kinetic-scroll-gallery",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__kinetic-scroll-gallery.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/kinetic-scroll-gallery",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/kinetic-scroll-gallery/default/preview.1758729588109.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/kinetic-scroll-gallery/default/video.1758729588109.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 81,
+ "created_at": "2025-09-24T15:36:01.454881",
+ "original_prompt": "A kinetic image gallery where each image skews based on scroll velocity.",
+ "what_it_does": "Renders a dark-themed gallery section with a heading and a responsive 1/2/3-column grid of 12 Pexels images. Each grid item tracks the page scroll velocity (useScroll + useTransform) and applies a spring-smoothed skewX of ±15deg based on how fast the user is scrolling, with a 1.15x zoom on the image to hide skew gaps.",
+ "design_language": "Editorial dark gallery on a bg-neutral-900 canvas with rounded-lg overflow-hidden cards. The scroll-velocity skew gives a kinetic, motion-blur feel reminiscent of Apple-style scroll storytelling.",
+ "aesthetic": "Photography / portfolio gallery with kinetic scroll distortion.",
+ "components_breakdown": [
+  "KineticScrollGallery (default): owns useScroll + useTransform(scrollYProgress -> [0,1] -> [0,1000]) and renders the heading + grid",
+  "KineticGridItem: per-image card that takes scrollVelocity, smooths it via useSpring (mass 0.1, stiffness 80, damping 40), and transforms it into a skewX motion value"
+ ],
+ "key_features": [
+  "useScroll + useTransform to derive scrollYVelocity from scrollYProgress",
+  "Spring-smoothed skew (skewX ±15deg based on velocity ±1500)",
+  "1.15x image scale to hide skew gaps at the edges",
+  "Responsive 1/2/3-column grid (sm:grid-cols-2 lg:grid-cols-3)",
+  "Twelve pre-wired Pexels image URLs (landscapes)"
+ ],
+ "interactions": [
+  "Fast scrolling skews all grid items in the direction of scroll",
+  "Skew spring-smoothly returns to 0 when scrolling stops",
+  "Hover interactions are not defined (focus is on scroll motion)"
+ ],
+ "when_to_use": [
+  "Photography or portfolio galleries wanting kinetic motion",
+  "Marketing pages where scroll storytelling reinforces the narrative",
+  "Showcases of framer-motion's useScroll/useSpring composition"
+ ],
+ "when_not_to_use": [
+  "Image-heavy pages where many simultaneous skews may feel chaotic",
+  "Mobile contexts where scroll velocity can be jumpy",
+  "Accessibility-critical galleries (skew motion may be disorienting)"
+ ],
+ "accessibility_notes": "Images use alt='A landscape' for all items (generic). Skew motion is purely visual and does not affect keyboard nav, but motion-sensitive users may want reduced-motion handling.",
+ "customization_guide": "Replace the images array with your own URLs. Adjust the skew range ([-15,0,15]) and velocity range ([-1500,0,1500]) for stronger/weaker distortion. Tune useSpring (mass, stiffness, damping) for snappier or smoother skew return.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 85,
+ "tags": [
+  "gallery",
+  "image",
+  "scroll-animation",
+  "kinetic",
+  "framer-motion",
+  "skew",
+  "portfolio",
+  "dark-mode",
+  "responsive",
+  "marketing"
+ ],
+ "similar_components": [
+  "dhileepkumargm/generative-art-gallery",
+  "dhileepkumargm/brutalist-bento-grid"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

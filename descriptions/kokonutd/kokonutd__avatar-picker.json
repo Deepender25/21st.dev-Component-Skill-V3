@@ -1,0 +1,88 @@
+{
+ "uid": "kokonutd/components/kokonutd/avatar-picker",
+ "name": "AvatarPicker",
+ "slug": "avatar-picker",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__avatar-picker.tsx",
+ "url": "https://21st.dev/@kokonutd/components/avatar-picker",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/avatar-picker/default/preview.1745329189628.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 40,
+ "likes": 0,
+ "bookmarks": 277,
+ "created_at": "2025-04-21T05:35:01.365816",
+ "original_prompt": "Animated avatar picker. ",
+ "what_it_does": "Renders an avatar picker card with a gradient header strip, a large 40x40 (160px) main avatar display (3x scaled SVG) that rotates 1080° on each selection (3 full rotations, custom easing), a 'Me' username + 'Select your avatar' subtitle, and a row of 4 small avatar buttons (12x12 / 48px). Selected avatar gets a primary-tinted ring + ring-offset overlay that animates in with rotate -180→0. Staggered spring entrance for the picker items.",
+ "design_language": "Playful shadcn avatar picker — gradient header strip (primary/20→primary/10), large rounded-full main avatar with border-4 + bg-background, primary-tinted selected-indicator ring with ring-offset, 4 small avatar buttons with whileHover y:-2 and whileTap y:0 spring. Uses shadcn theme tokens (background, muted, primary).",
+ "aesthetic": "Playful shadcn avatar picker with rotating main avatar and spring-entrance picker row.",
+ "components_breakdown": [
+  "AvatarPicker (named export) — manages selectedAvatar + rotationCount state, renders the gradient header + main avatar display + username + 4-avatar picker row",
+  "avatars (internal) — 4 inline SVG avatar ReactNodes (Avatar 1: red/orange, Avatar 4: orange/dark, Avatar 2: dark/red, Avatar 3: lime/green)",
+  "mainAvatarVariants / pickerVariants / selectedVariants — Framer Motion variant sets for the main avatar, picker container+items, and selected-indicator"
+ ],
+ "key_features": [
+  "4 inline-SVG avatars (red/orange, orange/dark, dark/red, lime/green) with mask-based circle crops",
+  "Main avatar display rotates 1080° (3 full rotations) on each selection with custom easing [0.4, 0, 0.2, 1] over 0.8s",
+  "Selected avatar button gets a primary-tinted ring + ring-offset overlay that rotates in (-180→0, spring stiffness 200 damping 15)",
+  "Picker items stagger in (staggerChildren 0.1, delayChildren 0.2) with spring (stiffness 300, damping 20)",
+  "Main avatar spring-entrance (stiffness 200, damping 20)",
+  "Gradient header strip (primary/20→primary/10) animates height 0→8rem on mount (spring stiffness 100 damping 20)",
+  "whileHover y:-2 and whileTap y:0 on each picker button",
+  "aria-label + aria-pressed on each picker button (good)",
+  "shadcn Card + CardContent primitives + theme tokens"
+ ],
+ "interactions": [
+  "Click an avatar button — selects it, rotates the main avatar 1080°, updates the selected-indicator ring",
+  "Hover picker button — lifts y:-2",
+  "Tap picker button — settles y:0"
+ ],
+ "when_to_use": [
+  "Onboarding avatar selection",
+  "Profile customization surfaces",
+  "Playful design-system showcases with motion"
+ ],
+ "when_not_to_use": [
+  "Apps without Motion (motion/react) + shadcn Card + cn utility + primary/background/muted theme tokens",
+  "Pages needing more than 4 avatars (the array is hard-coded)"
+ ],
+ "accessibility_notes": "Each picker button has aria-label='Select {alt}' and aria-pressed={selectedAvatar.id === avatar.id} (excellent). SVGs have role='img' and aria-label. Heading uses h2. Selected state is announced via aria-pressed. Color contrast depends on theme tokens. The 1080° rotation is decorative and brief.",
+ "customization_guide": "The component takes no props — the 4 avatars, username ('Me'), and subtitle ('Select your avatar') are hard-coded. To reuse, refactor to accept avatars: Avatar[] (id/svg/alt) and onSelected callback. The 1080° rotation increment is in handleAvatarSelect — adjust for fewer/more spins. Selected-indicator colors (primary/20, ring-primary, ring-offset-background) use shadcn theme tokens. The main avatar scale-[3] is inline — adjust for the SVG size you supply.",
+ "dependencies": {
+  "runtime": [
+   "motion/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 470,
+ "tags": [
+  "avatar-picker",
+  "shadcn",
+  "framer-motion",
+  "spring",
+  "rotation",
+  "selected-indicator",
+  "tailwind",
+  "onboarding",
+  "accessible",
+  "playful"
+ ],
+ "similar_components": [
+  "kokonutd/profile-dropdown",
+  "kokonutd/team-invitation",
+  "kokonutd/color-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

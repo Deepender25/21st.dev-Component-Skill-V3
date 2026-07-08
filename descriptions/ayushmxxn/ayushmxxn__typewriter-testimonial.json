@@ -1,0 +1,91 @@
+{
+ "uid": "ayushmxxn/components/ayushmxxn/typewriter-testimonial",
+ "name": "typewriter-testimonial",
+ "slug": "typewriter-testimonial",
+ "author": "ayushmxxn",
+ "source_path": "components/ayushmxxn/ayushmxxn__typewriter-testimonial.tsx",
+ "url": "https://21st.dev/@ayushmxxn/components/typewriter-testimonial",
+ "preview_url": "https://cdn.21st.dev/larsen66/typewriter-testimonial/default/preview.1750533979301.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 56,
+ "likes": 0,
+ "bookmarks": 260,
+ "created_at": "2025-06-21T19:26:25.364679",
+ "original_prompt": "Here is Typewriter Testimonial component",
+ "what_it_does": "Renders a flex-wrap row of circular avatar thumbnails. Hovering an avatar plays that testimonial's audio file (from /audio/) and types out its quote character-by-character (50ms per char) inside a floating white tooltip that pops up above the avatar with the person's name and job title. Leaving the avatar stops the audio and clears the typed text. The avatar's ring tints from gray-300 to a purple #ACA0FB after first hover, marking it as visited.",
+ "design_language": "Friendly social-proof widget: 16x16 rounded-full avatars with 4px gray borders that animate to a soft purple once visited, whileHover scale 1.05 / whileTap 0.95 micro-interactions, and a white absolute tooltip card with shadow-2xl, a three-dot pointer underneath, and a fixed 56-wide max-w-xs text area. The blinking cursor uses an animate-blink class (must be defined in your CSS).",
+ "aesthetic": "Playful testimonial carousel-replacement with audio + typewriter reveal, social-proof marketing.",
+ "components_breakdown": [
+  "Component (named export): renders the avatar row, manages hover index, hasBeenHovered array, typed text state, audio player ref, typewriter timer ref, and play/stop lifecycle"
+ ],
+ "key_features": [
+  "Per-testimonial audio playback triggered on hover, paused and unloaded on leave",
+  "Custom typewriter effect via recursive setTimeout (50ms per character) with proper cleanup",
+  "Visited state: avatar border animates from #E5E7EB to #ACA0FB after first hover and stays",
+  "framer-motion AnimatePresence tooltip with initial/animate/exit (opacity, scale, y) — pops 20px above avatar",
+  "Blinking cursor (animate-blink class — must exist in your CSS) following typed text",
+  "Tooltip includes a three-dot pointer (3 white circles of decreasing size) below the card",
+  "Cleanup on unmount stops audio and clears the typewriter timer"
+ ],
+ "interactions": [
+  "Mouse enter avatar: starts audio playback + typewriter animation; tooltip scales in above",
+  "Mouse leave avatar: stops audio, clears typed text, tooltip exits",
+  "whileHover scales the avatar to 1.05; whileTap scales it to 0.95",
+  "Hovering a new avatar stops the previous audio before starting the next"
+ ],
+ "when_to_use": [
+  "Marketing sections where audio testimonials add social proof",
+  "Landing pages that want a richer alternative to a static quote carousel",
+  "Portfolios showcasing spoken endorsements",
+  "Surfaces where users expect a hover-driven, self-paced reveal"
+ ],
+ "when_not_to_use": [
+  "Touch-only / mobile-first flows (no hover, audio autoplay blocked without user gesture)",
+  "Accessibility-critical surfaces (no keyboard path to trigger audio or tooltip)",
+  "Apps without the /audio/ asset path or that can't ship audio files",
+  "Bundles without framer-motion (the AnimatePresence tooltip is load-bearing)"
+ ],
+ "accessibility_notes": "The interaction is hover-only with no keyboard equivalent, so keyboard and screen reader users cannot trigger the testimonial text or audio. The avatars are motion.div with onMouseEnter/Leave and no role/tabindex. Provide a button role, keyboard handler, and an always-visible text fallback for a11y. The blinking cursor could be a seizure concern at certain blink rates.",
+ "customization_guide": "Pass testimonials: {image, audio, text, name, jobtitle}[]. The audio path is hardcoded to /audio/${audio} — change the prefix or accept absolute URLs. Typewriter speed (50ms) lives in startTypewriter; the visited color #ACA0FB is hardcoded in the animate prop. You must define the animate-blink keyframe class in your global CSS for the cursor to blink.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 142,
+ "tags": [
+  "testimonial",
+  "typewriter",
+  "audio",
+  "hover-animation",
+  "framer-motion",
+  "animate-presence",
+  "avatar",
+  "tooltip",
+  "social-proof",
+  "marketing",
+  "interactive",
+  "ui"
+ ],
+ "similar_components": [
+  "ayushmxxn/testimonials",
+  "ayushmxxn/voice-testimonial",
+  "ayushmxxn/3d-book-testimonial",
+  "axorax/testimonials-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

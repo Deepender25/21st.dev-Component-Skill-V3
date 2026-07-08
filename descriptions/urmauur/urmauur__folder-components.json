@@ -1,0 +1,88 @@
+{
+ "uid": "urmauur/components/urmauur/folder-components",
+ "name": "folder-components",
+ "slug": "folder-components",
+ "author": "urmauur",
+ "source_path": "components/urmauur/urmauur__folder-components.tsx",
+ "url": "https://21st.dev/@urmauur/components/folder-components",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "Renders an animated 3D-looking folder with a tab on top, a flap, and three peeking paper sheets inside. On hover, the back two papers fan outward (one rotates +6°, the other -6°) and lift up, while the front paper lifts straight up — revealing the folder's contents. Supports six folder colors (blue, black, grey, yellow, orange, red), three sizes (sm 96px, md 128px, lg 160px), and an optional small label pill at the bottom-left.",
+ "design_language": "Skeuomorphic 3D folder rendered in pure CSS — gradient body (`bg-linear-to-b from-blue-400 to-blue-500`), backdrop-blur flap, masked corner radius for the tab bridge, and white/30 border highlight. Papers use a soft tinted back layer and a lighter front layer with three horizontal 'text line' bars. Animation is spring physics via framer-motion (stiffness 300, damping 22).",
+ "aesthetic": "Playful skeuomorphic file folder with spring physics — friendly and tactile.",
+ "components_breakdown": [
+  "Folder: main component that assembles flap, papers, and label",
+  "sizeMap: Record<FolderSize, ...> with detailed per-size Tailwind classes for container, tab, flap, papers, and label",
+  "colorMap: Record<FolderColor, ...> with folder gradient, flap tint, paper back/front/line/border, label bg, and folder border per color",
+  "spring: shared framer-motion spring transition (stiffness 300, damping 22)",
+  "FolderProps: color, size, label, className"
+ ],
+ "key_features": [
+  "Six folder colors (blue, black, grey, yellow, orange, red) with matching paper tints",
+  "Three sizes (sm 96px, md 128px, lg 160px) with proportional tab/flap/paper dimensions",
+  "Spring physics hover animation: back papers fan ±6° and lift, front paper lifts straight",
+  "Optional label pill at bottom-left with color-matched tinted background",
+  "Pure CSS folder shape using masked radial-gradient for the tab bridge corner",
+  "Customizable via className override"
+ ],
+ "interactions": [
+  "Hover: triggers 'hover' variant — back papers fan outward and lift up; front paper lifts straight",
+  "Leave: returns to 'rest' variant with papers flat and centered",
+  "Spring physics on all paper transforms for a tactile feel"
+ ],
+ "when_to_use": [
+  "File manager interfaces where folders should feel interactive and inviting",
+  "Onboarding screens illustrating 'organize your files' concepts",
+  "Marketing pages for storage products that want a tactile folder metaphor"
+ ],
+ "when_not_to_use": [
+  "In dense data tables where the animation is distracting",
+  "Where folder contents need to be readable (the 'papers' are decorative bars, not real content)",
+  "Without framer-motion installed (will throw)"
+ ],
+ "accessibility_notes": "The motion.div has `aria-label=\"Folder\"` so screen readers announce it. No keyboard interaction — hover-only animation means keyboard users never see the reveal. Consider adding focus-within behavior for parity.",
+ "customization_guide": "Pass `color` (blue/black/grey/yellow/orange/red), `size` (sm/md/lg), and optional `label`. Override the entire look by extending `colorMap` with a new entry. To add a new size, extend `sizeMap` with the per-element class strings.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 258,
+ "tags": [
+  "folder",
+  "skeuomorphic",
+  "animation",
+  "framer-motion",
+  "tailwind",
+  "shadcn",
+  "spring-physics",
+  "hover-animation",
+  "file-manager",
+  "playful",
+  "3d-effect",
+  "design-system"
+ ],
+ "similar_components": [
+  "urmauur/file-card-collections"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

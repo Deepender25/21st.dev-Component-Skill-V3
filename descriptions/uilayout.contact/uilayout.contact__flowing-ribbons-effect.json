@@ -1,0 +1,87 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/flowing-ribbons-effect",
+ "name": "flowing-ribbons-effect",
+ "slug": "flowing-ribbons-effect",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__flowing-ribbons-effect.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/flowing-ribbons-effect",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A canvas-based flowing-ribbons background. An 80×80 grid of vertical and horizontal lines is deformed each frame by a combination of sine waves, harmonics, mouse influence (200px falloff) and click-driven wave disturbances (~3s expansion). Optional ripple outlines can be drawn on top. Configurable colors and animation speed.",
+ "design_language": "Generative ribbon-grid aesthetic: warm cream background (#F0EEE6) with mid-gray (#777777) hairline ribbons that deform organically via sine waves and respond to mouse and click. The visual feel is between a topographic map and a soft fabric simulation — calm, mathematical and quietly responsive.",
+ "aesthetic": "generative flowing-ribbon canvas background",
+ "components_breakdown": [
+  "FlowingRibbons (default): canvas component owning refs for time, mouse and wave disturbances; runs a rAF loop drawing 80 vertical + 80 horizontal deformed lines",
+  "deform: combines two sine waves, a harmonic, mouse influence and click disturbance into per-vertex offsets",
+  "getMouseInfluence: linear falloff within 200px of the mouse",
+  "getWaveDisturbance: expanding ring influence within 80px of the wave radius"
+ ],
+ "key_features": [
+  "80×80 grid of vertical + horizontal hairline ribbons",
+  "Per-vertex deformation via two sine waves + harmonic + mouse + click disturbance",
+  "Mouse within 200px perturbs nearby vertices",
+  "Click emits an expanding wave disturbance (~3s expansion, 80px width)",
+  "DPR-aware canvas resize for crisp rendering on retina",
+  "Optional ripple outline rendering (toggle via removeWaveLine prop)",
+  "Configurable backgroundColor, lineColor, animationSpeed"
+ ],
+ "interactions": [
+  "Move the mouse to deform nearby ribbons",
+  "Click to emit an expanding wave disturbance that ripples through the grid for ~3 seconds",
+  "Window resize triggers canvas resize"
+ ],
+ "when_to_use": [
+  "Hero or section background that wants a flowing-ribbon generative aesthetic",
+  "Creative portfolio or about page that responds to mouse and click",
+  "Pages wanting a calm, meditative animated background with subtle interaction"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages — 16,000 line segments redrawn per frame is CPU-heavy",
+  "Accessibility-critical contexts — no reduced-motion fallback and no keyboard interaction",
+  "Pages preferring conventional imagery over generative art"
+ ],
+ "accessibility_notes": "The canvas is purely decorative but has no aria-hidden attribute. There is no reduced-motion fallback; the rAF loop runs regardless of prefers-reduced-motion. Mouse-only interaction — no keyboard, no touch fallback beyond mouse events.",
+ "customization_guide": "Tune colors via backgroundColor and lineColor props (lineColor is a hex string). Adjust grid density via the gridDensity constant (80). Adjust loop speed with animationSpeed. Toggle ripple outline rendering with removeWaveLine (true = hide outlines, false = show).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 285,
+ "tags": [
+  "canvas",
+  "background-effect",
+  "ribbon",
+  "generative",
+  "wave",
+  "mouse-interaction",
+  "click-ripple",
+  "creative-coding",
+  "marketing",
+  "ambient"
+ ],
+ "similar_components": [
+  "uilayout.contact/smooth-wavy-canvas",
+  "uilayout.contact/dots-pattern",
+  "uilayout.contact/delicate-ascii-dots",
+  "uilayout.contact/dot-particles"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

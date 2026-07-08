@@ -1,0 +1,84 @@
+{
+ "uid": "hari/components/hari/flower-menu",
+ "name": "flower-menu",
+ "slug": "flower-menu",
+ "author": "hari",
+ "source_path": "components/hari/hari__flower-menu.tsx",
+ "url": "https://21st.dev/@hari/components/flower-menu",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A radial 'flower' menu where a center toggle (three-line hamburger that morphs into an X) opens to fan out menu items in a circle around it. Each item rotates to its angular position, translates outward, and counter-rotates so its icon stays upright. Items are Next Link components opening in a new tab.",
+ "design_language": "Floating radial menu — translucent rounded buttons (rgba white 0.2) with white icons, central toggler morphs hamburger lines into an X via rotation (45 / -45 deg). Items scale 1.25 on hover.",
+ "aesthetic": "Floating action / radial menu",
+ "components_breakdown": [
+  "Component (default export): Wrapper nav with size based on togglerSize×3, holds MenuToggler and a ul of MenuItem components",
+  "MenuToggler: Hidden checkbox + visible label with three lines that morph to X on open",
+  "MenuItem: Absolutely positioned li that rotates to (360/count)*index deg and translates outward; inner Link counter-rotates to keep icon upright"
+ ],
+ "key_features": [
+  "Radial layout: items positioned at 360°/count intervals",
+  "Counter-rotation keeps icons upright while orbiting the center",
+  "Hamburger-to-X morph via three span lines (top/bottom fade-rotate, middle stays)",
+  "Hidden checkbox input drives state (accessible toggle pattern)",
+  "Configurable: iconColor, backgroundColor, animationDuration, togglerSize",
+  "Item size auto-computed (togglerSize×2), icon size max(24, togglerSize×0.6)",
+  "Items fade in/out with opacity transition",
+  "pointer-events auto when open, none when closed"
+ ],
+ "interactions": [
+  "Click center toggler opens/closes the radial menu",
+  "Items fan out radially with rotation+translate transition",
+  "Hover an item scales it 125% and increases opacity",
+  "Click an item navigates to its href in a new tab"
+ ],
+ "when_to_use": [
+  "Floating action menus for social links or quick actions",
+  "Mobile/portrait layouts needing a compact expandable menu",
+  "Creative sites wanting a playful radial navigation"
+ ],
+ "when_not_to_use": [
+  "Primary site navigation — items open in new tabs and there's no current-page indicator",
+  "Apps with many menu items (8+) — circle gets crowded",
+  "Apps without Next.js (uses next/link)"
+ ],
+ "accessibility_notes": "Uses a hidden checkbox + label pattern which is keyboard-accessible (label clickable, checkbox focusable). Items are real <a> tags. aria-expanded is not set on the toggler. Item icons are SVGs without labels — screen readers may announce nothing meaningful unless titles are added.",
+ "customization_guide": "Pass menuItems as an array of { icon: SVGComponent, href: string }. Override iconColor, backgroundColor, animationDuration, and togglerSize via props. Add more items to fill the circle — angular spacing auto-computes. Remove target='_blank' if you want same-tab navigation.",
+ "dependencies": {
+  "runtime": [
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 187,
+ "tags": [
+  "menu",
+  "radial-menu",
+  "floating-action",
+  "navigation",
+  "nextjs",
+  "hover-animation",
+  "transition",
+  "hamburger",
+  "playful"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,84 @@
+{
+ "uid": "meenic/components/meenic/chat-preview",
+ "name": "ChatPreview",
+ "slug": "chat-preview",
+ "author": "meenic",
+ "source_path": "components/meenic/meenic__chat-preview.tsx",
+ "url": "https://21st.dev/@meenic/components/chat-preview",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": "A dynamic chat preview component for showcasing real-time messages in channels. Supports gradient backgrounds, customizable messages, and responsive design.",
+ "what_it_does": "Renders an animated Discord/Slack-style chat preview that progressively reveals messages from a queue, keeping only the most recent few visible. Messages cycle on a per-message duration timer that starts only when the component scrolls into view (IntersectionObserver at 50% threshold) and pauses when it leaves. Each message shows an avatar, colored username, 'just now' timestamp and content.",
+ "design_language": "Glassmorphic floating card with backdrop-blur, a soft orange-pink-purple gradient halo behind it, and an internal top fade mask so messages appear to scroll out. Tailwind utility classes drive a tight 13px/sm typography scale and rounded-2xl surfaces. Default theme uses foreground/background tokens with 50% opacity for translucency.",
+ "aesthetic": "playful real-time chat preview with gradient glow",
+ "components_breakdown": [
+  "ChatPreview — animated chat panel with channel header, scrolling message list and gradient halo"
+ ],
+ "key_features": [
+  "Auto-rotating message queue with per-message duration control",
+  "IntersectionObserver gates animation so it only runs when visible",
+  "Configurable max visible messages (defaults to 3)",
+  "Three layout variations: default, compact (350px) and expanded (700px)",
+  "Optional gradient background halo and removable shadow",
+  "Customizable theme object covering background, border, text color and avatar size",
+  "Animated message-appear entrance for newly added messages",
+  "Responsive type and spacing breakpoints via sm: variants"
+ ],
+ "interactions": [
+  "Messages fade in via the animate-message-appear class as they enter the visible window",
+  "Old messages drop off the top once maxMessages is exceeded",
+  "Animation restarts from the first message every time the component re-enters the viewport"
+ ],
+ "when_to_use": [
+  "Marketing landing pages that want to show a lively chat or community vibe",
+  "Product showcases for messaging, support or community apps",
+  "Hero sections that need an animated, self-running UI demo"
+ ],
+ "when_not_to_use": [
+  "Real chat apps — this is a preview/demo, not a functional client",
+  "Pages where autoplaying animations hurt performance or accessibility"
+ ],
+ "accessibility_notes": "Uses semantic-ish divs but no ARIA live region, so screen readers won't announce new messages as they appear. Avatars have alt text. The animation timing and cycling could be disorienting for motion-sensitive users; no prefers-reduced-motion guard is present.",
+ "customization_guide": "Pass messages, channel, maxMessages, variation, gradientBackground, removeShadow and a theme object as props. Each message controls its own duration, color and avatar/avatarBackground. The animation name 'animate-message-appear' and the gradient colors are hardcoded in className strings, so changing them means editing the JSX or extending the Tailwind config.",
+ "dependencies": {
+  "runtime": [
+   "next",
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 253,
+ "tags": [
+  "chat",
+  "preview",
+  "animation",
+  "glassmorphism",
+  "gradient",
+  "intersection-observer",
+  "auto-rotating",
+  "marketing",
+  "social",
+  "tailwind",
+  "responsive",
+  "discord-like"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,96 @@
+{
+ "uid": "alexperezcedeno/components/alexperezcedeno/magic-dust-shader",
+ "name": "magic-dust-shader",
+ "slug": "magic-dust-shader",
+ "author": "alexperezcedeno",
+ "source_path": "components/alexperezcedeno/alexperezcedeno__magic-dust-shader.tsx",
+ "url": "https://21st.dev/@uithefactory/components/magic-dust-shader",
+ "preview_url": "https://cdn.21st.dev/alexperezcedeno/magic-dust-shader/default/preview.1783085602918.png",
+ "video_url": "https://cdn.21st.dev/alexperezcedeno/magic-dust-shader/default/video.1783085602918.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 47,
+ "created_at": "2026-07-03T13:33:22.057194",
+ "original_prompt": "100% editable via react props ",
+ "what_it_does": "Renders a 10,000-particle WebGL system that cycles through a configurable sequence of text strings and 3D shapes (torus, sphere, box), with particles morphing between targets via a custom GLSL vertex shader (delayed ease interpolation) and additive-blended circular fragment shader.",
+ "design_language": "Pure black canvas with white additive-blended particles — a minimalist shader-art aesthetic. Text rendering uses canvas pixel sampling to derive 3D particle positions; shapes use parametric math.",
+ "aesthetic": "shader-art particle morphing sequence.",
+ "components_breakdown": [
+  "MagicDust (Canvas wrapper)",
+  "MagicDustCore (points + bufferGeometry + shaderMaterial)",
+  "getTextPositions (canvas pixel sampling for text shapes)",
+  "getTorusPositions / getSphereDestinations / getBoxPositions (parametric shape generators)",
+  "getOrderedDelays (x-position-based stagger)"
+ ],
+ "key_features": [
+  "10,000 particles with custom vertex + fragment shaders",
+  "text-to-particle mapping via canvas pixel sampling",
+  "4 shape generators (text, torus, sphere, box)",
+  "phase state machine (CONSTRUCTING → HOLDING → DECONSTRUCTING)",
+  "per-particle delay based on x-position for staggered reveal",
+  "additive blending + circular alpha discard in fragment shader"
+ ],
+ "interactions": [
+  "auto-cycles through sequence (no user interaction needed)",
+  "responsive scaling based on viewport width"
+ ],
+ "when_to_use": [
+  "hero section particle morphing",
+  "creative landing pages",
+  "shader art demonstrations"
+ ],
+ "when_not_to_use": [
+  "low-end devices (10k particles)",
+  "accessibility-critical (no keyboard)",
+  "text-heavy contexts (canvas-pixel sampling may not render all fonts)"
+ ],
+ "accessibility_notes": "Pure visual canvas with no semantic role, no keyboard interaction, no aria. Heavy GPU usage. Add aria-label and reduce particle count for production accessibility.",
+ "customization_guide": "Pass sequence array of text/shape items. particleCount, particleColor, particleSize, holdDuration, animationSpeed, scatterRadius are all props. Add new shape generators following the getTorusPositions pattern.",
+ "dependencies": {
+  "runtime": [
+   "three",
+   "@react-three/fiber"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 384,
+ "tags": [
+  "particles",
+  "shader",
+  "three-js",
+  "webgl",
+  "text-effect",
+  "morphing",
+  "creative",
+  "hero",
+  "interactive",
+  "shader-art"
+ ],
+ "similar_components": [
+  "alexperezcedeno/lunar-gravity-card",
+  "alexperezcedeno/volumetric-studio",
+  "alexperezcedeno/pricing-glass"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "uid": "koustubhayadiyala36/components/koustubhayadiyala36/action-searchbar",
+ "name": "action-searchbar",
+ "slug": "action-searchbar",
+ "author": "koustubhayadiyala36",
+ "source_path": "components/koustubhayadiyala36/koustubhayadiyala36__action-searchbar.tsx",
+ "url": "https://21st.dev/@kousthubha_sky_/components/action-searchbar",
+ "preview_url": "https://cdn.21st.dev/koustubhayadiyala36/action-searchbar/default/preview.1764332963392.png",
+ "video_url": "https://cdn.21st.dev/koustubhayadiyala36/action-searchbar/default/video.1764332963392.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 53,
+ "likes": 0,
+ "bookmarks": 176,
+ "created_at": "2025-11-28T12:29:28.690012",
+ "original_prompt": "Action searchbar the name itself is enough\nAnimated smooth transtitional searchbar with framer motion",
+ "what_it_does": "A search field that opens a command-palette style result list when focused, debouncing the query (200ms) and filtering a built-in list of actions like Book tickets, Summarize, Screen Studio, Talk to Jarvis, and Translate. The trailing input icon swaps between Search and Send with a vertical roll animation, and results stagger in with height + opacity transitions. Selecting an action collapses the list and stores the selection.",
+ "design_language": "Minimal light/dark neutral palette with subtle borders, rounded-lg input, and gray-400 placeholder text. Each result row pairs a colored lucide icon with a label, description, shortcut, and trailing tag in muted gray.",
+ "aesthetic": "Linear/Raycast-inspired command search bar for productivity tools.",
+ "components_breakdown": [
+  "Component (ActionSearchbar): main stateful search with query, result, isFocused, isTyping, and selectedAction",
+  "useDebounce hook: 500ms default debounce timer (used at 200ms) for the query",
+  "Action interface: shape with id, label, icon, description, short, end fields",
+  "allActions: hard-coded array of 5 sample actions with lucide icons",
+  "container and item variants: framer-motion staggered enter/exit for the result list",
+  "Trailing icon swap: AnimatePresence popLayout that swaps Search <-> Send based on query length"
+ ],
+ "key_features": [
+  "Debounced client-side filtering over a pluggable actions list",
+  "Animated trailing icon that swaps Search <-> Send based on query presence",
+  "Staggered reveal of result rows with height animation",
+  "Selection state that hides the list and stores the picked action",
+  "Light and dark mode classes for both input and result panel",
+  "Keyboard hint footer (Cmd+K to open, ESC to cancel)"
+ ],
+ "interactions": [
+  "Focus input: opens the result panel with all actions or filtered set",
+  "Type a query: debounced filter updates the result list with stagger animation",
+  "Click a result: selects that action and collapses the list",
+  "Blur input: closes the panel after a 200ms delay (so click handlers still fire)",
+  "Hover a result: subtle gray background tint"
+ ],
+ "when_to_use": [
+  "App-level command palettes triggered by a search input",
+  "Quick-action launchers in dashboards or admin panels",
+  "Help or feature discovery widgets where users search by intent"
+ ],
+ "when_not_to_use": [
+  "Server-side or large dataset searches (filtering is client-side over a static array)",
+  "Forms where the search is the primary submit action (the Send icon is decorative)",
+  "Accessibility-critical flows (no keyboard arrow navigation through results)"
+ ],
+ "accessibility_notes": "The input has a proper label and id pairing and focus ring, but results are plain li elements without role='option', aria-selected, or arrow-key navigation. The keyboard hint at the bottom is non-functional (no Cmd+K or ESC handler).",
+ "customization_guide": "Pass your own actions array via the actions prop to override the default list. The debounce delay is hard-coded at 200ms in useDebounce usage; change it for snappier or lazier filtering. Retheme by editing the gray-*/zinc-* Tailwind classes; light/dark variants are already in place.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 260,
+ "tags": [
+  "search",
+  "command-palette",
+  "input",
+  "debounce",
+  "framer-motion",
+  "lucide-react",
+  "dropdown",
+  "hover-animation",
+  "productivity",
+  "interactive",
+  "dark-mode"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

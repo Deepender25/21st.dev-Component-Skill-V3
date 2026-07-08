@@ -1,0 +1,83 @@
+{
+ "uid": "ElevenLabs/components/ElevenLabs/shimmering-text",
+ "name": "shimmering-text",
+ "slug": "shimmering-text",
+ "author": "ElevenLabs",
+ "source_path": "components/ElevenLabs/ElevenLabs__shimmering-text.tsx",
+ "url": "https://21st.dev/@ElevenLabs/components/shimmering-text",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "Animates a horizontal shimmer sweep across a string of text using a `bg-clip-text` linear-gradient that moves from right to left. The shimmer color sweeps across the text repeatedly, fading in from transparent on mount and starting its animation when the element scrolls into view (controllable via `startOnView`).",
+ "design_language": "Minimal text-only effect — the visible text is a clipped gradient (base muted-foreground color with a sweeping brighter shimmer color). The shimmer spread scales dynamically with text length so the highlight band is proportional regardless of string size, and the whole effect respects dark mode via CSS variables.",
+ "aesthetic": "Subtle marketing-grade shimmer effect for hero text and headings.",
+ "components_breakdown": [
+  "ShimmeringText — single motion.span that composes a 250%-width background gradient with bg-clip-text and animates backgroundPosition"
+ ],
+ "key_features": [
+  "Background-position animation sweeping from 100% → 0% center, repeatable forever",
+  "Dynamic spread scales with `text.length * spread` so shimmer band is proportional to text width",
+  "Starts on view via motion's `useInView` hook; controllable with `startOnView`, `once`, `inViewMargin`",
+  "Configurable duration, delay, repeat, repeatDelay",
+  "Custom `color` and `shimmerColor` props override the default muted-foreground / foreground CSS variables",
+  "Dark-mode aware via `dark:` CSS variable overrides"
+ ],
+ "interactions": [
+  "Animates when scrolled into view (or immediately if startOnView is false)",
+  "Repeats indefinitely by default with a configurable repeatDelay pause",
+  "Fades in over 0.3s on mount"
+ ],
+ "when_to_use": [
+  "Hero headlines and section titles that need a subtle premium shimmer",
+  "Loading / processing text indicators",
+  "Marketing callouts and CTAs where motion draws attention without overwhelming",
+  "Dark-mode-aware design systems needing a tasteful text effect"
+ ],
+ "when_not_to_use": [
+  "Body copy where continuous motion would distract readers",
+  "Strict low-motion accessibility contexts (no `prefers-reduced-motion` opt-out built-in)",
+  "Apps without framer-motion installed (the component imports from motion/react)"
+ ],
+ "accessibility_notes": "The text remains real DOM content, so screen readers will announce it normally. However, the animation has no built-in `prefers-reduced-motion` opt-out; authors should gate the `repeat` prop or hide the component for users who prefer reduced motion.",
+ "customization_guide": "Tweak `duration`, `delay`, `repeat`, `repeatDelay`, and `spread` props to control the animation feel. Override `color` (base) and `shimmerColor` (sweep) for theming, or rely on the muted-foreground / foreground CSS variables for automatic theme integration. Wrap in a styled heading element to control typography.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 108,
+ "tags": [
+  "text-animation",
+  "shimmer",
+  "motion",
+  "framer-motion",
+  "marketing",
+  "heading",
+  "gradient",
+  "scroll-animation",
+  "dark-mode",
+  "micro-interaction"
+ ],
+ "similar_components": [
+  "DanielWhit21874/slot-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

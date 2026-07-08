@@ -1,0 +1,88 @@
+{
+ "uid": "educlopez/components/educlopez/cursor-follow",
+ "name": "cursor-follow",
+ "slug": "cursor-follow",
+ "author": "educlopez",
+ "source_path": "components/educlopez/educlopez__cursor-follow.tsx",
+ "url": "https://21st.dev/@educalvolpz/components/cursor-follow",
+ "preview_url": "https://cdn.21st.dev/educlopez/cursor-follow/default/preview.1753165364556.png",
+ "video_url": "https://cdn.21st.dev/educlopez/cursor-follow/default/video.1753165364556.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 19,
+ "likes": 0,
+ "bookmarks": 75,
+ "created_at": "2025-07-22T06:22:49.00013",
+ "original_prompt": "A cursor-follow component that displays context-sensitive text when hovering over elements. Demo shows two images with different hover texts.",
+ "what_it_does": "A cursor-follow component that renders a small circle (16px) following the mouse with spring physics (stiffness 350, damping 40). When the cursor hovers an element with a data-cursor-text attribute, the circle morphs into a rounded-pill bubble displaying that text, with width pre-measured via a hidden span for accurate sizing. Text fades in with a blur transition.",
+ "design_language": "Minimalist cursor bubble — small indigo (#6366f1 or var(--color-brand)) circle that morphs into a pill with text on hover. Spring physics (stiffness 350, damping 40) for follow. Text entry uses blur(8px→0) fade with 0.1s delay.",
+ "aesthetic": "Contextual cursor bubble that announces what you're hovering.",
+ "components_breakdown": [
+  "CursorFollow — exported component owning cursorText, pendingText, textWidth state",
+  "useCursorPosition — hook tracking mouse x/y via window mousemove",
+  "useMotionValue + useSpring — smoothed x/y follow (stiffness 350, damping 40)",
+  "Hidden measure span — pre-measures text width before showing bubble",
+  "Bubble motion.div — morphs between 16px circle and pill with text"
+ ],
+ "key_features": [
+  "Spring-smoothed cursor follow (stiffness 350, damping 40)",
+  "Context-sensitive text bubbles via data-cursor-text attribute",
+  "Pre-measured text width via hidden span for accurate bubble sizing",
+  "Morph animation between circle and pill (layout + animate)",
+  "Blur-fade text entry (8px → 0 with 0.1s delay)",
+  "cursor:none on the wrapper to hide the system cursor",
+  "Configurable brand color via --color-brand CSS variable"
+ ],
+ "interactions": [
+  "Move the mouse to drive the cursor bubble with spring follow",
+  "Hover elements with data-cursor-text to morph into a pill with that text",
+  "Mouse out reverts to the small circle"
+ ],
+ "when_to_use": [
+  "Interactive portfolios or product galleries wanting contextual cursor labels",
+  "Apps where hovering elements should announce their purpose",
+  "Desktop-first experiences where cursor play adds clarity"
+ ],
+ "when_not_to_use": [
+  "Mobile or touch-only apps (no cursor to follow)",
+  "Accessibility-critical surfaces (cursor:none hides the system cursor)",
+  "Apps without motion/react dependency"
+ ],
+ "accessibility_notes": "The wrapper sets cursor:none which hides the system cursor — this can reduce usability for users expecting the system cursor. The bubble is decorative (pointer-events-none). Consider providing a setting to disable, and ensure data-cursor-text content is also available as proper aria-label or visible text.",
+ "customization_guide": "Tag any element with data-cursor-text='Your Label' to trigger the bubble on hover. Override brand color via --color-brand CSS variable. The spring config (stiffness 350, damping 40) and CIRCLE_SIZE (16) are constants at the top of the file.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 181,
+ "tags": [
+  "cursor",
+  "cursor-follow",
+  "context-bubble",
+  "framer-motion",
+  "spring",
+  "data-attribute",
+  "interactive",
+  "tailwind",
+  "desktop",
+  "premium"
+ ],
+ "similar_components": [
+  "easemize/magnetic-cursor",
+  "easemize/pixel-cursor"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

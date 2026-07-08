@@ -1,0 +1,88 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/progressive-carousel",
+ "name": "progressive-carousel",
+ "slug": "progressive-carousel",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__progressive-carousel.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/progressive-carousel",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A composable progress-driven carousel primitive. ProgressSlider auto-advances through its SliderWrapper children on a configurable duration, drawing a progress bar across the active SliderBtn. Clicking a non-active button fast-forwards the remaining progress and switches to that slide. Supports both horizontal and vertical progress bars.",
+ "design_language": "Headless compound-component primitive — no opinionated styling beyond the cn() utility and the relative/absolute positioning required for the progress overlay. Visual presentation is entirely delegated to the consumer via className props.",
+ "aesthetic": "headless auto-playing carousel primitive",
+ "components_breakdown": [
+  "ProgressSlider: context provider that owns active slide, progress, fast-forward state and requestAnimationFrame loop",
+  "SliderContent: container for SliderWrapper children — used to discover slide values",
+  "SliderWrapper: AnimatePresence-popLayout wrapper that mounts only the active slide with opacity fade",
+  "SliderBtnGroup: simple div container for the buttons",
+  "SliderBtn: button with an absolutely-positioned progress bar overlay driven by context progress",
+  "useProgressSliderContext: hook to read active/progress/handleButtonClick/vertical from context"
+ ],
+ "key_features": [
+  "Auto-advancing carousel driven by requestAnimationFrame",
+  "Click-to-fast-forward: clicking a non-active slide rushes the progress bar then switches",
+  "Configurable duration (default 5000ms) and fastDuration (default 400ms)",
+  "Vertical or horizontal progress bar via the `vertical` flag",
+  "Compound components with React context — fully composable layout",
+  "AnimatePresence popLayout for smooth opacity transitions between slides"
+ ],
+ "interactions": [
+  "Auto-advance cycles through slides every `duration` ms",
+  "Click a SliderBtn to fast-forward the active progress bar and switch to that slide",
+  "Progress bar fills smoothly across the active button"
+ ],
+ "when_to_use": [
+  "Testimonial or product carousels that want autoplay with click-to-jump",
+  "Hero rotators where each slide has a progress indicator",
+  "Marketing sections needing a composable carousel primitive without styling opinions"
+ ],
+ "when_not_to_use": [
+  "Carousels that need drag/swipe gestures (no gesture support here)",
+  "Apps that don't already use motion/react for AnimatePresence",
+  "Cases where strict accessibility (carousel role, live region) is required"
+ ],
+ "accessibility_notes": "SliderBtn renders a real <button> with a progress overlay that has role='progressbar' and aria-valuenow, which is reasonable. However there is no aria-label on the buttons, no carousel region role, and no keyboard shortcut for next/previous beyond tabbing to each button. Reduced-motion is not respected by the rAF loop.",
+ "customization_guide": "Compose with <ProgressSlider activeSlider='1'><SliderContent><SliderWrapper value='1'>…</SliderWrapper>…</SliderContent><SliderBtnGroup><SliderBtn value='1'>…</SliderBtn>…</SliderBtnGroup></ProgressSlider>. Style each part via className and progressBarClass props. Adjust timing via duration and fastDuration props; toggle vertical progress via the `vertical` prop.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 229,
+ "tags": [
+  "carousel",
+  "auto-play",
+  "progress-bar",
+  "compound-components",
+  "react-context",
+  "framer-motion",
+  "marketing",
+  "testimonial",
+  "slider",
+  "headless"
+ ],
+ "similar_components": [
+  "uilayout.contact/framer-carousel",
+  "uilayout.contact/framer-thumbnail-carousel"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

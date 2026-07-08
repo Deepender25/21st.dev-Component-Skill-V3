@@ -1,0 +1,91 @@
+{
+ "uid": "preetsuthar17/components/preetsuthar17/contact-support-block",
+ "name": "contact-support-block",
+ "slug": "contact-support-block",
+ "author": "preetsuthar17",
+ "source_path": "components/preetsuthar17/preetsuthar17__contact-support-block.tsx",
+ "url": "https://21st.dev/@hextaui/components/contact-support-block",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A 5-step contact-support wizard: (1) pick a topic from chip buttons, (2) describe the issue in a textarea with live related-FAQ suggestions, (3) optionally attach a file, (4) enter name + email, (5) success screen with a random 5-digit ticket number. Includes per-step validation and Back/Next navigation.",
+ "design_language": "Shadcn-flavored support card: max-w-md Card with PhoneCall-titled header, topic chip buttons (variant default vs outline based on selection), Textarea with accent-tinted related-FAQs panel, hidden file input with Paperclip button, and Inputs with User/Mail leftIcons. Success screen uses CheckCircle in green-600.",
+ "aesthetic": "SaaS support wizard — guided, multi-step, friendly.",
+ "components_breakdown": [
+  "ContactSupportBlock — default export managing step state, form fields, submitting, ticket, and error",
+  "getRelatedFaqs — internal helper filtering FAQS by message text (max 2 results)",
+  "TOPICS — inline array of 5 support topics (General/Account/Billing/Technical/Feedback)",
+  "FAQS — inline array of 4 demo Q&A pairs used for related suggestions"
+ ],
+ "key_features": [
+  "5-step wizard: topic → description → file → contact → success",
+  "Topic chip-button selector (5 options)",
+  "Live related-FAQ suggestions while typing description",
+  "Optional file attachment with Paperclip button and Remove action",
+  "Name + email contact step with leftIcon inputs",
+  "Per-step validation (topic, message, name+email)",
+  "Back/Next navigation between steps",
+  "Simulated 1.2s submission with random 5-digit ticket number",
+  "Success screen with 'Submit another request' reset"
+ ],
+ "interactions": [
+  "Click topic chip — selects, enables Next",
+  "Type description — related FAQs appear if matches found",
+  "Click Choose file — opens native file picker",
+  "Click Remove — clears file",
+  "Click Next/Back — navigates steps with validation",
+  "Submit — shows spinner for 1.2s, then success screen",
+  "Click 'Submit another request' — resets to step 1"
+ ],
+ "when_to_use": [
+  "SaaS help-center contact forms",
+  "Customer support portals with structured intake",
+  "Bug report / feedback submission flows",
+  "Anywhere a multi-step support wizard improves UX"
+ ],
+ "when_not_to_use": [
+  "Simple contact forms — overkill for name+email+message",
+  "Live chat — this is async ticket submission",
+  "Apps without shadcn Card/Input/Textarea/Button primitives"
+ ],
+ "accessibility_notes": "Labels are present but lack htmlFor/id association in some places (textarea and file input). Error text uses color (red-600) without role='alert'. The file input is hidden behind a button which is fine for sighted users but screen readers may need aria-label on the trigger button. Step navigation lacks aria-current indication.",
+ "customization_guide": "Replace TOPICS and FAQS arrays with your real data. The simulated setTimeout in handleSubmit should be replaced with a real API call. The 5-digit ticket number is random; integrate with your ticketing system for real IDs. Step count and order are hardcoded in the conditional rendering — refactor to a steps array for flexibility.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 275,
+ "tags": [
+  "form",
+  "support",
+  "wizard",
+  "multi-step",
+  "shadcn",
+  "card",
+  "contact",
+  "help-center",
+  "saas",
+  "file-upload"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

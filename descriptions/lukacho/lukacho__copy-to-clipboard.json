@@ -1,0 +1,81 @@
+{
+ "uid": "lukacho/components/lukacho/copy-to-clipboard",
+ "name": "CopyToClipboard",
+ "slug": "copy-to-clipboard",
+ "author": "lukacho",
+ "source_path": "components/lukacho/lukacho__copy-to-clipboard.tsx",
+ "url": "https://21st.dev/@lukacho/components/copy-to-clipboard",
+ "preview_url": "https://cdn.21st.dev/lukacho/copy-to-clipboard/default/preview.1756677897262.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-31T16:34:22.929444",
+ "original_prompt": null,
+ "what_it_does": "A wrapper that renders a positioned copy button over its string children. Clicking calls navigator.clipboard.writeText, swaps the icon to a checkmark for a configurable timeout (default 1s), then reverts. Button position is configurable (top-right/left, bottom-right/left) and uses backdrop-blur and dark-aware stroke colors.",
+ "design_language": "Minimal shadcn-style copy affordance: absolute-positioned p-0.5 border rounded-md button with backdrop-blur-2xl, sitting in one of four corner positions. Icons use scale-[0.70] and dark:stroke-neutral-400 / stroke-neutral-800 for theme-aware monochrome.",
+ "aesthetic": "Corner copy-to-clipboard button overlay for code blocks or shareable text.",
+ "components_breakdown": [
+  "CopyToClipboard: exported component accepting children (string), className, iconClassName, timeout, position",
+  "positionClasses: lookup for top-right/top-left/bottom-right/bottom-left corner classes",
+  "ClipBoard / CheckMark: inline SVG icon components with theme-aware stroke classes"
+ ],
+ "key_features": [
+  "navigator.clipboard.writeText with isCopied state guard",
+  "Configurable position (top-right/left, bottom-right/left) defaulting to top-right",
+  "Configurable timeout (default 1000ms) for check feedback",
+  "Backdrop-blur-2xl button with dark-aware borders",
+  "Inline SVG icons (clipboard + check) with scale-[0.70] sizing",
+  "Accepts className and iconClassName overrides"
+ ],
+ "interactions": [
+  "Click button to copy children string to clipboard",
+  "Icon swaps to check for timeout duration, then reverts"
+ ],
+ "when_to_use": [
+  "Code blocks in docs",
+  "Shareable links or invite codes",
+  "Command snippets in CLI tool docs",
+  "Email or address fields needing one-click copy"
+ ],
+ "when_not_to_use": [
+  "Non-string children (children is typed as string and passed to writeText)",
+  "Contexts without HTTPS (clipboard API requires secure context)",
+  "Pages supporting very old browsers (no clipboard fallback)"
+ ],
+ "accessibility_notes": "Button has no aria-label describing what it copies. Consider adding aria-label='Copy to clipboard' and a sr-only status region announcing 'Copied!' for screen readers. Icon-only buttons need labels.",
+ "customization_guide": "Pass children (the string to copy), position, timeout, className, iconClassName. Swap ClipBoard/CheckMark SVGs for lucide-react icons if preferred. Style via className overrides.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 97,
+ "tags": [
+  "copy",
+  "clipboard",
+  "button",
+  "overlay",
+  "code-block",
+  "utility",
+  "minimal",
+  "docs",
+  "ui",
+  "interactive",
+  "shadcn"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

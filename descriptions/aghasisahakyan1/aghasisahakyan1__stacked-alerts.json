@@ -1,0 +1,83 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/stacked-alerts",
+ "name": "stacked-alerts",
+ "slug": "stacked-alerts",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__stacked-alerts.tsx",
+ "url": "https://21st.dev/@erikx/components/stacked-alerts",
+ "preview_url": "https://cdn.21st.dev/aghasisahakyan1/stacked-alerts/default/preview.1757030964623.png",
+ "video_url": "https://cdn.21st.dev/aghasisahakyan1/stacked-alerts/default/video.1757030964623.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 6,
+ "likes": 0,
+ "bookmarks": 35,
+ "created_at": "2025-09-05T00:09:29.00033",
+ "original_prompt": "Stacked alerts",
+ "what_it_does": "Renders a stacked notification card showing three alerts (Stripe payout, GitHub star, Vercel preview) layered on top of each other. On hover, the stack expands: cards fan out with slight rotation (-2°, 0°, 2°) and vertical offsets (0, 8, 16px), and shadows deepen. Card title and description sit at the bottom.",
+ "design_language": "Soft notification stack card — neutral-100/950 bg with border-primary/5. Cards are neutral-300/800 with rounded-md + border, containing a cyan-400 square icon + title + time + body. Hover adds box-shadow 0 12px 28px rgba(0,0,0,0.2). Title in text-primary, body in neutral-700/400.",
+ "aesthetic": "Stacked notification cards that fan out on hover.",
+ "components_breakdown": [
+  "NotificationCenterStack — main export, manages isHovered state + cardVariant",
+  "defaultItems — 3 mock notifications (Stripe, GitHub, Vercel)"
+ ],
+ "key_features": [
+  "3-card stack with z-index based on order (later cards higher)",
+  "Hover fans cards out: rotation (-2°, 0°, 2°) + vertical offset (0, 8, 16px)",
+  "Per-card spring transition (stiffness 280, damping 22, delay i * 0.05)",
+  "Box shadow deepens on hover (0 2px 8px → 0 12px 28px)",
+  "Configurable: cardTitle, cardDescription, items",
+  "Light + dark mode aware",
+  "Icon: cyan-400 square in neutral-200/700 rounded-lg"
+ ],
+ "interactions": [
+  "Hover card — stack fans out with rotation + offset",
+  "Mouse leave — cards collapse back to stack"
+ ],
+ "when_to_use": [
+  "Notification center widgets with stacked alerts",
+  "Dashboard cards showing recent activity",
+  "Compact notification previews that expand on hover"
+ ],
+ "when_not_to_use": [
+  "Mobile-first UX (hover doesn't translate to touch)",
+  "Apps needing individual notification interaction (cards aren't clickable)",
+  "Apps needing reduced-motion (spring animation has no guard)"
+ ],
+ "accessibility_notes": "Cards are motion.div without role or aria-label. No sr-only text describing the notifications. The hover fan-out has no reduced-motion guard. Consider adding role='list'/'listitem' or a data table alternative.",
+ "customization_guide": "Props: cardTitle (default 'Stacked alerts'), cardDescription, items (array of {title, body, time}). Rotation array (-2, 0, 2) and offset array (0, 8, 16) are in the map function. Spring constants (stiffness 280, damping 22) are in transition. Card dimensions (350px max, 230px height, 264px width) are hard-coded.",
+ "dependencies": {
+  "runtime": [
+   "@/lib",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 92,
+ "tags": [
+  "card",
+  "notifications",
+  "stacked",
+  "motion",
+  "hover-animation",
+  "tailwind",
+  "client-component",
+  "dashboard"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/live-feed",
+  "aghasisahakyan1/dynamic-island"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

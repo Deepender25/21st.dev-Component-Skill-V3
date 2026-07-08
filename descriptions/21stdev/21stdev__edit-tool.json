@@ -1,0 +1,121 @@
+{
+ "uid": "21stdev/21stdev/edit-tool",
+ "name": "EditTool",
+ "slug": "edit-tool",
+ "author": "21stdev",
+ "source_path": "components/21stdev/21stdev__edit-tool.tsx",
+ "url": "https://21st.dev/@21st.dev/components/edit-tool",
+ "preview_url": "https://cdn.21st.dev/21st.dev/edit-tool/default/preview.1777408270730.png",
+ "video_url": "https://cdn.21st.dev/21st.dev/edit-tool/default/video.1777408270730.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 67,
+ "created_at": "2026-04-28T20:31:09.515287",
+ "original_prompt": "Render a file edit/write tool call as a diff card with header, +/- line stats, line-level diff body, and an optional Apply/Skip approval footer. State-driven (completed / pending / waiting). Self-contained port from 21st.dev Agent Elements.",
+ "what_it_does": "Renders a file edit/write tool call as a diff card. Three states: completed (past-tense \"Edited file.ts\" header + line-level diff with green/red highlights and +/- counts), pending (shimmering \"Editing file.ts\" header with the live diff), and waiting (shimmering \"Generating...\" header, no body). The \"write\" variant treats newContent as all-additions (no removed lines). Diffs are computed via an in-file LCS line-diff algorithm. An optional approval footer renders Reject/Approve buttons that lock in a decision and show \"Approved\"/\"Canceled\"/\"Waiting\" with optional loading dots.",
+ "design_language": "GitHub/Linear-style diff card: neutral-50/black body, monospace 12px lines, green-50/green-950 added lines, red-50/red-950 removed lines, +/- gutter in green-600/red-600. Header bar is neutral-100/900 at 28px height. Approval footer is a separate bordered band with a blue-500 Approve primary. Shimmer and pulsing-dot animations are injected idempotently.",
+ "aesthetic": "Code-diff card with shimmering pending state.",
+ "components_breakdown": [
+  "EditTool: stateful diff card (completed/pending/waiting) with optional approval footer",
+  "lineDiff: LCS-based line-diff algorithm producing context/remove/add ops",
+  "countDiffStats: counts added and removed lines",
+  "ApprovalFooter: Reject/Approve buttons with sticky decision state and loading dots",
+  "ensureShimmerStyles: idempotent shimmer + dot keyframe injector"
+ ],
+ "key_features": [
+  "Three states: completed (full diff + stats), pending (shimmer + diff), waiting (shimmer only)",
+  "Two variants: \"edit\" (with removed lines) and \"write\" (all additions)",
+  "In-file LCS line-diff algorithm",
+  "+/- line counts in green/red mono",
+  "Color-coded diff lines with gutter symbols",
+  "Approval footer with Reject/Approve, locks to \"Approved\"/\"Canceled\"/\"Waiting\"",
+  "Idempotent shimmer + dot style injection"
+ ],
+ "interactions": [
+  "Click Approve to accept (footer locks, shows status)",
+  "Click Reject to cancel (footer locks, shows \"Canceled\")",
+  "Diff body is horizontally scrollable for long lines"
+ ],
+ "when_to_use": [
+  "Rendering file-edit tool calls in a coding-agent transcript",
+  "Anywhere you need a compact diff card with approve/reject UX",
+  "Visualizing the lifecycle of an edit/write tool (waiting → pending → completed)"
+ ],
+ "when_not_to_use": [
+  "Displaying shell commands (use BashTool)",
+  "Generic tool rows (use GenericTool or McpTool)",
+  "Apps without client-side rendering (style injection needs document)"
+ ],
+ "accessibility_notes": "Approval buttons are real <button>s but diff lines are pure divs with color coding (no role=\"code\" or text equivalents for added/removed). The shimmer header text is transparent-colored but readable to screen readers.",
+ "customization_guide": "Pass state, variant (\"edit\"/\"write\"), filePath, oldContent, newContent, and an optional approval object with approveLabel/rejectLabel/onApprove/onReject. The diff algorithm is in-file (no external diff lib). To rebrand colors, edit the green/red utility classes.",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 321,
+ "tags": [
+  "tool-card",
+  "diff",
+  "code-edit",
+  "shimmer",
+  "ai-agent",
+  "approval",
+  "lcs-algorithm",
+  "tailwind",
+  "dark-mode",
+  "minimalist"
+ ],
+ "similar_components": [
+  "21stdev/bash-tool",
+  "21stdev/mcp-tool",
+  "21stdev/tool-group"
+ ],
+ "variants": [
+  {
+   "uid": "21stdev/21stdev__edit-tool__waiting",
+   "author": "21stdev",
+   "name": "EditTool",
+   "slug": "edit-tool",
+   "url": "https://21st.dev/@21st.dev/components/edit-tool/waiting",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 4
+  },
+  {
+   "uid": "21stdev/21stdev__edit-tool__approval-footer",
+   "author": "21stdev",
+   "name": "EditTool",
+   "slug": "edit-tool",
+   "url": "https://21st.dev/@21st.dev/components/edit-tool/approval-footer",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 2
+  },
+  {
+   "uid": "21stdev/21stdev__edit-tool__write-tool",
+   "author": "21stdev",
+   "name": "EditTool",
+   "slug": "edit-tool",
+   "url": "https://21st.dev/@21st.dev/components/edit-tool/write-tool",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 1
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 4
+}

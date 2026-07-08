@@ -1,0 +1,91 @@
+{
+ "uid": "osiris-balonga/components/osiris-balonga/story-viewer",
+ "name": "story-viewer",
+ "slug": "story-viewer",
+ "author": "osiris-balonga",
+ "source_path": "components/osiris-balonga/osiris-balonga__story-viewer.tsx",
+ "url": "https://21st.dev/@osiris-balonga/components/story-viewer",
+ "preview_url": "https://cdn.21st.dev/osiris-balonga/story-viewer/default/preview.1769474518521.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 81,
+ "likes": 0,
+ "bookmarks": 559,
+ "created_at": "2026-01-27T00:42:07.542593",
+ "original_prompt": "",
+ "what_it_does": "Renders an Instagram-style story viewer with a circular SVG-segmented thumbnail that opens a full-screen modal cycling through image and video stories. The modal tracks viewed segments, animates per-story progress bars, supports tap-to-advance, drag-to-dismiss, keyboard arrows, pause-on-hold, and mute/unmute for video. A loader spinner handles initial load and buffering states.",
+ "design_language": "Dark, full-bleed mobile-modal aesthetic with white progress segments over a black backdrop, soft white/black gradient header overlay, and 8px circular avatars. The thumbnail uses a conic-like SVG ring split into arc segments with primary-colored unviewed segments and muted-foreground for viewed. Material-friendly icon buttons in white/10 ghost circles.",
+ "aesthetic": "Mobile-first social media story player",
+ "components_breakdown": [
+  "StoryViewer: forwardRef wrapper holding a StoryThumbnail and an AnimatePresence-gated StoryViewerModal",
+  "StoryThumbnail: circular avatar button with arc-segment progress ring rendered via SVG paths",
+  "ProgressBar: row of thin white bars that fill based on current progress, completion, and past indices",
+  "StoryContent: renders image or video with spinner overlay for buffering/initial load",
+  "StoryViewerModal: full-screen modal handling playback, swipe drag, keyboard, tap navigation, mute toggle"
+ ],
+ "key_features": [
+  "Mixed image and video story support with per-story duration override",
+  "Tap left/right halves to navigate, swipe horizontal to navigate, swipe down to dismiss",
+  "Hold-to-pause with paused indicator; spacebar toggles pause",
+  "Keyboard arrows and Escape support, body scroll lock while open",
+  "Progress resumes via elapsedRef when un-pausing; video buffering state with Loader2 spinner",
+  "Viewed-indices set persists across reopen via first-unviewed index memo"
+ ],
+ "interactions": [
+  "Click thumbnail opens modal at first unviewed index",
+  "Tap left half / ArrowLeft / right swipe goes to previous story",
+  "Tap right half / ArrowRight / left swipe goes to next story",
+  "Pointer down/up on container pauses/resumes playback",
+  "Horizontal drag beyond 50px threshold navigates, vertical drag over 100px closes",
+  "Space toggles pause, Escape closes, mute button toggles video audio"
+ ],
+ "when_to_use": [
+  "Social apps that show user-generated ephemeral story content",
+  "Onboarding sequences that need full-screen timed slides",
+  "Portfolio or product showcases with mixed image/video narratives",
+  "Anywhere an Instagram-style story affordance fits the product tone"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical flows where auto-advancing media is problematic",
+  "Dashboards or text-heavy apps where the social metaphor is jarring",
+  "Cases requiring SSR-only output without client interactivity"
+ ],
+ "accessibility_notes": "Buttons expose aria-labels (mute, close, prev/next) and the thumbnail has a descriptive label; the modal lacks role='dialog' and focus-trap, and the tap-zone navigation is mouse/touch only on the inner container, so screen-reader users get limited story navigation.",
+ "customization_guide": "Theme colors come from Tailwind design tokens (primary, muted-foreground, background) so swapping CSS variables rebrands the ring, text and backdrops. Story duration is configurable per story via the duration field and DEFAULT_IMAGE_DURATION constant; avatar size and modal max-width (max-w-lg) are hardcoded but trivial to adjust.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 761,
+ "tags": [
+  "modal",
+  "story",
+  "media-player",
+  "social",
+  "framer-motion",
+  "drag-and-drop",
+  "keyboard-navigation",
+  "progress-bar",
+  "instagram-style",
+  "mobile-first",
+  "video",
+  "image-gallery"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

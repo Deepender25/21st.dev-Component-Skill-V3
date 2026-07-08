@@ -1,0 +1,87 @@
+{
+ "uid": "dennysdionigi/components/dennysdionigi/apple-liquid-glass-switcher",
+ "name": "apple-liquid-glass-switcher",
+ "slug": "apple-liquid-glass-switcher",
+ "author": "dennysdionigi",
+ "source_path": "components/dennysdionigi/dennysdionigi__apple-liquid-glass-switcher.tsx",
+ "url": "https://21st.dev/@dennysdionigi/components/apple-liquid-glass-switcher",
+ "preview_url": "https://cdn.21st.dev/larsen66/apple-liquid-glass-switcher/default/preview.1753799046895.png",
+ "video_url": "https://cdn.21st.dev/larsen66/apple-liquid-glass-switcher/default/video.1753799046895.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 213,
+ "likes": 0,
+ "bookmarks": 244,
+ "created_at": "2025-07-29T14:24:12.165267",
+ "original_prompt": "Here is Apple Liquid glass switcher  component",
+ "what_it_does": "Renders an Apple-style segmented theme switcher with three radio options (light, dark, dim) represented by sun, moon, and sunset SVG icons. It supports both controlled (value/onValueChange) and uncontrolled (defaultValue) modes and tracks the previously selected option so CSS can animate the sliding glass highlight between choices. Two inline SVG displacement filters (each driven by an embedded base64 WebP noise map) distort the content behind the active option to mimic the WWDC 'Liquid Glass' refraction effect.",
+ "design_language": "Pure Apple Liquid Glass: a translucent segmented pill whose active segment warps the background through an SVG feDisplacementMap filter, replicating the refractive glass introduced across Apple's 2025 platforms. The aesthetic is monochrome, hairline-bordered, and glossy, with custom CSS variables (--c) driving icon color rather than a fixed palette. Custom BEM-style classes (switcher, switcher__option, switcher__filter) carry all styling, so it ships zero Tailwind and zero design-system primitives.",
+ "aesthetic": "Apple-inspired translucent control with liquid-glass refraction, somewhere between iOS 26 and visionOS chrome.",
+ "components_breakdown": [
+  "ThemeSwitcher (named export) — the fieldset-based radio group with controlled/uncontrolled state and previous-option tracking for the sliding highlight",
+  "themeOptions — static array defining the three themes (light/dark/dim) with their cOption index and hand-authored SVG icons",
+  "switcher filter — inline SVG filter using feGaussianBlur + feDisplacementMap fed by an embedded WebP displacement map to refract the active segment",
+  "toggler filter — a second, finer-tuned variant of the same displacement pipeline for the smaller active indicator"
+ ],
+ "key_features": [
+  "Three-state theme selection (light / dark / dim) instead of a binary toggle",
+  "Controlled and uncontrolled usage via value/onValueChange or defaultValue",
+  "Liquid-glass refraction rendered with native SVG filters (feDisplacementMap + feGaussianBlur), no WebGL or canvas",
+  "Self-contained: displacement maps are embedded as base64 WebP data URLs so there are no external assets to load",
+  "Tracks previous selection (data-previous attribute) so external CSS can animate the glass highlight sliding between segments",
+  "Semantic fieldset/legend/radio markup preserves native form semantics",
+  "Zero runtime dependencies beyond React itself"
+ ],
+ "interactions": [
+  "Click an option label to select that theme and fire onValueChange (or update internal state in uncontrolled mode)",
+  "Keyboard: native radio-group behavior — Tab to enter the group, arrow keys move between light/dark/dim",
+  "Visual response: the active segment's displacement filter shifts to the newly selected option, refracting whatever sits behind it"
+ ],
+ "when_to_use": [
+  "Settings panels or preference menus offering light, dark, and dim/ambient modes",
+  "Product surfaces that already follow an Apple-inspired visual language and want the matching liquid-glass control",
+  "Apps where a three-way theme choice (rather than a binary light/dark switch) is meaningful",
+  "Demos or marketing pages showcasing native-feeling SVG displacement effects"
+ ],
+ "when_not_to_use": [
+  "Accessibility-strict contexts that require WCAG-compliant color contrast, since the glass refraction can lower text legibility against arbitrary backgrounds",
+  "Apps where the CSS classes (switcher, switcher__filter, etc.) are not bundled — this component ships no styles of its own beyond inline SVG",
+  "Performance-sensitive surfaces on low-end devices, as live SVG displacement filters can be GPU-expensive",
+  "Projects that only need a binary dark/light toggle — the third 'dim' option adds avoidable complexity"
+ ],
+ "accessibility_notes": "The component uses a semantic fieldset with legend and native radio inputs, so screen readers announce 'Choose theme' with three radio options and keyboard arrow-key navigation works out of the box. The custom c-option attribute and data-previous are presentational hooks and are not exposed as ARIA, and contrast depends entirely on the host page's background since the glass layer is translucent.",
+ "customization_guide": "Themes are defined in the themeOptions array — add or remove entries (each with a value, cOption index, and SVG icon) to change the available modes. Colors are driven by the --c CSS variable, so retheme by overriding it in CSS; the visual look (borders, sizing, glass strength) lives entirely in the external .switcher classes, which you must supply. To retune the refraction, adjust the stdDeviation and scale attributes on the feGaussianBlur/feDisplacementMap nodes, or swap the embedded WebP displacement maps in the feImage href attributes.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 187,
+ "tags": [
+  "theme-switcher",
+  "toggle",
+  "segmented-control",
+  "glassmorphism",
+  "liquid-glass",
+  "svg-filter",
+  "displacement-map",
+  "apple-inspired",
+  "dark-mode",
+  "radio-group",
+  "controlled-component",
+  "ui-control",
+  "translucent"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,91 @@
+{
+ "uid": "moazamtrade/components/moazamtrade/ai-models-preview",
+ "name": "ai-models-preview",
+ "slug": "ai-models-preview",
+ "author": "moazamtrade",
+ "source_path": "components/moazamtrade/moazamtrade__ai-models-preview.tsx",
+ "url": "https://21st.dev/@moazamtrade/components/ai-models-preview",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a sortable grid of AI model cards (sorted by provider) with hover/tap scale animations and a framer-motion modal that opens on click showing full provider, family, input/output pricing, and any additional metadata. Each card displays version badge, description (3-line clamp), and support badges (streaming, vision, function calling) plus custom tags.",
+ "design_language": "Clean shadcn-style admin dashboard with rounded-lg border cards, muted-foreground text, ring-inset badges and a backdrop-blur modal. Uses card/muted/border/foreground semantic Tailwind tokens so it adapts to any shadcn theme. Restrained, data-dense, professional.",
+ "aesthetic": "Developer dashboard / model registry catalog",
+ "components_breakdown": [
+  "AiModelsList (named export) — accepts models array, sorts by provider, renders grid + modal",
+  "Badge (inline) — small muted rounded-md pill with ring-inset border",
+  "Card grid — motion.li items with whileHover scale 1.02 and whileTap scale 0.98",
+  "Modal — AnimatePresence-driven fixed overlay with backdrop-blur, scale-in panel and Close button",
+  "Metadata grid — 2-col grid showing Provider/Family/Input/Output plus an Object.entries list for arbitrary meta"
+ ],
+ "key_features": [
+  "Models sorted by provider via useMemo",
+  "Hover/tap scale animations via framer-motion",
+  "Modal with spring scale+slide-in transition (damping 20, stiffness 300)",
+  "Backdrop-blur-sm overlay that closes on outside click",
+  "Support badges: Streaming, Vision, Function Calling",
+  "Custom #tag badges per model",
+  "Price formatter ($X.XXXX / 1K tok)",
+  "3-line description clamp via line-clamp-3",
+  "Arbitrary metadata rendered via Object.entries"
+ ],
+ "interactions": [
+  "Hover card -> scales to 1.02 with shadow-md",
+  "Tap card -> scales to 0.98 (touch feedback)",
+  "Click card -> opens modal with full model details",
+  "Click backdrop or Close button -> closes modal",
+  "Click inside modal panel -> does NOT close (stopPropagation)"
+ ],
+ "when_to_use": [
+  "AI model registry / catalog pages",
+  "Developer dashboards listing available models with pricing",
+  "Internal tools showing model capabilities and metadata",
+  "Anywhere users browse and inspect many similar items"
+ ],
+ "when_not_to_use": [
+  "Pages without framer-motion (animation is integral)",
+  "Lists needing bulk actions or multi-select (none here)",
+  "Sites that need paginated/virtualized large lists (renders all at once)"
+ ],
+ "accessibility_notes": "Cards are <li> inside a <ul> with semantic markup; the modal close button is text 'Close ✕' but lacks aria-label. Backdrop click closes the modal but Escape key does not (no keyboard handler). No focus trap when modal is open.",
+ "customization_guide": "Pass an array of AiModel objects (id, name, provider, family, version, description, contextWindowTokens, pricing, supports, tags, meta). Tune spring transition values on the modal. The Badge, grid columns and metadata layout are inline JSX that can be extended.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 150,
+ "tags": [
+  "card",
+  "modal",
+  "dashboard",
+  "ai",
+  "model-registry",
+  "framer-motion",
+  "shadcn",
+  "saas",
+  "developer",
+  "catalog",
+  "accessibility"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

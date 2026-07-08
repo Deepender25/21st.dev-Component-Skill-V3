@@ -1,0 +1,90 @@
+{
+ "uid": "chowlol202/components/chowlol202/animated-gradient-button",
+ "name": "animated-gradient-button",
+ "slug": "animated-gradient-button",
+ "author": "chowlol202",
+ "source_path": "components/chowlol202/chowlol202__animated-gradient-button.tsx",
+ "url": "https://21st.dev/@chow-stack/components/animated-gradient-button",
+ "preview_url": "https://cdn.21st.dev/chowlol202/animated-gradient-button/default/preview.1755809722660.png",
+ "video_url": "https://cdn.21st.dev/chowlol202/animated-gradient-button/default/video.1755809722660.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-21T20:55:26.387723",
+ "original_prompt": null,
+ "what_it_does": "A polymorphic animated button with four variants (default, outline, gradient, ghost) and three sizes (sm, md, lg). The gradient variant continuously animates a background position, shows a shimmer sweep on hover, and emits a magnetic glow. Clicks produce expanding ripple effects at the cursor position, and a loading state swaps in a spinning SVG.",
+ "design_language": "Refined design-system button using CSS variables (--primary, --primary-foreground, --ring, --accent) with cva-driven variant/size classes. Surfaces use layered shadows (shadow-lg → shadow-xl on hover), 3D tilt via rotateX on hover/tap, and an animated gradient-x utility for the gradient variant. Focus rings follow the standard outline-offset-2 / focus-visible pattern.",
+ "aesthetic": "Polished component-library button — feels like a Magic UI or shadcn extension with extra motion flourishes.",
+ "components_breakdown": [
+  "AnimatedButton — forwardRef button with ripple, shimmer, glow, loading, and icon support",
+  "animatedButtonVariants — cva variant config (variant × size)",
+  "buttonVariants / shimmerVariants / pulseVariants — Framer Motion variant presets"
+ ],
+ "key_features": [
+  "Four visual variants (default, outline, gradient, ghost) via cva",
+  "Three sizes (sm, md, lg)",
+  "Spring-based 3D tilt on hover (scale 1.02, rotateX -2) and tap (scale 0.98, rotateX 2)",
+  "Click-position ripple effect that auto-cleans after 600ms",
+  "Hover-triggered shimmer sweep on the gradient variant",
+  "Magnetic glow blur layer on hover for non-ghost/outline variants",
+  "Loading state with spinning SVG and aria-busy",
+  "Left/right icon slots",
+  "GPU-accelerated via transform-gpu"
+ ],
+ "interactions": [
+  "Hover: 3D tilt + magnetic glow + shimmer (gradient only)",
+  "Tap: reverse tilt + scale-down",
+  "Click: ripple at cursor position",
+  "Loading: spinner replaces left icon, button disabled"
+ ],
+ "when_to_use": [
+  "Primary CTAs on marketing pages where motion reinforces clickability",
+  "Design systems needing a button with rich feedback",
+  "Forms with async submit states (loading spinner)",
+  "Hero sections with a single high-impact call to action"
+ ],
+ "when_not_to_use": [
+  "Tables or dense UI where motion would be distracting",
+  "Strict accessibility contexts without reduced-motion support",
+  "Mobile interfaces where ripple performance could lag"
+ ],
+ "accessibility_notes": "Uses aria-label={label} and aria-busy={loading}. Focus-visible ring is implemented via Tailwind outline utilities. Disabled state is properly applied. However, the ripples and shimmer are decorative and not hidden from assistive tech, and there is no prefers-reduced-motion guard.",
+ "customization_guide": "Use the variant and size props to switch styles. Pass iconLeft/iconRight as ReactNode. Toggle loading to show the spinner. Override classes via className (merged via cn). To add new variants, extend the cva config; to change animations, edit the Framer Motion variants at the top of the file.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "class-variance-authority"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 351,
+ "tags": [
+  "button",
+  "framer-motion",
+  "ripple",
+  "shimmer",
+  "gradient",
+  "cva",
+  "design-system",
+  "hover-animation",
+  "loading-state",
+  "magicui"
+ ],
+ "similar_components": [
+  "cnippet.dev/button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

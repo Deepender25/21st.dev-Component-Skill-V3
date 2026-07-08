@@ -1,0 +1,93 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/magic-text-reveal",
+ "name": "magic-text-reveal",
+ "slug": "magic-text-reveal",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__magic-text-reveal.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/magic-text-reveal",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders text as a canvas particle system where particles float, jitter, and sparkle around their original text-pixel positions when idle, and on hover smoothly return to form the crisp text while fading out the particles and fading in an HTML text overlay. The wrapper auto-sizes to fit the text with responsive padding and respects mobile viewport constraints.",
+ "design_language": "Generative particle text effect built on canvas 2D — samples text pixels into particles, then drives them with noise-based floating, dynamic jitter, soft-boundary containment, and per-particle sparkle opacity targets. The wrapper uses backdrop-blur, translucent dark background, and a hairline white border for a premium glassmorphic frame.",
+ "aesthetic": "Magical particle-to-text reveal with glassmorphic frame.",
+ "components_breakdown": [
+  "MagicTextReveal (named export): main component accepting text, color, font props, spread, speed, density",
+  "Particle interface: per-particle physics state (position, velocity, opacity targets, sparkle speed)",
+  "createParticles: samples text pixels via getImageData into a particle array with random spread",
+  "updateParticles: noise-based floating, jitter, soft-boundary containment, sparkle opacity targets",
+  "renderParticles: batched-by-color fillRect rendering for performance",
+  "HTML text overlay: appears on hover with opacity fade",
+  "Resize handler: responsive wrapper sizing with mobile/desktop padding"
+ ],
+ "key_features": [
+  "Canvas pixel-sampled particle text with DPR-aware sampling rate",
+  "Noise-based floating with chaos factor and unique per-particle offset",
+  "Soft boundary containment pulling particles back to spread radius",
+  "Sparkle opacity targets that randomly toggle for shimmer effect",
+  "Hover triggers smooth return-to-origin with FADE_SPEED opacity decay",
+  "HTML text overlay fades in on hover for crisp readability",
+  "Batched-by-color rendering for performance",
+  "Responsive wrapper sizing with mobile-aware padding",
+  "Configurable spread, speed, density, resetOnMouseLeave"
+ ],
+ "interactions": [
+  "Mouse enter: particles return to original text positions, particle opacity fades, HTML text overlay fades in",
+  "Mouse leave: particles resume floating/sparkling (or stay shown if resetOnMouseLeave=false and hasBeenShown)"
+ ],
+ "when_to_use": [
+  "Hero sections wanting a magical text reveal on hover",
+  "Award-style portfolio pieces showcasing canvas particle work",
+  "Marketing CTAs where the text assembles from particles on interaction"
+ ],
+ "when_not_to_use": [
+  "Apps where text must always be readable (particles-only state is decorative)",
+  "Performance-sensitive pages with many particle instances",
+  "Accessibility-critical text (canvas content is not SR-accessible)"
+ ],
+ "accessibility_notes": "The HTML text overlay is readable by screen readers when shown, but the canvas particle representation is not. The text should always have a visually-hidden or always-accessible fallback. No keyboard interaction triggers the reveal.",
+ "customization_guide": "Pass text, color, fontSize, fontFamily, fontWeight, spread, speed, density, resetOnMouseLeave via props. Density is inverted (higher = fewer particles). The dark glassmorphic background is hardcoded but easy to override via the style prop. The wrapper auto-sizes to text dimensions plus responsive padding.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 500,
+ "tags": [
+  "text-effect",
+  "canvas",
+  "particles",
+  "magic",
+  "reveal",
+  "hover-animation",
+  "interactive",
+  "generative",
+  "sparkle",
+  "glassmorphism",
+  "hero",
+  "marketing",
+  "premium"
+ ],
+ "similar_components": [
+  "jatin-yadav05/vapour-text-effect",
+  "jatin-yadav05/text-scramble",
+  "jatin-yadav05/reveal-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

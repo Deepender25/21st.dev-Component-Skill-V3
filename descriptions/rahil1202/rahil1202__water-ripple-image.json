@@ -1,0 +1,94 @@
+{
+ "uid": "rahil1202/components/rahil1202/water-ripple-image",
+ "name": "water-ripple-image",
+ "slug": "water-ripple-image",
+ "author": "rahil1202",
+ "source_path": "components/rahil1202/rahil1202__water-ripple-image.tsx",
+ "url": "https://21st.dev/@rahil1202/components/water-ripple-image",
+ "preview_url": "https://cdn.21st.dev/rahil1202/water-ripple-image/default/preview.1782988323368.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 14,
+ "created_at": "2026-06-30T06:39:18.823150",
+ "original_prompt": "Pre-built shader image components — WaterRippleImage with simplex noise + adjustable blueish/scale/illumination/distortion params.",
+ "what_it_does": "A WebGL shader effect that renders an image with animated water-ripple distortion on its surface. The shader uses simplex noise (snoise) for organic ripples, a rotation matrix, and tunable parameters (blueish tint, scale, illumination, surface distortion, water distortion). The image is loaded into a texture and the fragment shader warps UVs based on the noise field over time.",
+ "design_language": "Realtime water-ripple distortion over a still image — GLSL simplex noise with adjustable blue tint, scale, illumination, and dual distortion sliders. The shader is a faithful port of the classic 'water effect' webgl demos with sane defaults that keep the image recognizable while rippling.",
+ "aesthetic": "WebGL water-ripple distortion over an image with tunable parameters.",
+ "components_breakdown": [
+  "WaterRippleImage (default export) — canvas with water-ripple shader",
+  "WaterRippleImageProps — Partial<Params> & className where Params = {blueish, scale, illumination, surfaceDistortion, waterDistortion, src}",
+  "VERT — passthrough vertex shader",
+  "FRAG — fragment shader with snoise() simplex noise function and rotation matrix"
+ ],
+ "key_features": [
+  "WebGL fragment shader with simplex noise (snoise) for organic ripples",
+  "5 tunable parameters: blueish, scale, illumination, surfaceDistortion, waterDistortion",
+  "Image texture loaded from src prop",
+  "Time-animated distortion loop",
+  "Configurable className on the canvas wrapper",
+  "Pure GLSL — no Three.js dependency"
+ ],
+ "interactions": [
+  "Shader animates continuously (no pointer interaction)",
+  "Tunable params drive the ripple intensity, scale, and color tint"
+ ],
+ "when_to_use": [
+  "Hero image sections wanting a subtle 'underwater' feel",
+  "Creative portfolio landings with shader art",
+  "Product showcases where the image should feel alive"
+ ],
+ "when_not_to_use": [
+  "Apps without WebGL support (no fallback shown)",
+  "Performance-critical mobile pages (fragment shader runs every frame)",
+  "Apps needing pixel-perfect image reproduction (the distortion warps the image)"
+ ],
+ "accessibility_notes": "Canvas is decorative but lacks aria-hidden or role='img'. No aria-label for the image. The original image content is not announced to screen readers — add an aria-label or fallback img if the image conveys information.",
+ "customization_guide": "Props: blueish, scale, illumination, surfaceDistortion, waterDistortion, src (image URL), className. The FRAG string is a constant — edit the GLSL to change the ripple behavior. The snoise function is a standard simplex noise implementation. Image is loaded via fetch + createImageBitmap + texImage2D (assumed from pattern).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 382,
+ "tags": [
+  "shader",
+  "glsl",
+  "webgl",
+  "water",
+  "ripple",
+  "image",
+  "background-effect",
+  "creative",
+  "animated",
+  "hero",
+  "noise",
+  "simplex"
+ ],
+ "similar_components": [
+  "rahil1202/light-speed",
+  "rahil1202/aether-hero",
+  "rahil1202/aurora-flux"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

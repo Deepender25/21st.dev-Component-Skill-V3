@@ -1,0 +1,89 @@
+{
+ "uid": "daiwiikharihar17147/components/daiwiikharihar17147/control-knob",
+ "name": "control-knob",
+ "slug": "control-knob",
+ "author": "daiwiikharihar17147",
+ "source_path": "components/daiwiikharihar17147/daiwiikharihar17147__control-knob.tsx",
+ "url": "https://21st.dev/@daiwiikharihar17147/components/control-knob",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A full-screen reactor-style control knob that the user drags (pointer events) to set a value between 0-100. The knob snaps to 40 tick marks across a -135° to +135° range, with a smoothed spring giving it physical weight. A raw (unsnapped) angle drives an instant orange background glow and indicator light, while 40 tick marks light up sequentially as the value increases. A digital readout displays the percentage with a blurred glow.",
+ "design_language": "Industrial reactor / sci-fi control panel: neutral-950 background with 60px grid texture and radial vignette, brushed-metal knob with conic-gradient sheen, orange-500 accent lighting (background glow, indicator line, tick marks, digital readout), and tabular-nums mono font for the readout. The knob has a 24x24 inner top cap with inset shadow for depth.",
+ "aesthetic": "industrial reactor control knob, sci-fi mixing-desk aesthetic, orange-accent.",
+ "components_breakdown": [
+  "ReactorKnob (default export) — full-screen knob with pointer-drag value setting",
+  "TickMark — individual tick that lights up orange when current rotation passes its angle",
+  "DisplayValue — digital readout with blurred glow + tabular-nums mono"
+ ],
+ "key_features": [
+  "Pointer-drag knob with -135° to +135° range",
+  "Snapping to 40 tick marks (DEGREES_PER_TICK)",
+  "Smoothed spring (stiffness 400, damping 35, mass 0.8) for physical weight",
+  "Raw (instant) angle drives background glow + indicator light",
+  "40 tick marks light up sequentially as value increases",
+  "Orange glow on indicator line scales with rotation",
+  "Digital readout with blurred glow + tabular-nums mono",
+  "Brushed-metal knob texture (conic-gradient + radial)",
+  "60px grid background + radial vignette",
+  "body cursor grabbing + userSelect none during drag"
+ ],
+ "interactions": [
+  "Pointer down on knob starts drag (cursor: grabbing)",
+  "Pointer move calculates angle from knob center via atan2",
+  "Knob snaps to nearest tick on release",
+  "Background glow + indicator light follow raw (instant) angle",
+  "Tick marks light up as smoothed rotation passes their angle",
+  "Hover scales knob 1.02, tap scales 0.98"
+ ],
+ "when_to_use": [
+  "Audio/music apps needing a mixing-desk knob",
+  "Industrial or sci-fi UIs with analog control feel",
+  "Anywhere a draggable analog value setter fits"
+ ],
+ "when_not_to_use": [
+  "On touch devices where pointer drag may conflict with scroll",
+  "When you need precise numeric input (a slider is more accurate)",
+  "In accessibility-critical contexts (no keyboard equivalent)"
+ ],
+ "accessibility_notes": "The knob is pointer-drag only — there is no keyboard equivalent, no role='slider', no aria-valuenow/min/max. Screen reader and keyboard users cannot operate it. The 40 tick marks are decorative divs without aria. This is a significant a11y gap.",
+ "customization_guide": "Adjust MIN_DEG/MAX_DEG (-135/135), TOTAL_TICKS (40), and spring config (400/35/0.8) at the top of the component. The orange-500 accent, neutral-950 background, and 60px grid are inline — swap for different palettes. The DisplayValue shows 0-100 mapped from the rotation range.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 222,
+ "tags": [
+  "knob",
+  "control",
+  "drag",
+  "framer-motion",
+  "spring",
+  "industrial",
+  "sci-fi",
+  "reactor",
+  "orange",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

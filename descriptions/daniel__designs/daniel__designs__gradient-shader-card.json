@@ -1,0 +1,101 @@
+{
+ "uid": "daniel__designs/components/daniel__designs/gradient-shader-card",
+ "name": "gradient-shader-card",
+ "slug": "gradient-shader-card",
+ "author": "daniel__designs",
+ "source_path": "components/daniel__designs/daniel__designs__gradient-shader-card.tsx",
+ "url": "https://21st.dev/@daniel__designs/components/gradient-shader-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A React Three Fiber shader card that renders a fullscreen plane with a custom GLSL fragment shader producing a grainy multi-color gradient (light purple → pink → gold → orange → blue → dark blue → black) with domain-warped simplex noise, arched wave patterns, breathing modulation, and up to 10 mouse-triggered expanding ripple rings. The component exposes a forwardRef for accessing material/uniforms and accepts ripples + onTimeUpdate props.",
+ "design_language": "Generative-art shader aesthetic: 7-color vertical gradient with smoothstep interpolation, domain-warped UVs for organic flow, 3D simplex noise for grain, multi-frequency arched sine waves, breathing modulation, and clean expanding ring ripples with sine wave brightness. Film grain overlay uses overlay blend mode at 0.075 intensity. The palette flows warm-to-cool (purple → pink → gold → orange → blue → dark).",
+ "aesthetic": "generative shader art card, grainy domain-warped gradient with ripple interaction.",
+ "components_breakdown": [
+  "GrainyGradient (default export, forwardRef) — R3F mesh with custom ShaderMaterial",
+  "vertexShader — basic UV passthrough",
+  "fragmentShader — main shader with simplex noise, domain warping, ripples, grain, and 7-color gradient",
+  "Ripple interface — id, x, y, startTime for mouse-triggered ripples"
+ ],
+ "key_features": [
+  "Custom GLSL fragment shader with 3D simplex noise (snoise)",
+  "Domain warping via 4 noise functions at different scales/speeds",
+  "7-color gradient (purple → pink → gold → orange → blue → dark blue → black)",
+  "Multi-frequency arched sine waves + parabolic arch",
+  "Breathing modulation (sin(iTime * 0.5))",
+  "Up to 10 concurrent expanding ripple rings (2s lifetime)",
+  "Ripple rings use smoothstep + sine wave brightness",
+  "Film grain overlay (overlay blend mode, 0.075 intensity, gaussian)",
+  "iTime and iResolution uniforms updated per frame",
+  "forwardRef exposes material, uniforms, and getCurrentTime()",
+  "onTimeUpdate callback for parent sync",
+  "Viewport-scaled plane (fullscreen)"
+ ],
+ "interactions": [
+  "Parent passes ripple objects (id, x, y, startTime) to trigger expanding rings",
+  "onTimeUpdate callback fires every frame with current elapsed time",
+  "Ripples expand and fade over 2 seconds",
+  "Grain animates continuously with iTime"
+ ],
+ "when_to_use": [
+  "Hero backgrounds for creative agencies or art-focused brands",
+  "Showcase pieces highlighting custom GLSL shaders",
+  "Interactive cards where mouse ripples add delight"
+ ],
+ "when_not_to_use": [
+  "On low-end devices where fragment shader complexity may lag",
+  "When WebGL is unavailable or unreliable",
+  "For static or text-heavy content (the shader is the star)"
+ ],
+ "accessibility_notes": "The shader is purely decorative with no semantic content. It runs continuously with no prefers-reduced-motion guard. WebGL fallback is not provided. Ensure any text overlaying the shader has sufficient contrast.",
+ "customization_guide": "Pass ripples[] (id, x, y, startTime) and onTimeUpdate callback. Tune the 7-color palette in multiColorGradient(), noise uniforms (intensity, scale, speed), wave parameters, and ripple speed/width in the shader. The card assumes 800x600 dimensions for ripple coordinate normalization — adjust if your card differs.",
+ "dependencies": {
+  "runtime": [
+   "three",
+   "@react-three/fiber"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 419,
+ "tags": [
+  "shader",
+  "gradient",
+  "three-js",
+  "r3f",
+  "glsl",
+  "noise",
+  "domain-warping",
+  "ripples",
+  "generative-art",
+  "advanced"
+ ],
+ "similar_components": [
+  "daniel__designs/3d-ascii-model-viewer"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "uid": "starc007/components/starc007/be-ui-file-upload",
+ "name": "be-ui-file-upload",
+ "slug": "be-ui-file-upload",
+ "author": "starc007",
+ "source_path": "components/starc007/starc007__be-ui-file-upload.tsx",
+ "url": "https://21st.dev/@starc007/components/be-ui-file-upload",
+ "preview_url": "https://cdn.21st.dev/larsen66/be-ui-file-upload/default/preview.1782311994798.png",
+ "video_url": "https://cdn.21st.dev/larsen66/be-ui-file-upload/default/video.1782311994798.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 25,
+ "created_at": "2026-06-24T14:33:37.609844",
+ "original_prompt": "",
+ "what_it_does": "A dropzone + queue file-upload component with drag-and-drop, file-type icons, per-file progress bars, status badges (queued/uploading/success/error), retry and remove actions. Two variants (default horizontal, centered) and controllable or uncontrolled state.",
+ "design_language": "Clean shadcn-flavoured upload surface: rounded-3xl dashed border dropzone with UploadCloud icon, rounded-2xl queue items with file-type-coloured leading icons, hairline progress bars. Motion enters/exits rows with translateY and layout animations.",
+ "aesthetic": "SaaS file upload with progress queue.",
+ "components_breakdown": [
+  "FileUpload — main exported component with dropzone, hidden input, queue",
+  "FileUploadRow — per-item card with leading icon, name, meta, status, progress bar",
+  "StatusIcon — animated icon swap across statuses with sr-only label",
+  "createFileUploadItem — helper to build an item from a File",
+  "useControllableUpload — controlled/uncontrolled queue state hook"
+ ],
+ "key_features": [
+  "Drag-and-drop with drag-depth counter to prevent flicker",
+  "File-type detection (image, video, audio, archive, spreadsheet, text, code)",
+  "Per-item status: queued, uploading, success, error",
+  "Progress bar via scaleX with reduced-motion fallback",
+  "Retry button on error items; remove button on all items",
+  "maxFiles, multiple, accept, disabled props",
+  "Controlled or uncontrolled value via value/onValueChange",
+  "aria-label on file input, role=progressbar on each progress bar"
+ ],
+ "interactions": [
+  "Click dropzone opens file picker",
+  "Drag files over to highlight border",
+  "Drop adds files to queue",
+  "Click remove (X) to remove an item",
+  "Click retry (RotateCcw) on error items",
+  "Hover dropzone shows border-foreground/40"
+ ],
+ "when_to_use": [
+  "Document/media upload in SaaS apps",
+  "Form attachments with progress feedback",
+  "Anywhere a queue of uploads needs management",
+  "Drag-drop friendly desktop workflows"
+ ],
+ "when_not_to_use": [
+  "Single-image avatars (overkill)",
+  "Sites needing chunked/resumable uploads — this is UI only, no actual upload"
+ ],
+ "accessibility_notes": "Hidden file input has aria-label='Upload files'. Each progress bar has role=progressbar with aria-valuemin/max/now and aria-label. Remove buttons have aria-label='Remove {filename}'. Status icons include sr-only label text.",
+ "customization_guide": "Pass items via value/onValueChange for controlled state, or let it self-manage with onFilesAdded/onRemove/onRetry callbacks. Configure accept, multiple, maxFiles, disabled. Override styles via classNames (root/dropzone/queue/item/leading/content/name/meta/progress/action). Set variant='centered' for the vertical layout.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 713,
+ "tags": [
+  "file-upload",
+  "dropzone",
+  "drag-and-drop",
+  "progress",
+  "framer-motion",
+  "lucide-react",
+  "tailwind",
+  "saas",
+  "queue",
+  "reduced-motion",
+  "design-system",
+  "accessibility"
+ ],
+ "similar_components": [
+  "suraj-xd/google-drive-uploader-toast",
+  "suraj-xd/claude-style-ai-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

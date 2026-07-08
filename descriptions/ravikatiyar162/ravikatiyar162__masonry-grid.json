@@ -1,0 +1,81 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/masonry-grid",
+ "name": "masonry-grid",
+ "slug": "masonry-grid",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__masonry-grid.tsx",
+ "url": "https://21st.dev/@ravikatiyar162/masonry-grid",
+ "preview_url": "https://cdn.21st.dev/ravikatiyar162/masonry-grid/default/preview.1758194295473.png",
+ "video_url": "https://cdn.21st.dev/ravikatiyar162/masonry-grid/default/video.1758194295473.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 26,
+ "likes": 0,
+ "bookmarks": 93,
+ "created_at": "2025-09-19T15:31:35.473",
+ "original_prompt": null,
+ "what_it_does": "A generic masonry grid that lays out items using CSS columns (with break-inside-avoid) and renders each item through a renderItem callback wrapped in a GridItem that tracks the mouse and applies a 3D rotateX/rotateY parallax tilt. The container reveals its children with a staggered fade-and-rise animation when 20% of it scrolls into view, and tapping an item scales it down briefly.",
+ "design_language": "Playful 3D-tilt Pinterest-style masonry with CSS multi-column layout, perspective-based card rotation that follows the cursor, and spring-smoothed transforms. The container is role=list/listitem for accessibility while remaining visually loose.",
+ "aesthetic": "Portfolio / gallery masonry with hover parallax.",
+ "components_breakdown": [
+  "GridItem: internal wrapper tracking normalized mouse position and applying spring-driven rotateX/rotateY with preserve-3d",
+  "MasonryGrid: generic container using useInView to trigger staggered child variants and column gap for masonry layout"
+ ],
+ "key_features": [
+  "Generic over item type T with renderItem callback",
+  "CSS columns with configurable gap and staggerDelay",
+  "3D parallax tilt following the mouse via useMotionValue + useSpring",
+  "whileTap scale-down feedback",
+  "Scroll-triggered staggered entrance via useInView"
+ ],
+ "interactions": [
+  "Hover: each card tilts toward the cursor with spring smoothing",
+  "Tap: card scales to 0.95",
+  "Scroll into view: children stagger in (opacity+y+scale)"
+ ],
+ "when_to_use": [
+  "Image galleries and portfolios",
+  "Blog or article masonry layouts",
+  "Product discovery feeds with varied card heights",
+  "Lookbooks and inspiration boards"
+ ],
+ "when_not_to_use": [
+  "Strictly-aligned card grids (masonry layout is intentional)",
+  "Mobile-first screens where 3D tilt adds jank without value",
+  "Accessibility-critical lists where tilt motion must be disabled"
+ ],
+ "accessibility_notes": "Uses role='list' and role='listitem' for semantic grouping, but the 3D tilt and entrance animations have no prefers-reduced-motion guard so they will run for all users.",
+ "customization_guide": "Pass `items`, a `renderItem` callback, and optional `className`, `gap` (CSS length) and `staggerDelay`. To disable parallax replace GridItem with a plain wrapper; to change tilt intensity edit the useTransform ranges.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 146,
+ "tags": [
+  "masonry",
+  "grid",
+  "gallery",
+  "parallax",
+  "3d-tilt",
+  "framer-motion",
+  "scroll-animation",
+  "hover-animation",
+  "portfolio",
+  "image-grid"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

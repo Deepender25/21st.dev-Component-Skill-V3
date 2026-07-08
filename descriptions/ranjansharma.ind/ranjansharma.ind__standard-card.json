@@ -1,0 +1,98 @@
+{
+ "uid": "ranjansharma.ind/components/ranjansharma.ind/standard-card",
+ "name": "standard-card",
+ "slug": "standard-card",
+ "author": "ranjansharma.ind",
+ "source_path": "components/ranjansharma.ind/ranjansharma.ind__standard-card.tsx",
+ "url": "https://21st.dev/@ranjansharma.ind/components/standard-card",
+ "preview_url": "https://cdn.21st.dev/ranjansharma.ind/standard-card/default/preview.1782988323921.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 11,
+ "created_at": "2026-06-30T06:39:18.949354",
+ "original_prompt": "Pre-built card carousel components — 3D-tilt cards with cursor spotlight, snap scroll, and custom navigation.",
+ "what_it_does": "A dark full-screen carousel of 3 feature cards (Visionary UI, Fortified Core, Neural Speed) that tilt in 3D toward the cursor (rotateX/rotateY via framer-motion useSpring), with content translated forward in Z (translateZ(50px)). A custom cursor-follow radial spotlight + noise texture overlay the whole page. Custom prev/next nav buttons scroll the carousel by 80% viewport width. Header has a pill badge, a giant 'The Standard.' gradient headline, and subtext.",
+ "design_language": "Premium dark SaaS aesthetic — #0a0a0a bg, white-to-gray-500 bg-clip-text gradient headline, glassmorphic pill badge with white pulse dot, 4xl-8xl black tracking-tighter type. Cards are white with rounded-4xl, translateZ(50px) content, and a hover-appearing blur shadow beneath. Cursor spotlight is a 600px radial gradient that follows mouse.",
+ "aesthetic": "Dark SaaS card carousel with 3D-tilt cards and cursor spotlight.",
+ "components_breakdown": [
+  "Component (default export) — full page with header, spotlight, carousel, nav buttons, cards",
+  "Card (internal) — single 3D-tilt card with framer-motion useSpring + useTransform for rotateX/rotateY",
+  "useLenis (internal) — stub that sets documentElement scrollBehavior (real Lenis would go here)",
+  "cards data — 3 items: Visionary UI, Fortified Core, Neural Speed with Layout/Shield/Zap icons"
+ ],
+ "key_features": [
+  "3 cards with 3D tilt toward cursor (rotateX/rotateY via useSpring + useTransform, ±10deg)",
+  "Card content translated forward in Z (translateZ(50px)) for depth",
+  "Cursor-follow radial spotlight (600px circle, rgba(255,255,255,0.06)) behind content",
+  "Grainy noise overlay (opacity 0.03, mix-blend-overlay) on top of everything",
+  "Custom prev/next nav buttons scroll carousel by 80% viewport width",
+  "Snap-x snap-mandatory carousel with no-scrollbar styling",
+  "Header: pulse-dot pill badge + giant gradient 'The Standard.' headline + subtext",
+  "Each card: icon chip (flips black/white on hover), title, description, 'Discover More' link with arrow",
+  "Staggered whileInView reveal per card (0.15s delay each)",
+  "Lenis smooth-scroll stub (only sets scrollBehavior; real Lenis not imported)"
+ ],
+ "interactions": [
+  "Move mouse anywhere: page-wide radial spotlight follows",
+  "Move mouse over a card: card tilts in 3D toward cursor; icon chip flips color; shadow appears beneath",
+  "Mouse leave card: tilt resets",
+  "Click prev/next nav buttons: carousel scrolls 80% viewport width",
+  "On scroll into view: cards fade-slide up with stagger",
+  "Animated arrow icon (translateX 0→5→0 loop)"
+ ],
+ "when_to_use": [
+  "Premium SaaS / product landing pages with feature showcases",
+  "Agency / studio portfolios wanting 3D card depth",
+  "Anywhere a cursor spotlight + tilt cards add premium feel",
+  "Apps already using framer-motion + lucide-react"
+ ],
+ "when_not_to_use": [
+  "Mobile UIs (3D tilt is mouse-driven; spotlight is desktop-only via hidden md:block)",
+  "Apps without framer-motion (uses useMotionValue, useSpring, useTransform, motion)",
+  "Performance-critical pages (mousemove + 3D transforms + spotlight overlay per frame)"
+ ],
+ "accessibility_notes": "Cursor spotlight is hidden on mobile (hidden md:block) — good. Cards are real divs with semantic h3/p. Nav buttons are real <button>s. 'Discover More' link has an animated underline. No aria-label on the nav buttons. The 3D tilt is decorative — keyboard users see static cards. The custom cursor (cursor-none on card) hides the system cursor which can be disorienting.",
+ "customization_guide": "cards data array (Visionary UI / Fortified Core / Neural Speed) drives the carousel — edit title/description/Icon. The Card's tilt range (±10deg), translateZ depth (50px), and shadow opacity are inline in the Card component. The spotlight size (600px) and color (rgba(255,255,255,0.06)) are inline in the spotlight div. The noise.svg URL is from grainy-gradients.vercel.app — host your own for production. To wire real Lenis, install the package and replace the useLenis stub.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 266,
+ "tags": [
+  "carousel",
+  "card",
+  "3d-tilt",
+  "cursor-spotlight",
+  "dark-mode",
+  "saas",
+  "marketing",
+  "framer-motion",
+  "tailwind",
+  "shadcn",
+  "premium",
+  "interactive"
+ ],
+ "similar_components": [
+  "quantvansh/carousel-navigator",
+  "rahil1202/prisma-hero",
+  "pulseawan/image-expansion"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

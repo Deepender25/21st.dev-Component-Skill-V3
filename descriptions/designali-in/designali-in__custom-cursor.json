@@ -1,0 +1,90 @@
+{
+ "uid": "designali-in/components/designali-in/custom-cursor",
+ "name": "custom-cursor",
+ "slug": "custom-cursor",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__custom-cursor.tsx",
+ "url": "https://21st.dev/@aliimam/components/custom-cursor",
+ "preview_url": "https://cdn.21st.dev/designali-in/custom-cursor/default/preview.1755583185305.png",
+ "video_url": "https://cdn.21st.dev/designali-in/custom-cursor/default/video.1755583185305.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 17,
+ "likes": 0,
+ "bookmarks": 22,
+ "created_at": "2025-08-19T05:59:51.025194",
+ "original_prompt": "The component accepts props for cursor type selection, colors, and sizing, with all styles implemented inline as requested. It includes all six cursor variations: arrow-pointer, big-circle, ring-dot, circle-and-dot, glitch-effect, and motion-blur, each with their unique animations and hover effects.",
+ "what_it_does": "Replaces the native cursor (body cursor: none) with one of six custom cursor variants: arrow-pointer (rotates to follow movement direction), big-circle (inverted backdrop circle that scales 2.5× on hover over interactive elements), ring-dot (ring with inner dot that enlarges on hover), circle-and-dot (border circle with trailing shadow dot), glitch-effect (RGB-split box-shadow that offsets with movement), or motion-blur (SVG circle with directional gaussian blur filter). Mouse position, hover state over interactive elements (a/button/.cursor-hover), and click scale are tracked.",
+ "design_language": "Six distinct cursor aesthetics — from skeuomorphic SVG arrow to glitch RGB-split to motion-blur SVG. All inline-styled with translate3d transforms, backdrop-filter invert, and box-shadow layering. z-index 2147483647 ensures it floats above everything.",
+ "aesthetic": "Six-variant custom cursor with hover-reactive states.",
+ "components_breakdown": [
+  "CustomCursor: exported component with cursorType, color, size, glitchColorB, glitchColorR props",
+  "positionState ref: tracks pointerX/Y, previousPointerX/Y, distance, angle, angleDisplace for rotation math",
+  "handleMouseMove: updates position, computes distance, detects interactive hover (a/button/onclick/.cursor-hover)",
+  "handleClick: scales cursor to 0.75 for 35ms",
+  "calculateRotation: atan2-based angle with displace tracking for arrow and circle-and-dot variants",
+  "renderArrowPointer / renderBigCircle / renderRingDot / renderCircleAndDot / renderGlitchEffect / renderMotionBlur: per-variant render functions",
+  "renderCursor: switch on cursorType"
+ ],
+ "key_features": [
+  "Six cursor variants: arrow-pointer, big-circle, ring-dot, circle-and-dot, glitch-effect, motion-blur",
+  "Hover detection over a/button/onclick/.cursor-hover triggers variant-specific scaling",
+  "Click scale-to-0.75 feedback",
+  "Arrow and circle-and-dot variants rotate to follow movement direction",
+  "Glitch variant RGB-splits based on movement delta",
+  "Motion-blur variant uses SVG feGaussianBlur with directional stdDeviation",
+  "Configurable color, size, glitch colors",
+  "Body cursor:none + z-index max"
+ ],
+ "interactions": [
+  "Mousemove positions and (for some variants) rotates the cursor",
+  "Hover over a/button/.cursor-hover triggers scaling",
+  "Click triggers a 35ms scale-to-0.75"
+ ],
+ "when_to_use": [
+  "Creative portfolios or agency sites wanting a distinctive cursor identity",
+  "Interactive product demos where cursor feedback enhances UX",
+  "Showcase pages demonstrating custom-cursor variations"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical apps — replacing the native cursor harms usability for many users",
+  "Apps where users need precise pointing (form fields, drag targets)",
+  "Mobile-only contexts — touch devices don't have a cursor"
+ ],
+ "accessibility_notes": "Replacing the native cursor with `body cursor: none` is an accessibility risk — users with motor impairments or using magnifiers may struggle. The component does not respect prefers-reduced-motion. Provide a way to disable it. Hover detection only covers a/button/onclick/.cursor-hover — many interactive elements (role=button divs, inputs) won't trigger the hover state.",
+ "customization_guide": "Pick `cursorType` from the six variants and tune `color`, `size`, `glitchColorB`, `glitchColorR` via props. Add the `cursor-hover` class to non-a/button interactive elements to trigger hover scaling. The 250ms opacity transition and 100ms transform transition are in getBaseStyle.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 342,
+ "tags": [
+  "cursor",
+  "custom-cursor",
+  "interactive",
+  "mouse-tracking",
+  "hover",
+  "glitch",
+  "motion-blur",
+  "client-only",
+  "accessibility-risk"
+ ],
+ "similar_components": [
+  "designali-in/svg-follower",
+  "designali-in/interactive-light"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

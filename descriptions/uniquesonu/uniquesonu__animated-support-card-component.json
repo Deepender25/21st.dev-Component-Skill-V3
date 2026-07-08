@@ -1,0 +1,91 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/animated-support-card-component",
+ "name": "animated-support-card-component",
+ "slug": "animated-support-card-component",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__animated-support-card-component.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/animated-support-card-component",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/animated-support-card-component/default/preview.1755223440169.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 461,
+ "likes": 0,
+ "bookmarks": 272,
+ "created_at": "2025-08-14T13:24:01.929912",
+ "original_prompt": null,
+ "what_it_does": "A support card with a typewriter effect: an 'EXAMPLE:' line cycles through four question examples every 5.5s, each character typing in with a small black box overlay that fades [0,1,0] to simulate a cursor. After typing, the text fades out before the next example. The card has a tag, headline, body copy, typewriter section, and a 'Contact Support' button.",
+ "design_language": "Editorial support card — uppercase tag + hairline divider, large leading-relaxed body text, uppercase 'EXAMPLE:' typewriter line with a small black square bullet, and a full-width bordered CTA button that swaps to filled on hover. Neutral-700/300 dividers and neutral-950 fills.",
+ "aesthetic": "Editorial support card with typewriter example cycling.",
+ "components_breakdown": [
+  "Example — exported wrapper, renders BlockInTextCard with hardcoded tag, text, and 4 examples",
+  "BlockInTextCard — card layout with tag, hairline divider, body text, Typewrite section, and CTA button",
+  "Typewrite — owns exampleIndex state and a 5.5s interval that cycles examples",
+  "Per-letter typing — motion.span per character with nested opacity-in motion.span (delay i*0.025)",
+  "Cursor box — absolute black motion.span that fades [0,1,0] per letter (BOX_FADE_DURATION 0.125)",
+  "Text fade-out — outer motion.span fades opacity 1 -> 0 at FADE_DELAY 5s after typing starts",
+  "Timing constants — LETTER_DELAY 0.025, FADE_DELAY 5, MAIN_FADE_DURATION 0.25, SWAP_DELAY 5.5s"
+ ],
+ "key_features": [
+  "Cycles through 4 example questions every 5.5s",
+  "Per-letter typing with 0.025s delay between letters",
+  "Per-letter cursor box (black square) that fades [0,1,0]",
+  "Whole example fades out at 5s before the next swap",
+  "Uppercase 'EXAMPLE:' prefix with a small black square bullet",
+  "CTA button with hover swap to neutral-950 fill + neutral-100 text"
+ ],
+ "interactions": [
+  "Examples auto-cycle every 5.5s",
+  "Each example types in letter-by-letter",
+  "A cursor box fades in/out per letter as it types",
+  "The whole example fades out before the next swap",
+  "Hovering the CTA swaps to filled black"
+ ],
+ "when_to_use": [
+  "Support or FAQ cards that want a typewriter effect to draw attention",
+  "Sections where rotating example questions help users understand the offering",
+  "Pages already using framer-motion",
+  "Editorial layouts with hairline dividers and uppercase tags"
+ ],
+ "when_not_to_use": [
+  "Pages without framer-motion installed",
+  "Sections where the typewriter motion would feel slow (5.5s per example)",
+  "Accessibility-critical contexts where the changing text needs aria-live"
+ ],
+ "accessibility_notes": "The card uses semantic p and button elements, but the cycling typewriter text has no aria-live, so screen-reader users may miss the example swaps. The cursor box is decorative. The 5.5s cycle could be disorienting for some users.",
+ "customization_guide": "Pass tag, text (ReactNode), and examples (string[]) to BlockInTextCard. The timing constants (LETTER_DELAY 0.025, FADE_DELAY 5, SWAP_DELAY 5.5) are at the top of the file. The CTA button's hover-swap classes are inline.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 119,
+ "tags": [
+  "support-card",
+  "typewriter",
+  "text-animation",
+  "framer-motion",
+  "editorial",
+  "faq",
+  "marketing",
+  "cycling"
+ ],
+ "similar_components": [
+  "uniquesonu/modern-animated-multi-words",
+  "uniquesonu/animated-text-with-staggered-effect",
+  "uniquesonu/currency-transfer-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

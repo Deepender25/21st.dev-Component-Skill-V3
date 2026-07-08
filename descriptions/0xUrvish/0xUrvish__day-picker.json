@@ -1,0 +1,93 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/day-picker",
+ "name": "day-picker",
+ "slug": "day-picker",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__day-picker.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/day-picker",
+ "preview_url": "https://cdn.21st.dev/larsen66/day-picker/default/preview.1773296227059.png",
+ "video_url": "https://cdn.21st.dev/larsen66/day-picker/demos/default/video-smart.1773300252148.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 12,
+ "likes": 0,
+ "bookmarks": 122,
+ "created_at": "2026-03-11T23:44:39.137626",
+ "original_prompt": "An animated day picker calendar component.",
+ "what_it_does": "A frequency + day-of-week picker in a small rounded card. The user picks a frequency (Daily, Weekly, Monthly, Yearly) from a pill segmented control; selecting Weekly reveals a second row with Sun-Sat buttons. Each selection uses shared-element layoutId pills (one for the frequency, another for the day) that spring between options. A primary check-button confirms the choice, morphing into an unfold icon when collapsed.",
+ "design_language": "Compact settings-card aesthetic with rounded-3xl/24px corners, muted background, and segmented-control pills. Active option uses bg-secondary text-foreground with a layoutId 'optionToSelect' (frequency) and 'dayOptions' (day) background that springs between selections. Spring physics (damping 30, stiffness 400, mass 1) shared throughout. The check-button uses bg-primary text-primary-foreground for emphasis.",
+ "aesthetic": "Compact frequency + weekday picker with shared-element pills.",
+ "components_breakdown": [
+  "TwentyThreeFour: exported function; manages day, option, isOptionOpen, isSelectorOpen",
+  "days: static array of weekday abbreviations (Sun-Sat)",
+  "options: static array of frequency labels (Daily, Weekly, Monthly, Yearly)",
+  "springTransition: shared spring config (damping 30, stiffness 400, mass 1)"
+ ],
+ "key_features": [
+  "Frequency segmented control with layoutId 'optionToSelect' background spring",
+  "Collapsed state shows the chosen frequency (and weekday if Weekly) with an unfold icon",
+  "Expanded state shows all four frequencies plus a primary check-button to confirm",
+  "Weekly selection reveals a day-of-week row with layoutId 'dayOptions' spring",
+  "Blur-in/out transitions on opening and closing",
+  "Staggered blur-in for day buttons (0.03s delay per day)"
+ ],
+ "interactions": [
+  "Click the collapsed pill: opens frequency options",
+  "Click a frequency: selects it; reveals day-of-week row if Weekly",
+  "Click a weekday: selects it",
+  "Click the check-button: closes the picker",
+  "Click outside (when expanded): no handler — picker stays open until check is clicked"
+ ],
+ "when_to_use": [
+  "Recurrence pickers for tasks, reminders, or schedules",
+  "Compact settings cards where frequency + day needs to fit in a small space",
+  "Anywhere a polished segmented control with shared-element animation fits",
+  "Showcases for layoutId-based pill indicators"
+ ],
+ "when_not_to_use": [
+  "Date pickers needing full calendar grid (only day-of-week, not date)",
+  "Forms requiring click-outside-to-close (this picker requires explicit confirm)",
+  "Apps where the picker should persist expanded for visibility"
+ ],
+ "accessibility_notes": "Options and days are motion.div elements with onClick, not buttons — no keyboard activation, no role='radiogroup' or 'radio', no aria-checked. The check-button is a motion.div with onClick, also not a real button. Significant a11y work needed for production use.",
+ "customization_guide": "Edit the options array to change frequency labels (Daily, Weekly, Monthly, Yearly). Edit days for locale-specific abbreviations. The day-of-week row only appears when option === 'Weekly' — adjust the conditional to show it for other options. Spring config (damping 30, stiffness 400, mass 1) controls all motion. The check-button uses bg-primary; recolor via Tailwind primary token.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 225,
+ "tags": [
+  "day-picker",
+  "frequency-picker",
+  "segmented-control",
+  "settings",
+  "framer-motion",
+  "layout-animation",
+  "spring",
+  "shared-element",
+  "hugeicons",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/pricing-card",
+  "0xUrvish/discrete-tab",
+  "0xUrvish/inline-edit"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

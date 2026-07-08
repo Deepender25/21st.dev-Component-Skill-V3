@@ -1,0 +1,87 @@
+{
+ "uid": "designali-in/components/designali-in/particle-canvas-1",
+ "name": "particle-canvas-1",
+ "slug": "particle-canvas-1",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__particle-canvas-1.tsx",
+ "url": "https://21st.dev/@aliimam/components/particle-canvas-1",
+ "preview_url": "https://cdn.21st.dev/designali-in/particle-canvas-1/default/preview.1758119784614.png",
+ "video_url": "https://cdn.21st.dev/designali-in/particle-canvas-1/default/video.1758119784614.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 11,
+ "likes": 0,
+ "bookmarks": 192,
+ "created_at": "2025-09-17T14:36:34.144535",
+ "original_prompt": "Particle Canvas, you can customize this",
+ "what_it_does": "Renders a WebGL-based particle fountain where up to maxParticles circles spawn at the center (or at the cursor) and float upward with gravity, fading via a per-particle time scalar. Each particle is drawn as six triangles forming a hexagonal circle and colored through a custom fragment shader that animates the hue over the tick uniform, producing a continuously cycling rainbow. The canvas is transparent and pointer-events:none so it overlays any content.",
+ "design_language": "WebGL fireworks/fountain aesthetic with HSV rainbow cycling driven by a GLSL fragment shader. Lightweight, additive particle bursts that look like an animated confetti or fire-spark effect.",
+ "aesthetic": "WebGL rainbow particle fountain.",
+ "components_breakdown": [
+  "ParticleCanvas: WebGL canvas component managing the GL program, buffers, and animation loop",
+  "Helper: shader-creation utilities plus inline vertex/fragment shader source (HSV-to-RGB hue cycling)",
+  "Particle (factory): resets at center/cursor, has velocity, gravity, and time; emits circle triangle data",
+  "getCircleTriangles: tessellates a circle into six triangles for batched drawArrays"
+ ],
+ "key_features": [
+  "WebGL rendering with custom vertex + fragment shaders",
+  "HSV hue cycling driven by a tick uniform in the fragment shader",
+  "Particles fade and grow over time, then reset when off-screen",
+  "Mouse move repositions the spawn origin",
+  "Transparent background and pointer-events:none for overlay usage",
+  "Configurable maxParticles, particleSizeMin/Max, and speedScale"
+ ],
+ "interactions": [
+  "Move the mouse to reposition the particle spawn point",
+  "Auto-loops continuously"
+ ],
+ "when_to_use": [
+  "Hero sections that need a vibrant, GPU-driven particle effect",
+  "Celebration or launch pages with confetti-like motion",
+  "Creative portfolios showcasing WebGL shader work"
+ ],
+ "when_not_to_use": [
+  "Devices without WebGL support",
+  "Pages that need to keep GPU usage minimal"
+ ],
+ "accessibility_notes": "Purely decorative canvas with pointer-events:none — does not intercept input. Mark aria-hidden and respect prefers-reduced-motion externally since the loop runs continuously.",
+ "customization_guide": "Tune maxParticles, particleSizeMin, particleSizeMax, and speedScale via props. The shader hue-cycling and physics constants (gravity, friction) are hardcoded in the component and would need direct edits to change.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 231,
+ "tags": [
+  "webgl",
+  "canvas",
+  "background-effect",
+  "particle-system",
+  "shader",
+  "rainbow",
+  "interactive",
+  "mouse-tracking",
+  "generative-art",
+  "hero"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

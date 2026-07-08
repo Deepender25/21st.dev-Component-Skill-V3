@@ -1,0 +1,87 @@
+{
+ "uid": "tom_ui/components/tom_ui/special-text",
+ "name": "special-text",
+ "slug": "special-text",
+ "author": "tom_ui",
+ "source_path": "components/tom_ui/tom_ui__special-text.tsx",
+ "url": "https://21st.dev/@tom_ui/components/special-text",
+ "preview_url": "https://cdn.21st.dev/larsen66/special-text/default/preview.1773097910792.png",
+ "video_url": "https://cdn.21st.dev/larsen66/special-text/default/video.1773097910792.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 105,
+ "likes": 0,
+ "bookmarks": 725,
+ "created_at": "2026-03-09T23:12:31.258977",
+ "original_prompt": "Animated text with scramble effect.",
+ "what_it_does": "Animates a string through a two-phase scramble reveal: phase one cycles random characters from a fixed pool (`_!X$0-+*#`) progressively filling the target length, then phase two reveals the real text character-by-character while continuing to scramble unrevealed positions. The animation can be triggered immediately or when the element scrolls into view via `motion/react`'s `useInView`, with configurable speed and start delay.",
+ "design_language": "Monospaced terminal-text effect reminiscent of hacker/movie decryption sequences, using `font-mono` and tight `leading-5` line height. The aesthetic is techy, glitch-forward, and code-editor adjacent.",
+ "aesthetic": "terminal scramble, hacker-decode, retro-code",
+ "components_breakdown": [
+  "SpecialText — main animated span with inView/delay/speed props",
+  "getRandomChar — helper picking a non-repeating char from the scramble pool",
+  "runPhase1 / runPhase2 — interval-driven reveal phases"
+ ],
+ "key_features": [
+  "Two-phase scramble reveal (random fill, then progressive decode)",
+  "Optional viewport-trigger via `useInView` with `once` toggle",
+  "Configurable tick speed and start delay in seconds",
+  "Avoids repeating the same random char twice in a row",
+  "Re-runs when target text changes"
+ ],
+ "interactions": [
+  "Scroll into view: optionally triggers animation once",
+  "Idle: progressive reveal until final text is shown"
+ ],
+ "when_to_use": [
+  "Developer tooling landing pages and CLI product heroes",
+  "Loading states that benefit from a 'decryption' vibe",
+  "Headlines where a techy, glitchy reveal reinforces the brand",
+  "Cybersecurity, cryptography, or AI product marketing"
+ ],
+ "when_not_to_use": [
+  "Long-form reading where scrambling hurts comprehension",
+  "Accessibility-critical content where users need immediate text",
+  "Pages where reduced motion must be honored (no guard present)"
+ ],
+ "accessibility_notes": "Uses a real `<span>` with the final text revealed, but during animation the content is randomized characters that screen readers may announce as noise. No `aria-label` override or `prefers-reduced-motion` handling is provided.",
+ "customization_guide": "Tune `speed` (ms per tick) and `delay` (seconds) to control pacing; toggle `inView` and `once` for scroll-triggered reveals. Replacing the `RANDOM_CHARS` pool or the phase logic would require editing the source internals.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 180,
+ "tags": [
+  "text-effect",
+  "scramble",
+  "decode",
+  "animation",
+  "framer-motion",
+  "terminal",
+  "monospace",
+  "glitch",
+  "developer",
+  "hero",
+  "reveal",
+  "motion-react"
+ ],
+ "similar_components": [
+  "tom_ui/shimmer-text",
+  "tom_ui/highlighted-text",
+  "tom_ui/gradient-wave-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

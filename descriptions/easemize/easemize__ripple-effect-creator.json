@@ -1,0 +1,85 @@
+{
+ "uid": "easemize/components/easemize/ripple-effect-creator",
+ "name": "ripple-effect-creator",
+ "slug": "ripple-effect-creator",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__ripple-effect-creator.tsx",
+ "url": "https://21st.dev/@easemize/components/ripple-effect-creator",
+ "preview_url": "https://cdn.21st.dev/easemize/ripple-effect-creator/default/preview.1755663277111.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2,
+ "likes": 0,
+ "bookmarks": 9,
+ "created_at": "2025-08-20T04:14:23.104808",
+ "original_prompt": "Add beautiful, performant ripple animations to any React element with zero configuration. Ripple Effect Generator brings Material Design's signature touch feedback to your components with intelligent sizing that ensures perfect coverage from any click point. This component can create a customized ripple effect on anything",
+ "what_it_does": "A versatile ripple wrapper that adds JS-driven click ripples to any child element using two strategies: a smart wrapper for void elements (img/input/br/etc.) that inherits the child's className for border-radius matching, or cloneElement for regular elements that injects the ripple overlay as a child. Ripple color defaults to a theme-aware OKLCH variable with light/dark variants; ripples spawn at click position and scale-fade via Web Animations API keyframes.",
+ "design_language": "Material-style ripple overlay with theme-aware OKLCH color (light: 0.145 0 0 / 0.3, dark: 0.985 0 0 / 0.4). The wrapper inherits the child's className so ripples match the element's border-radius. Scale-and-fade keyframes (0.3 → 0 opacity) over a configurable duration.",
+ "aesthetic": "Universal ripple overlay that can wrap any element — flexible and theme-aware.",
+ "components_breakdown": [
+  "RippleEffect — exported wrapper component",
+  "RippleOverlay — inner component rendering the ripple span stack",
+  "createRipple — computes ripple size/position from container rect and click point",
+  "VOID_ELEMENTS — set of HTML tags that can't have children (use smart-wrapper strategy)",
+  "rippleStyles — injected @keyframes js-ripple-animation + OKLCH color variables"
+ ],
+ "key_features": [
+  "Two strategies: smart-wrapper (void elements) or cloneElement (regular elements)",
+  "Wrapper inherits child's className for border-radius matching",
+  "Theme-aware OKLCH ripple color (light vs dark variants)",
+  "Configurable rippleColor, rippleDuration, disabled",
+  "Web Animations API scale-and-fade keyframes",
+  "Ripple cleanup via setTimeout after duration"
+ ],
+ "interactions": [
+  "Click anywhere on the wrapped element to spawn a ripple from the click point",
+  "Ripples scale from 0 to full size and fade out over rippleDuration (default 600ms)",
+  "Multiple ripples can stack (each gets a unique key)"
+ ],
+ "when_to_use": [
+  "Adding ripples to existing elements without restructuring",
+  "Apps that want a universal ripple wrapper for buttons, cards, images, inputs",
+  "Design systems needing theme-aware ripple color via CSS variables"
+ ],
+ "when_not_to_use": [
+  "Apps that prefer pure CSS :active states over JS-driven ripples",
+  "Performance-tight lists with many wrapped elements (per-click state + setTimeout)",
+  "Surfaces where the injected <style> tag could conflict"
+ ],
+ "accessibility_notes": "The ripple is purely decorative and pointer-events-none. When wrapping interactive elements, the underlying element retains its semantic role and keyboard behavior. The onClick chain is preserved (ripple fires, then the child's onClick).",
+ "customization_guide": "Pass any single React element as children. Override rippleColor (any CSS color or var), rippleDuration (ms), and disabled. The two strategies are auto-selected based on whether the child is a void element. Multiple children aren't supported (single child expected).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 158,
+ "tags": [
+  "ripple",
+  "wrapper",
+  "clone-element",
+  "click-animation",
+  "theme-aware",
+  "oklch",
+  "tailwind",
+  "universal",
+  "web-animations-api",
+  "flexible"
+ ],
+ "similar_components": [
+  "easemize/material-design-3-ripple",
+  "easemize/multi-type-ripple-buttons"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

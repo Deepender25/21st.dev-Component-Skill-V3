@@ -1,0 +1,103 @@
+{
+ "uid": "cinquinandy/components/cinquinandy/animated-hero-with-web-gl-glitter",
+ "name": "animated-hero-with-web-gl-glitter",
+ "slug": "animated-hero-with-web-gl-glitter",
+ "author": "cinquinandy",
+ "source_path": "components/cinquinandy/cinquinandy__animated-hero-with-web-gl-glitter.tsx",
+ "url": "https://21st.dev/@cinquinandy/components/animated-hero-with-web-gl-glitter",
+ "preview_url": "https://cdn.21st.dev/cinquinandy/animated-hero-with-web-gl-glitter/default/preview.1755809722660.png",
+ "video_url": "https://cdn.21st.dev/cinquinandy/animated-hero-with-web-gl-glitter/default/video.1755809722660.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-21T20:55:26.387723",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen animated background using a WebGL fragment shader that samples a procedurally generated noise texture at two scales and speeds, then raises the result to the 12th power to produce sharp, defined glitter sparkles. The plane fills the viewport via a React Three Fiber Canvas, fixed at z-50, opacity 0.5, mix-blend-mode lighten.",
+ "design_language": "Pure visual effect — no UI chrome, no typography. The shader uses a 3D simplex noise function for organic motion, then squares the result repeatedly to amplify only the brightest peaks into star-like sparkles. The background color is bound to hsl(var(--background)) so it inherits the host theme.",
+ "aesthetic": "Generative art / ambient decoration — feels like a shimmery particle field suitable as a layer behind hero content.",
+ "components_breakdown": [
+  "Component (default export) — top-level wrapper that mounts the GlitterFinal canvas in a full-screen div",
+  "GlitterFinal — fixed full-screen Canvas with the sparkles plane",
+  "SparklesPlane — R3F mesh with a ShaderMaterial that runs the glitter fragment shader",
+  "generateNoiseTexture — helper creating a 512×512 random RGBA DataTexture"
+ ],
+ "key_features": [
+  "WebGL fragment shader using 3D simplex noise (Ashima/Stefan Gustavson style)",
+  "Procedurally generated noise texture sampled at two scales/speeds",
+  "Pow(result, 12.0) for sharp, defined sparkles",
+  "Speed and intensity props propagated to the shader via uniforms",
+  "mix-blend-mode lighten so sparkles only brighten underlying content",
+  "Theme-aware background color via hsl(var(--background))",
+  "Fixed positioning at z-50 with opacity 0.5"
+ ],
+ "interactions": [
+  "No user interaction — fully autonomous ambient animation",
+  "Pointer-events-none so underlying content stays clickable"
+ ],
+ "when_to_use": [
+  "Hero or landing page ambient background layer",
+  "Generative-art portfolio pieces",
+  "Festive or celebratory site themes (sparkles, particles)",
+  "Demo or showcase backgrounds needing visual texture"
+ ],
+ "when_not_to_use": [
+  "Performance-critical or low-end device targets",
+  "Pages requiring strict reduced-motion support",
+  "Content-first pages where sparkles distract from text",
+  "As the only content — this is purely decorative"
+ ],
+ "accessibility_notes": "The component is decorative and uses pointer-events-none, but it has no explicit aria-hidden. There is no prefers-reduced-motion guard, so the sparkles animate continuously. Should be paired with a meaningful content layer for accessibility.",
+ "customization_guide": "Adjust speed and intensity props (defaults 0.75 and 5.0) to control animation speed and sparkle brightness. Edit the fragment shader source to change the look (e.g., tweak the pow exponent for sharper/softer sparkles). Override the wrapper className for layout tweaks.",
+ "dependencies": {
+  "runtime": [
+   "@react-three/fiber",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 215,
+ "tags": [
+  "background-effect",
+  "webgl",
+  "shader",
+  "three-js",
+  "react-three-fiber",
+  "simplex-noise",
+  "sparkles",
+  "glitter",
+  "ambient",
+  "generative"
+ ],
+ "similar_components": [
+  "cinquinandy/lightning-split",
+  "chowlol202/globe-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "--background",
+    "format": "css-var",
+    "role": "theme-token"
+   }
+  ],
+  "customizable_via": [
+   "css-variables"
+  ],
+  "customization_notes": "Uses CSS variables (--background). Override these in your globals.css to recolor.",
+  "color_count_detected": 1
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/icon-pagination",
+ "name": "icon-pagination",
+ "slug": "icon-pagination",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__icon-pagination.tsx",
+ "url": "https://21st.dev/@ruixenui/components/icon-pagination",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/icon-pagination/default/preview.1758446482275.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/icon-pagination/default/video.1758446482275.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 6,
+ "likes": 0,
+ "bookmarks": 7,
+ "created_at": "2025-09-21T09:21:26.235752",
+ "original_prompt": "This Icon-Based Contextual Pagination component transforms traditional pagination into an interactive, visually intuitive experience. Instead of showing just numbers, each page is represented by an icon or mini preview, giving users a clear visual cue of the content. The active page is highlighted with scale, color, and border effects, making it instantly recognizable. For large numbers of pages, the component intelligently uses ellipsis (...) to keep the interface compact while still showing nearby pages and first/last pages. Hovering over an icon displays a tooltip, providing additional context for that page. Navigation is made easy with previous and next arrows, and a built-in onChange callback allows the parent app to track the current page. Fully light and dark theme compatible, this component is ideal for modern dashboards, creative apps, or any interface where a visual, intuitive pagination system enhances user experience.",
+ "what_it_does": "Renders a pagination bar where each page is a circular icon button instead of a number, with the active page scaled up and tinted with the primary color. For large page counts it shows the first page, an ellipsis, a sliding window of nearby pages, another ellipsis, and the last page. Hovering any page icon reveals a tooltip label and the parent receives an onChange callback whenever the active page changes.",
+ "design_language": "Modern soft-UI with rounded-full icon buttons, generous gap spacing, and Tailwind utility-driven theming via shadcn primitives. The active state uses scale-110 plus a primary border to feel tactile, while inactive pages settle into muted gray chips that adapt to dark mode.",
+ "aesthetic": "Dashboard pagination control, clean and friendly with a hint of playfulness from the colored icon swatches.",
+ "components_breakdown": [
+  "IconPagination (default export) — main component holding active page state and rendering prev/next arrows plus the page icon row",
+  "PaginationItem (interface) — shape for a page icon: id, icon component, label",
+  "getIconItem — helper generating a colored square demo icon per page id",
+  "getVisiblePages — helper computing first/ellipsis/window/last page list around the active index"
+ ],
+ "key_features": [
+  "Icon-based page buttons instead of plain numbers",
+  "Ellipsis collapsing for very large total page counts",
+  "Active page highlighted with scale, primary background, and border",
+  "Tooltip on hover with the page label",
+  "Previous/next chevron arrows with disabled state at bounds",
+  "onChange callback fired via useEffect whenever active page changes",
+  "Light/dark theme aware through Tailwind dark: variants",
+  "Configurable maxVisible window and totalPages"
+ ],
+ "interactions": [
+  "Click a page icon to set it active and trigger onChange",
+  "Click prev/next chevrons to step one page at a time",
+  "Hover a page icon to show a top-aligned tooltip",
+  "Disabled arrows at first/last page prevent out-of-range navigation"
+ ],
+ "when_to_use": [
+  "Visual catalogs or galleries where each page maps to a thumbnail",
+  "Creative-tool dashboards that benefit from iconographic paging",
+  "Mobile-friendly lists needing compact pagination with context",
+  "Apps wanting a more discoverable alternative to numeric paging"
+ ],
+ "when_not_to_use": [
+  "Strictly numeric data tables where users search by page number",
+  "Accessibility-critical flows requiring native pagination semantics without custom ARIA wiring"
+ ],
+ "accessibility_notes": "Uses shadcn Button and Tooltip primitives which carry some baseline semantics, but page icons are not labelled with aria-label and the ellipsis is a plain div, so screen-reader users get limited context. Keyboard activation works through the underlying Button.",
+ "customization_guide": "Swap the demo getIconItem function with your own icon component per page to surface real previews. Tweak totalPages, maxVisible, and the active-state classes (scale, bg, border) for a different look. Restructuring would be needed if you want true numeric fallback or keyboard page jumping.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 141,
+ "tags": [
+  "pagination",
+  "icon",
+  "tooltip",
+  "shadcn",
+  "tailwind",
+  "dashboard",
+  "navigation",
+  "hover-animation",
+  "dark-mode",
+  "interactive"
+ ],
+ "similar_components": [
+  "ruixen.ui/stack-pagination",
+  "ruixen.ui/scroll-pagination",
+  "ruixen.ui/sliding-pagination"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

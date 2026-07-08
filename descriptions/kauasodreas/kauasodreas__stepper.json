@@ -1,0 +1,86 @@
+{
+ "uid": "kauasodreas/components/kauasodreas/stepper",
+ "name": "stepper",
+ "slug": "stepper",
+ "author": "kauasodreas",
+ "source_path": "components/kauasodreas/kauasodreas__stepper.tsx",
+ "url": "https://21st.dev/@kauasodreas/components/stepper",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a large rounded number stepper that the user drags vertically to increment or decrement within a min/max range. While dragging, the current number fades and shifts while a preview of the next number fades in from the opposite direction; once the drag passes a 130px threshold the value commits and the stepper springs back to center via anime.js. Up/down chevrons above and below brighten to indicate drag direction.",
+ "design_language": "Tactile, oversized numeric stepper (130×130px, 40px radius) on a full-height background-foreground canvas. Uses CSS variables (--foreground, --muted-foreground, --primary, --primary-foreground, --background) so it inherits the host theme; chevrons and borders provide directional affordance.",
+ "aesthetic": "physical, drag-driven numeric stepper for mobile-first forms",
+ "components_breakdown": [
+  "useStepperAnimation hook — anime.js animate() to spring the stepper back to translateY:0",
+  "Stepper — main component with pointer/touch drag handlers, value clamping, and dual-number fade/translate"
+ ],
+ "key_features": [
+  "Vertical drag-to-step with 130px threshold (OFFSET constant)",
+  "anime.js-driven spring-back to center on release or commit",
+  "Live preview of next value with crossfade and translateY",
+  "Configurable initialValue, min, max, step, and onChange callback",
+  "Mouse and touch event support with passive:false touchmove",
+  "Chevron color brightens based on drag direction"
+ ],
+ "interactions": [
+  "Press and drag up to increment, drag down to decrement",
+  "Drag past 130px threshold commits the step and springs back",
+  "Release before threshold snaps back without changing value",
+  "Chevrons brighten to indicate which direction will fire"
+ ],
+ "when_to_use": [
+  "Mobile-first forms needing a tactile numeric input",
+  "Quantity pickers on product pages",
+  "Tip or percentage selectors with discrete steps",
+  "Anywhere a slider feels too imprecise and +/- buttons feel too clicky"
+ ],
+ "when_not_to_use": [
+  "Desktop-only forms where scroll wheels and arrow keys are expected",
+  "Apps without anime.js as a dependency",
+  "Tight spaces — the 130px square plus chevrons needs room",
+  "Accessibility-critical inputs (no keyboard support out of the box)"
+ ],
+ "accessibility_notes": "The stepper is drag-only — there is no keyboard handler, no role='spinbutton', and no ARIA value text, making it inaccessible to keyboard and screen reader users. Production use should add keyboard arrow-key support and aria-valuenow/min/max.",
+ "customization_guide": "Pass initialValue, min, max and step to constrain the range, and an onChange callback to read the value. CSS variables drive theming so dropping it into a Tailwind theme or design-token system recolors automatically. Adjust OFFSET and NUMBER_SHIFT constants for sensitivity and animation distance.",
+ "dependencies": {
+  "runtime": [
+   "animejs",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 218,
+ "tags": [
+  "stepper",
+  "input",
+  "drag",
+  "animejs",
+  "lucide-react",
+  "tailwind",
+  "mobile-first",
+  "numeric",
+  "form",
+  "tactile",
+  "css-variables"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

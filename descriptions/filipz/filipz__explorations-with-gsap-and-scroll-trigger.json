@@ -1,0 +1,92 @@
+{
+ "uid": "filipz/components/filipz/explorations-with-gsap-and-scroll-trigger",
+ "name": "explorations-with-gsap-and-scroll-trigger",
+ "slug": "explorations-with-gsap-and-scroll-trigger",
+ "author": "filipz",
+ "source_path": "components/filipz/filipz__explorations-with-gsap-and-scroll-trigger.tsx",
+ "url": "https://21st.dev/@filipz/components/explorations-with-gsap-and-scroll-trigger",
+ "preview_url": "https://cdn.21st.dev/larsen66/explorations-with-gsap-and-scroll-trigger/default/preview.1753889780962.png",
+ "video_url": "https://cdn.21st.dev/larsen66/explorations-with-gsap-and-scroll-trigger/default/video.1753889780962.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 30,
+ "likes": 0,
+ "bookmarks": 97,
+ "created_at": "2025-07-30T15:36:27.670804",
+ "original_prompt": "Here is  Explorations with GSAP and Scroll Trigger component",
+ "what_it_does": "Renders NebulaCube, a full-viewport Three.js scene with a procedurally shaded rotating cube, custom GLSL shaders, a particle system, and a constellation-line layer that fades in as the user scrolls. GSAP ScrollTrigger drives scrollProgress, camera movement, and cube transforms across four narrative sections with poetic copy. Mouse movement influences particle drift, and clicking emits one of three particle effects (emit, whirlpool, or pulse wave).",
+ "design_language": "Cosmic editorial: a fullscreen nebula gradient shader backdrop, layered with a luminous wireframe cube and a drifting particle field. Sections stack vertically with oversized serif-feel titles and contemplative descriptions, evoking a dimensional-travel microsite. The aesthetic blends generative art with long-form scroll storytelling.",
+ "aesthetic": "immersive cosmic scroll-storytelling experience, generative-art hero",
+ "components_breakdown": [
+  "NebulaCube: top-level component that mounts the WebGL canvas and renders the four narrative sections plus footer",
+  "createStarTexture: builds a procedural radial-gradient star sprite on an offscreen canvas",
+  "vertexShader / fragmentShader: GLSL programs producing the nebula background tinted by iTime, iResolution, and scrollProgress",
+  "particleSystemRef / constellationSystemRef: THREE.Points objects whose positions and connecting lines are updated each frame",
+  "particleEffectsRef: emits burst, whirlpool, or pulse-wave effects on click"
+ ],
+ "key_features": [
+  "WebGLRenderer with custom GLSL vertex and fragment shaders",
+  "GSAP ScrollTrigger integration driving uniform scrollProgress and scene transforms",
+  "Procedurally generated star texture for point sprites",
+  "Dynamic constellation lines drawn between nearby particles after 60% scroll",
+  "Mouse-driven particle drift and click-triggered particle bursts",
+  "Proper disposal of geometries, materials, and renderer on unmount",
+  "Four-section vertical narrative with poetic copy"
+ ],
+ "interactions": [
+  "Scroll: triggers ScrollTrigger animations on the cube, camera, and particle opacity",
+  "Mousemove: nudges particle positions toward the cursor with a configurable influence factor",
+  "Click: randomly emits one of three particle effects (emitFromCube, createWhirlpool, emitPulseWave)",
+  "Window resize: updates camera aspect and renderer size"
+ ],
+ "when_to_use": [
+  "Immersive brand hero or product launch microsite with a narrative arc",
+  "Generative-art portfolio piece that showcases WebGL + GSAP skills",
+  "Marketing landing for sci-fi, astronomy, or experiential tech products",
+  "Demonstrating advanced scroll-driven 3D scene choreography"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive mobile contexts (WebGL + many particles + scroll triggers)",
+  "Content-first pages where decorative 3D would distract from copy",
+  "Projects without GLSL/shader authoring expertise for maintenance"
+ ],
+ "accessibility_notes": "The hero content relies entirely on visual 3D effects and has no ARIA roles or live regions for the dynamic canvas; section copy is rendered as plain h1/p elements which screen readers can access. No prefers-reduced-motion fallback is provided for the scroll-bound animations.",
+ "customization_guide": "Section titles and descriptions live in the JSX markup at the bottom of NebulaCube and can be edited directly. The shader uniforms (iTime, iResolution, scrollProgress) and particle settings (PARTICLE_MOUSE_INFLUENCE, counts, thresholds) are defined via refs near the top of the effect. Adjusting the GSAP timeline in the ScrollTrigger.create block changes how the cube and camera react to scroll.",
+ "dependencies": {
+  "runtime": [
+   "three",
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 850,
+ "tags": [
+  "three-js",
+  "gsap",
+  "scroll-animation",
+  "webgl",
+  "shaders",
+  "hero",
+  "particle-system",
+  "cosmic",
+  "immersive",
+  "narrative",
+  "background-effect"
+ ],
+ "similar_components": [
+  "filipz/set-of-animations-4",
+  "filipz/circle-animations-collection"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

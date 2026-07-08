@@ -1,0 +1,92 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/three-dwall-calendar",
+ "name": "three-dwall-calendar",
+ "slug": "three-dwall-calendar",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__three-dwall-calendar.tsx",
+ "url": "https://21st.dev/@ruixenui/components/three-dwall-calendar",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/three-dwall-calendar/default/preview.1757275090196.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-07T19:58:14.871885",
+ "original_prompt": null,
+ "what_it_does": "Renders a month grid of day cards arranged in a 3D-tilted wall that responds to mouse wheel and pointer-drag for rotation. Each day card displays its date, weekday, count of events, and blue dot markers for events that open a Popover with details and a delete button when clicked. A form below lets you add events (title + date) via callbacks.",
+ "design_language": "Spatial UI experiment — preserve-3d transforms, per-card translateZ based on distance from centre row, perspective container, and CSS transitions on transform. Blue event dots pop with translateZ(20px) lift and shadows; otherwise the cards stay neutral shadcn white.",
+ "aesthetic": "3D spatial calendar, immersive dashboard wall, novelty utility.",
+ "components_breakdown": [
+  "Header — Prev/Next month buttons + month label",
+  "3D wall container — perspective wrapper with wheel + pointer drag handlers",
+  "Day card grid — Card per day with translateZ depth offset",
+  "Event dots — blue circles wrapped in HoverCard + Popover for preview and edit",
+  "Add-event form — Input for title, date input, Add Event button"
+ ],
+ "key_features": [
+  "Drag-to-rotate and wheel-to-tilt 3D camera using rotateX/rotateY",
+  "Per-card Z-depth based on row offset creates a curved-wall illusion",
+  "HoverCard preview + Popover detail with delete button per event",
+  "Prev/Next month navigation regenerates the day grid",
+  "Add-event form fires onAddEvent callback with uuid-generated ids"
+ ],
+ "interactions": [
+  "Drag on the wall to rotate the calendar in 3D",
+  "Scroll wheel to tilt X (deltaY) and Y (deltaX)",
+  "Hover an event dot to preview its title via HoverCard",
+  "Click an event dot to open a Popover with details and delete",
+  "Click Prev/Next Month to traverse months",
+  "Fill the add-event form and click Add Event to fire the callback"
+ ],
+ "when_to_use": [
+  "Showcase calendars that benefit from a spatial, playful twist",
+  "Event-management UIs where the wall metaphor aids recall",
+  "Demo dashboards exploring 3D depth without WebGL"
+ ],
+ "when_not_to_use": [
+  "Production scheduling apps that prioritize data density over novelty",
+  "Mobile contexts where pointer-drag 3D interaction conflicts with scrolling"
+ ],
+ "accessibility_notes": "The 3D drag/wheel interaction is mouse-pointer-only and has no keyboard equivalent, so it is not keyboard-accessible; the underlying day cards lack grid/landmark semantics. Event dots are not focusable elements.",
+ "customization_guide": "Adjust panelWidth, panelHeight, columns and gap via props; tilt ranges and sensitivity live in the onWheel/onPointerMove clamps. Replace the blue dot styling or event positioning formula to fit your event density; add-event and remove-event behavior is fully driven by parent-supplied callbacks.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "uuid",
+   "date-fns"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 232,
+ "tags": [
+  "calendar",
+  "3d",
+  "perspective",
+  "drag",
+  "events",
+  "shadcn",
+  "tailwind",
+  "popover",
+  "hover-card",
+  "interactive",
+  "spatial-ui"
+ ],
+ "similar_components": [
+  "ruixen.ui/calendar-lume",
+  "ruixen.ui/multi-month-calendar",
+  "ruixen.ui/calendar-with-presets"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

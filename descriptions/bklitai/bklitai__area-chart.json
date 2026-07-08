@@ -1,0 +1,206 @@
+{
+ "name": "area-chart",
+ "slug": "area-chart",
+ "author": "bklitai",
+ "url": "https://21st.dev/@bklitai/components/area-chart",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a fully-featured, declarative AreaChart built on @visx primitives, with a context-provider architecture that exposes data, scales, tooltips, and selection state to child components. Compose Axis, Grid, Area, PatternArea, PatternLines, SegmentBackground/LineFrom/LineTo, and ChartTooltip children to assemble the chart. The chart is responsive via @visx/responsive ParentSize, supports linear/time/band scales, animated grow-in via a clip-path width transition, hover tooltips with bisector-based nearest-point lookup, brush-style range selection, and pattern/gradient fills.",
+ "design_language": "Engineer-grade data visualization toolkit - clean SVG primitives, monochrome palettes with optional pattern/gradient fills, hairline grids, and a clip-path grow-in animation. The aesthetic is Vercel/Linear-style dashboard charting: precise, restrained, and built for composition rather than visual flourish.",
+ "aesthetic": "Modern analytics dashboard chart, restrained and composable",
+ "components_breakdown": [
+  "AreaChart - top-level responsive wrapper using ParentSize; takes data, xDataKey, margin, animationDuration, aspectRatio, className, and children",
+  "ChartInner - internal provider that builds scales (linear/time/band), measures layout, computes tooltip selection state, and renders an SVG with a grow-in clip-path",
+  "ChartProvider/context - exposes data, scales, dimensions, margin, accessors, tooltip state, selection state, and helpers to all children",
+  "Grid - GridRows + GridColumns overlay",
+  "XAxis / YAxis - axis tick rendering with configurable tick counts and widths",
+  "Area - area path with curve, stroke, gradient fill, and grow-in animation",
+  "PatternArea / PatternLines - SVG pattern-fill variants for areas and lines",
+  "SegmentBackground / SegmentLineFrom / SegmentLineTo - selection-range segment overlays",
+  "ChartTooltip - portal-rendered tooltip with TooltipRow entries",
+  "chartCssVars - exported CSS variable constants for theming"
+ ],
+ "key_features": [
+  "Composable context-provider API: drop Axis/Grid/Area/Tooltip children inside AreaChart",
+  "Responsive via @visx/responsive ParentSize with debounced resize",
+  "Cubic-bezier clip-path grow-in entrance animation (1100ms default)",
+  "Hover tooltips with d3 bisector nearest-point lookup and portal rendering",
+  "Brush-style range selection with clearSelection helper",
+  "Multiple scale types: scaleLinear, scaleTime, scaleBand",
+  "Pattern and gradient fill variants for area series",
+  "Use-spring powered motion for tooltip/selection spring physics",
+  "Tailwind-merge + clsx for className composition"
+ ],
+ "interactions": [
+  "Hover the chart: tooltip snaps to nearest data point via bisector",
+  "Click + drag: defines a selection range (SegmentBackground/LineFrom/LineTo overlay)",
+  "Resize parent: chart re-measures via ParentSize and re-renders",
+  "Mount: clip-path width transitions from 0 to innerWidth for grow-in animation"
+ ],
+ "when_to_use": [
+  "Analytics dashboards needing flexible composable area charts",
+  "Time-series visualizations with tooltips and range selection",
+  "Design systems where you want full control over chart subcomponents",
+  "Apps that need pattern/gradient fills or selection overlays out of the box"
+ ],
+ "when_not_to_use": [
+  "Quick one-off charts (the API has high cognitive overhead)",
+  "Apps avoiding heavy runtime deps (@visx/*, d3-array, motion)",
+  "3D or geographic visualizations (not in scope)",
+  "Mobile surfaces where pointer events and tooltips are awkward"
+ ],
+ "accessibility_notes": "The SVG is marked aria-hidden, so the chart is invisible to screen readers; consumers should add a textual summary or table alternative. Keyboard support for hover/selection is not implemented - interactions are mouse-only.",
+ "customization_guide": "Compose children inside AreaChart to control axes, grids, areas, and tooltips; pass data and xDataKey as required props. Adjust animationDuration and aspectRatio at the top level, and override colors via chartCssVars or per-child className. Extending the context (new scale types, custom segments) requires editing ChartContextValue and ChartInner.",
+ "dependencies": {
+  "runtime": [
+   "@visx/event",
+   "@visx/curve",
+   "@visx/grid",
+   "@visx/responsive",
+   "@visx/scale",
+   "@visx/shape",
+   "d3-array",
+   "framer-motion",
+   "react-use-measure",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 2292,
+ "tags": [
+  "chart",
+  "area-chart",
+  "data-visualization",
+  "visx",
+  "d3",
+  "framer-motion",
+  "dashboard",
+  "analytics",
+  "svg",
+  "responsive",
+  "tooltip",
+  "selection",
+  "interactive",
+  "composable",
+  "context-api"
+ ],
+ "similar_components": [
+  "bklitai/bar-chart",
+  "bklitai/funnel-chart",
+  "21stdev/area-chart",
+  "recharts/area-chart"
+ ],
+ "uid": "bklitai/bklitai/area-chart",
+ "source_path": "components/bklitai/bklitai__area-chart.tsx",
+ "preview_url": "https://cdn.21st.dev/lyanchouss/area-chart/default/preview.1772641465879.png",
+ "bookmarks": 325,
+ "variants": [
+  {
+   "uid": "bklitai/bklitai__area-chart__area-charts-yaxis",
+   "author": "bklitai",
+   "name": "area-chart",
+   "slug": "area-chart",
+   "url": "https://21st.dev/@Bklit/components/area-chart/area-charts-yaxis",
+   "downloads": 126,
+   "likes": 0,
+   "bookmarks": 127
+  },
+  {
+   "uid": "bklitai/bklitai__area-chart__interactive-area-chart",
+   "author": "bklitai",
+   "name": "area-chart",
+   "slug": "area-chart",
+   "url": "https://21st.dev/@Bklit/components/area-chart/interactive-area-chart",
+   "downloads": 126,
+   "likes": 0,
+   "bookmarks": 95
+  },
+  {
+   "uid": "bklitai/bklitai__area-chart__area-chard-edges",
+   "author": "bklitai",
+   "name": "area-chart",
+   "slug": "area-chart",
+   "url": "https://21st.dev/@Bklit/components/area-chart/area-chard-edges",
+   "downloads": 126,
+   "likes": 0,
+   "bookmarks": 31
+  },
+  {
+   "uid": "bklitai/bklitai__area-chart__area-chart-curve",
+   "author": "bklitai",
+   "name": "area-chart",
+   "slug": "area-chart",
+   "url": "https://21st.dev/@Bklit/components/area-chart/area-chart-curve",
+   "downloads": 126,
+   "likes": 0,
+   "bookmarks": 19
+  },
+  {
+   "uid": "bklitai/bklitai__area-chart__dual-chart-area",
+   "author": "bklitai",
+   "name": "area-chart",
+   "slug": "area-chart",
+   "url": "https://21st.dev/@Bklit/components/area-chart/dual-chart-area",
+   "downloads": 126,
+   "likes": 0,
+   "bookmarks": 15
+  },
+  {
+   "uid": "bklitai/bklitai__area-chart__area-chart-gradient",
+   "author": "bklitai",
+   "name": "area-chart",
+   "slug": "area-chart",
+   "url": "https://21st.dev/@Bklit/components/area-chart/area-chart-gradient",
+   "downloads": 126,
+   "likes": 0,
+   "bookmarks": 12
+  },
+  {
+   "uid": "bklitai/bklitai__area-chart__area-chart-selection",
+   "author": "bklitai",
+   "name": "area-chart",
+   "slug": "area-chart",
+   "url": "https://21st.dev/@Bklit/components/area-chart/area-chart-selection",
+   "downloads": 126,
+   "likes": 0,
+   "bookmarks": 11
+  },
+  {
+   "uid": "bklitai/bklitai__area-chart__area-chart-no-stroke",
+   "author": "bklitai",
+   "name": "area-chart",
+   "slug": "area-chart",
+   "url": "https://21st.dev/@Bklit/components/area-chart/area-chart-no-stroke",
+   "downloads": 126,
+   "likes": 0,
+   "bookmarks": 10
+  },
+  {
+   "uid": "bklitai/bklitai__area-chart__area-chart-step",
+   "author": "bklitai",
+   "name": "area-chart",
+   "slug": "area-chart",
+   "url": "https://21st.dev/@Bklit/components/area-chart/area-chart-step",
+   "downloads": 126,
+   "likes": 0,
+   "bookmarks": 7
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 10
+}

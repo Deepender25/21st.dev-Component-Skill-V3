@@ -1,0 +1,84 @@
+{
+ "uid": "danielpetho/components/danielpetho/vertical-cut-reveal",
+ "name": "VerticalCutReveal",
+ "slug": "vertical-cut-reveal",
+ "author": "danielpetho",
+ "source_path": "components/danielpetho/danielpetho__vertical-cut-reveal.tsx",
+ "url": "https://21st.dev/@danielpetho/components/vertical-cut-reveal",
+ "preview_url": "https://cdn.21st.dev/user_danielpetho/vertical-cut-reveal/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-29T14:50:23.925651",
+ "original_prompt": null,
+ "what_it_does": "A forwardRef text component that reveals a string by sliding each character (or word/line) up from below a clipping mask with a staggered spring. A reverse prop flips the direction (slide down from above). The component exposes imperative startAnimation and reset methods and supports an autoStart flag, onStart, and onComplete callbacks.",
+ "design_language": "Each character lives inside an overflow-hidden span so the motion.span inside can y-translate from 100%/-100% to 0 — the classic 'cut' reveal. Spring physics (stiffness 190, damping 22) give the letters a soft bounce as they land.",
+ "aesthetic": "Editorial hero text reveal suitable for landing-page headlines.",
+ "components_breakdown": [
+  "VerticalCutReveal (forwardRef) — main component that splits children into characters/words/lines and animates them in",
+  "VerticalCutRevealRef — imperative handle exposing startAnimation and reset"
+ ],
+ "key_features": [
+  "AutoStart by default with onStart/onComplete callbacks",
+  "Reverse direction (slide from top vs bottom)",
+  "Grapheme-safe splitting via Intl.Segmenter (characters, words, lines, custom)",
+  "Staggered entrance with first/last/center/random/numeric origins",
+  "sr-only span preserves the full text for screen readers while decorative copies animate"
+ ],
+ "interactions": [
+  "Auto-reveals on mount when autoStart is true",
+  "Imperative startAnimation/reset via ref",
+  "Optional onClick handler on the container"
+ ],
+ "when_to_use": [
+  "Hero headline entrances on landing pages",
+  "Section title reveals as a scroll-into-view effect (with autoStart=false and a parent observer)",
+  "Editorial article intros that want a deliberate text animation"
+ ],
+ "when_not_to_use": [
+  "Body copy where animating every letter hurts readability",
+  "Server components (declares \"use client\")",
+  "Performance-critical lists with many simultaneous reveals"
+ ],
+ "accessibility_notes": "Wraps the full text in an sr-only span and marks animated copies aria-hidden, but the spring entrance has no built-in reduced-motion guard.",
+ "customization_guide": "Pass children (string), reverse, splitBy, staggerDuration, and staggerFrom to control behavior. Override transition to reshape the spring; use containerClassName/wordLevelClassName/elementLevelClassName to push styles at each layer.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 216,
+ "tags": [
+  "text-animation",
+  "reveal-animation",
+  "staggered-animation",
+  "framer-motion",
+  "spring-physics",
+  "character-split",
+  "unicode-safe",
+  "hero-headline",
+  "marketing",
+  "imperative-ref"
+ ],
+ "similar_components": [
+  "danielpetho/text-rotate",
+  "danielpetho/breathing-text",
+  "danielpetho/variable-font-hover-by-letter"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

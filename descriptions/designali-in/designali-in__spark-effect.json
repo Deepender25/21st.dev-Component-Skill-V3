@@ -1,0 +1,87 @@
+{
+ "uid": "designali-in/components/designali-in/spark-effect",
+ "name": "spark-effect",
+ "slug": "spark-effect",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__spark-effect.tsx",
+ "url": "https://21st.dev/@aliimam/components/spark-effect",
+ "preview_url": "https://cdn.21st.dev/designali-in/spark-effect/default/preview.1758130471328.png",
+ "video_url": "https://cdn.21st.dev/designali-in/spark-effect/default/video.1758130471328.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 18,
+ "likes": 0,
+ "bookmarks": 108,
+ "created_at": "2025-09-17T17:34:37.31713",
+ "original_prompt": "Spark Effect",
+ "what_it_does": "Renders a full-window canvas spark/particle field. Sparks are added at random positions on an interval (1000/amount ms) up to a max of `amount` (default 5000). Each spark has a randomized acceleration, color (random RGB or fixed), and lifetime-decay opacity. Sparks drift in the configured direction vector with their acceleration, fade to zero opacity, then are spliced out. Mobile viewport (<520px) auto-uses a slower speed and gray color.",
+ "design_language": "Generative ember/spark drift — small rectangles drifting diagonally (default direction -0.5, 1 i.e. down-left) with fading opacity. No glow, no chrome — flat particle field on transparent background.",
+ "aesthetic": "Drifting spark/ember particle field with opacity decay.",
+ "components_breakdown": [
+  "SparkEffect: exported component with selector, amount, speed, lifetime, direction, size, maxopacity, color, randColor, acceleration props",
+  "OPT: object merging props with mobile defaults (slower speed, gray color on width <520)",
+  "Spark constructor: x, y, age, randomized acceleration, randomized or fixed color, initial opacity",
+  "Spark.go: per-frame position update (speed × direction × acceleration / 2) and opacity decay",
+  "addSpark: pushes a new Spark at random x/y within ±200px of the viewport",
+  "drawSpark: fills a rect at the spark position with rgba(color, opacity)",
+  "draw: rAF loop that clears canvas, splices dead sparks, draws live ones",
+  "init: sets canvas size, starts the addSpark interval and the draw rAF"
+ ],
+ "key_features": [
+  "Up to 5000 sparks (configurable) added at 1000/amount sparks per second",
+  "Per-spark randomized acceleration (5-40 default) and lifetime decay",
+  "Random RGB colors (randColor=true) or fixed color",
+  "Configurable drift direction vector and spark size",
+  "Mobile auto-tuning (slower speed, gray color on <520px width)",
+  "Transparent, pointer-events-none overlay"
+ ],
+ "interactions": [
+  "Purely ambient — no direct interaction"
+ ],
+ "when_to_use": [
+  "Hero backgrounds wanting an ember/spark drift",
+  "Festive or atmospheric overlays (fireworks-adjacent vibe)",
+  "Loading or splash screens with a generative feel"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical pages without reduced-motion guard",
+  "Performance-tight pages — up to 5000 sparks × per-frame fillRect",
+  "Apps wanting more controlled particle behavior (no physics, no mouse interaction)"
+ ],
+ "accessibility_notes": "Decorative canvas with no aria-hidden or role (but pointer-events-none so it doesn't block clicks). No prefers-reduced-motion guard. Should be marked aria-hidden when used as a background.",
+ "customization_guide": "Tune `amount`, `speed`, `lifetime`, `direction`, `size`, `maxopacity`, `color`, `randColor`, `acceleration` via props. The mobile breakpoint (<520px) auto-overrides speed and color — edit the OPT initializer to change this behavior. Replacing rect with arc would give circular sparks.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 127,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "particle",
+  "spark",
+  "ember",
+  "drift",
+  "client-only",
+  "ambient"
+ ],
+ "similar_components": [
+  "designali-in/floating-particles",
+  "designali-in/particle-animation",
+  "designali-in/animated-dots"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,97 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/expandable-gallery",
+ "name": "Expandable Gallery",
+ "slug": "expandable-gallery",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__expandable-gallery.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/expandable-gallery",
+ "preview_url": "https://cdn.21st.dev/larsen66/expandable-gallery/demos/default/preview.1773274341623.png",
+ "video_url": "https://cdn.21st.dev/larsen66/expandable-gallery/demos/default/video-v2.1773293440321.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 30,
+ "likes": 0,
+ "bookmarks": 417,
+ "created_at": "2026-03-11T23:49:20.000257",
+ "original_prompt": "A gallery component with expandable image items.",
+ "what_it_does": "A gallery that starts collapsed with three overlapping rotated polaroid-style photos stacked on top of each other, accompanied by an editorial headline and a CTA button. Clicking any photo (or the button) expands the layout into a 2- or 3-column grid revealing all nine photos, each animating to an unrotated square tile. A 'Go back' button and outside-click handler collapse the gallery back to the stack.",
+ "design_language": "Editorial portfolio gallery with polaroid-stack collapsed state and grid expanded state. Heavy use of layoutId for shared-element transitions, white borders on photos (border-background, 6px), soft drop shadows, and a typographic headline that fades out on expand. Strong Awwwards-style restrained palette with neutral backgrounds.",
+ "aesthetic": "Polaroid stack that blooms into a portfolio grid.",
+ "components_breakdown": [
+  "ExpandableGallery: exported component; manages isExpanded state and outside-click",
+  "PHOTOS: static data array of nine photos (id, src, alt, optional rotation/x/y/zIndex)",
+  "useOutsideClick: external hook that fires callback when clicking outside containerRef",
+  "Button (shadcn): used for the 'Explore more components' CTA"
+ ],
+ "key_features": [
+  "LayoutGroup + layoutId for shared-element transitions between stack and grid",
+  "Three primary photos in collapsed state with custom rotation and offset",
+  "Hover on collapsed photo: lifts, scales 1.05, increases rotation slightly",
+  "Expand to 2-col on mobile / 3-col on lg with aspect-square tiles",
+  "Outside-click collapse via useOutsideClick hook",
+  "Animated 'Go back' button reveals on expand, headline and CTA fade out",
+  "next/image with priority on primary photos"
+ ],
+ "interactions": [
+  "Click a stacked photo (collapsed state): expands to grid",
+  "Click 'Explore more components' button: expands to grid",
+  "Click 'Go back' button: collapses to stack",
+  "Click outside the gallery (expanded state): collapses to stack",
+  "Hover a stacked photo: lifts and rotates"
+ ],
+ "when_to_use": [
+  "Portfolio homepages with a hero photo stack that should bloom into a gallery",
+  "Marketing showcases where one image leads into a full collection",
+  "Anywhere a polaroid-stack-to-grid transition fits the brand story",
+  "Component-library landing pages with a 'see more' CTA"
+ ],
+ "when_not_to_use": [
+  "Galleries where all photos should be visible by default",
+  "Pages with strict URL state (the expanded state isn't persisted to the URL)",
+  "Mobile-only contexts where the 850px min-height is wasteful"
+ ],
+ "accessibility_notes": "Photos are clickable motion.div elements without role='button' or keyboard activation — a significant a11y gap. The 'Go back' button is a real button. The CTA is a real shadcn Button. No focus trap in expanded state, and outside-click collapse can strand keyboard users.",
+ "customization_guide": "Edit the PHOTOS array to swap images (src, alt, optional rotation/x/y/zIndex for the stacked primary three). The expanded grid uses lg:grid-cols-3 — change to grid-cols-2 sm:grid-cols-3 for different breakpoints. The headline and CTA copy are inline JSX. The spring transition (stiffness 160, damping 18) controls all shared-element animations.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "next",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 245,
+ "tags": [
+  "gallery",
+  "image-gallery",
+  "expandable",
+  "layout-animation",
+  "portfolio",
+  "editorial",
+  "framer-motion",
+  "shared-element",
+  "shadcn",
+  "next-image",
+  "hugeicons",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/vertical-tabs",
+  "0xUrvish/feature-carousel",
+  "0xUrvish/animated-collection"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

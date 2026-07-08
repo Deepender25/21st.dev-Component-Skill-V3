@@ -1,0 +1,81 @@
+{
+ "uid": "haydenbleasel/components/haydenbleasel/theme-switcher",
+ "name": "ThemeSwitcher",
+ "slug": "ThemeSwitcher",
+ "author": "haydenbleasel",
+ "source_path": "components/haydenbleasel/haydenbleasel__theme-switcher.tsx",
+ "url": "https://21st.dev/@haydenbleasel/components/ThemeSwitcher",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A three-option segmented theme switcher (System / Light / Dark) with lucide icons and a motion.div shared-layout pill that slides between active options with a spring transition. Uses Radix useControllableState for controlled/uncontrolled support and gates rendering on a mounted flag to prevent hydration mismatches.",
+ "design_language": "Shadcn segmented control — rounded-full bg-background container with ring-1 ring-border, p-1 padding, h-8 height. Active icon gets bg-secondary pill behind it; inactive icons are muted-foreground.",
+ "aesthetic": "SaaS theme toggle, segmented control",
+ "components_breakdown": [
+  "ThemeSwitcher: Container with three buttons (System/Monitor, Light/Sun, Dark/Moon) and a shared layoutId active pill",
+  "themes array: Static config of key/icon/label triples"
+ ],
+ "key_features": [
+  "Three theme options: system, light, dark",
+  "Shared-layout pill (motion.div layoutId='activeTheme') that slides between options",
+  "Spring transition (duration 0.5) for the slide",
+  "Controlled or uncontrolled via useControllableState from Radix",
+  "mounted gate prevents SSR hydration mismatch",
+  "Active icon switches to text-foreground, inactive to text-muted-foreground",
+  "aria-label per button for screen readers"
+ ],
+ "interactions": [
+  "Click an icon switches theme and slides the pill to that position",
+  "Initial mount renders nothing until useEffect sets mounted=true (avoids mismatch)"
+ ],
+ "when_to_use": [
+  "SaaS docs/marketing sites with a theme toggle",
+  "Apps already using a theme provider (next-themes, etc.) — wire onChange to it",
+  "Anywhere a segmented theme control is preferred over a single dark-mode toggle"
+ ],
+ "when_not_to_use": [
+  "Apps without motion/react (framer-motion) installed",
+  "Apps that only need a single sun/moon dark toggle — this is overkill"
+ ],
+ "accessibility_notes": "Each button has aria-label ('System theme', 'Light theme', 'Dark theme'). Active state is conveyed visually via the pill but not via aria-pressed. Real <button type='button'> elements so keyboard-accessible.",
+ "customization_guide": "Pass value and onChange for controlled use, or defaultValue for uncontrolled. Use className to resize/restyle the container. The pill uses bg-secondary — override via the motion.div className. Hook onChange to next-themes' setTheme or similar to actually apply the theme.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-use-controllable-state",
+   "lucide-react",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 93,
+ "tags": [
+  "theme-switcher",
+  "toggle",
+  "segmented-control",
+  "motion",
+  "shared-layout",
+  "lucide",
+  "shadcn",
+  "controlled-component",
+  "saas"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

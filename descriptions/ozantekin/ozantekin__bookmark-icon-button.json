@@ -1,0 +1,86 @@
+{
+ "uid": "ozantekin/components/ozantekin/bookmark-icon-button",
+ "name": "bookmark-icon-button",
+ "slug": "bookmark-icon-button",
+ "author": "ozantekin",
+ "source_path": "components/ozantekin/ozantekin__bookmark-icon-button.tsx",
+ "url": "https://21st.dev/@ozantekin/components/bookmark-icon-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a ghost shadcn icon Button that toggles a bookmark (saved) state with framer-motion micro-animations: a scale-and-rotate icon press, a blue fill reveal on the bookmark icon, a radial gradient burst, and five particle dots that scatter outward at random angles when saved. Aria-pressed reflects state.",
+ "design_language": "Tactile micro-interaction button using blue-500 as the saved accent over a neutral ghost button base. Particles use blurred blue dots with random sizes and trajectories; the radial burst uses a soft 0.4-alpha glow that fades to transparent.",
+ "aesthetic": "Delightful save/bookmark toggle",
+ "components_breakdown": [
+  "BookmarkIconButton: ghost icon Button toggling isSaved state",
+  "Icon layer: framer-motion.div wrapping two stacked Bookmark lucide icons (muted base + blue fill overlay)",
+  "Burst layer: AnimatePresence radial-gradient motion.div shown when saved",
+  "Particle layer: five absolutely-positioned blue dots animated via animations.particles(index)"
+ ],
+ "key_features": [
+  "Two-layer bookmark icon: muted base plus blue-filled overlay fading in when saved",
+  "Tap animation differs by state (tapActive rotates -10deg and scales 0.85 on save, tapCompleted on unsave)",
+  "Radial blue burst with scale [0,1.4,1] and opacity [0,0.4,0] over 0.7s",
+  "Five particles scattered on a pentagonal angle pattern with random radius (18-26px) and 0.6-0.7s duration",
+  "aria-pressed reflects saved state"
+ ],
+ "interactions": [
+  "Click toggles saved state and fires burst + particle animations",
+  "whileTap scales/rotates the icon depending on new state"
+ ],
+ "when_to_use": [
+  "Bookmarking articles, songs or items in a list",
+  "Save-to-favorites affordances where delight matters",
+  "Any toggle that benefits from particle reinforcement"
+ ],
+ "when_not_to_use": [
+  "Dense lists with many save buttons (particles can feel noisy)",
+  "Strict enterprise UIs that discourage playful motion",
+  "Cases where a simple checkbox or star is more idiomatic"
+ ],
+ "accessibility_notes": "The button exposes aria-pressed and uses shadcn's accessible Button primitive. The particle and burst layers are purely decorative and pointer-events-none; the bookmark icon is aria-hidden so the button name comes from the Button's default slot.",
+ "customization_guide": "Color is hardcoded blue-500 in the icon, burst gradient and particles — swap for any Tailwind color token. The animations object exposes particle count (5), angle distribution (i/5 * 2π), radius (18+random*8) and durations; tune there for different feels. Wrap the Button in a label or add aria-label if used standalone.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 107,
+ "tags": [
+  "button",
+  "icon-button",
+  "bookmark",
+  "toggle",
+  "framer-motion",
+  "particle",
+  "burst",
+  "micro-interaction",
+  "shadcn",
+  "lucide",
+  "delightful",
+  "save"
+ ],
+ "similar_components": [
+  "ozantekin/heart-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

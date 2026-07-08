@@ -1,0 +1,94 @@
+{
+ "uid": "designali-in/components/designali-in/space-background",
+ "name": "space-background",
+ "slug": "space-background",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__space-background.tsx",
+ "url": "https://21st.dev/@aliimam/components/space-background",
+ "preview_url": "https://cdn.21st.dev/designali-in/space-background/default/preview.1755212392245.png",
+ "video_url": "https://cdn.21st.dev/designali-in/space-background/default/video.1755212392245.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 81,
+ "likes": 0,
+ "bookmarks": 342,
+ "created_at": "2025-08-13T15:39:52.269095",
+ "original_prompt": null,
+ "what_it_does": "Renders a fixed full-viewport canvas of ~450 swirling particles that orbit a central point, slowly shrink and respawn, producing a starfield-tornado effect. The particle color is auto-detected from the page background (with prefers-color-scheme fallback) so stars stay high-contrast in light or dark mode; a MutationObserver re-evaluates contrast when the body or documentElement class/style changes.",
+ "design_language": "Generative space/swirl background with adaptive contrast — flat circles drawn on a 2D canvas with no glow, no chrome. The aesthetic is utilitarian-particle rather than cinematic, tuned for legibility across themes.",
+ "aesthetic": "Ambient space-particle background with auto dark/light adaptation.",
+ "components_breakdown": [
+  "SpaceBackground: exported component with particleCount, particleColor, backgroundColor, className props",
+  "parseRGB / luminanceFromRgb: helpers for computing relative luminance from hex or rgb() strings",
+  "detectBackgroundColor: probes body/documentElement computed styles and prefers-color-scheme to pick a contrast color",
+  "createParticle / moveParticle / resetParticle / disappear / draw: per-particle physics lifecycle",
+  "loop: requestAnimationFrame rAF that incrementally reveals particles and renders the swirl"
+ ],
+ "key_features": [
+  "Auto particle color based on detected page background luminance",
+  "MutationObserver watches html/body class and style for theme changes",
+  "Listens to prefers-color-scheme media query for OS dark-mode flips",
+  "Particles orbit and decay, then respawn at outer ring (tornado-like)",
+  "Mobile ratio scaling (0.6 on short viewports) for performance",
+  "Fixed position, zIndex -1, pointer-events none — pure backdrop"
+ ],
+ "interactions": [
+  "No direct user interaction — purely ambient",
+  "Reacts to system dark/light mode and to body class/style changes (e.g. theme toggle)"
+ ],
+ "when_to_use": [
+  "Dark or theme-aware product pages needing subtle ambient motion",
+  "Behind hero sections, login pages, or splash screens",
+  "Any context where the background should adapt automatically to dark/light theme"
+ ],
+ "when_not_to_use": [
+  "Pages where motion must be disabled (no prefers-reduced-motion guard)",
+  "Performance-constrained mobile pages — 450 particles at 60fps adds cost",
+  "Sites that can't tolerate fixed-position full-screen canvases"
+ ],
+ "accessibility_notes": "Canvas is pointer-events-none and decoratively fixed, but no aria-hidden is set on the element. No prefers-reduced-motion handling is implemented.",
+ "customization_guide": "Pass `particleColor` to force a color, or leave it undefined to use auto-contrast; tune `particleCount` and `backgroundColor` via props. Adjusting the swirl radius or particle lifecycle would require editing the constants in `createParticle` and `moveParticle`.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 235,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "particle",
+  "starfield",
+  "dark-mode",
+  "theme-aware",
+  "ambient-animation",
+  "client-only",
+  "space"
+ ],
+ "similar_components": [
+  "designali-in/starfield-1",
+  "designali-in/floating-particles",
+  "designali-in/warp"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

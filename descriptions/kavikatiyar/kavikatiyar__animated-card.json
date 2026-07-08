@@ -1,0 +1,86 @@
+{
+ "uid": "kavikatiyar/components/kavikatiyar/animated-card",
+ "name": "animated-card",
+ "slug": "animated-card",
+ "author": "kavikatiyar",
+ "source_path": "components/kavikatiyar/kavikatiyar__animated-card.tsx",
+ "url": "https://21st.dev/@kavikatiyar/components/animated-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a job-listing card with a colored top border, company logo and name, job title, salary, tag pills, and posted date. On mouse move the card tilts in 3D via spring-smoothed rotateX/rotateY based on cursor position relative to the card center; on mouse leave it springs back to flat. Clicking the card fires an onClick callback.",
+ "design_language": "Modern job-board card using shadcn theme tokens with a 4px colored top border (pink/yellow/blue/purple variants), pill-shaped tags, and a circular muted logo container. Framer-motion 3D tilt with spring physics (stiffness 300, damping 20, mass 0.5) and transform-gpu for performance.",
+ "aesthetic": "interactive 3D tilt job card for recruitment marketplaces",
+ "components_breakdown": [
+  "AnimatedJobCard — motion.div with mouse-driven 3D tilt and layout animation",
+  "useMotionValue + useSpring + useTransform chain — converts mouse position to spring-smoothed rotation",
+  "Inner content layer — translateZ(20px) for parallax depth on company logo, title, tags, footer"
+ ],
+ "key_features": [
+  "3D tilt via framer-motion useMotionValue/useSpring/useTransform",
+  "Spring-smoothed rotation with smooth return on mouse leave",
+  "4 color variants for top border (pink/yellow/blue/purple)",
+  "Tag pills with muted background",
+  "layout prop enables shared-layout animations when reordering",
+  "aria-label and tabIndex=0 for keyboard accessibility"
+ ],
+ "interactions": [
+  "Move mouse over card to tilt in 3D",
+  "Mouse leave springs card back to flat",
+  "Click card fires onClick callback",
+  "Hover deepens the shadow"
+ ],
+ "when_to_use": [
+  "Job board listing cards",
+  "Recruitment marketplace search results",
+  "Anywhere a memorable 3D tilt job card elevates the experience",
+  "Lists where layout animation on reorder is desirable"
+ ],
+ "when_not_to_use": [
+  "Touch-only mobile interfaces (mouse tilt is moot)",
+  "Lists of many cards (3D transforms can hurt scroll perf)",
+  "Accessibility-critical contexts where tilt motion must be minimized"
+ ],
+ "accessibility_notes": "Card has aria-label and tabIndex=0 so it is keyboard-focusable, but the tilt effect is decorative and provides no information. Tag pills and salary text convey all meaning without the visual. Provide prefers-reduced-motion handling to disable the 3D transforms.",
+ "customization_guide": "Pass companyLogo (ReactNode), companyName, jobTitle, salary, tags[], postedDate, optional variant (pink/yellow/blue/purple), and onClick. Adjust springConfig (stiffness/damping/mass) for snappier or floatier tilt. Add an onKeyDown handler for Enter/Space to fully support keyboard activation.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 123,
+ "tags": [
+  "card",
+  "3d",
+  "tilt",
+  "job-listing",
+  "recruitment",
+  "framer-motion",
+  "shadcn",
+  "tailwind",
+  "parallax",
+  "hover-animation"
+ ],
+ "similar_components": [
+  "kavikatiyar/3d-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

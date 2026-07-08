@@ -1,0 +1,102 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/abstract-glassy-shader",
+ "name": "abstract-glassy-shader",
+ "slug": "abstract-glassy-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__abstract-glassy-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/abstract-glassy-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Raw WebGL2 shader component that renders two smooth-unioned SDF circles orbiting in opposite phases, glowing via exp(-10*abs(distance)) and tinted with a time-shifted cosine palette. The Renderer class encapsulates program/buffer/uniform setup; the useShaderAnimation hook drives the rAF loop and resize.",
+ "design_language": "Generative glassy-blob aesthetic with two metaball circles (radii 0.2 and 0.16) smooth-unioned with k=0.2, a phosphorescent exp-falloff glow, and a cosine palette 0.5 + 0.5*cos(time + uv.xyx + vec3(0,2,4)) shifting through RGB. A sharp inner edge (smoothstep(0.01, 0.0, d)) gives the blobs a glassy rim.",
+ "aesthetic": "Two-orbit glassy metaball shader with phosphorescent glow and color shift.",
+ "components_breakdown": [
+  "FRAGMENT_SHADER — exported GLSL ES 3.00 fragment shader string (reusable standalone)",
+  "Renderer (class) — encapsulates WebGL2 program/buffer/uniform setup, compile, resize and render",
+  "useShaderAnimation — React hook that instantiates the Renderer, runs the rAF loop, and handles resize/cleanup",
+  "ShaderComponent — exported React component that mounts a canvas and runs the hook"
+ ],
+ "key_features": [
+  "GLSL ES 3.00 fragment shader with circle SDFs and opSmoothUnion metaball blending",
+  "Two orbiting blob positions driven by cos(time)/sin(time*2) in opposite phases",
+  "Phosphorescent glow via exp(-10.0 * abs(distance))",
+  "Cosine-palette color shift (0.5 + 0.5 * cos(time + uv.xyx + vec3(0,2,4)))",
+  "Glassy rim via smoothstep(0.01, 0.0, d) added on top of the glow",
+  "DPR-aware canvas resize and rAF cleanup"
+ ],
+ "interactions": [
+  "Window resize updates canvas dimensions (DPR-aware)",
+  "The shader animates continuously; no cursor input"
+ ],
+ "when_to_use": [
+  "Generative art backdrops wanting orbiting metaball motion",
+  "Tech or science product heroes with a phosphorescent motif",
+  "Portfolio pieces showcasing raw WebGL2 and SDF craft",
+  "Meditation/focus app backgrounds with slow color shifting"
+ ],
+ "when_not_to_use": [
+  "Browsers without WebGL2 support — no fallback is provided",
+  "Performance-constrained devices where continuous fragment shading is too costly",
+  "Accessibility-critical contexts (no pause control)"
+ ],
+ "accessibility_notes": "The canvas has no role or aria-label; consumers should add aria-hidden for purely decorative use. The animation cannot be paused and prefers-reduced-motion is not honored.",
+ "customization_guide": "Blob radii (0.2/0.16), smooth-union k (0.2), orbit radii (0.4/0.2) and glow sharpness (10.0) are inline constants in the FRAGMENT_SHADER string. The Renderer class is reusable — pass a different fragment shader to render other effects. The canvas fills its container; size via CSS.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 153,
+ "tags": [
+  "background-effect",
+  "shader",
+  "webgl2",
+  "sdf",
+  "metaball",
+  "glsl",
+  "generative",
+  "dark-mode",
+  "interactive",
+  "phosphor"
+ ],
+ "similar_components": [
+  "dhileepkumargm/liquid-crystal-shader",
+  "dhileepkumargm/liquid-shader",
+  "dhileepkumargm/neno-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0,2,4)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

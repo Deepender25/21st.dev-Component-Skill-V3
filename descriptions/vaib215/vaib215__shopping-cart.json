@@ -1,0 +1,91 @@
+{
+ "uid": "vaib215/components/vaib215/shopping-cart",
+ "name": "shopping-cart",
+ "slug": "shopping-cart",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__shopping-cart.tsx",
+ "url": "https://21st.dev/@vaib215/components/shopping-cart",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A controlled shopping cart card with per-item quantity steppers, remove buttons, and an order summary. Each cart item row has a thumbnail, name, per-item price, a minus/plus button pair with a numeric input in between, the line total, and a red trash-icon remove button. The summary section shows subtotal, shipping ($5 flat), tax (8%), and total, then a full-width 'Proceed to Checkout' button. Empty state shows a friendly 'Your cart is empty' message.",
+ "design_language": "Shadcn/ui Card with shadow-lg, max-w-2xl mx-auto. Each item row is a flex border p-3 rounded-lg with thumbnail (w-20 h-20 object-cover rounded-md), name (text-lg font-medium), per-item price (muted-foreground), quantity stepper (outline variant buttons + numeric Input), line total (text-lg font-semibold), and red ghost-icon remove button.",
+ "aesthetic": "Functional SaaS e-commerce cart — clean, dense, controlled component.",
+ "components_breakdown": [
+  "ShoppingCart: main component accepting items, onQuantityChange, onRemoveItem",
+  "CartItem row: thumbnail + name + per-item price + quantity stepper + line total + remove button",
+  "Quantity stepper: Minus button (disabled at qty 1) + numeric Input + Plus button",
+  "Order summary: subtotal, shipping ($5 flat), tax (8%), total",
+  "formatCurrency: Intl.NumberFormat USD helper",
+  "Empty state: 'Your cart is empty. Start shopping!' message"
+ ],
+ "key_features": [
+  "Controlled component: items + onQuantityChange + onRemoveItem props",
+  "Per-item quantity stepper with minus/plus buttons and numeric input",
+  "Minus button disabled at quantity 1",
+  "Line total + order summary (subtotal, $5 shipping, 8% tax, total)",
+  "Empty state with friendly message",
+  "Currency formatting via Intl.NumberFormat USD",
+  "Checkout button disabled when cart is empty"
+ ],
+ "interactions": [
+  "Click minus/plus: calls onQuantityChange with new quantity",
+  "Type in numeric input: validates >= 1, calls onQuantityChange",
+  "Click trash icon: calls onRemoveItem with item id",
+  "Click checkout: disabled when empty (no handler attached)"
+ ],
+ "when_to_use": [
+  "E-commerce cart summary pages",
+  "SaaS billing/plan selection with add-ons",
+  "Order review before checkout"
+ ],
+ "when_not_to_use": [
+  "For full e-commerce flows (this is just the cart summary, not product browsing)",
+  "Without a shadcn/ui setup (Card, Button, Separator, ScrollArea, Input)",
+  "For very large carts (no pagination or virtualization)"
+ ],
+ "accessibility_notes": "Quantity inputs have type=number with min=1. Remove buttons are ghost-icon with text-red-500 — consider adding aria-label='Remove {item name}'. Minus button is properly disabled at qty 1. Checkout button has disabled state when empty.",
+ "customization_guide": "Pass `items: CartItem[]` ({ id, name, price, quantity, imageUrl }), `onQuantityChange(id, newQty)`, and `onRemoveItem(id)`. Adjust the flat $5 shipping and 8% tax rate by editing the constants. Replace 'Proceed to Checkout' button text as needed.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 137,
+ "tags": [
+  "shopping-cart",
+  "e-commerce",
+  "cart-summary",
+  "shadcn",
+  "tailwind",
+  "lucide",
+  "quantity-stepper",
+  "order-summary",
+  "saas",
+  "design-system",
+  "controlled"
+ ],
+ "similar_components": [
+  "vaib215/event-manager",
+  "vaib215/live-sales-dashboard"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

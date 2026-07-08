@@ -1,0 +1,86 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/activity-dropdown",
+ "name": "activity-dropdown",
+ "slug": "activity-dropdown",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__activity-dropdown.tsx",
+ "url": "https://21st.dev/@thanh/components/activity-dropdown",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/activity-dropdown/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/activity-dropdown/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 568,
+ "likes": 0,
+ "bookmarks": 840,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "an activity dropdown notification card that expands with staggered items",
+ "what_it_does": "Renders a notification card showing '5 New Activities' with a header (bell icon, title, subcopy, and chevron) that expands on click to reveal 5 activity items (Message, Achievement, Reminder, Offer, Task). Each item has an icon chip, title, description, and timestamp. The expand/collapse uses a CSS grid-rows trick (1fr ↔ 0fr) for smooth height animation, and items stagger in with 75ms per-item delays.",
+ "design_language": "Clean shadcn-style notification card with rounded-2xl → rounded-3xl transition on open, neutral-100/900 backgrounds, and lucide-react icons (Bell, MessageCircle, Award, Calendar, Tag, CheckSquare, ChevronUp). Dark mode is fully supported via dark: variants. Transitions use a 500ms cubic-bezier(0.4,0,0.2,1) easing for premium feel.",
+ "aesthetic": "Premium shadcn notification card with staggered expand animation.",
+ "components_breakdown": [
+  "ActivityDropdown (named export) — top-level card with isOpen state, header (bell + title + chevron), and 5 activity items in a grid-rows-trick animated container"
+ ],
+ "key_features": [
+  "5 activity items (Message, Achievement, Reminder, Offer, Task) with lucide-react icons",
+  "Expand/collapse via grid-rows-[1fr] ↔ grid-rows-[0fr] CSS trick for smooth height animation",
+  "Per-item staggered entrance: 75ms × index when opening, 0ms when closing",
+  "ChevronUp rotates 180° ↔ 0° on toggle",
+  "Card border-radius morphs (rounded-2xl → rounded-3xl) on open",
+  "Header subcopy fades + collapses (opacity + max-h) when open",
+  "Hover state on each item: bg-neutral-100 dark:bg-neutral-800/50",
+  "cn() utility from @/lib/utils for conditional class merging",
+  "Dark mode throughout (dark:bg-neutral-900, dark:text-white, etc.)"
+ ],
+ "interactions": [
+  "Click the card — toggles isOpen, expands or collapses the activity list",
+  "Hover an activity item — background highlight"
+ ],
+ "when_to_use": [
+  "Notification dropdowns in app dashboards or admin panels",
+  "Activity feed widgets on social or collaboration tools",
+  "Mobile-friendly notification cards that need smooth expand/collapse",
+  "Anywhere a shadcn-style notification card fits"
+ ],
+ "when_not_to_use": [
+  "Apps without @/lib/utils and lucide-react installed",
+  "Use cases that need real-time push notifications — this is purely static data",
+  "Pages with strict keyboard-trap requirements — the card is a div, not a button"
+ ],
+ "accessibility_notes": "The entire card is a div with onClick — it has no role='button', no tabindex, and no keyboard handler. The chevron is decorative. The header has h3. Items have h4 + p. To make it accessible, wrap the clickable header in a real <button> with aria-expanded={isOpen} and aria-controls pointing to the list container.",
+ "customization_guide": "Edit the `activities` array (id, icon, iconBg, title, description, time) for your own notifications. The expand/collapse duration (500ms) and easing (cubic-bezier(0.4,0,0.2,1)) can be tuned. The per-item stagger (75ms) is in the transitionDelay. The cn() import path may need adjustment.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 144,
+ "tags": [
+  "dropdown",
+  "notification",
+  "activity",
+  "accordion",
+  "shadcn",
+  "tailwind",
+  "dark-mode",
+  "staggered",
+  "dashboard",
+  "interactive"
+ ],
+ "similar_components": [
+  "minhxthanh/gradient-menu",
+  "minhxthanh/menu-hover-effects"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

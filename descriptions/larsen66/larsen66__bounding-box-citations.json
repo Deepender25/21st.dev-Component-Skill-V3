@@ -1,0 +1,97 @@
+{
+ "uid": "larsen66/components/larsen66/bounding-box-citations",
+ "name": "bounding-box-citations",
+ "slug": "bounding-box-citations",
+ "author": "larsen66",
+ "source_path": "components/larsen66/larsen66__bounding-box-citations.tsx",
+ "url": "https://21st.dev/@reapollo/components/bounding-box-citations",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 27,
+ "likes": 0,
+ "bookmarks": 53,
+ "created_at": "2025-09-12T14:10:10.468629",
+ "original_prompt": "Here is expand on hover ",
+ "what_it_does": "Renders an advanced document-review component that displays a PDF page alongside a structured JSON review editor. Uses @glideapps/glide-data-grid for an editable spreadsheet of review fields (with typed cells: string, number, boolean, object, array), @pierre/diffs for virtualized code diffs, @hugeicons/react for icons, and shadcn primitives (Button, Input, ScrollArea, Tabs, Tooltip). Supports bounding-box highlight overlays on the PDF page, citation polygons, zoom, undo, and tabbed views (Overview, Citation, Diff).",
+ "design_language": "Developer/document-review tool aesthetic: dense shadcn-ui panels with code-themed diff colors (via CSS variables --diffs-* and --color-code), blue-500/12 highlight overlays with subtle shadows, mono code font at 12.8px/1.625 line-height. Closer to Linear's PR review or Pierre's diff viewer than to a marketing page.",
+ "aesthetic": "Document-review tool with editable JSON grid, PDF bounding-box highlights and code diffs.",
+ "components_breakdown": [
+  "ScrollAreaVirtualizer — wrapper that wires @pierre/diffs Virtualizer to a shadcn ScrollArea",
+  "DataEditor-based JSON review grid — editable cells with custom editors for string/number/boolean/object/array types",
+  "PDF page viewer with bounding-box highlight overlays",
+  "Citation panel — shows review citations with page/polygon metadata",
+  "Diff panel — MultiFileDiff from @pierre/diffs/react with WorkerPoolContextProvider",
+  "Tabs — Overview, Citation, Diff tabs",
+  "HugeiconsIcon-based toolbar — undo, cancel, text, numeric, code, etc.",
+  "Typed cells — TextCell, NumberCell with custom ProvideEditorComponent"
+ ],
+ "key_features": [
+  "Editable glide-data-grid with typed cells (string, number, integer, boolean, object, array)",
+  "PDF bounding-box highlight overlays (blue-500/12 with shadow)",
+  "Citation polygons with page dimensions",
+  "Virtualized code diffs via @pierre/diffs (WorkerPoolContextProvider, VirtualizerContext)",
+  "Zoom controls (DEFAULT_ZOOM = 1)",
+  "Undo and cancel actions via HugeiconsIcon toolbar",
+  "Tabbed views (Overview, Citation, Diff)",
+  "Code theme via CSS variables (--diffs-light-bg, --color-code, etc.)",
+  "flushSync from react-dom for synchronous state updates",
+  "Type-safe JSON value types (JsonPrimitive, JsonValue, JsonObject, JsonArray)"
+ ],
+ "interactions": [
+  "Click a review field in the grid to edit it (typed cell editors)",
+  "Click a bounding box on the PDF to see its citation",
+  "Switch tabs between Overview, Citation, and Diff views",
+  "Zoom in/out on the PDF page",
+  "Undo/cancel actions in the toolbar"
+ ],
+ "when_to_use": [
+  "Document review tools that need PDF + structured JSON editing",
+  "AI-extraction review UIs with bounding-box citations",
+  "Code-diff review panels in developer tools",
+  "Anywhere you need a dense, spreadsheet-style review surface with multiple tabs"
+ ],
+ "when_not_to_use": [
+  "Apps that don't have @glideapps/glide-data-grid, @pierre/diffs, and @hugeicons/react set up",
+  "Marketing or content pages (this is a heavy developer tool)",
+  "Apps needing a simple read-only document viewer"
+ ],
+ "accessibility_notes": "Glide Data Grid has its own ARIA implementation for the spreadsheet. The shadcn primitives provide standard semantics. The PDF viewer's bounding boxes are not keyboard-accessible (click-only). The icons in the toolbar have aria-hidden but the buttons may need aria-labels.",
+ "customization_guide": "This is a 2343-line component with deep integration into @glideapps/glide-data-grid and @pierre/diffs. To customize, swap the ReviewField schema types, the highlight style constant (REVIEW_HIGHLIGHT_STYLE), the code theme (CODE_FILE_THEME), or the cell editors. The Virtualizer setup is in ScrollAreaVirtualizer.",
+ "dependencies": {
+  "runtime": [
+   "@glideapps/glide-data-grid",
+   "@hugeicons/react",
+   "@pierre/diffs",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 2343,
+ "tags": [
+  "document-review",
+  "data-grid",
+  "pdf",
+  "bounding-box",
+  "citations",
+  "diff",
+  "shadcn",
+  "glide-data-grid",
+  "hugeicons",
+  "developer-tool"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

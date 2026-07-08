@@ -1,0 +1,87 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/framer-thumbnail-carousel",
+ "name": "framer-thumbnail-carousel",
+ "slug": "framer-thumbnail-carousel",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__framer-thumbnail-carousel.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/framer-thumbnail-carousel",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "An 18-image carousel with both drag and button navigation. The main image track is draggable horizontally with a velocity-aware swipe handler: fast swipes (|velocity|>500) move one slide, slow drags use a 30%-width offset threshold. Below the main carousel, a thumbnail strip auto-scrolls to keep the active thumb centered, and each thumbnail animates between a 35px collapsed width and a 120px active width.",
+ "design_language": "Clean photo carousel: full-bleed rounded main image, white circular prev/next buttons with shadow and hover scale, and a horizontally-scrolling thumbnail strip with animated active-width expansion. Hidden scrollbars keep the thumbnail strip visually clean.",
+ "aesthetic": "photo carousel with animated thumbnail strip",
+ "components_breakdown": [
+  "Component (named export): owns index and isDragging state, container ref and a motion x value; renders the drag-enabled track, prev/next buttons and the Thumbnails subcomponent",
+  "Thumbnails: sub-component that auto-scrolls to center the active thumbnail and animates each thumb between collapsed (35px) and active (120px) widths",
+  "items: exported array of 18 Unsplash photo items with id, url and title"
+ ],
+ "key_features": [
+  "Drag-to-navigate main track via framer-motion drag='x' with elastic 0.2",
+  "Velocity-aware swipe: fast swipes (>500) move one slide, slow drags use 30% width threshold",
+  "Spring-animated x position when navigating via buttons",
+  "Prev/next buttons disabled and dimmed at the boundaries",
+  "Auto-centering thumbnail strip that smooth-scrolls to keep the active thumb centered",
+  "Animated thumbnail widths: 35px collapsed, 120px active",
+  "Hidden scrollbars on the thumbnail strip"
+ ],
+ "interactions": [
+  "Drag the main image left/right to navigate (swipe or 30%-offset threshold)",
+  "Click prev/next arrows to navigate one slide at a time",
+  "Click any thumbnail to jump directly to that slide"
+ ],
+ "when_to_use": [
+  "Photo or product gallery needing drag + thumbnail + button navigation",
+  "Marketing carousel with many slides where thumbnail overview helps",
+  "Apps that want a tactile, swipeable carousel on desktop and mobile"
+ ],
+ "when_not_to_use": [
+  "Carousels with very few slides where the thumbnail strip is overkill",
+  "Apps that don't already use motion/react",
+  "Cases requiring accessibility-compliant carousel semantics (no aria-labels or keyboard arrow keys)"
+ ],
+ "accessibility_notes": "Nav buttons are real <button> elements with disabled state, but they have no aria-label. The thumbnails are buttons without labels too. There is no carousel role, no live region, and no keyboard arrow-key support. Drag is mouse/touch only. Images have alt text from their titles, which is good.",
+ "customization_guide": "Swap the `items` array to use your own images — each item needs id, url and title (used as alt). Adjust spring stiffness/damping in the animate() call. Tune the swipe velocity threshold (500) and offset threshold (0.3) in onDragEnd. Adjust thumbnail widths via the FULL_WIDTH_PX (120), COLLAPSED_WIDTH_PX (35), GAP_PX (2) and MARGIN_PX (2) constants.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 303,
+ "tags": [
+  "carousel",
+  "image",
+  "framer-motion",
+  "drag",
+  "swipe",
+  "thumbnails",
+  "navigation",
+  "spring",
+  "marketing",
+  "gallery",
+  "velocity"
+ ],
+ "similar_components": [
+  "uilayout.contact/framer-carousel",
+  "uilayout.contact/progressive-carousel"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

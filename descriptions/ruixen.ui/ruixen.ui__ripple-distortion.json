@@ -1,0 +1,88 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/ripple-distortion",
+ "name": "ripple-distortion",
+ "slug": "ripple-distortion",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__ripple-distortion.tsx",
+ "url": "https://21st.dev/@ruixenui/components/ripple-distortion",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A WebGL image effect that distorts a textured plane with mouse-driven ripples via a custom three.js ShaderMaterial. The fragment shader computes distance from the mouse uniform, applies a sine wave with frequency/amplitude/speed uniforms, and offsets UVs along the direction away from the cursor. The renderer resizes to the container, animates time each frame, and cleans up all GPU resources on unmount.",
+ "design_language": "Liquid image distortion with concentric ripples emanating from the cursor — picture a stone dropped into a still pond rendered as the source image. Transparent background and orthographic camera keep the focus purely on the shader effect.",
+ "aesthetic": "Interactive WebGL image effect",
+ "components_breakdown": [
+  "RippleDistortion — default exported FC with imageSrc, frequency, amplitude, speed, className props",
+  "vertexShader / fragmentShader — GLSL strings driving the ripple math",
+  "Inline three.js setup — Scene, OrthographicCamera, WebGLRenderer, PlaneGeometry, ShaderMaterial, TextureLoader"
+ ],
+ "key_features": [
+  "Custom GLSL fragment shader with time, mouse, frequency, amplitude, speed uniforms",
+  "Mouse-driven ripple origin updated via mousemove on the container",
+  "Orthographic camera + PlaneGeometry(2,2) for a full-quad shader pass",
+  "Window resize listener keeping the renderer in sync with container size",
+  "Full cleanup: cancelAnimationFrame, dispose renderer/geometry/material/texture"
+ ],
+ "interactions": [
+  "Move the mouse over the container to move the ripple origin",
+  "Ripples animate continuously via time uniform increments"
+ ],
+ "when_to_use": [
+  "Hero backgrounds wanting an interactive liquid feel",
+  "Creative portfolio image effects",
+  "Product pages where the hero image responds to cursor"
+ ],
+ "when_not_to_use": [
+  "Mobile-first contexts (no touch handler wired, only mousemove)",
+  "Performance-constrained pages or pages with many WebGL contexts",
+  "Accessibility-critical contexts without a static fallback"
+ ],
+ "accessibility_notes": "The canvas has no role, aria-label, or fallback content; the distortion is purely decorative. No prefers-reduced-motion guard. The mouse-driven effect is unreachable for keyboard and touch users — consider providing a static image as a fallback.",
+ "customization_guide": "Pass imageSrc plus optional frequency/amplitude/speed to tune the ripple. The shader strings are inline — edit them for different effects (e.g., swirl, pixelate). The container fills 100% width/height of its parent; size via the parent or className.",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 154,
+ "tags": [
+  "webgl",
+  "three-js",
+  "shader",
+  "image-effect",
+  "ripple",
+  "mouse-interaction",
+  "background-effect",
+  "advanced",
+  "playful",
+  "glsl"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

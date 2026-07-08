@@ -1,0 +1,90 @@
+{
+ "uid": "starc007/components/starc007/scroll-animation",
+ "name": "scroll-animation",
+ "slug": "scroll-animation",
+ "author": "starc007",
+ "source_path": "components/starc007/starc007__scroll-animation.tsx",
+ "url": "https://21st.dev/@starc007/components/scroll-animation",
+ "preview_url": "https://cdn.21st.dev/larsen66/scroll-animation/default/preview.1782312831268.png",
+ "video_url": "https://cdn.21st.dev/larsen66/scroll-animation/default/video.1782312831268.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 18,
+ "created_at": "2026-06-24T14:33:41.832487",
+ "original_prompt": "",
+ "what_it_does": "A SmoothScroll provider that wraps the page (or a contained scroll area) in Lenis-driven momentum scrolling, exposes scrollY/progress/velocity as MotionValues via context, and provides a useSmoothScroll hook with a scrollTo(target, options) helper. Falls back to native scrolling when reduced-motion is on or when no provider is present.",
+ "design_language": "Invisible utility component: no visual surface. Lenis' expo-out easing function is the canonical smooth-scroll feel. The provider exposes a context with three motion values and a scrollTo function so any descendant can subscribe to scroll state without re-rendering.",
+ "aesthetic": "Lenis-powered smooth-scroll infrastructure.",
+ "components_breakdown": [
+  "SmoothScroll — context provider wrapping children in ReactLenis (or native div for reduced motion)",
+  "useSmoothScroll — hook returning { lenis, scrollY, progress, velocity, scrollTo }",
+  "LenisBridge — internal component that syncs Lenis state into motion values",
+  "useNativeScrollSync — internal hook for the reduced-motion / no-provider fallback path"
+ ],
+ "key_features": [
+  "Configurable lerp (default 0.1), duration (1.2s), orientation, wheelMultiplier, touch",
+  "root=true drives window; root=false drives a contained scroll area",
+  "Exposes scrollY, progress (0-1), velocity as MotionValues for descendant subscriptions",
+  "scrollTo(target, {offset, immediate, duration}) — accepts number, selector, or element",
+  "Reduced-motion path uses native scroll with no Lenis",
+  "No-provider fallback: useSmoothScroll returns a window-scroll-driven api",
+  "Easing function matches Lenis' canonical expo-out"
+ ],
+ "interactions": [
+  "Wheel/touch scroll is smoothed via Lenis lerp",
+  "Programmatic scrollTo animates via Lenis (or native smooth-behavior)",
+  "Descendants can subscribe to scrollY/progress/velocity for scroll-driven effects"
+ ],
+ "when_to_use": [
+  "Marketing sites wanting buttery scroll feel",
+  "Pages with scroll-driven animations (parallax, reveals)",
+  "Apps where anchor links should smooth-scroll",
+  "Anywhere Lenis-powered smooth scrolling is desired"
+ ],
+ "when_not_to_use": [
+  "Apps where native scroll is preferred (accessibility, performance)",
+  "Pages with custom virtualised scrolling (Lenis may conflict)",
+  "Sites targeting browsers without requestAnimationFrame"
+ ],
+ "accessibility_notes": "Honours prefers-reduced-motion: switches to native scroll with no smoothing. scrollTo respects reduce (jumps instantly when reduce is on, or options.immediate is true). No other a11y surface — it's a scroll utility.",
+ "customization_guide": "Wrap your app with <SmoothScroll root lerp={0.1} duration={1.2}>. In descendants, call useSmoothScroll() to access motion values or scrollTo. Tune lerp (lower=smoother/heavier) and wheelMultiplier. Enable touch=true for smooth touch (off by default to preserve native momentum).",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lenis",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 265,
+ "tags": [
+  "smooth-scroll",
+  "lenis",
+  "scroll-animation",
+  "framer-motion",
+  "context",
+  "reduced-motion",
+  "marketing",
+  "parallax",
+  "design-system",
+  "infrastructure"
+ ],
+ "similar_components": [
+  "sumonadotwork/parallax-scroll-feature-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,94 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/smooth-dropdown",
+ "name": "Smooth Dropdown",
+ "slug": "smooth-dropdown",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__smooth-dropdown.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/smooth-dropdown",
+ "preview_url": "https://cdn.21st.dev/larsen66/smooth-dropdown/demos/default/preview.1773274491397.png",
+ "video_url": "https://cdn.21st.dev/larsen66/smooth-dropdown/demos/default/video-v2.1773293575893.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 23,
+ "likes": 0,
+ "bookmarks": 153,
+ "created_at": "2026-03-11T23:56:36.524569",
+ "original_prompt": "A dropdown menu with smooth spring animations.",
+ "what_it_does": "A compact dropdown that starts as a 40x40 rounded square showing a horizontal-ellipsis icon. Clicking it expands to a 220px-wide card listing eight menu items (Profile, Upgrade, Projects, Documentation, divider, Settings, Get Help, Logout) with spring-driven width/height/borderRadius animation. Items stagger in with x-axis slide and blur, and a shared layoutId indicator (background + left bar) springs between hovered/active items.",
+ "design_language": "macOS menu-bar dropdown aesthetic with rounded-[12-14px] corners, popover background, hairline border, and shadow-lg. Items use muted-foreground with hover bg-muted; the active item gets a 3px-wide left bar (layoutId 'leftBar') and a background pill (layoutId 'activeIndicator'). Logout uses destructive red styling. Spring physics throughout (damping 34, stiffness 380).",
+ "aesthetic": "Tiny icon-button that blooms into a polished account menu.",
+ "components_breakdown": [
+  "TwentyTwelveOne: exported function; manages isOpen, activeItem, hoveredItem, click-outside",
+  "menuItems: static array of eight items (id, label, icon) including a 'divider' entry",
+  "easeOutQuint: cubic-bezier easing array [0.23, 1, 0.32, 1]",
+  "useMeasure (react-use-measure): measures content height for the open animation"
+ ],
+ "key_features": [
+  "Square-to-card morph: 40x40 to 220xcontentHeight via spring layout animation",
+  "Click-outside closes the dropdown (mousedown listener on document)",
+  "Staggered item entrance (delay = 0.06 + index * 0.02) with x-axis slide and easeOutQuint",
+  "Shared layoutId 'activeIndicator' (bg-muted or bg-red-50) springs between items",
+  "Shared layoutId 'leftBar' (3px primary or red bar) springs alongside",
+  "Hover indicator falls back to active item when no item is hovered",
+  "Logout item: destructive red text and red background indicator"
+ ],
+ "interactions": [
+  "Click the closed button: opens the dropdown",
+  "Click outside: closes the dropdown",
+  "Click a menu item: sets activeItem (Logout also closes)",
+  "Hover an item: shows indicator with spring transition from previous position"
+ ],
+ "when_to_use": [
+  "Account/profile menus where a small trigger blooms into a full menu",
+  "App chrome with limited space that needs a full account dropdown",
+  "Anywhere a macOS menu-bar-style dropdown fits",
+  "Component showcases highlighting shared-element layout animations"
+ ],
+ "when_not_to_use": [
+  "Menus that need keyboard navigation (no arrow-key support, no role='menu')",
+  "Lists with more than ~10 items (staggered entrance gets slow)",
+  "Mobile UIs (click-outside + small trigger can be fiddly)"
+ ],
+ "accessibility_notes": "The outer trigger is a motion.div with onClick, not a <button> — no keyboard activation. Items are motion.li with onClick, no role='menuitem'. No aria-expanded on the trigger. The dropdown is not announced as a menu to screen readers. Significant a11y work would be needed for production use.",
+ "customization_guide": "Edit menuItems to swap labels, icons, and the divider position (an item with id 'divider' renders an hr). Spring physics (damping 34, stiffness 380, mass 0.8) control the morph. The open width (220) and collapsed size (40) are hard-coded in the animate prop. The easeOutQuint easing is reused for item entrance.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "react-use-measure",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 216,
+ "tags": [
+  "dropdown",
+  "menu",
+  "account-menu",
+  "spring",
+  "layout-animation",
+  "framer-motion",
+  "shared-element",
+  "hugeicons",
+  "react-use-measure",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/bottom-menu",
+  "0xUrvish/dynamic-toolbar",
+  "0xUrvish/pricing-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

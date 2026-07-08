@@ -1,0 +1,87 @@
+{
+ "uid": "aceternity/components/aceternity/svg-mask-effect",
+ "name": "SVG Mask Effect",
+ "slug": "svg-mask-effect",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__svg-mask-effect.tsx",
+ "url": "https://21st.dev/@aceternity/components/svg-mask-effect",
+ "preview_url": "https://cdn.21st.dev/aceternity/svg-mask-effect/demos/default/preview.1773406000831.png",
+ "video_url": "https://cdn.21st.dev/aceternity/svg-mask-effect/demos/default/video.1773406000831.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 20,
+ "likes": 0,
+ "bookmarks": 167,
+ "created_at": "2026-03-13T09:23:27.424293",
+ "original_prompt": "A mask reveal effect — move the cursor to reveal hidden content beneath. Built with Framer Motion mask animations.",
+ "what_it_does": "A full-screen (h-screen) container with two layers: a base revealText and an overlay (black in light mode, white in dark) masked by a base64-encoded SVG circle that grows from 10px to 600px when the cursor enters, following the cursor position. Moving the cursor across the screen wipes a circular window in the overlay to expose the revealText beneath. A semi-transparent tint layer adds depth behind the overlay content.",
+ "design_language": "High-contrast mask reveal: light-mode bg-white with a black overlay; dark-mode inverts to bg-black with a white overlay. The mask is a 100×100 SVG circle (data URL) repeated at the cursor position with WebkitMaskImage + maskImage. The reveal size transitions from 10px (idle) to 600px (hovered) over 0.3s.",
+ "aesthetic": "cursor-driven mask wipe, high-contrast reveal",
+ "components_breakdown": [
+  "MaskContainer — main export; owns isHovered, mousePosition, containerRef, and the mousemove listener",
+  "MASK_DATA_URL — base64-encoded SVG circle used as the mask image",
+  "Overlay motion.div — absolute inset-0 with maskImage + animated maskPosition/maskSize",
+  "Tint layer — bg-black/50 dark:bg-white/50 absolute inset-0 z-0",
+  "Reveal content div — relative z-20 text-4xl font-bold text-white dark:text-black",
+  "Base layer — flex centered revealText"
+ ],
+ "key_features": [
+  "SVG circle data URL as mask image (WebkitMaskImage + maskImage)",
+  "Cursor-following maskPosition with 0.05s linear transition",
+  "maskSize transitions 10px → 600px on hover over 0.3s easeInOut",
+  "Light/dark inversion: overlay color flips, text color flips",
+  "useEffect-attached mousemove listener on containerRef with cleanup"
+ ],
+ "interactions": [
+  "Mouse enter: mask grows to 600px",
+  "Mouse move: mask center follows cursor",
+  "Mouse leave: mask shrinks back to 10px"
+ ],
+ "when_to_use": [
+  "Hero sections that hide a punchline behind the default copy",
+  "Before/after reveal demos (cursor wipes between two states)",
+  "Marketing pages with a 'scratch to reveal' gesture"
+ ],
+ "when_not_to_use": [
+  "Touch-only interfaces — mousemove doesn't fire reliably on touch",
+  "Content that must always be readable (the reveal hides the base layer)"
+ ],
+ "accessibility_notes": "Both children and revealText are rendered in the DOM so screen readers see both. There is no keyboard equivalent for the cursor wipe, and the contrast flip between overlay and base may be disorienting for some users.",
+ "customization_guide": "Swap the children (default overlay content) and revealText (base layer) props. Tune size (10) and revealSize (600) for the idle/hovered mask diameter. The 0.3s maskSize transition and 0.05s maskPosition transition are in the transition prop.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 94,
+ "tags": [
+  "mask",
+  "reveal-effect",
+  "cursor-tracking",
+  "framer-motion",
+  "hover-animation",
+  "hero",
+  "marketing",
+  "dark-mode",
+  "svg",
+  "high-contrast"
+ ],
+ "similar_components": [
+  "aceternity/text-reveal-card",
+  "aceternity/diagram-card",
+  "aceternity/direction-aware-hover"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

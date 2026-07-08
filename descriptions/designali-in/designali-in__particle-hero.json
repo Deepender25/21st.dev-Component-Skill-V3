@@ -1,0 +1,92 @@
+{
+ "uid": "designali-in/components/designali-in/particle-hero",
+ "name": "particle-hero",
+ "slug": "particle-hero",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__particle-hero.tsx",
+ "url": "https://21st.dev/@aliimam/components/particle-hero",
+ "preview_url": "https://cdn.21st.dev/designali-in/particle-hero/default/preview.1755486352973.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2120,
+ "likes": 0,
+ "bookmarks": 2480,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "A multi-layered particle hero: canvas with cursor-independent rising particles (white fillRect 0.4×random), three rotating conic-gradient spotlight beams, horizontal + vertical accent lines fading in, and a 'Gold Design' headline that pulses with a moving radial-gradient text fill. A clickable center spot toggles 'gold mode' which inverts/brightens the entire scene via filter:invert(1) brightness(4.7) and applies drop-shadows to the canvas. The hero also includes a 'powered by Dalim' tagline.",
+ "design_language": "Generative ambient hero — dark navy background (#05060f) with rising white particles, three rotating conic-gradient spotlight beams, accent line scaffolding, and a radial-gradient text-fill 'Gold Design' headline. The 'gold mode' toggle flips the palette to gold via CSS filters. Strong cyberpunk/xr-studio aesthetic.",
+ "aesthetic": "Generative particle hero with spotlight beams and gold-mode toggle.",
+ "components_breakdown": [
+  "ParticleHero: exported client component with canvasRef, isGoldMode state, particlesRef, animationRef.",
+  "createParticle: factory producing a particle with x/y/speed/opacity/fadeDelay/fadeStart/fadingOut and reset/update/draw methods.",
+  "calculateParticleCount: density = canvas.width × height / 6000.",
+  "initParticles / animate: canvas rAF loop drawing fillRect 0.4 × random-height particles.",
+  "Header: 3 spotlight divs (conic-gradient) rotating via spotlight keyframes (17s/14s/21s).",
+  "Mid-spot: clickable circle that toggles isGoldMode with hover box-shadow color shift.",
+  "Accent lines: 5 horizontal + 4 vertical lines fading in via accentload keyframes.",
+  "Hero headline: 'Gold Design' rendered twice (top layer + blurred glow) with radial-gradient text-fill animated via --p custom property (pulse keyframe 10s).",
+  "Hero subcopy: 'powered by Dalim' tagline.",
+  "styled-jsx @keyframes: load, up, pulse, colorize, spotlight, loadrot, accentload, accentload2, accentload3, mountainload1/2, loop + @property --p."
+ ],
+ "key_features": [
+  "Canvas with rising white particles (density-based count)",
+  "Three rotating conic-gradient spotlight beams (17s/14s/21s alternating reverse)",
+  "Gold-mode toggle via mid-spot click — inverts/brightens scene via CSS filters",
+  "Pulsing radial-gradient text-fill headline via @property --p animation",
+  "Fading accent line grid (5 horizontal + 4 vertical)",
+  "Per-particle fade delay + fading-out state",
+  "11+ @keyframes animations and 1 @property declaration"
+ ],
+ "interactions": [
+  "Click mid-spot: toggles isGoldMode (inverts scene, applies gold drop-shadows)",
+  "Hover mid-spot: box-shadow color shifts (gold in default, blue in gold-mode)",
+  "Window resize: reinitializes canvas + particles"
+ ],
+ "when_to_use": [
+  "Generative-art hero sections for design agencies or XR studios",
+  "Portfolio sites wanting a signature interactive moment",
+  "Dark-themed launches needing ambient motion + a 'wow' toggle"
+ ],
+ "when_not_to_use": [
+  "Apps without styled-jsx support (Next.js required)",
+  "Mobile-first apps — particle canvas + 3 spotlights is GPU-heavy",
+  "Sections where text readability over particles is critical"
+ ],
+ "accessibility_notes": "The mid-spot toggle is a <div> with onClick — not keyboard-accessible. Add role='switch' aria-checked={isGoldMode} tabIndex={0} and onKeyDown handler. The headline is in the DOM as text. The animation has no prefers-reduced-motion guard — add one for vestibular safety.",
+ "customization_guide": "Edit the 'Gold Design' headline text. Tune the particle density via the / 6000 divisor in calculateParticleCount. The spotlight rotation durations (17s/14s/21s) can be adjusted. Gold-mode filter values (invert(1) brightness(4.7)) control the gold-tint intensity. The radial-gradient text-fill pulse cycle (10s) is in the headline style.animation.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 550,
+ "tags": [
+  "hero",
+  "particles",
+  "canvas",
+  "spotlight",
+  "gold-mode",
+  "css-property",
+  "styled-jsx",
+  "interactive",
+  "generative-art",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/stars-canvas",
+  "designali-in/text-particle",
+  "designali-in/highlighter"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

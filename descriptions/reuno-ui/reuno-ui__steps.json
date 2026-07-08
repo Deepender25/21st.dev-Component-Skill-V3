@@ -1,0 +1,82 @@
+{
+ "uid": "reuno-ui/components/reuno-ui/steps",
+ "name": "steps",
+ "slug": "steps",
+ "author": "reuno-ui",
+ "source_path": "components/reuno-ui/reuno-ui__steps.tsx",
+ "url": "https://21st.dev/@reuno-ui/components/steps",
+ "preview_url": "https://cdn.21st.dev/muhammadnadeemmn9485134/steps/default/preview.1755865935770.png",
+ "video_url": "https://cdn.21st.dev/muhammadnadeemmn9485134/steps/default/video.1755865935770.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 432,
+ "likes": 0,
+ "bookmarks": 902,
+ "created_at": "2025-08-22T14:08:11.718849",
+ "original_prompt": "Vertical numbered steps with code blocks and copy button",
+ "what_it_does": "Renders a vertical numbered Steps timeline: each step has a numbered circle (1, 2, 3...) connected by a vertical line, optional title/description, an optional code block with line highlighting, and a copy-to-clipboard button that toggles between a copy icon and a check icon for 2 seconds. Falls back to document.execCommand if navigator.clipboard is unavailable.",
+ "design_language": "Documentation/tutorial aesthetic with zinc-100/zinc-900 code panels, gradient-numbered circles (zinc-200->zinc-300 light, zinc-900->zinc-800 dark), shadow-lg elevation and backdrop-blur-lg on code blocks. Dark-mode-aware throughout.",
+ "aesthetic": "Documentation steps timeline with code copy buttons.",
+ "components_breakdown": [
+  "Steps (default): FC accepting steps prop with title/description/code/highlightLines.",
+  "copyToClipboard: tries navigator.clipboard.writeText, falls back to a hidden textarea + execCommand.",
+  "renderCodeWithHighlight: splits code by newlines and applies bg-zinc-200/dark:zinc-800 to highlightLines.",
+  "Copy button: toggles between copy SVG and check SVG with 2s timeout."
+ ],
+ "key_features": [
+  "Vertical timeline with numbered circles and connecting line",
+  "Code block with per-line highlight via highlightLines array",
+  "Copy-to-clipboard with navigator.clipboard + execCommand fallback",
+  "Copied state shows check icon for 2s",
+  "Full dark mode support",
+  "Backdrop blur on code panels"
+ ],
+ "interactions": [
+  "Click copy button: copies code, shows check for 2s"
+ ],
+ "when_to_use": [
+  "Documentation pages with sequential code steps",
+  "Tutorial / onboarding flows",
+  "Installation guides with multiple commands",
+  "API reference pages with code samples"
+ ],
+ "when_not_to_use": [
+  "Non-code content (the highlight/copy features are code-specific)",
+  "Single-step content (overkill — use a plain card)",
+  "Apps without Tailwind's dark variant set up"
+ ],
+ "accessibility_notes": "Copy button has aria-label={`Copy code for ${step.title || step number}`}. Code blocks use <pre><code>. Numbered circles are decorative; the title/description provide semantic order.",
+ "customization_guide": "Pass steps array of {title, description, code, highlightLines}. Edit the className strings for color theme changes. The copy timeout (2s) is in setTimeout inside copyToClipboard.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 161,
+ "tags": [
+  "steps",
+  "timeline",
+  "documentation",
+  "code-block",
+  "copy-button",
+  "dark-mode",
+  "tutorial",
+  "ui",
+  "numbered",
+  "vertical"
+ ],
+ "similar_components": [
+  "reuno-ui/special-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

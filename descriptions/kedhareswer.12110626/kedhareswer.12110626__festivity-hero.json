@@ -1,0 +1,86 @@
+{
+ "uid": "kedhareswer.12110626/components/kedhareswer.12110626/festivity-hero",
+ "name": "festivity-hero",
+ "slug": "festivity-hero",
+ "author": "kedhareswer.12110626",
+ "source_path": "components/kedhareswer.12110626/kedhareswer.12110626__festivity-hero.tsx",
+ "url": "https://21st.dev/@kedhar/components/festivity-hero",
+ "preview_url": "https://cdn.21st.dev/kedhareswer.12110626/festivity-hero/default/preview.1758739275577.png",
+ "video_url": "https://cdn.21st.dev/kedhareswer.12110626/festivity-hero/default/video.1758739275577.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 90,
+ "likes": 0,
+ "bookmarks": 29,
+ "created_at": "2025-09-24T18:18:54.948052",
+ "original_prompt": "A 3D festive hero scene built with Three.js featuring animated spheres with collision detection, mouse-driven repulsion physics, camera orbit controls, a loading animation, and a custom cursor",
+ "what_it_does": "Renders a full-viewport Three.js canvas populated with ~98 reddish-pink spheres (MeshLambertMaterial with red emissive) that animate in from below screen, settle into pre-defined 3D positions, breathe gently, and repel each other via collision detection. A custom two-element cursor (circle + circle-follow) tracks the mouse, raycasting on spheres to apply push forces. Mouse-drag orbits the camera around the scene center.",
+ "design_language": "Festive 3D cluster of warm pink spheres lit by an ambient + spot + directional rig, with PCFSoftShadowMap shadows. Spheres breathe via sine/cosine and collide elastically, giving a soft ornament-bauble cluster feel.",
+ "aesthetic": "3D festive bauble-cluster hero — warm pink spheres floating with mouse-driven physics and orbit camera.",
+ "components_breakdown": [
+  "Component (default export) — sets up Three.js scene/camera/renderer with shadows, builds ~98 spheres from hard-coded radii/positions arrays, runs a three-phase loading animation (rise → settle → move to original pos), then a per-frame loop that applies breathing motion + collision resolution + mouse repulsion + camera orbit"
+ ],
+ "key_features": [
+  "Three.js scene with PCFSoftShadowMap and ambient + spot + directional lighting",
+  "~98 MeshLambertMaterial spheres with hard-coded radii and 3D positions",
+  "Three-phase staggered loading animation (rise, settle, move-to-original) using custom animateValue()",
+  "Per-frame collision detection pushes intersecting spheres apart by (minDistance-distance)*0.4",
+  "Raycaster-based mouse repulsion: hovering a sphere applies a normalised push force that decays each frame",
+  "Mouse-drag camera orbit (lerped targetRotationX/Y)",
+  "Custom two-element DOM cursor (.circle + .circle-follow)",
+  "Hidden text (.hide-text) reveals after loading; .main-txt fades out"
+ ],
+ "interactions": [
+  "Mouse move (no button) — raycasts on spheres, applies repulsion force, updates custom cursor",
+  "Mouse drag — orbits the camera around the scene center",
+  "Window resize — updates camera aspect + renderer size"
+ ],
+ "when_to_use": [
+  "Festive / holiday landing heroes with 3D ornament clusters",
+  "Interactive showpiece sections that reward mouse exploration",
+  "Premium product launches wanting a tactile 3D centerpiece"
+ ],
+ "when_not_to_use": [
+  "Mobile / low-end devices (Three.js + 98 shadowed spheres is heavy)",
+  "Accessibility-critical pages (no keyboard interaction, motion-heavy, custom cursor hides native)"
+ ],
+ "accessibility_notes": "No keyboard interaction; the custom cursor (`.circle`/`.circle-follow`) likely hides the native cursor via CSS. No ARIA on the canvas. The mouse-drag orbit requires a pointer device. prefers-reduced-motion is not respected.",
+ "customization_guide": "Sphere radii and positions are hard-coded arrays — edit those to change the cluster shape and density. Material color ('#c7a5a5') and emissive ('red') are inline. Camera orbit sensitivity is the 0.01 multiplier on mouse delta; breathing amplitude (0.1) and speed (0.002) are constants near the top of initThreeJS. The custom cursor styling lives in CSS classes (.circle, .circle-follow).",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 436,
+ "tags": [
+  "three-js",
+  "3d",
+  "spheres",
+  "festive",
+  "hero",
+  "physics",
+  "collision-detection",
+  "raycaster",
+  "mouse-repulsion",
+  "camera-orbit",
+  "custom-cursor",
+  "showpiece"
+ ],
+ "similar_components": [
+  "kedhareswer.12110626/particle-animation",
+  "kedhareswer.12110626/deer-logo"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

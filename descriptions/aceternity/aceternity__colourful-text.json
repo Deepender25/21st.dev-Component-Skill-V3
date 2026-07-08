@@ -1,0 +1,84 @@
+{
+ "uid": "aceternity/components/aceternity/colourful-text",
+ "name": "ColourfulText",
+ "slug": "colourful-text",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__colourful-text.tsx",
+ "url": "https://21st.dev/@aceternity/components/colourful-text",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/colourful-text/default/preview.png?v=1",
+ "video_url": "",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 18,
+ "likes": 3,
+ "bookmarks": 27,
+ "created_at": "2025-02-15T10:40:59.429421",
+ "original_prompt": "A text component with various colours, filter and scale effects.\n\n",
+ "what_it_does": "Splits a string into individual characters and renders each as a motion.span that picks a color from a 10-color rainbow palette (lime→green→cyan→blue→violet→magenta→pink→red→orange→amber). Every 5 seconds, the palette is shuffled and re-applied with a per-letter stagger (0.05s) and a y-bounce + blur-pulse animation (y:[0,-3,0], scale:[1,1.01,1], filter blur 0→5px→0, opacity 1→0.8→1).",
+ "design_language": "Rainbow per-letter text: each character is inline-block whitespace-pre, font-sans tracking-tight, with a color cycling through 10 vivid hues. The motion is subtle (3px y-bounce, 1.01 scale, 5px blur pulse) so the text remains readable while feeling alive. The 5-second shuffle keeps colors fresh without distracting.",
+ "aesthetic": "playful animated rainbow headline, marketing tagline",
+ "components_breakdown": [
+  "ColourfulText — main export; takes a text prop and owns currentColors + count state",
+  "colors array — 10 fixed vivid RGB hues",
+  "useEffect interval — shuffles colors and increments count every 5 seconds",
+  "Per-letter motion.span — color, y, scale, filter blur, opacity animate with index-based delay"
+ ],
+ "key_features": [
+  "Per-character color assignment from a 10-hue palette (index modulo)",
+  "5-second interval shuffles colors and re-keys each span (via count) to retrigger animation",
+  "Per-letter 0.05s stagger delay",
+  "Y-bounce + scale + blur-pulse + opacity animation per character",
+  "whitespace-pre preserves spaces in the text"
+ ],
+ "interactions": [
+  "Automatic color shuffle every 5 seconds",
+  "Each shuffle re-animates all letters with stagger"
+ ],
+ "when_to_use": [
+  "Marketing headlines that want a playful, ever-changing rainbow",
+  "Hero sections with a single short phrase",
+  "Brand pages where vivid color cycling fits the identity"
+ ],
+ "when_not_to_use": [
+  "Long-form body copy — the per-letter animation is distracting at scale",
+  "Accessibility-critical text (continuous animation, no reduced-motion guard)"
+ ],
+ "accessibility_notes": "The text is rendered as spans inside the DOM, so screen readers will read it correctly. However, the 5-second continuous animation has no prefers-reduced-motion opt-out, and the color cycling may be problematic for photosensitive users.",
+ "customization_guide": "Pass any text string. Edit the colors array to swap the palette (each entry is an rgb() string). The 5000ms shuffle interval and 0.05s per-letter delay are easy to tune. The animation keyframes (y, scale, filter, opacity) live in the animate prop.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 55,
+ "tags": [
+  "text-animation",
+  "rainbow",
+  "per-letter",
+  "color-cycle",
+  "framer-motion",
+  "marketing",
+  "headline",
+  "playful",
+  "hero",
+  "auto-rotate"
+ ],
+ "similar_components": [
+  "aceternity/container-text-flip",
+  "aceternity/text-hover-effect",
+  "aceternity/badge"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

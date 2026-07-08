@@ -1,0 +1,87 @@
+{
+ "uid": "builduilabs/components/builduilabs/filesystem-item",
+ "name": "FilesystemItem",
+ "slug": "filesystem-item",
+ "author": "builduilabs",
+ "source_path": "components/builduilabs/builduilabs__filesystem-item.tsx",
+ "url": "https://21st.dev/@builduilabs/components/filesystem-item",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A recursive tree-item component that renders a single file or folder with a chevron toggle and either a Folder or File icon. When animated=true, expanding a folder springs the chevron rotation and animates the children list height via framer-motion AnimatePresence; without animation it toggles instantly. Empty folders and files align their icons with a left margin so the tree stays tidy.",
+ "design_language": "Clean VS Code-style file tree with sky-blue folder icons, gray file icons, and a spring-animated chevron. The recursive nesting uses left padding (pl-6) per depth, and the animated variant relies on height auto + spring physics for a snappy expand/collapse.",
+ "aesthetic": "IDE-style file tree with optional spring animation",
+ "components_breakdown": [
+  "FilesystemItem (named export): recursive list item that renders the chevron toggle, folder/file icon, name, and nested children",
+  "ChevronIcon: inline component that picks between motion.span (animated) or static ChevronRight with rotate-90",
+  "ChildrenList: inline component that wraps nested FilesystemItem components, optionally with AnimatePresence + height animation"
+ ],
+ "key_features": [
+  "Recursive — renders arbitrary depth via the node.nodes tree",
+  "Two modes: animated (framer-motion spring height) and static (instant toggle)",
+  "Spring chevron rotation with bounce=0 for a clean 90deg flip",
+  "Folder and File icons from lucide-react",
+  "Empty folders show no chevron and align with file icons",
+  "Animated mode uses AnimatePresence for smooth exit transitions"
+ ],
+ "interactions": [
+  "Click chevron: toggles folder open/closed",
+  "Animated mode: chevron springs to 90deg and children height animates",
+  "Static mode: instant toggle with Tailwind rotate-90 class"
+ ],
+ "when_to_use": [
+  "File explorer panels in web IDEs or asset browsers",
+  "Documentation sidebars with nested section trees",
+  "Settings pages with hierarchical categories"
+ ],
+ "when_not_to_use": [
+  "Very deep trees (10+ levels) where animation jank compounds",
+  "Trees with thousands of nodes — no virtualization is included",
+  "Apps that need drag-and-drop reordering or context menus"
+ ],
+ "accessibility_notes": "The toggle is a real button, but it lacks aria-expanded and the nested list is not labeled with aria-hidden when collapsed. Keyboard users can activate the button, but screen readers won't get a clear expanded/collapsed state signal.",
+ "customization_guide": "Pass a node object with name and optional nodes array; toggle animated=true for spring transitions. Restyle folder/file colors by editing the text-sky-500 / text-gray-900 classes, or swap the lucide icons entirely. To add indentation guides or hover states, extend the className on the outer li.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 89,
+ "tags": [
+  "tree",
+  "filesystem",
+  "file-explorer",
+  "recursive",
+  "framer-motion",
+  "spring",
+  "accordion",
+  "icon",
+  "lucide-react",
+  "sidebar",
+  "tailwind"
+ ],
+ "similar_components": [
+  "shadcn/collapsible",
+  "radix-ui/collapsible"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

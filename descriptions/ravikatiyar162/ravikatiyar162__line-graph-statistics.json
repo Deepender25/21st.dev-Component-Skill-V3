@@ -1,0 +1,85 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/line-graph-statistics",
+ "name": "line-graph-statistics",
+ "slug": "line-graph-statistics",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__line-graph-statistics.tsx",
+ "url": "https://21st.dev/@ravikatiyar/components/line-graph-statistics",
+ "preview_url": "https://cdn.21st.dev/ravikatiyar162/line-graph-statistics/default/preview.1752827956218.png",
+ "video_url": "https://cdn.21st.dev/ravikatiyar162/line-graph-statistics/default/video.1752827956218.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 67,
+ "likes": 0,
+ "bookmarks": 99,
+ "created_at": "2025-07-18T08:39:24.159896",
+ "original_prompt": "This UI displays mobile vs desktop usage trends over June, with mobile consistently higher. A sidebar lets users toggle data for the last 7 days, 30 days, or 3 months.",
+ "what_it_does": "Renders a full-page analytics chart comparing mobile vs. desktop visitor counts over time using a hand-drawn SVG line graph with smooth bezier curves. A right-side selector toggles between three time ranges (7 days, 30 days, 3 months), each switching the underlying data set and retriggering a multi-phase entrance animation. Hovering data points reveals an SVG tooltip with the date and both series values, while footer tiles display peak, average, growth, and a faux bundle-size progress bar.",
+ "design_language": "Editorial Swiss-minimal flat design on a near-white canvas with hairline grid patterns and a restrained blue/gray/orange/green palette. Cards have sharp corners (rounded-none), generous whitespace, and extralight 6xl display headings paired with light body text. The only ornamental flourish is a thin gradient progress bar at the bottom.",
+ "aesthetic": "clean analytics dashboard, editorial data visualization, minimalist SaaS reporting",
+ "components_breakdown": [
+  "CleanWireframeAnalytics — main exported component that renders header, legend, period selector, SVG chart, and metric tiles",
+  "generateSmoothPath — helper that converts numeric series into a smooth cubic-bezier SVG path with optional area fill",
+  "PeriodSelector — inline list of three time-range buttons with colored dot, label, and faux size",
+  "MetricTile — inline footer card rendering peak/average/growth with colored border accents"
+ ],
+ "key_features": [
+  "Pure inline SVG line chart with area fills, grid pattern, and smoothed bezier curves",
+  "Three switchable time ranges with their own data sets and growth percentages",
+  "Staggered multi-phase entrance animation driven by setTimeout-driven animationPhase state",
+  "Hover tooltips on data points showing date and both series values",
+  "Footer metrics with gradient progress bar that fills after chart reveal"
+ ],
+ "interactions": [
+  "Click a period selector to swap data and replay the reveal animation",
+  "Hover a data point to enlarge it and show an SVG tooltip card",
+  "Hover metric tiles and period buttons to lift slightly with shadow and scale"
+ ],
+ "when_to_use": [
+  "Marketing dashboards comparing two visitor segments over time",
+  "Analytics report pages where a clean editorial look matters more than dense data",
+  "Landing pages that need a hero chart with selectable time ranges",
+  "Internal admin tools visualizing simple trend data without a charting library"
+ ],
+ "when_not_to_use": [
+  "When you need many series, zoom, pan, or exportable chart images — use a real charting library instead",
+  "High-density data with hundreds of points where hand-rolled SVG paths will be slow and inaccurate",
+  "Accessibility-critical dashboards requiring ARIA chart semantics and keyboard navigation"
+ ],
+ "accessibility_notes": "SVG points use hover-only tooltips with no keyboard equivalent and no role/aria-labels on the chart, so the data is not announced to screen readers. Period selectors are divs with onClick rather than real buttons, missing focus semantics.",
+ "customization_guide": "Swap the hardcoded `data` object to plug in your own series; tweak `generateSmoothPath` constants (width, padding) to resize the chart. Colors are scattered through className and inline stroke values, so retheming requires a find-and-replace across the SVG paths and Tailwind classes.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 426,
+ "tags": [
+  "analytics",
+  "chart",
+  "line-graph",
+  "svg",
+  "dashboard",
+  "data-visualization",
+  "minimalist",
+  "editorial",
+  "hover-tooltip",
+  "stats",
+  "saas",
+  "trends"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

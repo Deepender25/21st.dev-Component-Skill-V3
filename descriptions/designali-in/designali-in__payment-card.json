@@ -1,0 +1,94 @@
+{
+ "uid": "designali-in/components/designali-in/payment-card",
+ "name": "payment-card",
+ "slug": "payment-card",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__payment-card.tsx",
+ "url": "https://21st.dev/@aliimam/components/payment-card",
+ "preview_url": "https://cdn.21st.dev/designali-in/payment-card/default/preview.1755105122177.png",
+ "video_url": "https://cdn.21st.dev/designali-in/payment-card/default/video.1755105122177.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 16,
+ "likes": 0,
+ "bookmarks": 90,
+ "created_at": "2025-08-13T17:12:12.323653",
+ "original_prompt": "The form includes proper validation, formatting, and a smooth 3D flip animation when entering the CVV code. Try typing different card numbers to see the card type detection in action!",
+ "what_it_does": "Renders an interactive credit-card form with a 3D-flippable LiquidCard mockup above the inputs. As the user types the card number, name, expiry and CVV, the card preview updates live; the card type (Visa/Mastercard/Amex) is detected from the first digit; the card flips to show the back (magnetic strip + CVV box) when the CVV input is focused. Formatters auto-space the card number every 4 digits, auto-slash the expiry as MM/YY, and limit CVV to 4 digits.",
+ "design_language": "Glassmorphic payment card with 3D flip — LiquidCard shells in a slate-800→slate-700→slate-900 gradient, yellow chip, card-type logo (Visa text, Mastercard circles, Amex text), mono card number with •••• placeholder, magnetic strip on the back. Below, a LiquidCard form with shadcn Input/Label/Button primitives.",
+ "aesthetic": "Interactive glassmorphic credit-card form with 3D flip and live type detection.",
+ "components_breakdown": [
+  "CreditCardForm: exported component holding cardData (number/name/expiry/cvv) and isFlipped state",
+  "formatCardNumber: groups digits in 4s with spaces",
+  "formatExpiry: inserts / after MM",
+  "getCardType: visa (4), mastercard (5 or 2), amex (3), default",
+  "handleInputChange: applies formatters and length caps per field, uppercases name",
+  "Card front: LiquidCard with chip, card-type logo, mono card number, holder name, expiry",
+  "Card back: LiquidCard with magnetic strip, white CVV box, card-type logo",
+  "3D flip: perspective-1000 + transform-style-preserve-3d + rotate-y-180 transition",
+  "Form: LiquidCard with Label/Input for each field + Pay Now button; CVV onFocus/onBlur toggles isFlipped"
+ ],
+ "key_features": [
+  "Live card preview updates as user types",
+  "Card type detection (Visa/Mastercard/Amex) from first digit(s)",
+  "Auto-formatting: card number spaced every 4 digits, expiry as MM/YY, CVV capped at 4 digits",
+  "3D flip animation when CVV input is focused",
+  "LiquidCard glassmorphic shell on both card and form",
+  "Built on shadcn Input/Label/Button + liquid-glass primitives",
+  "Card placeholder (••••) and YOUR NAME / MM/YY defaults"
+ ],
+ "interactions": [
+  "Type card number → live preview + card-type detection",
+  "Type name → uppercased on card",
+  "Type expiry → auto-formats to MM/YY",
+  "Focus CVV → card flips to back; blur → flips back to front",
+  "Click Pay Now (no handler wired)"
+ ],
+ "when_to_use": [
+  "Checkout flows needing an interactive card preview",
+  "SaaS payment forms wanting polish and live feedback",
+  "Demo of LiquidCard + 3D flip + card-type detection"
+ ],
+ "when_not_to_use": [
+  "Apps without LiquidCard, LiquidButton and shadcn Input/Label installed",
+  "Production checkout without adding real validation (Luhn), tokenization and PCI-compliant handling",
+  "Cases where the slate-800 gradient clashes with brand"
+ ],
+ "accessibility_notes": "Form uses Label htmlFor / Input id pairing. The 3D flip on focus may disorient screen-reader users — the back content is still in the DOM. Card-type logo is decorative text/divs. Add aria-live to the card-type announcement for screen-reader users.",
+ "customization_guide": "Swap the LiquidCard gradient (from-slate-800 via-slate-700 to-slate-900) for brand colors; adjust card-type detection regex in getCardType for more networks. The 3D flip duration (700ms) and rotate-y-180 are Tailwind classes. Wire the Pay Now button to your payment processor.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 218,
+ "tags": [
+  "form",
+  "payment",
+  "credit-card",
+  "3d-flip",
+  "glassmorphism",
+  "shadcn",
+  "tailwind",
+  "fintech",
+  "checkout"
+ ],
+ "similar_components": [
+  "designali-in/financial-score-cards",
+  "designali-in/marquee-card",
+  "designali-in/login-page"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

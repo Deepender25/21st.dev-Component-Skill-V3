@@ -1,0 +1,78 @@
+{
+ "uid": "paceui/components/paceui/dot-loader",
+ "name": "dot-loader",
+ "slug": "dot-loader",
+ "author": "paceui",
+ "source_path": "components/paceui/paceui__dot-loader.tsx",
+ "url": "https://21st.dev/@paceui/components/dot-loader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a 7x7 grid (49 dots) and steps through an array of frame definitions, toggling an 'active' class on the dots listed in each frame on a setInterval. Supports isPlaying, duration, repeatCount and an onComplete callback; frames are arrays of dot indices to light up.",
+ "design_language": "Minimal pixel-matrix loader relying entirely on a dotClassName for size and color; the active class drives the lit state. The default grid is grid-cols-7 with w-fit sizing, gap-0.5 and tiny 1.5px dots.",
+ "aesthetic": "Pixel-matrix frame-by-frame loader",
+ "components_breakdown": [
+  "DotLoader: grid container with 49 dot divs, applies frames via classList.toggle on each interval tick"
+ ],
+ "key_features": [
+  "Frame-based animation: each frame is an array of dot indices to activate",
+  "Adjustable duration per frame (default 100ms)",
+  "Repeat count (-1 for infinite) with onComplete callback when done",
+  "isPlaying prop pauses/resumes the interval",
+  "Resets currentIndex and repeats when frames array changes",
+  "Customizable dotClassName for color/size theming"
+ ],
+ "interactions": [
+  "Pure auto-animation; no user input",
+  "External code can toggle isPlaying or swap frames to control playback"
+ ],
+ "when_to_use": [
+  "Loading states where a small animated dot matrix fits the brand",
+  "Pixel-art style progress indicators",
+  "Component pieces of larger sequenced loaders (used by DotFlow)"
+ ],
+ "when_not_to_use": [
+  "High-frequency updates — setInterval at 100ms can drift",
+  "Cases requiring precise timing — there's no rAF fallback",
+  "Anywhere a simple spinner is sufficient"
+ ],
+ "accessibility_notes": "The loader has no role='status' or aria-live region; screen readers will not announce loading state. Purely decorative by default — wrap in an aria-busy container or add sr-only text for accessibility.",
+ "customization_guide": "Pass frames as an array of number[] (each entry lists active dot indices 0-48). Tune duration (ms per frame) and repeatCount. Override dotClassName to change dot color, size and active-state styling (e.g. bg-white [&.active]:bg-primary).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 83,
+ "tags": [
+  "loader",
+  "dot-matrix",
+  "pixel",
+  "frame-animation",
+  "shadcn",
+  "minimalist",
+  "loading",
+  "animation",
+  "ui-primitive"
+ ],
+ "similar_components": [
+  "paceui/dot-flow"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

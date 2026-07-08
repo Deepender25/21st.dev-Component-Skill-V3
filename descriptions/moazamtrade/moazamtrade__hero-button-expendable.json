@@ -1,0 +1,96 @@
+{
+ "uid": "moazamtrade/components/moazamtrade/hero-button-expendable",
+ "name": "hero-button-expendable",
+ "slug": "hero-button-expendable",
+ "author": "moazamtrade",
+ "source_path": "components/moazamtrade/moazamtrade__hero-button-expendable.tsx",
+ "url": "https://21st.dev/@moazamtrade/components/hero-button-expendable",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a SaaS hero (Nexus) with a GodRays shader background, badge, headline with gradient highlight, description, and a single 'Start your journey' CTA. Clicking the CTA expands it via shared layoutId='cta-card' into a full-screen modal with a MeshGradient blue background, two feature columns (Analytics First, Global Edge), a testimonial figure, and a 'Get a Demo' form (name/email/company/size/needs) with idle/submitting/success states.",
+ "design_language": "Premium SaaS hero with a soft GodRays shader background (gray tints) and a blue gradient-text headline. The CTA uses framer-motion's shared layoutId to morph seamlessly into a full-screen modal whose background is a MeshGradient in 4-stop blue palette. The modal splits into a left column (headline + feature cards + testimonial) and right column (glassmorphic form card with bg-white/10 backdrop-blur-md).",
+ "aesthetic": "Premium SaaS hero with morphing CTA-to-modal expansion",
+ "components_breakdown": [
+  "Hero (default export) — main hero with GodRays bg, badge, headline, description and the expanding CTA",
+  "Expanding CTA — motion.button with layoutId='cta-card' that morphs into the modal background",
+  "Modal overlay — AnimatePresence-driven full-screen motion.div with the same layoutId, MeshGradient bg, close button, two-column content",
+  "Feature columns — Analytics First (BarChart3) + Global Edge (Globe2) with backdrop-blur icon tiles",
+  "Testimonial figure — blockquote + gradient-avatar figcaption",
+  "Demo form — name/email/company/size/needs with idle/submitting/success states (simulated 1.5s API call)"
+ ],
+ "key_features": [
+  "GodRays shader background (gray tints, intensity 0.5, speed 0.5)",
+  "Shared layoutId='cta-card' for seamless CTA-to-modal morph",
+  "MeshGradient shader (4-stop blue palette) inside the modal",
+  "Spring layout transition (bounce 0, duration 0.4)",
+  "Body scroll lock when modal is open (document.body.style.overflow)",
+  "Form with idle / submitting / success states (simulated 1.5s setTimeout)",
+  "Loading spinner (border-2 border-t-transparent animate-spin)",
+  "Success state with green Check icon and 'Return to Homepage' button",
+  "Responsive: full-screen modal on mobile, rounded-[24px] sm+",
+  "Two-column modal layout on lg+ (info + form)"
+ ],
+ "interactions": [
+  "Click 'Start your journey' -> CTA morphs into full-screen modal via shared layoutId",
+  "Click X close button -> modal closes, form resets after 500ms",
+  "Submit form -> 'submitting' state (1.5s spinner) -> 'success' state",
+  "Click 'Return to Homepage' -> closes modal",
+  "Body scroll locked while modal is open"
+ ],
+ "when_to_use": [
+  "SaaS landing heroes with a 'Get a Demo' CTA flow",
+  "Premium product pages wanting a seamless CTA-to-modal morph",
+  "Anywhere a single CTA can host a multi-field lead form",
+  "Apps using framer-motion layout animations + paper-design shaders"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion or @paper-design/shaders-react",
+  "Reduced-motion contexts (no fallback for the layout morph or shader)",
+  "Pages where a full-screen modal would be jarring"
+ ],
+ "accessibility_notes": "Modal has no role='dialog', aria-modal, focus trap or Escape-to-close — keyboard users can't easily dismiss. The close button is a bare motion.button with an X icon and no aria-label. Form inputs have associated <label> elements. Consider adding role='dialog', aria-modal='true', focus trap and Escape handler.",
+ "customization_guide": "Swap the hero copy (badge, headline, description) and form fields inline. The MeshGradient palette (4 blue HSL values) and GodRays params are inline. The simulated 1.5s API call is in handleSubmit — replace with your real fetch. The layoutId='cta-card' string must match between the CTA and modal for the morph to work.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "@paper-design/shaders-react",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 361,
+ "tags": [
+  "hero",
+  "modal",
+  "cta",
+  "morph",
+  "framer-motion",
+  "layout-animation",
+  "paper-design",
+  "god-rays",
+  "mesh-gradient",
+  "saas",
+  "marketing",
+  "form"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

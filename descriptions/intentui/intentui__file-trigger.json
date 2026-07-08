@@ -1,0 +1,85 @@
+{
+ "uid": "intentui/components/intentui/file-trigger",
+ "name": "file-trigger",
+ "slug": "file-trigger",
+ "author": "intentui",
+ "source_path": "components/intentui/intentui__file-trigger.tsx",
+ "url": "https://21st.dev/@intentui/components/file-trigger",
+ "preview_url": "https://cdn.21st.dev/larsen66/file-trigger/default/preview.1750535979101.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 3,
+ "likes": 0,
+ "bookmarks": 2,
+ "created_at": "2025-06-21T19:59:42.53985",
+ "original_prompt": "Here is FIle Trigger component ",
+ "what_it_does": "Renders an accessible file-upload trigger built on react-aria-components FileTriggerPrimitive wrapped in the standalone IntentUI Button (imported from @/components/ui/button-1). It auto-switches its leading icon based on props (camera for defaultCamera, folder for acceptDirectory, paperclip otherwise) when withIcon is true (default), and adapts its default label to allowsMultiple / acceptDirectory. Smaller than file-trigger-13 because it reuses the shared Button rather than inlining it.",
+ "design_language": "IntentUI design-system file trigger that composes the FileTriggerPrimitive with the standalone IntentUI Button. Icons come from @intentui/icons. The trigger inherits the Button-1 variant system (intent, size, shape) and offers a withIcon toggle to render icon-less triggers when needed.",
+ "aesthetic": "Design-system file trigger / react-aria accessible file input button",
+ "components_breakdown": [
+  "FileTriggerProps: extends FileTriggerPrimitiveProps and VariantProps<typeof buttonStyles> with withIcon, isDisabled, ref, className",
+  "FileTrigger: wraps FileTriggerPrimitive, picks intent/size/shape, conditionally renders the leading icon, and renders the default Browse label or custom children"
+ ],
+ "key_features": [
+  "Built on react-aria FileTriggerPrimitive so it inherits accessible file-input semantics",
+  "Reuses the standalone IntentUI Button-1 component for consistent styling",
+  "withIcon toggle (default true) lets you render text-only triggers",
+  "Auto-switches leading icon: camera for defaultCamera, folder for acceptDirectory, paperclip otherwise",
+  "Adaptive default label: 'Browse a files' when allowsMultiple, 'Browse' for acceptDirectory, 'Browse a file' otherwise",
+  "Inherits intent/size/shape variants from the Button-1 system"
+ ],
+ "interactions": [
+  "Click opens the native file picker (or camera/directory picker when those props are set)",
+  "withIcon=false renders an icon-less labeled button",
+  "Disabled state inherits from the underlying Button-1 isDisabled treatment"
+ ],
+ "when_to_use": [
+  "Standard file upload buttons in IntentUI apps that already import the Button-1 component",
+  "Camera-capture triggers on mobile (defaultCamera prop)",
+  "Folder-upload triggers for batch directory selection (acceptDirectory prop)"
+ ],
+ "when_not_to_use": [
+  "Apps that prefer the self-contained file-trigger-13 variant (which inlines the Button)",
+  "Apps not using react-aria-components or tailwind-variants",
+  "Cases needing a full dropzone with drag-and-drop (use a dedicated dropzone component)"
+ ],
+ "accessibility_notes": "Built on react-aria FileTriggerPrimitive so the underlying input gets proper labeling, keyboard support, and form participation. The Button child gets proper button semantics from react-aria ButtonPrimitive.",
+ "customization_guide": "Pass intent/size/shape to style the button; pass defaultCamera, acceptDirectory, allowsMultiple, accept, etc. to control the file-picker behavior. Pass withIcon={false} for an icon-less trigger, and override the default label via children.",
+ "dependencies": {
+  "runtime": [
+   "react-aria-components",
+   "tailwind-variants",
+   "@intentui/icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 64,
+ "tags": [
+  "file-trigger",
+  "file-upload",
+  "react-aria",
+  "intentui",
+  "design-system",
+  "tailwind-variants",
+  "accessible",
+  "button",
+  "icon-swap",
+  "with-icon",
+  "form-input",
+  "intentui-icons"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,109 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/shader-animation",
+ "name": "shader-animation",
+ "slug": "shader-animation",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__shader-animation.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/shader-animation",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/shader-animation/default/preview.1758729750708.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/shader-animation/default/video.1758729750708.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 49,
+ "created_at": "2025-09-24T15:37:30.694626",
+ "original_prompt": null,
+ "what_it_does": "A fixed full-viewport Three.js shader background that paints an animated singularity wave: layered simplex noise drives a pulsing wave field, multiplied by a 1/(distance+0.1) singularity factor and colored with a violet-magenta-orange ramp. The component includes WebGL-support detection with an inline error message.",
+ "design_language": "Cosmic-singularity aesthetic with a dark violet → magenta → orange color ramp and a center-weighted brightness falloff. The black background lets the singularity glow dominate the frame.",
+ "aesthetic": "Sci-fi / generative-art shader background.",
+ "components_breakdown": [
+  "SingularityWaveShader (default): fixed full-viewport div with aria-label='Animated singularity wave background'",
+  "Inline GLSL vertex + fragment shaders: 3D simplex noise (snoise), distance-based singularity multiplier (1/(d+0.1)) and a 3-color mix ramp"
+ ],
+ "key_features": [
+  "3D simplex noise (snoise) for organic wave patterns",
+  "Distance-based singularity brightness (1/(d+0.1))",
+  "Three-color mix ramp (violet → magenta → orange)",
+  "WebGL-support try/catch with inline error message fallback",
+  "renderer.setAnimationLoop with full cleanup"
+ ],
+ "interactions": [
+  "Wave continuously animates; no direct user interaction",
+  "Window resize updates iResolution and renderer size"
+ ],
+ "when_to_use": [
+  "Sci-fi / cosmic-themed product heroes",
+  "Loading / splash screens with a 'big bang' motif",
+  "Background plate behind a centered call-to-action"
+ ],
+ "when_not_to_use": [
+  "Light-themed pages (background is black)",
+  "Reading-focused pages where continuous motion distracts",
+  "Mobile contexts where 3D simplex noise per pixel is costly"
+ ],
+ "accessibility_notes": "Container has aria-label and a graceful error message when WebGL is unavailable. Continuous motion is not reduced-motion aware at the integration layer.",
+ "customization_guide": "Recolor the singularity by editing color1/color2/color3 vec3 stops in the fragment shader. Adjust the singularity falloff by changing the 0.1 epsilon or the pow(waves*singularity, 2.0) exponent. Tune the wave frequency (10.0) and noise scale (1.5) for different motion character.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 180,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "webgl",
+  "singularity",
+  "noise",
+  "generative-art",
+  "dark-mode",
+  "marketing",
+  "interactive"
+ ],
+ "similar_components": [
+  "dhileepkumargm/cosmic-ocean-shader",
+  "dhileepkumargm/molten-core-shader",
+  "dhileepkumargm/celestial-sphere-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.1,0.0,0.3)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.8,0.1,0.4)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,0.7,0.2)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 3
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "uid": "easemize/components/easemize/material-design-3-ripple",
+ "name": "material-design-3-ripple",
+ "slug": "material-design-3-ripple",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__material-design-3-ripple.tsx",
+ "url": "https://21st.dev/@easemize/components/material-design-3-ripple",
+ "preview_url": "https://cdn.21st.dev/easemize/material-design-3-ripple/default/preview.1768893474466.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 41,
+ "likes": 0,
+ "bookmarks": 309,
+ "created_at": "2026-01-20T07:18:10.578373",
+ "original_prompt": null,
+ "what_it_does": "A standalone Material Design 3 ripple wrapper that adds physics-based ripple effects to any child element. Uses a state machine (INACTIVE/TOUCH_DELAY/HOLDING/WAITING_FOR_CLICK) with MINIMUM_PRESS_MS threshold, dynamic ripple sizing based on container dimensions and soft-edge minimums, Web Animations API for growth, and pointer-event handling that respects touch delay. Supports both wrapping (with children) and self-ripple modes.",
+ "design_language": "Faithful Material Design 3 ripple — soft-edge gradient fade based on container size, INITIAL_ORIGIN_SCALE 0.2, and cubic-bezier(0.2, 0, 0, 1) standard easing. The ripple color inherits from currentColor by default but accepts any Tailwind text color class.",
+ "aesthetic": "Authentic M3 ripple overlay that can wrap any element.",
+ "components_breakdown": [
+  "Ripple — forwardRef wrapper component",
+  "RippleState enum — INACTIVE, TOUCH_DELAY, HOLDING, WAITING_FOR_CLICK",
+  "determineRippleSize — computes ripple size from container dims + soft-edge minimums",
+  "useInternalRipple — hook-like logic for state transitions and Web Animations API",
+  "Ripple overlay div — absolutely positioned, pointer-events-none"
+ ],
+ "key_features": [
+  "State machine with INACTIVE/TOUCH_DELAY/HOLDING/WAITING_FOR_CLICK",
+  "MINIMUM_PRESS_MS (300ms) threshold distinguishes taps from presses",
+  "Dynamic ripple sizing based on container dimensions and SOFT_EDGE_MINIMUM_SIZE",
+  "Web Animations API for smooth growth (cubic-bezier easing)",
+  "Touch delay handling (TOUCH_DELAY_MS 150ms)",
+  "Wrapping mode (with children) or self-ripple mode",
+  "Configurable color (Tailwind text color class) and opacity"
+ ],
+ "interactions": [
+  "Pointer down starts the state machine (touch delay for touch input)",
+  "Press and hold for MINIMUM_PRESS_MS to trigger ripple growth",
+  "Pointer up before threshold cancels (WAITING_FOR_CLICK → click)",
+  "Hover state changes opacity for state-layer effect"
+ ],
+ "when_to_use": [
+  "Adding M3 ripples to arbitrary elements (cards, list items, custom buttons)",
+  "Design systems targeting Material Design 3 specifications",
+  "Anywhere a standalone ripple wrapper is more flexible than a full Button component"
+ ],
+ "when_not_to_use": [
+  "Apps not following M3 spec (the ripple physics are tuned for M3)",
+  "Surfaces where Web Animations API is unavailable (no fallback)",
+  "Simple hover-only effects (this is press-driven)"
+ ],
+ "accessibility_notes": "The ripple is purely decorative and pointer-events-none. When wrapping interactive elements, ensure the underlying element has proper role/tabindex/aria. The state machine respects pointer types (touch vs mouse) for appropriate delay behavior.",
+ "customization_guide": "Pass color (Tailwind text color class, default 'text-current'), opacity (default 0.12), disabled. Wrap children to use as a wrapper, or render standalone for self-ripple. The physics constants (MINIMUM_PRESS_MS, INITIAL_ORIGIN_SCALE, SOFT_EDGE_MINIMUM_SIZE) are at the top of the file.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 321,
+ "tags": [
+  "ripple",
+  "material-design-3",
+  "physics",
+  "state-machine",
+  "web-animations-api",
+  "wrapper",
+  "shadcn",
+  "tailwind",
+  "press-animation"
+ ],
+ "similar_components": [
+  "easemize/material-design-3-button",
+  "easemize/multi-type-ripple-buttons",
+  "easemize/ripple-effect-creator"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

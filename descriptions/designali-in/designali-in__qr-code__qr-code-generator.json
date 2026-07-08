@@ -1,0 +1,86 @@
+{
+ "uid": "designali-in/components/designali-in/qr-code/qr-code-generator",
+ "name": "QRCodeGenerator",
+ "slug": "qr-code",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__qr-code__qr-code-generator.tsx",
+ "url": "https://21st.dev/@aliimam/components/qr-code/qr-code-generator",
+ "preview_url": "https://cdn.21st.dev/user_2rO0IUQINTfBex4xN8Ghho5dpr4/qr-code/qr-code-generator/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 28,
+ "likes": 0,
+ "bookmarks": 61,
+ "created_at": "2025-03-17T04:37:02.660675",
+ "original_prompt": "QR Code Generator",
+ "what_it_does": "Renders a QR code generator card backed by qrcode.react's QRCodeSVG. Users enter a URL, pick foreground/background colors via swatch-wrapped color inputs, choose size (100-800) via a slider, and select error-correction level (L/M/Q/H). Submitting renders the QR SVG, which can be downloaded as PNG (via canvas drawImage) or SVG (via XMLSerializer blob).",
+ "design_language": "Compact utility card using shadcn Card/Input/Button/Label/Select/Slider primitives. Color swatches are circular bordered chips hiding native color inputs, mirroring the GradientGenerator's pattern. Functional SaaS-tool aesthetic.",
+ "aesthetic": "Functional QR code generator card with color, size and error-correction controls.",
+ "components_breakdown": [
+  "QRCodeGenerator: exported component with url, qrCode, color, backgroundColor, size, errorCorrection state",
+  "Form: URL Input, two color Inputs (swatch + hidden input), size Slider, error-correction Select, Generate button",
+  "QRCodeSVG: rendered inside a ref'd div so download functions can grab the SVG",
+  "downloadSVG: serializes the SVG to a blob and triggers download",
+  "downloadPNG: rasterizes the SVG via canvas drawImage and downloads as PNG"
+ ],
+ "key_features": [
+  "Live URL → QR code generation via qrcode.react",
+  "Foreground and background color pickers with swatch UI",
+  "Size slider (100-800px)",
+  "Error-correction level select (L/M/Q/H with 7%/15%/25%/30% labels)",
+  "Download as SVG (XMLSerializer blob) or PNG (canvas rasterization)",
+  "Built on shadcn Card primitives"
+ ],
+ "interactions": [
+  "Type URL → submit Generate to render QR",
+  "Adjust colors, size, error-correction — QR updates live",
+  "Click Download PNG or Download SVG to save"
+ ],
+ "when_to_use": [
+  "Marketing or product pages where users generate their own QR codes",
+  "Event/portrait pages generating QR codes for sharing",
+  "Internal tools needing a quick QR export utility"
+ ],
+ "when_not_to_use": [
+  "Apps without qrcode.react and shadcn Card/Input/Button/Label/Select/Slider installed",
+  "Cases needing batch generation or QR tracking analytics",
+  "Static QR code displays with no editing needed"
+ ],
+ "accessibility_notes": "Form uses labelled inputs with htmlFor/id pairing. Color inputs are hidden behind visual swatches — keyboard focus may not be visible. The generated QR is decorative; ensure high contrast between fg/bg colors for scanner compatibility.",
+ "customization_guide": "Swap the default `url` ('https://designali.in') and color defaults; adjust size slider min/max/step. The download functions are straightforward — extend for batch or styled QR (e.g. logos embedded). The shadcn Select lists L/M/Q/H with human-readable percentage labels.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "qrcode.react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 187,
+ "tags": [
+  "qr-code",
+  "generator",
+  "form",
+  "shadcn",
+  "tailwind",
+  "tool",
+  "download",
+  "utility"
+ ],
+ "similar_components": [
+  "designali-in/graaadeints",
+  "designali-in/word-counter"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

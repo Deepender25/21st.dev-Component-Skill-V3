@@ -1,0 +1,90 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/identity-verification-dialog",
+ "name": "identity-verification-dialog",
+ "slug": "identity-verification-dialog",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__identity-verification-dialog.tsx",
+ "url": "https://21st.dev/@ruixenui/components/identity-verification-dialog",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/identity-verification-dialog/default/preview.1758446482275.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/identity-verification-dialog/default/video.1758446482275.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-21T09:21:26.235752",
+ "original_prompt": null,
+ "what_it_does": "Renders a two-column identity verification Dialog: the left column shows an animated ID-card mockup with a background image, ID number and validity; the right column has a PIN input plus Cancel and Verify buttons. Clicking Verify sets a loading spinner and calls an async onVerify(pin) callback, resetting state when the dialog closes.",
+ "design_language": "Premium dark-glass ID card with bg-black/50 overlay and tracking-widest white text, paired with a clean shadcn form on the right. Framer Motion drops the card into place with a y/opacity transition.",
+ "aesthetic": "Security verification modal, premium and tactile.",
+ "components_breakdown": [
+  "IdentityVerificationDialog (named export) — controlled Dialog with pin state and isVerifying",
+  "ID card panel — motion.div with bg-image, black overlay, ID number, name and expiry",
+  "Verification form — DialogHeader, password Input, Cancel + Verify buttons",
+  "Loading state — Loader2 spinner next to 'Verifying...' label"
+ ],
+ "key_features": [
+  "Controlled open state via open and onOpenChange",
+  "Async onVerify(pin) callback with try/finally to clear loading",
+  "ID card visual with bg-cover backgroundImage prop (default moon image)",
+  "PIN input is type='password' and disabled while verifying",
+  "Verify button disabled when pin empty or verifying",
+  "Pin and loading state reset when dialog closes",
+  "Two-column sm:grid layout, single column on mobile"
+ ],
+ "interactions": [
+  "Type a PIN to enable Verify",
+  "Click Verify to fire onVerify and show spinner",
+  "Click Cancel to close the dialog",
+  "Dialog resets state when reopened"
+ ],
+ "when_to_use": [
+  "MFA / PIN verification steps in auth flows",
+  "Identity confirmation before sensitive actions",
+  "Premium product onboarding KYC moments",
+  "Wallet or account unlock modals"
+ ],
+ "when_not_to_use": [
+  "OTP-style flows needing 6 separate digit boxes",
+  "Non-modal inline PIN entries"
+ ],
+ "accessibility_notes": "Built on shadcn Dialog with focus trap and Escape handling. The PIN input has id='verification-pin' but no associated Label element; consider adding aria-label. Loading state disables inputs and buttons which is good practice.",
+ "customization_guide": "Pass open, onOpenChange and an async onVerify. Replace backgroundImage with your brand image. The ID card text (ID number, name, expiry) is hardcoded — extract as props to make it reusable for different users.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 132,
+ "tags": [
+  "dialog",
+  "verification",
+  "auth",
+  "pin",
+  "shadcn",
+  "tailwind",
+  "framer-motion",
+  "security",
+  "identity-card",
+  "modal"
+ ],
+ "similar_components": [
+  "ruixen.ui/credit-card-dialog",
+  "ruixen.ui/team-invite-dialog",
+  "ruixen.ui/table-dialog"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

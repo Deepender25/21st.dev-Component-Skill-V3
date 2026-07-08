@@ -1,0 +1,87 @@
+{
+ "uid": "BelkacemYerfa/components/BelkacemYerfa/datetime-picker",
+ "name": "DatetimePicker",
+ "slug": "datetime-picker",
+ "author": "BelkacemYerfa",
+ "source_path": "components/BelkacemYerfa/BelkacemYerfa__datetime-picker.tsx",
+ "url": "https://21st.dev/@BelkacemYerfa/components/datetime-picker",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A segmented date-time picker built on the `timescape/react` library and shadcn Input primitives. Renders a row of inline editable inputs for months/days/years (separated by `/`) and hours/minutes/am-pm (separated by `:`), with a `|` divider between the date and time groups. Each segment has its own placeholder (MM, DD, YYYY, HH, MM, SS, AM/PM) and supports the timescape keyboard-editing model. The format array prop lets callers reorder or drop segments; `dtOptions` pass through to timescape.",
+ "design_language": "Compact horizontal pill with thick 2px border, small tabular-nums inputs separated by grey `/` and `:` characters. The am/pm segment gets a subtle `bg-foreground/15` chip to distinguish it. Caret is hidden (caret-transparent) since timescape manages selection. Focus state highlights the active segment with `bg-foreground/20`.",
+ "aesthetic": "Developer-tooling / SaaS form control; tabular-nums calendar widget.",
+ "components_breakdown": [
+  "DatetimePicker — public forwardRef component, accepts value/format/placeholders/onChange/dtOptions",
+  "DatetimeGrid — internal forwardRef that lays out the input segments based on the format array",
+  "DEFAULTS — default format ([months, days, years] + [hours, minutes, am/pm])",
+  "INPUT_PLACEHOLDERS — per-segment placeholder strings",
+  "useTimescape hook (external) — drives keyboard navigation and value mutation"
+ ],
+ "key_features": [
+  "Segmented date+time editing via timescape/react",
+  "Configurable format array (date units + time units)",
+  "Tabular-nums inputs with hidden caret for clean UX",
+  "Per-segment focus highlight (bg-foreground/20)",
+  "am/pm segment visually distinguished with a chip background",
+  "Customizable placeholders per segment",
+  "Forwarded ref to the root grid div",
+  "Falls back to console.log if no onChange is provided"
+ ],
+ "interactions": [
+  "Type / arrow-key — timescape manages segment editing and navigation",
+  "Tab — moves between segments naturally",
+  "OnChange — fires with the new Date when the user edits any segment"
+ ],
+ "when_to_use": [
+  "Calendar/scheduling forms where users type or arrow-key through date and time",
+  "Booking flows (meetings, flights, appointments)",
+  "Admin dashboards with date-range filters",
+  "Anywhere a compact inline date-time picker beats a popover calendar"
+ ],
+ "when_not_to_use": [
+  "Apps that don't want the `timescape` runtime dependency",
+  "Cases requiring a calendar-popover UX (this is inline segments only)",
+  "Date-only or time-only inputs that don't need both groups"
+ ],
+ "accessibility_notes": "Inherits timescape's keyboard model which provides arrow-key navigation between segments. Each segment is a separate Input so screen readers will encounter them individually — pair with a visible label and aria-describedby instructions for clarity.",
+ "customization_guide": "Pass a custom `format` (e.g. `[ ['years','months','days'], ['hours','minutes'] ]`) to reorder or drop segments. Override `placeholders` for per-segment hints. Pass `dtOptions` (timescape Options) to control hour12, minDate, maxDate etc. Edit the `timePickerInputBase` and `timePickerSeparatorBase` strings for restyling.",
+ "dependencies": {
+  "runtime": [
+   "timescape"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 172,
+ "tags": [
+  "datetime-picker",
+  "date-input",
+  "time-input",
+  "timescape",
+  "shadcn",
+  "form-control",
+  "tabular-nums",
+  "keyboard-nav",
+  "saas",
+  "scheduling"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

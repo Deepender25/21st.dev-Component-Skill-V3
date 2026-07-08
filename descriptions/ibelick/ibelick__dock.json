@@ -1,0 +1,92 @@
+{
+ "uid": "ibelick/components/ibelick/dock",
+ "name": "Dock",
+ "slug": "dock",
+ "author": "ibelick",
+ "source_path": "components/ibelick/ibelick__dock.tsx",
+ "url": "https://21st.dev/@motion-primitives/components/dock",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2024-10-24T19:06:40.065218",
+ "original_prompt": null,
+ "what_it_does": "Recreates the macOS Dock magnification effect: a horizontal toolbar whose items grow based on the cursor's distance from their center, with a spring-driven panel height that expands on hover. Each DockItem clones its children (DockIcon, DockLabel) and passes down width/isHovered motion values so icons scale smoothly and labels fade in when their parent is hovered or focused.",
+ "design_language": "macOS-inspired frosted toolbar aesthetic — rounded-2xl gray-50/neutral-900 panel, toolbar role with aria-label, spring physics (mass 0.1, stiffness 150, damping 12) for the signature elastic feel. DockLabel tooltip uses hairline borders and zinc neutrals with dark-mode variants.",
+ "aesthetic": "macOS Dock recreation, premium OS-style chrome.",
+ "components_breakdown": [
+  "Dock: container that tracks mouseX and animates panel height on hover",
+  "DockItem: per-item magnification driven by distance from cursor",
+  "DockIcon: scales width based on parent's animated width motion value",
+  "DockLabel: tooltip that fades in/out based on isHovered motion value",
+  "DockProvider / useDock: context for sharing mouseX, spring, magnification, distance"
+ ],
+ "key_features": [
+  "Cursor-distance-based magnification with springs",
+  "Configurable magnification, distance, panelHeight, and spring options",
+  "Per-item hover and focus detection (keyboard accessible via tabIndex 0)",
+  "Animated tooltip labels via AnimatePresence",
+  "Toolbar role with aria-label; buttons have aria-haspopup",
+  "Dark-mode styling via Tailwind dark: utilities"
+ ],
+ "interactions": [
+  "Hover over the dock: panel expands and items magnify",
+  "Hover over an individual item: tooltip label fades in above",
+  "Focus an item (tab): same hover treatment for keyboard users",
+  "Mouse leave: panel and items spring back to resting state"
+ ],
+ "when_to_use": [
+  "App-style navigation rails where quick access to many actions matters",
+  "Creative portfolio footers with social/contact icons",
+  "Tool palettes in design-tool UIs",
+  "Mac-inspired product showcases"
+ ],
+ "when_not_to_use": [
+  "Mobile/narrow viewports where magnification has no room to play",
+  "Accessibility-strict contexts where mouse-only interactions are forbidden (though focus support helps)",
+  "Simple primary-nav cases where a basic navbar would do"
+ ],
+ "accessibility_notes": "Items are focusable (tabIndex 0) and trigger the same hover treatment; the container has role='toolbar' and aria-label, items are buttons with aria-haspopup. The magnification could still be visually disorienting for some users and there is no reduced-motion fallback.",
+ "customization_guide": "Tune magnification, distance, panelHeight, and the spring config on the Dock. Each DockItem accepts a className; DockIcon and DockLabel are styled via Tailwind classes that can be overridden. The label tooltip position and styling can be replaced via className.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 220,
+ "tags": [
+  "dock",
+  "navbar",
+  "magnification",
+  "macos",
+  "framer-motion",
+  "motion-primitive",
+  "spring",
+  "toolbar",
+  "tailwind",
+  "dark-mode",
+  "tooltip",
+  "accessibility"
+ ],
+ "similar_components": [
+  "ibelick/magnetic",
+  "ibelick/spotlight",
+  "ibelick/toolbar-expandable"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

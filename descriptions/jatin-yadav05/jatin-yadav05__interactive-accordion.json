@@ -1,0 +1,87 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/interactive-accordion",
+ "name": "interactive-accordion",
+ "slug": "interactive-accordion",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__interactive-accordion.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/interactive-accordion",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a numbered accordion list (Design, Development, Strategy, Growth) where each item shows a number, title, and plus icon. Clicking toggles expansion with animated height + content slide. The active item gets a filled foreground circle behind its number, a spring-animated underline that scales to full width, and the plus icon rotates 45deg into an X. Hovering any item partially fills the circle and partially extends the underline.",
+ "design_language": "Editorial minimalist accordion with monospace-style numbers, hairline borders, and spring-driven interactions. The number circle and underline both scale based on hover/active state, creating a layered affordance. The plus-to-X rotation is a classic accordion pattern executed with framer-motion springs.",
+ "aesthetic": "Refined editorial accordion with spring-driven number circle and underline.",
+ "components_breakdown": [
+  "UniqueAccordion (named export): main component with activeId and hoveredId state",
+  "Accordion item button: number circle, title, plus/X icon",
+  "Number circle: foreground fill that scales 0 → 0.85 (hover) → 1 (active)",
+  "Title: spring-animated horizontal shift + color shift on hover/active",
+  "Plus icon: rotates 45deg into X on active, opacity 0.4 → 1 on hover/active",
+  "Animated underline: foreground bar that scaleX 0 → 0.3 (hover) → 1 (active)",
+  "Content panel: AnimatePresence height-auto + opacity transition with paragraph slide"
+ ],
+ "key_features": [
+  "Spring-animated number circle fill (stiffness 400, damping 25)",
+  "Spring-animated underline scaleX with three states (0/0.3/1)",
+  "Plus-to-X rotation (45deg) on active",
+  "Height-auto AnimatePresence with separate spring + opacity timings",
+  "Title horizontal shift on hover/active",
+  "Hardcoded items (Design/Development/Strategy/Growth)"
+ ],
+ "interactions": [
+  "Click item: toggles expansion (or collapses if already active)",
+  "Hover item: partial circle fill, partial underline, title shifts right",
+  "Active item: full circle fill, full underline, plus rotates to X, content expands"
+ ],
+ "when_to_use": [
+  "Services or features sections on agency/marketing sites",
+  "FAQ sections with rich content per item",
+  "Editorial layouts wanting numbered accordion structure"
+ ],
+ "when_not_to_use": [
+  "Apps needing very long content per accordion (height-auto may jank)",
+  "Mobile-first contexts (max-w-xl + horizontal layout may feel cramped)",
+  "Sections requiring multiple items open simultaneously (this is single-open)"
+ ],
+ "accessibility_notes": "Items are motion.button with onClick. No aria-expanded or aria-controls is set. The plus/X icon has no aria-label. Content is not associated with its button via id/aria-controls. Adding these would make it properly accessible.",
+ "customization_guide": "Replace the items array with your own {id, number, title, content} entries. The spring configs (stiffness 400/300, damping 25/30) are inline and easy to tune. CSS variables (foreground, muted-foreground, primary-foreground, border) drive theming.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 205,
+ "tags": [
+  "accordion",
+  "interactive",
+  "editorial",
+  "minimalist",
+  "framer-motion",
+  "spring-animation",
+  "hover-animation",
+  "click-animation",
+  "marketing",
+  "services",
+  "numbered"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

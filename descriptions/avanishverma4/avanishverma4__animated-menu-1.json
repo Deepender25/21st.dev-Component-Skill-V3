@@ -1,0 +1,91 @@
+{
+ "uid": "avanishverma4/components/avanishverma4/animated-menu-1",
+ "name": "animated-menu-1",
+ "slug": "animated-menu-1",
+ "author": "avanishverma4",
+ "source_path": "components/avanishverma4/avanishverma4__animated-menu-1.tsx",
+ "url": "https://21st.dev/@avanishverma4/components/animated-menu-1",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-12-18T13:22:02.464133",
+ "original_prompt": null,
+ "what_it_does": "Renders a left-side drawer menu that slides in with a spring, has a draggable-to-close gesture, and staggers its four nav items (Home, About, Services, Contact) on open. A black overlay dims the page behind the drawer, a rotating close button sits inside, and a 'drag-to-close' hint appears while dragging. The page also has a header, theme toggle, orthogonal grid background, and welcome content with a feature list.",
+ "design_language": "Modern utility dashboard: orthogonal SVG grid background (40x40) at 5% opacity, gray-50/gray-900 theme swap, white/gray-800 drawer with shadow-2xl, blue-500/600 accent for hover and underline. Spring physics (stiffness 200, damping 30) drive the drawer slide.",
+ "aesthetic": "Animated drawer nav demo, dev-tool aesthetic.",
+ "components_breakdown": [
+  "AnimatedMenuComponent (default export): stateful page with header, grid bg, overlay, drawer nav, and main content"
+ ],
+ "key_features": [
+  "Spring-driven drawer slide (stiffness 200, damping 30, mass 0.8)",
+  "Drag-to-close gesture: drag left past -100px offset closes the drawer",
+  "Staggered nav item entrance (delay = 0.1 + i * 0.08) with spring stiffness 250",
+  "Animated underline that grows from width 0 to 80px under the 'Navigation' title",
+  "AnimatePresence overlay with opacity fade-in/out",
+  "Drag indicator chevron whose opacity tracks dragX (useTransform -200 to 0)",
+  "Hover micro-interactions: icon scale 1.15 + rotate 8deg, group-hover bg-blue-500",
+  "Close button rotates 90deg on hover"
+ ],
+ "interactions": [
+  "Click hamburger/X button to toggle drawer",
+  "Drag drawer left past 100px to close",
+  "Click overlay to close drawer",
+  "Click a nav item to navigate (href) and close",
+  "Hover nav items to scale icon and turn bg blue",
+  "Toggle dark/light theme from header"
+ ],
+ "when_to_use": [
+  "Mobile-first sites needing an animated drawer nav",
+  "Apps wanting a drag-to-close gesture for menus",
+  "Marketing demos showcasing spring choreography",
+  "Dashboard layouts with a slide-in side panel"
+ ],
+ "when_not_to_use": [
+  "Apps requiring strict keyboard nav and focus-trap (not implemented)",
+  "Sites with many nav items (only four hardcoded)",
+  "Pages where reduced-motion must be honored"
+ ],
+ "accessibility_notes": "Buttons are real <button> elements and nav items are real <a> tags. No aria-expanded on the toggle, no focus trap inside the drawer, no Escape-to-close. Overlay click works but keyboard users have no way to dismiss. Reasonable color contrast in both themes.",
+ "customization_guide": "Replace the menuItems array with your own {icon, label, href} objects. Adjust the spring stiffness/damping in menuVariants and itemVariants to retune the feel. The drag-close threshold (-100px in handleDragEnd) is the main gesture knob. Theme colors are Tailwind utilities.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 319,
+ "tags": [
+  "menu",
+  "drawer",
+  "sidebar",
+  "drag-and-drop",
+  "framer-motion",
+  "dark-mode",
+  "spring",
+  "stagger",
+  "navigation",
+  "interactive",
+  "grid"
+ ],
+ "similar_components": [
+  "avanishverma4/animated-menu",
+  "avanishverma4/animated-modal-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

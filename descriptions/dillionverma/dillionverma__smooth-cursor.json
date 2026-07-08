@@ -1,0 +1,87 @@
+{
+ "uid": "dillionverma/components/dillionverma/smooth-cursor",
+ "name": "smooth-cursor",
+ "slug": "smooth-cursor",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__smooth-cursor.tsx",
+ "url": "https://21st.dev/@dillionverma/components/smooth-cursor",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Replaces the native cursor with a custom SVG (default: a black arrow pointer with white outline, scaled to 0.5) that follows the mouse via spring-animated motion values. The cursor rotates to point in the direction of movement (using accumulated rotation to avoid spin glitches at angle boundaries) and briefly scales to 0.95 during active movement. Mouse move is throttled to requestAnimationFrame for smoothness.",
+ "design_language": "MagicUI smooth cursor — minimal black-and-white arrow SVG (50×54 viewBox, scaled 0.5) that springs after the native cursor with rotation and scale responses to velocity. The native cursor is hidden globally via `document.body.style.cursor = 'none'`.",
+ "aesthetic": "magicui smooth-cursor utility",
+ "components_breakdown": [
+  "SmoothCursor — main component with spring-animated cursorX/cursorY/rotation/scale motion values and rAF-throttled mousemove listener",
+  "DefaultCursorSVG — default 50×54 arrow pointer SVG with drop-shadow filter",
+  "SmoothCursorProps — exported interface for custom cursor and spring config"
+ ],
+ "key_features": [
+  "Spring-animated cursor position (configurable damping/stiffness/mass/restDelta)",
+  "Velocity-driven rotation toward movement direction (with accumulated rotation to avoid boundary glitches)",
+  "Brief 0.95 scale during active movement, returning to 1 after 150ms",
+  "requestAnimationFrame-throttled mousemove for performance",
+  "Custom cursor JSX accepted via `cursor` prop",
+  "Custom spring config via `springConfig` prop",
+  "Native cursor hidden globally on mount, restored on unmount"
+ ],
+ "interactions": [
+  "Mouse move — cursor springs to follow with rotation toward movement direction",
+  "Mouse stop — cursor settles, scale returns to 1"
+ ],
+ "when_to_use": [
+  "Portfolio sites wanting a branded custom cursor",
+  "Creative agency landing pages",
+  "Interactive demos that benefit from a themed cursor",
+  "Anywhere a smooth, velocity-reactive cursor adds polish"
+ ],
+ "when_not_to_use": [
+  "Touch-first interfaces — no cursor to replace",
+  "Accessibility-critical apps — hiding the native cursor hurts usability",
+  "Apps requiring prefers-reduced-motion support (no fallback)",
+  "Pages with text inputs — custom cursor can confuse caret position"
+ ],
+ "accessibility_notes": "Hides the native cursor globally (`document.body.style.cursor = 'none'`) which can hurt usability for users who rely on the native cursor for targeting. No reduced-motion fallback for the spring animations. Consider keeping the native cursor visible alongside the custom one, or providing a toggle.",
+ "customization_guide": "Pass a custom `cursor` JSX element to replace the default arrow. Tune spring physics via `springConfig` (damping, stiffness, mass, restDelta). The rotation spring (damping 60, stiffness 300) and scale spring (stiffness 500, damping 35) are hardcoded — edit the source for different feel. The 150ms movement-active timeout is also hardcoded.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 208,
+ "tags": [
+  "cursor",
+  "smooth-cursor",
+  "magicui",
+  "motion",
+  "spring",
+  "velocity",
+  "interactive",
+  "custom-cursor",
+  "marketing",
+  "hero"
+ ],
+ "similar_components": [
+  "dillionverma/pointer",
+  "dillionverma/magic-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

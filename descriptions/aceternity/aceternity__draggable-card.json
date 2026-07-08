@@ -1,0 +1,87 @@
+{
+ "uid": "aceternity/components/aceternity/draggable-card",
+ "name": "draggable-card",
+ "slug": "draggable-card",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__draggable-card.tsx",
+ "url": "https://21st.dev/@aceternity/components/draggable-card",
+ "preview_url": "https://cdn.21st.dev/larsen66/draggable-card/default/preview.1750553163692.png",
+ "video_url": "https://cdn.21st.dev/larsen66/draggable-card/default/video.1750553163692.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 24,
+ "likes": 0,
+ "bookmarks": 85,
+ "created_at": "2025-06-22T00:46:10.076311",
+ "original_prompt": "Here is Draggable Card component",
+ "what_it_does": "A draggable card with full physics: a DraggableCardBody motion.div with drag enabled, spring-based rotateX/rotateY tied to mouse position via useSpring + useTransform, opacity that dips at the edges, and a glare layer that brightens at the edges. On drag end, the card's release velocity is fed into a spring animation with a bounce proportional to velocity magnitude, so cards fling and settle naturally. A DraggableCardContainer wraps with perspective:3000px for the 3D tilt.",
+ "design_language": "Tactile 3D card: neutral-100/neutral-900 bg, min-h-96 w-80, rounded-md, shadow-2xl, with [perspective:3000px] on the container. The card tilts up to ±25deg based on cursor offset from center, and a white glare overlay brightens at the edges (0.2 opacity at ±300, 0 at center). Cursor flips to grabbing on drag.",
+ "aesthetic": "physics-driven draggable card with 3D tilt and glare",
+ "components_breakdown": [
+  "DraggableCardBody — main card; owns mouseX/mouseY motion values, springConfig (100/20/0.5), rotateX/rotateY/opacity/glareOpacity springs, drag + dragConstraints, onDragEnd velocity-based fling",
+  "DraggableCardContainer — wraps with [perspective:3000px] for 3D tilt",
+  "Glare overlay — motion.div white overlay whose opacity is spring-driven from mouseX"
+ ],
+ "key_features": [
+  "Spring-driven 3D tilt (rotateX/rotateY ±25deg) tied to mouse position",
+  "Opacity dips to 0.8 at edges (±300), 1 at center",
+  "White glare layer brightens at edges (0.2 at ±300, 0 at center)",
+  "Drag with window-sized constraints (updated on resize)",
+  "Release velocity (useVelocity) drives a fling spring with bounce = min(0.8, velocityMagnitude/1000)",
+  "Cursor flips to grabbing on drag start, default on drag end"
+ ],
+ "interactions": [
+  "Mouse move over card: tilt + glare respond",
+  "Mouse leave: tilt/glare reset to 0",
+  "Drag: card follows pointer with spring physics; cursor becomes grabbing",
+  "Drag end: card flings based on release velocity, then settles via spring",
+  "whileHover: scale 1.02"
+ ],
+ "when_to_use": [
+  "Interactive product showcases where users can rearrange cards",
+  "Bento grids that benefit from a tactile, draggable feel",
+  "Hero sections with a single flagship card that flings naturally"
+ ],
+ "when_not_to_use": [
+  "Mobile-first UIs — drag conflicts with scroll gestures",
+  "Accessibility-critical contexts (drag has no keyboard equivalent)"
+ ],
+ "accessibility_notes": "The drag interaction is mouse/touch-only with no keyboard equivalent. There is no role=slider or focus management for the drag handle, so keyboard users cannot move the card.",
+ "customization_guide": "Tune springConfig (stiffness 100, damping 20, mass 0.5) for snappier or floatier tilt. The ±25deg rotate range and ±300 mouse range live in useTransform. The fling spring (stiffness 50, damping 15, mass 0.8, duration 0.8s) on drag end controls the release physics.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 192,
+ "tags": [
+  "card",
+  "draggable",
+  "physics",
+  "3d-tilt",
+  "framer-motion",
+  "spring-animation",
+  "glare",
+  "interactive",
+  "marketing",
+  "bento"
+ ],
+ "similar_components": [
+  "aceternity/card-stack",
+  "aceternity/animated-modal",
+  "aceternity/glowing-effect-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,92 @@
+{
+ "uid": "preetsuthar17/components/preetsuthar17/expandable-tabs-1",
+ "name": "expandable-tabs-1",
+ "slug": "expandable-tabs-1",
+ "author": "preetsuthar17",
+ "source_path": "components/preetsuthar17/preetsuthar17__expandable-tabs-1.tsx",
+ "url": "https://21st.dev/@hextaui/components/expandable-tabs-1",
+ "preview_url": "https://cdn.21st.dev/preetsuthar17/expandable-tabs-1/default/preview.1749137457796.png",
+ "video_url": "https://cdn.21st.dev/preetsuthar17/expandable-tabs-1/default/video.1749137457796.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 40,
+ "likes": 0,
+ "bookmarks": 78,
+ "created_at": "2025-06-05T15:31:05.337685",
+ "original_prompt": "Animated tabs that expand when clicked.",
+ "what_it_does": "A horizontal expandable tab bar where the active tab grows to reveal its label while inactive tabs shrink to icon-only. Each tab has a configurable color (Tailwind class), an icon (LucideIcon), and a label. Clicking a tab sets it active; the active tab animates its width from 50px to 140px with a spring (stiffness:400, damping:30) and the label fades + scales in. Inactive tabs remain at 50px icon-only.",
+ "design_language": "Pill-style tab bar: bg-white dark:bg-secondary rounded-2xl with shadow-sm, gap-3 padding. Each tab is a colored rounded-xl tile (configurable via tab.color) with a white icon and label. The active tab expands to flex-1 (140px) revealing the label; inactive tabs are 50px icon-only.",
+ "aesthetic": "Modern SaaS expandable tab bar — playful, spring-animated, with color-coded tabs.",
+ "components_breakdown": [
+  "ExpandableTabs — exported component accepting tabs: TabItem[], defaultTabId, className",
+  "TabItem type — {id, icon (LucideIcon), label, color (Tailwind class)}",
+  "Tab tile — motion.div with layout, animated width 50→140px on active",
+  "Icon + label — motion.div with blur-in icon and AnimatePresence-managed label span"
+ ],
+ "key_features": [
+  "Active tab expands from 50px to 140px with spring animation",
+  "Configurable per-tab color (Tailwind class), icon (LucideIcon), and label",
+  "Label fades + scales in when tab becomes active",
+  "Spring physics (stiffness:400, damping:30) for snappy feel",
+  "Dark mode aware (bg-white dark:bg-secondary)",
+  "Label hidden on small screens (max-sm:hidden)"
+ ],
+ "interactions": [
+  "Click tab: becomes active, expands to 140px, label fades+scales in",
+  "Previously active tab: shrinks to 50px, label fades out",
+  "Icon blur-in animation on initial mount"
+ ],
+ "when_to_use": [
+  "SaaS product dashboards with categorized views",
+  "Mobile-friendly tab switchers where icons + labels are both useful",
+  "Creative toolbars with color-coded sections",
+  "Settings panels with a few top-level tabs"
+ ],
+ "when_not_to_use": [
+  "Apps with many tabs (>6 — the expanding layout gets crowded)",
+  "Apps needing tab content panels (this only animates the tab bar)",
+  "Apps not using framer-motion (heavy dep for a tab bar)",
+  "Pages where a simpler underline tab bar would suffice"
+ ],
+ "accessibility_notes": "Tabs are motion.div elements without role='tab' or aria-selected. They're not keyboard-focusable by default — consumer should add tabIndex and onKeyDown. The icon-only inactive tabs rely on the icon being recognizable; no aria-label fallback is provided. The blur-in animation has no prefers-reduced-motion guard.",
+ "customization_guide": "Pass a tabs array of {id, icon, label, color}. Set defaultTabId for initial selection. Override container styles via className. Tune spring physics in the transition prop (stiffness:400, damping:30). Recolor tabs via the per-tab `color` Tailwind class.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 93,
+ "tags": [
+  "tabs",
+  "expandable",
+  "framer-motion",
+  "spring",
+  "animation",
+  "saas",
+  "dashboard",
+  "navigation",
+  "interactive",
+  "ui-kit"
+ ],
+ "similar_components": [
+  "preetsuthar17/animated-tabs",
+  "preetsuthar17/toolbar",
+  "preetsuthar17/animated-dock"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

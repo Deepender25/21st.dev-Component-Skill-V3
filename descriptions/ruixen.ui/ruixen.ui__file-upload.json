@@ -1,0 +1,91 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/file-upload",
+ "name": "file-upload",
+ "slug": "file-upload",
+ "author": "ruixen.ui",
+ "url": "https://21st.dev/@ruixenui/components/file-upload",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/file-upload/default/preview.1761704289566.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 549,
+ "likes": 0,
+ "bookmarks": 1423,
+ "created_at": "2025-10-29T03:32:14.586639",
+ "original_prompt": null,
+ "what_it_does": "A comprehensive file upload experience combining a useFileUpload hook (drag-and-drop, validation by size/accept, maxFiles, multiple, preview generation, object URL cleanup, callbacks) with a default FileUpload UI built on a shadcn Table showing files with icon, name, size, type and actions (download, copy URL, open, delete). Includes grid/list view toggle, search filter, sort asc/desc, file-type icons (image, video, archive, spreadsheet, etc.), error display and a drag-and-drop zone.",
+ "design_language": "Functional shadcn-admin aesthetic: hairline-bordered Table with type-specific lucide icons per row, ghost icon buttons for actions and a dropzone with upload cloud icon. Toolbar uses Buttons + Inputs with sort/search/view-toggle controls.",
+ "aesthetic": "Enterprise file-manager UI, dense and utilitarian.",
+ "components_breakdown": [
+  "useFileUpload: exported hook returning state + actions (addFiles, removeFile, clearFiles, drag handlers, getInputProps)",
+  "FileUpload (default): top-level UI bundling dropzone, toolbar and file Table",
+  "formatBytes: byte-size formatter",
+  "getFileIcon / niceSubtype / getExt / getPreviewUrl: helpers for icon and metadata",
+  "FileMetadata / FileWithPreview / FileUploadOptions / FileUploadState / FileUploadActions: typed interfaces"
+ ],
+ "key_features": [
+  "Drag-and-drop with isDragging state and drag handlers",
+  "File validation by maxSize, accept types and maxFiles",
+  "Object URL preview generation with cleanup on remove/clear",
+  "Duplicate detection in multiple mode",
+  "Grid/list view toggle, search filter, sort asc/desc",
+  "Per-file actions: download, copy URL, open, delete",
+  "File-type icons (image, video, archive, spreadsheet, audio, text)",
+  "Error display with alert circle icon"
+ ],
+ "interactions": [
+  "Drag files onto the dropzone to add them",
+  "Click upload to open the file dialog",
+  "Type in search to filter by name",
+  "Click sort toggles to flip asc/desc",
+  "Click grid/list toggle to switch view",
+  "Click download / copy URL / open / delete per file",
+  "Click clear all to remove everything"
+ ],
+ "when_to_use": [
+  "File management UIs in dashboards and admin tools",
+  "Upload flows needing validation, previews and per-file actions",
+  "Anywhere a table-based file manager is preferred over a simple dropzone"
+ ],
+ "when_not_to_use": [
+  "Simple single-file upload (massive overkill)",
+  "Mobile-only contexts (table-heavy UI)",
+  "Apps requiring chunked / resumable uploads (not implemented)"
+ ],
+ "accessibility_notes": "Built on shadcn Table and Button primitives with proper roles. Icon-only action buttons lack aria-labels. Drag-and-drop has no keyboard equivalent — file dialog is the accessible path via the input.",
+ "customization_guide": "Use the useFileUpload hook standalone for custom UIs, or render the default FileUpload for the table view. Pass FileUploadOptions (maxFiles, maxSize, accept, multiple, initialFiles, callbacks) to configure behavior. Icons and actions are inline and easy to extend.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "@/components/ui/button",
+   "@/components/ui/table"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 1107,
+ "tags": [
+  "file-upload",
+  "dropzone",
+  "table",
+  "shadcn",
+  "drag-and-drop",
+  "validation",
+  "dashboard",
+  "file-manager",
+  "lucide-react",
+  "admin"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,97 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/liquid-glass-boxes",
+ "name": "liquid-glass-boxes",
+ "slug": "liquid-glass-boxes",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__liquid-glass-boxes.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/liquid-glass-boxes",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/liquid-glass-boxes/default/preview.1755223559087.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 311,
+ "likes": 0,
+ "bookmarks": 174,
+ "created_at": "2025-08-14T13:25:59.150650",
+ "original_prompt": null,
+ "what_it_does": "A 3D liquid-glass tunnel scene: three stacked glass boxes (each with 6 faces, front/back masks with a circular hole, and an SVG feTurbulence + feDisplacementMap backdrop filter for liquid distortion) rotate into a 45deg/56deg perspective view, then space themselves apart along Z. After 1.8s, four glass circles with realistic inset/outer shadows fly through the tunnel on a loop, fading in/out and scaling.",
+ "design_language": "Liquid-glass / visionOS aesthetic — gray-900 background with radial white/black gradients, six-faced glass boxes with bg-black/60 + backdrop-filter url(#wave-distort) for wavy refraction, circular holes in front/back faces, and glass circles with multi-layer inset + drop shadows for a 3D glass ball look. The scene uses perspective 10000px + preserve-3d.",
+ "aesthetic": "3D liquid-glass tunnel with SVG-displaced boxes and floating glass orbs.",
+ "components_breakdown": [
+  "GlassTunnel3D — default export, accepts boxCount, circleCount, animationDuration, boxWidth/Height/Depth, holeSize, circleSize",
+  "useEffect — adds 'circle-active' class to all circles after 1.8s delay (after box animation completes)",
+  "Background gradients — two radial-gradient layers (white top-left, black bottom-right)",
+  "SVG filter — feTurbulence + feGaussianBlur + feComposite + feDisplacementMap creates the wave distortion",
+  "Glass boxes — boxCount divs, each with 6 face divs (front/back/left/right/top/bottom)",
+  "Front/back faces — mask radial-gradient creates the circular hole",
+  "Glass circles — circleCount divs with multi-layer boxShadow (4 inset + 1 drop) + radial highlight",
+  "@property declarations — --Ctz, --scale, --space, --rtY, --rtX registered for animation",
+  "@keyframes — angle (rotate scene), space (spread boxes), move (circle Z travel), fade (circle opacity + scale)"
+ ],
+ "key_features": [
+  "Three 6-faced glass boxes with preserve-3d + perspective 10000px",
+  "SVG feTurbulence + feDisplacementMap backdrop filter for liquid distortion",
+  "Circular hole mask on front/back faces (radial-gradient)",
+  "Scene rotates 45deg/56deg (rotateY + rotateX) on mount",
+  "Boxes space apart along Z axis (0 -> 180px) after 0.8s delay",
+  "Four glass circles fly through the tunnel (-515px -> 615px Z) on a loop",
+  "Circles scale 0.2 -> 1.2 -> 0.2 and fade 0 -> 1 -> 0 with staggered delays",
+  "Multi-layer boxShadow (4 inset + 1 drop) on circles for realistic 3D glass ball look",
+  "Radial highlight on each circle with mix-blend-mode: screen",
+  "@property declarations enable smooth CSS variable animation"
+ ],
+ "interactions": [
+  "On mount, the scene rotates into a 45/56deg perspective",
+  "After 0.8s, boxes spread apart along Z",
+  "After 1.8s, circles activate and fly through the tunnel on a loop",
+  "Circles scale and fade as they travel through",
+  "No user input — purely ambient"
+ ],
+ "when_to_use": [
+  "VisionOS / liquid-glass showcase pages",
+  "Hero backgrounds that want a striking 3D glass tunnel",
+  "Sections already comfortable with @property and SVG filters",
+  "Demos of advanced CSS 3D + SVG filter techniques"
+ ],
+ "when_not_to_use": [
+  "Browsers without @property or backdrop-filter support",
+  "Performance-sensitive pages — backdrop-filter is GPU-heavy across many faces",
+  "Mobile pages where 3D transforms may render poorly",
+  "Accessibility-critical sections — the scene is purely decorative"
+ ],
+ "accessibility_notes": "The component is purely decorative with no semantic content or aria-label. The constant motion and 3D transforms may be problematic for motion-sensitive users. There's no reduced-motion fallback. The SVG filter is hidden but its defs are present.",
+ "customization_guide": "Pass boxCount (default 3), circleCount (default 4), animationDuration (default 5s), boxWidth/Height/Depth, holeSize (default 40%), and circleSize as props. The @keyframes (angle, space, move, fade) control the scene's animation timing. The SVG filter (feTurbulence baseFrequency, feDisplacementMap scale) controls the liquid distortion intensity.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 286,
+ "tags": [
+  "3d",
+  "liquid-glass",
+  "visionos",
+  "svg-filter",
+  "backdrop-filter",
+  "css-animation",
+  "@property",
+  "glassmorphism",
+  "background-effect"
+ ],
+ "similar_components": [
+  "uniquesonu/glass-ui",
+  "uniquesonu/futurastic-hero-section",
+  "uniquesonu/radial-animated-doodle"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

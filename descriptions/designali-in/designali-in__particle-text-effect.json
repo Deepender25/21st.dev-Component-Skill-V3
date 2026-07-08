@@ -1,0 +1,79 @@
+{
+ "uid": "designali-in/components/designali-in/particle-text-effect",
+ "name": "particle-text-effect",
+ "slug": "particle-text-effect",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__particle-text-effect.tsx",
+ "url": "https://21st.dev/@aliimam/components/particle-text-effect",
+ "preview_url": "https://cdn.21st.dev/designali-in/particle-text-effect/default/preview.1755269651206.png",
+ "video_url": "https://cdn.21st.dev/designali-in/particle-text-effect/default/video.1755269651206.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 3,
+ "likes": 0,
+ "bookmarks": 21,
+ "created_at": "2025-08-15T14:54:24.072628",
+ "original_prompt": "You can customize the text by passing a `text` prop, and clicking anywhere will restart the mesmerizing animation.",
+ "what_it_does": "Renders the input text as a particle cloud by rasterizing it to an offscreen canvas, sampling every black pixel into a tile div, and animating each tile from a random offscreen position to its target pixel position via CSS @property-driven keyframes. Each tile gets a random hue, random delay/duration, and a blink animation. Clicking the container resets and replays the entrance animation.",
+ "design_language": "Particle-typography aesthetic with a magenta default text color, randomized HSL tile hues, and an optional drop-shadow glow. The fade-in + show + blink keyframes give the text a sparkly, energetic entrance that loops indefinitely.",
+ "aesthetic": "Particle text effect / kinetic typography.",
+ "components_breakdown": [
+  "ParticleTextEffect: stateful component that owns the offscreen canvas, the tiles container, and the showAnimation flag",
+  "Pixel sampler: rasterizes the text to an offscreen canvas, iterates getImageData, and pushes one {x, y} per black pixel",
+  "Tile divs: each tile receives CSS custom properties (--p-x, --p-y, --p-r, --p-r2) for randomized animation",
+  "CSS keyframes: fade-in, show (entrance with @property --x/--y), and blink (opacity pulse)"
+ ],
+ "key_features": [
+  "Text rasterized to offscreen canvas and sampled per-pixel into tile divs",
+  "Per-tile randomized hue, delay, and duration via CSS custom properties",
+  "Entrance animation using @property --x/--y typed custom properties",
+  "Optional drop-shadow glow and optional blur effect on entry",
+  "Click anywhere to reset and replay the entrance animation",
+  "Configurable text, fontSize, fontWeight, fontFamily, tileSize, distance, textColor, animationDuration, blurEffect, dropShadowColor"
+ ],
+ "interactions": [
+  "Click the container to replay the entrance animation",
+  "Auto-loops the blink and show animations continuously"
+ ],
+ "when_to_use": [
+  "Hero sections that need a sparkly particle-text entrance",
+  "Brand launches where a single word should feel magical",
+  "Creative portfolio titles with kinetic typography"
+ ],
+ "when_not_to_use": [
+  "Long text (per-pixel tile generation explodes for many characters)",
+  "Sections that need static, calm typography"
+ ],
+ "accessibility_notes": "The visible text is rendered as decorative tile divs with no semantic text node — the original text lives in a hidden div for screen readers via the .hidden class. The container is cursor:pointer with an onClick but lacks a keyboard equivalent.",
+ "customization_guide": "Tune text, fontSize, fontWeight, fontFamily, tileSize, distance, textColor, animationDuration, blurEffect, and dropShadowColor via props. The pixel sampling threshold (data[i] === 0) and tile creation are tied to the offscreen canvas — edit the component to change sampling density.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 222,
+ "tags": [
+  "text-effect",
+  "particle",
+  "kinetic-typography",
+  "animation",
+  "interactive",
+  "click-animation",
+  "generative-art",
+  "hero",
+  "marketing",
+  "playful"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

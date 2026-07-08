@@ -1,0 +1,86 @@
+{
+ "uid": "aceternity/aceternity/infinite-moving-cards",
+ "name": "InfiniteMovingCards",
+ "slug": "infinite-moving-cards",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__infinite-moving-cards.tsx",
+ "url": "https://21st.dev/@aceternity/components/infinite-moving-cards",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/infinite-moving-cards.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/infinite-moving-cards.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 270,
+ "likes": 3,
+ "bookmarks": 43,
+ "created_at": "2024-12-23T13:23:35.329873",
+ "original_prompt": "A customizable group of cards that move infinitely in a loop. Made with Framer Motion and Tailwind CSS.",
+ "what_it_does": "Duplicates the items array in the DOM on mount, then runs a CSS keyframe animation (animate-scroll) on the <ul> to translate it horizontally forever. Direction (left/right) and speed (fast 20s / normal 40s / slow 80s) are configurable via CSS vars set on the container. Optional pauseOnHover pauses the animation on hover.",
+ "design_language": "Marquee testimonial card scroller in the Aceternity dark slate-800/900 palette — each card is a 350-450px wide rounded-2xl border-slate-700 tile with a quote, name, and title. The horizontal mask (linear-gradient to right transparent→white→white→transparent) fades the edges for a seamless loop feel.",
+ "aesthetic": "Infinite marquee testimonial scroller, dark SaaS.",
+ "components_breakdown": [
+  "InfiniteMovingCards — main component receiving items[] (quote, name, title), direction, speed, pauseOnHover, className",
+  "addAnimation — on mount, clones all <li> children into the <ul> for seamless loop",
+  "getDirection — sets --animation-direction CSS var (forwards or reverse)",
+  "getSpeed — sets --animation-duration CSS var (20s/40s/80s for fast/normal/slow)",
+  "<ul> — flex w-max flex-nowrap with animate-scroll class + hover:[animation-play-state:paused]",
+  "Mask — [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]"
+ ],
+ "key_features": [
+  "DOM duplication on mount for seamless infinite loop",
+  "Configurable direction ('left' or 'right') via --animation-direction CSS var",
+  "3 speeds (fast 20s, normal 40s, slow 80s) via --animation-duration CSS var",
+  "Optional pauseOnHover (default true) via hover:[animation-play-state:paused]",
+  "Edge mask (transparent→white 20%→white 80%→transparent) for fade-in/out",
+  "Dark slate-800/900 cards with border-slate-700"
+ ],
+ "interactions": [
+  "Hover pauses the animation (if pauseOnHover is true)",
+  "Continuous marquee scroll (no user input)"
+ ],
+ "when_to_use": [
+  "Testimonial or quote scrollers on landing pages",
+  "Logo walls or partner brand carousels",
+  "Anywhere an infinite horizontal marquee fits"
+ ],
+ "when_not_to_use": [
+  "Sections requiring precise item visibility (marquee never stops)",
+  "Mobile contexts where horizontal scroll may conflict with page scroll",
+  "Apps requiring reduced-motion (no guard, animation runs regardless)"
+ ],
+ "accessibility_notes": "Cards are <li> elements in a <ul> so semantically a list. The duplicated items are not aria-hidden (screen readers may read them twice). pauseOnHover helps interactive users but keyboard users cannot pause. No prefers-reduced-motion guard — the animate-scroll keyframes must be defined in your Tailwind config with a reduced-motion override.",
+ "customization_guide": "Pass items=[{quote, name, title}]. Set direction ('left' or 'right'), speed ('fast'/'normal'/'slow'), pauseOnHover (bool). The card width (350-450px) and slate-800/900 colors are tunable. The animate-scroll keyframes (translateX 0 → -50%) must be defined in your tailwind.config.js. The mask percentages (20%, 80%) control edge fade width.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 121,
+ "tags": [
+  "marquee",
+  "carousel",
+  "infinite",
+  "testimonial",
+  "css-animation",
+  "dark-mode",
+  "saas",
+  "marketing",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/animated-testimonials",
+  "aceternity/carousel",
+  "aceternity/parallax-scroll"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

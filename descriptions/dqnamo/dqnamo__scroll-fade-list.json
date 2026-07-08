@@ -1,0 +1,84 @@
+{
+ "uid": "dqnamo/components/dqnamo/scroll-fade-list",
+ "name": "scroll-fade-list",
+ "slug": "scroll-fade-list",
+ "author": "dqnamo",
+ "source_path": "components/dqnamo/dqnamo__scroll-fade-list.tsx",
+ "url": "https://21st.dev/@dqnamo/components/scroll-fade-list",
+ "preview_url": "https://cdn.21st.dev/larsen66/scroll-fade-list/default/preview.1782932573161.png",
+ "video_url": "https://cdn.21st.dev/larsen66/scroll-fade-list/default/video.1782932573161.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 25,
+ "created_at": "2026-07-01T19:00:10.330699",
+ "original_prompt": "A scrollable list with gradient fade edges that appear to signal there is more content above or below. The top and bottom fades grow and shrink based on scroll position (measured on scroll and via a ResizeObserver, batched with requestAnimationFrame), leaving a stable scrollbar gutter. It is fully generic over the item type via getKey/items/renderItem, with a configurable max fade height and a themeable background color. Dependency-free.",
+ "what_it_does": "Renders a generic scrollable list whose top and bottom edges show gradient fades that grow and shrink based on how far the user has scrolled — signaling that more content exists above or below. The fade heights are computed from scrollTop and scrollHeight-clientHeight, batched via requestAnimationFrame, and kept in sync on scroll and resize (via ResizeObserver on both the scroller and its first child). It is fully generic over the item type.",
+ "design_language": "Minimal container primitive — rounded border with a configurable background (default white) and gradient fades rendered via ::before and ::after pseudo-elements. The fade color comes from a --scroll-fade-list-bg CSS variable so the fades blend with any container background. Uses stable scrollbar-gutter so the fades and content don't shift when a scrollbar appears.",
+ "aesthetic": "subtle scroll-edge fade, polished list container, generic data primitive",
+ "components_breakdown": [
+  "ScrollFadeList<TItem> (named + default export): generic list container with scroll-driven top/bottom fades",
+  "updateFadeHeights: scroll-position → CSS variable setter (--top-fade-height, --bottom-fade-height)",
+  "scheduleFadeUpdate: requestAnimationFrame-batched update on scroll/resize",
+  "Pseudo-element fades: ::before and ::after with bg-linear-to-b gradients and pointer-events-none"
+ ],
+ "key_features": [
+  "Fully generic over item type via getKey/items/renderItem props",
+  "Top and bottom fade heights computed from scrollTop and maxScrollTop",
+  "Fade height clamped to maxFadeHeight (default 76px)",
+  "requestAnimationFrame batching for smooth scroll performance",
+  "ResizeObserver on the scroller and its first child to handle content size changes",
+  "Stable scrollbar gutter via [scrollbar-gutter:stable] and --scrollbar-gutter-width variable",
+  "Themeable background via --scroll-fade-list-bg CSS variable (defaults to white)",
+  "Dependency-free (only React; no motion libraries)"
+ ],
+ "interactions": [
+  "Scroll up/down: top and bottom fade heights update in real time",
+  "Resize (window or content): fade heights recompute via ResizeObserver",
+  "Touch scroll: passive scroll listener works on touch devices"
+ ],
+ "when_to_use": [
+  "Any scrollable list where edge fades make 'more content' obvious (sidebars, menus, dropdowns)",
+  "Notification feeds, chat histories, command palette results",
+  "Anywhere you want a polished list container without writing scroll math yourself",
+  "Lists whose background is non-white — set --scroll-fade-list-bg to match"
+ ],
+ "when_not_to_use": [
+  "Short lists that fit without scrolling — the fades add visual noise for no benefit",
+  "Lists with custom scroll containers that already manage edge gradients",
+  "Performance-critical virtualized lists with thousands of items (the ResizeObserver on first child may re-fire)"
+ ],
+ "accessibility_notes": "The container is a standard div > div > ul > li structure with no aria roles beyond what the consumer provides via renderItem. The fades are pointer-events-none so they don't intercept clicks. Screen readers see the full list contents regardless of fade state.",
+ "customization_guide": "Pass items, getKey (returns unique string), and renderItem (returns ReactNode). Override className for the frame (border, background) and scrollClassName for the scroller (height, overflow). Set maxFadeHeight to control maximum fade thickness. Override --scroll-fade-list-bg in your className to match non-white surfaces.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 85,
+ "tags": [
+  "list",
+  "scroll",
+  "fade",
+  "gradient-edge",
+  "generic",
+  "tailwind",
+  "resizeobserver",
+  "requestanimationframe",
+  "container-primitive",
+  "saas"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

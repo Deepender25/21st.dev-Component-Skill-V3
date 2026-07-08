@@ -1,0 +1,91 @@
+{
+ "uid": "baozhouqi/components/baozhouqi/magnifier-lens",
+ "name": "magnifier-lens",
+ "slug": "magnifier-lens",
+ "author": "baozhouqi",
+ "source_path": "components/baozhouqi/baozhouqi__magnifier-lens.tsx",
+ "url": "https://21st.dev/@baozhouqi/components/magnifier-lens",
+ "preview_url": "https://cdn.21st.dev/baozhouqi/magnifier-lens/default/preview.1747937223565.png",
+ "video_url": "https://cdn.21st.dev/baozhouqi/magnifier-lens/default/video.1747937223565.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-22T15:27:03.649313",
+ "original_prompt": "Magnifier lens",
+ "what_it_does": "Renders a magnifying-lens effect over any children (typically an image) where a circular lens follows the cursor and shows a zoomed-in copy of the underlying content via CSS transform scale and a radial-gradient mask. The lens has a glassy radial-gradient ring and shadow. A demo component shows the lens over an Unsplash mountain image with a hovering blur effect on the caption.",
+ "design_language": "Photorealistic magnifying glass with a circular radial-gradient mask, scale transform on a duplicated child layer, and a glassy ring overlay (transparent center fading to white at 70-80%). The cursor hides inside the lens area (cursor-none). AnimatePresence drives a 0.3s easeOut scale-in/out.",
+ "aesthetic": "Cursor-following magnifying glass with glassy ring over images.",
+ "components_breakdown": [
+  "Lens - the magnifier wrapper that tracks mouse position and renders the zoomed layer + ring",
+  "MagnifyingGlassDemo - default export Component demoing Lens over an Unsplash image",
+  "Zoomed layer - motion.div with radial-gradient mask and scaled child",
+  "Lens ring - motion.div with boxShadow and radial-gradient background"
+ ],
+ "key_features": [
+  "Cursor-following circular magnifier with configurable lensSize (default 150) and zoomFactor (default 2.0)",
+  "Two modes: cursor-following (default) and static (position prop)",
+  "Controlled or uncontrolled hovering state via hovering/setHovering props",
+  "Radial-gradient mask confines the zoomed layer to the lens circle",
+  "Glassy ring overlay with multi-layer boxShadow",
+  "AnimatePresence-driven scale-in/out (0.58 -> 1.0)",
+  "cursor-none inside the lens area"
+ ],
+ "interactions": [
+  "Mouse enter shows the magnifier",
+  "Mouse move repositions the lens to the cursor",
+  "Mouse leave hides the magnifier",
+  "Hovering the demo blurs the caption (1px)"
+ ],
+ "when_to_use": [
+  "Product detail pages needing zoom-on-hover for images",
+  "Portfolio or photography sites emphasizing detail",
+  "Map or chart UIs where users want to inspect regions",
+  "Art or artwork galleries with interactive zoom"
+ ],
+ "when_not_to_use": [
+  "Touch-only mobile contexts where hover is unavailable",
+  "Accessibility-critical contexts (cursor-none can disorient users)",
+  "Performance-sensitive pages with many large images (duplicates content)"
+ ],
+ "accessibility_notes": "The lens is purely decorative and pointer-driven; keyboard users get no equivalent. cursor-none can disorient some users. The zoomed content is duplicated, which can confuse screen readers if the children contain text. Consider aria-hidden on the zoomed layer.",
+ "customization_guide": "Pass zoomFactor (default 2.0) and lensSize (default 150) to control the magnification. Use isStatic + position={{x, y}} for a fixed lens. For controlled usage, pass hovering and setHovering. The demo uses an Unsplash image; replace with your own asset.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 201,
+ "tags": [
+  "magnifier",
+  "lens",
+  "zoom",
+  "hover-animation",
+  "image",
+  "cursor-tracking",
+  "framer-motion",
+  "radial-mask",
+  "marketing",
+  "product",
+  "gallery",
+  "interactive"
+ ],
+ "similar_components": [
+  "badtzx0/cursor-cards",
+  "badtzx0/3d-wrapper"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

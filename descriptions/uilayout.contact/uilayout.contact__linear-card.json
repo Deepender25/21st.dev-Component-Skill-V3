@@ -1,0 +1,97 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/linear-card",
+ "name": "linear-card",
+ "slug": "linear-card",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__linear-card.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/linear-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A compound-component dialog system with a Linear-style shared-layout animation between trigger and content. Click a card trigger and the title and image morph (via framer-motion layoutId) into a centered modal dialog with a backdrop, focus trap, Escape to close, scroll-to-top on open, and a close button. The default export renders a row of these dialog cards from an `items` prop.",
+ "design_language": "Linear-inspired dialog system: clean bordered cards with a title and a Plus button on hover, morphing into a centered modal with a larger title, description and a round X close button. Backdrop is a subtle white/40 or black/40 with backdrop-blur-sm. Spring transitions with low bounce (0.05).",
+ "aesthetic": "Linear-style morphing dialog cards",
+ "components_breakdown": [
+  "DialogProvider + Dialog: context provider + MotionConfig wrapper owning isOpen state, uniqueId and triggerRef",
+  "DialogTrigger: motion.div with role=button, aria-haspopup=dialog, Enter/Space handler, and a shared layoutId for morph",
+  "DialogContent: motion.div with role=dialog, aria-modal=true, focus trap (Tab cycling), Escape to close, body overflow lock, return focus to trigger on close",
+  "DialogContainer: AnimatePresence-sync wrapper that mounts the backdrop and centered content slot when isOpen",
+  "DialogTitle / DialogSubtitle / DialogDescription: motion.divs with shared layoutIds for morph; DialogDescription supports custom variants",
+  "DialogImage: motion.img with shared layoutId for the morphing image",
+  "DialogClose: motion.button with aria-label='Close dialog' defaulting to XIcon",
+  "Component (default, forwarded ref): maps an items array to a row of full Dialog assemblies"
+ ],
+ "key_features": [
+  "Shared-layout morph between trigger and dialog via framer-motion layoutId",
+  "Full focus management: focus first element on open, Tab cycle, Escape to close, return focus to trigger",
+  "Body overflow lock while open, scroll-to-top on open",
+  "Backdrop with white/40 or black/40 (dark mode) and backdrop-blur-sm",
+  "Spring transitions with low bounce (0.05)",
+  "Accessible: role=button on trigger, role=dialog + aria-modal on content, aria-labelledby/describedby wiring",
+  "Composable: Dialog, DialogTrigger, DialogContainer, DialogContent, DialogClose, DialogTitle, DialogSubtitle, DialogDescription, DialogImage all exported"
+ ],
+ "interactions": [
+  "Click a trigger card to morph it into a centered dialog",
+  "Press Escape anywhere to close the dialog",
+  "Tab inside the dialog cycles focus between first and last focusable elements",
+  "Click the backdrop or the X close button to close",
+  "On close, focus returns to the trigger"
+ ],
+ "when_to_use": [
+  "Card → detail modal pattern (gallery, blog posts, product cards) wanting a Linear-style morph",
+  "Apps needing accessible focus-trapped dialogs with shared-layout animation",
+  "Dashboards or galleries where each card opens an expanded detail view"
+ ],
+ "when_not_to_use": [
+  "Apps that don't already use motion/react for layout animations",
+  "Cases requiring a generic dialog primitive (this is card-trigger-specific)",
+  "Sites without lucide-react (XIcon and Plus are imported)"
+ ],
+ "accessibility_notes": "Strong a11y: trigger has role=button, aria-haspopup=dialog, aria-expanded, aria-controls; content has role=dialog, aria-modal=true, aria-labelledby/describedby; Escape closes; Tab focus-traps; focus returns to trigger on close; close button has aria-label. The DialogImage uses alt='' which should be more descriptive for real use.",
+ "customization_guide": "Pass an `items` array of { id, url: { src }, title, description, tags } to the default Component to render a row of dialog cards. Compose custom layouts using the exported Dialog, DialogTrigger, DialogContainer, DialogContent, DialogClose, DialogTitle, DialogSubtitle, DialogDescription and DialogImage primitives. Tune the spring via the `transition` prop on Dialog. Style each piece via className props.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 482,
+ "tags": [
+  "card",
+  "dialog",
+  "modal",
+  "framer-motion",
+  "layout-animation",
+  "morph",
+  "focus-trap",
+  "accessibility",
+  "linear",
+  "gallery",
+  "compound-components"
+ ],
+ "similar_components": [
+  "uilayout.contact/card-hover",
+  "uilayout.contact/hover-card",
+  "uilayout.contact/swapy-draggable-card",
+  "uilayout.contact/liquid-weather-glass"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

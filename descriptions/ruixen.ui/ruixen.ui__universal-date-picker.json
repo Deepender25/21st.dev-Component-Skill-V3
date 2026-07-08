@@ -1,0 +1,92 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/universal-date-picker",
+ "name": "universal-date-picker",
+ "slug": "universal-date-picker",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__universal-date-picker.tsx",
+ "url": "https://21st.dev/@ruixenui/components/universal-date-picker",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/universal-date-picker/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/universal-date-picker/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 18,
+ "likes": 0,
+ "bookmarks": 81,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A universal date picker with single and range modes, 7 preset ranges (Today, Yesterday, Last 7/30 days, This/Last Month, This Year), a Calendar inside a Popover, and a 9-year quick selector grid. Trigger button shows formatted date or range with a calendar icon.",
+ "what_it_does": "A versatile date picker supporting both single and range modes, toggled by two sm Buttons. An outline trigger Button shows the formatted selection (date via PPP, range as 'from – to') or 'Pick a date' placeholder with a CalendarIcon. The Popover content stacks three cards: a 2-column preset grid (Today, Yesterday, Last 7/30 days, This/Last Month, This Year), the shadcn Calendar (mode switches with the toggle), and a 4-column 9-year quick-select grid (current year ±4). All presets and year selections update the right state for the current mode.",
+ "design_language": "Clean layered card-in-popover pattern with ghost preset and year Buttons in grid layouts. The trigger Button uses justify-between with a CalendarIcon that brightens on group-hover. Three stacked Cards (presets / calendar / years) inside a max-h-300 scrollable PopoverContent. Footer credits ruixen.com.",
+ "aesthetic": "Single + range date picker with presets and year quick-select",
+ "components_breakdown": [
+  "UniversalDatePicker (named export): stateful picker with mode, date, range state",
+  "Mode toggle: Single / Range sm Buttons",
+  "Trigger: outline Button showing formatted date/range + CalendarIcon",
+  "Presets Card: 2-column grid of 7 ghost Buttons (Today/Yesterday/Last 7d/Last 30d/This Month/Last Month/This Year)",
+  "Calendar Card: shadcn Calendar with mode-bound selected/onSelect",
+  "Year Card: 4-column grid of 9 ghost Buttons (current year ±4)"
+ ],
+ "key_features": [
+  "Single and range modes via toggle",
+  "7 preset ranges (Today, Yesterday, Last 7/30 days, This/Last Month, This Year)",
+  "9-year quick-select grid (±4 years)",
+  "Formatted display via date-fns (PPP for date, 'from – to' for range)",
+  "Mode-aware preset and year handling",
+  "useId-derived trigger id for label association",
+  "showOutsideDays on Calendar",
+  "max-h-300 scrollable PopoverContent"
+ ],
+ "interactions": [
+  "Click Single/Range: switches mode (preserves selection)",
+  "Click trigger: opens Popover",
+  "Click preset: sets date or range depending on mode",
+  "Click year: sets date to that year (single) or full year range (range)",
+  "Pick in Calendar: updates date or range",
+  "Hover trigger: CalendarIcon brightens"
+ ],
+ "when_to_use": [
+  "Analytics dashboards with date-range filtering",
+  "Report builders needing presets + custom ranges",
+  "Booking/search flows where users pick a single date or a range"
+ ],
+ "when_not_to_use": [
+  "Cases needing time-of-day selection",
+  "Mobile-only contexts — the 3-card popover is desktop-oriented",
+  "Apps not using react-day-picker (DateRange type comes from there)"
+ ],
+ "accessibility_notes": "Trigger Button has id linked to a Label via htmlFor. CalendarIcon is aria-hidden. Uses shadcn Calendar (Radix-based) for keyboard navigation. The mode toggle buttons have text labels. Preset and year buttons have text labels.",
+ "customization_guide": "The presets array is at the top of the component — edit there to add/remove presets. The year range (±4) is in the Array.from call. The mode toggle could be replaced with a single switch. The footer credit link is hardcoded — remove if not wanted.",
+ "dependencies": {
+  "runtime": [
+   "date-fns",
+   "lucide-react",
+   "react-day-picker"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 152,
+ "tags": [
+  "date-picker",
+  "calendar",
+  "shadcn",
+  "date-range",
+  "presets",
+  "popover",
+  "date-fns",
+  "single-range",
+  "form",
+  "analytics"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

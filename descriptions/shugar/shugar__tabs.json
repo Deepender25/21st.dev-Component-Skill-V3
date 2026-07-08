@@ -1,0 +1,90 @@
+{
+ "uid": "shugar/components/shugar/tabs",
+ "name": "Tabs",
+ "slug": "tabs",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__tabs.tsx",
+ "url": "https://21st.dev/@shugar/components/tabs",
+ "preview_url": "https://cdn.21st.dev/user_2uAqrF8oLIpxBVD9ZqYRYLfhKZ1/tabs/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mpl-2.0",
+ "registry": "ui",
+ "downloads": 28,
+ "likes": 0,
+ "bookmarks": 21,
+ "created_at": "2025-03-18T02:34:13.799032",
+ "original_prompt": "Display tab content.",
+ "what_it_does": "Renders a horizontal tab strip with two visual variants — 'primary' (underline-style with a 2px bottom border on the active tab) and 'secondary' (pill-style with a filled black background on the active tab). Each tab supports an optional title, leading 16px icon image, tooltip, and disabled state. Selection is controlled via selected/setSelected props. Earlier version of tabs-1; uses inline template strings instead of clsx for class composition.",
+ "design_language": "Geist/Vercel-style flat tabs — 14px sans-serif labels, generous gap-6 spacing for primary, gap-2 pill packs for secondary. Hairline accent borders (border-accents-2) and gray-alpha fills keep the look monochrome and quiet.",
+ "aesthetic": "settings page tab navigation, SaaS dashboard",
+ "components_breakdown": [
+  "Tabs — main export, takes selected/setSelected/tabs/disabled/variant and renders the strip",
+  "Tab — internal per-tab component handling click-to-select and icon rendering",
+  "getClasses — helper computing per-tab class string from isSelected/disabled/variant",
+  "ITab — interface defining each tab's title/value/disabled/icon/tooltip fields"
+ ],
+ "key_features": [
+  "Two variants: primary (underline) and secondary (filled pill)",
+  "Per-tab disabled flag plus group-level disabled flag",
+  "Optional leading 16px icon image per tab",
+  "Optional tooltip per tab (wrapped via Tooltip component)",
+  "Controlled selection model with setSelected callback",
+  "Hover state and 100ms transition on color"
+ ],
+ "interactions": [
+  "Click a tab → calls setSelected with its value",
+  "Hover inactive primary tab → text darkens to gray-1000",
+  "Disabled tabs render with cursor-not-allowed and do not fire selection"
+ ],
+ "when_to_use": [
+  "Dashboard page navigation (Overview / Settings / Activity)",
+  "Settings panels with grouped options",
+  "Anywhere you need to switch view content without leaving the page",
+  "Compact pill-style segmented controls"
+ ],
+ "when_not_to_use": [
+  "Mobile/narrow layouts where tabs would overflow (no responsive wrapping)",
+  "Anchor-style navigation that changes URL (use real links)",
+  "When keyboard arrow-key navigation between tabs is required"
+ ],
+ "accessibility_notes": "Tabs are rendered as <div> elements with onClick — not proper role='tab' elements with roving tabindex. Screen readers and keyboard users get a degraded experience.",
+ "customization_guide": "Switch variant between 'primary' and 'secondary' to flip between underline and pill styles. Pass an array of ITab objects for content, optionally enriching each with tooltip text or an icon URL. The class composition uses inline template strings rather than clsx.",
+ "dependencies": {
+  "runtime": [
+   "@/components/ui/tooltip"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 124,
+ "tags": [
+  "tabs",
+  "navigation",
+  "tab-bar",
+  "tailwind",
+  "vercel",
+  "design-system",
+  "minimalist",
+  "ui",
+  "controlled",
+  "shadcn",
+  "tooltip",
+  "pill-tabs"
+ ],
+ "similar_components": [
+  "shugar/tabs-1",
+  "shugar/collapse",
+  "shugar/pagination"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,88 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/otpdialog",
+ "name": "otpdialog",
+ "slug": "otpdialog",
+ "author": "ruixen.ui",
+ "url": "https://21st.dev/@ruixenui/components/otpdialog",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/otpdialog/default/preview.1762628199724.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 419,
+ "likes": 0,
+ "bookmarks": 1187,
+ "created_at": "2025-11-08T22:51:51.319367",
+ "original_prompt": null,
+ "what_it_does": "A 4-digit OTP verification Dialog opened by a 'Verify OTP' outline button. Inside: title, description with target email, step indicator, 4 square OTP inputs (auto-advance on input), a 60-second countdown timer with formatted m:ss display, Verify OTP button (validates all 4 filled), Send Again/Resend button (disabled until timer hits 0) and a feedback message. Resend resets the timer, clears inputs and refocuses the first input.",
+ "design_language": "Clean shadcn Dialog with rounded-xl, centered header, 4 square 14×14 OTP inputs with primary focus ring and a clear step indicator. Timer and resend button share a row when countdown is active; resend button flips to 'Send Again' when ready.",
+ "aesthetic": "Modern SaaS OTP verification dialog, focused and calm.",
+ "components_breakdown": [
+  "OTPDialog (default): top-level Dialog with trigger, inputs, timer and feedback",
+  "State: otp[4], message, timeLeft, canResend",
+  "Countdown useEffect: setTimeout 1s tick, sets canResend when 0",
+  "handleChange: regex /^\\d?$/ validation + auto-advance focus",
+  "handleVerify: validates all 4 filled + sets success/warning message",
+  "handleResend: clears otp, resets timer to 60, refocuses otp-0",
+  "formatTime: m:ss formatter"
+ ],
+ "key_features": [
+  "4-digit OTP inputs with auto-advance focus",
+  "Regex validation (single digit only)",
+  "60-second countdown timer with m:ss display",
+  "Verify validates all digits filled",
+  "Resend disabled until timer hits 0; resets inputs and refocuses",
+  "Feedback message (success ✅ / warning ⚠️ / info)"
+ ],
+ "interactions": [
+  "Click 'Verify OTP' trigger to open the Dialog",
+  "Type digits — auto-advances to next input",
+  "Click 'Verify OTP' button to validate (success/warning message)",
+  "Wait 60s for 'Send Again' to enable, then click to resend + reset"
+ ],
+ "when_to_use": [
+  "OTP / 2FA verification flows",
+  "Account-confirmation dialogs in auth journeys",
+  "Anywhere a 4-digit code verification dialog fits"
+ ],
+ "when_not_to_use": [
+  "Production auth (no real OTP send/verify backend)",
+  "Apps needing 6-digit OTP (length is hardcoded to 4)",
+  "Pages requiring paste-from-clipboard support (not implemented)"
+ ],
+ "accessibility_notes": "Inputs lack explicit Labels but have ids (otp-0..otp-3) — should add aria-label. Dialog uses shadcn primitives with proper ARIA. Auto-advance focus management is helpful for keyboard users. Timer is announced visually only.",
+ "customization_guide": "Change otp array length (currently 4) to support 6-digit. Timer duration (60s) is in useState initial. Email in description is hardcoded. Wire handleVerify and handleResend to real backend APIs.",
+ "dependencies": {
+  "runtime": [
+   "@/components/ui/button",
+   "@/components/ui/dialog",
+   "@/components/ui/input"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 131,
+ "tags": [
+  "otp",
+  "dialog",
+  "verification",
+  "shadcn",
+  "auth",
+  "countdown",
+  "timer",
+  "2fa",
+  "input",
+  "marketing"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

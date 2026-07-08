@@ -1,0 +1,86 @@
+{
+ "uid": "oldkong88/components/oldkong88/glass-time-card/glass-time-card",
+ "name": "GlassTimeCard",
+ "slug": "glass-time-card",
+ "author": "oldkong88",
+ "source_path": "components/oldkong88/oldkong88__glass-time-card__glass-time-card.tsx",
+ "url": "https://21st.dev/@oldkong88/components/glass-time-card",
+ "preview_url": "https://cdn.21st.dev/oldkong88/glass-time-card/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A glassmorphism time card showing the current date (weekday | month day) and time (HH:MM, with optional seconds) in 24-hour format, updating every second. Optionally displays the timezone name and GMT offset (e.g., 'America/New_York GMT-5') derived from Intl.DateTimeFormat and getTimezoneOffset.",
+ "design_language": "Glassmorphism card with bg-neutral-white/20, backdrop-blur-xl, shadow-xl, and border border-white/10. White text on translucent background. Large tabular-nums time display (text-5xl font-bold).",
+ "aesthetic": "elegant glassmorphism live clock card",
+ "components_breakdown": [
+  "GlassTimeCard (default export): card with date + time + optional timezone",
+  "Uses useState for currentTime and timezoneName",
+  "useEffect sets interval updating currentTime every 1000ms, computes timezone label once on mount",
+  "formatTime: HH:MM[:SS] in 24-hour format via toLocaleTimeString",
+  "formatDate: 'Weekday | Month Day' via custom weekday/month arrays"
+ ],
+ "key_features": [
+  "Live clock updates every second via setInterval",
+  "24-hour format (hour12: false) with optional seconds (showSeconds prop)",
+  "Date formatted as 'Weekday | Month Day' (e.g., 'Monday | January 15')",
+  "Optional timezone display: 'America/New_York GMT-5' format (showTimezone prop)",
+  "Glassmorphism: bg-white/20, backdrop-blur-xl, border-white/10, shadow-xl",
+  "tabular-nums on time for stable width during updates",
+  "Cleanup: clearInterval on unmount"
+ ],
+ "interactions": [
+  "Display-only component — no user interactions",
+  "Time and timezone update automatically (time every 1s, timezone once on mount)"
+ ],
+ "when_to_use": [
+  "Dashboard widgets showing current time",
+  "Lock screen / hero card displays",
+  "World clock apps with multiple timezones (instantiate per timezone)",
+  "Glassmorphism-themed UIs needing a live clock"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive contexts with many instances (1s interval per card)",
+  "Apps needing multi-timezone display in one card (this is single-zone)",
+  "Apps requiring 12-hour format (hardcoded hour12: false)"
+ ],
+ "accessibility_notes": "Time updates every second via setInterval — should add aria-live='polite' to the time element for screen reader announcements, but currently doesn't. Time uses tabular-nums which is good for stable layout. No semantic role on the card.",
+ "customization_guide": "Pass showSeconds (default false) and showTimezone (default false) props. Override glass styling by editing the bg-white/20, backdrop-blur-xl classes. To support multiple timezones, extend the formatTime/formatDate functions to accept a timezone argument and pass to toLocaleTimeString.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 67,
+ "tags": [
+  "time",
+  "clock",
+  "glassmorphism",
+  "live-update",
+  "dark-mode",
+  "tailwind",
+  "dashboard",
+  "widget",
+  "backdrop-blur",
+  "tabular-nums"
+ ],
+ "similar_components": [
+  "oldkong88/timestamp__duration-badge",
+  "ncdai/theme-switcher-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

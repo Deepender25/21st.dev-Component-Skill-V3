@@ -1,0 +1,93 @@
+{
+ "uid": "preetsuthar17/components/preetsuthar17/input-otp",
+ "name": "input-otp",
+ "slug": "input-otp",
+ "author": "preetsuthar17",
+ "source_path": "components/preetsuthar17/preetsuthar17__input-otp.tsx",
+ "url": "https://21st.dev/@hextaui/components/input-otp",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A one-time-password input built on the input-otp library, with slot-based rendering, position-aware rounded corners (first/middle/last/single), three states (default/active/filled), three sizes (sm/default/lg), an optional animated fake caret (motion-driven blink), and a per-slot entrance animation (scale + opacity with staggered delay). Includes a separator component for grouped OTPs.",
+ "design_language": "Shadcn-flavored OTP input: bordered slot cells with ring-offset focus-within ring, accent-tinted filled state, primary-bordered active state, and rounded-ele position-aware corners. The fake caret is a thin 1px-wide vertical bar with motion opacity blink. Slot entrance uses scale 0.8→1 with staggered index*0.05 delay.",
+ "aesthetic": "Polished OTP / verification code input — calm, focused.",
+ "components_breakdown": [
+  "InputOTP — forwardRef wrapping OTPInput from input-otp with cva container variants",
+  "InputOTPGroup — forwardRef div with cva container variants",
+  "InputOTPSlot — forwardRef div reading OTPInputContext to render each slot with state/position-aware styling and optional fake-caret + entrance animation",
+  "InputOTPSeparator — forwardRef div rendering a '-' with role='separator'",
+  "inputOTPVariants / inputOTPSlotVariants — cva variant maps (variant × size, plus state and position for slots)"
+ ],
+ "key_features": [
+  "Built on input-otp library for cross-browser OTP handling",
+  "Position-aware slot corners (first/middle/last/single)",
+  "Three slot states: default, active, filled",
+  "Three sizes (sm/default/lg) with responsive breakpoints",
+  "Animated fake caret (motion opacity blink, 1.2s loop)",
+  "Per-slot entrance animation (scale 0.8→1, staggered delay)",
+  "Optional destructive variant for error state",
+  "Separator primitive for grouped codes (e.g. 3-3 split)",
+  "Disables-aware opacity"
+ ],
+ "interactions": [
+  "Type digits — slots fill in sequence, last shows fake caret",
+  "Backspace — clears slots backward",
+  "Focus slot — primary border + ring",
+  "Filled slot — accent bg + accent-foreground text",
+  "Paste — input-otp handles distribution across slots"
+ ],
+ "when_to_use": [
+  "2FA / SMS OTP verification",
+  "Email verification codes",
+  "Passcode / PIN entry",
+  "Invite-code entry with fixed length"
+ ],
+ "when_not_to_use": [
+  "Variable-length codes — maxLength is fixed",
+  "Numeric-only inputs without code semantics — use a normal Input",
+  "Apps avoiding the input-otp runtime dependency"
+ ],
+ "accessibility_notes": "Inherits input-otp's accessibility model (single hidden input with slot display layer). The fake caret is decorative and pointer-events-none. Position-aware corners and state styling are visual-only; screen readers interact with the underlying input. Ensure the OTPInput has an accessible label via children or aria.",
+ "customization_guide": "Variants live in two cva maps — edit inputOTPSlotVariants for slot states/positions/sizes. The fake caret (1px wide, 1.2s blink) and entrance animation (scale 0.8, delay index*0.05) are motion constants — disable via animated=false prop. Slot size responds to sm: breakpoints inline.",
+ "dependencies": {
+  "runtime": [
+   "class-variance-authority",
+   "input-otp",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 237,
+ "tags": [
+  "otp",
+  "input",
+  "verification",
+  "2fa",
+  "shadcn",
+  "cva",
+  "motion",
+  "form",
+  "accessibility",
+  "saas",
+  "pin"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

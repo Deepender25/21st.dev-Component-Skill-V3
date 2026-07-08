@@ -1,0 +1,103 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/old-television-shader",
+ "name": "old-television-shader",
+ "slug": "old-television-shader",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__old-television-shader.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/old-television-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen React Three Fiber canvas with a custom GLSL shader on a 4x4 plane. The fragment shader combines three sine waves, smooth noise, and 4-octave fractal Brownian motion to mix two colors (white and black by default) into flowing animated patterns. Mouse movement shifts the UV coordinates, and an SVG fractalNoise overlay at 20% mix-blend-overlay adds analog TV static texture.",
+ "design_language": "Generative shader-art aesthetic — custom WaveShaderMaterial with vertex/fragment shaders written in GLSL, using sine waves, smooth interpolated noise, and fbm (fractal Brownian motion) for organic flowing patterns. A subtle SVG fractalNoise overlay at 20% opacity with mix-blend-overlay simulates analog TV static/grain.",
+ "aesthetic": "Generative GLSL shader art with flowing waves and analog TV static.",
+ "components_breakdown": [
+  "PolishedShader (default export): main full-screen container with SVG noise overlay + R3F Canvas",
+  "WaveShaderMaterial: custom shaderMaterial created via @react-three/drei with uTime, uColorA/B, uMouse, uResolution uniforms",
+  "ShaderPlane: R3F mesh with planeGeometry(1,1,64,64) scaled to 4x4, using useFrame to update uTime and lerp uMouse",
+  "Vertex shader: passes uv and position to fragment",
+  "Fragment shader: combines 3 sine waves, smoothNoise, fbm (4 octaves), mouse influence, glow, and time-based brightness",
+  "SVG noise overlay: fractalNoise filter at 20% opacity, mix-blend-overlay"
+ ],
+ "key_features": [
+  "Custom GLSL WaveShaderMaterial via @react-three/drei shaderMaterial",
+  "Fragment shader combines 3 sine waves + smoothNoise + 4-octave fbm",
+  "Mouse movement shifts UV coordinates (mouseInfluence = (uMouse - 0.5) * 0.3)",
+  "uMouse lerps toward cursor (0.05 factor) for smooth follow",
+  "Glow based on distance from center",
+  "Time-based brightness modulation (0.9 + sin(uTime*0.8)*0.1)",
+  "SVG fractalNoise overlay at 20% opacity with mix-blend-overlay",
+  "planeGeometry 64x64 segments for smooth deformation",
+  "Camera at z=2 with fov=75",
+  "TypeScript global JSX intrinsic element declaration for waveShaderMaterial"
+ ],
+ "interactions": [
+  "Move mouse: shader UV coordinates shift, color pattern flows toward cursor",
+  "Auto: uTime continuously animates the waves and noise"
+ ],
+ "when_to_use": [
+  "Hero sections wanting generative shader art",
+  "Creative agency or portfolio backgrounds",
+  "Demo of custom GLSL shaders via R3F"
+ ],
+ "when_not_to_use": [
+  "Apps without @react-three/fiber, @react-three/drei, and three installed",
+  "Performance-sensitive pages (shader runs per-pixel every frame)",
+  "Mobile contexts (GPU-heavy shader + 64x64 plane segments)"
+ ],
+ "accessibility_notes": "The shader is purely decorative with no content. The container has no role='img' or aria-label. Mouse interaction is decorative. The shader may cause vestibular issues for sensitive users — consider respecting prefers-reduced-motion by pausing uTime updates.",
+ "customization_guide": "The shader uniforms uColorA (#ffffff) and uColorB (#000000) are configurable in WaveShaderMaterial. Wave frequencies (8.0/6.0/4.0), noise scales (3.0/2.0), and time multipliers are inline in the fragment shader — tune for different patterns. The noise overlay opacity (20%) and mix-blend-overlay can be adjusted.",
+ "dependencies": {
+  "runtime": [
+   "@react-three/fiber",
+   "@react-three/drei",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 198,
+ "tags": [
+  "shader",
+  "glsl",
+  "three-js",
+  "r3f",
+  "generative",
+  "background-effect",
+  "noise",
+  "fbm",
+  "interactive",
+  "canvas",
+  "hero"
+ ],
+ "similar_components": [
+  "jatin-yadav05/fluid-canvas",
+  "jatin-yadav05/etheral-shadow",
+  "jatin-yadav05/SmokeCard"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/flip-gallery",
+ "name": "flip-gallery",
+ "slug": "flip-gallery",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__flip-gallery.tsx",
+ "url": "https://21st.dev/@thanh/components/flip-gallery",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/flip-gallery/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/flip-gallery/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 532,
+ "likes": 0,
+ "bookmarks": 805,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a flip-card gallery where the image splits in half and flips along the horizontal axis to reveal the next image",
+ "what_it_does": "Renders a 240×400 (300×500 on md) image gallery that flips like a flip-clock: the top half rotates -90° while the bottom half rotates +90°, then both reset to reveal the next image. Five picsum.photos portraits cycle via prev/next chevron buttons. The image title appears below the gallery with opacity/translate animation. Flip direction reverses when navigating backward. Uses Web Animations API (element.animate) for the flip.",
+ "design_language": "Minimal black backdrop with a glass card (white/10 + border-white/25) containing the flip gallery. A horizontal black hairline splits the top/bottom halves. The title appears via CSS custom properties (--title-y, --title-opacity) with 500ms ease-in-out transitions. Chevron buttons in the bottom-right with opacity-75 hover 100 and scale-125.",
+ "aesthetic": "Flip-clock-style image gallery with horizontal split-flip transitions.",
+ "components_breakdown": [
+  "FlipGallery (default export) — top-level container with currentIndex state, 4 .unite divs (top, bottom, overlay-top, overlay-bottom), prev/next chevrons, and an inline <style> for layout",
+  "updateGallery — orchestrates the flip by animating overlay-top/overlay-bottom via Web Animations API with FLIP_SPEED=750ms"
+ ],
+ "key_features": [
+  "5 picsum.photos portraits cycle through the gallery",
+  "Flip animation via Web Animations API (element.animate) with rotateX(0 ↔ ±90°)",
+  "Top half has transform-origin: bottom, bottom half has transform-origin: top",
+  "Forward flip: top rotates -90°, bottom rotates +90° then resets; reverse flip mirrors this",
+  "Per-unite image update delay (FLIP_SPEED-200ms for non-flipping halves) for continuous look",
+  "Title reveal at 50% of FLIP_SPEED via setTimeout",
+  "Title styled via #flip-gallery::before with content: attr(data-title) and CSS custom properties",
+  "Responsive: 240×400 → 300×500 across md breakpoint",
+  "Lucide-react ChevronLeft / ChevronRight icons"
+ ],
+ "interactions": [
+  "Click Next chevron — advances to next image with forward flip animation",
+  "Click Prev chevron — goes back with reverse flip animation",
+  "Hover chevron — opacity 100 and scale-125"
+ ],
+ "when_to_use": [
+  "Portfolio galleries that want a tactile flip-clock reveal",
+  "Photography showcase pages with a distinctive transition",
+  "Anywhere a Web Animations API-driven flip gallery fits",
+  "Product image switchers that benefit from a flip-clock metaphor"
+ ],
+ "when_not_to_use": [
+  "Apps without lucide-react installed",
+  "Pages where the 750ms flip is too slow for the use case",
+  "Contexts that need many images — only 5 are hardcoded",
+  "Mobile contexts where the 240×400 size is awkward"
+ ],
+ "accessibility_notes": "Chevron buttons have title attributes ('Previous' / 'Next') but no aria-label. The gallery has no role='region' or aria-roledescription='carousel'. The title appears via CSS ::before content (attr(data-title)) which screen readers may not announce. The images are CSS background-images with no alt text. Substantial a11y work needed for production.",
+ "customization_guide": "Edit the `images` array (title, url) for your own portraits. Adjust FLIP_SPEED (750ms) for faster/slower flips. The per-half delay (FLIP_SPEED-200) controls when each half's background-image updates. The container sizes (240×400 / 300×500) can be tuned. The #e5e7eb-style background-image sizing in #flip-gallery > * can be adjusted.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 207,
+ "tags": [
+  "gallery",
+  "carousel",
+  "image",
+  "flip",
+  "animation",
+  "web-animations-api",
+  "tailwind",
+  "interactive",
+  "showcase",
+  "portfolio"
+ ],
+ "similar_components": [
+  "minhxthanh/carousel-circular-image-gallery",
+  "minhxthanh/circular-flip-card-gallery",
+  "minhxthanh/images-scrolling-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

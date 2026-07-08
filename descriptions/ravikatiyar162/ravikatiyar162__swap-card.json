@@ -1,0 +1,92 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/swap-card",
+ "name": "swap-card",
+ "slug": "swap-card",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__swap-card.tsx",
+ "url": "https://21st.dev/@ravikatiyar/swap-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-07-18T08:39:24.159896",
+ "original_prompt": null,
+ "what_it_does": "A forwardRef SwapCard for crypto token swaps with a tab navigation (Swap/Send/Buy), two stacked CurrencyInputPanels (Sell and Buy) with large 4xl amount inputs, token dropdowns (with icon + symbol + ChevronDown), and USD value displays. A center Swap button (ArrowLeftRight rotated 90deg) flips the panel order via AnimatePresence + layout animation. Mocked USD values are calculated from hardcoded price constants. The bottom shows exchange rate info.",
+ "design_language": "Uniswap-inspired swap card with rounded-3xl shadow-lg surface, muted/50 inner panels, full-width 4xl semibold amount inputs (borderless, transparent), and a circular border-4 swap button centered between the two panels. The tab navigation uses a rounded-full muted pill container with secondary/ghost button variants.",
+ "aesthetic": "crypto swap card, Uniswap-style token swap, shadcn DeFi tile",
+ "components_breakdown": [
+  "SwapCard — forwardRef main card with tab nav, animated panels, swap button, action button, and rate info",
+  "CurrencyInputPanel — React.FC reusable panel with label, amount input, token dropdown, USD value, and optional Max button",
+  "Token — interface for {symbol, name, icon (ComponentType)}",
+  "handleSwapPosition — inline handler toggling isSellOnTop to flip panel order",
+  "Mock USD calculation — sellUsdValue = sellAmount * 3840.92, buyUsdValue = buyAmount * 259.00"
+ ],
+ "key_features": [
+  "Tab navigation (Swap/Send/Buy) in a rounded-full muted pill container",
+  "Two CurrencyInputPanels with 4xl borderless amount inputs and token dropdowns",
+  "Center swap button (ArrowLeftRight rotate-90) flips panel order via AnimatePresence + layout",
+  "Token dropdowns with icon + symbol + ChevronDown trigger",
+  "Optional Max button on the Sell panel with hardcoded '52.32 ETH' balance",
+  "Mock USD values calculated from hardcoded price constants",
+  "Exchange rate info at the bottom ('1 AAVE = 0.0676995 ETH ($259.00) | $7.44')"
+ ],
+ "interactions": [
+  "Click a tab to switch between Swap/Send/Buy",
+  "Type in the amount input to update the value",
+  "Click the token dropdown to select a different token",
+  "Click the center swap button to flip the panel order",
+  "Click the Max button (Sell panel only — currently no onClick)",
+  "Click the Swap action button to fire onSwap with sellAmount, buyAmount, sellToken, buyToken"
+ ],
+ "when_to_use": [
+  "DeFi or crypto swap interfaces needing a polished Uniswap-style card",
+  "Trading apps with token-pair swap functionality",
+  "shadcn/ui-based fintech dashboards with swap widgets"
+ ],
+ "when_not_to_use": [
+  "Production DeFi apps — the USD values and exchange rate are hardcoded mocks",
+  "Apps without framer-motion or shadcn Card/Input/Button/DropdownMenu installed",
+  "Mobile-only contexts where the 4xl amount inputs may be too wide"
+ ],
+ "accessibility_notes": "Token dropdowns use shadcn DropdownMenu primitives with proper ARIA. The swap button has no aria-label. Amount inputs are type='number' for numeric keyboards. The Max button has no onClick handler wired.",
+ "customization_guide": "Pass tokens[{symbol, name, icon}], initialSellToken, initialBuyToken, and onSwap via props. Replace the mocked USD calculation (3840.92 and 259.00 constants) with real price data; wire the Max button to set sellAmount to the user's balance.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion",
+   "lucide-react",
+   "class-variance-authority"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 234,
+ "tags": [
+  "swap-card",
+  "crypto",
+  "defi",
+  "uniswap",
+  "shadcn",
+  "framer-motion",
+  "animate-presence",
+  "layout-animation",
+  "token-dropdown",
+  "trading",
+  "fintech"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

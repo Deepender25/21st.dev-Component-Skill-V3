@@ -1,0 +1,88 @@
+{
+ "uid": "ayushmxxn/components/ayushmxxn/pricing-section",
+ "name": "pricing-section",
+ "slug": "pricing-section",
+ "author": "ayushmxxn",
+ "source_path": "components/ayushmxxn/ayushmxxn__pricing-section.tsx",
+ "url": "https://21st.dev/@ayushmxxn/components/pricing-section",
+ "preview_url": "https://cdn.21st.dev/larsen66/pricing-section/default/preview.1750533480296.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 25,
+ "likes": 0,
+ "bookmarks": 21,
+ "created_at": "2025-06-21T19:18:04.727783",
+ "original_prompt": "Here is Pricing Section component",
+ "what_it_does": "Renders a three-tier pricing section (Basic / Business / Enterprise) with a monthly vs. annually billing toggle that applies a 20% annual discount to all plan prices. Each plan card shows name, price, description, a Get started button (wrapped in next/link), and a feature list with a checkmark SVG icon per row. The toggle pill switches its active side and the displayed price recalculates live.",
+ "design_language": "SaaS marketing pricing: white w-80 rounded-2xl shadow-lg cards, a gradient pill toggle (bg-gradient-to-br from-gray-200 via-gray-400 to-gray-600) with black active chips, large 3xl price text, and an inline checkmark SVG (Heroicons verified badge path) per feature. Headline is text-4xl sm:text-6xl with a gray-300 subtitle that supports line breaks.",
+ "aesthetic": "Classic SaaS pricing table, marketing-page default.",
+ "components_breakdown": [
+  "Component (named export): holds billingCycle state, defines the pricingPlans array inline, computes annual price via calculateAnnualPrice, and renders header + toggle + plan cards"
+ ],
+ "key_features": [
+  "Three hardcoded plans (Basic $10 / Business $25 / Enterprise $40) with name, monthlyPrice, description, features[], and link",
+  "Monthly/Annually toggle with a 20% discount applied via calculateAnnualPrice(monthlyPrice * 12 * 0.8)",
+  "Annual discount badge (-20%) rendered inside the toggle",
+  "Per-plan feature list with Heroicons-style checkmark SVG and label",
+  "Get started button wrapped in next/link (opens plan.link in a new tab)",
+  "Responsive: sm: breakpoints on header sizes, flex-wrap on plan grid"
+ ],
+ "interactions": [
+  "Click Monthly / Annually: switches billingCycle state, recalculates displayed price",
+  "Click Get started: opens plan.link in a new tab via next/link target='_blank'",
+  "Hover Get started: bg-gray-800 hover state"
+ ],
+ "when_to_use": [
+  "SaaS marketing pages with a classic three-tier pricing layout",
+  "Surfaces needing monthly/annual billing toggle with discount",
+  "Apps already using next/link and Tailwind utility styling",
+  "Anywhere a self-contained pricing table without heavy state fits"
+ ],
+ "when_not_to_use": [
+  "Apps that need server-driven plan data (plans are hardcoded in the component)",
+  "Surfaces requiring feature comparison columns or a most-popular highlight (not present)",
+  "Bundles without next/link (would need to swap the Link wrapper)",
+  "Pricing tables that need per-seat or usage-based calculators"
+ ],
+ "accessibility_notes": "The toggle uses clickable <span> elements with onClick but no role='switch', aria-checked, or keyboard handler — it is not keyboard-operable. The Get started button is a real <button> with aria-label (`Get started with the {plan.name}`), which is good. The toggle pill should be refactored to a real switch or button group with role and keyboard support.",
+ "customization_guide": "The plans array is hardcoded at the top of the component — replace with your own data or accept it as a prop. discountRate (20) is a const you can retune. The toggle's gradient pill and active chip styles live in the className strings. Switching next/link to a plain <a> requires editing the Get started wrapper.",
+ "dependencies": {
+  "runtime": [
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 119,
+ "tags": [
+  "pricing",
+  "plans",
+  "billing-toggle",
+  "marketing",
+  "saas",
+  "conversion",
+  "monthly-annual",
+  "cards",
+  "next-link",
+  "responsive",
+  "ui"
+ ],
+ "similar_components": [
+  "aymanch-03/pricing-section",
+  "aymanch-03/pricing-tab",
+  "ayushmxxn/newsletter",
+  "ayushmxxn/waitlist"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

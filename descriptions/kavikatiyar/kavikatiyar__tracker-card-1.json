@@ -1,0 +1,90 @@
+{
+ "uid": "kavikatiyar/components/kavikatiyar/tracker-card-1",
+ "name": "tracker-card-1",
+ "slug": "tracker-card-1",
+ "author": "kavikatiyar",
+ "source_path": "components/kavikatiyar/kavikatiyar__tracker-card-1.tsx",
+ "url": "https://21st.dev/@kavikatiyar/components/tracker-card-1",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a proposal tracker card with a header (image thumbnail, status badge, title, price, expected-monthly caption) and a vertical step list. Each step has a status icon (CheckCircle2 for completed, Pencil for active, FileText for pending, AlertCircle for error), date, title, description link, and a connector line to the next step. Steps stagger in on mount with a 0.2s delay each.",
+ "design_language": "Clean proposal tracker card using shadcn Card/Badge/Button primitives with Next.js Image for the thumbnail. Status icons use lucide-react with semantic colors (green/primary/muted/destructive), and a vertical connector line links steps. Spring entrance (stiffness 100, damping 10) gives a lively stagger.",
+ "aesthetic": "proposal tracker card with vertical step timeline and status icons",
+ "components_breakdown": [
+  "ProposalTrackerCard — top-level shadcn Card with header and step list",
+  "getStatusAttributes helper — maps status to Icon, iconClassName, lineClassName",
+  "Step list — motion.ul with staggered children, status icons, connector lines",
+  "containerVariants / itemVariants — framer-motion variants for staggered entrance"
+ ],
+ "key_features": [
+  "4 step statuses: completed, active, pending, error (each with distinct icon/color)",
+  "Vertical connector line between steps (bg-green-500 for completed, bg-border otherwise)",
+  "Next.js Image with fill for the thumbnail",
+  "Status badge in orange (border-orange-300 bg-orange-50 text-orange-600)",
+  "Staggered spring entrance (0.2s per step)",
+  "Price formatted with locale string and 2 fraction digits"
+ ],
+ "interactions": [
+  "Steps stagger in on mount",
+  "Click step description link (no handler wired, href='#')",
+  "Click action button (no handler wired)"
+ ],
+ "when_to_use": [
+  "Proposal/contract tracking cards",
+  "Order/shipment step trackers",
+  "Multi-step process status cards",
+  "Anywhere a vertical step timeline with status icons is needed"
+ ],
+ "when_not_to_use": [
+  "Apps without Next.js Image, framer-motion, or shadcn Card/Badge/Button",
+  "Horizontal step trackers (this is vertical)",
+  "Simple status displays (overkill for a single step)"
+ ],
+ "accessibility_notes": "Uses semantic headings (h2), alt text on image, real Button for action, and color is reinforced by distinct icons per status. The connector line is decorative. Add aria-current='step' on the active step for stricter screen-reader support.",
+ "customization_guide": "Pass imageUrl, status, title, price, steps[] (each with title, description, optional date, status, icon ElementType), and buttonText. The status colors are in getStatusAttributes — extend for additional statuses. The orange badge styling is hardcoded — swap for different status colors.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 175,
+ "tags": [
+  "card",
+  "tracker",
+  "timeline",
+  "steps",
+  "status",
+  "framer-motion",
+  "lucide-react",
+  "next",
+  "shadcn",
+  "tailwind",
+  "proposal"
+ ],
+ "similar_components": [
+  "kavikatiyar/order-history",
+  "kavikatiyar/state"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

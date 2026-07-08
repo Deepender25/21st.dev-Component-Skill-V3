@@ -1,0 +1,100 @@
+{
+ "uid": "extend-hq/components/extend-hq/xlsx-viewer",
+ "name": "xlsx-viewer",
+ "slug": "xlsx-viewer",
+ "author": "extend-hq",
+ "source_path": "components/extend-hq/extend-hq__xlsx-viewer.tsx",
+ "url": "https://21st.dev/@extend-hq/components/xlsx-viewer",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Full-featured Excel workbook viewer built on @extend-ai/react-xlsx. Loads a workbook from a src URL or user upload, renders a tabbed multi-sheet surface with a styled grid scroller, sheet tabs with live thumbnails, a toolbar with download/upload/zoom/search controls, optional night-render (dark) mode, and a debounced batched cell search across display values and formulas with A1-notation result navigation. Enforces a 50MB max file size and supports read-only resize.",
+ "design_language": "Polished document-viewer aesthetic matching shadcn tokens — themed background/popover/border, Hugeicons toolbar icons, rounded borders, dropdown menus for zoom levels and sheet navigation, and a styled grid with 24px header height and 40px row-header width. Night-render toggle switches the grid to a dark theme.",
+ "aesthetic": "production-grade spreadsheet viewer, enterprise document UI",
+ "components_breakdown": [
+  "ExcelViewer — default exported wrapper managing dark state and src/fileName props",
+  "XlsxViewerPreview — orchestrates URL/upload loading, error states, and renders the loaded viewer",
+  "XlsxWorkbookLoadedViewer — creates the controller and wraps content in XlsxViewerProvider",
+  "XlsxWorkbookSurface — main viewer surface with toolbar, sheet tabs and grid",
+  "WorkbookSheetTabs — sheet tab bar with live thumbnails and selection",
+  "WorkbookTableHeaderMenu — header context menu (rendered via renderTableHeaderMenu prop)",
+  "renderXlsxScroller — exported function rendering the styled grid scroller",
+  "Helper functions — formatWorkbookName, downloadWorkbookBuffer, findXlsxSearchResults, cellAddressToA1"
+ ],
+ "key_features": [
+  "Loads XLSX/XLS from src URL or file upload (ArrayBuffer)",
+  "Multi-sheet support with tabbed navigation and live thumbnails",
+  "Debounced (300ms) batched cell search (500 rows/batch) across display values and formulas",
+  "A1-notation search result navigation with prev/next",
+  "Zoom options 10-400% via dropdown",
+  "Night-render (dark grid) toggle",
+  "Workbook download via Blob and object URL",
+  "50MB max file size enforcement",
+  "Read-only mode with optional resize",
+  "Loading and error surfaces with retry/upload prompts"
+ ],
+ "interactions": [
+  "Click sheet tabs to switch worksheets",
+  "Type in search box to find matching cells (debounced)",
+  "Use prev/next to navigate search results",
+  "Zoom in/out via dropdown or +/- buttons",
+  "Toggle night-render for dark grid",
+  "Click upload to load a new workbook from file",
+  "Click download to save the workbook",
+  "Hover toolbar icons to see tooltips"
+ ],
+ "when_to_use": [
+  "Document-management apps showing Excel previews in-app",
+  "Data portals where users need to inspect XLSX content without downloading",
+  "Enterprise SaaS dashboards with file attachment viewers"
+ ],
+ "when_not_to_use": [
+  "Apps not wanting the @extend-ai/react-xlsx dependency (large)",
+  "Read-write spreadsheet editing (viewer is read-only)",
+  "Mobile-only contexts — the dense toolbar may not adapt well"
+ ],
+ "accessibility_notes": "Uses shadcn Button, Input, Select, DropdownMenu, Tooltip and Tabs which provide keyboard navigation and ARIA. Search input has appropriate roles. Toolbar buttons have tooltips that may need aria-label fallbacks for screen readers.",
+ "customization_guide": "Pass src (URL) or trigger upload; pass fileName, isDark, showToolbar, showDownload, showUpload, toolbarActions props. Override styling via className. The renderTableHeaderMenu prop lets you customize column header menus. Max file size and search/zoom constants are top-level and tunable.",
+ "dependencies": {
+  "runtime": [
+   "@extend-ai/react-xlsx",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 1782,
+ "tags": [
+  "xlsx",
+  "spreadsheet",
+  "document-viewer",
+  "excel",
+  "shadcn",
+  "hugeicons",
+  "tailwind",
+  "use-client",
+  "search",
+  "tabs",
+  "enterprise",
+  "file-viewer"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

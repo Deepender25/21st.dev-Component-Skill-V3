@@ -1,0 +1,129 @@
+{
+ "uid": "maxim.bort.devel/components/maxim.bort.devel/playing-card",
+ "name": "playing-card",
+ "slug": "playing-card",
+ "author": "maxim.bort.devel",
+ "source_path": "components/maxim.bort.devel/maxim.bort.devel__playing-card.tsx",
+ "url": "https://21st.dev/@maxim.bort.devel/components/playing-card",
+ "preview_url": "https://cdn.21st.dev/maxim.bort.devel/playing-card/default/preview.1755259920000.png",
+ "video_url": "https://cdn.21st.dev/maxim.bort.devel/playing-card/default/video.1755259920000.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 178,
+ "likes": 0,
+ "bookmarks": 312,
+ "created_at": "2025-08-15T11:36:00.000000",
+ "original_prompt": null,
+ "what_it_does": "Renders an interactive playing card on a 3D Three.js canvas with a CanvasRevealEffect dot-matrix shader background, animated dot patterns, and card-flip interactions. Uses @react-three/fiber for the 3D scene and a custom DotMatrix component with GLSL-style shader snippets for the reveal animation.",
+ "design_language": "Premium 3D card with shader-driven dot-matrix reveal: cyan dots on dark gradient background, gray-950 bottom gradient, and Three.js geometry for the card itself. The dot-matrix uses GLSL-style opacity stepping based on time and distance from center.",
+ "aesthetic": "shader-driven 3D playing card with dot-matrix reveal",
+ "components_breakdown": [
+  "CanvasRevealEffect — absolute-positioned overlay rendering a DotMatrix with custom shader and optional gradient fades",
+  "DotMatrix — shader-based dot grid with configurable colors, opacities, and animation speed",
+  "Three.js scene components — using @react-three/fiber Canvas, useFrame, useThree for the card geometry",
+  "cn — local classname joiner"
+ ],
+ "key_features": [
+  "Three.js / @react-three/fiber Canvas for 3D card rendering",
+  "GLSL-style shader snippet for dot-matrix reveal (animation_speed_factor, intro_offset)",
+  "Configurable colors (RGB arrays), opacities, dotSize, totalSize",
+  "Optional gradient fade from gray-950 to transparent",
+  "Custom shader center axis ('x', 'y')",
+  "Uses next/image for image textures"
+ ],
+ "interactions": [
+  "Hover or click the card for 3D rotation (handled by Three.js scene)",
+  "Dot matrix animates based on u_time and distance from center",
+  "Resize the canvas responsively"
+ ],
+ "when_to_use": [
+  "Premium product or game card showcases",
+  "Demos combining 3D and shader-driven dot effects",
+  "Tarot or collectible card apps",
+  "Marketing pages emphasising a single hero card"
+ ],
+ "when_not_to_use": [
+  "Mobile pages where WebGL hurts performance",
+  "Apps without @react-three/fiber and three installed",
+  "Lists of many cards (3D canvas doesn't scale to grids)"
+ ],
+ "accessibility_notes": "The 3D canvas content is not keyboard-accessible. Provide text alternatives for card content. The shader animation has no reduced-motion fallback.",
+ "customization_guide": "Pass colors (array of [r,g,b] arrays), opacities, dotSize, animationSpeed to CanvasRevealEffect. The Three.js scene and card geometry are defined further in the file — tune card dimensions, materials, and animations there.",
+ "dependencies": {
+  "runtime": [
+   "@react-three/fiber",
+   "three",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 612,
+ "tags": [
+  "card",
+  "3d",
+  "three-js",
+  "react-three-fiber",
+  "shader",
+  "dot-matrix",
+  "webgl",
+  "interactive",
+  "tailwind"
+ ],
+ "similar_components": [
+  "maxim.bort.devel/fancy-card",
+  "m.umairwaheedansari/tunnel-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#2f2f2f",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#3662f4",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#3a3a3a",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#6366f1",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#e879f9",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#f12b30",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#2f2f2f, #3662f4, #3a3a3a, #6366f1, #e879f9). Find/replace in source.",
+  "color_count_detected": 6
+ }
+}

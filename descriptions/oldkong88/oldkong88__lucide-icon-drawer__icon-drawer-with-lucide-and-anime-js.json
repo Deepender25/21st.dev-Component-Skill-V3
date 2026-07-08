@@ -1,0 +1,86 @@
+{
+ "uid": "oldkong88/components/oldkong88/lucide-icon-drawer/icon-drawer-with-lucide-and-anime-js",
+ "name": "LucideIconDrawer",
+ "slug": "lucide-icon-drawer",
+ "author": "oldkong88",
+ "source_path": "components/oldkong88/oldkong88__lucide-icon-drawer__icon-drawer-with-lucide-and-anime-js.tsx",
+ "url": "https://21st.dev/@oldkong88/components/lucide-icon-drawer",
+ "preview_url": "https://cdn.21st.dev/oldkong88/lucide-icon-drawer/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A React hook (useLucideDrawerAnimation) that returns a ref to attach to a container of Lucide SVG icons and uses anime.js's svg.createDrawable + animate to draw all path/circle/polyline elements in a looping inOutQuad draw animation (0.05 -> 1, alternate, 1000ms).",
+ "design_language": "Hook-based animation utility — no visual styling of its own. Wraps anime.js's drawable SVG animation API to progressively stroke-draw Lucide icons in a loop.",
+ "aesthetic": "anime.js-powered SVG draw-on animation for Lucide icons",
+ "components_breakdown": [
+  "useLucideDrawerAnimation (default export): hook returning a root ref",
+  "On mount: queries all 'svg path, svg circle, svg polyline' children, adds 'line' class, calls anime.js animate(svg.createDrawable('.line'), {draw: ['0 0.05', '0.05 1'], ease: 'inOutQuad', duration: 1000, loop: true, alternate: true})"
+ ],
+ "key_features": [
+  "Targets all SVG path/circle/polyline within the ref container",
+  "Adds 'line' class to each target (for anime.js selector)",
+  "Uses anime.js svg.createDrawable for stroke-draw animation",
+  "Draw range: '0 0.05' -> '0.05 1' (progressive stroke reveal)",
+  "inOutQuad easing, 1000ms duration",
+  "Loop: true with alternate: true (forward then backward)",
+  "Returns root ref to attach to a container element"
+ ],
+ "interactions": [
+  "Animation runs continuously in a loop on mount",
+  "No user interaction — purely decorative"
+ ],
+ "when_to_use": [
+  "Loading screens with Lucide icons",
+  "Hero sections wanting animated icon strokes",
+  "Tutorial/onboarding steps with progressive icon drawing",
+  "Feature sections highlighting icons with motion"
+ ],
+ "when_not_to_use": [
+  "Apps without animejs (v4+) installed",
+  "Performance-critical pages with many SVGs (each path animates)",
+  "Apps wanting one-shot animation (this loops infinitely)",
+  "Apps not using Lucide icons (the hook targets Lucide SVG structure)"
+ ],
+ "accessibility_notes": "Purely decorative animation — should respect prefers-reduced-motion (currently doesn't). Animated SVGs may cause screen reader noise if icons lack aria-hidden. The hook doesn't expose a way to pause/stop animation.",
+ "customization_guide": "Attach the returned ref to any container holding Lucide icons: const ref = useLucideDrawerAnimation(); return <div ref={ref}><LucideIcon /></div>. Adjust duration, easing, draw range by editing the animate() call. To stop animation, the hook would need extension (currently runs forever).",
+ "dependencies": {
+  "runtime": [
+   "animejs"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 23,
+ "tags": [
+  "hook",
+  "svg-animation",
+  "anime-js",
+  "lucide-react",
+  "draw-animation",
+  "loading-animation",
+  "decorative",
+  "utility",
+  "loop",
+  "interactive"
+ ],
+ "similar_components": [
+  "ncdai/apple-hello-effect",
+  "oldkong88/cartoon-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

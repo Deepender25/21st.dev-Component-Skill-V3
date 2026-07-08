@@ -1,0 +1,97 @@
+{
+ "uid": "preetsuthar17/components/preetsuthar17/particles",
+ "name": "Particles",
+ "slug": "particles",
+ "author": "preetsuthar17",
+ "source_path": "components/preetsuthar17/preetsuthar17__particles.tsx",
+ "url": "https://21st.dev/@hextaui/components/particles",
+ "preview_url": "https://cdn.21st.dev/user_2rWolCuRnJW3DRiuQ5JHrl5kj8a/particles/particles/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 75,
+ "likes": 0,
+ "bookmarks": 42,
+ "created_at": "2025-05-02T09:41:53.71321",
+ "original_prompt": "Particles are small, interactive elements that can be used to create a variety of effects.",
+ "what_it_does": "A canvas-based interactive particle field. Renders N particles (default 100) that drift with random velocity, fade in near the center, fade out near the edges, and are magnetically attracted to the mouse cursor with configurable staticity and ease. Particles that leave the canvas are recycled to new random positions. Supports custom color (hex), size, quantity, vx/vy drift, and refresh toggle. The canvas auto-resizes to its container and respects devicePixelRatio.",
+ "design_language": "Subtle ambient decoration: tiny circles (default 0.4 + random 0-2 size) drifting on a transparent canvas with low alpha (0.1-0.7). The magnetic attraction to the mouse creates a subtle parallax-like field effect. Color is configurable via the `color` prop.",
+ "aesthetic": "Ambient tech / SaaS background — subtle, interactive, and modern.",
+ "components_breakdown": [
+  "Particles — exported component with className, quantity, staticity, ease, size, refresh, color, vx, vy props",
+  "MousePosition — internal hook tracking mouse x/y relative to window",
+  "Circle — internal type with x, y, translateX, translateY, size, alpha, targetAlpha, dx, dy, magnetism",
+  "animate — requestAnimationFrame loop updating positions, alpha, and recycling off-screen particles",
+  "drawCircle — CanvasRenderingContext2D arc + fill for each particle"
+ ],
+ "key_features": [
+  "Canvas-based rendering with devicePixelRatio support",
+  "Configurable quantity (default 100), size (default 0.4), color, staticity (default 50), ease (default 50)",
+  "Magnetic attraction to mouse cursor with per-particle magnetism",
+  "Edge-aware alpha fade (particles fade in near center, out near edges)",
+  "Auto-recycle particles that drift off-screen",
+  "Window resize handling re-initializes the canvas",
+  "Optional vx/vy drift velocities for ambient motion"
+ ],
+ "interactions": [
+  "Mouse move: particles drift toward cursor with magnetism/staticity ratio",
+  "Window resize: canvas re-initializes to new dimensions",
+  "refresh prop change: re-initializes particle field"
+ ],
+ "when_to_use": [
+  "SaaS hero backgrounds needing subtle ambient motion",
+  "Tech product landing pages",
+  "Portfolio sites with a modern feel",
+  "Dashboard backgrounds that shouldn't be too distracting"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages (100 particles + rAF is GPU-intensive on low-end devices)",
+  "Apps targeting users with vestibular sensitivities (motion can be disorienting)",
+  "Mobile pages where battery drain matters",
+  "Apps requiring reduced-motion respect (no prefers-reduced-motion guard)"
+ ],
+ "accessibility_notes": "The canvas has aria-hidden='true' which is correct for purely decorative content. No prefers-reduced-motion guard — the animation runs continuously regardless of user preference. The particles are decorative and don't convey information.",
+ "customization_guide": "Pass color (hex string), quantity, size, staticity, ease, vx, vy via props. Set refresh to true to re-init the field. The container div accepts className for sizing. Adjust the magnetism range (0.1-4) in circleParams for stronger/weaker attraction.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 266,
+ "tags": [
+  "particles",
+  "canvas",
+  "background-effect",
+  "interactive",
+  "animation",
+  "magnetic",
+  "saas",
+  "hero",
+  "tech",
+  "request-animation-frame"
+ ],
+ "similar_components": [
+  "preetsuthar17/spotlight-card",
+  "preetsuthar17/gradient-tracing",
+  "preetsuthar17/ai-chat-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

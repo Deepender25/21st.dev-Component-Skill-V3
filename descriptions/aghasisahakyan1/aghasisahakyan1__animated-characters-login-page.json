@@ -1,0 +1,91 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/animated-characters-login-page",
+ "name": "animated-characters-login-page",
+ "slug": "animated-characters-login-page",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__animated-characters-login-page.tsx",
+ "url": "https://21st.dev/@erikx/components/animated-characters-login-page",
+ "preview_url": "https://cdn.21st.dev/aghasisahakyan1/animated-characters-login-page/default/preview.1759892912093.png",
+ "video_url": "https://cdn.21st.dev/aghasisahakyan1/animated-characters-login-page/default/video.1759892912093.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 3837,
+ "likes": 0,
+ "bookmarks": 1506,
+ "created_at": "2025-10-08T03:08:37.672425",
+ "original_prompt": "An interactive login page featuring animated cartoon characters that react to typing, blinking, and password visibility for a playful, dynamic user experience.",
+ "what_it_does": "Renders a two-column login page where four cartoon rectangle characters (purple, black, orange, yellow) live on the left and the email/password form lives on the right. The characters' eyes track the mouse cursor, blink at random 3-7 second intervals, glance at each other when the email input is focused, and peek at the password field when the show-password toggle is on. The form validates against hard-coded credentials (erik@gmail.com / 1234) and shows an error pill on failure.",
+ "design_language": "Split-screen editorial layout — flat saturated character blocks (purple #6C3FF5, orange #FF9B6B, yellow #E8D754, near-black) on a primary gradient left panel with grid overlay and blurred glow accents; clean shadcn form on the right. Heavy use of inline transform math (atan2, skewX) for organic character motion.",
+ "aesthetic": "Playful character-driven login screen with bento-style hero art.",
+ "components_breakdown": [
+  "Pupil — pupil-only dot that tracks the mouse or a forced look direction",
+  "EyeBall — full eye with white sclera and tracked pupil, supports blinking (squashes to 2px)",
+  "LoginPage — top-level component holding all state, mouse listeners, blink schedulers, and form logic"
+ ],
+ "key_features": [
+  "Four characters with distinct body shapes (tall rectangle, semi-circle, rounded-top)",
+  "Mouse-position eye tracking via atan2 with maxDistance clamping",
+  "Random 3-7s blink intervals per character with 150ms blink duration",
+  "Characters glance at each other when email input is focused",
+  "Purple character peeks at password when show-password is toggled on",
+  "Bodies skew toward the cursor for parallax lean effect",
+  "Mock authentication with hard-coded credentials",
+  "Show/hide password toggle and Google login button"
+ ],
+ "interactions": [
+  "Mouse move — eyes track cursor, bodies skew toward it",
+  "Email input focus — characters look at each other for 800ms",
+  "Password toggle to visible — purple character peeks at the password",
+  "Submit — simulates 300ms API delay, then alert or error pill"
+ ],
+ "when_to_use": [
+  "Playful SaaS or consumer apps that want a memorable sign-in moment",
+  "Marketing landing pages showcasing brand personality",
+  "Portfolio pieces demonstrating interactive character animation"
+ ],
+ "when_not_to_use": [
+  "Enterprise or accessibility-first products where motion is a distraction",
+  "Mobile-only experiences — the character scene is desktop-optimized",
+  "Apps that need real auth flows (current logic is hard-coded mock)"
+ ],
+ "accessibility_notes": "Form uses shadcn Label + Input with htmlFor association and required attributes, but the character scene has no semantic role, the password toggle button lacks aria-label, and the mouse-tracking animation has no reduced-motion fallback. Color contrast on character text against saturated backgrounds is acceptable but unverified.",
+ "customization_guide": "Character colors, sizes, and positions are inline styles on absolutely-positioned divs — easy to swap. The blink intervals and peek timing are in useState/useEffect hooks and can be retuned. Replacing the mock auth in handleSubmit with a real fetch call is straightforward. Adding new characters requires editing the character block in JSX and wiring a new ref.",
+ "dependencies": {
+  "runtime": [
+   "@/components",
+   "@/lib",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 655,
+ "tags": [
+  "auth",
+  "login",
+  "character-animation",
+  "mouse-tracking",
+  "playful",
+  "split-screen",
+  "shadcn",
+  "lucide-react",
+  "tailwind",
+  "client-component",
+  "form"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/sign-in-flow-1",
+  "21stdev/agent-chat"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,136 @@
+{
+ "uid": "jsaj2024/components/jsaj2024/dynamic-background",
+ "name": "dynamic-background",
+ "slug": "dynamic-background",
+ "author": "jsaj2024",
+ "source_path": "components/jsaj2024/jsaj2024__dynamic-background.tsx",
+ "url": "https://21st.dev/@Frontlyt/components/dynamic-background",
+ "preview_url": "https://cdn.21st.dev/jsaj2024/dynamic-background/default/preview.1749532560847.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 26,
+ "likes": 0,
+ "bookmarks": 34,
+ "created_at": "2025-06-10T05:16:09.679656",
+ "original_prompt": null,
+ "what_it_does": "Paints a full-viewport fixed canvas that scatters ~15 large blobby paint shapes using randomized rotation, size, alpha, and blend mode (overlay, soft-light, color-dodge, screen, lighter). It switches palettes between soft pastel light-mode and deep jewel-tone dark-mode via next-themes, redraws on resize, and overlays a tiled noise.png texture for paper grain. The canvas sits behind everything with pointer-events disabled and mix-blend-mode multiply or overlay depending on theme.",
+ "design_language": "Painterly abstract expressionism with soft matte blobs, organic blobby silhouettes drawn with polar coordinates, and a grainy paper-texture overlay. Light mode leans pastel-Scandinavian (peach, mint, lavender, soft pink); dark mode is moody jewel-toned (deep navy, rich blue, deep purple, soft red). The composition feels like Rorschach-meets-Webflow.",
+ "aesthetic": "Artistic editorial portfolio background with a Webflow-grade painted texture.",
+ "components_breakdown": [
+  "ArtisticBackground (default export) — canvas component reading next-themes, drawing blobs and noise overlay",
+  "drawPaintShape — utility drawing one blobby shape with shadow blur and composite operation",
+  "Component — secondary export stubbed with a useState counter (looks like a leftover scaffold)",
+  "lightPalette / darkPalette / blendModes — module-level color and blend constants"
+ ],
+ "key_features": [
+  "Theme-aware palette switching via next-themes useTheme",
+  "DPR-aware canvas sizing for crisp output",
+  "Randomized blob shapes with polar-coordinate deformation",
+  "Multiple blend modes cycled per shape for organic layering",
+  "Optional /noise.png paper-grain overlay using createPattern",
+  "Redraws on window resize with cleanup"
+ ],
+ "interactions": [
+  "Pointer-events disabled so the canvas never intercepts clicks",
+  "Re-renders automatically when theme toggles between light and dark",
+  "Redraws on window resize"
+ ],
+ "when_to_use": [
+  "As a fixed backdrop for an editorial or portfolio site",
+  "Behind a minimalist landing page that wants an artsy texture without a hero image",
+  "When you want a theme-aware ambient wash that works in both light and dark modes"
+ ],
+ "when_not_to_use": [
+  "On pages with dense content where the background fights foreground readability",
+  "If you cannot host a /noise.png asset — the texture overlay depends on it",
+  "Performance-constrained mobile pages where canvas redrawing on resize is costly"
+ ],
+ "accessibility_notes": "The canvas is aria-hidden and pointer-events-none, so it is purely decorative. Authors must still ensure foreground text passes contrast over both the light pastel and dark jewel-tone blobs.",
+ "customization_guide": "Swap lightPalette and darkPalette arrays to retune the mood instantly, or tweak the shape count and size range in the draw loop. The noise texture path is hardcoded to /noise.png so you must drop that asset in your public folder or change the src. Removing next-themes would require passing theme as a prop instead.",
+ "dependencies": {
+  "runtime": [
+   "next-themes"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 145,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "artistic",
+  "abstract",
+  "blob",
+  "gradient",
+  "texture",
+  "noise",
+  "theme-aware",
+  "next-themes",
+  "marketing",
+  "portfolio",
+  "editorial"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#0f3460",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#16213e",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#1a1a2e",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#1f1d36",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#3f3351",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#533483",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#e0f7fa",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#e3f2fd",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#0f3460, #16213e, #1a1a2e, #1f1d36, #3f3351). Find/replace in source.",
+  "color_count_detected": 8
+ }
+}

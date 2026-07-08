@@ -1,0 +1,92 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/dynamic-toolbar",
+ "name": "dynamic-toolbar",
+ "slug": "dynamic-toolbar",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__dynamic-toolbar.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/dynamic-toolbar",
+ "preview_url": "https://cdn.21st.dev/larsen66/dynamic-toolbar/default/preview.1773296595534.png",
+ "video_url": "https://cdn.21st.dev/larsen66/dynamic-toolbar/demos/default/video-smart.1773300332300.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 15,
+ "likes": 0,
+ "bookmarks": 93,
+ "created_at": "2026-03-11T23:47:43.887111",
+ "original_prompt": "A dynamic toolbar with animated tool selection and smooth transitions.",
+ "what_it_does": "A pill-shaped toolbar with a primary panel of four tools (Inbox, Messages, Paint, Tags) plus an arrow button. Clicking the arrow slides the entire panel left to reveal a secondary panel with Image, Archive, Reload, Reload, Delete tools plus a back arrow. The toolbar width animates between measured primary and secondary widths, and the outgoing panel's non-essential icons get a slight blur.",
+ "design_language": "macOS / Figma-style floating toolbar with rounded-full corners, muted background, hairline border, and p-1 padding. Tools are simple icon buttons with hover:bg-accent/50. The sliding panel pattern with measured widths via useMeasure is a hallmark of polished mobile-app chrome. Spring physics (stiffness 200, damping 20, bounce 0.9) give a bouncy feel.",
+ "aesthetic": "Floating pill toolbar that slides between tool panels.",
+ "components_breakdown": [
+  "ExtendedToolbar: default export; manages isExpanded and isMounted, measures both panels",
+  "ToolbarButton: helper button wrapper with optional blur animation",
+  "primaryTools: static array of four tools (icon, label, optional blur flag)",
+  "secondaryTools: static array of five tools (icon, label, optional blur/className)",
+  "useMeasure (custom @/hooks/use-measure): measures primary and secondary panel widths"
+ ],
+ "key_features": [
+  "Two-panel slide: primary tools slide left to reveal secondary tools",
+  "Toolbar width animates between measured primary and secondary widths",
+  "Outgoing panel's blur-flagged tools get a 1px blur during transition",
+  "Bouncy spring (bounce 0.9, stiffness 200, damping 20) for tactile feel",
+  "Different durations for expand (0.4s) vs collapse (1.2s) for asymmetric motion",
+  "Initial-mount guard prevents animation on first render (uses isMounted flag)"
+ ],
+ "interactions": [
+  "Click the right arrow (primary panel): slides to secondary panel",
+  "Click the left arrow (secondary panel): slides back to primary",
+  "Hover any tool button: bg-accent/50",
+  "Tap any tool button: whileTap scale 0.9"
+ ],
+ "when_to_use": [
+  "Editor / canvas tools where space is limited but tool count is high",
+  "Mobile-style floating action toolbars",
+  "Anywhere a primary/secondary tool separation fits the workflow",
+  "Showcases for measured-width spring animations"
+ ],
+ "when_not_to_use": [
+  "Toolbars with more than two panels (only primary + secondary are wired)",
+  "Apps needing keyboard navigation between tools (no arrow-key support)",
+  "Pages where tool labels should always be visible (icons only here)"
+ ],
+ "accessibility_notes": "Tool buttons are real <button> elements with hover styling, but no aria-labels — screen readers will only see icon buttons without context. The expand/collapse arrows are buttons with no aria-expanded state. No keyboard shortcut to switch panels.",
+ "customization_guide": "Edit primaryTools and secondaryTools arrays to swap icons (icon), labels (for developer reference, not displayed), blur flags, and per-item classNames. The spring config (stiffness 200, damping 20, mass 0.8, bounce 0.9) controls all motion. Asymmetric durations (0.4s expand, 1.2s collapse) are in the springTransition object. The useMeasure hook is custom at @/hooks/use-measure.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 191,
+ "tags": [
+  "toolbar",
+  "floating-toolbar",
+  "pill",
+  "sliding-panel",
+  "framer-motion",
+  "spring",
+  "layout-animation",
+  "hugeicons",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/bottom-menu",
+  "0xUrvish/smooth-dropdown",
+  "0xUrvish/discover-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

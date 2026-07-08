@@ -1,0 +1,90 @@
+{
+ "uid": "dillionverma/components/dillionverma/script-copy-button",
+ "name": "ScriptCopyBtn",
+ "slug": "script-copy-button",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__script-copy-button.tsx",
+ "url": "https://21st.dev/@dillionverma/components/script-copy-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a code-snippet display with a package-manager tab switcher (npm/pnpm/yarn/bun via `commandMap`) and a copy-to-clipboard button. The active tab's command is syntax-highlighted via `shiki` with separate light/dark themes, and a Framer Motion `layoutId` underline animates between tabs. The copy button crossfades between Copy and Check icons for 2 seconds on click.",
+ "design_language": "MagicUI/shadcn code copy card — bordered code block with monospace font, segmented tab control with active-tab spring underline, and a small icon button. Theme-aware via next-themes.",
+ "aesthetic": "magicui code-copy install-snippet",
+ "components_breakdown": [
+  "ScriptCopyBtn — main component with package-manager tabs, shiki-highlighted code, and copy button",
+  "Tab buttons (inline) — ghost shadcn Buttons with motion.div active underline (layoutId='activeTab')",
+  "Copy button (inline) — outline shadcn Button with Copy/Check icon crossfade"
+ ],
+ "key_features": [
+  "Multi-package-manager tab switcher driven by `commandMap` (e.g. {npm: 'npm i foo', pnpm: 'pnpm add foo'})",
+  "Shiki syntax highlighting with separate light/dark themes",
+  "Theme-aware rendering via next-themes useTheme",
+  "Framer Motion layoutId underline that springs between active tabs",
+  "Copy-to-clipboard with 2s icon crossfade (Copy → Check)",
+  "aria-label and sr-only text on copy button",
+  "Falls back to plain `<pre>` if shiki fails"
+ ],
+ "interactions": [
+  "Click package manager tab — switches command, underline springs to new tab, code re-highlights",
+  "Click copy button — copies command to clipboard, icon crossfades to Check for 2s",
+  "Theme toggle — shiki re-highlights with new theme"
+ ],
+ "when_to_use": [
+  "Open-source library install snippets on docs/landing pages",
+  "CLI command copy cards",
+  "Code example blocks with a copy affordance",
+  "Anywhere users need to copy a command quickly"
+ ],
+ "when_not_to_use": [
+  "Static code samples that don't need copying — overkill",
+  "Apps without shiki as a dependency (it's required)",
+  "Contexts where multiple package managers aren't relevant — pass showMultiplePackageOptions={false}"
+ ],
+ "accessibility_notes": "Copy button has aria-label and sr-only text. Tabs are ghost Buttons but lack aria-selected/role='tab' semantics — consider wrapping in a tablist for full a11y. The code block isn't labeled with a language for screen readers.",
+ "customization_guide": "Pass `commandMap` (e.g. `{npm: 'npm install foo', pnpm: 'pnpm add foo'}`), `codeLanguage` (shiki lang id like 'bash'), `lightTheme`/`darkTheme` (shiki theme names like 'github-light'), and `showMultiplePackageOptions` (default true). Override container styling via `className`.",
+ "dependencies": {
+  "runtime": [
+   "shiki",
+   "motion",
+   "lucide-react",
+   "next-themes"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 147,
+ "tags": [
+  "code",
+  "copy",
+  "shiki",
+  "syntax-highlighting",
+  "magicui",
+  "shadcn",
+  "package-manager",
+  "docs",
+  "marketing",
+  "install"
+ ],
+ "similar_components": [
+  "dillionverma/file-tree",
+  "dillionverma/hero-video-dialog"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

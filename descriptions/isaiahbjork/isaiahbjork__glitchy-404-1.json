@@ -1,0 +1,86 @@
+{
+ "uid": "isaiahbjork/components/isaiahbjork/glitchy-404-1",
+ "name": "glitchy-404-1",
+ "slug": "glitchy-404-1",
+ "author": "isaiahbjork",
+ "source_path": "components/isaiahbjork/isaiahbjork__glitchy-404-1.tsx",
+ "url": "https://21st.dev/@isaiahbjork/components/glitchy-404-1",
+ "preview_url": "https://cdn.21st.dev/isaiahbjork/glitchy-404-1/default/preview.png?v=1",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-31T20:14:19.590506",
+ "original_prompt": null,
+ "what_it_does": "Renders a glitchy '404' SVG where each chunk of the digits is broken into path fragments that shake horizontally with five different framer-motion shake variants at random delays. A FuzzyWrapper rasterizes the SVG to canvas every frame and redraws each scanline with a random horizontal offset, producing a continuous analog-TV-style fuzz distortion over the shaking glyph.",
+ "design_language": "Cyberpunk/NTTE error page — high-contrast white-on-black monochrome numerals fragmented into jagged path chunks. The canvas fuzz gives a VHS/analog signal-degradation texture layered on top of the per-chunk shake.",
+ "aesthetic": "glitch art error page, retro CRT distortion",
+ "components_breakdown": [
+  "Glitchy404 (named export): top-level component composing FuzzyWrapper plus chunked SVG",
+  "FuzzyWrapper: serializes SVG to image, draws each scanline with random x-offset on a canvas via requestAnimationFrame",
+  "shakeVariants1-5: framer-motion variants with different x-shake keyframe arrays and durations",
+  "Chunk path groups: 17 motion.g groups each holding a piece of the '404' digit outlines"
+ ],
+ "key_features": [
+  "Per-chunk SVG shake with 5 alternating variants and random delays",
+  "Canvas-based scanline fuzz that re-rasterizes the SVG each frame",
+  "Configurable width, height, color via props",
+  "Self-cleaning animation frame lifecycle on unmount"
+ ],
+ "interactions": [
+  "Component plays its glitch loop automatically on mount",
+  "Cursor pointer hint on the SVG (no click action wired)"
+ ],
+ "when_to_use": [
+  "404 / not-found pages wanting an aggressive glitch aesthetic",
+  "Cyberpunk or horror-themed error states",
+  "Marketing pages for tech/security brands leaning into glitch motifs",
+  "Demo/showcase pages for canvas glitch techniques"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical error pages — motion is intense and unreduced",
+  "Performance-sensitive pages — per-frame SVG-to-canvas raster is expensive",
+  "Brands wanting a calm, reassuring error experience"
+ ],
+ "accessibility_notes": "The 404 text is an SVG without an accessible name or aria-label; screen readers may not announce it. The continuous motion has no reduced-motion fallback, which is a significant concern for vestibular sensitivity.",
+ "customization_guide": "Pass color, width, height via props; the SVG path data is fixed to the specific '404' shape so changing the message would require redrawing paths. FuzzyWrapper's baseIntensity controls fuzz strength and can be tuned per use case.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 440,
+ "tags": [
+  "404",
+  "error-page",
+  "glitch",
+  "svg",
+  "canvas",
+  "framer-motion",
+  "cyberpunk",
+  "retro",
+  "crt",
+  "animation",
+  "shake",
+  "fuzz"
+ ],
+ "similar_components": [
+  "itsankitverma/error-404-page",
+  "isaiahbjork/reveal-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

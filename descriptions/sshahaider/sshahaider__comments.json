@@ -1,0 +1,96 @@
+{
+ "uid": "sshahaider/components/sshahaider/comments",
+ "name": "comments",
+ "slug": "comments",
+ "author": "sshahaider",
+ "source_path": "components/sshahaider/sshahaider__comments.tsx",
+ "url": "https://21st.dev/@efferd/components/comments",
+ "preview_url": "https://cdn.21st.dev/sshahaider/comments/default/preview.1753198919594.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 20,
+ "likes": 0,
+ "bookmarks": 21,
+ "created_at": "2025-07-22T15:42:08.457903",
+ "original_prompt": "A fully functional comment system component with support for replies, user avatars, and animated UI using framer-motion. It includes individual cards for comments and replies, shows how long ago each was posted, and allows the current user to delete their own entries. A form at the bottom handles new comment or reply submission, and a skeleton loader appears while replies are loading—giving it a polished, interactive feel for blogs, posts, or discussion threads.",
+ "what_it_does": "A threaded comments system exposing CommentCard, ReplyCard, CommentForm, and SkeletonCard components, plus shared helpers (getInitialChar, getTimeAgo, delay) and a hardcoded repliesData fixture. CommentCard manages show/hide replies, fetches replies (simulated with a 1s delay), renders them with framer-motion fade-in animations, lets the current user delete their own entries, and renders a CommentForm for adding new replies. getTimeAgo formats relative timestamps from Just Now to years ago.",
+ "design_language": "Functional SaaS comments aesthetic — bordered rounded cards with avatar + name + dot + relative-time header, muted-foreground body text, ghost-variant delete button (visible only for the current user's own entries), and a left/top-bordered replies container that nests one level deep. Skeleton loaders mirror the card layout during simulated fetching.",
+ "aesthetic": "Polished threaded comments UI with framer-motion reveal animations.",
+ "components_breakdown": [
+  "CommentCard — top-level comment with replies toggle, fetch, delete, and reply form",
+  "ReplyCard — nested reply rendered via CardLayout",
+  "CardLayout — shared avatar + name + time + delete-button shell for both comment and reply",
+  "CommentForm — textarea + Post Comment/Post Reply button, switches mode via commentId prop",
+  "SkeletonCard — loading placeholder matching the card layout (with isReply variant)",
+  "Helpers — getInitialChar (avatar fallback), getTimeAgo (relative time), delay (sleep)",
+  "Types — User, ReplyType, CommentType",
+  "repliesData — hardcoded fixture of 9 replies across 5 comments for demo"
+ ],
+ "key_features": [
+  "Threaded replies one level deep under each comment",
+  "Simulated async reply fetching with 1s delay + skeleton loaders",
+  "framer-motion fade-in (opacity + y) for new replies and the reply form",
+  "Current user can delete only their own comments/replies (ghost Trash button)",
+  "Relative timestamp formatting (Just Now → min/hr/day/mo/yr ago)",
+  "Avatar fallback using first letters of name (getInitialChar)",
+  "Single CommentForm handles both new comments and replies (commentId prop switches mode)",
+  "Hardcoded repliesData fixture for demo without a backend"
+ ],
+ "interactions": [
+  "Click 'Reply' / 'replies (N)' button to toggle the replies section",
+  "First toggle fetches replies (simulated delay) with skeleton placeholders",
+  "Reply form appears with fade-in when replies are expanded",
+  "Submit form: new comment/reply is prepended to the list with a fade-in",
+  "Click Trash icon on your own comment/reply to delete it"
+ ],
+ "when_to_use": [
+  "Blog or article comment threads with one-level replies",
+  "Discussion panels in SaaS apps",
+  "Anywhere a polished comment UI with skeleton loading is needed"
+ ],
+ "when_not_to_use": [
+  "Deeply nested threads (only one level of replies is supported)",
+  "Apps with a real-time backend (the fixture + simulated delay need replacing)",
+  "Projects without framer-motion or shadcn Avatar/Skeleton/Button/Textarea primitives"
+ ],
+ "accessibility_notes": "The delete button has an sr-only 'Delete It' label, and avatars use alt text from user.name. The replies toggle is a real <button> element. The form's textarea lacks an associated <label> — add one or an aria-label for screen-reader users. Skeleton loaders are decorative.",
+ "customization_guide": "Replace repliesData with your API calls; the existing fetchReplies function is the seam to swap. The take variable (5) limits skeleton count and could be wired to pagination. CommentForm's handleSubmit is where you'd POST to your backend before calling setData. The getTimeAgo thresholds are easy to retune.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 445,
+ "tags": [
+  "comments",
+  "threaded",
+  "replies",
+  "form",
+  "skeleton",
+  "framer-motion",
+  "shadcn",
+  "lucide-react",
+  "blog",
+  "discussion",
+  "saas"
+ ],
+ "similar_components": [
+  "sshahaider/testimonials-section",
+  "sshahaider/blog-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

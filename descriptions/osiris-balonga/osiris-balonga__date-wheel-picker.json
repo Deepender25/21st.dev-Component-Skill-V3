@@ -1,0 +1,86 @@
+{
+ "uid": "osiris-balonga/components/osiris-balonga/date-wheel-picker",
+ "name": "date-wheel-picker",
+ "slug": "date-wheel-picker",
+ "author": "osiris-balonga",
+ "source_path": "components/osiris-balonga/osiris-balonga__date-wheel-picker.tsx",
+ "url": "https://21st.dev/@osiris-balonga/@osiris-balonga/components/date-wheel-picker",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a three-column 3D wheel date picker for day, month and year where each column shows five visible items with rotation, scale and opacity falloff toward the edges. Users can drag, scroll-wheel, click items, or use keyboard arrows/Home/End/PageUp/PageDown to change each column. Day count auto-adjusts to the selected month/year and the parent is notified via onChange with a new Date.",
+ "design_language": "iOS-style cylinder picker with perspective:1000px container, rotateX-transformed items fading to muted-foreground at edges, and gradient fade masks top/bottom over a tinted selection band. Three size presets (sm/md/lg) tune the column height, item height and font-size with consistent visual rhythm.",
+ "aesthetic": "Native mobile date picker on web",
+ "components_breakdown": [
+  "DateWheelPicker: forwardRef container composing three WheelColumns and managing date state, day-count recalculation, controlled/uncontrolled sync",
+  "WheelColumn: scrollable spinbutton column with drag, wheel and keyboard handlers, fade masks and selection band",
+  "WheelItem: per-item motion.div with rotateX/scale/opacity derived from current scroll y motion value"
+ ],
+ "key_features": [
+  "Three wheel columns: day (1..N), month (localized long names via Intl.DateTimeFormat), year (descending maxYear..minYear)",
+  "Day count recomputed when month/year changes; selected day clamped to fit",
+  "Drag with velocity-based projection, wheel-delta stepping, click-to-select, full keyboard support (arrows, Home/End, PageUp/PageDown)",
+  "Three size variants sm/md/lg scaling height, item height and font",
+  "Controlled and uncontrolled modes with isInternalChange ref guard",
+  "role=spinbutton with aria-valuenow/min/max/valuetext on each column"
+ ],
+ "interactions": [
+  "Drag column vertically to scroll items",
+  "Mouse wheel inside a column advances by one",
+  "Click an item to snap to it",
+  "Arrow keys move by one, PageUp/Down by five, Home/End to extremes",
+  "Locale prop changes month names via Intl.DateTimeFormat"
+ ],
+ "when_to_use": [
+  "Birthdate or expiry-date forms where wheel UX feels native",
+  "Mobile-first booking or scheduling flows",
+  "Anywhere an iOS-style date picker is preferable to a calendar popover"
+ ],
+ "when_not_to_use": [
+  "Dense desktop forms where a flat dropdown is faster",
+  "Date-range selection (the component is single-date only)",
+  "Strict accessibility audits demanding full calendar ARIA semantics"
+ ],
+ "accessibility_notes": "Each column is a role=spinbutton with aria-valuenow/min/max/valuetext and full keyboard support; the outer container is a role=group labeled 'Date picker'. Disabled mode sets aria-disabled and removes tabIndex. Focus rings rely on the browser default and could be enhanced for clearer visibility.",
+ "customization_guide": "Configure via props: value, onChange, minYear, maxYear, size, disabled, locale. The sizeConfig object controls heights and font sizes per variant; ITEM_HEIGHT and VISIBLE_ITEMS constants tune the cylinder geometry. Color tokens (background, border, muted, foreground) come from Tailwind CSS variables.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 480,
+ "tags": [
+  "date-picker",
+  "wheel-picker",
+  "ios-style",
+  "3d",
+  "drag-and-drop",
+  "keyboard-navigation",
+  "scroll",
+  "framer-motion",
+  "form",
+  "accessibility",
+  "spring-physics",
+  "perspective"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

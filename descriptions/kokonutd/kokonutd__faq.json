@@ -1,0 +1,86 @@
+{
+ "uid": "kokonutd/components/kokonutd/faq",
+ "name": "FaqSection",
+ "slug": "faq",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__faq.tsx",
+ "url": "https://21st.dev/@kokonutd/components/faq",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/faq.png",
+ "video_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/faq.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 563,
+ "likes": 18,
+ "bookmarks": 218,
+ "created_at": "2025-01-08T14:53:44.798513",
+ "original_prompt": "A comprehensive FAQ section component with animated accordions, gradient styling, and an optional contact prompt. Built with shadcn/ui primitives and Framer Motion animations.",
+ "what_it_does": "Renders a centered FAQ section: a gradient-clipped h2 title + optional muted description, a stack of accordion FaqItem components (each opening/closing with a Framer Motion height+opacity animation, ChevronDown rotates 180° + scales 1.1×, and the open item gets a gradient background), and an optional contact prompt card with a Mail icon, title, description, and Button. Items stagger in on mount with per-index delay.",
+ "design_language": "Soft shadcn-themed FAQ — gradient text title (foreground→foreground/80→foreground), accordion items with border-border/50 hairline, open item gets a from-background via-muted/50 to-background gradient wash, ChevronDown rotates+scales on open. Contact card is centered with a small Mail icon chip.",
+ "aesthetic": "Soft shadcn FAQ accordion with gradient washes and Framer Motion transitions.",
+ "components_breakdown": [
+  "FaqSection (named, forwardRef) — accepts title/description/items/contactInfo props, renders header + items + optional contact card",
+  "FaqItem (internal, forwardRef) — single accordion item with isOpen state, animated ChevronDown, AnimatePresence height/opacity reveal of the answer"
+ ],
+ "key_features": [
+  "Animated accordion items with Framer Motion height: 0→auto + opacity transitions",
+  "ChevronDown rotates 180° + scales 1.1× when open",
+  "Open item gets a from-background via-muted/50 to-background gradient wash; closed items hover:bg-muted/50",
+  "Per-item stagger on mount (delay = index * 0.1)",
+  "Gradient-clipped h2 title (foreground→foreground/80→foreground)",
+  "Optional contact card with Mail icon, title, description, and shadcn Button (onContact callback)",
+  "Built on shadcn Button primitive + cn utility"
+ ],
+ "interactions": [
+  "Click accordion header (Button variant=ghost) — toggles isOpen",
+  "Open — ChevronDown rotates 180° + scales; answer reveals via height+opacity",
+  "Close — answer collapses; ChevronDown resets"
+ ],
+ "when_to_use": [
+  "Marketing / product FAQ sections",
+  "Help-center or onboarding accordions",
+  "Any page needing an optional contact prompt below the FAQ"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn Button + Framer Motion + cn utility + the muted/foreground/border Tailwind tokens",
+  "Pages requiring strict keyboard accordion semantics (uses Button + div, not <details>/<summary> or aria-controls)"
+ ],
+ "accessibility_notes": "Headers use semantic h2/h3. Buttons are real shadcn <button>s. However, the accordion lacks aria-expanded, aria-controls, and the answer region lacks an id/role — screen readers won't announce the expand/collapse state. Focus rings are preserved (shadcn Button default).",
+ "customization_guide": "Pass title (required), description (optional), items: {question, answer}[] (required), and optional contactInfo: {title, description, buttonText, onContact}. All copy comes from props — swap freely. The gradient wash colors (from-background via-muted/50 to-background) use shadcn theme tokens — recolor via your Tailwind config. ChevronDown rotation/scale is in the motion.div animate prop.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 182,
+ "tags": [
+  "faq",
+  "accordion",
+  "shadcn",
+  "framer-motion",
+  "gradient",
+  "contact-prompt",
+  "marketing",
+  "tailwind",
+  "animated",
+  "help-center"
+ ],
+ "similar_components": [
+  "kokonutd/faq-with-categories",
+  "kokonutd/pricing-section",
+  "kokonutd/pricing-cards"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

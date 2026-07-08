@@ -1,0 +1,85 @@
+{
+ "uid": "designali-in/components/designali-in/particle-animation-1",
+ "name": "particle-animation-1",
+ "slug": "particle-animation-1",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__particle-animation-1.tsx",
+ "url": "https://21st.dev/@aliimam/components/particle-animation-1",
+ "preview_url": "https://cdn.21st.dev/designali-in/particle-animation-1/default/preview.1757135784365.png",
+ "video_url": "https://cdn.21st.dev/designali-in/particle-animation-1/default/video.1757135784365.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 13,
+ "likes": 0,
+ "bookmarks": 65,
+ "created_at": "2025-09-06T05:16:33.69721",
+ "original_prompt": "You can easily adjust the visual appearance by modifying the props, such as changing colors, particle count, or animation timing.",
+ "what_it_does": "Renders a 3D-perspective particle animation in a centered container. Generates N (default 500) thin line particles, each with a randomized color (4-color palette), rotation (rotateX/Y/Z), gradient stops, transparent-stop position, duration and negative delay. Each particle has its own injected @keyframes (move-${id}) that scales from 2 to 0 while fading in then holding opacity. The result is a swirling 3D confetti-like particle field with depth via perspective.",
+ "design_language": "Generative 3D particle swarm — thin horizontal lines with linear-gradient fade, randomized 3D rotations, preserve-3d transform-style, perspective container. The look is colorful confetti-shrink in 3D space with a 4-color mint/cream/pink/yellow palette.",
+ "aesthetic": "3D-perspective particle swarm with per-particle injected keyframes.",
+ "components_breakdown": [
+  "ParticleAnimation: exported component with gridSize, containerSize, particleCount, colors, animationDuration, perspective, particleWidth, particleHeight props",
+  "useEffect: generates particleCount particles with randomized duration, delay, rotateX/Y/Z, gradientStops, color, transparentStop",
+  "Per-particle div: absolute-positioned, particleWidth × particleHeight, linear-gradient background, per-id animation name and negative delay, preserve-3d transform-style",
+  "Per-particle @keyframes move-${id}: 0% scale(2)+opacity 0, 20% opacity 1, 100% scale(0)+opacity 1 — injected via styled-jsx",
+  "Container: perspective + centered grid"
+ ],
+ "key_features": [
+  "500 particles by default (configurable)",
+  "4-color default palette (#00b8a9, #f8f3d4, #f6416c, #ffde7d) — overridable",
+  "Per-particle randomized 3D rotations (rotateX/Y/Z -180 to 180)",
+  "Per-particle injected @keyframes (move-${id}) — unique per particle",
+  "Linear-gradient fade with randomized transparent-stop (50-100%)",
+  "3D perspective container (default 10vmin) with preserve-3d",
+  "Randomized duration (1-2s) and negative delay for staggered start"
+ ],
+ "interactions": [
+  "Purely ambient — no direct interaction"
+ ],
+ "when_to_use": [
+  "Hero backgrounds wanting a colorful 3D particle swarm",
+  "Creative portfolio sections with a generative visual moment",
+  "Festive or celebratory overlays (confetti-adjacent)"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical pages without reduced-motion guard",
+  "Performance-tight pages — 500 per-particle injected keyframes is heavy",
+  "Apps wanting a calmer aesthetic (this is loud and busy)"
+ ],
+ "accessibility_notes": "Decorative div swarm with no aria-hidden or role. No prefers-reduced-motion guard. The styled-jsx block injects 500 keyframes into the DOM which is heavy. Should be marked aria-hidden when used as a background.",
+ "customization_guide": "Tune particleCount, colors, animationDuration, perspective, particleWidth, particleHeight, containerSize, gridSize via props. The 4-color default palette can be replaced with brand colors. The keyframe scale range (2→0) and opacity envelope (0→1→1) are hardcoded — edit for different motion. The per-particle keyframe injection is the main performance cost — consider sharing keyframes across particles for large counts.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 98,
+ "tags": [
+  "background-effect",
+  "particle",
+  "3d",
+  "perspective",
+  "css-animation",
+  "confetti",
+  "generative",
+  "animation"
+ ],
+ "similar_components": [
+  "designali-in/particle-animation",
+  "designali-in/floating-particles",
+  "designali-in/animated-dots"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

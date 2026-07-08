@@ -1,0 +1,100 @@
+{
+ "uid": "starc007/components/starc007/be-ui-prediction-market",
+ "name": "be-ui-prediction-market",
+ "slug": "be-ui-prediction-market",
+ "author": "starc007",
+ "source_path": "components/starc007/starc007__be-ui-prediction-market.tsx",
+ "url": "https://21st.dev/@starc007/components/be-ui-prediction-market",
+ "preview_url": "https://cdn.21st.dev/larsen66/be-ui-prediction-market/default/preview.1782312316062.png",
+ "video_url": "https://cdn.21st.dev/larsen66/be-ui-prediction-market/default/video.1782312316062.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 32,
+ "created_at": "2026-06-24T14:33:38.865062",
+ "original_prompt": "",
+ "what_it_does": "A Polymarket-style binary-outcome trading panel with Buy/Sell tabs, outcome pills (Up/Down with prices in cents), an animated amount input whose digits roll with blur on each keystroke, quick-add chips, Max button, live quote calculation (shares/payout/avg price), and a stateful Trade button (idle → placing → filled) with shake on invalid submit.",
+ "design_language": "Trading-app aesthetic: rounded-3xl card with border-border, emerald/red outcome pills, large amount input with dynamic font-size based on length, emerald payout ticker. The amount input renders characters with keyed motion.span slots that translate+blur on each keystroke for a 'rolling counter' feel.",
+ "aesthetic": "Prediction-market order panel with cinematic input.",
+ "components_breakdown": [
+  "PredictionMarket — main exported component with order state, quote, submit",
+  "StatefulButton — idle/loading/success/error button with icon and label morph",
+  "NumberTicker — animated payout counter with blur+slide entry",
+  "Tabs/TabsList/TabsTrigger — local tabs implementation with layoutId indicator",
+  "AnimatedAmountInput — per-character motion.span digits with keyed identity",
+  "buildQuote — pure function computing shares/payout/error from order"
+ ],
+ "key_features": [
+  "Buy/Sell modes with separate amount/shares semantics",
+  "Binary outcomes (Up/Down) with cent-prices and pill-style tabs",
+  "Quick-add chips ($10/$50/$100/$500) and Max button",
+  "Live quote: shares, payout, avg price, min-trade and balance checks",
+  "Animated amount input with per-keystroke digit roll",
+  "StatefulButton cycles idle → loading → success/error with icon+label morph",
+  "Shake animation on invalid submit",
+  "authenticated=false falls back to 'Connect' CTA",
+  "Reduced-motion collapses all animations"
+ ],
+ "interactions": [
+  "Switch Buy/Sell tabs",
+  "Tap Up/Down outcome pill",
+  "Type amount (digits roll in)",
+  "Click +$10/$50/$100/$500 chips to add",
+  "Click Max to fill balance/position",
+  "Click Trade button — places order, simulates 650ms fill, fires onTrade"
+ ],
+ "when_to_use": [
+  "Prediction-market / event-trading UIs",
+  "Demo of Polymarket-style order flow",
+  "Trading dashboards needing a stateful submit button",
+  "Anywhere a cinematic numeric input elevates the feel"
+ ],
+ "when_not_to_use": [
+  "Production trading (no real order routing)",
+  "Non-trading contexts (the metaphor won't translate)"
+ ],
+ "accessibility_notes": "Amount input has aria-label='Amount' or 'Shares'. Outcome tabs use role=tab with aria-selected. StatefulButton sets disabled while loading. Order-type button has no aria-haspopup despite the chevron. No live-region for quote updates.",
+ "customization_guide": "Pass outcomes (default Up/Down), value/defaultValue/onValueChange for controlled state, onTrade(order, quote) for submit, onSignIn for unauthenticated flow. Configure balance, positions, quickAmounts, minTrade. Override styles via classNames (root/header/tabs/outcomes/amount/chips/footer/action).",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 1025,
+ "tags": [
+  "prediction-market",
+  "trading",
+  "order-panel",
+  "polymarket-like",
+  "framer-motion",
+  "tailwind",
+  "lucide-react",
+  "fintech",
+  "saas",
+  "stateful-button",
+  "animated-input",
+  "design-system",
+  "reduced-motion"
+ ],
+ "similar_components": [
+  "starc007/be-ui-multi-chain-swap",
+  "starc007/be-ui-number-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

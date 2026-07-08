@@ -1,0 +1,89 @@
+{
+ "uid": "Codehagen/components/Codehagen/hero-badge",
+ "name": "HeroBadge",
+ "slug": "hero-badge",
+ "author": "Codehagen",
+ "source_path": "components/Codehagen/Codehagen__hero-badge.tsx",
+ "url": "https://21st.dev/@Codehagen/components/hero-badge",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A pill-shaped hero badge that animates in from above (y -20 → 0 with an 0.8s ease) and tilts its leading icon by -10° on hover. Can render as a Next.js Link (when `href` is provided) or a motion.button (when `onClick` is provided). Three variants — default, outline, ghost — and three sizes — sm, md, lg. Accepts an optional leading `icon`, trailing `endIcon`, and `text`.",
+ "design_language": "Rounded-full pill with a 2px border on the outline variant. The leading icon uses foreground/60 opacity by default and transitions to primary color on group-hover, plus a spring-based -10° rotation. The whole badge fades/slides in on mount. Built on framer-motion with a custom `[0.16, 1, 0.3, 1]` ease.",
+ "aesthetic": "Marketing hero badge / announcement pill; modern SaaS landing page top-bar.",
+ "components_breakdown": [
+  "HeroBadge — default export, polymorphic (Link or motion.button) based on href vs onClick",
+  "badgeVariants — class map for default / outline / ghost",
+  "sizeVariants — class map for sm / md / lg",
+  "iconAnimationVariants — framer-motion variants driving the leading-icon -10° rotation on hover"
+ ],
+ "key_features": [
+  "Polymorphic element: Next.js Link when href provided, motion.button otherwise",
+  "Three variants (default, outline, ghost) and three sizes (sm, md, lg)",
+  "Leading icon rotates -10° on hover via framer-motion spring",
+  "Mount entrance animation (y -20 → 0, opacity 0 → 1, 0.8s ease)",
+  "Leading icon color shifts foreground/60 → primary on group-hover",
+  "Optional trailing endIcon slot"
+ ],
+ "interactions": [
+  "Mount — fades in and slides down from -20px",
+  "Hover — leading icon rotates -10° and shifts to primary color",
+  "Click (button mode) — fires onClick",
+  "Click (link mode) — navigates via Next.js Link"
+ ],
+ "when_to_use": [
+  "Hero announcement pills (e.g. 'New: Feature X is here →')",
+  "Marketing page top-bars with a callout to a blog post or changelog",
+  "Anywhere a small clickable badge with an animated icon fits",
+  "Pricing-page banners or release-note teasers"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion and next/link installed",
+  "Cases needing a static (non-animated) badge — the mount animation is always on",
+  "Dense UIs where the leading-icon hover rotation would be distracting"
+ ],
+ "accessibility_notes": "When rendered as a Link, uses semantic <a> via next/link. When rendered as motion.button, provides native button semantics. The hover-only icon animation isn't keyboard-triggered — consider adding focus-visible styles to mirror it.",
+ "customization_guide": "Pick variant and size via props. Provide `icon` and `endIcon` as ReactNode (typically lucide-react icons). The hover rotation angle (-10°) is in `iconAnimationVariants.hover.rotate`. The mount ease `[0.16, 1, 0.3, 1]` is a custom cubic-bezier. The variant/size class maps are simple Records — extend to add new options.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 90,
+ "tags": [
+  "badge",
+  "hero",
+  "announcement",
+  "pill",
+  "framer-motion",
+  "hover-animation",
+  "marketing",
+  "polymorphic",
+  "next-link",
+  "landing-page"
+ ],
+ "similar_components": [
+  "Codehagen/hero-pill",
+  "Codehagen/hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

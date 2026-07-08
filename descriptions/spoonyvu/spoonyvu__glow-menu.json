@@ -1,0 +1,88 @@
+{
+ "uid": "spoonyvu/components/spoonyvu/glow-menu",
+ "name": "MenuBar",
+ "slug": "glow-menu",
+ "author": "spoonyvu",
+ "source_path": "components/spoonyvu/spoonyvu__glow-menu.tsx",
+ "url": "https://21st.dev/@spoonyvu/components/glow-menu",
+ "preview_url": "https://cdn.21st.dev/user_spoonyvu/glow-menu/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 461,
+ "likes": 11,
+ "bookmarks": 637,
+ "created_at": "2025-02-15T17:05:32.2545",
+ "original_prompt": "Glow menu component",
+ "what_it_does": "A horizontal menu bar where each item has a front face and a back face that flip in 3D on hover (rotateX from 0 to -90deg for the front, 90 to 0 for the back). Behind each item a radial gradient glow scales from 0.8 to 2 and fades in on hover; the active item keeps its glow persistently. The whole nav also reveals a multi-stop blue/purple/red radial gradient halo on hover. Items accept an icon, label, href, gradient, and iconColor, with an activeItem prop controlling the persistent highlight.",
+ "design_language": "Glassmorphic navigation: bg-gradient-to-b from-background/80 to-background/40 backdrop-blur-lg border border-border/40 shadow-lg rounded-2xl. Each item uses perspective:600px and transformStyle:preserve-3d with transformOrigin top/bottom for a flip-card effect. The radial glow uses bg-gradient-radial via blue-400/purple-400/red-400 with theme-aware opacities.",
+ "aesthetic": "Glowing 3D-flip menu bar with glassmorphic shell, premium landing-page nav.",
+ "components_breakdown": [
+  "MenuBar — exported forwardRef rendering the motion.nav with backdrop blur, halo glow layer, and ul of items",
+  "Per-item motion structure — front motion.div (rotateX 0→-90 on hover) + back motion.div (rotateX 90→0) + absolute glow motion.div",
+  "navGlowVariants — animates the outer halo gradient opacity on nav hover",
+  "glowVariants — animates per-item glow scale (0.8→2) and opacity on hover or when active",
+  "itemVariants / backVariants — front/back flip variants",
+  "useTheme (next-themes) — toggles glow opacity between dark/light"
+ ],
+ "key_features": [
+  "3D flip per item: front face rotates -90deg, back face rotates from 90deg to 0 on hover",
+  "Per-item gradient glow scales from 0.8 to 2 and fades in on hover; persists for the activeItem",
+  "Outer nav halo: multi-stop blue/purple/red radial gradient opacity reveal on nav hover",
+  "Theme-aware glow opacities via next-themes (30% dark, 20% light)",
+  "Spring transition (stiffness 100, damping 20) for the flip",
+  "Active item shows its glow persistently; inactive items show on hover"
+ ],
+ "interactions": [
+  "Hover an item — front face flips down, back face flips up, glow scales in",
+  "Hover the nav — outer halo gradient fades in",
+  "Click an item — calls onItemClick with the label",
+  "Move away — flips reverse, glow fades (unless active)"
+ ],
+ "when_to_use": [
+  "Premium landing-page navigation needing a memorable hover micro-interaction",
+  "Product or agency sites where the glow flip sells the polish",
+  "Desktop-first nav bars with a small number of top-level items"
+ ],
+ "when_not_to_use": [
+  "Touch-first mobile navs where hover doesn't fire",
+  "Apps without framer-motion or next-themes in the bundle",
+  "Dense admin dashboards where the flip animation would distract"
+ ],
+ "accessibility_notes": "Items are rendered as <button> elements so they are keyboard-focusable, but the flip and glow effects are hover-only — keyboard focus does not trigger them. There is no aria-current for the active item; add aria-current='page' to the active button for screen reader support.",
+ "customization_guide": "Pass items[] (icon as LucideIcon, label, href, gradient, iconColor) and an activeItem label. Tune the flip spring via sharedTransition. Swap the glow gradient stops in navGlowVariants or per-item gradient in the items array.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next-themes",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 176,
+ "tags": [
+  "menu",
+  "navbar",
+  "glow",
+  "3d-flip",
+  "glassmorphism",
+  "gradient",
+  "framer-motion",
+  "hover-animation",
+  "marketing",
+  "premium"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,85 @@
+{
+ "uid": "n38693842/components/n38693842/download-animation",
+ "name": "download-animation",
+ "slug": "download-animation",
+ "author": "n38693842",
+ "source_path": "components/n38693842/n38693842__download-animation.tsx",
+ "url": "https://21st.dev/@n38693842/components/download-animation",
+ "preview_url": "https://cdn.21st.dev/n38693842/download-animation/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A pill-shaped Download button that, on click, collapses its width from 160px to 56px, hides the 'Download' label, and plays a 3.5-second animation: a white dot orbits the circular blue button in a diamond path while a darker fill rises from bottom to top inside the circle. After 3.5s the button reverts to its resting state and the onDownload callback fires.",
+ "design_language": "iOS-style pill CTA with rich multi-layered motion. Solid blue (#blue-500) circular anchor, blue-800 progress fill, white orbiting dot. Border-2 rounded-full with cursor-wait during download.",
+ "aesthetic": "premium animated download button with orbital loading",
+ "components_breakdown": [
+  "DownloadButton: motion.button with isDownloading state, animates width + inner circle (rotation, scale, progress fill height, dot orbit)",
+  "Optional onDownload prop called at click start"
+ ],
+ "key_features": [
+  "Width morphs from 160px to 56px (pill -> circle) on click",
+  "Orbiting white dot traces a diamond path: x [0,27,0,-27,0], y [0,-27,0,27,0]",
+  "Progress fill rises from height 0% to 100% over 3s (eased)",
+  "Download SVG icon fades out, white loading dot fades in",
+  "Circle rotates 180deg + scales 0.95/1/0.95 during download",
+  "Cursor becomes 'wait' while downloading; auto-resets after 3.5s timeout"
+ ],
+ "interactions": [
+  "Click triggers isDownloading, fires onDownload callback, starts 3.5s timeout",
+  "During download, click is ignored (early return when isDownloading)",
+  "After 3.5s, state resets to idle and label reappears"
+ ],
+ "when_to_use": [
+  "App download CTAs where tactile feedback sells the action",
+  "File/document export buttons in dashboards",
+  "Marketing site primary action with delight animation",
+  "Resource library 'Download asset' interactions"
+ ],
+ "when_not_to_use": [
+  "Real async downloads where progress should reflect actual bytes (this is simulated)",
+  "Mobile buttons where the small circular state is hard to tap",
+  "Forms with frequent download actions (3.5s cooldown per click is slow)"
+ ],
+ "accessibility_notes": "Native <button> element with proper cursor states. No aria-busy or aria-live region announcing progress to screen readers — visually impaired users won't know download is in progress.",
+ "customization_guide": "Adjust the 3500ms timeout to match real download duration or wire to a Promise. Change blue-500/blue-800 colors via Tailwind classes. The orbit path (x/y keyframes) can be tweaked for different motion patterns. Add an onComplete callback by extending handleDownloadClick.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 117,
+ "tags": [
+  "button",
+  "download",
+  "loading-animation",
+  "framer-motion",
+  "cta",
+  "interactive",
+  "morph",
+  "progress",
+  "tailwind",
+  "animated-icon"
+ ],
+ "similar_components": [
+  "n38693842/ripple-button",
+  "n38693842/quiz-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

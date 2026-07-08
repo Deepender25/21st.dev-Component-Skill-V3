@@ -1,0 +1,87 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/team-invite-dialog",
+ "name": "team-invite-dialog",
+ "slug": "team-invite-dialog",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__team-invite-dialog.tsx",
+ "url": "https://21st.dev/@ruixenui/components/team-invite-dialog",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/team-invite-dialog/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/team-invite-dialog/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 16,
+ "likes": 0,
+ "bookmarks": 71,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A team invite dialog with an 'Invite Team' outline trigger. Inside, dynamic member rows each with an email Input and a role Select (Member/Admin/Viewer), an 'Add another member' link, a 'Send Invites' button, and a read-only invite link input with a copy button that shows a green check for 1.5s after copying.",
+ "what_it_does": "A team invitation Dialog opened by an outline 'Invite Team' button. Inside, a dynamic list of member rows each with an email Input and a role Select (Member/Admin/Viewer); an 'Add another member' link appends a new row. A full-width 'Send Invites' button sits above a divider, after which a read-only 'Invite via Link' Input has a copy button that swaps to a green CheckCircleIcon for 1.5s after copying to clipboard. No actual invite API is wired.",
+ "design_language": "Centered dialog with rounded-xl and p-6 spacing. Member rows are bordered rounded-lg cards with hover:shadow-md. The role Select is fixed w-32. The invite link Input has a pr-10 to accommodate the absolute-positioned copy button. Tooltip on the copy button reads 'Copy invite link'.",
+ "aesthetic": "Team invite dialog with dynamic member rows and copy-link",
+ "components_breakdown": [
+  "TeamInviteDialog (default export): stateful dialog with members array, copied state, linkRef",
+  "Trigger: outline Button with UserPlus2Icon + 'Invite Team'",
+  "Member row: bordered card with email Input + role Select (Member/Admin/Viewer)",
+  "Add member: link Button that appends a new {email:'', role:'Member'} row",
+  "Send Invites: full-width Button (no handler)",
+  "Invite link: read-only Input with copy button + tooltip"
+ ],
+ "key_features": [
+  "Dynamic member rows (add unlimited)",
+  "Per-row role select (Member/Admin/Viewer)",
+  "Read-only invite link with copy-to-clipboard",
+  "1.5s copied confirmation (CheckCircleIcon)",
+  "Tooltip on copy button",
+  "Hardcoded invite link URL"
+ ],
+ "interactions": [
+  "Click Invite Team: opens dialog",
+  "Type email / select role: updates that row in members state",
+  "Click '+ Add another member': appends a new row",
+  "Click Send Invites: no handler wired",
+  "Click copy button: writes link to clipboard, shows green check for 1.5s"
+ ],
+ "when_to_use": [
+  "SaaS onboarding flows where admins invite teammates",
+  "Workspace/team settings pages",
+  "Anywhere a copyable invite link + email+role form is needed"
+ ],
+ "when_not_to_use": [
+  "Apps needing actual invite sending — Send Invites is decorative",
+  "Cases requiring email validation or duplicate detection",
+  "Flows needing bulk CSV import — this is one-row-at-a-time"
+ ],
+ "accessibility_notes": "Inputs have placeholders but the email Input has no associated Label. The invite link Input has a Label via htmlFor. The copy button has a tooltip but no aria-label; the CheckCircleIcon state change isn't announced to screen readers (no aria-live). Consider adding aria-label to icon-only buttons.",
+ "customization_guide": "The invite link URL ('https://teamapp.com/invite/xyz123') is hardcoded in the Input value. Wire addMember and the Send Invites button to your backend. The role options (Member/Admin/Viewer) are explicit SelectItems — edit there to change roles.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 114,
+ "tags": [
+  "dialog",
+  "team-invite",
+  "shadcn",
+  "form",
+  "dynamic-rows",
+  "role-select",
+  "copy-to-clipboard",
+  "onboarding",
+  "saas",
+  "settings"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,82 @@
+{
+ "uid": "builduilabs/components/builduilabs/animated-text",
+ "name": "useAnimatedText",
+ "slug": "animated-text",
+ "author": "builduilabs",
+ "source_path": "components/builduilabs/builduilabs__animated-text.tsx",
+ "url": "https://21st.dev/@builduilabs/components/animated-text",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A custom React hook (useAnimatedText) that progressively reveals a string by animating a cursor from a starting index to the end of the text. The delimiter controls granularity — empty string for character-by-character, space for word-by-word, anything else for chunk-by-chunk — and the animation duration scales accordingly (8s / 4s / 2s).",
+ "design_language": "Pure logic hook with no visual layer — the consumer renders the returned substring however they like. The hook uses framer-motion's animate() to drive the cursor with an easeOut curve.",
+ "aesthetic": "Headless typewriter / progressive-reveal utility",
+ "components_breakdown": [
+  "useAnimatedText(text, delimiter): the hook itself — manages cursor, startingCursor, and prevText state, returns the currently revealed substring",
+  "Internal animate() call: drives cursor from startingCursor to parts.length over a delimiter-dependent duration"
+ ],
+ "key_features": [
+  "Three granularity modes via delimiter: char, word, or chunk",
+  "Smart resume — if the new text starts with the previous text, animation continues from current cursor instead of restarting",
+  "Duration scales with granularity (8s chars / 4s words / 2s chunks)",
+  "easeOut easing for a natural slowdown at the end",
+  "Returns a plain string so it composes with any rendering"
+ ],
+ "interactions": [
+  "Update text prop: animation restarts (or resumes if new text extends the old)",
+  "Change delimiter: animation restarts with new granularity"
+ ],
+ "when_to_use": [
+  "Hero headlines that should type themselves in",
+  "Live-updating dashboards where you want to animate from old to new text",
+  "Chat UIs where assistant messages stream in word-by-word"
+ ],
+ "when_not_to_use": [
+  "Static text where animation adds friction without value",
+  "Long-form content — char-by-char at 8s duration is too slow",
+  "Apps that need pause/resume controls (this hook is fire-and-forget)"
+ ],
+ "accessibility_notes": "The hook returns a string with no semantic markup, so screen readers will read whatever the consumer renders. Since the text changes rapidly during animation, consider pausing animation for screen-reader users or using aria-live='off' on the animated element.",
+ "customization_guide": "Call useAnimatedText(text, delimiter) and render the returned string in any element. To change animation speed, edit the duration constants inside the hook. For pause/resume, you'd need to extend it to expose the controls object.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 34,
+ "tags": [
+  "hook",
+  "typewriter",
+  "text-animation",
+  "framer-motion",
+  "progressive-reveal",
+  "headless",
+  "utility",
+  "interactive",
+  "string",
+  "cursor"
+ ],
+ "similar_components": [
+  "bundui/animated-text",
+  "magicui/typewriter"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

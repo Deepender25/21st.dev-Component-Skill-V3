@@ -1,0 +1,88 @@
+{
+ "uid": "arunachalam0606/components/arunachalam0606/toast",
+ "name": "toast",
+ "slug": "toast",
+ "author": "arunachalam0606",
+ "source_path": "components/arunachalam0606/arunachalam0606__toast.tsx",
+ "url": "https://21st.dev/@arunachalam0606/components/toast",
+ "preview_url": "https://cdn.21st.dev/arunachalam0606/toast/default/preview.1783012679824.png",
+ "video_url": "https://cdn.21st.dev/arunachalam0606/toast/default/video.1783012679824.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-07-02T16:36:30.629588",
+ "original_prompt": null,
+ "what_it_does": "Renders Toaster — a forwardRef wrapper around sonner that exposes a show() method to fire custom toasts with four variants (default, success, error, warning), each with its own lucide icon (Info, CheckCircle, AlertCircle, AlertTriangle), border, and title colour. Each toast can include a single action button and a dismiss X. Toasts animate in/out with framer-motion (opacity + y + scale) and respect a default position prop.",
+ "design_language": "shadcn/ui clean — bg-card with rounded-xl, border, shadow-md, max-w-xs. Variant-specific border and title colours (green for success, destructive for error, amber for warning). Action button variant matches the toast variant. Dark-mode aware via Tailwind dark: variants.",
+ "aesthetic": "SaaS notification toast, clean shadcn-style notification, minimalist feedback",
+ "components_breakdown": [
+  "Toaster — forwardRef component exposing show() via useImperativeHandle",
+  "variantStyles / titleColor / iconColor / variantIcons — internal maps per variant",
+  "toastAnimation — initial/animate/exit motion variants (opacity, y, scale)",
+  "SonnerToaster — the underlying sonner container with unstyled toastOptions"
+ ],
+ "key_features": [
+  "Four variants: default, success, error, warning",
+  "Per-variant icon, border, title colour, and action button styling",
+  "Single action button with onClick that auto-dismisses the toast",
+  "Dismiss X button with aria-label",
+  "Configurable duration and position (six positions)",
+  "framer-motion enter/exit animation (opacity + y + scale)",
+  "Optional highlightTitle override"
+ ],
+ "interactions": [
+  "show() fires a custom toast with title, message, variant, and optional action",
+  "Action button click runs onClick and dismisses the toast",
+  "X button dismisses the toast and fires onDismiss",
+  "Toast auto-dismisses after duration (default 4000ms)"
+ ],
+ "when_to_use": [
+  "SaaS apps needing variant-aware notifications (success/error/warning)",
+  "Forms and async actions where the user needs immediate feedback",
+  "Anywhere a clean, accessible toast system is required"
+ ],
+ "when_not_to_use": [
+  "Apps not already using sonner (dependency cost)",
+  "Pages where a non-blocking snackbar is preferred over a stacked toast"
+ ],
+ "accessibility_notes": "The dismiss button has aria-label=\"Dismiss notification\". The toast container uses sonner's default ARIA live region. The action button is a real <button> with variant styling; consider adding an aria-label that includes the toast variant for screen readers.",
+ "customization_guide": "Mount <Toaster ref={...}> once and call ref.show({ title, message, variant, duration, position, actions, onDismiss, highlightTitle }). Override defaultPosition at mount. Edit variantStyles/titleColor/iconColor/variantIcons maps to retune the per-variant look.",
+ "dependencies": {
+  "runtime": [
+   "sonner",
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 183,
+ "tags": [
+  "toast",
+  "notification",
+  "sonner",
+  "feedback",
+  "saas",
+  "shadcn",
+  "framer-motion",
+  "variant",
+  "accessibility",
+  "lucide"
+ ],
+ "similar_components": [
+  "arunachalam0606/feedback-toast"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

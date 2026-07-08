@@ -1,0 +1,110 @@
+{
+ "uid": "iamsatish4564/components/iamsatish4564/prime-button",
+ "name": "prime-button",
+ "slug": "prime-button",
+ "author": "iamsatish4564",
+ "source_path": "components/iamsatish4564/iamsatish4564__prime-button.tsx",
+ "url": "https://21st.dev/@iamsatish4564/components/prime-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A motion.button built on class-variance-authority that manages four async action states (idle, loading, success, error) with built-in layout animations and auto-reset. Each state swaps the inner content via AnimatePresence popLayout with a blur+slide text variant, and the success/error states apply distinct Tailwind colour classes (emerald-600, red-600) and auto-revert to idle after a configurable resetDelay (default 2500ms). Uses cva for six variants (default, destructive, outline, secondary, ghost, link) and four sizes (default, sm, lg, icon).",
+ "design_language": "shadcn-inspired cva button system with subtle inset shadow (inset_0_1px_0_0 rgba(255,255,255,0.1)), rounded-md shape, and stateful colours — emerald-600 for success, red-600 for error, with cursor-wait opacity-90 for loading. Text variants use blur(4px) + y-offset for a polished enter/exit.",
+ "aesthetic": "shadcn async-stateful button with blur text transitions and auto-reset",
+ "components_breakdown": [
+  "buttonVariants: cva variant generator with 6 variants (default, destructive, outline, secondary, ghost, link) and 4 sizes (default, sm, lg, icon)",
+  "textVariants: motion variants for hidden/visible/exit text states with blur(4px) and y-offset, spring physics (stiffness 500, damping 25, mass 0.5)",
+  "PrimeButton: forwardRef motion.button managing internalState (idle/loading/success/error) with auto-reset, layout animation, and per-state icon + label"
+ ],
+ "key_features": [
+  "Four action states (idle, loading, success, error) controlled via `actionState` prop",
+  "Per-state text labels (loadingText, successText, errorText) configurable via props",
+  "Auto-reset from success/error back to idle after `resetDelay` ms (default 2500)",
+  "Layout-aware motion.button with `layout` for smooth width animation on content swap",
+  "AnimatePresence popLayout with blur(4px) + y-offset text variants",
+  "cva-driven six variants and four sizes (compatible with shadcn button API)",
+  "Per-state icon: Loader2 (loading), Check (success), X (error)",
+  "whileTap scale 0.98 only when idle (no scale during loading)",
+  "Inset highlight shadow for subtle 3D depth"
+ ],
+ "interactions": [
+  "Click triggers onClick",
+  "whileTap scales the button to 0.98 (only when idle)",
+  "Switching actionState animates the content swap with blur + slide",
+  "Success/error auto-revert to idle after resetDelay"
+ ],
+ "when_to_use": [
+  "Async form submission (save, publish, deploy) where success/error feedback matters",
+  "Newsletter signup or contact form submit buttons",
+  "Anywhere a single button must communicate loading + outcome + recovery",
+  "Design systems that want a drop-in shadcn-compatible async button"
+ ],
+ "when_not_to_use": [
+  "Static CTAs with no async state (overkill; use shadcn Button)",
+  "Cases where the parent must own the reset timing (the button auto-resets internally)",
+  "Mobile contexts where the blur filter may hurt performance"
+ ],
+ "accessibility_notes": "Uses native disabled when not idle? Actually no — the button stays enabled; consumers should add aria-busy / aria-live for stricter a11y. The icons are decorative and the text label conveys the state. whileTap is suppressed during non-idle states so no false interaction feedback.",
+ "customization_guide": "Pass `actionState` ('idle'|'loading'|'success'|'error'), `loadingText`, `successText`, `errorText`, `resetDelay`, plus standard cva variant/size props and any button props. The state colours (emerald-600, red-600) are hard-coded in stateStyles — edit to retheme. The spring physics live in textVariants.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react",
+   "class-variance-authority"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 207,
+ "tags": [
+  "button",
+  "motion",
+  "framer-motion",
+  "async",
+  "loading-state",
+  "success-state",
+  "error-state",
+  "shadcn",
+  "cva",
+  "animation"
+ ],
+ "similar_components": [],
+ "variants": [
+  {
+   "uid": "iamsatish4564/iamsatish4564__prime-button__variant-sizes",
+   "author": "iamsatish4564",
+   "name": "prime-button",
+   "slug": "prime-button",
+   "url": "https://21st.dev/@iamsatish4564/components/prime-button/variant-sizes",
+   "downloads": 6,
+   "likes": 0,
+   "bookmarks": 2
+  },
+  {
+   "uid": "iamsatish4564/iamsatish4564__prime-button__custom-text",
+   "author": "iamsatish4564",
+   "name": "prime-button",
+   "slug": "prime-button",
+   "url": "https://21st.dev/@iamsatish4564/components/prime-button/custom-text",
+   "downloads": 6,
+   "likes": 0,
+   "bookmarks": 0
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

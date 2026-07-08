@@ -1,0 +1,88 @@
+{
+ "uid": "ln-dev7/components/ln-dev7/pricing-interaction",
+ "name": "PricingInteraction",
+ "slug": "pricing-interaction",
+ "author": "ln-dev7",
+ "source_path": "components/ln-dev7/ln-dev7__pricing-interaction.tsx",
+ "url": "https://21st.dev/@ln-dev7/components/pricing-interaction",
+ "preview_url": "https://cdn.21st.dev/ln-dev7/pricing-interaction/default/preview.png",
+ "video_url": "",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 209,
+ "likes": 0,
+ "bookmarks": 995,
+ "created_at": "2025-01-18T15:26:42.143554",
+ "original_prompt": "A reusable pricing selector component that supports three plans (Free, Starter, ",
+ "what_it_does": "A three-plan pricing selector card (Free / Starter / Pro) with a Monthly/Yearly toggle that animates a sliding pill behind the active toggle button and updates Starter/Pro prices via NumberFlow count-up animation. Selecting a plan slides a black border highlight to the chosen row and fills its radio dot. Includes a 'Get Started' CTA with active:scale-95.",
+ "design_language": "Light-mode pricing card with a 32px-radius outer border, slate-100 toggle pill with a sliding white indicator, gray-bordered plan rows with circular radio dots that fade in when selected, and a black absolute-positioned border highlight that slides between rows via translateY. NumberFlow drives smooth price count-up when toggling periods.",
+ "aesthetic": "SaaS pricing selector with sliding toggle and animated plan highlight",
+ "components_breakdown": [
+  "PricingInteraction: exported component managing active plan, period, starter price, and pro price state",
+  "NumberFlow: external animated number component driving price count-up",
+  "handleChangePlan / handleChangePeriod: internal handlers updating active state and prices"
+ ],
+ "key_features": [
+  "Three plans: Free (static $0), Starter (with 'Popular' badge), Pro",
+  "Monthly/Yearly toggle with sliding white pill (translateX transition)",
+  "NumberFlow-driven count-up when switching periods",
+  "Sliding black border highlight between plan rows (translateY transition)",
+  "Radio dots fade in/out on selection",
+  "'Get Started' CTA with active:scale-95 tap feedback",
+  "All animations via inline style transitions (no Framer Motion)"
+ ],
+ "interactions": [
+  "Click Monthly/Yearly: sliding pill moves, prices count up/down",
+  "Click a plan row: black border slides to it, radio dot fades in",
+  "Click Get Started: button scales to 0.95 (no handler wired)"
+ ],
+ "when_to_use": [
+  "SaaS pricing selectors with billing-period toggle",
+  "Plan picker cards in onboarding flows",
+  "Anywhere a sliding-highlight plan selector fits",
+  "Marketing pricing comparison"
+ ],
+ "when_not_to_use": [
+  "Dark-mode apps (hardcoded bg-white, slate text)",
+  "Cases needing more than 3 plans (layout assumes 3 rows of 88px each)",
+  "Apps avoiding @number-flow/react"
+ ],
+ "accessibility_notes": "Plan rows are divs with onClick — not keyboard-accessible (no role/tabIndex/onKeyDown). Toggle buttons are real buttons. Radio dots are visual only — no aria-checked. The 'Get Started' button has no type or handler. Significant a11y gaps for keyboard users.",
+ "customization_guide": "starterMonth, starterAnnual, proMonth, proAnnual are props. The sliding-border translateY formula (active * 88 + 12 * active) assumes fixed 88px row heights — adjust if changing row height. Hardcoded white background and slate text won't theme via shadcn tokens.",
+ "dependencies": {
+  "runtime": [
+   "@number-flow/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 170,
+ "tags": [
+  "pricing",
+  "selector",
+  "toggle",
+  "number-flow",
+  "tailwind",
+  "saas",
+  "marketing",
+  "plan",
+  "interactive",
+  "animation"
+ ],
+ "similar_components": [
+  "lavikatiyar/pricing",
+  "ln-dev7/feedback-slider",
+  "lavikatiyar/feature-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

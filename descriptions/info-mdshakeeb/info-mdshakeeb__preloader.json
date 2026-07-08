@@ -1,0 +1,82 @@
+{
+ "uid": "info-mdshakeeb/components/info-mdshakeeb/preloader",
+ "name": "preloader",
+ "slug": "preloader",
+ "author": "info-mdshakeeb",
+ "source_path": "components/info-mdshakeeb/info-mdshakeeb__preloader.tsx",
+ "url": "https://21st.dev/@info-mdshakeeb/components/preloader",
+ "preview_url": "https://cdn.21st.dev/info-mdshakeeb/preloader/default/preview.1749015323255.png",
+ "video_url": "https://cdn.21st.dev/info-mdshakeeb/preloader/default/video.1749015323255.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 186,
+ "likes": 0,
+ "bookmarks": 248,
+ "created_at": "2025-06-04T05:35:30.6417",
+ "original_prompt": "he Preloader React component creates an animated loading screen using Framer Motion and React hooks. It cycles through greeting words in various languages (\"Hello\", \"Bonjour\", etc.) with a fade-in effect and a small animated dot. A morphing SVG path animates at the end, sliding up to reveal content. The component is responsive, adjusting to window size changes, and supports an optional onComplete callback triggered after the exit animation. It features a full-screen black background with centered, responsive text.",
+ "what_it_does": "Shows a full-screen black splash that cycles through localized greeting words (Hello, Bonjour, Ciao, etc.) next to a small white dot, fading each in via Framer Motion. After the final word it animates a quadratic SVG path that morphs from bulged to flat and slides the whole overlay up off-screen, then fires an optional onComplete callback. The path is computed from window dimensions measured after mount, so the curve tracks viewport width.",
+ "design_language": "Editorial-style minimal loader: pure-black backdrop, oversized off-white headline with a tiny leading dot, and a single morphing SVG path used as the wipe transition. Generous whitespace and Swiss-style restraint; the only motion is a slow fade and a single geometric slide.",
+ "aesthetic": "Minimal editorial intro / agency-style splash screen",
+ "components_breakdown": [
+  "Preloader: default export, owns index/dimension/isExiting state, times word cycling and exit, and renders the overlay",
+  "opacity variant: Framer Motion fade-in preset for the greeting",
+  "slideUp variant: slides the overlay up by 100vh on exit",
+  "curve variant: morphs the SVG path d attribute from bulged to flat"
+ ],
+ "key_features": [
+  "Eight localized greeting words cycled on a timed sequence",
+  "SVG path morph animation tied to measured viewport dimensions",
+  "Slide-up exit transition with cubic-bezier easing",
+  "Optional onComplete callback fired after exit",
+  "Responsive: recomputes dimensions on mount"
+ ],
+ "interactions": [
+  "Auto-progresses through words; no user input expected",
+  "Triggers onComplete after the exit animation finishes"
+ ],
+ "when_to_use": [
+  "Agency or portfolio landing intros that need a branded moment",
+  "App cold-start loading screen before content hydration",
+  "Marketing splash for multi-locale products that want a friendly hello"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages where blocking content for several seconds hurts UX",
+  "Apps that must respect prefers-reduced-motion (no such guard here)",
+  "Internal tools where a splash is gratuitous"
+ ],
+ "accessibility_notes": "There is no reduced-motion fallback or ARIA live region for the cycling text; sighted users see the greeting but screen-reader users get nothing meaningful and motion-sensitive users cannot opt out.",
+ "customization_guide": "Swap the words array to change greetings, and adjust the timing constants (1000ms initial, 150ms subsequent, 1000ms exit delay) in the useEffect to control pacing. The path d strings are computed from dimensions so changing the curve shape means editing the Q control point in initialPath/targetPath.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 105,
+ "tags": [
+  "preloader",
+  "loading-screen",
+  "framer-motion",
+  "splash",
+  "minimal",
+  "editorial",
+  "svg-morph",
+  "intro-animation",
+  "text-cycler",
+  "i18n-greetings",
+  "overlay"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

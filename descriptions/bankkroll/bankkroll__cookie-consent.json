@@ -1,0 +1,95 @@
+{
+ "uid": "bankkroll/components/bankkroll/cookie-consent",
+ "name": "cookie-consent",
+ "slug": "cookie-consent",
+ "author": "bankkroll",
+ "source_path": "components/bankkroll/bankkroll__cookie-consent.tsx",
+ "url": "https://21st.dev/@bankkroll/components/cookie-consent",
+ "preview_url": "https://cdn.21st.dev/bankkroll/cookie-consent/default/preview.1748668470455.png",
+ "video_url": "https://cdn.21st.dev/bankkroll/cookie-consent/default/video.1748668470455.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-31T05:14:31.221086",
+ "original_prompt": "Cookie Consent",
+ "what_it_does": "Renders a GDPR-style cookie consent banner that slides up from the bottom on first visit, with Accept All and Customize buttons. The Customize dialog opens a modal with one switch per cookie category (essential, analytics, marketing), where essential cookies are locked on. Preferences persist to localStorage and a callback fires on accept. The component is SSR-safe (waits for mount) and reads stored preferences on load.",
+ "design_language": "Glassy consent banner with backdrop-blur, rounded-xl, shadow-2xl, primary/10 cookie icon well, and a muted/30 footer with two buttons. The dialog uses shadcn Dialog with category cards that highlight (border-primary/30 bg-primary/5) when enabled. Tooltip on the 'Required' badge explains why essential cookies can't be disabled.",
+ "aesthetic": "GDPR cookie consent banner with customizable preferences dialog.",
+ "components_breakdown": [
+  "CookieConsent - top-level component managing localStorage and visibility",
+  "CookieBanner - bottom-fixed banner with cookie icon, copy, policy link, two buttons",
+  "CookieCustomizeDialog - modal with category cards, switches, and footer actions",
+  "DEFAULT_COOKIE_CATEGORIES - essential/analytics/marketing defaults",
+  "savePreferences - persists to localStorage and fires onAccept"
+ ],
+ "key_features": [
+  "Bottom-fixed banner with slide-up AnimatePresence animation",
+  "Three default categories (essential, analytics, marketing) with descriptions",
+  "Essential cookies locked on (switch disabled, can't toggle)",
+  "Tooltip on 'Required' badge explaining why essential can't be disabled",
+  "localStorage persistence (cookie_preferences + cookie_consent_given keys)",
+  "Configurable categories, cookiePolicyUrl, onAccept and onDecline callbacks",
+  "SSR-safe (returns null until mounted)"
+ ],
+ "interactions": [
+  "Accept All sets all categories true and dismisses banner",
+  "Customize opens the dialog to toggle non-essential categories",
+  "Save Preferences persists the current selections",
+  "Reject All keeps only essential cookies",
+  "Click Cookie Policy link (Next.js Link)"
+ ],
+ "when_to_use": [
+  "EU-facing websites requiring GDPR consent",
+  "Marketing sites with analytics or marketing cookies",
+  "SaaS apps needing granular cookie control",
+  "Any site wanting a polished consent flow"
+ ],
+ "when_not_to_use": [
+  "Apps where cookies aren't used at all",
+  "Mobile app webviews where the banner would be intrusive",
+  "Pages where you need a different consent vendor (OneTrust, etc.)"
+ ],
+ "accessibility_notes": "Dialog uses shadcn Dialog (Radix-based) with proper ARIA. Switches are shadcn Switch with associated Label htmlFor. Tooltip on Required badge provides extra context. Banner buttons are real <Button> elements. No aria-live for banner appearance.",
+ "customization_guide": "Pass categories (array of {id, name, description, icon?, isEssential?}), cookiePolicyUrl, onAccept(prefs) and onDecline. The localStorage keys (cookie_preferences, cookie_consent_given) are hard-coded. The default three categories can be overridden or extended via the categories prop.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 372,
+ "tags": [
+  "cookie-consent",
+  "gdpr",
+  "banner",
+  "dialog",
+  "shadcn",
+  "framer-motion",
+  "marketing",
+  "dark-mode",
+  "switch",
+  "tooltip",
+  "localStorage",
+  "compliance"
+ ],
+ "similar_components": [
+  "bankkroll/auth-form-1",
+  "bankkroll/PricingCard"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

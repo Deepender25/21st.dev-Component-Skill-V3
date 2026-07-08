@@ -1,0 +1,93 @@
+{
+ "uid": "easemize/components/easemize/pixel-perfect-hero",
+ "name": "pixel-perfect-hero",
+ "slug": "pixel-perfect-hero",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__pixel-perfect-hero.tsx",
+ "url": "https://21st.dev/@easemize/components/pixel-perfect-hero",
+ "preview_url": "https://cdn.21st.dev/easemize/pixel-perfect-hero/default/preview.1781185553155.png",
+ "video_url": "https://cdn.21st.dev/easemize/pixel-perfect-hero/default/video.1781185553155.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 112,
+ "likes": 0,
+ "bookmarks": 425,
+ "created_at": "2026-06-11T13:46:03.47372",
+ "original_prompt": "Interactive hero section with a Canvas-based pixel ripple animation, shimmering glassmorphism header, and logo marquee. Features dynamic theme-color detection, responsive layout, and prefers-reduced-motion accessibility.",
+ "what_it_does": "A hero with a canvas pixel-ripple background where pixels stagger-appear from the center outward (radial delay based on distance), then shimmer between min/max sizes. The headline uses a 'Tahoe glass' gradient text with shimmer animation, dual CTAs (primary + GitHub), and two infinite brand-logo marquees (mobile + desktop) using inline SVG logos (Tailwind, Framer Motion, Next.js, AWS). Theme colors are sampled at runtime by injecting a hidden div and reading getComputedStyle for text-muted-foreground and text-primary.",
+ "design_language": "Apple Tahoe-style 'liquid glass' headline with a multi-stop white gradient, drop-shadow filter, and 8s shimmer animation. Pixel canvas uses createPixel() objects that grow, shimmer, and disappear with per-pixel delay proportional to distance from center. Subtle radial mask fades the canvas to background at edges.",
+ "aesthetic": "Premium minimalist hero with kinetic pixel canvas and shimmering glass text.",
+ "components_breakdown": [
+  "PixelHero — exported hero component managing isLoaded and themeColors state",
+  "PixelCanvas — inner canvas that seeds pixels on a grid (gap=6) and animates appear/shimmer/disappear",
+  "createPixel — factory producing a Pixel with size, shimmer, idle lifecycle",
+  "BRAND_LOGOS — array of four inline SVG brand logos (Tailwind, Framer Motion, Next.js, AWS)",
+  "Tahoe-glass-text — injected CSS class for the shimmering gradient headline"
+ ],
+ "key_features": [
+  "Canvas pixel grid (gap=6) with per-pixel radial delay from center",
+  "Pixel lifecycle: appear → shimmer → disappear with idle termination",
+  "prefers-reduced-motion respected (sets speed to 0 and delay to 0)",
+  "Theme-aware pixel colors sampled at runtime via hidden div + getComputedStyle",
+  "Tahoe-glass headline with 8s linear shimmer animation",
+  "Dual CTAs (primary gradient + GitHub outline)",
+  "Two infinite marquees (mobile + desktop) with mask gradients",
+  "ResizeObserver re-initializes pixels on container resize"
+ ],
+ "interactions": [
+  "Page load triggers pixel appear animation (staggered from center)",
+  "Headline shimmers continuously via CSS animation",
+  "Marquees scroll infinitely via CSS keyframes",
+  "Hover primary CTA for hover:scale-[1.02], active:scale-[0.98]",
+  "GitHub CTA opens in new tab with noopener noreferrer"
+ ],
+ "when_to_use": [
+  "Premium product or studio hero sections needing wow-factor",
+  "Sites targeting Apple Tahoe / liquid-glass aesthetic",
+  "Pages wanting a kinetic canvas backdrop with reduced-motion support"
+ ],
+ "when_not_to_use": [
+  "Performance-tight pages (continuous pixel animation + marquees)",
+  "Sites requiring static SSR-friendly content (theme is sampled at runtime)",
+  "Surfaces where the shimmering headline could reduce readability"
+ ],
+ "accessibility_notes": "Respects prefers-reduced-motion (sets pixel speed to 0). Marquees use aria-hidden='true' on the duplicate list. CTAs are real buttons/anchors; ensure the GitHub link has a descriptive accessible name.",
+ "customization_guide": "Pass word1, word2, description, primaryCta, secondaryCta, githubUrl, and onPrimaryClick/onSecondaryClick callbacks. Pixel colors auto-sample from text-muted-foreground and text-primary — change your theme to restyle. The marquee brand list is hardcoded as BRAND_LOGOS — replace with your own SVG components.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 430,
+ "tags": [
+  "hero",
+  "pixel",
+  "canvas",
+  "ripple",
+  "shimmer",
+  "tahoe-glass",
+  "liquid-glass",
+  "marquee",
+  "brand-logos",
+  "premium",
+  "tailwind",
+  "reduced-motion"
+ ],
+ "similar_components": [
+  "easemize/cinematic-landing-hero",
+  "easemize/glassmorphism-trust-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

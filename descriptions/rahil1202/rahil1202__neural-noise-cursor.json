@@ -1,0 +1,110 @@
+{
+ "uid": "rahil1202/components/rahil1202/neural-noise-cursor",
+ "name": "neural-noise-cursor",
+ "slug": "neural-noise-cursor",
+ "author": "rahil1202",
+ "source_path": "components/rahil1202/rahil1202__neural-noise-cursor.tsx",
+ "url": "https://21st.dev/@rahil1202/components/neural-noise-cursor",
+ "preview_url": "https://cdn.21st.dev/rahil1202/neural-noise-cursor/default/preview.1782988323645.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 14,
+ "created_at": "2026-06-30T06:39:18.886246",
+ "original_prompt": "Pre-built cursor / pointer components — NeuralNoise WebGL shader with pointer attraction and scroll progress.",
+ "what_it_does": "A WebGL fragment shader background that renders a 15-iteration 'neural noise' pattern (rotating UV + sin accumulation) modulated by pointer proximity and scroll progress. The pointer attracts the noise field with configurable strength; scroll progress shifts the pattern over a long (300vh) scroll container. Pointer position is smoothed (lerp toward target) and the shader updates u_pointer_position, u_scroll_progress, u_pointer_strength, and u_time_scale uniforms each frame.",
+ "design_language": "Generative neural-noise aesthetic — 15-iteration rotating UV feedback loop with sine accumulation produces an organic neural-net-like pattern. Pointer attraction (configurable strength) distorts the field; scroll progress shifts it vertically. Default bg is #151912 (dark green-black) for an organic feel.",
+ "aesthetic": "WebGL neural-noise shader background with pointer attraction and scroll progress.",
+ "components_breakdown": [
+  "NeuralNoise (default export) — full-bleed canvas with shader + pointer + scroll listeners",
+  "VERT / FRAG — inline GLSL shaders (neural_shape with 15-iteration rotate + sin accumulation)",
+  "pointer ref — smoothed {x, y, tx, ty} lerp",
+  "scrollProgress ref — tracks scroll position over min-h-[300vh] container"
+ ],
+ "key_features": [
+  "WebGL fragment shader with 15-iteration neural-noise loop (rotate + sin accumulation)",
+  "Pointer position smoothed via lerp toward target (tx, ty → x, y)",
+  "Pointer attraction strength configurable (u_pointer_strength uniform)",
+  "Scroll progress tracked over min-h-[300vh] container (u_scroll_progress uniform)",
+  "Time scale multiplier (u_time_scale) configurable",
+  "Canvas opacity configurable",
+  "DPR-aware (u_ratio uniform) + ResizeObserver",
+  "Configurable: opacity (default 0.95), pointerStrength (default 1), timeScale (default 1), className"
+ ],
+ "interactions": [
+  "Move pointer: noise field distorts toward the pointer with falloff",
+  "Scroll: noise field shifts based on scroll progress over the 300vh container"
+ ],
+ "when_to_use": [
+  "Long-scroll creative landing pages wanting an interactive shader bg",
+  "Hero / about sections where the bg reacts to cursor + scroll",
+  "Generative-art portfolios",
+  "Apps that want a 'living' neural aesthetic"
+ ],
+ "when_not_to_use": [
+  "Apps without WebGL support (no fallback)",
+  "Performance-critical mobile pages (15-iteration fragment shader per frame is heavy)",
+  "Pages where the 300vh scroll container doesn't fit the layout",
+  "Apps needing the shader to be fixed (it's relative min-h-[300vh] by default)"
+ ],
+ "accessibility_notes": "Canvas is decorative but lacks aria-hidden or role='img'. No aria-label. The pointer attraction is purely visual. The 300vh scroll container may confuse keyboard users expecting fixed-position backgrounds. No prefers-reduced-motion guard.",
+ "customization_guide": "opacity (default 0.95), pointerStrength (default 1), timeScale (default 1), className (default 'relative min-h-[300vh] bg-[#151912] overflow-x-hidden') are props. VERT and FRAG are constant strings — edit to change the shader. The 15-iteration loop count is hard-coded in the FRAG (j < 15). The pointer lerp factor and scroll progress calculation are in the rAF loop.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 273,
+ "tags": [
+  "cursor",
+  "shader",
+  "glsl",
+  "webgl",
+  "neural",
+  "noise",
+  "pointer",
+  "scroll",
+  "background-effect",
+  "creative",
+  "animated",
+  "interactive"
+ ],
+ "similar_components": [
+  "rahil1202/tube-cursor",
+  "rahil1202/aurora-flux",
+  "rahil1202/scanner-card-stream"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#151912",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#fff6f7",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#151912, #fff6f7). Find/replace in source.",
+  "color_count_detected": 2
+ }
+}

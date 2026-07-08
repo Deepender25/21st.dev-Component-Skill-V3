@@ -1,0 +1,94 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/editorial-testimonial",
+ "name": "editorial-testimonial",
+ "slug": "editorial-testimonial",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__editorial-testimonial.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/editorial-testimonial",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a magazine-style testimonial with a giant ghost index number (01-03) on the left, the quote and author info on the right, and a navigation row at the bottom with line-segment progress selectors, prev/next chevron buttons, and a counter. Switching testimonials triggers a 300ms opacity+translateX transition with a guard against double-clicks. The avatar is grayscale with hover color restoration and ring brightening.",
+ "design_language": "Editorial magazine layout — 120px font-light ghost index number at 10% opacity, 2xl/3xl light blockquote, hairline progress line segments (w-6 → w-12 on active), and grayscale avatar with hover ring transition. Uses fontFeatureSettings 'tnum' for tabular numbers and uppercase tracking-widest counter.",
+ "aesthetic": "Magazine-style testimonial with giant ghost index number.",
+ "components_breakdown": [
+  "TestimonialsEditorial (default export): main component with active and isTransitioning state",
+  "Ghost index number: 120px font-light foreground/10 with tabular nums",
+  "Quote block: 2xl/3xl light blockquote with opacity+translateX transition",
+  "Author block: 12x12 avatar with ring + name + role/company",
+  "Line segment selectors: clickable hairline bars (w-6 inactive, w-12 active)",
+  "Counter: '01 / 03' uppercase tracking-widest",
+  "Prev/Next buttons: rounded-full chevron buttons with hover bg"
+ ],
+ "key_features": [
+  "Giant ghost index number that updates per testimonial",
+  "Quote transition with opacity-0 + translate-x-4 over 300ms",
+  "isTransitioning guard prevents double-click race",
+  "Line segment selectors with hover width change (w-6 → w-8) and active (w-12)",
+  "Grayscale avatar with hover grayscale-0 + ring-foreground/30",
+  "Counter with tabular nums",
+  "Prev/Next with wraparound",
+  "Hardcoded 3 testimonials with Unsplash avatars"
+ ],
+ "interactions": [
+  "Click line segment: switches to that testimonial (with transition guard)",
+  "Click prev/next: wraps around with transition",
+  "Hover avatar: removes grayscale, brightens ring"
+ ],
+ "when_to_use": [
+  "Editorial or magazine-style testimonial sections",
+  "Portfolio sites wanting a refined index-number layout",
+  "Premium agency landing pages"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts (120px ghost number overflows small screens)",
+  "Apps needing auto-advance (manual only)",
+  "Sections with many testimonials (only 3 hardcoded)"
+ ],
+ "accessibility_notes": "Line segments and prev/next are real buttons with onClick. The ghost index number is decorative (select-none). No aria-live announces the testimonial change. Avatar alt text is provided. The transition guard prevents accidental double-clicks.",
+ "customization_guide": "Replace the testimonials array with your own {id, quote, author, role, company, image} entries. Ghost number size (120px), quote size (2xl/3xl), and transition timing (300ms) are inline. The isTransitioning guard timeout (300ms + 50ms) controls re-enabling.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 147,
+ "tags": [
+  "testimonial",
+  "editorial",
+  "magazine",
+  "ghost-number",
+  "carousel",
+  "line-segment",
+  "minimalist",
+  "hover-animation",
+  "click-animation",
+  "marketing",
+  "image"
+ ],
+ "similar_components": [
+  "jatin-yadav05/design-testimonial",
+  "jatin-yadav05/split-testimonial",
+  "jatin-yadav05/clean-testimonial"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

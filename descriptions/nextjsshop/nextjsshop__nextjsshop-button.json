@@ -1,0 +1,80 @@
+{
+ "uid": "nextjsshop/components/nextjsshop/nextjsshop-button",
+ "name": "nextjsshop-button",
+ "slug": "nextjsshop-button",
+ "author": "nextjsshop",
+ "source_path": "components/nextjsshop/nextjsshop__nextjsshop-button.tsx",
+ "url": "https://21st.dev/@nextjsshop/components/nextjsshop-button",
+ "preview_url": "https://cdn.21st.dev/nextjsshop/nextjsshop-button/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A pixel-art button component (Button01) that renders an anchor with a background containing a middle span, a right span with 25 randomly-indexed pixels, and a right-overlay span with 11 more pixels. The inner span carries data-text='Nextjsshop' for hover text-swap. Pixel indices are randomized on each render via Math.random.",
+ "design_language": "Pixel-art / Webflow-style button with two layered pixel grids on the right side. CSS custom property --index (0-7 range) drives per-pixel animations defined in external button01_* CSS classes.",
+ "aesthetic": "retro pixel-art button with random pixel noise on hover",
+ "components_breakdown": [
+  "Button01 (default export): anchor with button01 class, contains bg span (mid + right with 25 pixels + right-overlay with 11 pixels) and inner span with data-text='Nextjsshop'"
+ ],
+ "key_features": [
+  "25 + 11 = 36 pixel spans in right and right-overlay sections",
+  "Random --index values via Math.floor(Math.random() * 4) and (4 + Math.floor(Math.random() * 4)) — different each render",
+  "data-text attribute enables CSS text-swap on hover",
+  "Layered bg-mid + bg-right + bg-right-overlay for depth",
+  "w-inline-block Webflow-style class"
+ ],
+ "interactions": [
+  "Hover triggers CSS pixel animations defined externally (button01_* classes)",
+  "Pixels animate via --index custom property"
+ ],
+ "when_to_use": [
+  "Webflow-imported sites with matching button01_* CSS",
+  "Retro-themed landing pages with pixel aesthetics",
+  "Creative agency hero CTAs",
+  "Brand-specific button flair matching Nextjsshop site"
+ ],
+ "when_not_to_use": [
+  "Apps without the matching button01_* CSS (component is unstyled without it)",
+  "Apps requiring deterministic SSR (Math.random produces different markup per render — hydration mismatch risk)",
+  "Accessibility-strict contexts (no aria-label on anchor)"
+ ],
+ "accessibility_notes": "Anchor has href='#' but no aria-label. The pixel spans are decorative and lack aria-hidden. Math.random in render causes hydration mismatches in SSR apps — should be moved to useEffect or use a seeded random.",
+ "customization_guide": "Replace 'Nextjsshop' text via data-text attribute and inner span text. Adjust pixel counts via the Array(N).map spread. Tweak random index ranges via Math.floor parameters. Requires the button01_* CSS classes to be defined globally.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 32,
+ "tags": [
+  "button",
+  "pixel-art",
+  "webflow",
+  "retro",
+  "animated",
+  "css-variables",
+  "external-css",
+  "cta",
+  "playful",
+  "ssr-risk"
+ ],
+ "similar_components": [
+  "nextjsshop/pixel-button",
+  "nextjsshop/pixel-broke-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

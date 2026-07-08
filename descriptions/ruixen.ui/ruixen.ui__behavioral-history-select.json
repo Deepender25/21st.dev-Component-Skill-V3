@@ -1,0 +1,86 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/behavioral-history-select",
+ "name": "behavioral-history-select",
+ "slug": "behavioral-history-select",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__behavioral-history-select.tsx",
+ "url": "https://21st.dev/@ruixenui/components/behavioral-history-select",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/behavioral-history-select/default/preview.1758446482275.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/behavioral-history-select/default/video.1758446482275.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-21T09:21:26.235752",
+ "original_prompt": null,
+ "what_it_does": "Renders a shadcn Select that learns from the user: each chosen option is tracked by frequency and recency in localStorage, and recent items float to the top under a 'Recent' group with a usage-count badge. Remaining options appear under 'Other Options'. Selecting an item triggers an onChange callback and bumps its stored stats.",
+ "design_language": "Standard shadcn Select with grouped SelectLabel sections and small rounded blue count badges per recent item. The trigger has a configurable fixed width to keep layouts predictable.",
+ "aesthetic": "Smart productivity dropdown, behavioural and adaptive.",
+ "components_breakdown": [
+  "BehavioralHistorySelect — main exported component owning selected value and history state",
+  "StoredHistory (type) — value/count/timestamp shape persisted to localStorage",
+  "Recent group — SelectGroup with items sorted by frequency then recency, each with a count badge",
+  "Other Options group — remaining options not yet in recent history"
+ ],
+ "key_features": [
+  "Persists selection history to localStorage under a configurable storageKey",
+  "Sorts history by frequency then recency",
+  "Caps history at maxHistory items (default 5)",
+  "Renders a 'Recent' group with usage-count badges",
+  "Renders an 'Other Options' group for the rest",
+  "Configurable trigger width and optional top-level label",
+  "onChange callback fired on each selection"
+ ],
+ "interactions": [
+  "Open the Select to see Recent (with counts) and Other Options groups",
+  "Pick an option to bump its count and timestamp, possibly promoting it to Recent",
+  "Repeated selections of the same option raise its badge count"
+ ],
+ "when_to_use": [
+  "Forms where users repeatedly pick the same values (assignee, project, category)",
+  "Filter dropdowns that should learn from behaviour",
+  "Settings panels surfacing frequently-changed options",
+  "Internal tools where power-users want quick access to their top picks"
+ ],
+ "when_not_to_use": [
+  "Read-only or rarely-changed selects where behavioural data is noise",
+  "Multi-user shared devices where localStorage leaks between users",
+  "Strictly alphabetised or categorised option lists"
+ ],
+ "accessibility_notes": "Built on shadcn Select which provides keyboard navigation and ARIA combobox semantics. The count badges are decorative text and not announced as priorities, so behavioural ordering is a visual aid only.",
+ "customization_guide": "Change storageKey per use-case to isolate histories, tune maxHistory to control list length, and edit the badge styling to match your theme. To share history across users you would lift persistence to a server call instead of localStorage.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 151,
+ "tags": [
+  "select",
+  "behavioral",
+  "history",
+  "localstorage",
+  "shadcn",
+  "tailwind",
+  "forms",
+  "dropdown",
+  "productivity",
+  "smart-input"
+ ],
+ "similar_components": [
+  "ruixen.ui/live-preview-style-select",
+  "ruixen.ui/tag-cloud-select"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

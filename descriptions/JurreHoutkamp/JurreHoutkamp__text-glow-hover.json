@@ -1,0 +1,86 @@
+{
+ "uid": "JurreHoutkamp/components/JurreHoutkamp/text-glow-hover",
+ "name": "text-glow-hover",
+ "slug": "text-glow-hover",
+ "author": "JurreHoutkamp",
+ "source_path": "components/JurreHoutkamp/JurreHoutkamp__text-glow-hover.tsx",
+ "url": "https://21st.dev/@JurreHoutkamp/components/text-glow-hover",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "Renders a large heading whose mouse-tracked shadow creates a kinetic depth illusion. As the cursor moves, the text casts ~100 stacked colored copies that shift opposite to the pointer and scale slightly, producing a layered glow trail. Optional `animateGlow` adds a subtle continuous pulse, and `useGradientGlow` lerps the shadow copies between two colors for a rainbow trail effect.",
+ "design_language": "Bold display typography (default UnifrakturMaguntia blackletter at 160px) on a contrasting background, with CSS-variable-driven shadow copies that look like a kinetic extrusion or chromatic aberration. The aesthetic is striking and editorial — closer to generative poster art than typical UI.",
+ "aesthetic": "Display typography with mouse-reactive layered shadow glow, generative-poster feel.",
+ "components_breakdown": [
+  "Component — exported component that takes text, font, colors, glow, and animation props",
+  "Shadow copies — array of N (default 100) absolutely-positioned divs driven by injected CSS-variable-based stylesheet",
+  "Main text — h1 with role=heading aria-level=1, multi-layer text-shadow that follows pointer direction"
+ ],
+ "key_features": [
+  "Mouse / touch tracked direction vector with requestAnimationFrame smoothing and ease-back-to-center on leave",
+  "Configurable shadow copy count (default 100) for depth density",
+  "Optional gradient glow that lerps copy colors between glowStartColor and glowEndColor",
+  "Optional animated glow pulse (sine wave at 2Hz modulating shadow scale)",
+  "Configurable font (family, size, weight, style, letter-spacing, line-height)",
+  "Custom text, text color, background color, shadow color, blur, opacity, scale factor",
+  "Injects a scoped CSS class (mouse-text-shadow-copy) into document head once",
+  "Proper cleanup of animation frames and event listeners on unmount"
+ ],
+ "interactions": [
+  "Mouse / touch move inside the container sets a -1..1 direction vector",
+  "Shadow copies translate opposite to the cursor and scale slightly based on their index",
+  "Mouse / touch leave animates the direction vector smoothly back to zero",
+  "Optional animateGlow prop pulses the shadow scale continuously"
+ ],
+ "when_to_use": [
+  "Hero text on creative / portfolio sites where typography is the focal point",
+  "Editorial landing pages with bold display fonts and mouse-reactive motion",
+  "Generative-poster style sections that need a tactile, layered glow effect"
+ ],
+ "when_not_to_use": [
+  "Body text or long copy (the 100-copy technique is heavy and would be distracting)",
+  "Performance-sensitive pages (per-frame state updates and 100 absolutely-positioned divs)",
+  "Accessibility-critical contexts (no reduced-motion opt-out, heavy text-shadow could affect contrast)"
+ ],
+ "accessibility_notes": "The main text is a real `<h1 role=\"heading\" aria-level={1}>` so screen readers receive it correctly. The 100 shadow copies are marked `aria-hidden=\"true\"` so they are not announced. However, there is no `prefers-reduced-motion` opt-out for the animateGlow pulse.",
+ "customization_guide": "Tweak `text`, `font`, `textColor`, `backgroundColor`, `shadowColor`, `useGradientGlow` + `glowStartColor`/`glowEndColor`, `copies`, `glowBlur`, `glowOpacity`, `shadowScaleFactor`, and `animateGlow` props. The shadow-copy CSS is injected once globally; edit the `mouse-text-shadow-style` template literal to change the copy geometry. Lower the `copies` prop to reduce DOM weight if performance matters.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 271,
+ "tags": [
+  "text-animation",
+  "glow",
+  "hover-animation",
+  "typography",
+  "display",
+  "kinetic",
+  "shadow",
+  "gradient",
+  "editorial",
+  "mouse-tracking"
+ ],
+ "similar_components": [
+  "JurreHoutkamp/tilt-card",
+  "ElevenLabs/shimmering-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,110 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/celestial-ink-shader",
+ "name": "celestial-ink-shader",
+ "slug": "celestial-ink-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__celestial-ink-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/celestial-ink-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Fixed full-viewport Three.js background with a fragment shader that renders an ink-like FBM pattern (two octaves at 3x and 6x scale subtracted for detail) that rotates slowly over time. A cursor-following ripple (smoothstep 0.0-0.3) brightens the ink near the mouse, with a warm highlight (vec3(1,0.9,0.7)) appearing on the brightest patterns.",
+ "design_language": "Cosmic-ink aesthetic with a deep-purple-to-magenta palette (c1=vec3(0.1,0,0.2), c2=vec3(0.8,0.2,0.4)) mixed via smoothstep, plus a warm cream highlight vec3(1,0.9,0.7) that emerges on pow(smoothstep(0.6,0.8,pattern), 2). The rotation (t*0.5) gives a slow celestial swirl, and the cursor ripple adds an interactive bloom.",
+ "aesthetic": "Rotating cosmic-ink shader with cursor ripple and warm highlights.",
+ "components_breakdown": [
+  "CelestialInkShader — full-viewport Three.js plane with a fragment shader rendering two-octave FBM ink pattern, cursor ripple, slow rotation and warm highlights; full cleanup on unmount"
+ ],
+ "key_features": [
+  "Two-octave FBM ink pattern (fbm(p*3 + t) - fbm(p*6 - t*0.5) * 0.3) for layered detail",
+  "Cursor-following ripple via smoothstep(0.0, 0.3, distance) added to the pattern",
+  "Slow rotation via mat2(cos/sin) at angle t*0.5",
+  "Deep-purple-to-magenta palette mix via smoothstep(0.4, 0.6, pattern)",
+  "Warm cream highlight via pow(smoothstep(0.6, 0.8, pattern), 2.0)",
+  "Proper Three.js disposal (renderer, material, geometry, animation loop)"
+ ],
+ "interactions": [
+  "Mousemove updates the iMouse uniform, shifting the ripple center",
+  "Window resize updates renderer size and iResolution uniform"
+ ],
+ "when_to_use": [
+  "Cosmic or calligraphy-themed landing backdrops",
+  "Meditation or wellness apps wanting a calm, swirling ink",
+  "Sci-fi product heroes with a deep-purple palette",
+  "Portfolio pieces showcasing FBM + ripple shader craft"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices where 6-octave FBM is too costly",
+  "Light or editorial sites that clash with the purple/magenta palette",
+  "Accessibility-critical contexts (no pause control)"
+ ],
+ "accessibility_notes": "The container carries aria-label='Celestial Ink animated background' and pointerEvents:none, but the shader cannot be paused and prefers-reduced-motion is not honored.",
+ "customization_guide": "Ink colors (deep purple c1, magenta c2), highlight color (cream), FBM octave count (6), ripple radius (0.3) and rotation speed (0.5) are inline constants in the fragmentShader string. The container is fixed full-viewport with zIndex:-1; change those style values to embed it inline rather than as a fixed backdrop.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 170,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "webgl",
+  "ink",
+  "fbm-noise",
+  "interactive",
+  "dark-mode",
+  "generative",
+  "purple"
+ ],
+ "similar_components": [
+  "dhileepkumargm/digital-petals-shader",
+  "dhileepkumargm/celestial-bloom-shader",
+  "dhileepkumargm/celestial-sphere"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.1,0.0,0.2)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.8,0.2,0.4)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,0.9,0.7)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 3
+ }
+}

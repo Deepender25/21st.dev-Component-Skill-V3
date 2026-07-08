@@ -1,0 +1,82 @@
+{
+ "uid": "Edil-ozi/components/Edil-ozi/scroll-velocity",
+ "name": "scroll-velocity",
+ "slug": "scroll-velocity",
+ "author": "Edil-ozi",
+ "source_path": "components/Edil-ozi/Edil-ozi__scroll-velocity.tsx",
+ "url": "https://21st.dev/@Edil-ozi/components/scroll-velocity",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "Renders a horizontal marquee of repeated text or arbitrary children that scrolls continuously and accelerates based on the user's scroll velocity. As the page scrolls faster (up or down), the marquee speeds up proportionally and reverses direction when scrolling reverses; when scrolling stops, it returns to a steady baseline velocity.",
+ "design_language": "Brutalist-style typographic marquee with tight letter-spacing (-2px), uppercase, bold, oversized headline text. The visual treatment is intentionally raw and editorial, with no decorative chrome — letting the motion and type carry the design.",
+ "aesthetic": "Scroll-reactive typography marquee, editorial / brutalist kinetic banner.",
+ "components_breakdown": [
+  "ScrollVelocity — forwardRef wrapper that translates children horizontally based on scroll velocity",
+  "Internal move() — drives the marquee via requestAnimationFrame, factoring scroll velocity and direction"
+ ],
+ "key_features": [
+  "Continuous horizontal marquee with wrap-around positioning (wrap(0, -50, x))",
+  "Scroll velocity read via `useVelocity(scrollY)` and smoothed with `useSpring`",
+  "Direction reverses automatically when the user scrolls up vs down",
+  "Configurable baseline `velocity`, `movable` (always-move vs scroll-gated), and `clamp` modes",
+  "String children auto-repeat 5× to fill the marquee; array children render as-is",
+  "Tailwind-powered typography (uppercase, tight tracking, responsive text sizes)"
+ ],
+ "interactions": [
+  "Scrolling the page accelerates the marquee proportionally to scroll velocity",
+  "Reversing scroll direction reverses the marquee direction",
+  "When `movable` is false, motion only happens while the user is actively scrolling"
+ ],
+ "when_to_use": [
+  "Kinetic marketing hero with repeating brand or slogan text",
+  "Section divider bands that react to page scroll for tactile feedback",
+  "Portfolio / agency sites that want a brutalist editorial motion element",
+  "Anywhere a marquee should feel alive rather than loop at constant speed"
+ ],
+ "when_not_to_use": [
+  "Inside horizontally scrollable containers (the scroll listener reads `window.scrollY`)",
+  "Static contexts where the page itself doesn't scroll",
+  "Accessibility-sensitive areas where constant motion is problematic"
+ ],
+ "accessibility_notes": "The component renders text in spans inside motion.divs, so content remains available to screen readers, but the perpetual motion has no `prefers-reduced-motion` opt-out. Consider hiding or pausing for users with vestibular sensitivities.",
+ "customization_guide": "Tweak `velocity` for the baseline scroll speed and the `[0, 10000]` → `[0, 5]` mapping in `useTransform` to control how aggressively scroll velocity amplifies motion. Styling is via Tailwind on the inner motion.div; swap text sizes, tracking, and color there. To add gaps between items, change the `*:mr-6` utility.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 79,
+ "tags": [
+  "marquee",
+  "scroll-animation",
+  "velocity",
+  "typography",
+  "brutalist",
+  "editorial",
+  "framer-motion",
+  "kinetic",
+  "banner",
+  "motion"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,92 @@
+{
+ "uid": "lyanchouss/components/lyanchouss/processing-card",
+ "name": "processing-card",
+ "slug": "processing-card",
+ "author": "lyanchouss",
+ "source_path": "components/lyanchouss/lyanchouss__processing-card.tsx",
+ "url": "https://21st.dev/@lyanchouss/components/processing-card",
+ "preview_url": "https://cdn.21st.dev/lyanchouss/processing-card/default/preview.1756678017262.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-01T21:00:00.000000",
+ "original_prompt": null,
+ "what_it_does": "A processing status card for code-generation UIs: shows a 400px-tall dark inner panel with an ASCII LetterGlitch backdrop, radial blue glow, a custom 4-dot loader (or Monitor icon when idle), AnimatePresence-driven stage text (Initializing/Analyzing/Generating/Validating/Optimizing/Finalizing), and an ASCII progress bar with filled/empty blocks. Status can be queued/running/succeeded/failed and progress auto-increments while running.",
+ "design_language": "Dark dev-tool aesthetic: bg-[#0b0b0f] card with white/10 border, inner black panel with LetterGlitch ASCII backdrop (blue-tinted characters), radial blue glow, monospace ASCII progress bar (▓ filled, ░ empty), and a custom 4-dot CSS loader with translate3d animations.",
+ "aesthetic": "Dark code-generation processing card with ASCII glitch backdrop and progress bar.",
+ "components_breakdown": [
+  "ProcessingCard: default exported component managing displayProgress, currentStage, and the running interval",
+  "LetterGlitch: Canvas 2D ASCII character grid with random color/targetColor interpolation and smooth transitions",
+  "CustomLoader: 4-dot CSS loader with translate3d keyframes (loader-5-1 through loader-5-5)",
+  "AsciiProgressBar: 20-bar progress with filled ▓ and empty ░ blocks, motion.span per bar with staggered scale",
+  "processingStages: 6-stage lookup with minProgress thresholds"
+ ],
+ "key_features": [
+  "4 status modes (queued/running/succeeded/failed) with status-specific text",
+  "6 processing stages (initializing → finalizing) with progress thresholds",
+  "LetterGlitch Canvas 2D backdrop with blue-tinted ASCII characters and smooth color interpolation",
+  "Custom 4-dot CSS loader (loader-5) with translate3d scale keyframes",
+  "AsciiProgressBar with motion.span per bar and staggered scale animation on filled bars",
+  "Auto-incrementing progress while running (random 0.5-2.5 per 500ms, capped at progress+10 or 95)",
+  "AnimatePresence-driven stage text transitions (opacity + y)",
+  "Radial blue glow and gradient edge masks on the inner panel"
+ ],
+ "interactions": [
+  "Status prop drives the visual state (queued/running/succeeded/failed)",
+  "Progress auto-increments while running until 95% (100% on succeeded)",
+  "Stage text changes based on displayProgress threshold"
+ ],
+ "when_to_use": [
+  "AI code-generation UIs showing build progress",
+  "Long-running task cards with stage feedback",
+  "Developer tool dashboards with processing queues",
+  "Demo apps showcasing motion-rich loading states"
+ ],
+ "when_not_to_use": [
+  "Light-theme contexts (hard-coded dark palette)",
+  "Simple loading spinners (overkill for trivial waits)",
+  "Pages without framer-motion (the stage text and progress bars depend on it)"
+ ],
+ "accessibility_notes": "Status text is in a real <p>. Progress percentage is shown as text. The LetterGlitch canvas is decorative. No aria-live region for status changes — recommend adding aria-live='polite' on the status text. CustomLoader has no text alternative.",
+ "customization_guide": "Pass name (filename), status, progress (0-100), className. processingStages array can be customized for different stage labels/thresholds. Adjust LetterGlitch glitchColors for different palettes. CustomLoader CSS is injected once via a <style> tag with id 'loader-style'.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 407,
+ "tags": [
+  "card",
+  "processing",
+  "loader",
+  "ascii",
+  "glitch",
+  "progress",
+  "dark",
+  "developer",
+  "framer-motion",
+  "code-generation",
+  "ui",
+  "feedback"
+ ],
+ "similar_components": [
+  "lyanchouss/fallback-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

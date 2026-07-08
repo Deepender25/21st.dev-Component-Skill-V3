@@ -1,0 +1,91 @@
+{
+ "uid": "edwinvakayil/components/edwinvakayil/origin-button",
+ "name": "origin-button",
+ "slug": "origin-button",
+ "author": "edwinvakayil",
+ "source_path": "components/edwinvakayil/edwinvakayil__origin-button.tsx",
+ "url": "https://21st.dev/@edwinvakayil/components/origin-button",
+ "preview_url": "https://cdn.21st.dev/lyanchouss/origin-button/default/preview.1780693767860.png",
+ "video_url": "https://cdn.21st.dev/lyanchouss/origin-button/default/video.1780693767860.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 38,
+ "likes": 0,
+ "bookmarks": 274,
+ "created_at": "2026-06-05T21:09:32.026693",
+ "original_prompt": "",
+ "what_it_does": "A button that fills from the pointer's entry point (or the button center on keyboard focus) with an inverted-foreground circular ripple, swapping the text color to background. Tracks pressed and hovered state, supports a loading flag that disables interaction, and exposes a forwarded ref while preserving all native button event handlers.",
+ "design_language": "Material-ripple influenced flat minimalism rendered with Tailwind CSS variables defining a full light/dark token palette. Hairline 0.5px borders, rounded-xl surface, tight -0.02em tracking, and a single soft inverted fill create a near-paper feel rather than a heavy shadowed button.",
+ "aesthetic": "Modern SaaS UI button with a tactile ink-ripple hover; clean editorial Swiss tones in light, warm dark mode.",
+ "components_breakdown": [
+  "OriginButton — forwardRef button with pointer-tracked origin ripple, hover/press fill, loading/disabled state, keyboard activation",
+  "getCoverDiameter — computes ripple circle diameter to fully cover the button from a given origin",
+  "assignRef — merges forwarded ref with internal ref",
+  "hasTextContent — dev-only guard warning when no accessible name is supplied"
+ ],
+ "key_features": [
+  "Pointer-origin tracked circular fill animation via motion.span scale",
+  "Keyboard activation (Space/Enter) fills from button center",
+  "Loading and disabled states with aria-busy",
+  "ResizeObserver + document.fonts re-measuring to keep ripple coverage accurate",
+  "Full light/dark theme via inline CSS custom properties (--ic-* tokens)",
+  "Dev-only accessibility warning when no label/aria-label is present"
+ ],
+ "interactions": [
+  "Pointer enter/down updates ripple origin to cursor position and triggers fill",
+  "Pointer leave/up resets pressed state and reverts fill",
+  "Space/Enter keydown sets pressed state and fills from center",
+  "Focus-visible (keyboard) triggers the fill from center",
+  "whileTap scales button to 0.985 for tactile feedback",
+  "Blur clears pressed/hovered state"
+ ],
+ "when_to_use": [
+  "Primary CTA buttons in marketing or SaaS UIs needing a tactile hover reward",
+  "Forms and dashboards where a polished, accessible button with loading state is required",
+  "Anywhere you want a Material-style ripple without pulling in Material UI"
+ ],
+ "when_not_to_use": [
+  "Icon-only buttons without an accessible name (will spam the console in dev)",
+  "Designs requiring heavy 3D, gradient, or glassmorphic button styles",
+  "Projects that avoid framer-motion / motion runtime"
+ ],
+ "accessibility_notes": "Native <button> element with proper disabled handling, aria-busy on loading, focus-visible ring, and a dev-only warning when no accessible name is supplied. Keyboard Space/Enter activation is implemented at the JS level rather than relying solely on default click.",
+ "customization_guide": "Override the entire color palette by editing the inline --ic-* CSS variables in componentThemeClassName, or pass a className to tweak padding/height/border-radius. Animation duration and easing live in the FILL_DURATION and FILL_EASE constants; ripple color is bg-foreground so theme tokens drive it.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 304,
+ "tags": [
+  "button",
+  "ripple-fill",
+  "hover-animation",
+  "focus-visible",
+  "tactile",
+  "minimalist",
+  "framer-motion",
+  "dark-mode",
+  "cta",
+  "saas",
+  "accessible",
+  "loading-state"
+ ],
+ "similar_components": [
+  "edwinvakayil/new-button",
+  "edwinvakayil/the-button-group"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

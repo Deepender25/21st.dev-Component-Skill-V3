@@ -1,0 +1,89 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/calendar-planner",
+ "name": "calendar-planner",
+ "slug": "calendar-planner",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__calendar-planner.tsx",
+ "url": "https://21st.dev/@ruixenui/components/calendar-planner",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/calendar-planner/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/calendar-planner/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 16,
+ "likes": 0,
+ "bookmarks": 70,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A two-month calendar planner with month and year modes. Month mode shows two consecutive months side by side with 7×6 day grids (each day is a button with optional info note). Year mode shows a 3-column 12-year grid to jump. Header has prev/next chevrons and a clickable title that toggles modes. Controlled via value/onChange. Default year range 2000–2040.",
+ "what_it_does": "A two-month calendar planner with month and year modes. In month mode it renders two consecutive months side by side, each with a 7-column day grid (Su–Sa headers, leading padding for the first weekday, 14×14 day buttons with optional info note per date). In year mode it renders a 3-column 12-year grid to jump. The header has ChevronLeft/ChevronRight ghost buttons and a clickable title that toggles modes. Prev/Next step by 1 month in month mode or 12 years in year mode. Controlled via value/onChange. Default year range 2000–2040.",
+ "design_language": "Generous rounded-3xl border card w-[620px] with p-6. Day buttons are 14×14 with hover muted and selected state inverting to bg-foreground text-background. Info notes appear as 10px truncated muted text under the day number. Year grid buttons are h-12 in a 3-column gap-2 layout. Footer credits ruixen.com.",
+ "aesthetic": "Two-month calendar planner with month/year mode toggle",
+ "components_breakdown": [
+  "CalendarPlanner (named export): stateful card with mode (month/year) and cursor",
+  "Header: prev/next ghost Buttons + clickable title that toggles modes",
+  "renderMonthGrid: single-month 7-column grid with weekday headers, padding and day buttons",
+  "renderYearGrid: 3-column 12-year grid for jumping",
+  "Day button: 14×14 with date number + optional info note, selected state inverts colors"
+ ],
+ "key_features": [
+  "Two-month view (current + next month side by side)",
+  "Month/year mode toggle via clickable title",
+  "Per-date info notes (info prop keyed by yyyy-MM-dd)",
+  "Year mode: 3-column 12-year grid (jumps by 12)",
+  "Controlled via value + onChange",
+  "Configurable yearRange (default [2000, 2040])",
+  "Selected day inverts to bg-foreground text-background",
+  "Leading-day padding via getDay()",
+  "date-fns for month arithmetic and formatting"
+ ],
+ "interactions": [
+  "Click title: toggles between month and year modes",
+  "Click prev/next: steps month mode by 1 month or year mode by 12 years",
+  "Click day button: fires onChange with that Date",
+  "Click year button: sets cursor to that year and switches to month mode"
+ ],
+ "when_to_use": [
+  "Planner/scheduling UIs needing a two-month overview",
+  "Apps where per-date notes/events should be inline",
+  "Booking flows with quick year jumping"
+ ],
+ "when_not_to_use": [
+  "Mobile layouts — the w-[620px] card is desktop-only",
+  "Cases needing time-of-day selection",
+  "Apps already using react-day-picker or react-aria calendars"
+ ],
+ "accessibility_notes": "Day buttons are real <button> elements with text content. The weekday headers are static divs. The title toggle is a button with hover:underline. No aria-current on the selected day, and no aria-label on the prev/next icon buttons. Consider adding aria-label='Previous month'/'Next month'.",
+ "customization_guide": "Pass value, onChange, yearRange, info (Record of yyyy-MM-dd → string), and className. The card width (w-[620px]), day button size (h-14 w-14) and year button height (h-12) are Tailwind classes. The footer ruixen.com credit is hardcoded — remove if not wanted.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "date-fns"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 179,
+ "tags": [
+  "calendar",
+  "planner",
+  "two-month",
+  "date-picker",
+  "shadcn",
+  "date-fns",
+  "scheduling",
+  "month-year",
+  "form",
+  "admin"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

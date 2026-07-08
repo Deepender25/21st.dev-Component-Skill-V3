@@ -1,0 +1,92 @@
+{
+ "uid": "dgearsonu1/components/dgearsonu1/dashboard-configuration",
+ "name": "dashboard-configuration",
+ "slug": "dashboard-configuration",
+ "author": "dgearsonu1",
+ "source_path": "components/dgearsonu1/dgearsonu1__dashboard-configuration.tsx",
+ "url": "https://21st.dev/@authenticui/components/dashboard-configuration",
+ "preview_url": "https://cdn.21st.dev/dgearsonu1/dashboard-configuration/default/preview.1760093921358.png",
+ "video_url": "https://cdn.21st.dev/dgearsonu1/dashboard-configuration/default/video.1760093921358.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 8,
+ "likes": 0,
+ "bookmarks": 50,
+ "created_at": "2025-10-10T10:58:45.971363",
+ "original_prompt": "Dashboard Configuration\n\nToggle widget visibility and manage your dashboard layout settings.",
+ "what_it_does": "An animated dashboard layout configurator card — lets users toggle widget visibility via shadcn Checkboxes inside a 300px ScrollArea, with permanent widgets locked (disabled checkbox + primary-tinted label). Includes a 'Reset Layout to Default' button (RotateCcw icon, red hover). Item entrance is staggered via framer-motion AnimatePresence with x-translate fade-in. Controlled via availableWidgets, visibleWidgetIds, onVisibilityChange, and onLayoutReset props.",
+ "design_language": "Shadcn-style configuration card — Card with shadow-xl, CardHeader with primary LayoutGrid icon, ScrollArea for the widget list, hairline border-t divider before the reset button. Selected widgets render at full opacity with muted/70 hover; unselected widgets drop to opacity-70 with muted/50 hover.",
+ "aesthetic": "Enterprise dashboard config panel, shadcn-style settings card.",
+ "components_breakdown": [
+  "DashboardLayoutConfigurator — main exported component (via ExampleUsage default) with availableWidgets/visibleWidgetIds/onVisibilityChange/onLayoutReset/className props",
+  "DashboardWidget interface — exported type (id, title, description, isPermanent)",
+  "DashboardLayoutConfiguratorProps — exported props interface",
+  "itemVariants / buttonVariants — framer-motion variants for stagger + tap scale",
+  "mockWidgets — hardcoded 6-widget sample (Key Metrics permanent + 5 others)",
+  "ExampleUsage — demo wrapper with useState for visibleIds + alert on reset"
+ ],
+ "key_features": [
+  "Controlled widget visibility via visibleWidgetIds + onVisibilityChange callback",
+  "Permanent widgets (isPermanent flag) have disabled checkbox + primary-tinted label",
+  "Staggered entrance animation (0.05s per item) via framer-motion AnimatePresence",
+  "300px ScrollArea for long widget lists",
+  "Reset to default button with RotateCcw icon, red hover (bg-red-500/10, text-red-600)",
+  "Tap scale (0.98) on reset button via framer-motion whileTap",
+  "Built on shadcn Card/CardContent/CardHeader/Button/Checkbox/ScrollArea + lucide-react",
+  "Per-widget label + description in two-line layout"
+ ],
+ "interactions": [
+  "Click checkbox to toggle widget visibility (fires onVisibilityChange)",
+  "Permanent widgets: checkbox disabled, no toggle possible",
+  "Click 'Reset Layout to Default' button to fire onLayoutReset",
+  "Reset button has whileTap scale-0.98 micro-interaction",
+  "List items stagger-fade-in from x=-10 on mount"
+ ],
+ "when_to_use": [
+  "Dashboard settings panels letting users customize widget layout",
+  "Enterprise apps where power users need to hide/show widgets",
+  "Admin config UIs for analytics or monitoring dashboards",
+  "Personalization flows with a 'reset to default' escape hatch"
+ ],
+ "when_not_to_use": [
+  "Apps not using shadcn Card/Checkbox/ScrollArea primitives",
+  "Layout editors needing drag-and-drop reordering (this only toggles visibility)",
+  "Simple on/off feature toggles (a Checkbox list would suffice without the card chrome)"
+ ],
+ "accessibility_notes": "Checkboxes use shadcn Checkbox with proper id + label htmlFor association. Permanent widgets have disabled checkbox (aria-disabled via shadcn). Reset button has visible RotateCcw icon + text label. ScrollArea provides keyboard scroll. No explicit aria-live region for visibility changes — parent should announce.",
+ "customization_guide": "Pass availableWidgets (DashboardWidget[]), visibleWidgetIds (string[]), onVisibilityChange (newIds => void), onLayoutReset (() => void), and optional className. To add reordering, you'd need to extend the DashboardWidget interface with position/order and add drag handlers. Replace mockWidgets with your real widget catalog.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 204,
+ "tags": [
+  "dashboard",
+  "settings",
+  "configuration",
+  "widget-toggle",
+  "framer-motion",
+  "shadcn",
+  "lucide-icons",
+  "scroll-area",
+  "checkbox",
+  "enterprise",
+  "minimalist"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

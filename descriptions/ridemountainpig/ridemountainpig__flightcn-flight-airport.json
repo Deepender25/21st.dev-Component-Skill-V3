@@ -1,0 +1,98 @@
+{
+ "uid": "ridemountainpig/components/ridemountainpig/flightcn-flight-airport",
+ "name": "FlightAirport",
+ "slug": "FlightAirport",
+ "author": "ridemountainpig",
+ "source_path": "components/ridemountainpig/ridemountainpig__flightcn-flight-airport.tsx",
+ "url": "https://21st.dev/@ridemountainpig/components/FlightAirport",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A large React + MapLibre GL component library that renders an interactive flight-tracking map focused on airports. It includes a Map context, MapMarker/MarkerPopup/MarkerTooltip/MarkerLabel primitives, MapControls (zoom in/out, locate, maximize, compass), MapPopup, MapRoute, MapClusterLayer, an airports registry with resolver, theme detection (light/dark via document class or system), airport-marker deduplication across multiple owners, and the exported FlightAirport component that ties everything together.",
+ "design_language": "Cartographic dark/light map design using CARTO dark-matter and positron basemap styles. Markers, popups, and tooltips follow a modern map-SDK aesthetic with rounded controls and lucide-react icons (X, Minus, Plus, Locate, Maximize, Loader2).",
+ "aesthetic": "Flight-tracking map SDK with airport markers and clustering.",
+ "components_breakdown": [
+  "Map (forwardRef): core MapLibre wrapper with viewport tracking and theme detection.",
+  "MapMarker / MarkerContent / DefaultMarkerIcon: marker primitives with optional popup/tooltip/label.",
+  "MapPopup / MarkerPopup / MarkerTooltip / MarkerLabel: popup and label primitives.",
+  "MapControls / ControlGroup / ControlButton / CompassButton: zoom/locate/maximize/compass controls.",
+  "MapRoute: route line layer.",
+  "MapClusterLayer: clustering layer for dense markers.",
+  "airports registry + resolveAirport / getAirportInfo / normalizeAirportRefKey / safeResolveAirport: airport lookup helpers.",
+  "useFlightMapTheme / useAirportMarkerVisibility: theme and marker-visibility hooks.",
+  "airportMarkerDedup* utilities: per-map marker ownership tracking via WeakMap.",
+  "FlightAirport (exported): top-level airport map component."
+ ],
+ "key_features": [
+  "MapLibre GL integration with CARTO dark-matter / positron styles",
+  "Automatic light/dark theme detection via document class or system preference",
+  "Airport registry with IATA/ICAO code or [lat,lng] ref resolution",
+  "Airport-marker deduplication across multiple component owners (WeakMap-based)",
+  "Clustering layer for dense markers",
+  "Built-in map controls: zoom in/out, locate, maximize, compass reset",
+  "Marker popups, tooltips and labels",
+  "Custom DefaultLoader while map loads"
+ ],
+ "interactions": [
+  "Drag/pan/zoom the map (MapLibre defaults)",
+  "Click airport marker: opens popup/tooltip",
+  "Click zoom/locate/maximize/compass buttons: respective map actions",
+  "Theme changes on document class mutation (e.g. next-themes toggle)"
+ ],
+ "when_to_use": [
+  "Flight tracking dashboards",
+  "Airport search / discovery UIs",
+  "Travel apps needing an interactive airport map",
+  "Aviation analytics platforms"
+ ],
+ "when_not_to_use": [
+  "Apps without a MapTiler/CARTO API setup (uses CARTO public styles by default)",
+  "Pages where a static map image would suffice",
+  "Mobile contexts with strict bundle-size budgets (MapLibre is heavy)"
+ ],
+ "accessibility_notes": "MapLibre canvas is interactive but not keyboard-navigable by default. Control buttons are real <button> elements with lucide icons but lack explicit aria-labels in the source. Marker popups need ARIA wiring for screen reader announcement.",
+ "customization_guide": "Pass airports as refs (IATA/ICAO strings or [lat,lng] tuples). Override defaultStyles to point at custom MapLibre style JSONs. Theme can be forced via the theme prop or auto-detected. The airports registry can be extended with new entries.",
+ "dependencies": {
+  "runtime": [
+   "maplibre-gl",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 3090,
+ "tags": [
+  "map",
+  "maplibre",
+  "flight-tracking",
+  "airport",
+  "aviation",
+  "dark-mode",
+  "clustering",
+  "interactive",
+  "data-visualization",
+  "geospatial"
+ ],
+ "similar_components": [
+  "ridemountainpig/flightcn-flight-route",
+  "ridemountainpig/flightcn-flight-routes",
+  "ridemountainpig/flightcn-satellite-orbit"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

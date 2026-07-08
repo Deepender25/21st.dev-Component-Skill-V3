@@ -1,0 +1,96 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/fluid-canvas",
+ "name": "fluid-canvas",
+ "slug": "fluid-canvas",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__fluid-canvas.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/fluid-canvas",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a 600x400 glassmorphic canvas card running a real-time Navier-Stokes fluid simulation. As the user moves the mouse over the canvas, density and velocity are injected at the cursor position, producing flowing blue-to-cyan fluid that dissipates over time. The card has a smooth opacity fade-in on hover, a radial white glow at the cursor, glass highlight overlays, and a scale/lift transform on hover.",
+ "design_language": "Glassmorphic fluid-sim canvas — linear-gradient dark background, hairline white border, backdrop-blur highlight, edge inset shadow, and a per-pixel HSL color mapping (hue 180+temp*60 for blue-to-cyan) with density-driven alpha. The simulation implements stable fluids (diffuse → project → advect → project) with temperature-driven buoyancy for upward convection.",
+ "aesthetic": "Real-time fluid simulation canvas with glassmorphic frame.",
+ "components_breakdown": [
+  "FluidCanvas (named export): main component accepting width, height, viscosity, className props",
+  "Grid state: 128x128 Float32Arrays for velocityX/Y, velocityX0/Y0, density, density0, temperature",
+  "addDensity: radial 6-cell density + temperature injection at cursor",
+  "addVelocity: radial 4-cell velocity injection based on mouse delta",
+  "setBoundary: reflects velocity at edges based on boundary type",
+  "linearSolve: 8-iteration Gauss-Seidel solver for diffusion/projection",
+  "diffuse/project/advect: standard stable-fluids steps",
+  "step: full simulation step with viscosity, density diffusion, temperature buoyancy",
+  "render: per-pixel HSL color mapping with alpha, glow overlay at cursor",
+  "Opacity fade: 16ms interval step (0.05) toward target (1 hover, 0 leave)"
+ ],
+ "key_features": [
+  "Full Navier-Stokes stable fluids simulation (diffuse/project/advect)",
+  "128x128 grid with Float32Arrays for performance",
+  "Mouse-driven density + velocity injection (radial falloff)",
+  "Temperature-driven buoyancy (upward convection)",
+  "Per-pixel HSL color mapping (hue 180+temp*60, blue-to-cyan)",
+  "Density-driven alpha with smooth opacity fade on hover",
+  "8-iteration Gauss-Seidel linear solver",
+  "Radial white glow at cursor (mixBlendMode screen) when opacity > 0.5",
+  "Glassmorphic card with backdrop-blur, edge inset shadow, scale/lift on hover",
+  "Simulation only steps when hovered (performance optimization)",
+  "Density/temperature decay (0.995/0.998) for natural dissipation"
+ ],
+ "interactions": [
+  "Hover canvas: opacity fades in, card scales 1.01 + lifts -3px, simulation steps run",
+  "Move mouse: density + velocity injected at cursor, fluid flows",
+  "Leave: opacity fades out, simulation pauses"
+ ],
+ "when_to_use": [
+  "Hero sections wanting a real-time fluid simulation",
+  "Creative agency or portfolio backgrounds",
+  "Demo of WebGL-free stable fluids in Canvas 2D"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages (128x128 grid + per-pixel render every frame)",
+  "Mobile contexts (heavy CPU/GPU usage)",
+  "Apps where the fluid visual doesn't fit the brand"
+ ],
+ "accessibility_notes": "The canvas is purely decorative with no aria-label or role. The fluid is mouse-only. No keyboard interaction. Consider respecting prefers-reduced-motion by pausing the simulation. The card has no focus state.",
+ "customization_guide": "Pass width, height, viscosity (default 0.00008), className via props. Grid size (128) is hardcoded in gridRef. Color mapping (hue 180+temp*60) is in render — change base hue for different palette. The density injection amount (15), velocity multiplier (0.08), and decay rates (0.995/0.998) are tunable.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 436,
+ "tags": [
+  "canvas",
+  "fluid-simulation",
+  "navier-stokes",
+  "interactive",
+  "cursor",
+  "glassmorphism",
+  "generative",
+  "background-effect",
+  "physics",
+  "premium"
+ ],
+ "similar_components": [
+  "jatin-yadav05/SmokeCard",
+  "jatin-yadav05/old-television-shader",
+  "jatin-yadav05/pixel-trail"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

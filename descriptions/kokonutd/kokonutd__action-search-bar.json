@@ -1,0 +1,90 @@
+{
+ "uid": "kokonutd/components/kokonutd/action-search-bar",
+ "name": "ActionSearchBar",
+ "slug": "action-search-bar",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__action-search-bar.tsx",
+ "url": "https://21st.dev/@kokonutd/components/action-search-bar",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/action-search-bar/default/preview.1737986716282.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 483,
+ "likes": 29,
+ "bookmarks": 974,
+ "created_at": "2025-01-24T15:14:43.189184",
+ "original_prompt": "Action search bar inspired from Raycast",
+ "what_it_does": "Renders a Raycast-style command search bar with a debounced (200ms) query, a sticky input header, an animated dropdown of filtered actions (label/icon/description/shortcut/end-tag), and a footer hint ('Press ⌘K to open commands / ESC to cancel'). The input's right-side icon swaps between Search and Send via Framer Motion AnimatePresence (popLayout) based on query length. 5 sample actions ship (Book tickets, Summarize, Screen Studio, Talk to Jarvis, Translate).",
+ "design_language": "Raycast-inspired minimal command palette — sticky header label + small input with an animated swap-in/out icon at right, a bordered dropdown of action rows with colored lucide icons, shortcut hints (⌘K), and end-tags (Agent/Command/Application/Active). White/dark adaptive surfaces with gray-200/zinc-900 hovers.",
+ "aesthetic": "Raycast-inspired command search palette with animated icon swap and staggered dropdown.",
+ "components_breakdown": [
+  "useDebounce (internal hook) — generic T debouncer with configurable delay (default 500ms, used at 200ms)",
+  "ActionSearchBar (named export) — composes the labeled input, debounced filter, AnimatePresence dropdown with staggered item variants, and footer hint",
+  "Action (exported interface) — id/label/icon/description?/short?/end? shape",
+  "allActions (internal) — 5 sample actions with colored lucide icons (PlaneTakeoff, BarChart2, Video, AudioLines, Globe)"
+ ],
+ "key_features": [
+  "200ms debounced query filtering on action.label (case-insensitive includes)",
+  "Sticky input header that stays pinned while results scroll",
+  "AnimatePresence (popLayout) Search↔Send icon swap on query length change",
+  "Staggered dropdown reveal (container hidden→show with height + staggerChildren 0.1)",
+  "Per-action icon (colored lucide), label, description, shortcut (⌘K), and end tag (Agent/Command/Application/Active)",
+  "Footer hint row with ⌘K + ESC affordances",
+  "Selected action collapses the dropdown"
+ ],
+ "interactions": [
+  "Type — debounced filter updates the result list",
+  "Focus input — resets selectedAction, opens dropdown",
+  "Blur input — closes dropdown after 200ms delay (so click events fire first)",
+  "Click a result row — sets selectedAction, dropdown collapses",
+  "Hover result row — bg gray-200 dark:zinc-900"
+ ],
+ "when_to_use": [
+  "Raycast/Spotlight-style command palettes",
+  "In-app search for actions/commands",
+  "Any debounced search with a rich result list"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn Input + Framer Motion + cn utility",
+  "Pages where you need real keyboard navigation (arrow keys + Enter) — only mouse click is wired"
+ ],
+ "accessibility_notes": "Input has a real <label> htmlFor='search'. Result rows are <li> with onClick but no role='option' or keyboard handler — not screen-reader-friendly as a listbox. ⌘K and ESC hints are decorative (no actual keyboard shortcuts wired). AnimatePresence icon swap is fine for AT since both states are decorative.",
+ "customization_guide": "Pass an actions: Action[] prop to swap the action list (defaults to allActions). Each Action has id/label/icon (ReactNode)/description?/short?/end?. The debounce delay (200ms) is in the useDebounce call. Stagger timings (container height 0.4s, item y 20→0 0.3s) are in the variants objects. Filter logic matches label only — extend to description/end for broader search.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 282,
+ "tags": [
+  "search-bar",
+  "command-palette",
+  "raycast",
+  "debounce",
+  "framer-motion",
+  "shadcn",
+  "dropdown",
+  "animated",
+  "tailwind",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "kokonutd/v0-ai-chat",
+  "kokonutd/ai-input-with-search",
+  "kokonutd/action-search-bar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,88 @@
+{
+ "uid": "trophyso/components/trophyso/leaderboard-podium",
+ "name": "leaderboard-podium",
+ "slug": "leaderboard-podium",
+ "author": "trophyso",
+ "source_path": "components/trophyso/trophyso__leaderboard-podium.tsx",
+ "url": "https://21st.dev/@trophyso/components/leaderboard-podium",
+ "preview_url": "https://cdn.21st.dev/larsen66/leaderboard-podium/default/preview.1779977401977.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 19,
+ "likes": 0,
+ "bookmarks": 75,
+ "created_at": "2026-05-28T14:10:06.094268",
+ "original_prompt": "",
+ "what_it_does": "Renders a top-three podium visualization from a rankings array, reordering entrants into the classic 2nd-1st-3rd layout with descending podium block heights. Each position gets a crown-colored avatar (or image fallback), name, optional value, and a colored podium block whose height encodes rank (1st tallest). Supports size variants (sm/default/lg) and three medal styles (classic/modern/minimal).",
+ "design_language": "Olympic-podium metaphor with cva-driven size variants and rank-tinted color tokens (rank-1/2/3) shared across podium blocks, rings, and crown badges. Uses rounded-t-lg blocks with subtle background tints and per-rank ring colors. Avatar with crown badge sits above each block; minimal style hides the crown badge for an austere look.",
+ "aesthetic": "Celebratory esports/fantasy-sports podium, gold-silver-bronze medal hierarchy.",
+ "components_breakdown": [
+  "LeaderboardPodium (forwardRef) — main podium renderer",
+  "podiumVariants (cva) — size variant helper (sm/default/lg) controlling gap",
+  "PODIUM_CONFIG — per-rank (1/2/3) configuration of icon, colors, and height",
+  "LeaderboardRanking type — top-3 input shape"
+ ],
+ "key_features": [
+  "Automatic reordering to 2-1-3 podium layout",
+  "Three size variants (sm, default, lg) affecting avatar/icon/text/block dimensions",
+  "Three medal styles: classic (crown badge + rounded-t-lg block), modern (rounded-t-xl), minimal (no crown badge)",
+  "Avatar image fallback via pravatar.cc when avatarUrl is missing",
+  "Crown-colored ring and background per rank tier",
+  "Optional showValue/showAvatar toggles"
+ ],
+ "interactions": [
+  "Hover/active states are not implemented — purely presentational",
+  "Triggered via parent passing rankings data; no internal state"
+ ],
+ "when_to_use": [
+  "End-of-tournament celebration screens showing top three",
+  "Hero moments above full leaderboard tables",
+  "Marketing showcases of competition winners",
+  "Mobile-friendly alternatives to wide rankings lists"
+ ],
+ "when_not_to_use": [
+  "Showing more than three positions — it strictly slices to top 3",
+  "Detailed stats per user — this is a visual flourish, not a data table",
+  "Environments without network access (avatar fallback hits pravatar.cc)"
+ ],
+ "accessibility_notes": "Uses role=list/listitem with descriptive aria-labels per position including rank, name, and value. Decorative crown badges and podium blocks are aria-hidden. No keyboard interactions since it's presentational.",
+ "customization_guide": "Swap rank color tokens (rank-1/2/3) in your theme for gold/silver/bronze or other palette. Size variants are pre-baked; for custom sizes you'd extend podiumVariants and the size maps. Medal style prop toggles crown-badge visibility and block corner radius. Avatar fallback URL is hardcoded to pravatar.cc — replace if you need offline-friendly initials.",
+ "dependencies": {
+  "runtime": [
+   "class-variance-authority",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 257,
+ "tags": [
+  "leaderboard",
+  "podium",
+  "gamification",
+  "ranking",
+  "celebration",
+  "cva-variants",
+  "trophy",
+  "crown",
+  "dashboard",
+  "trophyso"
+ ],
+ "similar_components": [
+  "trophyso/leaderboard-rankings",
+  "trophyso/leaderboard-card",
+  "trophyso/achievement-badge"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,84 @@
+{
+ "uid": "skyleen77/components/skyleen77/animated-tabs",
+ "name": "animated-tabs",
+ "slug": "animated-tabs",
+ "author": "skyleen77",
+ "source_path": "components/skyleen77/skyleen77__animated-tabs.tsx",
+ "url": "https://21st.dev/@animate-ui/components/animated-tabs",
+ "preview_url": "https://cdn.21st.dev/larsen66/animated-tabs/default/preview.1750171116391.png",
+ "video_url": "https://cdn.21st.dev/larsen66/animated-tabs/default/video.1750171116391.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 42,
+ "likes": 0,
+ "bookmarks": 49,
+ "created_at": "2025-06-17T14:38:42.711965",
+ "original_prompt": "Here is animated tabs modern ui component",
+ "what_it_does": "A fully bespoke animated Tabs system (no Radix dependency) where a shared MotionHighlight slides a background pill between active triggers via layoutId. The Tabs root supports controlled or uncontrolled usage, auto-selects the first registered trigger on mount, and the TabsContents region animates the active panel in/out with a spring height/opacity transition. MotionHighlight is reusable and supports both 'children' and 'parent' modes with hover, disabled, and exitDelay options, and recomputes bounds on scroll for parent mode.",
+ "design_language": "Shadcn-flavored modern tab bar: bg-muted rounded-lg container with bg-background shadow-sm active pill that springs between triggers. TabsContent panels use a spring height-auto + opacity reveal consistent with the rest of the animate-ui family.",
+ "aesthetic": "Polished animated design-system tabs with sliding layoutId indicator.",
+ "components_breakdown": [
+  "MotionHighlight — context provider tracking activeValue + bounds; in 'children' mode a single motion.div glides via layoutId between MotionHighlightItem children",
+  "MotionHighlightItem — wrapper that registers its bounds and value with the parent highlight",
+  "Tabs / TabsList / TabsTrigger / TabsContents / TabsContent — bespoke tab primitives with controlled or uncontrolled support",
+  "useTabs / useMotionHighlight — context hooks with helpful errors",
+  "Component — default export wiring a demo of the tabs API"
+ ],
+ "key_features": [
+  "Sliding layoutId highlight that springs between active triggers (stiffness 200, damping 25)",
+  "Controlled (value + onValueChange) or uncontrolled (defaultValue) usage",
+  "Auto-selects the first registered trigger on mount when uncontrolled",
+  "MotionHighlight reusable in 'parent' mode (computes bounds from a container rect) or 'children' mode (layoutId glide)",
+  "Parent mode re-renders bounds on scroll so the highlight stays aligned",
+  "TabsContents uses spring height-auto + opacity reveal (stiffness 300, damping 30, bounce 0)"
+ ],
+ "interactions": [
+  "Click a tab trigger — handleValueChange fires and the highlight glides to it",
+  "Hover a trigger — optional hover-mode highlight (configurable)",
+  "Tap a trigger — whileTap scale 0.95 press feedback"
+ ],
+ "when_to_use": [
+  "Settings panels or dashboards with sectioned content needing an animated tab bar",
+  "Design systems that want a reusable MotionHighlight primitive beyond tabs",
+  "Any UI where a sliding active-state pill sells the polish"
+ ],
+ "when_not_to_use": [
+  "Bundle-size-sensitive apps that don't already ship framer-motion",
+  "Simple horizontal nav where a CSS-only indicator suffices",
+  "Apps that need full Radix Tabs semantics — this is a custom implementation"
+ ],
+ "accessibility_notes": "Triggers use role=\"tab\" and the list uses role=\"tablist\", but the implementation does not wire arrow-key keyboard navigation between tabs or aria-controls/aria-selected associations, so screen reader users get partial semantics only.",
+ "customization_guide": "Use the Tabs, TabsList, TabsTrigger, TabsContents, TabsContent exports directly. Override the active pill style via TabsList's activeClassName, and tune the spring via the transition prop. The MotionHighlight primitive is exported separately for use in nav bars, lists, etc.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 851,
+ "tags": [
+  "tabs",
+  "animated",
+  "framer-motion",
+  "motion",
+  "shadcn",
+  "layout-animation",
+  "spring",
+  "design-system",
+  "interactive",
+  "modern"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,107 @@
+{
+ "uid": "ephraimduncan/components/ephraimduncan/share-dialog",
+ "name": "share-dialog",
+ "slug": "share-dialog",
+ "author": "ephraimduncan",
+ "source_path": "components/ephraimduncan/ephraimduncan__share-dialog.tsx",
+ "url": "https://21st.dev/@ephraimduncan/components/share-dialog",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-05T19:47:40.894812",
+ "original_prompt": "",
+ "what_it_does": "A self-contained 'Share & Collaborate' dialog with a Share trigger button, a comments-enabled Switch, a read-only share-link Input with a copy-to-clipboard button that swaps between CopyIcon and CheckIcon with a tooltip, and 'Copy Link' + 'Preview' action buttons. Uses navigator.clipboard.writeText and shows a 'Copied!' tooltip for 1.5s.",
+ "design_language": "Standard shadcn share dialog: bg-black/50 overlay, max-w-md content, comments toggle with Switch, read-only Input with an inset copy button (absolute positioned, e-9 padding), Tooltip with arrow, and a two-button footer. Uses lucide-react Share2, Copy, Check, Link, ExternalLink, and X icons.",
+ "aesthetic": "Modern SaaS share / collaborate dialog; clean, clipboard-aware, accessible.",
+ "components_breakdown": [
+  "Dialog09 (default export) — share dialog with comments Switch, share-link Input with copy button, and Copy Link + Preview actions",
+  "Button — inline shadcn Button with cva variants and asChild via Slot",
+  "Dialog / DialogTrigger / DialogPortal / DialogClose / DialogOverlay / DialogContent / DialogHeader / DialogTitle — inline shadcn Dialog primitives on Radix DialogPrimitive",
+  "Input — inline shadcn Input",
+  "Label — inline shadcn Label on Radix LabelPrimitive",
+  "Switch — inline shadcn Switch on Radix SwitchPrimitive",
+  "TooltipProvider / Tooltip / TooltipTrigger / TooltipContent — inline shadcn Tooltip primitives on Radix TooltipPrimitive with arrow"
+ ],
+ "key_features": [
+  "Self-contained — all shadcn primitives defined inline",
+  "Controlled dialog open state (default open=true for demo)",
+  "Comments toggle via Radix Switch",
+  "Read-only share-link Input with copy-to-clipboard button",
+  "Copy button swaps CopyIcon ↔ CheckIcon with scale/opacity transition",
+  "Tooltip on copy button shows 'Copy to clipboard' / 'Copied!' for 1.5s",
+  "'Copy Link' and 'Preview' action buttons",
+  "navigator.clipboard.writeText for clipboard",
+  "Tooltip with arrow and slide-in animation per side",
+  "cva-driven Button variants"
+ ],
+ "interactions": [
+  "Click Share trigger opens the dialog",
+  "Click copy button writes the link to clipboard and shows CheckIcon + 'Copied!' tooltip for 1.5s",
+  "Click 'Copy Link' also copies the link",
+  "Click 'Preview' (no handler wired)",
+  "Toggle the comments Switch",
+  "Esc or overlay click closes the dialog"
+ ],
+ "when_to_use": [
+  "Share / collaborate dialogs in SaaS apps",
+  "Anywhere users need to copy a share link with visual feedback",
+  "Prototyping with a self-contained file (no external imports)"
+ ],
+ "when_not_to_use": [
+  "Production with an existing shadcn primitive set (use external imports instead of inline)",
+  "Apps without HTTPS (navigator.clipboard requires secure context)",
+  "Cases needing permission-level sharing (only a single toggle is included)"
+ ],
+ "accessibility_notes": "Built on Radix Dialog (role=dialog, focus trap, Esc) and Radix Tooltip (proper hover/focus open). The copy button has aria-label that updates to 'Copied' when copied. The Switch is a Radix Switch with proper role. The Label is sr-only for the share link input. The CheckIcon and CopyIcon are aria-hidden.",
+ "customization_guide": "Edit the dialog title, description, share-link value, and button copy. Wire up the Switch and Preview button handlers. The inline primitives can be replaced with imports from your shadcn ui/* components. The default open=true is for demo — change to false for normal use.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "class-variance-authority",
+   "@radix-ui/react-slot",
+   "@radix-ui/react-dialog",
+   "@radix-ui/react-tooltip",
+   "@radix-ui/react-switch",
+   "@radix-ui/react-label",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 395,
+ "tags": [
+  "dialog",
+  "share",
+  "clipboard",
+  "switch",
+  "tooltip",
+  "shadcn",
+  "radix-ui",
+  "lucide-react",
+  "saas",
+  "self-contained",
+  "accessible",
+  "collaborate"
+ ],
+ "similar_components": [
+  "ephraimduncan/dialog",
+  "ephraimduncan/dialog-1",
+  "ephraimduncan/dialog-modal"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

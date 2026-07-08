@@ -1,0 +1,85 @@
+{
+ "uid": "voxlet-ui/components/voxlet-ui/magic-wand",
+ "name": "magic-wand",
+ "slug": "magic-wand",
+ "author": "voxlet-ui",
+ "source_path": "components/voxlet-ui/voxlet-ui__magic-wand.tsx",
+ "url": "https://21st.dev/@voxlet-ui/components/magic-wand",
+ "preview_url": "https://cdn.21st.dev/0b1d0c1b-772c-4ab6-a3eb-1f90f48cd97f/default/preview/1737580837528.png",
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 247,
+ "likes": 7,
+ "bookmarks": 16,
+ "created_at": "2025-01-22T19:40:37.554894",
+ "original_prompt": "Magic wand tile reveal",
+ "what_it_does": "A 'magic wand reveals content' interaction: a vertical wand (10vmin wide, aspect 1:10) follows the mouse with spring physics and slight rotation, while each `MagicWandTile` progressively reveals its image with opacity and blur based on how close the mouse is to the tile's left edge. A React Context shares mouse position between the container and all tiles.",
+ "design_language": "Skeuomorphic wand — dark gradient body (rgb(26,24,28) → rgb(42,40,44)) with a white-silver tip cap. Tiles are dark slate (rgb(31,41,55)) rounded squares with inset highlight shadow; image is absolutely positioned and revealed via opacity + dynamic blur.",
+ "aesthetic": "playful mouse-follow reveal effect, magical UI demo",
+ "components_breakdown": [
+  "MagicWandContainer — context provider, mousemove listener, spring-driven wand motion.div",
+  "Wand body — gradient-filled motion.div with capped top section",
+  "MagicWandTile — context consumer, computes opacity/blur from mouse-vs-tile-rect",
+  "MagicWandContext (internal) — exposes mousePosition to tiles"
+ ],
+ "key_features": [
+  "Framer Motion `useSpring` for wand position (damping 25, stiffness 200)",
+  "Wand position is offset from raw cursor (`x * 1.3 + innerWidth * -0.15`) for parallax feel",
+  "Wand rotates ±10° based on cursor x-position",
+  "Tile reveal: opacity = mouseX/width, blur = (1 - opacity) * 10px",
+  "Configurable per-tile icon (LucideIcon or IconConfig)"
+ ],
+ "interactions": [
+  "Move mouse — wand springs toward modified cursor position",
+  "Mouse approaches tile left edge — image gradually de-blurs and fades in"
+ ],
+ "when_to_use": [
+  "Hero or showcase sections where revealing content feels magical",
+  "Portfolio pages with multiple image tiles",
+  "Playful product pages that emphasize interactivity"
+ ],
+ "when_not_to_use": [
+  "Touch-only devices — mousemove doesn't fire reliably on touch",
+  "Performance-critical pages with many tiles — getBoundingClientRect per tile per mousemove",
+  "Accessibility-required content — hidden until mouse moves"
+ ],
+ "accessibility_notes": "The wand is purely decorative (`pointer-events-none`). Tiles start at opacity 0 which hides content from sighted users without a mouse — provide a fallback reveal (e.g., on focus or initial mount).",
+ "customization_guide": "Pass `image` and optional `icon` to each MagicWandTile. Override the wand body gradient via the inline style on motion.div. The reveal formula uses tile-relative mouse X — adjust the multipliers in `updateTileState` for different reveal curves.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 177,
+ "tags": [
+  "magic-wand",
+  "mouse-follow",
+  "reveal",
+  "framer-motion",
+  "spring",
+  "interactive",
+  "playful",
+  "tile",
+  "blur",
+  "context"
+ ],
+ "similar_components": [
+  "victorwelander/gooey-text-morphing",
+  "waleedkibhen/progressive-blur-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

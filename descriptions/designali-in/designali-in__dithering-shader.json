@@ -1,0 +1,94 @@
+{
+ "uid": "designali-in/components/designali-in/dithering-shader",
+ "name": "dithering-shader",
+ "slug": "dithering-shader",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__dithering-shader.tsx",
+ "url": "https://21st.dev/@aliimam/components/dithering-shader",
+ "preview_url": "https://cdn.21st.dev/designali-in/dithering-shader/default/preview.1755486352940.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 1740,
+ "likes": 0,
+ "bookmarks": 2010,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "A WebGL2-based dithering shader component that renders one of 7 procedural shape patterns (simplex noise, warp, dots, sine wave, ripple, swirl, sphere) pixelized and thresholded against one of 4 dithering modes (random hash, 2×2, 4×4, 8×8 Bayer matrix). Accepts width/height/colorBack/colorFront/shape/type/pxSize/speed props, compiles shaders, and runs a rAF loop advancing time uniform.",
+ "design_language": "Retro computer-graphics dithering aesthetic — pixelized monochrome (or two-color) procedural shapes overlaid with Bayer matrix halftone patterns. Evokes 90s-era demoscene or print-screen previews.",
+ "aesthetic": "Retro dithering / halftone shader art with multiple shape modes.",
+ "components_breakdown": [
+  "DitheringShader: client component accepting width/height/colors/shape/type/pxSize/speed props.",
+  "DitheringShapes / DitheringTypes enums: 7 shape modes (simplex, warp, dots, wave, ripple, swirl, sphere) × 4 dither types (random, 2x2, 4x4, 8x8).",
+  "GLSL utilities: declarePI, proceduralHash11, proceduralHash21, simplexNoise (snoise).",
+  "Vertex shader (GLSL ES 3.00): trivial passthrough.",
+  "Fragment shader (GLSL ES 3.00): per-shape procedural pattern, then Bayer matrix dithering + threshold step.",
+  "createShader / createProgram / hexToRgba: WebGL2 boilerplate.",
+  "Animation loop: rAF advancing u_time by speed, draws two triangles."
+ ],
+ "key_features": [
+  "WebGL2 with GLSL ES 3.00 shaders",
+  "7 procedural shape modes (simplex, warp, dots, wave, ripple, swirl, sphere)",
+  "4 dithering types (random hash, 2×2, 4×4, 8×8 Bayer matrices)",
+  "Pixelization via u_pxSize uniform (floor quantization in fragment shader)",
+  "Hex-to-RGBA helper for colorBack/colorFront props",
+  "Speed prop controls animation rate; speed=0 stops animation"
+ ],
+ "interactions": [
+  "Passive — no user-input hooks; purely time-driven"
+ ],
+ "when_to_use": [
+  "Retro-themed hero backgrounds or product showcases",
+  "Generative-art installations needing multiple visual modes",
+  "Print-design or zine-inspired websites leaning into halftone aesthetics"
+ ],
+ "when_not_to_use": [
+  "Apps needing WebGL2 (Safari < 15 lacks support; component logs error)",
+  "Mobile contexts — full-canvas dithering at high resolution is GPU-heavy",
+  "Sections where the dithering pattern competes with text"
+ ],
+ "accessibility_notes": "Pure decorative canvas; no semantics, no aria. Wrap with aria-hidden and provide static alternative for screen readers.",
+ "customization_guide": "Pass shape (one of DitheringShapes keys) and type (one of DitheringTypes keys) props to switch modes at runtime. colorBack and colorFront accept hex strings. pxSize controls pixelization block size. speed=0 freezes the animation. The shape math in the fragment shader is fully editable for custom patterns.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 458,
+ "tags": [
+  "background-effect",
+  "shader",
+  "webgl2",
+  "glsl",
+  "dithering",
+  "bayer-matrix",
+  "halftone",
+  "retro",
+  "generative-art",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/shader-animation",
+  "designali-in/web-gl-shader",
+  "designali-in/shader-lines"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

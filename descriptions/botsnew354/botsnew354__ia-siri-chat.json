@@ -1,0 +1,103 @@
+{
+ "uid": "botsnew354/components/botsnew354/ia-siri-chat",
+ "name": "ia-siri-chat",
+ "slug": "ia-siri-chat",
+ "author": "botsnew354",
+ "source_path": "components/botsnew354/botsnew354__ia-siri-chat.tsx",
+ "url": "https://21st.dev/@Sdev/components/ia-siri-chat",
+ "preview_url": "https://cdn.21st.dev/botsnew354/ia-siri-chat/default/preview.1750357827916.png",
+ "video_url": "https://cdn.21st.dev/botsnew354/ia-siri-chat/default/video.1750357827916.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 84,
+ "likes": 0,
+ "bookmarks": 212,
+ "created_at": "2025-06-19T18:30:32.761860",
+ "original_prompt": "Voice Chat IA siri",
+ "what_it_does": "Renders a Siri-style AI voice assistant interface with a large circular mic button that cycles through listening -> processing -> speaking states, a 32-bar animated waveform visualizer that reacts to the current state, ambient drifting particles, a pulsing gradient glow background, a duration timer, a volume meter, and an 'AI Voice Assistant' label. In demoMode (default), the full listening->processing->speaking->reset cycle auto-plays on a loop; otherwise the user taps the button to start/stop. Callbacks (onStart, onStop, onVolumeChange) hook into real audio integration.",
+ "design_language": "Siri/voice-assistant aesthetic - dark background with a soft blue-purple-pink gradient glow behind the central mic, pulse rings emanating during listening, a vivid state-driven color system (blue for listening, yellow for processing, green for speaking, muted for idle), and a horizontal waveform visualizer. The motion language is spring-based and pulsing, evoking Apple's Siri orb.",
+ "aesthetic": "Siri-style voice assistant orb, dark UI with state-driven color",
+ "components_breakdown": [
+  "VoiceChat - main exported component with all state (isListening, isProcessing, isSpeaking, volume, duration, particles, waveformData)",
+  "VoiceChatDemo - default export that renders VoiceChat with demoMode=true and console.log callbacks",
+  "Ambient particle layer - 20 motion divs that drift around a 400x400 area via requestAnimationFrame",
+  "Background glow - motion div with blue/purple/pink gradient that scales and pulses with listening state",
+  "Main voice button - 128px circular button that swaps icons (Mic/Loader2/Volume2) and border color per state, with pulse rings while listening",
+  "Waveform visualizer - 32 motion bars driven by random waveformData on each tick",
+  "Status + timer + volume meter - status text (Listening/Processing/Speaking/Tap to speak), mm:ss timer, animated volume bar"
+ ],
+ "key_features": [
+  "Three-state cycle (listening -> processing -> speaking) with state-driven colors and icons",
+  "Auto-playing demoMode loop (default on) that runs the full cycle every ~11 seconds",
+  "32-bar animated waveform visualizer with state-colored bars",
+  "Ambient particle system (20 motion divs with random velocities and opacity flicker)",
+  "Pulse rings emanate from the button while listening",
+  "Pulsing gradient background glow that intensifies during listening",
+  "Live duration timer (mm:ss) and volume meter with onVolumeChange callback",
+  "Lifecycle callbacks (onStart, onStop, onVolumeChange) for real audio integration",
+  "Proper cleanup of intervals and animation frames on unmount"
+ ],
+ "interactions": [
+  "Tap the mic button (when not in demoMode): toggles isListening and fires onStart/onStop",
+  "In demoMode: button tap is ignored; the cycle auto-runs",
+  "While listening: pulse rings emanate, waveform animates with random heights, timer ticks up",
+  "While processing: button shows spinning Loader2 in yellow",
+  "While speaking: button shows Volume2 icon in green, waveform continues animating"
+ ],
+ "when_to_use": [
+  "Voice assistant UI demos that need a polished Siri-style orb",
+  "AI chat product landing pages showcasing voice capabilities",
+  "Prototype surfaces for actual voice recording (wire the callbacks to real audio)",
+  "Showcase or kiosk displays where the demoMode loop is the entire point"
+ ],
+ "when_not_to_use": [
+  "Production voice products without wiring real audio (demoMode just simulates)",
+  "Accessibility-critical surfaces (no aria-live for state changes, no keyboard alternative)",
+  "Performance-tight pages (particles + waveform + pulse rings all run rAF/setInterval continuously)",
+  "Apps avoiding framer-motion"
+ ],
+ "accessibility_notes": "The button is a real motion.button with onClick but lacks aria-pressed/aria-label and there is no aria-live region announcing state changes for screen readers. The waveform and particles are decorative but not marked aria-hidden, and prefers-reduced-motion is not honored.",
+ "customization_guide": "Set demoMode=false to make the button user-driven, then wire onStart/onStop/onVolumeChange to a real audio capture API (e.g., Web Audio API + MediaRecorder). Adjust the state colors by editing the conditional className strings; tune the demo timing by editing the setTimeout durations in the demoSequence.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 414,
+ "tags": [
+  "voice-assistant",
+  "siri",
+  "ai",
+  "voice-chat",
+  "framer-motion",
+  "waveform",
+  "audio",
+  "demo-mode",
+  "dark-ui",
+  "interactive",
+  "animated",
+  "lucide-react",
+  "particles",
+  "mic",
+  "shadcn"
+ ],
+ "similar_components": [
+  "21stdev/voice-assistant",
+  "magicui/voice-visualizer",
+  "aceternity/ai-voice"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

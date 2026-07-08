@@ -1,0 +1,90 @@
+{
+ "uid": "shailendrakumar19999/components/shailendrakumar19999/kanban",
+ "name": "kanban",
+ "slug": "kanban",
+ "author": "shailendrakumar19999",
+ "source_path": "components/shailendrakumar19999/shailendrakumar19999__kanban.tsx",
+ "url": "https://21st.dev/@shailendrakumar19999/components/kanban",
+ "preview_url": "https://cdn.21st.dev/shailendrakumar19999/kanban/default/preview.1751006189028.png",
+ "video_url": "https://cdn.21st.dev/shailendrakumar19999/kanban/default/video.1751006189028.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 25,
+ "likes": 0,
+ "bookmarks": 64,
+ "created_at": "2025-06-27T06:36:33.712973",
+ "original_prompt": "Kanban board with the number of tasks in each stage. Here's a professional and user-friendly description for that board layout:",
+ "what_it_does": "Renders a full-screen Kanban board with four columns (Backlog, TODO, In progress, Complete) plus a BurnBarrel trash zone. Cards can be dragged between columns and reordered within a column; drop indicators highlight where the card will land. Each column has an AddCard form to create new tasks. The board maintains a flat `cards` state and reorders on drop using dataTransfer.",
+ "design_language": "Trello/Linear-style dark kanban (bg-neutral-900, text-neutral-50). Cards are rounded border border-neutral-700 bg-neutral-800. Drop indicators are 0.5px violet-400 lines. BurnBarrel turns red when a card hovers. Column headings use semantic colors (yellow-200 TODO, blue-200 doing, emerald-200 done).",
+ "aesthetic": "Productivity-app kanban board with drag-and-drop and a trash-burn interaction.",
+ "components_breakdown": [
+  "Board — top-level state container holding the cards array and rendering four Columns + BurnBarrel",
+  "Column — drag-drop target with handleDragStart/Over/End/Leave, renders filtered cards + DropIndicator + AddCard",
+  "Card — draggable motion.div with layoutId for smooth reordering",
+  "DropIndicator — invisible violet-400 line that becomes visible when nearest to cursor",
+  "BurnBarrel — drop target that removes the dragged card",
+  "AddCard — inline form (textarea + Add/Close buttons) to create new cards in a column",
+  "DEFAULT_CARDS — static seed of 10 sample tasks across the four columns"
+ ],
+ "key_features": [
+  "HTML5 drag-and-drop with dataTransfer cardId",
+  "Drop indicators calculated via getBoundingClientRect distance to cursor",
+  "framer-motion layout animations for smooth card reordering (layoutId)",
+  "AddCard inline form per column",
+  "BurnBarrel trash zone with red active state and Flame icon bounce",
+  "Column heading color semantics per status"
+ ],
+ "interactions": [
+  "Drag card — drop indicators highlight the nearest drop position",
+  "Drop on column — card moves columns and reorders",
+  "Drop on BurnBarrel — card is deleted",
+  "Click 'Add card' — opens inline textarea form",
+  "Submit AddCard form — creates a new card in that column"
+ ],
+ "when_to_use": [
+  "Project management tools (Trello / Linear / Jira clones)",
+  "Sprint planning boards",
+  "Personal task managers with drag-and-drop",
+  "Anywhere you need a kanban with reordering and deletion"
+ ],
+ "when_not_to_use": [
+  "Mobile-first contexts — HTML5 drag-and-drop is unreliable on touch",
+  "Read-only task lists where drag isn't needed",
+  "Apps without framer-motion installed"
+ ],
+ "accessibility_notes": "Drag-and-drop is mouse-only — there are no keyboard handlers to move cards between columns. AddCard uses a native form but the drag interactions are inaccessible to screen reader and keyboard users without significant enhancement.",
+ "customization_guide": "Adjust DEFAULT_CARDS for your initial dataset. Change column titles and headingColor via the Column props. The dark color palette (neutral-900/800/700) can be themed. To add persistence, wire setCards to a backend or localStorage.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 395,
+ "tags": [
+  "kanban",
+  "drag-and-drop",
+  "board",
+  "task-management",
+  "framer-motion",
+  "lucide-react",
+  "tailwind",
+  "dark-mode",
+  "productivity",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

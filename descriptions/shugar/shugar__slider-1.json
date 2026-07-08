@@ -1,0 +1,81 @@
+{
+ "uid": "shugar/components/shugar/slider-1",
+ "name": "slider-1",
+ "slug": "slider-1",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__slider-1.tsx",
+ "url": "https://21st.dev/@shugar/components/slider-1",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": "Input to select a value from a given range.",
+ "what_it_does": "Renders a styled range input (1-100) with a custom thumb (6×14px white vertical bar) styled via ::-webkit-slider-thumb and ::-moz-range-thumb, and a track whose left portion fills blue (#006bff) up to the current value. A useLayoutEffect reads the user's theme (localStorage 'theme' or system prefers-color-scheme) to switch the unfilled track color between light gray (#ebebeb) and dark (#1f1f1f).",
+ "design_language": "Clean minimal slider — h-2 rounded-lg track with linear-gradient fill (blue + gray/dark), white vertical-bar thumb with subtle box-shadow. The styled-jsx <style jsx> block customizes both webkit and moz pseudo-elements. Theme-aware via localStorage + matchMedia.",
+ "aesthetic": "minimal range slider with theme-aware blue fill",
+ "components_breakdown": [
+  "Slider — named-export range input with styled-jsx thumb styling and theme-aware track fill"
+ ],
+ "key_features": [
+  "1-100 range input with integer parsing",
+  "Custom 6×14px white vertical-bar thumb for both webkit and moz",
+  "Blue (#006bff) fill up to current value via linear-gradient",
+  "Theme-aware unfilled track color (light #ebebeb / dark #1f1f1f)",
+  "Reads localStorage 'theme' or system prefers-color-scheme",
+  "Controlled value + onValueChange dispatcher",
+  "styled-jsx for thumb pseudo-elements (which Tailwind can't reach)",
+  "SSR-safe window check"
+ ],
+ "interactions": [
+  "Drag the thumb to change the value (calls onValueChange with parseInt)",
+  "Theme detection runs once on mount"
+ ],
+ "when_to_use": [
+  "Forms needing a single-value range input with custom styling",
+  "Settings panels (volume, opacity, threshold) with light/dark parity",
+  "Anywhere a styled range input beats the browser default"
+ ],
+ "when_not_to_use": [
+  "Apps using shadcn Slider (Radix) — this is a from-scratch input[type=range]",
+  "Two-thumb range sliders — this only supports a single value",
+  "Apps without a 'theme' localStorage convention (would need rewiring)"
+ ],
+ "accessibility_notes": "Built on native input[type=range] so keyboard support (arrow keys, Home/End) comes for free. The thumb is styled but still focusable. No aria-label is provided — pass one via {...props} if used standalone. The styled-jsx <style jsx> requires a styled-jsx-aware build (Next.js supports it).",
+ "customization_guide": "Pass value and onValueChange (a setState dispatcher). The min/max (1/100) are hard-coded on the input — adjust for different ranges. The blue fill color (#006bff) and unfilled colors (#ebebeb / #1f1f1f) are in the linear-gradient string. The thumb dimensions (6×14px) and box-shadow are in the styled-jsx block.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 71,
+ "tags": [
+  "slider",
+  "range-input",
+  "theme-aware",
+  "controlled",
+  "tailwind",
+  "styled-jsx",
+  "form",
+  "dark-mode",
+  "blue-fill",
+  "input"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

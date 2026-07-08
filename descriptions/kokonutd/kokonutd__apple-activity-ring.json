@@ -1,0 +1,86 @@
+{
+ "uid": "kokonutd/components/kokonutd/apple-activity-ring",
+ "name": "apple-activity-ring",
+ "slug": "apple-activity-ring",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__apple-activity-ring.tsx",
+ "url": "https://21st.dev/@kokonutd/components/apple-activity-ring",
+ "preview_url": "https://cdn.21st.dev/kokonutd/apple-activity-ring/default/preview.1750944579105.png",
+ "video_url": "https://cdn.21st.dev/kokonutd/apple-activity-ring/default/video.1750944579105.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 47,
+ "likes": 0,
+ "bookmarks": 133,
+ "created_at": "2025-06-26T13:29:43.012305",
+ "original_prompt": "Animated rings based on Apple Fitness. ",
+ "what_it_does": "Renders an Apple Fitness-style activity rings card: three concentric SVG circles (Move 200px red, Exercise 160px green, Stand 120px cyan) each with a per-circle linear-gradient stroke, a zinc track circle, and a Framer Motion-animated strokeDashoffset that fills from 0 to (100-value)% over 1.8s with per-ring staggered delay. Beside the rings, a DetailedActivityInfo column shows current/target/unit for each activity (e.g. 479/800 CAL).",
+ "design_language": "Apple Fitness-inspired concentric rings — three nested SVG circles with linear-gradient strokes (red→pink for Move, green→lime for Exercise, cyan→light-cyan for Stand), zinc-200/zinc-800 track circles, drop-shadow filter for depth, and per-ring staggered Framer Motion entrance + strokeDashoffset fill. Current/target typography uses the activity's color.",
+ "aesthetic": "Apple Fitness-style concentric activity rings with animated gradient strokes.",
+ "components_breakdown": [
+  "CircleProgress (internal) — renders a single SVG ring with track + gradient-stroked motion.circle that animates strokeDashoffset from circumference to (100-value)% * circumference over 1.8s",
+  "DetailedActivityInfo (internal) — renders the current/target/unit column beside the rings",
+  "AppleActivityCard (named export) — composes the title + nested rings + detail column",
+  "activities (internal) — 3 sample ActivityData entries (Move/Exercise/Stand)"
+ ],
+ "key_features": [
+  "Three concentric SVG rings (200/160/120px) with per-ring linear-gradient stroke",
+  "Per-ring gradient: Move red→#FF6B8B, Exercise green→#C5FF4D, Stand cyan→#4DDFED",
+  "Framer Motion strokeDashoffset animation fills each ring from 0 to (100-value)% over 1.8s easeInOut",
+  "Per-ring staggered entrance (delay = index * 0.2s) — opacity + scale 0.8→1",
+  "Drop-shadow filter on each progress circle for depth",
+  "DetailedActivityInfo column with current/target/unit per activity (e.g. 479/800 CAL)",
+  "16px stroke width, round line caps, -rotate-90 transform so progress starts at 12 o'clock",
+  "Configurable title (default 'Activity Rings') and className props"
+ ],
+ "interactions": [
+  "On mount — rings fade+scale in with stagger; strokeDashoffset animates over 1.8s to fill each ring to its value%"
+ ],
+ "when_to_use": [
+  "Fitness / health dashboards with Apple-Fitness-style rings",
+  "Activity tracking showpieces",
+  "Editorial health-data visualizations"
+ ],
+ "when_not_to_use": [
+  "Apps without Framer Motion + cn utility",
+  "Pages needing real-time ring updates (the animation only fires on mount; re-renders won't re-trigger unless key changes)"
+ ],
+ "accessibility_notes": "Each SVG has aria-label and <title> with the activity label + percentage (good). Heading uses h2. The rings are decorative-redundant with the text column. No aria-live for value changes. Color alone encodes category (red/green/cyan) — colorblind users have the text labels as fallback.",
+ "customization_guide": "Pass title (default 'Activity Rings') and className. The activities array (Move 85% / Exercise 60% / Stand 30% with current/target/unit) is hard-coded — extend to accept an activities prop. The gradient end-colors (#FF6B8B, #C5FF4D, #4DDFED) are in a ternary in the gradient stop — extend for new colors. The ring sizes (200/160/120) and strokeWidth (16) are inline. To re-trigger the animation on data change, change the key prop on CircleProgress.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 222,
+ "tags": [
+  "activity-rings",
+  "apple-fitness",
+  "circular-progress",
+  "svg",
+  "framer-motion",
+  "gradient",
+  "fitness",
+  "dashboard",
+  "tailwind",
+  "animated"
+ ],
+ "similar_components": [
+  "kokonutd/activity-card",
+  "kokonutd/bento-grid",
+  "kokonutd/x-gradient-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

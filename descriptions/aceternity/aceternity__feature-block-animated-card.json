@@ -1,0 +1,87 @@
+{
+ "uid": "aceternity/aceternity/feature-block-animated-card",
+ "name": "AnimatedCard",
+ "slug": "feature-block-animated-card",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__feature-block-animated-card.tsx",
+ "url": "https://21st.dev/@aceternity/components/feature-block-animated-card",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/feature-block-animated-card.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/feature-block-animated-card.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 232,
+ "likes": 22,
+ "bookmarks": 329,
+ "created_at": "2024-12-23T11:26:43.372069",
+ "original_prompt": "Feature Block Animated Card with logos",
+ "what_it_does": "A card with an animated icon row (cycling scale + translateY per icon via framer-motion animate sequence), a moving cyan sparkle trail (animate-move keyframe on a vertical line), 12 randomly-positioned twinkling sparkle dots, and optional title + description text below.",
+ "design_language": "Animated feature card in the Aceternity dark glass style — rounded-xl border-white/10 dark:bg-[rgba(40,40,40,0.70)] bg-gray-100 with inset shadow. The icon row sits in a centered masked area ([mask-image:radial-gradient(50%_50%_at_50%_50%,white,transparent)]). The sparkle trail is a 1px vertical line with cyan-500 gradient and a 12-dot twinkle field.",
+ "aesthetic": "Animated feature card with sparkles, dark SaaS.",
+ "components_breakdown": [
+  "AnimatedCard — main component receiving className, title, description, icons[] (icon, size, className)",
+  "AnimatedIcons — renders icon row + AnimatedSparkles",
+  "Container (forwardRef) — rounded-full bg-[rgba(248,248,248,0.01)] with inset white/25 shadow + 32px black/-16 shadow",
+  "Per-icon animate sequence — scale [1, 1.1, 1] + transform [translateY(0), translateY(-4), translateY(0)] per icon, 0.8s duration, repeat Infinity + 1s repeatDelay",
+  "AnimatedSparkles — vertical 1px cyan-500 line with animate-move + 12-dot twinkle field (random position/opacity/scale)"
+ ],
+ "key_features": [
+  "Per-icon cycling scale + translateY animation via framer-motion animate sequence",
+  "AnimatedSparkles: 1px vertical cyan-500 line with animate-move keyframe",
+  "12 randomly-positioned twinkle dots (random opacity, scale [1, 1.2, 0], random 4-6s duration)",
+  "Configurable icon sizes (sm h-8 w-8, md h-12 w-12, lg h-16 w-16)",
+  "Radial mask on the icon area (50% 50% at center, white → transparent)",
+  "Optional title + description text below the animation"
+ ],
+ "interactions": [
+  "Purely ambient — icons cycle and sparkles twinkle continuously",
+  "No user interaction"
+ ],
+ "when_to_use": [
+  "Feature cards wanting ambient motion (cycling icons + sparkles)",
+  "SaaS dashboard tiles where the animation signals 'live' or 'AI-powered'",
+  "Anywhere a subtle animated feature card fits"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages with many cards (per-card animate + 12 motion.spans is heavy)",
+  "Sections requiring reduced-motion (no guard)",
+  "Cards needing user interaction (this is ambient only)"
+ ],
+ "accessibility_notes": "Title is a real <h3> and description a real <p>. Icons are passed as ReactNode (may or may not have alt text). The animations are decorative (no role). No prefers-reduced-motion guard — icons cycle and sparkles twinkle regardless.",
+ "customization_guide": "Pass icons=[{icon: <Icon/>, size: 'sm'|'md'|'lg', className?}]. The scale [1, 1.1, 1] and transform [translateY(0), -4, 0] sequence is tunable per icon. The 0.8s duration and 1s repeatDelay are in the animate call. The 12 sparkle dots count is hardcoded — adjust for more/fewer. The cyan-500 line color and animate-move keyframe are tunable.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 151,
+ "tags": [
+  "card",
+  "animated",
+  "sparkles",
+  "feature",
+  "cycling-icons",
+  "framer-motion",
+  "dark-mode",
+  "saas",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/card-spotlight",
+  "aceternity/evervault-card",
+  "aceternity/focus-cards"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

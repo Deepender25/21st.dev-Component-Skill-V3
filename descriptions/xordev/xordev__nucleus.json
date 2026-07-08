@@ -1,0 +1,99 @@
+{
+ "uid": "xordev/components/xordev/nucleus",
+ "name": "nucleus",
+ "slug": "nucleus",
+ "author": "xordev",
+ "source_path": "components/xordev/xordev__nucleus.tsx",
+ "url": "https://21st.dev/@xordev/components/nucleus",
+ "preview_url": null,
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 11,
+ "likes": 0,
+ "bookmarks": 41,
+ "created_at": "2025-09-03T18:34:35.600785",
+ "original_prompt": "Here is Nucleus component",
+ "what_it_does": "A WebGL2 fullscreen raymarched 'Nucleus' shader — 100 iterations project a ray, offset Z by 8, rotate via reflection (`a = a*dot(a,p) - cross(a,p)`), then perturb with a 4-iteration inner loop adding `sin(a*k + t).yzx / k`. Step length is `abs(length(a) - 5.0) / 6.0`. Color accumulates `vec4(3, 8, z, 0) / max(d, 1e-4) / 9e4` — no tanh compression.",
+ "design_language": "Black fullscreen canvas. Output is a glowing nucleus-like form with reflection-rotation and sinusoidal perturbation. Color is a direct accumulator (no tonemap) — values are scaled by 9e4 to keep magnitude reasonable.",
+ "aesthetic": "raymarched nucleus with reflection-rotation, 100 iterations",
+ "components_breakdown": [
+  "Component (default) — full-viewport canvas (100vw × 100vh, crosshair cursor)",
+  "Inline compile/link helpers (no safe wrappers — uses console.error)",
+  "SHADER_SRC — 100-iter raymarcher with 4-iter inner sin perturbation",
+  "VERT_SRC — fullscreen triangle",
+  "ResizeObserver + mouse tracking inline"
+ ],
+ "key_features": [
+  "100-iter raymarcher with reflection-based rotation (`a*dot(a,p) - cross(a,p)`)",
+  "Inner 4-iter loop adds `sin(a*k + t).yzx / k` for k=1..4",
+  "SDF: `abs(length(a) - 5.0) / 6.0` (a hollow shell)",
+  "No tanh tonemap — direct accumulation scaled by 9e4",
+  "Mouse + contextmenu listeners inline (no event removal on cleanup for contextmenu)",
+  "Crosshair cursor on canvas"
+ ],
+ "interactions": [
+  "Auto-animates via iTime",
+  "Mouse position passed as iMouse (unused by shader)",
+  "Cursor: crosshair"
+ ],
+ "when_to_use": [
+  "Showcase of reflection-rotation raymarching technique",
+  "Nucleus/cellular-themed backgrounds",
+  "Reference for non-tonemapped accumulation"
+ ],
+ "when_not_to_use": [
+  "Production pages — contextmenu event listener isn't removed on cleanup (minor leak)",
+  "Mobile — 100 iterations × 4 inner = heavy"
+ ],
+ "accessibility_notes": "Decorative canvas. No aria-hidden. No reduced-motion respect. Crosshair cursor suggests interactivity but the shader doesn't use mouse input.",
+ "customization_guide": "Edit SHADER_SRC. The 5.0 in the SDF controls the nucleus radius. The 4.0 in `cos(vec3(4,2,0) + t - d*10)` controls rotation speed. Note: contextmenu listener leak — fix by storing the handler reference.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 211,
+ "tags": [
+  "shader",
+  "webgl2",
+  "glsl",
+  "raymarching",
+  "nucleus",
+  "reflection",
+  "shadertoy",
+  "fullscreen",
+  "animation",
+  "background"
+ ],
+ "similar_components": [
+  "xordev/phosphor-30",
+  "xordev/launch",
+  "xordev/gigabit"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(4.0,2.0,0.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

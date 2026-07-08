@@ -1,0 +1,87 @@
+{
+ "uid": "chetanverma16/components/chetanverma16/stacking-navbar",
+ "name": "StackingNavbar",
+ "slug": "stacking-navbar",
+ "author": "chetanverma16",
+ "source_path": "components/chetanverma16/chetanverma16__stacking-navbar.tsx",
+ "url": "https://21st.dev/@chetanverma16/components/stacking-navbar",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A horizontal navbar where items start stacked on top of each other (each offset -100px × index) and fan out to their natural positions when the navbar is hovered. Each item is a Next.js Link with a glassmorphic pill background, and the fan-out uses a per-item stagger delay with spring physics.",
+ "design_language": "Glassmorphic pill nav — translucent #b0aaaa1a background with backdrop-blur-lg, rounded-3xl corners, and a hover invert (black bg, white text). The stacking offsets create a compact collapsed state and a smooth fan-out reveal on hover.",
+ "aesthetic": "Stacked pill navbar that fans out on hover",
+ "components_breakdown": [
+  "StackingNavbar (named export): flex container managing expanded state via mouseenter/leave, rendering StackingNavbarItem children",
+  "StackingNavbarItem (internal): motion.div that animates x from -100*index to 0 when expanded, with a per-item delay",
+  "items array: hardcoded three links (Projects, Components, Information)"
+ ],
+ "key_features": [
+  "Items stack at -100px × index offset when collapsed",
+  "Fan-out to natural position on hover with spring (0.6s, circInOut, per-item delay)",
+  "Z-index stacking (100 - index) so leftmost item is on top when collapsed",
+  "Glassmorphic pill background with backdrop-blur-lg",
+  "Hover invert (bg-black text-white) on each Link",
+  "Uses Next.js Link for routing"
+ ],
+ "interactions": [
+  "Hover navbar: all items fan out to natural positions with stagger",
+  "Mouse leave: items collapse back to stacked positions",
+  "Hover item: inverts to black bg / white text",
+  "Click item: navigates via Next.js Link (currently to '#' placeholders)"
+ ],
+ "when_to_use": [
+  "Compact headers where nav should hide until needed",
+  "Creative portfolios wanting a playful nav interaction",
+  "Mobile-style stacked menus on desktop"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical nav (mouse-only — no keyboard trigger for fan-out)",
+  "Apps where nav should always be visible and scannable",
+  "Touch-only contexts (no touch handler)"
+ ],
+ "accessibility_notes": "The fan-out is mouse-only (onMouseEnter/Leave on the container), so keyboard and touch users see only the top item. The Links themselves are keyboard-focusable, but the stacking offsets could put focused items off-screen. Significant a11y concerns before production use.",
+ "customization_guide": "Edit the items array to change labels and hrefs. The -100px offset, 0.6s duration, and 0.1s stagger are hard-coded in StackingNavbarItem — tune them for a tighter or wider fan. The pill styling (#b0aaaa1a, rounded-3xl) is on the Link className.",
+ "dependencies": {
+  "runtime": [
+   "next",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 72,
+ "tags": [
+  "navbar",
+  "navigation",
+  "stack",
+  "fan-out",
+  "framer-motion",
+  "spring",
+  "glassmorphism",
+  "hover",
+  "interactive",
+  "tailwind"
+ ],
+ "similar_components": [
+  "shadcn/navbar",
+  "aceternity/navbar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,82 @@
+{
+ "uid": "smammar100/components/smammar100/perspective-highlight",
+ "name": "perspective-highlight",
+ "slug": "perspective-highlight",
+ "author": "smammar100",
+ "source_path": "components/smammar100/smammar100__perspective-highlight.tsx",
+ "url": "https://21st.dev/@smammar100/components/perspective-highlight",
+ "preview_url": "https://cdn.21st.dev/smammar100/perspective-highlight/default/preview.1779692133680.png",
+ "video_url": "https://cdn.21st.dev/smammar100/perspective-highlight/default/video.1779692133680.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 7,
+ "likes": 0,
+ "bookmarks": 177,
+ "created_at": "2026-05-23T01:04:37.678509",
+ "original_prompt": "A 3D card that tilts toward your cursor. As it rotates, highlighted text rises forward, creating a layered depth effect. Includes three color variants for highlights, full dark mode support, and respects prefers-reduced-motion.",
+ "what_it_does": "A 3D perspective card that tilts toward the cursor with a smoothly-lerped rotation (default smoothing 0.12, maxRotateX 14deg, maxRotateY 30deg). The rotation has a radial falloff: full strength inside the card, fading across the next two card-radii. As the card tilts, a --lift CSS variable rises from 0 to 1 and Highlight spans translate forward (up-left) with a brand-colored box-shadow, creating a layered pop-out depth effect. Highlight comes in three color variants: red, purple, green.",
+ "design_language": "Modern 3D-tilt card with [perspective:1200px] and [transform-style:preserve-3d]. Highlight spans use rounded-[3px] px-1 white text with a brand-colored background and a layered box-shadow that scales with --lift. Three color presets (red/purple/green) exposed via CSS vars --perspective-{color}-bg and --perspective-{color}-ring.",
+ "aesthetic": "Cursor-tracking 3D card with floating highlight text, modern portfolio/marketing flavor.",
+ "components_breakdown": [
+  "Perspective — exported wrapper that owns the containerRef, cardRef, mouse listeners, rAF lerp loop, and sets --rx/--ry/--lift CSS vars",
+  "Highlight — exported span that uses var(--perspective-{color}-bg) and var(--perspective-{color}-ring) to translate and shadow itself based on --lift",
+  "clamp — small helper to bound a number",
+  "motion-safe:animate-perspective-blur-in — entrance animation class (consumer must define)"
+ ],
+ "key_features": [
+  "Cursor-tracking 3D tilt with lerp smoothing (default 0.12) and rAF loop",
+  "Radial falloff: full strength inside the card, fading across the next 2 card-radii",
+  "--lift CSS variable (0 to 1) drives Highlight translation + box-shadow scale for layered depth",
+  "Three Highlight color variants: red, purple, green (via CSS vars --perspective-{color}-bg / --ring)",
+  "Respects prefers-reduced-motion (skips the rAF loop entirely)",
+  "Configurable maxRotateX (14), maxRotateY (30), smoothing (0.12)"
+ ],
+ "interactions": [
+  "Move the mouse — card rotates toward the cursor with smoothed lerp",
+  "Move mouse outside the card — rotation falls off over 2 card-radii",
+  "Leave the document — rotation smoothly returns to 0",
+  "Hover highlights — they translate up-left and gain a brand-tinted box-shadow"
+ ],
+ "when_to_use": [
+  "Hero sections or feature cards that benefit from a tactile 3D tilt",
+  "Marketing pages where highlighted keywords should pop forward on interaction",
+  "Portfolio pieces showcasing layered depth and motion"
+ ],
+ "when_not_to_use": [
+  "Touch-only mobile interfaces where mouse tracking doesn't apply",
+  "Reduced-motion environments where the tilt is undesirable (the component self-disables)",
+  "Apps without the consumer-side CSS vars --perspective-{color}-bg/-ring defined"
+ ],
+ "accessibility_notes": "The component checks prefers-reduced-motion and skips the tilt entirely for users who request reduced motion, falling back to a static card. The Highlight spans remain readable; --lift simply stays at 0.",
+ "customization_guide": "Tune maxRotateX, maxRotateY, and smoothing via props on Perspective. Use the Highlight component (color='red'|'purple'|'green', default green) inside children. Define the CSS variables --perspective-{color}-bg and --perspective-{color}-ring in your stylesheet to set the highlight palette; the component references them by name.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 142,
+ "tags": [
+  "3d-card",
+  "perspective",
+  "cursor-tracking",
+  "tilt",
+  "highlight",
+  "depth",
+  "interactive",
+  "marketing",
+  "accessibility",
+  "modern"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

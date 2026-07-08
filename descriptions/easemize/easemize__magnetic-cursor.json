@@ -1,0 +1,93 @@
+{
+ "uid": "easemize/components/easemize/magnetic-cursor",
+ "name": "magnetic-cursor",
+ "slug": "magnetic-cursor",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__magnetic-cursor.tsx",
+ "url": "https://21st.dev/@easemize/components/magnetic-cursor",
+ "preview_url": "https://cdn.21st.dev/easemize/magnetic-cursor/default/preview.1766746047297.png",
+ "video_url": "https://cdn.21st.dev/easemize/magnetic-cursor/default/video.1766746047297.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 63,
+ "likes": 0,
+ "bookmarks": 240,
+ "created_at": "2025-10-23T05:01:31.427645",
+ "original_prompt": "$28",
+ "what_it_does": "A custom cursor wrapper that renders a fixed-position cursor element following the pointer with gsap.ticker-driven lerp. The cursor rotates and stretches based on movement speed/direction, snaps to and enlarges over elements with a configurable data-magnetic attribute (magnetic attraction), and shifts to a vertical I-beam shape when hovering text elements. Supports circle/square/rounded-square shapes and mix-blend-mode exclusion for contrast on any background.",
+ "design_language": "Minimalist custom-cursor aesthetic with mixBlendMode 'exclusion' (safer than 'difference' for text), backdrop-filter contrast boost (default 1.5x) for low-contrast backgrounds, and elastic.out(1, 0.3) easing on magnetic snap. The cursor stretches proportionally to speed via maxScaleX/maxScaleY.",
+ "aesthetic": "Premium magnetic cursor that bends, snaps, and shape-shifts over interactive elements.",
+ "components_breakdown": [
+  "MagneticCursor — exported wrapper that renders the cursor and wraps children",
+  "CursorState — ref-based state holding current/target/previous Vec2 positions and hover flags",
+  "gsap.ticker update loop — lerp toward target, compute rotation and stretch from delta",
+  "Magnetic element handlers — pointerenter/leave/move/out for [data-magnetic] elements",
+  "Text detection — checks tag name or computed cursor:text for I-beam shape"
+ ],
+ "key_features": [
+  "GSAP-ticker-driven lerp follow with configurable lerpAmount",
+  "Rotation toward movement direction + speed-based stretch (maxScaleX/maxScaleY)",
+  "Magnetic snap to [data-magnetic] elements with elastic return",
+  "I-beam shape shift when hovering text tags (P, SPAN, H1-H6) or cursor:text",
+  "Three shapes: circle, square, rounded-square",
+  "Five blend modes: exclusion (default), difference, normal, screen, overlay",
+  "backdrop-filter contrast boost for visibility on dim backgrounds",
+  "prefers-reduced-motion respected (faster detach, instant lerp)",
+  "disableOnTouch returns plain children on touch devices"
+ ],
+ "interactions": [
+  "Move the mouse to drive the cursor with lerp follow + rotation/stretch",
+  "Hover [data-magnetic] elements to snap and enlarge the cursor over them",
+  "Hover text elements to deform the cursor into an I-beam shape",
+  "Leave the window to fade the cursor out",
+  "Touch devices bypass the cursor entirely"
+ ],
+ "when_to_use": [
+  "Premium portfolios or agency sites wanting a bespoke cursor",
+  "Marketing pages where magnetic buttons enhance perceived quality",
+  "Desktop-first experiences where cursor play adds character"
+ ],
+ "when_not_to_use": [
+  "Mobile-first or touch-only apps (auto-disabled by default)",
+  "Accessibility-critical surfaces (custom cursors can hide interactive affordances)",
+  "Pages with many interactive elements that could cause magnetic snap thrashing"
+ ],
+ "accessibility_notes": "Auto-disables on touch devices. The cursor is decorative (pointer-events:none) so it doesn't intercept clicks. Custom cursors can reduce usability for users expecting the system cursor — consider a setting to disable. prefers-reduced-motion is respected for detach duration and lerp.",
+ "customization_guide": "Pass magneticFactor (attraction strength), lerpAmount (follow speed), hoverPadding (snap padding), hoverAttribute (default 'data-magnetic'), cursorSize, cursorColor, blendMode, shape, contrastBoost, maxScaleX, maxScaleY. Tag any element with the hoverAttribute to make it magnetic; use data-magnetic-color to override snap color per element.",
+ "dependencies": {
+  "runtime": [
+   "gsap",
+   "vecteur"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 326,
+ "tags": [
+  "cursor",
+  "magnetic",
+  "gsap",
+  "custom-cursor",
+  "interactive",
+  "premium",
+  "blend-mode",
+  "pointer-tracking",
+  "reduced-motion",
+  "desktop"
+ ],
+ "similar_components": [
+  "educlopez/cursor-follow",
+  "easemize/pixel-cursor"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

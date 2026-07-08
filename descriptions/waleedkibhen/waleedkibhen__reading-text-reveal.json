@@ -1,0 +1,82 @@
+{
+ "uid": "waleedkibhen/components/waleedkibhen/reading-text-reveal",
+ "name": "reading-text-reveal",
+ "slug": "reading-text-reveal",
+ "author": "waleedkibhen",
+ "source_path": "components/waleedkibhen/waleedkibhen__reading-text-reveal.tsx",
+ "url": "https://21st.dev/@waleedkibhen/components/reading-text-reveal",
+ "preview_url": "https://cdn.21st.dev/97711f30-65ab-4404-a7f3-e404692a0053/default/preview/1737748542359.png",
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 218,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-24T16:35:42.391054",
+ "original_prompt": "Reading progress text reveal",
+ "what_it_does": "A scroll-driven text reveal where a 13-paragraph story fades from gray to black/white word-by-word as the user scrolls. The container is 400vh tall, and scroll progress maps to a `revealedWordCount` state via a rAF-smoothed scroll listener. Words are split per segment, indexed globally, and each word's opacity/color flips when its index < revealed count. Closes with a large 'The End' display.",
+ "design_language": "Editorial reading experience — Inter font-weight 600, text-5xl/6xl leading-tight paragraphs, gray-400 → text-black/white transition per word, 0.3s ease-out timing. Background subtly transitions from gray-50 to gray-100 (or black in dark mode).",
+ "aesthetic": "scroll-driven narrative reveal, Apple-style word-fade",
+ "components_breakdown": [
+  "Component (default export) — full-page reading experience",
+  "Container ref + scroll listener — computes progress 0..1 from window.scrollY vs container position",
+  "Smooth rAF interpolation — `currentProgress += (target - current) * 0.12` for buttery reveal",
+  "Per-word span — colored by whether `currentWordIndex < revealedWordCount`",
+  "Story segments (hardcoded array of 13 paragraphs about freelancing life)"
+ ],
+ "key_features": [
+  "Eye-level trigger: animation progress maps to scrollY at windowHeight * 0.62",
+  "rAF-smoothed progress interpolation (0.12 lerp factor) avoids jitter",
+  "Words split once via flatMap(split(' ')) for global index",
+  "400vh container creates scroll room",
+  "Closes with 'The End' at text-8xl/9xl"
+ ],
+ "interactions": [
+  "Scroll — words progressively reveal from gray to full color, smoothed by rAF",
+  "Passive scroll listener — no jank"
+ ],
+ "when_to_use": [
+  "Long-form narrative pages (essays, stories, product reveals)",
+  "Apple-style marketing pages with scroll-driven text",
+  "Anywhere you want to slow readers down for emphasis"
+ ],
+ "when_not_to_use": [
+  "Skimmable content — the effect deliberately slows reading",
+  "Mobile if scroll position is unreliable (iOS Safari URL bar changes innerHeight)"
+ ],
+ "accessibility_notes": "All text is in the DOM and readable by SR regardless of reveal state. The visual opacity transition has no a11y impact. No `prefers-reduced-motion` respect — the reveal is driven by scroll, not animation, so it's tolerable.",
+ "customization_guide": "Replace the `storySegments` array with your content. Adjust the eye-level trigger (0.62) in `handleScroll` to change where the reveal centers. The lerp factor (0.12) controls reveal smoothness vs lag. Container minHeight (400vh) controls total scroll length.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 147,
+ "tags": [
+  "text-reveal",
+  "scroll-animation",
+  "reading",
+  "editorial",
+  "narrative",
+  "word-fade",
+  "request-animation-frame",
+  "story",
+  "marketing",
+  "apple-style"
+ ],
+ "similar_components": [
+  "waleedkibhen/portfolio-hero",
+  "victorwelander/gooey-text-morphing"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

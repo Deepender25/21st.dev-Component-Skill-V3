@@ -1,0 +1,89 @@
+{
+ "uid": "isaiahbjork/components/isaiahbjork/animated-card-options",
+ "name": "animated-card-options",
+ "slug": "animated-card-options",
+ "author": "isaiahbjork",
+ "source_path": "components/isaiahbjork/isaiahbjork__animated-card-options.tsx",
+ "url": "https://21st.dev/@isaiahbjork/components/animated-card-options",
+ "preview_url": "https://cdn.21st.dev/isaiahbjork/animated-card-options/default/preview.png?v=1",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-31T20:14:19.590506",
+ "original_prompt": null,
+ "what_it_does": "A grid of selectable option cards (default 4 columns). On mount each card springs in with an overshoot scale. Clicking one card selects it and causes the others to fade out with random delays (up to 300ms), leaving only the chosen card. onSelect fires with the chosen option. Empty grid cells are preserved as placeholders during the fade-out.",
+ "design_language": "Clean option grid using shadcn Card with backdrop blur, hairline borders, and icon-plus-name layout. The overshoot entrance and random-stagger exit give it a playful, decisive feel.",
+ "aesthetic": "selection grid, onboarding option picker",
+ "components_breakdown": [
+  "AnimatedCardOptions (named export): grid of selectable cards with selection-driven fade-out",
+  "Option card: shadcn Card with icon, name, and hover scale",
+  "Selection controller: sets selectedCard and queues random-delay fade-outs for siblings",
+  "Placeholder div: preserves grid cell when a card has faded out"
+ ],
+ "key_features": [
+  "Staggered spring entrance with overshoot scale (0.8 to 1.01 to 1)",
+  "Click-to-select with random-delay sibling fade-out (up to 300ms)",
+  "Grid cell preservation via placeholder divs during exit",
+  "Hover scale on unselected cards",
+  "Configurable column count (default 4)",
+  "Uses shadcn Card primitive"
+ ],
+ "interactions": [
+  "Click a card to select it and fade out siblings",
+  "Hover unselected cards for scale lift",
+  "onSelect fires with the chosen option"
+ ],
+ "when_to_use": [
+  "Onboarding flows where users pick one option from a small set",
+  "Survey or quiz question cards with single choice",
+  "Plan or tier selectors with a decisive interaction",
+  "Setup wizards choosing a starting template"
+ ],
+ "when_not_to_use": [
+  "Multi-select grids (this is single-select)",
+  "Lists needing all options to remain visible after selection",
+  "Apps requiring keyboard-only selection (cards are divs without role/tabindex)"
+ ],
+ "accessibility_notes": "Cards are motion.div with onClick and whileHover but no role, tabindex, or aria-pressed. Keyboard users cannot select cards. Once a card is selected, the faded-out siblings are removed from the DOM, losing context for screen readers.",
+ "customization_guide": "Pass options as CardOption[] with id, icon (ReactNode), name. columns (default 4) and onSelect are props. The 300ms random fade delay and 0.5s entrance duration are hardcoded in variants.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 139,
+ "tags": [
+  "card-grid",
+  "selector",
+  "onboarding",
+  "framer-motion",
+  "spring",
+  "stagger",
+  "shadcn",
+  "interactive",
+  "single-select",
+  "fade-out",
+  "playful"
+ ],
+ "similar_components": [
+  "isaiahbjork/gradient-selector-card",
+  "isaiahbjork/onboarding-stages",
+  "isaiahbjork/animated-project-cards"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

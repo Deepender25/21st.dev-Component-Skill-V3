@@ -1,0 +1,90 @@
+{
+ "uid": "user_xn1cklas/components/user_xn1cklas/qr-code-generator",
+ "name": "qr-code-generator",
+ "slug": "qr-code-generator",
+ "author": "user_xn1cklas",
+ "source_path": "components/user_xn1cklas/user_xn1cklas__qr-code-generator.tsx",
+ "url": "https://21st.dev/@user_xn1cklas/components/qr-code-generator",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A QR code display card with built-in PNG download. Accepts a `QRCodeResult` ({ data, size, output }) and renders the QR image inside a white padded tile, plus a Download PNG button that fetches the image as a blob, creates an object URL, and triggers a download via a temporary anchor element. Handles loading (skeleton pulse), error, and empty states, and shows a 'Saved' confirmation for 1.2s after a successful download.",
+ "design_language": "Shadcn/ui design system — Card with CardHeader showing the source data (truncated at 50 chars), CardContent with the centered QR image on white bg, and a full-width Download PNG button. Loading state uses bg-muted animate-pulse skeletons.",
+ "aesthetic": "Functional QR code utility card — clean, focused on the download action.",
+ "components_breakdown": [
+  "QRCodeDisplay: main component accepting data, isLoading, error",
+  "handleDownload: async function that fetches the QR image as a blob and triggers a download",
+  "Loading state: bg-muted animate-pulse skeleton for image + button",
+  "Error state: red-600 text with role=status aria-live=assertive",
+  "Empty state: muted-foreground hint to pass a QRCodeResult",
+  "Data state: white-tiled QR image + size label + Download PNG button with Saved confirmation"
+ ],
+ "key_features": [
+  "Download PNG via fetch + blob + object URL + temporary anchor",
+  "Loading, error, empty, and data states all handled",
+  "Saved confirmation state for 1.2s after successful download",
+  "aria-busy, aria-live, aria-label on the download button for accessibility",
+  "Source data truncated to 50 chars in header",
+  "Image sized via maxWidth style + width/height attrs"
+ ],
+ "interactions": [
+  "Click Download PNG: fetches image as blob, downloads as qrcode.png, shows 'Saved' for 1.2s",
+  "During download: button disabled, aria-busy=true, label reads 'Downloading QR code'",
+  "On error: red-600 status text appears with aria-live=assertive"
+ ],
+ "when_to_use": [
+  "AI tool result display where a QR code is generated server-side",
+  "Sharing utilities, contact-card QR generators, URL shorteners",
+  "Event ticketing or check-in flows that issue QR codes"
+ ],
+ "when_not_to_use": [
+  "When you need to generate the QR client-side (this only displays + downloads)",
+  "Without a shadcn/ui Tailwind setup",
+  "Where the QR image URL is cross-origin without CORS — fetch will fail"
+ ],
+ "accessibility_notes": "Error state uses role=status aria-live=assertive so screen readers announce failures. Download button has aria-busy, aria-live=polite, and dynamic aria-label ('Download QR code as PNG' / 'Downloading QR code' / 'QR code saved'). Image has descriptive alt text including the source data.",
+ "customization_guide": "Pass `data: QRCodeResult` ({ data: string, size: number, output: string URL }) and optionally isLoading and error. Override card width via className. To change the download filename, edit the `a.download = 'qrcode.png'` line.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 151,
+ "tags": [
+  "qr-code",
+  "card",
+  "download",
+  "shadcn",
+  "tailwind",
+  "lucide",
+  "accessibility",
+  "ai-tool-result",
+  "utility",
+  "loading-state",
+  "design-system",
+  "blob-download"
+ ],
+ "similar_components": [
+  "user_xn1cklas/weather-card",
+  "user_xn1cklas/news-search"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

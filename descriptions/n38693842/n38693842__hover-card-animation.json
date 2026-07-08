@@ -1,0 +1,86 @@
+{
+ "uid": "n38693842/components/n38693842/hover-card-animation",
+ "name": "hover-card-animation",
+ "slug": "hover-card-animation",
+ "author": "n38693842",
+ "source_path": "components/n38693842/n38693842__hover-card-animation.tsx",
+ "url": "https://21st.dev/@n38693842/components/hover-card-animation",
+ "preview_url": "https://cdn.21st.dev/n38693842/hover-card-animation/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A hover zone that spawns a trail of up to 10 small thumbnail images following the cursor, each fading and shrinking over a 1-second lifetime. Seven Pexels image URLs are randomly sampled as the trail source. A 'Hover Here' label sits as a static hint beneath the trail.",
+ "design_language": "Editorial photo-trail effect with rounded image chips (rounded-xl) and soft shadow. Container uses inset shadow for depth and border to frame the interaction zone. Dark mode aware with reverse shadow.",
+ "aesthetic": "playful image-trail cursor effect for portfolio hero",
+ "components_breakdown": [
+  "ImageTrailCursor: absolute container with mousemove listener spawning motion.img elements with unique IDs, capped at last 10",
+  "ImageTrailDemo: hover area with 'Hover Here' label and 7 Pexels images",
+  "Component: page wrapper with dark/light transition"
+ ],
+ "key_features": [
+  "Trail of motion.img elements with random image sampling from a 7-image pool",
+  "Each trail image fades opacity [1, 0.6, 0] and scales [1, 0.9, 0.7] over 1s",
+  "Trail capped at last 10 entries via slice(-10) to limit DOM growth",
+  "Responsive image sizes (w-20 h-20 / sm:w-24 / md:w-28)",
+  "Inset shadow on hover area for subtle depth",
+  "Dark mode reverse shadow (rgba white inset)"
+ ],
+ "interactions": [
+  "Mouse move inside hover area spawns a new trail image at cursor position",
+  "Trail images animate independently and fade out over 1s",
+  "Images use translate(-50%, -50%) to center on cursor"
+ ],
+ "when_to_use": [
+  "Photographer portfolio hero needing dynamic visual interest",
+  "Creative agency landing with image-driven storytelling",
+  "Marketing microsite where hover reveals mood imagery",
+  "Showcase pages that benefit from ambient animation"
+ ],
+ "when_not_to_use": [
+  "Mobile/touch interfaces (no mouse events)",
+  "Performance-sensitive pages (each move spawns DOM + animation)",
+  "Accessibility-focused UIs (decorative images have empty alt, may add noise)"
+ ],
+ "accessibility_notes": "Trail images use alt='' as decorative, which is correct, but the rapid DOM mutations could impact screen reader performance. The 'Hover Here' label is aria-able but purely visual. No keyboard equivalent to the hover interaction.",
+ "customization_guide": "Replace the images array with your own URLs. Adjust the slice(-10) cap to allow longer/shorter trails. The 1s duration and [1, 0.6, 0] opacity keyframes are tweakable in the motion.img transition. Image sizes can be tuned via the className.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 103,
+ "tags": [
+  "background-effect",
+  "hover-animation",
+  "image-trail",
+  "cursor",
+  "framer-motion",
+  "interactive",
+  "portfolio",
+  "dark-mode",
+  "tailwind",
+  "playful"
+ ],
+ "similar_components": [
+  "n38693842/gallery-animation",
+  "n38693842/animated-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

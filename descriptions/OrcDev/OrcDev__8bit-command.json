@@ -1,0 +1,89 @@
+{
+ "uid": "OrcDev/components/OrcDev/8bit-command",
+ "name": "8bit-command",
+ "slug": "8bit-command",
+ "author": "OrcDev",
+ "source_path": "components/OrcDev/OrcDev__8bit-command.tsx",
+ "url": "https://21st.dev/@OrcDev/components/8bit-command",
+ "preview_url": "https://cdn.21st.dev/larsen66/8bit-command/default/preview.1780357510993.png",
+ "video_url": "https://cdn.21st.dev/larsen66/8bit-command/default/video.1780357510993.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 5,
+ "likes": 0,
+ "bookmarks": 28,
+ "created_at": "2026-06-01T00:00:00.000000",
+ "original_prompt": null,
+ "what_it_does": "An 8-bit themed command palette built on top of cmdk and shadcn's Command primitive. Wraps every shadcn Command subcomponent (Dialog, Input, List, Empty, Group, Item, Separator, Shortcut) and applies a pixel-art `retro` font plus pixel-corner decorations: tiny foreground blocks positioned around the edges to suggest a chunky pixel frame. Includes a custom pixel-art search glyph drawn as an array of 14px rects.",
+ "design_language": "Pixel-art re-skin of the shadcn Command palette. The outer Command wrapper is decorated with 12 small foreground blocks arranged along edges (top half-width bars, corner 1.5px squares, half-height side bars) to fake a chunky pixel border. The search icon is rebuilt as a magnifying glass made of `<rect>` elements at 14px grid steps. Command items use border-dashed hover borders (border-y-3, border-ring/0 -> border-foreground) to give a pixel-selection feel.",
+ "aesthetic": "8-bit / 16-bit console command palette with pixel-corner decorations and a hand-drawn search glyph.",
+ "components_breakdown": [
+  "Command: outer wrapper that renders the shadcn Command + 12 pixel-corner decoration divs",
+  "CommandDialog: dialog variant with sr-only DialogHeader/Title/Description for a11y",
+  "CommandInput: input row with a pixel-art magnifying glass SVG + cmdk Input",
+  "CommandList / CommandEmpty / CommandGroup: thin wrappers applying `retro` class over shadcn primitives",
+  "CommandItem: pixel-hover variant with border-dashed border-y-3 transitions",
+  "CommandSeparator: pixel-dashed gradient separator with 8bit Separator child",
+  "CommandShortcut: thin `retro` shortcut label wrapper"
+ ],
+ "key_features": [
+  "12-pixel corner decoration system on the outer Command wrapper",
+  "Custom pixel-art magnifying glass search icon (rebuilt from 21 rects on a 14px grid)",
+  "Pixel-hover effect on items: transparent dashed border swaps to foreground on hover",
+  "Dialog variant with sr-only header for screen-reader support",
+  "Pixel-dashed gradient separators via bg-linear-gradient with 16px 8px length",
+  "Cascades `retro` class through every subcomponent for consistent 8-bit typography"
+ ],
+ "interactions": [
+  "Type-ahead filtering and keyboard navigation handled by cmdk natively",
+  "Item hover/focus triggers the dashed border swap",
+  "Dialog opens/closes via the shadcn CommandDialog trigger mechanism"
+ ],
+ "when_to_use": [
+  "Retro-themed apps wanting a command palette (Cmd+K) with a pixel-art frame",
+  "Game-portal dashboards, dev tools with an 8bitcn-style design system",
+  "Apps already using shadcn Command that want a thematic 8-bit reskin"
+ ],
+ "when_not_to_use": [
+  "Standard SaaS or enterprise UIs — the pixel decorations are decorative noise",
+  "Apps without cmdk and shadcn Command installed as dependencies",
+  "Minimalist designs where the corner blocks would clash with the rest of the UI"
+ ],
+ "accessibility_notes": "Inherits cmdk + shadcn Command a11y (role='dialog', labelledby on DialogHeader). CommandDialog adds an sr-only header with title/description. The pixel search icon has aria-label='search'. The pixel-corner decorations are purely visual divs that don't pollute the a11y tree.",
+ "customization_guide": "Swap the corner-block count or sizes in the Command wrapper to retune the pixel-frame look. Override the search icon by replacing the SVG in CommandInput. The `retro` class can be removed per subcomponent for a hybrid modern/retro look. Border hover colours come from border-foreground / dark:border-ring tokens.",
+ "dependencies": {
+  "runtime": [
+   "cmdk"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 237,
+ "tags": [
+  "command-palette",
+  "cmdk",
+  "8bit",
+  "retro",
+  "pixel-art",
+  "search",
+  "keyboard-nav",
+  "shadcn",
+  "dialog",
+  "pixel-frame"
+ ],
+ "similar_components": [
+  "OrcDev/8bit-menubar",
+  "OrcDev/8bit-select"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

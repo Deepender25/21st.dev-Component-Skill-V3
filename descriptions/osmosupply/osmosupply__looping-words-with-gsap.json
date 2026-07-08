@@ -1,0 +1,80 @@
+{
+ "uid": "osmosupply/components/osmosupply/looping-words-with-gsap",
+ "name": "looping-words-with-gsap",
+ "slug": "looping-words-with-gsap",
+ "author": "osmosupply",
+ "source_path": "components/osmosupply/osmosupply__looping-words-with-gsap.tsx",
+ "url": "https://21st.dev/@osmosupply/components/looping-words-with-gsap",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an infinite vertical word carousel that scrolls a list of words upward one step at a time with an elastic ease, then seamlessly loops by appending the first child to the end and snapping yPercent back. A selector edge element below dynamically resizes to match the width of the currently centered word.",
+ "design_language": "Osmo-style minimal looping marquee with vertical word stack, top/bottom fade gradient, and a four-edge selector underline that resizes in sync with the active word. Animation uses elastic.out for the playful bounce and expo.out for the smooth width tween.",
+ "aesthetic": "Editorial looping words ticker",
+ "components_breakdown": [
+  "LoopingWords: component holding wordListRef, edgeElementRef and a gsap timeline that calls moveWords on repeat",
+  "looping-words__list ul: vertical stack of word <li> elements animated via yPercent",
+  "looping-words__selector: div with four edge elements whose width animates to match the centered word"
+ ],
+ "key_features": [
+  "Infinite loop trick: when currentIndex nears totalWords-3, the first li is appended to the end and yPercent is snapped back to maintain visual continuity",
+  "Per-word height percentage (100/totalWords) drives yPercent shift",
+  "Selector edge width animates via gsap.to to match the centered word's width as a percentage of list width",
+  "1.2s elastic.out move tween plus 2s pause between cycles",
+  "Cleanup kills the gsap timeline on unmount"
+ ],
+ "interactions": [
+  "Auto-advances every cycle (no user input)",
+  "No hover or click handlers"
+ ],
+ "when_to_use": [
+  "Hero sections cycling value propositions or feature names",
+  "Portfolio tagline tickers",
+  "Anywhere a self-running word marquee sets the tone"
+ ],
+ "when_not_to_use": [
+  "User-driven carousels where pausing or manual navigation is required",
+  "Reduced-motion contexts (the component does not honor prefers-reduced-motion)",
+  "Pages where the constant motion distracts from primary content"
+ ],
+ "accessibility_notes": "All words are rendered in the DOM as <p> children of <li> so screen readers can access them, but the carousel auto-advances with no pause control or aria-live region to announce changes. Motion-sensitive users cannot opt out.",
+ "customization_guide": "Pass an array of words via the words prop; wordHeight (100/total) is derived automatically. Animation duration and easing live in the moveWords callback (1.2s elastic.out) and the timeline delay (1s start, 2s between cycles). Styles rely on external CSS classes (looping-words__*).",
+ "dependencies": {
+  "runtime": [
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 130,
+ "tags": [
+  "marquee",
+  "looping",
+  "gsap",
+  "text-animation",
+  "elastic",
+  "editorial",
+  "hero",
+  "auto-advancing",
+  "ticker",
+  "playful"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

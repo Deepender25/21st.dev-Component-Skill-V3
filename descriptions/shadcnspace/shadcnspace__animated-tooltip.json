@@ -1,0 +1,83 @@
+{
+ "uid": "shadcnspace/components/shadcnspace/animated-tooltip",
+ "name": "animated-tooltip",
+ "slug": "animated-tooltip",
+ "author": "shadcnspace",
+ "source_path": "components/shadcnspace/shadcnspace__animated-tooltip.tsx",
+ "url": "https://21st.dev/@shadcnspace/components/animated-tooltip",
+ "preview_url": "https://cdn.21st.dev/larsen66/animated-tooltip/default/preview.1772718920491.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-05T13:55:24.050154",
+ "original_prompt": null,
+ "what_it_does": "Renders a horizontal row of overlapping 32px avatars; hovering each one pops a small blue tooltip card above it showing the person's name and designation. The tooltip uses motion/react's useMotionValue + useSpring so that as the cursor moves across the avatar, the tooltip subtly translates and rotates (up to ±45°, ±50px) following the pointer's horizontal offset.",
+ "design_language": "Profile-card tooltip with a saturated blue-500 background, white text, and shadow-xl. Avatars are simple rounded images with negative horizontal margin (-space-x-2) for the overlap effect.",
+ "aesthetic": "Team showcase with mouse-tracking floating tooltips.",
+ "components_breakdown": [
+  "TooltipItem — wraps a single avatar with a motion.div tooltip that follows mouse offset via useMotionValue/useSpring",
+  "AnimatedTooltipMotion — default export rendering a row of four TooltipItems from static data"
+ ],
+ "key_features": [
+  "Per-avatar mouse tracking with useMotionValue + useSpring (stiffness 100, damping 15)",
+  "Tooltip rotates and translates proportionally to cursor offset within the avatar",
+  "Tooltip appears on group-hover with flex column layout",
+  "Hover scales the avatar to 105% and raises z-index to 30"
+ ],
+ "interactions": [
+  "Hover avatar — tooltip pops with name + designation",
+  "Mouse move within avatar — tooltip translates and rotates toward cursor",
+  "Mouse leave — tooltip hides"
+ ],
+ "when_to_use": [
+  "Team pages showcasing members with hover details",
+  "Testimonial sections with author avatars",
+  "Community / contributor galleries",
+  "Anywhere you want a playful mouse-tracking tooltip"
+ ],
+ "when_not_to_use": [
+  "Touch-only mobile interfaces where hover is unavailable",
+  "Lists that need every detail visible at once"
+ ],
+ "accessibility_notes": "Hover-only reveal means keyboard and touch users cannot access the tooltip content. The alt text on each avatar includes the name, which is the only screen-reader-visible identification. No focus handler is wired up.",
+ "customization_guide": "Replace the `items` array with your own people (id, name, designation, image). Tune the spring stiffness/damping in useSpring calls. The 45°/50px rotation/translation ranges live inside the useTransform input/output arrays.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 91,
+ "tags": [
+  "tooltip",
+  "avatar",
+  "hover-animation",
+  "mouse-tracking",
+  "framer-motion",
+  "spring",
+  "team",
+  "motion",
+  "tailwind",
+  "interactive"
+ ],
+ "similar_components": [
+  "shadcnspace/avatar-border",
+  "shadcnspace/avatar-badge",
+  "shadcnspace/animated-list"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

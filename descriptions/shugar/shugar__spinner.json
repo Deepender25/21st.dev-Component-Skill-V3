@@ -1,0 +1,82 @@
+{
+ "uid": "shugar/components/shugar/spinner",
+ "name": "Spinner",
+ "slug": "spinner",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__spinner.tsx",
+ "url": "https://21st.dev/@shugar/components/spinner",
+ "preview_url": "https://cdn.21st.dev/user_shugar/spinner/default/preview.png?v=1",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 68,
+ "likes": 0,
+ "bookmarks": 37,
+ "created_at": "2025-03-11T12:22:48.918965",
+ "original_prompt": "Indicate an action running in the background. Unlike the loading dots, this should generally be used to indicate loading feedback in response to a user action, like for buttons, pagination, etc.\n\nA recreation of Vercel's Geist design system.",
+ "what_it_does": "Renders a 12-bar radial spinner (Vercel/Geist style) where each bar fades from 0.15 to 1 opacity in a staggered 1.2s linear infinite animation. Accepts a `size` (pixel dimension, default 20) and a `color` (default #8f8f8f). The 12 bars are rotated around a center point with 30-degree increments and animation delays offset by 0.1s each.",
+ "design_language": "Geist/Vercel CSS spinner — 12 small rounded rectangles arranged radially, each animating opacity 0.15→1 with a 0.1s staggered delay. Classic \"spinner-of-bars\" look popularized by Vercel and Stripe dashboards.",
+ "aesthetic": "Calm indeterminate action spinner.",
+ "components_breakdown": [
+  "Spinner — single export; renders a sized container with 12 absolutely-positioned bar divs",
+  "Inline <style jsx> — defines the `spin` keyframes (opacity 0.15 → 1)",
+  "bars array — 12 entries with staggered animationDelay (-1.2s through -0.1s) and 30° rotation increments"
+ ],
+ "key_features": [
+  "12-bar radial layout with 30-degree rotation increments",
+  "Staggered animationDelay creates the chasing-pulse effect",
+  "1.2s linear infinite animation",
+  "Configurable size (px) and color (any CSS color)",
+  "Uses styled-jsx <style jsx> for the keyframes (Next.js-friendly)"
+ ],
+ "interactions": [
+  "Pure visual — no user interaction",
+  "Animation runs continuously while mounted"
+ ],
+ "when_to_use": [
+  "Inside buttons to indicate the action is processing",
+  "Pagination controls while fetching the next page",
+  "Inline loading feedback for small UI regions",
+  "Anywhere an indeterminate progress indicator is needed"
+ ],
+ "when_not_to_use": [
+  "Page-level loading — use a Skeleton placeholder instead for better perceived performance",
+  "When you need determinate progress — use a Progress or Gauge component"
+ ],
+ "accessibility_notes": "The spinner has no role or aria-label; pair with an sr-only \"Loading…\" text or set aria-live=\"polite\" on the parent so screen readers announce the loading state.",
+ "customization_guide": "Pass a `size` (px) and `color` (any CSS color) — both are applied via inline style. The 12 bars and their animation delays are hardcoded; changing the bar count or animation timing requires editing the bars array and the inline keyframes.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 85,
+ "tags": [
+  "spinner",
+  "loading",
+  "indeterminate",
+  "geist",
+  "vercel-style",
+  "css-animation",
+  "tailwind",
+  "feedback",
+  "ui",
+  "animation"
+ ],
+ "similar_components": [
+  "shugar/skeleton",
+  "shugar/progress",
+  "shugar/button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

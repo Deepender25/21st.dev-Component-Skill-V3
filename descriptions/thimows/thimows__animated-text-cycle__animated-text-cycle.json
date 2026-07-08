@@ -1,0 +1,82 @@
+{
+ "uid": "thimows/components/thimows/animated-text-cycle/animated-text-cycle",
+ "name": "AnimatedWordCycle",
+ "slug": "animated-text-cycle",
+ "author": "thimows",
+ "source_path": "components/thimows/thimows__animated-text-cycle__animated-text-cycle.tsx",
+ "url": "https://21st.dev/@thimows/components/animated-text-cycle/animated-text-cycle",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": "Component to smoothly animate a list of words. Can be used in Hero sections for example. Built using Framer Motion. Animation can be easily changed in the component.",
+ "what_it_does": "Renders an inline word that cycles through a list of words on an interval (default 5s). Each transition uses a vertical blur+slide enter/exit (y from -20 to 20, blur 8px → 0) and the container's width springs to match the new word — measured from a hidden div containing all words — so neighbors don't shift when long words swap in.",
+ "design_language": "Smooth typographic swap — bold inline word with blur+y enter/exit, springy width animation (stiffness 150, damping 15, mass 1.2) on the container, and a hidden measurement div with all words rendered to compute the target width. AnimatePresence mode='wait' ensures one word at a time.",
+ "aesthetic": "smooth blur-and-slide word cycler for hero typography",
+ "components_breakdown": [
+  "AnimatedTextCycle — default-export cycling word with measured-width spring container and framer-motion AnimatePresence"
+ ],
+ "key_features": [
+  "Cycles through a words array on an interval (default 5000ms)",
+  "Vertical blur+slide enter/exit (y -20→0→20, blur 8px→0→8px)",
+  "Spring-animated container width matched to the current word",
+  "Hidden measurement div renders all words for accurate width calculation",
+  "AnimatePresence mode='wait' for clean one-at-a-time transitions",
+  "Customizable interval and className props",
+  "whiteSpace: nowrap prevents word wrap during animation",
+  "Looping via modulo on words.length"
+ ],
+ "interactions": [
+  "Auto-advances to the next word every `interval` ms",
+  "Each swap animates the outgoing word out (blur+slide down) and the incoming word in (blur+slide up)"
+ ],
+ "when_to_use": [
+  "Hero sections cycling value propositions or feature names",
+  "Headlines that rotate adjectives (e.g. 'Build ___ faster')",
+  "Anywhere a single bold word swaps over time"
+ ],
+ "when_not_to_use": [
+  "Static headlines — the animation could distract",
+  "Lists where you want all words visible simultaneously",
+  "Apps without framer-motion as a runtime dependency"
+ ],
+ "accessibility_notes": "The hidden measurement div is aria-hidden and visibility:hidden, which is good. The visible word is real text so screen readers can read it, but it changes every 5s with no aria-live announcement — consider aria-live='off' if you don't want SR to announce changes, or aria-live='polite' if you do. The motion has no prefers-reduced-motion guard.",
+ "customization_guide": "Pass words (string array), interval (ms, default 5000) and className (applied to the visible word). The containerVariants object controls the enter/exit animation — tweak y, blur, duration and easing. The spring config (stiffness 150, damping 15, mass 1.2) controls the width animation. The 10px buffer mentioned in a comment isn't actually applied — add it to newWidth if you see wrapping.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 112,
+ "tags": [
+  "text-animation",
+  "word-cycle",
+  "framer-motion",
+  "hero",
+  "typography",
+  "blur",
+  "spring-animation",
+  "animate-presence",
+  "marketing",
+  "headline"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

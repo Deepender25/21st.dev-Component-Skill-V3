@@ -1,0 +1,81 @@
+{
+ "uid": "talen-520/components/talen-520/sine-wave-dots",
+ "name": "sine-wave-dots",
+ "slug": "sine-wave-dots",
+ "author": "talen-520",
+ "source_path": "components/talen-520/talen-520__sine-wave-dots.tsx",
+ "url": "https://21st.dev/@talen-520/components/sine-wave-dots",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-26T15:30:15.319972",
+ "original_prompt": "",
+ "what_it_does": "An SVG-based background effect that lays out a grid of dots and animates their vertical position by a sine wave driven by x-coordinate and time. The dot grid is responsive via a ResizeObserver; each frame updates cy attributes directly on the circles for performance.",
+ "design_language": "Minimal pointillist field: neutral-400/80 dots arranged in a gap-spaced grid, each oscillating vertically by sin(x*frequency + time)*amplitude. The SVG is absolutely positioned to fill its parent, pointer-events-none, transform-gpu.",
+ "aesthetic": "Subtle animated dot grid with sine-wave ripple.",
+ "components_breakdown": [
+  "SineWaveDots — main exported component",
+  "ResizeObserver — tracks container dimensions and rebuilds the dot grid",
+  "RAF loop — updates cy attribute per circle per frame"
+ ],
+ "key_features": [
+  "Configurable dotColor (Tailwind fill class, default fill-neutral-400/80)",
+  "Configurable dotRadius (default 1), gap (default 20), amplitude (default 25), frequency (default 0.01), speed (default 0.002)",
+  "Responsive grid rebuilt on container resize",
+  "Padding around the grid to avoid edge clipping",
+  "Direct attribute manipulation (setAttribute cy) for performance",
+  "transform-gpu for hardware acceleration",
+  "aria-hidden so screen readers skip the decorative grid"
+ ],
+ "interactions": [
+  "Continuous sine-wave ripple across the dot grid (no user interaction)"
+ ],
+ "when_to_use": [
+  "Background ambient effect for hero sections",
+  "Decorative dividers between sections",
+  "Anywhere a subtle motion field adds depth",
+  "Portfolio/creative sites needing an organic texture"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical pages (no prefers-reduced-motion check — the animation always runs)",
+  "Performance-tight pages with many other RAF loops"
+ ],
+ "accessibility_notes": "SVG is aria-hidden='true' so screen readers skip it. No prefers-reduced-motion check — the RAF loop always runs. Consumers may want to gate the effect.",
+ "customization_guide": "Pass dotColor, dotRadius, gap, amplitude, frequency, speed via props. Position via className (default absolute inset-0 h-full w-full). Tune amplitude/frequency/speed for different ripple feels. Use a small dotRadius (1-2) for subtle texture.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 113,
+ "tags": [
+  "background-effect",
+  "dot-grid",
+  "sine-wave",
+  "svg",
+  "requestanimationframe",
+  "tailwind",
+  "ambient",
+  "decoration",
+  "responsive",
+  "animation"
+ ],
+ "similar_components": [
+  "tahermaxse/animated-footer"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

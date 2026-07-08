@@ -1,0 +1,108 @@
+{
+ "uid": "designali-in/components/designali-in/hero-shader",
+ "name": "hero-shader",
+ "slug": "hero-shader",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__hero-shader.tsx",
+ "url": "https://21st.dev/@aliimam/components/hero-shader",
+ "preview_url": "https://cdn.21st.dev/designali-in/hero-shader/default/preview.1755486352938.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2120,
+ "likes": 0,
+ "bookmarks": 2480,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "Renders a min-h-[650px] container with two layered @paper-design/shaders-react MeshGradient layers (one solid purple/black palette, one wireframe overlay at 60% opacity), plus inline SVG defs for a glass-effect turbulence displacement filter and a gooey blur filter. Tracks mouseenter/mouseleave to toggle an isActive state (currently only stored, not applied). Children render above the shader background.",
+ "design_language": "VisionOS hero — animated mesh gradient field in purple/black palette, with an overlaid wireframe mesh for depth. The two SVG filter defs (glass displacement, gooey blur) are scaffolded for child content that wants those effects.",
+ "aesthetic": "Liquid mesh-gradient hero background with glass/gooey filter scaffolding.",
+ "components_breakdown": [
+  "ShaderBackground: client component with containerRef and isActive state.",
+  "MeshGradient (solid): full-bleed background with colors ['#000000', '#8b5cf6', '#ffffff', '#1e1b4b', '#4c1d95'] at speed 0.3.",
+  "MeshGradient (wireframe): overlay at opacity 60 with colors ['#000000', '#ffffff', '#8b5cf6', '#000000'] at speed 0.2.",
+  "SVG defs: #glass-effect filter (feTurbulence + feDisplacementMap + feColorMatrix) and #gooey-filter (feGaussianBlur + feColorMatrix threshold).",
+  "Mouse enter/leave handlers: toggle isActive state (currently no consumers)."
+ ],
+ "key_features": [
+  "Two-layer @paper-design/shaders-react MeshGradient composition",
+  "Wireframe mode toggled on second layer for depth",
+  "Inline SVG filters pre-defined for child elements (#glass-effect, #gooey-filter)",
+  "Mouse hover state tracking via isActive (ready for future use)",
+  "Children render above the shader via DOM order"
+ ],
+ "interactions": [
+  "Mouse enter/leave: toggles isActive state (no visible effect yet)"
+ ],
+ "when_to_use": [
+  "Hero sections needing an animated mesh-gradient background",
+  "VisionOS or glassmorphism-flavored landing pages",
+  "Showcase pages where the background is the primary visual"
+ ],
+ "when_not_to_use": [
+  "Apps without @paper-design/shaders-react installed",
+  "Performance-constrained devices — two mesh gradients is GPU-heavy",
+  "Sections where content readability over the shader is critical"
+ ],
+ "accessibility_notes": "The shader is purely decorative. No aria attributes on the container. Children are rendered in normal flow so screen readers see them. Consider marking the shader layer aria-hidden.",
+ "customization_guide": "Swap the colors arrays on each MeshGradient for palette changes. Speed prop controls animation pace. The two SVG filter IDs (glass-effect, gooey-filter) can be referenced by child elements via filter:url(#id) or backdropFilter:url(#id). The min-h-[650px] is hardcoded.",
+ "dependencies": {
+  "runtime": [
+   "@paper-design/shaders-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 83,
+ "tags": [
+  "hero",
+  "shader",
+  "mesh-gradient",
+  "visionos",
+  "glassmorphism",
+  "svg-filter",
+  "background-effect",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/gradient-wave",
+  "designali-in/shader-animation",
+  "designali-in/hero-02"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#1e1b4b",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#4c1d95",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#8b5cf6",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#1e1b4b, #4c1d95, #8b5cf6). Find/replace in source.",
+  "color_count_detected": 3
+ }
+}

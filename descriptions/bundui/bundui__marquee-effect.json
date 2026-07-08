@@ -1,0 +1,87 @@
+{
+ "uid": "bundui/components/bundui/marquee-effect",
+ "name": "MarqueeAnimation",
+ "slug": "marquee-effect",
+ "author": "bundui",
+ "source_path": "components/bundui/bundui__marquee-effect.tsx",
+ "url": "https://21st.dev/@bundui/components/marquee-effect",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a horizontally scrolling marquee that displays the input text four times in a row and continuously translates it left or right based on baseVelocity. The scroll velocity of the page feeds into the marquee speed via a spring-smoothed velocity factor, so scrolling the page accelerates the marquee in the same direction.",
+ "design_language": "Bold display marquee — uppercase, font-bold, text-5xl, with each copy separated by horizontal margins. The wrap() utility from @motionone/utils keeps the translate value bounded between -20% and -45% so the four duplicated spans create a seamless loop.",
+ "aesthetic": "Fast editorial marquee that responds to scroll velocity",
+ "components_breakdown": [
+  "MarqueeAnimation (named export): overflow-hidden container with four duplicated text spans inside a motion.div",
+  "useAnimationFrame loop: increments baseX by direction × baseVelocity × delta, plus a velocity factor from scroll",
+  "useVelocity + useSpring: smooths scrollY velocity into a velocityFactor that scales the marquee speed",
+  "wrap from @motionone/utils: maps the unbounded baseX into a -20%..-45% range for seamless looping"
+ ],
+ "key_features": [
+  "Direction-aware (left or right) via direction prop",
+  "Scroll-velocity coupling — page scroll accelerates the marquee",
+  "Spring-smoothed velocity factor (damping 50, stiffness 400) for natural ramp-up",
+  "Seamless loop via wrap(-20, -45, v) over four duplicated spans",
+  "Frame-rate independent motion via useAnimationFrame with delta time"
+ ],
+ "interactions": [
+  "Idle: marquee scrolls at baseVelocity",
+  "Scroll page down: marquee accelerates in scroll direction",
+  "Scroll page up: marquee accelerates the opposite way",
+  "No click or hover interactions"
+ ],
+ "when_to_use": [
+  "Hero sections or footers that need a bold moving tagline",
+  "Logos or partner strips that should feel alive",
+  "Announcement bars with a single repeating message"
+ ],
+ "when_not_to_use": [
+  "Long content where four duplicates is insufficient for seamless loop",
+  "Accessibility-critical text that must be readable, not animated",
+  "Pages where scroll-velocity coupling would feel jarring"
+ ],
+ "accessibility_notes": "The text is duplicated four times in the DOM, which screen readers will announce multiple times. Add aria-hidden to all but the first span to avoid the repetition, and respect prefers-reduced-motion by disabling the animation.",
+ "customization_guide": "Pass a string children (no JSX), a baseVelocity (10 is a moderate speed), and an optional direction. Style the marquee via className — the default is uppercase bold text-5xl. Adjust the wrap range if you change the number of duplicated spans.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "@motionone/utils"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 75,
+ "tags": [
+  "marquee",
+  "scroll-animation",
+  "velocity",
+  "framer-motion",
+  "display",
+  "uppercase",
+  "loop",
+  "interactive",
+  "tailwind",
+  "text"
+ ],
+ "similar_components": [
+  "magicui/marquee",
+  "aceternity/marquee"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,87 @@
+{
+ "uid": "OrcDev/components/OrcDev/8bit-resizable",
+ "name": "8bit-resizable",
+ "slug": "8bit-resizable",
+ "author": "OrcDev",
+ "source_path": "components/OrcDev/OrcDev__8bit-resizable.tsx",
+ "url": "https://21st.dev/@OrcDev/components/8bit-resizable",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-01T00:00:00",
+ "original_prompt": null,
+ "what_it_does": "An 8-bit themed Resizable wrapper around react-resizable-panels. Exports ResizablePanelGroup (root with 6 pixel-corner decoration divs), ResizablePanel (thin panel pass-through), and ResizableHandle (pixel-styled separator with optional grip handle). Supports both horizontal and vertical orientations via the parent group's direction prop.",
+ "design_language": "Pixel-art reskin of shadcn Resizable. ResizablePanelGroup wraps the react-resizable-panels Group in a relative div and draws 6 pixel-corner decorations on the outer edges (top/bottom full-width 1.5px bars + four half-height side bars). ResizableHandle uses bg-foreground (or bg-ring in dark) with a 6px centre div and an optional 12x20 grip rectangle with border-3.",
+ "aesthetic": "8-bit / 16-bit console resizable panel — pixel-corner frame and chunky separator handle.",
+ "components_breakdown": [
+  "ResizablePanelGroup (default export): wraps ResizablePrimitive.Group in a relative div with 6 pixel-corner decoration divs (top/bottom bars + 4 side half-height bars)",
+  "ResizablePanel: thin pass-through to ResizablePrimitive.Panel",
+  "ResizableHandle: pixel-styled Separator with bg-foreground colour, 6px centre div, and optional `withHandle` grip rectangle (12x20 border-3)",
+  "Re-exports react-resizable-panels primitives via the wrappers"
+ ],
+ "key_features": [
+  "6-pixel-corner decoration system on ResizablePanelGroup (top/bottom bars + 4 side half-height bars)",
+  "Pixel-styled handle with bg-foreground (dark:bg-ring) for strong visual presence",
+  "Optional `withHandle` prop on ResizableHandle renders a 12x20 grip rectangle with border-3",
+  "Supports both horizontal and vertical panel groups (data-panel-group-direction attribute)",
+  "Vertical orientation handle widens to 6px height + adapts the after pseudo-element",
+  "Dark-mode aware decorations (bg-foreground light, bg-ring dark)",
+  "Focus-visible ring on the handle for keyboard accessibility"
+ ],
+ "interactions": [
+  "Drag the handle to resize adjacent panels (handled by react-resizable-panels)",
+  "Keyboard: focus the handle, then use Arrow keys to resize (react-resizable-panels default)",
+  "Pixel-corner decorations are pointer-events-none so they don't block dragging"
+ ],
+ "when_to_use": [
+  "IDE / editor / dashboard layouts in a retro-themed app needing resizable panes",
+  "Game level editor or asset browser with split panels",
+  "Apps already using shadcn Resizable that want a pixel-art reskin"
+ ],
+ "when_not_to_use": [
+  "Apps without `react-resizable-panels` installed",
+  "Mobile-only flows — resizable panels are desktop-oriented",
+  "Minimalist designs where the 6-pixel-corner frame would feel heavy"
+ ],
+ "accessibility_notes": "Inherits react-resizable-panels a11y (keyboard support, focus-visible ring). The pixel-corner decorations are correctly marked pointer-events-none and don't pollute the a11y tree. ResizableHandle has focus-visible:ring-1 styling for keyboard users.",
+ "customization_guide": "Use `withHandle` on ResizableHandle to toggle the grip rectangle. Pass direction='vertical' or 'horizontal' to ResizablePanelGroup to control axis. The pixel-corner decoration count and sizes are hardcoded — adjust by editing the JSX. Handle colour comes from bg-foreground / dark:bg-ring tokens.",
+ "dependencies": {
+  "runtime": [
+   "react-resizable-panels"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 66,
+ "tags": [
+  "resizable",
+  "panel",
+  "8bit",
+  "retro",
+  "pixel-art",
+  "pixel-corner",
+  "split-pane",
+  "shadcn",
+  "client-component",
+  "layout"
+ ],
+ "similar_components": [
+  "OrcDev/8bit-drawer",
+  "OrcDev/8bit-menubar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

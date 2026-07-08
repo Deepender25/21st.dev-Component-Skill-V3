@@ -1,0 +1,100 @@
+{
+ "uid": "hinedy/components/hinedy/reveal-wave-image",
+ "name": "reveal-wave-image",
+ "slug": "reveal-wave-image",
+ "author": "hinedy",
+ "source_path": "components/hinedy/hinedy__reveal-wave-image.tsx",
+ "url": "https://21st.dev/@hinedy/components/reveal-wave-image",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A WebGL image component (via @react-three/fiber) that renders the source image as a 2-level Bayer-dithered black-and-white texture with continuous sinusoidal wave distortion. When the mouse enters the canvas a 'flashlight' circle reveals the original colour underneath, and the cursor also emits ripple distortions in the UV space. The reveal fades in/out smoothly via an eased `uMouseActive` uniform.",
+ "design_language": "Pixel-art / print-screen dithering aesthetic with monochrome Bayer 4x4 quantisation overlaying continuous sine-wave distortion. The mouse reveal feels like wiping condensation off a window — a high-contrast art piece with a tactile interactive layer.",
+ "aesthetic": "webgl dithered image with flashlight colour reveal and water ripples",
+ "components_breakdown": [
+  "RevealWaveImage: outer React component that measures the image aspect ratio, sets up the R3F Canvas, and tracks mouse enter/leave",
+  "ImagePlane: R3F mesh that loads the texture via useTexture, builds uniforms (time, mouse, reveal radius, wave params), updates them each frame in useFrame, and renders a planeGeometry with a custom shaderMaterial"
+ ],
+ "key_features": [
+  "Custom GLSL vertex + fragment shaders with Bayer 4x4 ordered dithering and 2-level quantisation",
+  "Continuous sine-wave UV distortion plus mouse-driven ripple distortion",
+  "Soft circular 'flashlight' reveal that mixes the dithered grayscale with the original colour texture",
+  "Eased fade-in/out of mouse activity (0.08 lerp) so enter/leave transitions are smooth",
+  "Configurable reveal radius/softness, pixel size, wave speed/frequency/amplitude, mouse radius",
+  "Aspect-ratio aware plane scaling (taller-than-wide images get inverse Y scale)"
+ ],
+ "interactions": [
+  "Mouse enter fades the reveal flashlight in",
+  "Mouse move updates the reveal position and ripple origin",
+  "Mouse leave fades the reveal out",
+  "Continuous time-based wave animation runs always"
+ ],
+ "when_to_use": [
+  "Hero images on creative portfolios that need a striking interactive reveal",
+  "Album covers or product shots where the dithered treatment sets a mood",
+  "Marketing splash pages that want a tactile, browser-based art piece",
+  "Anywhere WebGL is acceptable and the image is the focal point"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained mobile pages (custom shaders + texture loading)",
+  "Accessibility-critical images where the visual treatment would harm legibility",
+  "Sites without a fallback for users with reduced-motion preferences"
+ ],
+ "accessibility_notes": "The image is rendered entirely via WebGL canvas — there is no <img> alt text, so screen readers will not perceive the content. Consumers should provide a visually-hidden textual description of the image outside the canvas.",
+ "customization_guide": "Tweak the props for revealRadius, revealSoftness, pixelSize (dither grain), waveSpeed/waveFrequency/waveAmplitude, mouseRadius (ripple reach), and className. Editing the shaders themselves (e.g. changing the quantisation thresholds or wave math) requires GLSL changes inside the template strings. The texture is loaded via useTexture so any CORS-safe URL works.",
+ "dependencies": {
+  "runtime": [
+   "three",
+   "@react-three/fiber",
+   "@react-three/drei"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 297,
+ "tags": [
+  "webgl",
+  "three-js",
+  "react-three-fiber",
+  "image",
+  "shader",
+  "dithering",
+  "interactive",
+  "reveal",
+  "wave",
+  "background-effect"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.299,0.587,0.114)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

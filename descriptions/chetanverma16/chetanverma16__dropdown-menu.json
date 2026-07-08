@@ -1,0 +1,88 @@
+{
+ "uid": "chetanverma16/components/chetanverma16/dropdown-menu",
+ "name": "DropdownMenu",
+ "slug": "dropdown-menu",
+ "author": "chetanverma16",
+ "source_path": "components/chetanverma16/chetanverma16__dropdown-menu.tsx",
+ "url": "https://21st.dev/@chetanverma16/components/dropdown-menu",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A glassmorphic dropdown menu triggered by a button with a rotating chevron. When opened, a panel of options springs in with a blur-in animation and each option staggers in with its own delay. Each option is a motion.button with hover background change and tap scale, and the menu handles the empty-options case gracefully.",
+ "design_language": "Glassmorphic dropdown — translucent #11111198 panels with backdrop-blur-sm, rounded-xl corners, and 20px shadows. The chevron rotates 180 degrees on open, and the options use a staggered blur-in for a tactile reveal.",
+ "aesthetic": "Glassmorphic dropdown with staggered blur-in options",
+ "components_breakdown": [
+  "DropdownMenu (named export): relative container managing isOpen state and rendering the trigger + AnimatePresence options panel",
+  "Trigger Button: shadcn Button with children label and a motion.span chevron that rotates 180deg when open",
+  "Options panel (AnimatePresence): motion.div with blur-in animation containing the list of motion.button options",
+  "Empty state: 'No options' text shown if options array is empty"
+ ],
+ "key_features": [
+  "Chevron rotates 180deg on open via spring animation",
+  "Staggered blur-in option reveal with index-based delay (0.1s per option)",
+  "Glassmorphic translucent panels with backdrop-blur-sm",
+  "Each option accepts label, onClick, and optional Icon",
+  "Hover background change and tap scale on options",
+  "Graceful empty-options fallback"
+ ],
+ "interactions": [
+  "Click trigger: opens/closes the dropdown, chevron rotates",
+  "Click option: fires its onClick handler (consumer manages closing)",
+  "Hover option: background fades to #11111140",
+  "Tap option: scales to 0.95"
+ ],
+ "when_to_use": [
+  "App toolbars needing a compact action menu",
+  "Settings panels with a small set of choices",
+  "Card overflow menus (more actions) on dashboard items"
+ ],
+ "when_not_to_use": [
+  "Forms with select inputs — use a real select component instead",
+  "Apps that need keyboard navigation between options (not implemented)",
+  "Long option lists — the staggered delay becomes tedious past ~6 items"
+ ],
+ "accessibility_notes": "Uses shadcn Button for the trigger, but the dropdown panel lacks role='menu' and the options lack role='menuitem'. Keyboard navigation between options is not implemented, and click-outside dismissal is missing. Significant a11y gaps before production use.",
+ "customization_guide": "Pass an options array of {label, onClick, Icon?} and any children to use as the trigger label (defaults to 'Menu'). The glassmorphic color (#11111198) is hard-coded — edit the className strings to retheme. To add click-outside dismissal, wrap with useOnClickOutside from usehooks-ts.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 106,
+ "tags": [
+  "dropdown",
+  "menu",
+  "glassmorphism",
+  "framer-motion",
+  "stagger",
+  "shadcn",
+  "backdrop-blur",
+  "interactive",
+  "tailwind",
+  "chevron"
+ ],
+ "similar_components": [
+  "shadcn/dropdown-menu",
+  "radix-ui/dropdown"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

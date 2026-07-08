@@ -1,0 +1,82 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/bubble-text",
+ "name": "bubble-text",
+ "slug": "bubble-text",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__bubble-text.tsx",
+ "url": "https://21st.dev/@thanh/components/bubble-text",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/bubble-text/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/bubble-text/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 851,
+ "likes": 0,
+ "bookmarks": 1264,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a text effect where hovering a character creates a ripple of weight changes in nearby characters",
+ "what_it_does": "Renders the text 'Bubbbbbbbble text' as individual character spans. When the user hovers a character, a ripple effect applies different font weights and indigo shades based on distance from the hovered index: distance 0 (hovered) becomes font-black indigo-50, distance 1 (immediate neighbors) becomes font-medium indigo-200, distance 2 becomes font-light. All characters animate via transition-all duration-300.",
+ "design_language": "Minimalist typography experiment with indigo-300 base text (text-5xl font-thin) and a centered bubble-ripple effect on hover. The distance-based font-weight gradient (black → medium → light → thin) creates a tactile 'press into water' feel. Pure CSS transitions, no animation library.",
+ "aesthetic": "Minimalist hover-ripple text effect with distance-based font weight gradient.",
+ "components_breakdown": [
+  "BubbleText (named export) — splits 'Bubbbbbbbble text' into character spans, tracks hoveredIndex, applies per-character classes based on distance from hovered index"
+ ],
+ "key_features": [
+  "Per-character span splitting with key by index",
+  "Distance-based class application: 0=font-black indigo-50, 1=font-medium indigo-200, 2=font-light, default=base",
+  "transition-all duration-300 ease-in-out on every character",
+  "onMouseEnter per span updates hoveredIndex",
+  "onMouseLeave on the h2 resets hoveredIndex to null",
+  "Non-breaking space (\\u00A0) substitution for space characters to prevent collapsing",
+  "cursor-default to indicate non-editable text"
+ ],
+ "interactions": [
+  "Hover a character — that char becomes font-black indigo-50, neighbors (dist 1) become font-medium indigo-200, dist 2 become font-light, others stay base",
+  "Mouse leave the text — all characters return to base (font-thin indigo-300)"
+ ],
+ "when_to_use": [
+  "Hero headlines that want a tactile hover-ripple effect",
+  "Portfolio or creative agency sites showcasing typography experiments",
+  "Anywhere a lightweight (no dependencies) hover text effect is desired",
+  "Marketing pages where the headline deserves interactive polish"
+ ],
+ "when_not_to_use": [
+  "Touch-only contexts — hover is the only trigger",
+  "Accessibility-critical contexts — see notes",
+  "Apps where the indigo-300/50 palette clashes with brand"
+ ],
+ "accessibility_notes": "The text is in an h2 (good). Each character is a <span> with onMouseEnter — keyboard users cannot trigger the ripple. The non-breaking space substitution is good for visual integrity. No aria-live is needed since the text itself doesn't change. The effect is decorative.",
+ "customization_guide": "Change the `text` constant ('Bubbbbbbbble text') for your own copy. Adjust the distance-based class switches (font-black/medium/light, indigo-50/200/300) for different ripple styles. The transition duration (300ms) and easing (ease-in-out) are in the base classes.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 52,
+ "tags": [
+  "text",
+  "hover-animation",
+  "ripple",
+  "typography",
+  "interactive",
+  "tailwind",
+  "minimalist",
+  "marketing",
+  "lightweight"
+ ],
+ "similar_components": [
+  "minhxthanh/text-explode",
+  "minhxthanh/text-animation",
+  "minhxthanh/lightning-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

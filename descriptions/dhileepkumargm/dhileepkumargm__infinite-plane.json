@@ -1,0 +1,93 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/infinite-plane",
+ "name": "infinite-plane",
+ "slug": "infinite-plane",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__infinite-plane.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/infinite-plane",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/infinite-plane/default/preview.1756394752245.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/infinite-plane/default/video.1756394752245.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 43,
+ "created_at": "2025-08-28T15:25:52.224123",
+ "original_prompt": null,
+ "what_it_does": "A WebGL2 raymarched background that renders an infinite checkered plane scrolling toward the camera. The fragment shader uses a signed-distance plane SDF, estimates surface normals via gradient, applies a directional light, and animates a moving checker pattern (mod floor(p.x) + floor(p.z - u_time * u_speed)). Props expose planeHeight, epsilon, speed and ariaLabel; an error overlay is shown if WebGL2 is unsupported.",
+ "design_language": "Retro-futurist infinite-grid aesthetic on a black background, evoking 80s synthwave horizons. The checker pattern alternates between two grays (0.2 and 0.6) lit by a single directional light, with a vignette-free fade-out toward MAX_DIST.",
+ "aesthetic": "Synthwave / retrowave hero backdrop.",
+ "components_breakdown": [
+  "InfinitePlaneBg (default): canvas + error overlay wrapper with role=region and aria-label",
+  "Inline GLSL ES 3.00 fragment shader: sdPlane(), mapScene(), calcNormal(), rayMarch() and a directional-lit checker pattern"
+ ],
+ "key_features": [
+  "WebGL2 with graceful error message overlay",
+  "Configurable planeHeight, epsilon (raymarch precision), speed multiplier",
+  "DPR-aware canvas resize for crisp rendering",
+  "Moving checker pattern driven by u_time * u_speed",
+  "Full cleanup of buffers and event listeners"
+ ],
+ "interactions": [
+  "Plane scrolls continuously toward the camera",
+  "Window resize updates canvas dimensions, DPR and viewport",
+  "No direct mouse interaction (purely ambient motion)"
+ ],
+ "when_to_use": [
+  "Retrowave / synthwave product heroes",
+  "Background plate behind a centered call-to-action",
+  "Loading / splash screens with a forward-motion motif"
+ ],
+ "when_not_to_use": [
+  "Browsers without WebGL2 (fallback is a static error overlay)",
+  "Reading-focused pages where continuous motion distracts",
+  "Light-themed contexts (canvas is opaque black)"
+ ],
+ "accessibility_notes": "The container has role=region and a configurable ariaLabel, and an error overlay is shown when WebGL2 is unavailable. The continuous motion should be paused under prefers-reduced-motion at the integration layer.",
+ "customization_guide": "Pass planeHeight, epsilon, speed and ariaLabel as props. Recolor the checker by editing the vec3(0.2) / vec3(0.6) mix values in the shader, or change lightDir for a different time-of-day feel. Tune MAX_DIST (20.0) for shorter/longer ray marching.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 212,
+ "tags": [
+  "background-effect",
+  "shader",
+  "webgl2",
+  "raymarching",
+  "sdf",
+  "synthwave",
+  "grid",
+  "retrowave",
+  "dark-mode",
+  "marketing"
+ ],
+ "similar_components": [
+  "dhileepkumargm/neon-crystal-city",
+  "dhileepkumargm/fire-nightmare-shader",
+  "dhileepkumargm/grid-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props",
+   "tailwind-classes"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

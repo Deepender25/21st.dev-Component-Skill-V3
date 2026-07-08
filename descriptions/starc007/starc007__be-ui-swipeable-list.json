@@ -1,0 +1,92 @@
+{
+ "uid": "starc007/components/starc007/be-ui-swipeable-list",
+ "name": "be-ui-swipeable-list",
+ "slug": "be-ui-swipeable-list",
+ "author": "starc007",
+ "source_path": "components/starc007/starc007__be-ui-swipeable-list.tsx",
+ "url": "https://21st.dev/@starc007/components/be-ui-swipeable-list",
+ "preview_url": "https://cdn.21st.dev/larsen66/be-ui-swipeable-list/default/preview.1782312371272.png",
+ "video_url": "https://cdn.21st.dev/larsen66/be-ui-swipeable-list/default/video.1782312371272.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 21,
+ "created_at": "2026-06-24T14:33:39.363423",
+ "original_prompt": "",
+ "what_it_does": "A list whose rows can be swiped left or right to reveal tone-coloured action buttons in a rail underneath. Drag is physics-based via motion's drag='x' with elastic constraints; on release, velocity and threshold logic decides whether to snap open, snap closed, or stay. Only one row open at a time.",
+ "design_language": "iOS-mail-style swipeable rows: rounded-2xl surface card on a bg-muted rail with tone-coloured action icons (emerald for success, amber for warning, destructive for danger). Spring ROW_SETTLE (560/48) brings the row to rest; velocity-aware fling thresholds (720 px/s) feel native.",
+ "aesthetic": "Native-feeling swipe-to-reveal list for mobile.",
+ "components_breakdown": [
+  "SwipeableList — main exported component with controlled/uncontrolled open state",
+  "SwipeableListRow — per-row motion.div with drag='x', rail rendering, settle logic",
+  "SwipeActionButton — per-action button with tone-based colour and sr-only label",
+  "useControllableSwipeValue — controlled/uncontrolled state hook"
+ ],
+ "key_features": [
+  "Left and right action rails with configurable width per side",
+  "Velocity + threshold-based open/close/fling logic",
+  "Only one row open at a time (opening one closes others)",
+  "Tone variants: neutral, primary, success, warning, danger",
+  "Action buttons focusable only when their side is revealed (tabIndex)",
+  "closeOnAction (default true) closes the row after an action fires",
+  "Optional renderItem for fully custom row content",
+  "Reduced-motion collapses spring to instant set"
+ ],
+ "interactions": [
+  "Drag row left/right to reveal action rail",
+  "Release with velocity → flings open or closed",
+  "Tap action button fires onClick and closes (if closeOnAction)",
+  "Tap anywhere outside closes (consumer-controlled)",
+  "Hover/focus visible on action buttons"
+ ],
+ "when_to_use": [
+  "Mobile list views with per-row actions (archive/delete/snooze)",
+  "Inbox/task lists with swipe-to-action patterns",
+  "Anywhere a native iOS-mail-style row is desired on the web"
+ ],
+ "when_not_to_use": [
+  "Desktop-first lists where hover actions are more appropriate",
+  "Lists with very many actions per row (rail width would be huge)"
+ ],
+ "accessibility_notes": "Action buttons are real <button> with aria-label and sr-only label. tabIndex is -1 unless the side is revealed, preventing off-screen focus. Row surface is not focusable — keyboard users can't trigger swipe. Consumers should provide keyboard alternatives for actions.",
+ "customization_guide": "Pass items=[{id, title, description, meta, leading, leftActions, rightActions, disabled}]. Configure actionWidth (default 56), revealThreshold (34), closeOnAction. Override via classNames (root/item/rail/action/surface/leading/content/title/description/meta). Use renderItem for fully custom content.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 510,
+ "tags": [
+  "list",
+  "swipe",
+  "drag-and-drop",
+  "mobile",
+  "framer-motion",
+  "tailwind",
+  "accessibility",
+  "reduced-motion",
+  "saas",
+  "ios-like",
+  "physics",
+  "design-system"
+ ],
+ "similar_components": [
+  "starc007/beui-bottom-sheet"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

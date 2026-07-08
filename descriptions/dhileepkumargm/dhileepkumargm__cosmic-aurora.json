@@ -1,0 +1,93 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/cosmic-aurora",
+ "name": "cosmic-aurora",
+ "slug": "cosmic-aurora",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__cosmic-aurora.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/cosmic-aurora",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/cosmic-aurora/default/preview.1758730584530.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/cosmic-aurora/default/video.1758730584530.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 71,
+ "created_at": "2025-09-24T15:44:42.722341",
+ "original_prompt": "A serene cosmic aurora built with 800 noise-driven particles on a 2D canvas.",
+ "what_it_does": "Renders a 2D canvas with 800 long-lived particles whose motion is driven by a custom Perlin-noise flow field. Particles slowly shift hue over time, leave fading trails via a translucent dark fill each frame, and glow via canvasGlow shadowBlur. A 'Cosmic Aurora' heading and subtitle overlay the canvas.",
+ "design_language": "Serene cosmic-aurora aesthetic: 800 small bright particles drift through a Perlin flow field on a dark blue-black background (rgba(0,2,26,...)), with shadowBlur glow and a slow hue shift (200 + (x/width)*60).",
+ "aesthetic": "Generative-art / cosmic-light-show background.",
+ "components_breakdown": [
+  "AuroraCanvas (default): full-screen canvas + heading overlay",
+  "Inline Perlin noise generator: 512-byte permutation table with fade/lerp/grad helpers",
+  "Particle (internal class): owns x/y/vx/vy/age/lifetime; update() samples noise to compute angle and accelerate; draw() paints with hue-shifted fillStyle and shadowBlur"
+ ],
+ "key_features": [
+  "Custom Perlin noise generator (no external dep)",
+  "800 long-lived particles with reset on death",
+  "Flow-field motion via noise(x*noiseScale, y*noiseScale, time*noiseSpeed) * PI * 4",
+  "Slow hue shift over time (hueSpeed 0.2)",
+  "Trail decay via rgba(0,2,26,0.08) fill each frame",
+  "canvasGlow shadowBlur for particle glow"
+ ],
+ "interactions": [
+  "Particles continuously drift through the noise field; no direct user interaction",
+  "Window resize rebuilds the canvas dimensions and particle set"
+ ],
+ "when_to_use": [
+  "Cosmic / astronomy-themed landing backgrounds",
+  "Generative-art showcases",
+  "Ambient motion behind a centered hero copy"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages (800 particles + Perlin sampling per frame)",
+  "Reading-focused pages where continuous motion distracts",
+  "Light-themed pages (background is dark blue-black)"
+ ],
+ "accessibility_notes": "The heading uses semantic h1/p, but the canvas has no role or aria-label. Treat the canvas as decorative and add aria-hidden at integration. Continuous motion may be problematic for motion-sensitive users.",
+ "customization_guide": "Tune the config object (particleCount, particleSpeed, particleLifetime, trailLength, hueSpeed, noiseScale, noiseSpeed, canvasGlow) for different aurora character. Recolor particles by editing the hsla template in Particle.draw().",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 181,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "particles",
+  "perlin-noise",
+  "aurora",
+  "cosmic",
+  "generative-art",
+  "dark-mode",
+  "animated",
+  "marketing"
+ ],
+ "similar_components": [
+  "dhileepkumargm/neurons-hero",
+  "dhileepkumargm/digital-loom-background",
+  "dhileepkumargm/aurora-flow-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

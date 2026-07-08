@@ -1,0 +1,99 @@
+{
+ "uid": "larsen66/larsen66/overflow-actions",
+ "name": "overflow-actions",
+ "slug": "overflow-actions",
+ "author": "larsen66",
+ "source_path": "components/larsen66/larsen66__overflow-actions.tsx",
+ "url": "https://21st.dev/@reapollo/components/overflow-actions",
+ "preview_url": "https://cdn.21st.dev/larsen66/overflow-actions/default/preview.1782168712369.png",
+ "video_url": "https://cdn.21st.dev/larsen66/overflow-actions/default/video.1782168712369.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 60,
+ "created_at": "2026-06-22T22:51:57.498099",
+ "original_prompt": "Connected pill rail for primary actions that springs open to reveal extra controls. Built with Motion layout animations, controllable expanded state, and hover-capable detection for touch devices.",
+ "what_it_does": "A pill-shaped action toolbar that always shows a fixed set of primary actions and reveals a collapsible set of overflow actions when the user clicks the trailing toggle. Uses Framer Motion's layout animations to smoothly grow and shrink the track as overflow items enter or leave, with a left-anchored exit animation so collapsed items appear to slide back under the toggle. Supports both controlled and uncontrolled expanded state, hover-gated scale lifts (disabled on touch devices), and an optional collapse-on-action behavior.",
+ "design_language": "Modern SaaS pill-toolbar aesthetic — rounded-full track with hairline border, bg-card surface, bg-background action chips, and a solid bg-primary toggle button for visual contrast. Subtle blur-in/blur-out filters on entering/exiting icons and overflow actions give the reflow a soft, premium feel. Spring physics (stiffness 220, damping 17) keep the layout transition grounded without bouncing.",
+ "aesthetic": "Polished SaaS action toolbar with animated overflow reveal.",
+ "components_breakdown": [
+  "OverflowActions: exported component; renders the track, primary actions, animated overflow region, and trailing toggle button",
+  "ActionButton: internal button with motion variants for hover lift, tap scale, and blur-in/out for overflow items",
+  "useHoverCapable: internal hook returning true only on hover-capable (mouse/trackpad) devices, gating hover scale lifts",
+  "useControllableExpanded: internal hook supporting both controlled and uncontrolled expanded state",
+  "SHELL_TRANSITION, ICON_VARIANTS, OVERFLOW_ACTION_VARIANTS: shared Framer Motion transition/variants configs",
+  "TRACK_SIZE_CLASS, GROUP_GAP_CLASS, ACTION_SIZE_CLASS, TOGGLE_SIZE_CLASS, ICON_SIZE_CLASS: size-keyed Tailwind class maps for sm/md"
+ ],
+ "key_features": [
+  "Pill-shaped track with always-visible primary actions and collapsible overflow actions",
+  "Framer Motion layout animations for smooth grow/shrink of the track",
+  "Left-anchored exit animation: collapsed overflow items slide back under the toggle",
+  "Controlled (expanded prop) or uncontrolled (defaultExpanded) expanded state with onExpandedChange callback",
+  "Optional collapseOnAction to auto-close the overflow region after a click",
+  "Hover-capable gating: scale lifts only fire on devices with hover:hover + pointer:fine",
+  "Respects useReducedMotion: disables springs, blurs, and scale transforms when reduce is true",
+  "Two sizes (sm, md) with consistent size-keyed class maps for track, gap, action, toggle, and icon",
+  "Accessible toggle: aria-expanded, aria-controls, dynamic aria-label/title"
+ ],
+ "interactions": [
+  "Click the trailing toggle button: expands or collapses the overflow region with a layout animation",
+  "Click a primary or overflow action button: fires item.onClick, onAction callback, and (if collapseOnAction) collapses",
+  "Hover an action (hover-capable devices only): subtle 1.008x scale lift",
+  "Tap an action: brief 0.97x tap scale",
+  "Focus toggle or action via keyboard: visible ring-2 ring-ring ring-offset-2 outline",
+  "Toggle icon swaps between MoreHorizontal and X with a blur-in/out crossfade",
+  "Reduced motion: all springs, blurs, and scales are short-circuited"
+ ],
+ "when_to_use": [
+  "Toolbars, list rows, or card footers where primary actions must always be visible but secondary actions should stay tucked away",
+  "Responsive layouts where action count exceeds available horizontal space",
+  "Anywhere a kebab menu would normally go but you want inline reveal instead of a dropdown",
+  "SaaS dashboards, email clients, file browsers — anywhere you need a compact action cluster"
+ ],
+ "when_not_to_use": [
+  "When you have only 1-2 actions — the overflow toggle adds noise for no benefit",
+  "When you need a context menu with nested submenus — this is a flat inline action group only",
+  "On density-tight mobile layouts where even the primary actions would overflow"
+ ],
+ "accessibility_notes": "Toggle exposes aria-expanded and aria-controls pointing at the overflow wrapper's generated id, and dynamically swaps aria-label/title between openLabel and closeLabel. Overflow action buttons get tabIndex={-1} when collapsed so they're not keyboard-reachable while hidden. All interactive elements show a focus-visible ring. Reduced-motion users get a no-op transition.",
+ "customization_guide": "Easily tweakable via props: size (sm/md), openLabel/closeLabel copy, expanded/defaultExpanded for controlled/uncontrolled behavior, and collapseOnAction. The classNames prop exposes slots (root, track, action, primaryAction, overflowAction, toggle, icon, label) for per-part styling overrides. Changing the spring physics or blur filter values requires editing the SHELL_TRANSITION and ICON_VARIANTS constants near the top of the file.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 400,
+ "tags": [
+  "toolbar",
+  "overflow-menu",
+  "action-bar",
+  "framer-motion",
+  "shadcn",
+  "lucide-react",
+  "pill",
+  "animation",
+  "saas",
+  "client-component",
+  "accessibility",
+  "layout-animation"
+ ],
+ "similar_components": [
+  "larsen66/heroui-toggle-button-group",
+  "larsen66/heroui-tabs"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,100 @@
+{
+ "uid": "easemize/components/easemize/soft-gradient-background-animation",
+ "name": "soft-gradient-background-animation",
+ "slug": "soft-gradient-background-animation",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__soft-gradient-background-animation.tsx",
+ "url": "https://21st.dev/@easemize/components/soft-gradient-background-animation",
+ "preview_url": "https://cdn.21st.dev/easemize/soft-gradient-background-animation/default/preview.1747758767074.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 35,
+ "likes": 0,
+ "bookmarks": 66,
+ "created_at": "2025-05-20T16:32:49.582782",
+ "original_prompt": "Soft gradient Background Animation",
+ "what_it_does": "A CSS-only animated gradient background that uses the @property rule to register --hue1 and --hue2 as animatable angle custom properties, then animates them through a full hue rotation via a linear infinite keyframe animation. The background is two layered oklch gradients (to right and to bottom) with 60% opacity for a soft pastel look.",
+ "design_language": "Soft pastel OKLCH gradient with full-hue rotation — uses oklch(0.95 0.07 var(--hue1) / 60%) and oklch(0.92 0.08 var(--hue2) / 60%) layered in two perpendicular directions. The @property rule enables smooth CSS-only hue animation without JS.",
+ "aesthetic": "Dreamy pastel hue-shifting gradient with buttery-smooth color cycling.",
+ "components_breakdown": [
+  "BgradientAnim — exported component that injects the @property CSS and renders the gradient div",
+  "@property --hue1 / --hue2 — registered angle custom properties for animation",
+  "anim_bg keyframes — animates hue1 from 30deg→390deg and hue2 from 180deg→540deg",
+  "Injected <style> — appended to document.head on mount, removed on unmount"
+ ],
+ "key_features": [
+  "CSS @property registration for animatable hue angles",
+  "Two layered OKLCH gradients (to right + to bottom)",
+  "Linear infinite hue rotation (30deg → 390deg = full hue cycle)",
+  "Configurable animationDuration (default 5s)",
+  "Pure CSS animation — no JS rAF loop",
+  "Style element cleanup on unmount"
+ ],
+ "interactions": [
+  "Purely ambient — no user interaction"
+ ],
+ "when_to_use": [
+  "Soft pastel hero or section backgrounds",
+  "Pages wanting smooth hue-shifting ambiance without JS overhead",
+  "Modern browsers supporting @property (Chrome 85+, Safari 16.4+, Firefox 128+)"
+ ],
+ "when_not_to_use": [
+  "Apps targeting browsers without @property support (the animation won't run)",
+  "Brand-strict designs where hue cycling conflicts with palette",
+  "Performance-tight contexts (full-screen gradient repaint can be costly)"
+ ],
+ "accessibility_notes": "Purely decorative — add aria-hidden='true'. Respect prefers-reduced-motion by conditionally disabling the animation (not currently implemented).",
+ "customization_guide": "Pass animationDuration (seconds) and className. The OKLCH lightness/chroma values (0.95/0.07 and 0.92/0.08) are hardcoded in the injected style — tune for different palettes. The hue range (30→390, 180→540) covers full hue cycles; adjust for partial rotation.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 69,
+ "tags": [
+  "background-effect",
+  "gradient",
+  "oklch",
+  "css-property",
+  "hue-rotation",
+  "animated",
+  "pastel",
+  "minimalist",
+  "tailwind"
+ ],
+ "similar_components": [
+  "easemize/animated-blur-blob-background",
+  "easemize/noisy-gradient-backgrounds"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "--hue1",
+    "format": "css-var",
+    "role": "theme-token"
+   },
+   {
+    "value": "--hue2",
+    "format": "css-var",
+    "role": "theme-token"
+   }
+  ],
+  "customizable_via": [
+   "css-variables"
+  ],
+  "customization_notes": "Uses CSS variables (--hue1, --hue2). Override these in your globals.css to recolor.",
+  "color_count_detected": 2
+ }
+}

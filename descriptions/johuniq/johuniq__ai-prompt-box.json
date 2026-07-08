@@ -1,0 +1,103 @@
+{
+ "uid": "johuniq/components/johuniq/ai-prompt-box",
+ "name": "ai-prompt-box",
+ "slug": "ai-prompt-box",
+ "author": "johuniq",
+ "source_path": "components/johuniq/johuniq__ai-prompt-box.tsx",
+ "url": "https://21st.dev/@johuniq/components/ai-prompt-box",
+ "preview_url": "https://cdn.21st.dev/user_2rOaJzeYmWcsYVMWFS0A1Jq23sQ/ai-prompt-box/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A full-featured AI prompt input box modeled on ChatGPT/Claude-style composer UIs. It bundles a controlled autosizing textarea, image upload (via button, paste, or drag-and-drop), a voice recording mode with a fake visualizer, three toggleable mode chips (Search / Think / Canvas) that prepend prefixes to the submitted message, tooltip-wrapped action buttons via Radix, and a primary send button whose icon morphs between Mic, ArrowUp, StopCircle, and Square depending on state. Image previews open in a modal dialog.",
+ "design_language": "Dark studio-chat aesthetic — rounded-3xl #1F2023 panel with #444444 borders and a 0_8px_30px shadow. Mode chips use per-mode accent colors (Search cyan #1EAEDB, Think purple #8B5CF6, Canvas orange #F97316) with framer-motion spring rotations on toggle. Custom CSS is injected at runtime for scrollbar and focus ring styling.",
+ "aesthetic": "Modern AI chat composer with mode toggles, voice recording, and image attachments.",
+ "components_breakdown": [
+  "PromptInputBox — main forwardRef exported component orchestrating all sub-states",
+  "PromptInput — context provider wrapper with role='form' and drag/drop handlers",
+  "PromptInputTextarea — autosizing textarea wired to context value/onSubmit (Enter to send, Shift+Enter for newline)",
+  "PromptInputActions / PromptInputAction — flex action bar with Tooltip-wrapped buttons",
+  "VoiceRecorder — recording UI with timer, pulsing red dot, and random-height bar visualizer",
+  "ImageViewDialog — Radix Dialog modal showing the full preview of an attached image",
+  "Textarea, Tooltip, Dialog, Button — internal primitives built on Radix",
+  "CustomDivider — decorative clip-path gradient divider between mode toggles",
+  "useStyleInjection — hook that injects global CSS once on mount"
+ ],
+ "key_features": [
+  "Controlled textarea with auto-resize up to configurable maxHeight (default 240px)",
+  "Enter-to-send with Shift+Enter for newline",
+  "Image attachments via upload button, clipboard paste (document-level), and drag-and-drop with 10MB limit",
+  "Three mode toggles (Search/Think/Canvas) prepend message prefixes like '[Search: ...]'",
+  "Voice recording UI with timer and animated visualizer bars (mock — actual recording not implemented)",
+  "Tooltip-wrapped action buttons via @radix-ui/react-tooltip",
+  "Image preview dialog via @radix-ui/react-dialog with framer-motion scale/opacity transitions",
+  "Send button morphs between Mic / ArrowUp / StopCircle / Square based on content/loading/recording state",
+  "Disabled during loading or recording with red border accent"
+ ],
+ "interactions": [
+  "Type to update input; Enter submits, Shift+Enter inserts newline",
+  "Click paperclip or paste/drag an image to attach (with thumbnail preview)",
+  "Click thumbnail to open full-size preview in a modal dialog",
+  "Click X on thumbnail to remove the file",
+  "Toggle Search/Think/Canvas chips to switch modes (mutually exclusive Search vs Think)",
+  "Click Canvas to toggle independent of others",
+  "Click send button: empty input starts voice recording, with content sends the message, during loading stops generation",
+  "Hover any action button to see its tooltip"
+ ],
+ "when_to_use": [
+  "AI chatbot or assistant interfaces needing a rich composer",
+  "Tools where users switch between search/think/canvas modes per prompt",
+  "Apps with image-plus-text prompt workflows",
+  "Voice-first input experiences (note: actual recording is stubbed)"
+ ],
+ "when_not_to_use": [
+  "Simple contact forms — this is overkill",
+  "Apps that don't want framer-motion or Radix dependencies",
+  "Production voice features — the recording is mocked with console.logs",
+  "Light-themed UIs (colors are hardcoded for dark backgrounds)"
+ ],
+ "accessibility_notes": "Uses role='form' and aria-label='Prompt Input Area' on the outer wrapper, sr-only DialogTitle for the image modal, and aria-hidden on decorative icons. Voice recorder has a pulsing visual indicator but no aria-live announcement of recording state. Custom focus styling forces outline-offset: 0 which may reduce focus visibility.",
+ "customization_guide": "Tweak the dark palette by replacing #1F2023 / #444444 / #9CA3AF constants throughout, and swap the per-mode accent colors in the toggle button classes. The maxHeight, placeholder, onSend callback, and isLoading are configurable props. The voice recording handlers are stubbed — wire them to a real MediaRecorder implementation to enable actual voice input.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-dialog",
+   "@radix-ui/react-tooltip",
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 974,
+ "tags": [
+  "prompt-input",
+  "ai-chat",
+  "form",
+  "textarea",
+  "image-upload",
+  "voice-recording",
+  "radix-ui",
+  "framer-motion",
+  "dark-ui",
+  "mode-toggle",
+  "drag-and-drop",
+  "chat-composer"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

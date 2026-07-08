@@ -1,0 +1,88 @@
+{
+ "uid": "openstatusHQ/components/openstatusHQ/datetime-picker",
+ "name": "isValidHour",
+ "slug": "datetime-picker",
+ "author": "openstatusHQ",
+ "source_path": "components/openstatusHQ/openstatusHQ__datetime-picker.tsx",
+ "url": "https://21st.dev/@openstatusHQ/components/datetime-picker",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": "A <TimePickerInput /> component built with React and Shadcn UI.\n\n- No additional library\n- Listens to keydown events\n- Supports arrow navigation\n- Fits date values\n- Optimizes mobile keyboard\n\nPowered by OpenStatus",
+ "what_it_does": "Renders a 12-hour time picker composed of three narrow tabular-numeric inputs (hours, minutes, seconds) plus an AM/PM shadcn Select, wired together with arrow-key focus navigation between fields. The component validates and clamps each segment as you type or press arrow up/down, supports digit-pair entry, and exposes a suite of exported helpers (isValidHour, getValidNumber, setDateByType, etc.) for building custom pickers. No external time library is required.",
+ "design_language": "Compact shadcn-style segmented time input with monospace tabular-nums, centered caret-transparent text fields and small Labels above each segment. Built on shadcn Input, Label and Select primitives so it inherits the consumer's design tokens. Focus states use accent/accent-foreground Tailwind tokens.",
+ "aesthetic": "minimal shadcn time picker with segmented inputs",
+ "components_breakdown": [
+  "TimePickerInput — forwarded shadcn Input that handles keydown, digit entry, arrow navigation and segment validation",
+  "TimePeriodSelect — forwarded shadcn Select for AM/PM with arrow-key focus passing",
+  "TimePicker — composes three TimePickerInputs + TimePeriodSelect with refs for cross-field focus",
+  "Helper functions — isValidHour, isValid12Hour, isValidMinuteOrSecond, getValidNumber, getValidArrowNumber, setDateByType, getDateByType, getArrowByType, convert12HourTo24Hour, display12HourValue and friends"
+ ],
+ "key_features": [
+  "No external time library — pure React + shadcn primitives",
+  "Arrow-left/right cross-field focus navigation via onLeftFocus/onRightFocus callbacks",
+  "Arrow-up/down increment/decrement with clamping and looping",
+  "Two-digit numeric entry with flag-based buffering (auto-advances after the second digit)",
+  "12-hour mode with AM/PM select that converts to 24-hour internally",
+  "Validation regexes for hours, 12-hour, minutes and seconds",
+  "inputMode=decimal and type=tel for mobile keyboard optimization",
+  "Caret-transparent, tabular-nums centered styling"
+ ],
+ "interactions": [
+  "Type digits to set a segment (auto-advances focus after the second digit in 12-hour mode)",
+  "ArrowUp/ArrowDown steps a segment by ±1 with looping",
+  "ArrowLeft/ArrowRight moves focus between adjacent segments",
+  "AM/PM Select changes the underlying 24-hour date accordingly",
+  "Tab passes through normally (explicitly not prevented)"
+ ],
+ "when_to_use": [
+  "Scheduling forms, reminders or calendar pickers needing time-of-day entry",
+  "Admin tools where users set maintenance windows or status check intervals",
+  "Any shadcn-based app that wants a dependency-free time picker"
+ ],
+ "when_not_to_use": [
+  "Apps that need 24-hour-only entry without an AM/PM select — this picker is 12-hour by default",
+  "Forms requiring duration or relative-time entry rather than clock time",
+  "Projects not already using shadcn Input/Label/Select primitives"
+ ],
+ "accessibility_notes": "Each segment has a Label with htmlFor and the inputs use id matching, so screen readers can identify fields. Arrow-key navigation is custom and could surprise users expecting default text editing. The AM/PM Select inherits shadcn's keyboard support. No explicit aria-live feedback is given for invalid clamping.",
+ "customization_guide": "Use the TimePicker component directly with date and setDate props, or compose your own layout from TimePickerInput and TimePeriodSelect with refs. The exported helpers (getValidNumber, setDateByType, getDateByType, etc.) make it easy to build 24-hour variants or custom segments. Styling inherits from shadcn tokens; tweak via className overrides on Input/Select.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 419,
+ "tags": [
+  "time-picker",
+  "datetime",
+  "form",
+  "shadcn",
+  "input",
+  "keyboard-navigation",
+  "12-hour",
+  "validation",
+  "segmented-input",
+  "tabular-nums",
+  "schedule"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

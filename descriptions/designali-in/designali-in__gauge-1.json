@@ -1,0 +1,88 @@
+{
+ "uid": "designali-in/components/designali-in/gauge-1",
+ "name": "gauge-1",
+ "slug": "gauge-1",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__gauge-1.tsx",
+ "url": "https://21st.dev/@aliimam/components/gauge-1",
+ "preview_url": "https://cdn.21st.dev/designali-in/gauge-1/default/preview.1751651719142.png",
+ "video_url": "https://cdn.21st.dev/designali-in/gauge-1/default/video.1751651719142.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 52,
+ "likes": 0,
+ "bookmarks": 102,
+ "created_at": "2025-07-04T17:55:23.817073",
+ "original_prompt": "Gauge, Speed, Meter",
+ "what_it_does": "Renders a highly configurable SVG gauge/meter with three shapes (full, half, quarter), animated value counter using framer-motion springs, primary/secondary arcs with adjustable gaps, optional multi-ring overlays, threshold markers, tick marks, gradient stroke, glow drop-shadow, and a centered animated numeric label. A useNumberCounter hook drives both the displayed text and the underlying animated raw value used to compute stroke-dasharrays.",
+ "design_language": "Modern dashboard gauge — flat SVG circles with rounded line caps, semantic color presets (danger/warning/success/info), optional gradient or glow effects, and a clean centered value. Inherently themeable via className channels for svg, primary, secondary, text and label.",
+ "aesthetic": "Polished dashboard gauge with spring-animated value and optional glow.",
+ "components_breakdown": [
+  "Gauge: exported SVG gauge component with ~25 props",
+  "getGaugeConfig: returns start/end angles, circumferenceFactor and viewBox per gaugeType (full/half/quarter)",
+  "primaryStrokeDasharray / secondaryStrokeDasharray: compute stroke gaps and offsets based on gapPercent and equal flag",
+  "primaryTransform / secondaryTransform: rotate/scaleY transforms for the two arcs",
+  "getColor: resolves 'danger'/'warning'/'success'/'info' or string color, or a {threshold: color} map",
+  "generateTickMarks: optional 8-tick radial overlay",
+  "useNumberCounter: hook animating a value via framer-motion useSpring, returning formatted string and raw animated number"
+ ],
+ "key_features": [
+  "Full / half / quarter gauge shapes",
+  "Spring-animated counter (framer-motion) with delay and decimal places",
+  "Primary + secondary arcs with configurable gap, equal-split mode",
+  "Optional multi-ring overlays (additional concentric value rings)",
+  "Optional threshold markers, tick marks, gradient stroke, glow effect",
+  "Semantic color presets or per-threshold color maps",
+  "Composable className prop (string or per-part object)"
+ ],
+ "interactions": [
+  "Value animates from 0 to target on mount (or down from value to 0)",
+  "No direct user interaction — value is prop-driven"
+ ],
+ "when_to_use": [
+  "Dashboard KPI displays (CPU %, completion rate, score)",
+  "Score or fitness widgets needing animated readouts",
+  "Anywhere a circular meter with semantic color zones fits"
+ ],
+ "when_not_to_use": [
+  "Apps that don't already depend on framer-motion",
+  "High-density data viz where a plain bar or text value would be clearer",
+  "Cases needing real-time (< 16ms) value updates — spring smoothing adds latency"
+ ],
+ "accessibility_notes": "The numeric value is rendered as SVG <text> with currentColor fill, but the SVG has no role/aria-valuenow/aria-valuemin/aria-valuemax. Screen readers may not announce the value; consider wrapping with role='meter' and aria-valuenow.",
+ "customization_guide": "Drive behavior with `value`, `gaugeType`, `min`/`max`, `primary`/`secondary` colors, `gapPercent`, `equal`, `strokeWidth`, `gradient`, `glowEffect`, `tickMarks`, `multiRing`, `thresholds`, `transition`, `showValue`, `showPercentage`, `label`, `unit`. Class overrides can be passed as a string or as a per-part object.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 462,
+ "tags": [
+  "gauge",
+  "meter",
+  "dashboard",
+  "svg",
+  "framer-motion",
+  "spring-animation",
+  "kpi",
+  "tailwind",
+  "data-visualization"
+ ],
+ "similar_components": [
+  "designali-in/financial-score-cards"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,93 @@
+{
+ "uid": "bundui/components/bundui/wavy",
+ "name": "wavy",
+ "slug": "wavy",
+ "author": "bundui",
+ "source_path": "components/bundui/bundui__wavy.tsx",
+ "url": "https://21st.dev/@bundui/components/wavy",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A WebGL2 background that renders a flowing, swirl-distorted fractal noise field sampled from a 20-step blue palette, evoking an animated ocean surface. A custom GLSL fragment shader combines simplex noise, fractional Brownian motion, sine-based domain warping, and a center swirl to produce continuously churning waves, with the darkest color keyed to full transparency.",
+ "design_language": "Generative-shader ocean — 20-step palette from near-black to pale blue, with domain-warped fbm noise driving the surface pattern and a center swirl adding vortex energy. The transparent darkest areas let the underlying page show through, giving it a layered, depth-of-field feel.",
+ "aesthetic": "Cinematic WebGL ocean shader with swirl and fbm noise",
+ "components_breakdown": [
+  "WavyBackground (named export): outer relative h-screen container with WebGL2 canvas + centered children overlay",
+  "buildFragmentShader(): generates a GLSL ES 3.00 fragment shader string from the configurable constants",
+  "createShaderProgram(): compiles and links the vertex + fragment shaders with error logging",
+  "Vertex shader: full-screen quad (2 triangles)",
+  "Fragment shader: simplex noise + 10-octave fbm + sine domain warp + center swirl + 20-color palette sampling",
+  "Render loop: per-frame uniform updates (uResolution, uTime) and resize-aware viewport"
+ ],
+ "key_features": [
+  "WebGL2 fragment shader with simplex noise + 10-octave fbm",
+  "Sine-based domain warping with time-varying amplitude",
+  "Center swirl effect modulated by noise and time",
+  "20-step blue palette with linear interpolation between stops",
+  "Darkest color keyed to alpha=0 for transparency compositing",
+  "All shader constants (zoom, wave amplitude, frequency, swirl, octaves, palette) defined at top of file"
+ ],
+ "interactions": [
+  "No user interactions — purely an ambient animated shader background"
+ ],
+ "when_to_use": [
+  "Immersive hero backgrounds for water, ocean, or fluid-themed products",
+  "Creative agency sites that want a generative-art aesthetic",
+  "Loading or splash screens with a calming, hypnotic feel"
+ ],
+ "when_not_to_use": [
+  "Devices without WebGL2 support (the component logs an error and returns)",
+  "Performance-critical pages — full-screen fbm at 10 octaves is GPU-heavy",
+  "Apps that need prefers-reduced-motion support (no guard implemented)"
+ ],
+ "accessibility_notes": "The canvas is decorative but not marked aria-hidden, and the continuously moving pattern could be uncomfortable for users with vestibular sensitivities. Add aria-hidden='true' and respect prefers-reduced-motion by stopping the render loop.",
+ "customization_guide": "Edit the CONFIG SECTION constants at the top of the file to tune zoom, wave amplitude, frequency, time speed, swirl strength, fbm octaves, and the seaColors palette. The shader is rebuilt from these constants on each mount, so no GLSL editing is required for common tweaks. Pass children to render in a centered z-10 overlay.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 402,
+ "tags": [
+  "background",
+  "webgl",
+  "shader",
+  "glsl",
+  "noise",
+  "fbm",
+  "ocean",
+  "generative",
+  "animation",
+  "advanced",
+  "tailwind"
+ ],
+ "similar_components": [
+  "bundui/fluid-particles-background",
+  "magicui/aurora"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

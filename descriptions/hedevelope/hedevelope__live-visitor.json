@@ -1,0 +1,83 @@
+{
+ "uid": "hedevelope/components/hedevelope/live-visitor",
+ "name": "live-visitor",
+ "slug": "live-visitor",
+ "author": "hedevelope",
+ "source_path": "components/hedevelope/hedevelope__live-visitor.tsx",
+ "url": "https://21st.dev/@hedevelope/components/live-visitor",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 8,
+ "likes": 0,
+ "bookmarks": 140,
+ "created_at": "2025-12-05T14:55:39.772549",
+ "original_prompt": "Animated Avatars Live Visitor Counter",
+ "what_it_does": "Renders a 'Live Visitors' card that displays a continuously updating visitor count with a rolling-digit odometer animation, paired with a horizontally stacked row of emoji-based avatars. Every ~1.66 seconds the count randomly shifts between 105 and 140, and as the count rises above 135 additional avatars appear (up to five, with a '+' overflow badge). A pulsing dot in the header signals the live status.",
+ "design_language": "Friendly SaaS widget with rounded card surfaces and a soft pastel palette of avatar backgrounds (sky, mint, pink, peach, gray). Typography and motion lean on a casino-flip / odometer digit animation driven by requestAnimationFrame easing, giving the count a tactile, mechanical feel. The pulsing live dot borrows from streaming-app status indicators.",
+ "aesthetic": "Playful live-status dashboard widget with a marketing-page vibe.",
+ "components_breakdown": [
+  "LiveVisitorCounter — top-level card orchestrating count state, avatar config, and the rolling digit display",
+  "DigitPlace — internal subcomponent rendering a single odometer-style decimal place that smoothly scrolls between digits using requestAnimationFrame easing"
+ ],
+ "key_features": [
+  "Odometer-style rolling digit animation with cubic-bezier easing per decimal place",
+  "Auto-updating visitor count via setInterval (every 1660ms) bounded to 105-140",
+  "Dynamic avatar stack that grows from 5 to up to 5 visible avatars based on count",
+  "'+' overflow badge when avatar count exceeds display limit",
+  "Pulsing live-indicator dot with ring animation",
+  "Remote emoji avatars loaded from a GitHub-hosted Animated Fluent Emojis set"
+ ],
+ "interactions": [
+  "No direct user interaction — purely ambient auto-updating widget",
+  "Hover states are not implemented; avatars enter with staggered animation delays"
+ ],
+ "when_to_use": [
+  "Marketing landing pages that want to convey social proof or activity",
+  "SaaS dashboards showing real-time user counts",
+  "Ecommerce product pages simulating viewer interest",
+  "Webinar or livestream landing pages needing a 'watching now' badge"
+ ],
+ "when_not_to_use": [
+  "Apps that need accurate, real visitor counts (this simulates with random values)",
+  "Performance-sensitive pages, since avatar images are loaded from a remote GitHub raw URL",
+  "Enterprise/B2B contexts where playful emoji avatars feel off-brand"
+ ],
+ "accessibility_notes": "Avatars use alt text like 'Visitor 0/1/2' which is generic and non-informative; the live count is rendered only visually with no aria-live announcement, so screen readers won't be notified of updates. No keyboard interaction is needed since the widget is non-interactive, but the rolling digits could confuse assistive tech.",
+ "customization_guide": "Tweak the AVATARS and AVATAR_COLORS arrays at the top of the file to swap avatar imagery and palette. Adjust the setInterval delay (1660ms) and the count bounds (105-140) inside the effect to change update cadence and range. The digit rolling easing constant (0.15) and the 20px row height are hard-coded and would need source edits to change.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 159,
+ "tags": [
+  "card",
+  "counter",
+  "live-indicator",
+  "odometer",
+  "avatar-stack",
+  "marketing",
+  "dashboard",
+  "social-proof",
+  "framer-motion",
+  "animation",
+  "auto-updating",
+  "widget"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

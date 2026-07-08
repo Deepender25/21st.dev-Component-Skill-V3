@@ -1,0 +1,91 @@
+{
+ "uid": "sshahaider/components/sshahaider/search-modal",
+ "name": "search-modal",
+ "slug": "search-modal",
+ "author": "sshahaider",
+ "source_path": "components/sshahaider/sshahaider__search-modal.tsx",
+ "url": "https://21st.dev/@efferd/components/search-modal",
+ "preview_url": "https://cdn.21st.dev/sshahaider/search-modal/default/preview.1758821839137.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 166,
+ "likes": 0,
+ "bookmarks": 121,
+ "created_at": "2025-09-25T17:37:26.73116",
+ "original_prompt": "A powerful command palette with keyboard shortcuts, categorized results, and live search filtering. Perfect for SaaS apps, dashboards, and productivity tools to deliver a fast, intuitive, and modern search experience.",
+ "what_it_does": "A command-palette style search modal that opens on Cmd/Ctrl+K and renders a cmdk-powered Command interface with live query filtering over an injected data array. Each item shows an optional icon, title, description, and category badge, and selecting any item closes the modal. When the query matches nothing, it shows an empty state with a Clear search button.",
+ "design_language": "Clean shadcn-style command palette with subtle rounded surfaces, muted-foreground secondary text, and minimal borders. Uses CSS variables (bg-background, bg-card, text-muted-foreground) for theme adaptation, leaning on shadcn's neutral aesthetic with hairline separators and tight typography.",
+ "aesthetic": "SaaS command palette, Linear/Notion-style productivity search.",
+ "components_breakdown": [
+  "SearchModal — root component managing open/query state and the Cmd+K listener",
+  "Modal/ModalContent/ModalTitle/ModalTrigger — shadcn dialog primitives housing the palette",
+  "Command/CommandInput/CommandList/CommandGroup/CommandItem/CommandEmpty — cmdk-based filtering UI",
+  "AppleIcon-like per-item icon prop — LucideIcon rendered next to each result"
+ ],
+ "key_features": [
+  "Global Cmd/Ctrl+K keyboard shortcut to toggle the modal",
+  "Live client-side filtering via cmdk's Command primitives",
+  "Configurable data array with id, title, description, category, icon, shortcut fields",
+  "Empty state with clear-search action",
+  "Screen-reader-only ModalTitle for accessible naming",
+  "Built on shadcn ui modal + command primitives"
+ ],
+ "interactions": [
+  "Press Cmd/Ctrl+K to open or close the palette",
+  "Type to filter results live",
+  "Click a result (or Enter on it) to select and close",
+  "Click 'Clear search' in the empty state to reset the query"
+ ],
+ "when_to_use": [
+  "SaaS dashboards needing a fast keyboard-driven command palette",
+  "Productivity apps with many navigable actions or documents",
+  "Help/doc search overlays where quick filtering matters",
+  "Anywhere a Spotlight/Raycast-style launcher is expected"
+ ],
+ "when_not_to_use": [
+  "Server-side/asynchronous search where results come from an API",
+  "Sites where a full-page search results layout is preferred",
+  "Mobile-first contexts where keyboard shortcuts don't apply"
+ ],
+ "accessibility_notes": "The ModalTitle is rendered with sr-only to give the dialog an accessible name, and cmdk handles arrow-key navigation and focus management natively. Color contrast relies on the theme's muted-foreground token; keyboard support is strong via cmdk defaults.",
+ "customization_guide": "Pass any array of items via the `data` prop; each item can carry a Lucide icon and category label. The component depends on shadcn's Modal and Command primitives, so swapping their styling changes the look wholesale. To add real actions, hook into CommandItem's onSelect instead of just closing the modal.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "@radix-ui/react-dialog (via @/components/ui/modal)",
+   "cmdk (via @/components/ui/command)"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 105,
+ "tags": [
+  "modal",
+  "command-palette",
+  "search",
+  "keyboard-shortcut",
+  "shadcn",
+  "cmdk",
+  "saas",
+  "dashboard",
+  "filter",
+  "overlay",
+  "lucide-react"
+ ],
+ "similar_components": [
+  "sshahaider/smart-popover",
+  "sshahaider/auth-modal"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

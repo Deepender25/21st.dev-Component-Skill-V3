@@ -1,0 +1,93 @@
+{
+ "uid": "xordev/components/xordev/starship-shader",
+ "name": "starship-shader",
+ "slug": "starship-shader",
+ "author": "xordev",
+ "source_path": "components/xordev/xordev__starship-shader.tsx",
+ "url": "https://21st.dev/@xordev/components/starship-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 14,
+ "likes": 0,
+ "bookmarks": 179,
+ "created_at": "2025-09-01T17:44:37.184192",
+ "original_prompt": "Starship shader by Xor Dev",
+ "what_it_does": "A @react-three/fiber-based shader component (rather than raw WebGL2) rendering XorDev's 'Starship' effect: a 50-iteration loop accumulates glowing streaks along a transformed ray direction, with `texture(iChannel0)` noise modulating the per-iteration step. The output is tanh-tonemapped with `(S*S)` for extra contrast. Uses an orthographic Canvas with a fullscreen plane and a DataTexture noise source.",
+ "design_language": "Black Three.js background (`<color attach='background' args={['#000000']} />`) with a fullscreen plane geometry. The shader produces streaking light trails with depth-modulated brightness.",
+ "aesthetic": "XorDev 'Starship' streaking lights via Three.js shaderMaterial",
+ "components_breakdown": [
+  "Component (named export) — wraps an orthographic @react-three/fiber Canvas",
+  "FullscreenShader (internal) — Three.js mesh with planeGeometry + shaderMaterial",
+  "Noise texture (internal) — 256×256 Uint8Array DataTexture for iChannel0",
+  "Vertex/Fragment shaders — Three.js GLSL with iTime/iResolution/iChannel0 uniforms"
+ ],
+ "key_features": [
+  "@react-three/fiber integration (not raw WebGL2)",
+  "Procedural 256×256 noise DataTexture for iChannel0",
+  "useFrame drives iTime uniform; size drives iResolution",
+  "Orthographic camera at z=1 with zoom=1 (fullscreen plane)",
+  "DPR clamped to [1, 2] via Canvas `dpr` prop",
+  "Tanh tonemap with squared contrast: `tanh((S*S).rgb)`"
+ ],
+ "interactions": [
+  "Auto-animates via clock.getElapsedTime()",
+  "Resize handled by R3F Canvas"
+ ],
+ "when_to_use": [
+  "Integrating XorDev shaders into a Three.js scene",
+  "Showcase pages already using @react-three/fiber",
+  "Reference for shaderMaterial + DataTexture pattern"
+ ],
+ "when_not_to_use": [
+  "Standalone backgrounds — full R3F is heavier than raw WebGL2",
+  "Mobile — Three.js + 50-iter shader is heavy"
+ ],
+ "accessibility_notes": "Canvas is decorative. No aria-hidden. No reduced-motion respect. The component fills its parent container.",
+ "customization_guide": "Edit the fragment shader string for different effects. The noise texture is regenerated per mount; consider memoizing across components. The Canvas fills its parent — set parent dimensions explicitly.",
+ "dependencies": {
+  "runtime": [
+   "@react-three/fiber",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 110,
+ "tags": [
+  "shader",
+  "three-js",
+  "react-three-fiber",
+  "starship",
+  "xordev",
+  "noise",
+  "streaks",
+  "animation",
+  "background",
+  "fullscreen"
+ ],
+ "similar_components": [
+  "xordev/shield-shader",
+  "xordev/atc-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "uid": "anurag-mishra22/components/anurag-mishra22/circular-reveal-heading",
+ "name": "CircularRevealHeading",
+ "slug": "circular-reveal-heading",
+ "author": "anurag-mishra22",
+ "source_path": "components/anurag-mishra22/anurag-mishra22__circular-reveal-heading.tsx",
+ "url": "https://21st.dev/@anurag-mishra22/components/circular-reveal-heading",
+ "preview_url": "https://cdn.21st.dev/user_2rdX0nxNZVHvzWonaWWUowA52VG/circular-reveal-heading/default/preview.png?v=2",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 205,
+ "likes": 11,
+ "bookmarks": 628,
+ "created_at": "2025-01-20T20:06:05.255839",
+ "original_prompt": "Circular Reveal Heading",
+ "what_it_does": "Renders a neumorphic circular disk with a heading in the center, surrounded by curved text segments placed around the circle via SVG textPath. The whole circle gently floats and the outer SVG layer continuously rotates 360° over 30 seconds. Hovering each text segment reveals an associated circular image overlay in the center, replacing the heading until the mouse leaves. Images are preloaded before the overlay is allowed to appear.",
+ "design_language": "Soft neumorphic UI with layered inset/outset box-shadows on a #e6e6e6 surface, double-ring concentric circles, and a slowly rotating outer SVG text orbit. Typography uses tracked-out uppercase segments with a subtle gray linear gradient fill and an SVG filter shadow. The whole disk lifts with a hover shadow swap and gentle vertical bobbing.",
+ "aesthetic": "neumorphic orbiting headline with image reveal",
+ "components_breakdown": [
+  "usePreloadImages hook — Promise-based Image preloader that gates the overlay reveal",
+  "ImagePreloader — hidden img tags as a CSS-free preload fallback",
+  "ImageOverlay — animated full-disk image reveal that fades in over the center",
+  "CircularRevealHeading (named export) — main disk with rotating SVG textPath segments, center content slot, and hover-driven image swap"
+ ],
+ "key_features": [
+  "SVG textPath positions text segments around a circle with calculated startOffset and gap degrees",
+  "30-second infinite rotation of the text layer (clockwise)",
+  "Continuous vertical floating animation on the disk (y: [0, -8, 0])",
+  "Hover any segment to reveal its associated image as a circular overlay",
+  "Image preloading via Promise.all blocks reveal until ready",
+  "Three size presets (sm/md/lg) with tuned container, font, gap, and radius",
+  "Neumorphic shadow palette with hover shadow swap"
+ ],
+ "interactions": [
+  "Disk bobs up and down continuously (5s loop)",
+  "Outer text ring rotates 360° continuously (30s linear)",
+  "Hover the disk swaps its outer shadow to a pressed/neumorphic-extruded look",
+  "Tap/click the disk scales it to 0.98",
+  "Mouse enter on a text segment reveals the segment's image overlay",
+  "Mouse leave hides the overlay and restores the center heading"
+ ],
+ "when_to_use": [
+  "Hero sections for portfolios or agencies showcasing a set of works",
+  "Team or feature orbit visualizations on about pages",
+  "Product category selectors with associated imagery",
+  "Premium brand landing pages that want a sculptural centerpiece"
+ ],
+ "when_not_to_use": [
+  "Accessibility-strict contexts (hover-only image reveal excludes keyboard/touch users)",
+  "Mobile where hover interactions don't translate",
+  "Dense content layouts — the disk needs significant space and a light background",
+  "Dark themes — the neumorphic #e6e6e6 palette is light-only"
+ ],
+ "accessibility_notes": "The text segments are SVG <text> elements without roles, tabindex, or keyboard handlers — only mouseenter/leave drives the reveal, so keyboard and touch users cannot trigger the image swap. Decorative images use empty alt text appropriately, but interactive semantics are missing.",
+ "customization_guide": "Pass `items` as an array of {text, image}, `centerText` as a React node for the default center, and pick `size` from sm/md/lg. Each size preset is defined in `sizeConfig` — adjust container dimensions, gap degrees, font, and radius there. The neumorphic palette is hardcoded #e6e6e6 with #bebebe/#ffffff shadows — retheme by editing the shadow strings.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 239,
+ "tags": [
+  "heading",
+  "circular",
+  "orbit",
+  "neumorphism",
+  "svg",
+  "textpath",
+  "hover-animation",
+  "reveal",
+  "framer-motion",
+  "marketing",
+  "hero"
+ ],
+ "similar_components": [
+  "anurag-mishra22/animated-underline-text-one",
+  "arhamkhnz/radial-intro"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

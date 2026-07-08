@@ -1,0 +1,84 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/swipe-animation",
+ "name": "swipe-animation",
+ "slug": "swipe-animation",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__swipe-animation.tsx",
+ "url": "https://21st.dev/@erikx/components/swipe-animation",
+ "preview_url": "https://cdn.21st.dev/aghasisahakyan1/swipe-animation/default/preview.1759614517807.png",
+ "video_url": "https://cdn.21st.dev/aghasisahakyan1/swipe-animation/default/video.1759614517807.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 8,
+ "likes": 0,
+ "bookmarks": 17,
+ "created_at": "2025-10-04T21:48:42.480945",
+ "original_prompt": "Swipe Animation",
+ "what_it_does": "Renders a draggable icon box whose horizontal drag position drives a gradient background swap (pink/purple → purple/blue → yellow/green) and SVG path animations for a checkmark (tick) and X (cross). The box uses motion drag with elastic constraints (dragElastic 0.5, dragConstraints left/right 0) so it snaps back. Tick progress activates at x>10, cross at x<-10.",
+ "design_language": "Playful swipe gesture demo — gradient container (500×300) with draggable box (140×140, #f5f5f5 bg, rounded-20). Stroke color animates with drag position (purple → blue → green). SVG paths use strokeDasharray='0 1' with pathLength bound to drag progress for draw-on-drag effect.",
+ "aesthetic": "Draggable swipe gesture demo with gradient swap and SVG path animations.",
+ "components_breakdown": [
+  "DraggableGradientIcon — main export, manages dragX motion value + derived transforms",
+  "SVG paths — circle (always visible), tick (pathLength: tickProgress), cross A+B (pathLength: crossProgressA/B)"
+ ],
+ "key_features": [
+  "Draggable box with elastic constraints (snaps back to center)",
+  "Background gradient morphs through 3 stops based on drag X",
+  "Stroke color morphs with drag (purple → blue → green)",
+  "Tick SVG path draws based on tickProgress (dragX 10→100)",
+  "Cross SVG paths draw based on crossProgressA (dragX -10→-55) and crossProgressB (dragX -50→-100)",
+  "useMotionValue + useTransform for performant drag-driven animations",
+  "pathLength binding for draw-on-drag effect"
+ ],
+ "interactions": [
+  "Drag right — gradient shifts to yellow/green, tick draws",
+  "Drag left — gradient shifts to pink/purple, cross draws",
+  "Release — box snaps back to center (dragConstraints 0/0 + dragElastic 0.5)"
+ ],
+ "when_to_use": [
+  "Swipe-to-confirm or swipe-to-reject UI demos",
+  "Mobile-style gesture interactions on desktop",
+  "Portfolio pieces demonstrating motion value transforms"
+ ],
+ "when_not_to_use": [
+  "Production swipe UI (no actual confirm/reject handlers)",
+  "Apps needing keyboard-accessible gestures (drag is mouse/touch only)",
+  "Apps without motion/react installed"
+ ],
+ "accessibility_notes": "The draggable box has no role, aria-label, or keyboard equivalent. Drag is mouse/touch only. The SVG paths lack role='img' or aria-label. Consider adding keyboard handlers (arrow keys) for accessibility.",
+ "customization_guide": "The 3 gradient stops (pink/purple, purple/blue, yellow/green) are in the useTransform xStops array. Stroke color stops mirror the gradient. Tick/cross progress thresholds (10, 100, -10, -55, -50, -100) are in useTransform arrays. Box dimensions (140×140) and container (500×300) are in boxStyles/containerStyles.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 100,
+ "tags": [
+  "swipe",
+  "drag",
+  "gesture",
+  "motion",
+  "gradient",
+  "svg-path",
+  "tailwind",
+  "client-component",
+  "interactive"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/swipe-animation",
+  "aghasisahakyan1/animated-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

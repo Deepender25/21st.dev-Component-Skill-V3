@@ -1,0 +1,84 @@
+{
+ "uid": "skyleen77/components/skyleen77/radix-accordion",
+ "name": "Accordion",
+ "slug": "radix-accordion",
+ "author": "skyleen77",
+ "source_path": "components/skyleen77/skyleen77__radix-accordion.tsx",
+ "url": "https://21st.dev/@animate-ui/components/radix-accordion",
+ "preview_url": "https://cdn.21st.dev/user_2vJfh2NfFGAPdS5oQXlSpccjJvB/radix-accordion/default/preview.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 52,
+ "likes": 0,
+ "bookmarks": 26,
+ "created_at": "2025-04-08T09:28:14.91",
+ "original_prompt": "A vertically stacked set of interactive headings that each reveal an associated section of content.",
+ "what_it_does": "An animated Radix Accordion where each AccordionItem owns an isOpen state that is kept in sync with the Radix data-state attribute via a MutationObserver. The trigger shows a chevron that rotates 180 degrees on open with a spring, and the content animates its height from 0 to auto while a CSS mask gradient wipes the content into view from top to bottom. The masking creates an elegant reveal that masks overflow during the spring-driven height transition.",
+ "design_language": "Clean shadcn/Radix accordion with hairline border-b separators, hover-underline triggers, and a chevron icon that springs open. The content reveal uses a linear-gradient mask that wipes from transparent-to-black, giving a soft curtain effect during the spring height animation.",
+ "aesthetic": "Animated design-system accordion with spring height + mask wipe reveal.",
+ "components_breakdown": [
+  "Accordion — passthrough of RadixPrimitive.Root",
+  "AccordionItem — wraps each item with an isOpen/setIsOpen context provider",
+  "AccordionTrigger — observes data-state via MutationObserver, rotates a ChevronDown icon 180deg on open",
+  "AccordionContent — AnimatePresence-mounted motion.div animating height 0→auto, opacity, and a --mask-stop CSS var that drives a linear-gradient mask",
+  "useAccordionItem — context hook with helpful error if used outside AccordionItem"
+ ],
+ "key_features": [
+  "Spring-based height auto animation (stiffness 150, damping 17) via framer-motion",
+  "Linear-gradient CSS mask wipe synced with the height transition for a smooth reveal",
+  "MutationObserver syncs React state with Radix's data-state attribute",
+  "Chevron rotates 180deg on open with a spring transition",
+  "Tunable per-trigger and per-content transition prop overrides"
+ ],
+ "interactions": [
+  "Click a header — item toggles; chevron rotates and content height springs open or closed",
+  "Keyboard — inherits Radix's arrow-key navigation between triggers and Enter/Space activation"
+ ],
+ "when_to_use": [
+  "FAQ sections needing a polished animated reveal",
+  "Settings panels with collapsible groups",
+  "Any accordion where the mask-wipe height animation elevates perceived quality"
+ ],
+ "when_not_to_use": [
+  "Static server-rendered content where motion isn't desired",
+  "Projects not already using Radix Accordion and framer-motion",
+  "Horizontal accordions — this is vertical-only"
+ ],
+ "accessibility_notes": "Built on Radix Accordion so it gets proper aria-controls, aria-expanded, and arrow-key keyboard navigation for free. The mask wipe is purely visual and does not affect semantics.",
+ "customization_guide": "Override the spring per item via the transition prop on AccordionTrigger or AccordionContent. Style the trigger via className (default has hover:underline and py-4). Replace the ChevronDown with any lucide icon to customize the indicator.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@radix-ui/react-accordion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 199,
+ "tags": [
+  "accordion",
+  "radix",
+  "shadcn",
+  "framer-motion",
+  "animation",
+  "spring",
+  "disclosure",
+  "design-system",
+  "accessibility",
+  "content-reveal"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

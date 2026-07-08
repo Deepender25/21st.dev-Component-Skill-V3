@@ -1,0 +1,89 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/text-explode",
+ "name": "text-explode",
+ "slug": "text-explode",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__text-explode.tsx",
+ "url": "https://21st.dev/@thanh/components/text-explode",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/text-explode/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/text-explode/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 578,
+ "likes": 0,
+ "bookmarks": 885,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a text effect that jitters, shrinks, then explodes outward character-by-character with framer-motion",
+ "what_it_does": "Renders text that animates through a 5-stage sequence: shrink (scale 0.8, letterSpacing -10%), jitter (x/y shake with random offsets), explode (per-character translateX/Y + rotate + scale + opacity to 0), end (translateY 50px), and back to initial. In 'loop' mode the sequence repeats forever; in 'hover' mode it triggers on pointer-down or mouse-enter. Per-character explosion trajectories are computed via createExplosion with random direction, angle (Math.PI spread), and rotation.",
+ "design_language": "Bold display-text animation with framer-motion variants. Container variants drive shrink/jitter/explode/end/initial states; per-character variants drive individual translate/rotate/scale/opacity keyframes. The aesthetic is high-energy and is reminiscent of game-title or award-intro effects. Uses cn() from @/lib/utils.",
+ "aesthetic": "High-energy text animation that jitters and explodes character-by-character.",
+ "components_breakdown": [
+  "TextExplode (default export) — top-level component that splits text into characters, runs a 5-stage animation sequence, and supports 'loop' or 'hover' modes",
+  "createExplosion — function that computes per-character translateX (random × 10 × total × direction), translateY (radius × -sin(angle)), rotate (random × 360 × direction), scale, and opacity keyframes"
+ ],
+ "key_features": [
+  "5-stage animation: shrink (scale 0.8, letterSpacing -10%), jitter (random x/y), explode (per-char trajectory), end (translateY 50), initial",
+  "Per-character explosion with random direction (±1), angle (index/(total-1) × Math.PI), radius (total × 4), and rotation (random × 360 × direction)",
+  "useAnimationControls for imperative animation sequencing",
+  "Loop mode repeats via requestAnimationFrame; hover mode triggers on pointer-down or mouse-enter",
+  "isPlaying ref prevents overlapping hover-triggered animations",
+  "Unicode split via split(/(?:)/u) for emoji-safe character splitting",
+  "Non-breaking space substitution for spaces",
+  "sr-only span with the full text for screen readers",
+  "cn() utility from @/lib/utils for class merging"
+ ],
+ "interactions": [
+  "Loop mode — animation sequence runs forever automatically",
+  "Hover mode — pointer-down or mouse-enter triggers the sequence once"
+ ],
+ "when_to_use": [
+  "Hero or title animations that want a high-energy explosion effect",
+  "Game or app launch screens where the title deserves a dramatic reveal",
+  "Marketing pages where a one-time text explosion creates impact",
+  "Anywhere a framer-motion-driven text animation fits the brand"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion and @/lib/utils installed",
+  "Reduced-motion contexts — the loop has no pause",
+  "Pages where the jitter/explode effect would feel jarring",
+  "Use cases needing a calm, subtle text animation"
+ ],
+ "accessibility_notes": "Includes a <span className='sr-only'>{text}</span> for screen readers (good). The main text is decorative motion. No prefers-reduced-motion fallback exists. The hover mode triggers on mouseenter and pointerdown, but not on focus, so keyboard users cannot trigger it. Adding onFocus would improve a11y.",
+ "customization_guide": "Pass `text` (string), `mode` ('loop' or 'hover'), and `className` props. Adjust the containerVariants and characterVariants for different animation timing. The createExplosion function's constants (10 × total for x, total × 4 for radius, 360 for rotation) can be tuned for different explosion intensity. The splitText function uses unicode split for emoji-safe character handling.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 173,
+ "tags": [
+  "text",
+  "animation",
+  "explode",
+  "framer-motion",
+  "interactive",
+  "marketing",
+  "tailwind",
+  "shadcn",
+  "hero",
+  "playful"
+ ],
+ "similar_components": [
+  "minhxthanh/bubble-text",
+  "minhxthanh/text-animation",
+  "minhxthanh/lightning-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

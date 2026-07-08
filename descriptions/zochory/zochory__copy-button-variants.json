@@ -1,0 +1,94 @@
+{
+ "uid": "zochory/components/zochory/copy-button-variants",
+ "name": "copy-button-variants",
+ "slug": "copy-button-variants",
+ "author": "zochory",
+ "source_path": "components/zochory/zochory__copy-button-variants.tsx",
+ "url": "https://21st.dev/@qredence/components/copy-button-variants",
+ "preview_url": "https://cdn.21st.dev/zochory/copy-button-variants/default/preview.1763938028517.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 14,
+ "likes": 0,
+ "bookmarks": 49,
+ "created_at": "2025-11-23T22:47:13.754492",
+ "original_prompt": "CopyButton with crossfade animation between two state/content",
+ "what_it_does": "A single self-contained copy button that toggles between a Copy and Copied state with a crossfade-and-scale swap of two stacked SVG icons. On click it flips a `copied` boolean true, swaps the icon and label, and resets back to the default state after a 2-second timeout. Two absolutely-positioned icon layers are animated with different transition durations (150ms out, 400ms in with a 150ms delay) so the outgoing icon shrinks/fades quickly while the incoming one eases in.",
+ "design_language": "Inline-styled flat button in a muted zinc (#3f3f46) fill with white text and a generous 16px radius — utilitarian, no Tailwind, no design tokens. The crossfade pattern is a classic two-layer opacity-and-scale trick favored in lightweight vanilla React demos.",
+ "aesthetic": "Minimal utility button demo — focused on the animation mechanic rather than visual polish.",
+ "components_breakdown": [
+  "CopyIcon — inline SVG of two overlapping rounded rectangles",
+  "CheckIcon — inline SVG polyline checkmark",
+  "Component (named export) — the button itself, owns `copied` state, renders stacked icon layers with crossfade transitions and toggles the label between \"Copy\" and \"Copied!\""
+ ],
+ "key_features": [
+  "Two-layer crossfade with staggered opacity and scale transitions",
+  "Auto-reset to default state after 2000ms via setTimeout",
+  "Zero external dependencies beyond React (icons are inline SVG)",
+  "All styling via inline style objects — no CSS or Tailwind required"
+ ],
+ "interactions": [
+  "Click the button — sets copied=true, swaps to CheckIcon + \"Copied!\" label",
+  "2s after click — automatically reverts to CopyIcon + \"Copy\" label"
+ ],
+ "when_to_use": [
+  "Code snippet blocks that need a lightweight copy-to-clipboard affordance",
+  "Demo of the crossfade icon-swap pattern you can paste anywhere",
+  "Apps where you can't pull in Tailwind or icon libraries"
+ ],
+ "when_not_to_use": [
+  "Production copy buttons — this demo doesn't actually call navigator.clipboard, it only toggles state",
+  "Apps that already use Tailwind or a design system (the inline styles will feel out of place)",
+  "Accessibility-sensitive contexts — the button has no aria-live region to announce the copied state"
+ ],
+ "accessibility_notes": "The button is a native <button> element so it's keyboard-focusable and Enter/Space activated, but it has no aria-label and no aria-live region to announce the state change to screen readers. It also does not actually copy anything — the click handler only flips the visual state.",
+ "customization_guide": "Colors, padding, radius and label text are all in inline style objects — trivial to swap. To make this a real copy button, add `navigator.clipboard.writeText(value)` inside handleClick. The transition durations (150ms / 400ms) and the 2000ms reset timeout are the only tunable animation constants.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 79,
+ "tags": [
+  "button",
+  "copy-button",
+  "crossfade",
+  "icon-swap",
+  "animation",
+  "inline-svg",
+  "state-transition",
+  "utility",
+  "minimalist",
+  "demo",
+  "react-only",
+  "no-dependencies"
+ ],
+ "similar_components": [
+  "21st-dev/@qredence/components/copy-button-variants/icon-only",
+  "shadcn/button",
+  "magicui/copy-button"
+ ],
+ "variants": [
+  {
+   "uid": "zochory/zochory__copy-button-variants__icon-only",
+   "author": "zochory",
+   "name": "copy-button-variants",
+   "slug": "copy-button-variants",
+   "url": "https://21st.dev/@qredence/components/copy-button-variants/icon-only",
+   "downloads": 14,
+   "likes": 0,
+   "bookmarks": 11
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

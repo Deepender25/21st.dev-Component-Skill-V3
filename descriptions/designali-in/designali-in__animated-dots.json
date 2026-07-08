@@ -1,0 +1,84 @@
+{
+ "uid": "designali-in/components/designali-in/animated-dots",
+ "name": "animated-dots",
+ "slug": "animated-dots",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__animated-dots.tsx",
+ "url": "https://21st.dev/@aliimam/components/animated-dots",
+ "preview_url": "https://cdn.21st.dev/designali-in/animated-dots/default/preview.1761931658323.png",
+ "video_url": "https://cdn.21st.dev/designali-in/animated-dots/default/video.1761931658323.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 216,
+ "created_at": "2025-10-31T17:27:46.026465",
+ "original_prompt": "Animated Dots with props",
+ "what_it_does": "Renders a full-screen (or container-sized) canvas of N colored dots that fall vertically at randomized speeds. Each dot's color shifts as it falls — one RGB channel (red/green/blue, picked per color entry) interpolates from 255 down to 0 based on vertical progress. When a dot reaches the bottom, it respawns at the top with a new color and speed. Dot count, radius, spacing, speed range, background, opacity, blend mode, full-screen toggle, and a 16-color Apple-style palette are all configurable.",
+ "design_language": "Generative falling-dots field — flat circles, Apple-system-colors palette (red/orange/yellow/green/mint/teal/blue/indigo/purple/pink/rose/lime/aqua/sky/violet/gold), no glow. The look is playful-confetti-rain.",
+ "aesthetic": "Falling colored dots with per-channel gradient shift.",
+ "components_breakdown": [
+  "AnimatedDots: exported component with dotsNum, dotRadius, dotSpacing, speedRange, backgroundColor, opacity, blendMode, fullScreen, className, colors props",
+  "Dot class: per-dot i, velocity, ranVelocity, ranColor, radius, x, y; draw() updates velocity and color, respawns at bottom",
+  "updateColors: interpolates the chosen RGB channel (red/green/blue) from 255 down to 0 based on velocity progress",
+  "resizeCanvas: rebuilds on resize (window or container depending on fullScreen)",
+  "draw: rAF loop filling background and drawing all dots"
+ ],
+ "key_features": [
+  "Configurable dot count, radius, spacing, speed range, background, opacity, blend mode",
+  "16-color Apple-system palette by default (overridable)",
+  "Per-dot RGB channel interpolation (one of r/g/b fades with fall)",
+  "Full-screen or container-sized mode",
+  "Per-dot respawn at bottom with new color and speed",
+  "Window resize rebuild"
+ ],
+ "interactions": [
+  "Purely ambient — no direct interaction"
+ ],
+ "when_to_use": [
+  "Festive hero backgrounds (confetti-rain vibe)",
+  "Playful product landing pages wanting colorful motion",
+  "Loading or splash screens with a lively feel"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical pages without reduced-motion guard",
+  "Performance-tight pages — many dots × per-frame fillRect/arc",
+  "Apps wanting a more subtle or branded palette (the default is loud)"
+ ],
+ "accessibility_notes": "Decorative canvas with no aria-hidden or role. No prefers-reduced-motion guard. Should be marked aria-hidden when used as a background.",
+ "customization_guide": "Tune dotsNum, dotRadius, dotSpacing, speedRange, opacity, blendMode, fullScreen and colors via props. Edit the per-channel color logic in updateColors (currently only red/green/blue channels interpolate — extend to support arbitrary channel selection). The 16-color default palette can be replaced with brand colors.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 174,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "dots",
+  "particle",
+  "color",
+  "animation",
+  "client-only",
+  "confetti"
+ ],
+ "similar_components": [
+  "designali-in/bouncing-balls",
+  "designali-in/snow-flakes",
+  "designali-in/rain"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

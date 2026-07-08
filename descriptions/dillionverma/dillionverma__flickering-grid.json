@@ -1,0 +1,84 @@
+{
+ "uid": "dillionverma/components/dillionverma/flickering-grid",
+ "name": "FlickeringGrid",
+ "slug": "flickering-grid",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__flickering-grid.tsx",
+ "url": "https://21st.dev/@dillionverma/components/flickering-grid",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a canvas-based grid of small squares (default 4px) that flicker in opacity based on a per-frame random chance (default 0.3), creating a CRT/static-like shimmer. The grid is computed via a Float32Array of per-cell opacities, drawn with DPR-aware scaling, and only animates while in view (IntersectionObserver pauses the rAF loop off-screen). Color is parsed via an offscreen canvas to support any CSS color string.",
+ "design_language": "MagicUI canvas background — tiny pixelated squares fading in/out on a transparent canvas. Defaults to black with 0.3 max opacity, giving a subtle digital-noise texture without dominating.",
+ "aesthetic": "magicui flicker canvas-background",
+ "components_breakdown": [
+  "FlickeringGrid — canvas component with Float32Array-driven per-cell flicker, DPR scaling, IntersectionObserver pause, and ResizeObserver"
+ ],
+ "key_features": [
+  "Canvas + Float32Array for efficient per-cell opacity tracking",
+  "Random flicker chance per frame (default 0.3 × deltaTime)",
+  "DPR-aware crisp rendering",
+  "IntersectionObserver pauses rAF when off-screen",
+  "ResizeObserver reinitializes grid on container resize",
+  "Any CSS color supported via offscreen canvas color parsing",
+  "Configurable squareSize, gridGap, flickerChance, color, maxOpacity, width, height"
+ ],
+ "interactions": [
+  "Idle — squares continuously flicker in opacity",
+  "Scroll out of view — animation pauses",
+  "Scroll back into view — animation resumes"
+ ],
+ "when_to_use": [
+  "Tech-themed hero sections wanting a digital-noise texture",
+  "Cyberpunk or sci-fi UIs needing CRT-style ambiance",
+  "Background behind content cards that should feel 'live'",
+  "Anywhere a low-cost ambient grid is preferable to full particle systems"
+ ],
+ "when_not_to_use": [
+  "Reading-focused pages where flicker distracts",
+  "Light backgrounds with light colors — defaults need contrast",
+  "Apps requiring prefers-reduced-motion support (no fallback)"
+ ],
+ "accessibility_notes": "Canvas is `pointer-events-none` but lacks `aria-hidden` — add it explicitly when integrating. The flicker has no reduced-motion fallback.",
+ "customization_guide": "Tune via props: `squareSize` (cell pixel size), `gridGap`, `flickerChance` (per-second probability), `color` (any CSS color), `maxOpacity`, and fixed `width`/`height` (else uses container size). The canvas fills its parent — wrap in a sized div.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 196,
+ "tags": [
+  "background-effect",
+  "grid",
+  "canvas",
+  "magicui",
+  "flicker",
+  "ambient",
+  "decorative",
+  "request-animation-frame",
+  "intersection-observer",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "dillionverma/animated-grid-pattern",
+  "dillionverma/dot-pattern",
+  "dillionverma/grid-pattern"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

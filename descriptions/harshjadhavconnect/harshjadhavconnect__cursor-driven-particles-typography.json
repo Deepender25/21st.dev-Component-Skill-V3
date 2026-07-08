@@ -1,0 +1,93 @@
+{
+ "uid": "harshjadhavconnect/components/harshjadhavconnect/cursor-driven-particles-typography",
+ "name": "cursor-driven-particles-typography",
+ "slug": "cursor-driven-particles-typography",
+ "author": "harshjadhavconnect",
+ "source_path": "components/harshjadhavconnect/harshjadhavconnect__cursor-driven-particles-typography.tsx",
+ "url": "https://21st.dev/@harshjadhavconnect/components/cursor-driven-particles-typography",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders text as a field of particles on a canvas — first the text is drawn to measure pixel coverage via getImageData, then each opaque pixel becomes a Particle that drifts back to its origin and gets repelled by the cursor within 120px. Particles also have a tiny random jitter when at rest. Customizable text, font, particle size, density, dispersion strength, and return speed.",
+ "design_language": "Minimalist particle typography — text is sampled into a dot matrix, each dot is a small filled circle in the container's computed color (defaults to black). Particle motion uses spring-like return force (×returnSpd) plus friction (×0.85) and cursor repulsion.",
+ "aesthetic": "Interactive hero / art piece, generative typography",
+ "components_breakdown": [
+  "CursorDrivenParticleTypography (named export): React component managing canvas, ResizeObserver, mouse listeners, and rAF animation loop",
+  "Particle class: Holds position/origin/velocity, applies cursor repulsion + spring return + friction + jitter; draws as filled arc",
+  "cn helper: Local class-join utility"
+ ],
+ "key_features": [
+  "Text-to-particle conversion via canvas getImageData alpha sampling",
+  "Cursor repulsion within 120px interaction radius",
+  "Spring return-to-origin force (returnSpeed default 0.08)",
+  "Friction damping (×0.85) per frame",
+  "Random jitter when particle is at rest (5% chance per frame)",
+  "Configurable: text, fontSize, fontFamily, particleSize (1.5), particleDensity (6), dispersionStrength (15), returnSpeed (0.08), color",
+  "devicePixelRatio-aware canvas sizing for crisp rendering",
+  "ResizeObserver re-inits particles on container resize",
+  "Auto-clamps fontSize to 15% of container width"
+ ],
+ "interactions": [
+  "Mouse move over canvas repels nearby particles (within 120px)",
+  "Mouse leave resets mouse to (-1000, -1000) so particles settle",
+  "Container resize re-samples text into new particle field"
+ ],
+ "when_to_use": [
+  "Interactive hero text for portfolios / creative sites",
+  "Generative typography art pieces",
+  "Anywhere a 'cursor parts the text' interaction fits"
+ ],
+ "when_not_to_use": [
+  "Performance-critical contexts with many instances — particle count scales with text size and density",
+  "Mobile-only — touch events not wired (only mouse)",
+  "Accessibility-critical headings — text is not real DOM, so screen readers see nothing"
+ ],
+ "accessibility_notes": "Text is rendered to canvas only — screen readers cannot read it and there's no visible DOM text fallback. Consider adding a visually-hidden text element with the same string. No reduced-motion handling.",
+ "customization_guide": "Pass text, fontSize, fontFamily, particleSize, particleDensity, dispersionStrength, returnSpeed, and color as props. Lower particleDensity for fewer particles (faster) or raise it for denser text. Tune dispersionStrength for stronger/weaker cursor push. The container needs a min-height (default 400px).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 258,
+ "tags": [
+  "typography",
+  "particles",
+  "canvas",
+  "background-effect",
+  "cursor",
+  "interactive",
+  "generative-art",
+  "hero",
+  "animation",
+  "text-effect"
+ ],
+ "similar_components": [
+  "gonzalochale/commits-grid"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "uid": "danielpetho/components/danielpetho/text-cursor-proximity",
+ "name": "text-cursor-proximity",
+ "slug": "text-cursor-proximity",
+ "author": "danielpetho",
+ "source_path": "components/danielpetho/danielpetho__text-cursor-proximity.tsx",
+ "url": "https://21st.dev/@danielpetho/components/text-cursor-proximity",
+ "preview_url": "https://cdn.21st.dev/user_danielpetho/text-cursor-proximity/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-29T14:50:23.925651",
+ "original_prompt": null,
+ "what_it_does": "A forwardRef text component that smoothly interpolates CSS properties (color, font-variation-settings, weight, etc.) on each letter based on the cursor's distance from that letter. Inside a useAnimationFrame loop, it computes each letter's distance to the cursor, applies a configurable falloff (linear, exponential, or gaussian) within a radius, and uses useTransform to map the proximity 0–1 to a target style value.",
+ "design_language": "Per-letter proximity-driven style interpolation — typically used for variable-font weight or color shifts that ripple across a word as the cursor passes. The component itself is style-agnostic; consumers supply a styles object mapping CSS properties to {from, to} pairs.",
+ "aesthetic": "Interactive hero headline where letters respond to cursor proximity with weight/color animation.",
+ "components_breakdown": [
+  "TextCursorProximity (forwardRef) — splits the label into per-letter motion.spans, computes proximity per frame, and binds transformed styles to each letter"
+ ],
+ "key_features": [
+  "Per-letter proximity via useAnimationFrame + getBoundingClientRect",
+  "Three falloff functions: linear, exponential, gaussian",
+  "Arbitrary CSS properties via the styles prop (from/to pairs)",
+  "Configurable radius controls the proximity zone",
+  "sr-only span preserves the label for screen readers"
+ ],
+ "interactions": [
+  "Cursor movement within radius interpolates each letter's mapped CSS properties",
+  "Optional onClick handler on the container"
+ ],
+ "when_to_use": [
+  "Variable-font hero headlines that should respond to the cursor",
+  "Interactive section titles where letters brighten near the cursor",
+  "Editorial pieces that emphasize typographic tactility"
+ ],
+ "when_not_to_use": [
+  "Mobile-first pages (no cursor)",
+  "Accessibility-critical content where constant motion would distract",
+  "Performance-sensitive lists with many letters (per-frame getBoundingClientRect)"
+ ],
+ "accessibility_notes": "Includes an sr-only span with the label and marks animated letters aria-hidden. The constant per-frame computation has no reduced-motion guard.",
+ "customization_guide": "Pass label, styles (an object mapping CSS properties to {from, to} pairs), containerRef, radius, and falloff. Use variable fonts for the most expressive results (e.g. font-variation-settings: {from: \"'wght' 400\", to: \"'wght' 900\"}).",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 146,
+ "tags": [
+  "text-animation",
+  "mouse-tracking",
+  "proximity",
+  "variable-font",
+  "motion",
+  "useAnimationFrame",
+  "interactive",
+  "hero-headline",
+  "editorial",
+  "per-letter"
+ ],
+ "similar_components": [
+  "danielpetho/variable-font-and-cursor",
+  "danielpetho/breathing-text",
+  "danielpetho/parallax-floating"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,83 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/playlist-carousel",
+ "name": "playlist-carousel",
+ "slug": "playlist-carousel",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__playlist-carousel.tsx",
+ "url": "https://21st.dev/@ruixenui/components/playlist-carousel",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A horizontal-scroll playlist of audio cards where each card has cover art, title, a linear progress bar, current/total time, and a circular play/pause button with an SVG progress ring around it. Only one track plays at a time — toggling a new track pauses and resets the previous. The audioMap is built once from items on mount.",
+ "design_language": "Compact music cards in an overflow-x-auto row, each with rounded-xl shadow-md, 32-tall object-cover art, a hairline progress bar, and a 12x12 circular play button overlaid on an SVG progress ring (strokeDasharray 138.2 = 2πr).",
+ "aesthetic": "Playlist audio carousel",
+ "components_breakdown": [
+  "PlaylistCarousel — default export with items, width, height, className props",
+  "PlaylistItem interface — id, title, duration, image, audioSrc",
+  "audioMap — Record<string, HTMLAudioElement> built from items on mount",
+  "togglePlay — single-track mutex: pauses and resets previous before playing new"
+ ],
+ "key_features": [
+  "Single-track-at-a-time playback with mutex pause/reset",
+  "Per-card linear progress bar AND circular SVG progress ring",
+  "Live time formatting (M:SS) per card",
+  "Horizontal scroll layout via overflow-x-auto",
+  "timeupdate and ended listeners per audio element",
+  "Configurable card dimensions"
+ ],
+ "interactions": [
+  "Click play/pause button to toggle that track",
+  "Click play on a different card to switch tracks (previous resets)",
+  "Track end resets playingId to null",
+  "Scroll horizontally to see more cards"
+ ],
+ "when_to_use": [
+  "Music or podcast playlists with multiple tracks",
+  "Audio preview carousels in content catalogs",
+  "Sound galleries needing single-track focus"
+ ],
+ "when_not_to_use": [
+  "Pages with very large playlists (each card creates its own Audio instance)",
+  "Apps needing volume, skip, or queue features (not supported)"
+ ],
+ "accessibility_notes": "Play/pause buttons are real Buttons but lack aria-label like \"Play track X\". The SVG progress ring has no role=\"progressbar\" or aria-valuenow. Cover images have alt text. The horizontal scroll lacks keyboard arrow navigation. playingId state is conveyed only visually.",
+ "customization_guide": "Pass items with id/title/duration/image/audioSrc and optional dimensions. The card width (200) and height (250) are hardcoded in defaults; override via props. The progress ring math (138.2 = 2πr at r=22) is fixed — adjust r and strokeDasharray together. Adding queue logic would require a separate playingQueue state.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 143,
+ "tags": [
+  "carousel",
+  "playlist",
+  "audio-player",
+  "shadcn",
+  "media",
+  "music",
+  "progress-ring",
+  "horizontal-scroll",
+  "dark-mode",
+  "accessibility-poor"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,100 @@
+{
+ "uid": "intentui/components/intentui/toggle-group",
+ "name": "toggle-group",
+ "slug": "toggle-group",
+ "author": "intentui",
+ "source_path": "components/intentui/intentui__toggle.tsx",
+ "url": "https://21st.dev/@intentui/components/toggle-group",
+ "preview_url": "https://cdn.21st.dev/larsen66/toggle-group/default/preview.1750536184913.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 6,
+ "likes": 0,
+ "bookmarks": 11,
+ "created_at": "2025-06-21T20:03:08.008239",
+ "original_prompt": "Here is Toggle Group component",
+ "what_it_does": "Renders a compound Toggle + ToggleGroup pair built on react-aria-components ToggleButton and ToggleButtonGroup. ToggleGroup wraps its children in a context that distributes intent (plain/outline/solid), orientation (horizontal/vertical), gap (0-4), size, and isDisabled, and applies compound-variant corner rounding when gap=0 so adjacent buttons fuse into a segmented control. Toggle reads the group context and applies intent-aware selected/pressed/hover states.",
+ "design_language": "IntentUI design-system segmented control using tailwind-variants. The outline intent produces a bordered button with selected:bg-secondary; the solid intent inverts to selected:bg-fg / selected:text-bg; the plain intent drops the inset ring and uses selected:bg-secondary. Compound variants handle seamless rounded corners when gap=0 so the group reads as one fused segmented control rather than separate chips.",
+ "aesthetic": "Design-system toggle group / segmented control / react-aria accessible group",
+ "components_breakdown": [
+  "ToggleGroupContext: shares intent/gap/orientation/size/isDisabled across children",
+  "toggleGroupStyles: tv() definition with orientation and gap variants plus gap-0 compound-variants for fused corners",
+  "ToggleGroup: wraps ToggleButtonGroup, populates context, and applies group styles",
+  "toggleStyles: tv() definition with intent (plain/outline/solid), size (extra-small to square-petite), shape, orientation, noGap, isDisabled, isFocusVisible variants",
+  "Toggle: wraps ToggleButton, reads group context, and applies intent-aware styles"
+ ],
+ "key_features": [
+  "Built on react-aria ToggleButton / ToggleButtonGroup for accessible single/multi-select semantics",
+  "Three intents: plain (ghost), outline (default bordered), solid (inverted when selected)",
+  "Five sizes including square-petite for icon-only toggles",
+  "Configurable gap 0-4 with compound-variant corner rounding when gap=0 for fused segmented control look",
+  "Orientation-aware: horizontal scroll-hides scrollbars, vertical stacks with full-width noGap items",
+  "isDisabled, isFocusVisible, and selected state styling per item"
+ ],
+ "interactions": [
+  "Click toggles selection (single or multi depending on ToggleButtonGroup selectionMode)",
+  "Selected items swap to selected:bg-* and selected:text-* based on intent",
+  "Hover (outline intent) applies hover:bg-muted and hover:text-secondary-fg",
+  "Focus-visible shows inset-ring-ring/70 plus a 4px ring-ring/20 halo",
+  "Disabled items render at opacity-50 with forced-colors border GrayText"
+ ],
+ "when_to_use": [
+  "Segmented controls for picking one option from a small set (e.g. view mode, layout)",
+  "Toolbar toggle groups (bold/italic/underline style controls)",
+  "Filter chips where multi-select with a fused-outline look is desired"
+ ],
+ "when_not_to_use": [
+  "Apps not using react-aria-components or tailwind-variants",
+  "Single on/off switches (use a Switch component instead)",
+  "Cases needing per-item custom rendering that fights the intent system"
+ ],
+ "accessibility_notes": "Built on react-aria ToggleButton / ToggleButtonGroup so it inherits proper aria-pressed semantics, keyboard arrow-key navigation within the group, and selection-mode behavior (single/multiple/none). The focus-visible state has a clear ring+halo for keyboard users.",
+ "customization_guide": "Wrap Toggle children inside a ToggleGroup and pass intent/size/gap/orientation to control group-wide styling. Per-Toggle overrides: pass intent or shape on individual Toggle items. Use gap=0 for a fused segmented control look, gap>=1 for separated chips.",
+ "dependencies": {
+  "runtime": [
+   "react-aria-components",
+   "tailwind-variants"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 191,
+ "tags": [
+  "toggle-group",
+  "toggle",
+  "segmented-control",
+  "react-aria",
+  "intentui",
+  "design-system",
+  "tailwind-variants",
+  "accessible",
+  "variants",
+  "intent",
+  "focus-visible",
+  "forced-colors"
+ ],
+ "similar_components": [],
+ "variants": [
+  {
+   "uid": "intentui/intentui__toggle",
+   "author": "intentui",
+   "name": "toggle",
+   "slug": "toggle",
+   "url": "https://21st.dev/@intentui/components/toggle",
+   "downloads": 8,
+   "likes": 0,
+   "bookmarks": 5
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

@@ -1,0 +1,91 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/payment-option",
+ "name": "payment-option",
+ "slug": "payment-option",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__payment-option.tsx",
+ "url": "https://21st.dev/@thanh/components/payment-option",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/payment-option/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/payment-option/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 575,
+ "likes": 0,
+ "bookmarks": 851,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a payment method radio group with 4 options (Google Pay, Apple Pay, PayPal, Credit Card) where selecting reveals the label and applies indigo theming via has-[:checked]",
+ "what_it_does": "Renders a payment-method radio group inside a card with 4 options (Google Pay, Apple Pay, PayPal, Credit Card). Each option shows a brand SVG icon and a label that's hidden (opacity 0, translate-x-4) by default; when the radio is checked via has-[:checked], the label slides in (translate-x-0, opacity 100), and the row gets indigo-500 border, indigo-50/950 background, and font-semibold. The card has a header ('Payment Method') and subtitle.",
+ "design_language": "Clean shadcn-style card with rounded-3xl, max-w-sm, neutral-100 dark:bg-neutral-900 background, and per-option rows using has-[:checked] for state-driven styling (no JavaScript class toggling needed). Indigo accent palette for the selected state (border-indigo-500, bg-indigo-50 dark:bg-indigo-950, text-indigo-900 dark:text-indigo-100). Brand icons are inline SVGs.",
+ "aesthetic": "Clean payment-method radio card with indigo has-[:checked] state and label slide-in reveal.",
+ "components_breakdown": [
+  "PaymentRadio (default export) — top-level card with selectedValue state, header, and a fieldset of RadioOption components",
+  "RadioOption — per-option label wrapping a real radio input, brand icon, and slide-in label text; uses has-[:checked] for state styling",
+  "defaultPaymentOptions — 4 PaymentOption objects (Google Pay, Apple Pay, PayPal, Credit Card) with inline brand SVG icons"
+ ],
+ "key_features": [
+  "4 default payment options (Google Pay, Apple Pay, PayPal, Credit Card) with inline brand SVG icons",
+  "Real <input type='radio'> elements grouped by name='payment' for native radio behavior",
+  "Label slide-in: opacity 0 + translate-x-4 → opacity 100 + translate-x-0 via group-has-[:checked]",
+  "Indigo theming via has-[:checked]: border-indigo-500, bg-indigo-50 dark:bg-indigo-950, font-semibold, text-indigo-900/100",
+  "Hover state: bg-slate-100 dark:bg-slate-800",
+  "aria-label per option ('Select X as payment method')",
+  "aria-describedby linking each input to its sr-only description ('Pay with X')",
+  "sr-only <legend> for the fieldset ('Choose your payment method')",
+  "focus:ring-2 focus:ring-indigo-500 on radio inputs",
+  "Configurable options, name, defaultValue, onChange, and className props",
+  "500ms transition-all duration for state changes",
+  "Dark mode supported throughout"
+ ],
+ "interactions": [
+  "Click a radio — selects that payment method, slides in its label, applies indigo theming",
+  "Hover an option — bg-slate-100 dark:bg-slate-800",
+  "Focus a radio — indigo-500 ring",
+  "Keyboard: Tab to focus, Arrow keys to switch (native radio behavior)"
+ ],
+ "when_to_use": [
+  "Checkout flows where users select a payment method",
+  "Settings pages with radio-group selectors",
+  "Anywhere a clean payment-method card with brand icons fits",
+  "Apps that want native radio semantics with has-[:checked] state styling"
+ ],
+ "when_not_to_use": [
+  "Apps that disallow has-[:checked] CSS selector (older browsers)",
+  "Use cases needing more than 4 options (the defaults are Google/Apple/PayPal/Credit — override via options prop)",
+  "Pages where the indigo accent clashes with brand"
+ ],
+ "accessibility_notes": "Excellent a11y: real <input type='radio'> elements with shared name, fieldset/legend, aria-label per option, aria-describedby linking to sr-only descriptions, focus-visible ring, native keyboard arrow-key navigation. The label slide-in is decorative and doesn't affect SR. This is a model implementation.",
+ "customization_guide": "Pass `options` (array of {id, label, value, icon}) to override the 4 defaults. Set `name` (default 'payment'), `defaultValue`, and `onChange` callback. Adjust the indigo palette (border-indigo-500, bg-indigo-50/950, text-indigo-900/100) for different accent colors. The label slide-in transition (500ms) can be tuned. The card uses rounded-3xl and shadow-xl — adjust for different card styling.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 140,
+ "tags": [
+  "radio",
+  "payment",
+  "form",
+  "checkout",
+  "ecommerce",
+  "tailwind",
+  "dark-mode",
+  "accessibility",
+  "interactive",
+  "has-checked"
+ ],
+ "similar_components": [
+  "minhxthanh/radio-button",
+  "minhxthanh/theme-toggle-buttons"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

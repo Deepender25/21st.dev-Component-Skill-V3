@@ -1,0 +1,82 @@
+{
+ "uid": "designali-in/components/designali-in/snow-flakes",
+ "name": "snow-flakes",
+ "slug": "snow-flakes",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__snow-flakes.tsx",
+ "url": "https://21st.dev/@aliimam/components/snow-flakes",
+ "preview_url": "https://cdn.21st.dev/designali-in/snow-flakes/default/preview.1754667148474.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 26,
+ "likes": 0,
+ "bookmarks": 7,
+ "created_at": "2025-08-08T15:32:39.364098",
+ "original_prompt": "Simply import and use the component anywhere in your app. It will create a full-screen overlay that doesn't interfere with user interactions.",
+ "what_it_does": "Renders a full-screen snowfall overlay of N (default 50) ❄ Unicode snowflake characters that fall from -100vh to +100vh with optional wind drift and 360° rotation. Each flake has randomized size, opacity, left position and animation duration, and a unique keyframe is injected into a <style> tag at runtime. The overlay is pointer-events-none so it doesn't block clicks.",
+ "design_language": "Minimalist emoji-snowflake overlay — white flakes with subtle text-shadow glow, no chrome. Pure DOM animation via CSS keyframes rather than canvas, so it's cheap and easy to drop over any page.",
+ "aesthetic": "Lightweight CSS-animated snowfall overlay.",
+ "components_breakdown": [
+  "SnowfallBackground: exported component with count, color, speed, minSize/maxSize, minOpacity/maxOpacity, zIndex, wind props",
+  "Snowflake: subcomponent rendering a positioned div with the ❄ character and inline animation",
+  "useEffect (generate): builds an array of randomized SnowflakeProps on mount and prop change",
+  "useEffect (inject styles): creates a <style> tag with one @keyframes per flake (with random wind offset) and appends to document.head; cleans up on unmount",
+  "mounted guard: returns null on first render to avoid hydration mismatch"
+ ],
+ "key_features": [
+  "Configurable flake count, color, size range, opacity range, zIndex and wind toggle",
+  "Per-flake randomized size/position/duration/opacity",
+  "Optional wind drift (random -50px to +50px X offset)",
+  "Per-flake 360° rotation over the fall",
+  "Pure CSS keyframes injected at runtime (no canvas, no rAF)",
+  "pointer-events-none and SSR-safe (mounted guard)"
+ ],
+ "interactions": [
+  "Purely decorative — no interactions"
+ ],
+ "when_to_use": [
+  "Seasonal/holiday themes (winter promotions, Christmas landing pages)",
+  "Festive micro-interactions over hero sections",
+  "Quick visual delight where a lightweight CSS-only approach suffices"
+ ],
+ "when_not_to_use": [
+  "Year-round product UIs where snowflakes feel out of place",
+  "Performance-tight pages with many other animations (50 flakes × CSS animation still costs repaints)",
+  "Accessibility contexts with motion sensitivity — no prefers-reduced-motion guard"
+ ],
+ "accessibility_notes": "Overlay is pointer-events-none and decorative; consider adding aria-hidden on the container so screen readers ignore the ❄ characters. No prefers-reduced-motion guard.",
+ "customization_guide": "Tune `count`, `color`, `speed`, size and opacity ranges, `zIndex` and `wind` via props. Swap the ❄ character in the Snowflake component for other seasonal glyphs (✨, 🎃, 🍂). The injected keyframes are per-flake — to reduce DOM weight, share a few keyframes by quantizing wind offsets.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 145,
+ "tags": [
+  "background-effect",
+  "snow",
+  "seasonal",
+  "css-animation",
+  "overlay",
+  "client-only",
+  "decorative"
+ ],
+ "similar_components": [
+  "designali-in/rain",
+  "designali-in/floating-particles"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

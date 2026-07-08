@@ -1,0 +1,90 @@
+{
+ "uid": "badtzx0/components/badtzx0/dock",
+ "name": "dock",
+ "slug": "dock",
+ "author": "badtzx0",
+ "source_path": "components/badtzx0/badtzx0__dock.tsx",
+ "url": "https://21st.dev/@badtzx0/components/dock",
+ "preview_url": "https://cdn.21st.dev/larsen66/dock/default/preview.1754500496489.png",
+ "video_url": "https://cdn.21st.dev/larsen66/dock/default/video.1754500496489.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 57,
+ "likes": 0,
+ "bookmarks": 215,
+ "created_at": "2025-08-06T17:15:02.491875",
+ "original_prompt": "Here is dock component",
+ "what_it_does": "Renders a macOS-style floating dock of icon links that magnifies on hover and propagates a smaller scale boost to the immediate neighbors using CSS :has() selectors. The Dock component tracks the cursor's horizontal offset within a hovered icon and exposes two CSS custom properties (--dock-offset-left/right) so the neighboring icons skew based on cursor direction. Each DockIcon shows a name tooltip on hover and supports either an <img> src or arbitrary children.",
+ "design_language": "macOS Big Sur dock aesthetic: rounded-corner nav, soft shadows, gradient background, glassy icon tiles. Uses CSS sibling selectors to magnify the two icons adjacent to the hovered one. Tooltips float above each icon in a matching glassy pill.",
+ "aesthetic": "macOS dock with magnification and hover tooltips.",
+ "components_breakdown": [
+  "Dock - nav container with ul of DockIcon children, tracks hover offset",
+  "DockIcon - list item with a link, tooltip, and image or children",
+  "scaleValue helper - linear-maps cursor distance to a magnify offset",
+  "Injected CSS via styled-jsx - magnifies the +1 and +2 sibling icons"
+ ],
+ "key_features": [
+  "Magnifies the hovered icon to 1.5x and neighbors to 1.33x and 1.17x",
+  "Cursor-direction-aware offset via --dock-offset-left/right CSS vars",
+  "Configurable iconSize (default 55px) and maxAdditionalSize (default 5)",
+  "Hover tooltip pill with the icon name",
+  "Accepts img src or arbitrary children per icon",
+  "Dark mode aware"
+ ],
+ "interactions": [
+  "Hover an icon to magnify it and its neighbors",
+  "Mouse move within an icon skews the magnification toward cursor direction",
+  "Hover shows a tooltip pill above the icon"
+ ],
+ "when_to_use": [
+  "App-style landing pages or dashboards with a fixed bottom dock",
+  "Portfolio sites with quick-launch links to projects",
+  "Personal homepages that emulate macOS desktop",
+  "Productivity toolbars with icon shortcuts"
+ ],
+ "when_not_to_use": [
+  "Mobile-first layouts where horizontal docks don't fit",
+  "Browsers without CSS :has() support (older Safari/Firefox)",
+  "Content-heavy navigation requiring text labels always visible"
+ ],
+ "accessibility_notes": "The nav has role=navigation and aria-label='Main Dock', and links are real <a> tags with alt text on images. Tooltips are hover-only and not keyboard-triggered; focus styling is not provided and should be added by the consumer.",
+ "customization_guide": "Set iconSize and maxAdditionalSize on Dock to control magnification scale. Each DockIcon takes href (required), name (tooltip text), and either src (image URL) or children. The styled-jsx magnification rules are hard-coded to 1.33x and 1.17x for the two neighbors and would need editing to change the falloff.",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 186,
+ "tags": [
+  "dock",
+  "navbar",
+  "macos",
+  "magnification",
+  "hover-animation",
+  "icons",
+  "navigation",
+  "minimal",
+  "dark-mode",
+  "css-has",
+  "tooltip",
+  "portfolio"
+ ],
+ "similar_components": [
+  "badtzx0/cursor-cards",
+  "badtzx0/animated-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

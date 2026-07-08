@@ -1,0 +1,93 @@
+{
+ "uid": "dqnamo/components/dqnamo/agent-dock",
+ "name": "agent-dock",
+ "slug": "agent-dock",
+ "author": "dqnamo",
+ "source_path": "components/dqnamo/dqnamo__agent-dock.tsx",
+ "url": "https://21st.dev/@dqnamo/components/agent-dock",
+ "preview_url": "https://cdn.21st.dev/larsen66/agent-dock/default/preview.1782930695950.png",
+ "video_url": "https://cdn.21st.dev/larsen66/agent-dock/default/video.1782930695950.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 26,
+ "created_at": "2026-07-01T18:28:25.349769",
+ "original_prompt": "A compact control surface for switching between voice, chat, and lightweight agent states without pulling focus from the current screen. The dark dock shows an agent avatar, name, and an animated status line, with Voice and Chat actions (keyboard hints). Clicking Chat expands an inline composer that springs open; submitting a message flips the status to a working state. Built with motion/react, it animates height and status crossfades and respects reduced-motion preferences.",
+ "what_it_does": "Renders a dark rounded dock with an agent avatar, name, an animated status line, and Voice/Chat action buttons with single-letter keyboard shortcuts. Clicking Chat (or pressing the form submit) expands an inline composer textarea that springs open; submitting a message clears the field and flips the status to a working state until the async onMessageSubmit resolves. The dock cycles through idle, composing, and working modes with crossfading status text and a height-animated composer.",
+ "design_language": "Dark-mode control surface in the macOS-dock / ChatGPT-mobile composer tradition — rounded-2xl black panel (neutral-950), white text, neutral-400 helper text, and small phosphor icons. AnimatePresence with popLayout swaps the status line vertically, and the composer expands via a spring-height motion.div. Single-letter keyboard hints rendered as kbd badges.",
+ "aesthetic": "compact agent control surface, dark-mode composer dock",
+ "components_breakdown": [
+  "AgentDock (named + default export): top-level form with avatar, name, status, and DockButtons",
+  "DockButton: helper button with icon, label, and kbd shortcut badge",
+  "Animated status line: motion.p with AnimatePresence popLayout that swaps idle/working/composing text",
+  "Composer textarea: motion.div that animates height 0↔120 and opacity 0↔1"
+ ],
+ "key_features": [
+  "Three-state mode machine: idle → composing → working → idle",
+  "Spring-height composer expansion with overflow-hidden",
+  "AnimatePresence popLayout crossfade for status text",
+  "Single-letter keyboard shortcuts (V for Voice, C for Chat) shown as kbd badges",
+  "Enter to submit, Shift+Enter for newline",
+  "Async onMessageSubmit handler awaited before returning to idle",
+  "Respects prefers-reduced-motion (collapses transitions to duration 0)",
+  "Close-composer X button to return to idle without submitting"
+ ],
+ "interactions": [
+  "Click Chat / press submit in idle: opens composing mode and focuses textarea",
+  "Click Voice: button-only (no-op by default; would hook into voice input in app code)",
+  "Type in textarea: updates message state",
+  "Press Enter (no shift): submits message, transitions to working, awaits onMessageSubmit, returns to idle",
+  "Press Shift+Enter: inserts newline",
+  "Click X (composer open): returns to idle without submitting",
+  "Reduced-motion: all transitions collapse to duration 0"
+ ],
+ "when_to_use": [
+  "Agent or assistant UIs needing a compact composer that doesn't dominate the screen",
+  "Voice + chat dual-mode input surfaces",
+  "Sidebar docks where status must update without page-level focus shift",
+  "Anywhere a small spring-animated composer with idle/working states is desirable"
+ ],
+ "when_not_to_use": [
+  "Forms needing long message composition — the composer caps at h-28",
+  "Apps that cannot adopt motion/react and @phosphor-icons/react",
+  "Cases where the dock needs to manage conversation history (this is a single-message composer)"
+ ],
+ "accessibility_notes": "Composer textarea has aria-label='Message agent', the close button has aria-label='Close composer', and the composer is aria-hidden when not in composing mode. DockButtons expose their label and shortcut visually but lack aria-labels — the kbd is decorative. Keyboard users can focus and submit via Enter.",
+ "customization_guide": "Props (agentName, avatarSrc, idleStatus, workingStatus, onMessageSubmit, className) cover most needs. The status text and composer height are easy to tweak in the JSX. Adding new dock actions means extending the DockButton row; a real Voice hook would subscribe to onMessageSubmit or extend the component with a new mode.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@phosphor-icons/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 190,
+ "tags": [
+  "dock",
+  "composer",
+  "agent",
+  "chat",
+  "voice-input",
+  "framer-motion",
+  "motion-react",
+  "dark-mode",
+  "reduced-motion",
+  "saas",
+  "ai",
+  "micro-interaction"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

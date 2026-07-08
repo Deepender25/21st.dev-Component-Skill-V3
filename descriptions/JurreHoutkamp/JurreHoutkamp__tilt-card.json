@@ -1,0 +1,86 @@
+{
+ "uid": "JurreHoutkamp/components/JurreHoutkamp/tilt-card",
+ "name": "tilt-card",
+ "slug": "tilt-card",
+ "author": "JurreHoutkamp",
+ "source_path": "components/JurreHoutkamp/JurreHoutkamp__tilt-card.tsx",
+ "url": "https://21st.dev/@JurreHoutkamp/components/tilt-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "Renders a 3D tilt card that follows the cursor — the inner image rotates on the X and Y axes based on mouse position, scales up on hover, and overlays a radial glare gradient that tracks the pointer. Built with framer-motion for smooth spring-less transitions, all geometry is computed from the card's bounding rect on each mouse move.",
+ "design_language": "Framer-style interactive card with a single image filling the card, deep perspective shadow (25px blur on hover vs 10px at rest), and a soft white radial glare. Border radius, shadow color, shadow intensity, glare intensity/size, hover scale, tilt factor, perspective and transition duration are all exposed as props with sensible defaults.",
+ "aesthetic": "Tactile 3D tilt-on-hover image card with glare — Framer-style interactive card.",
+ "components_breakdown": [
+  "InteractiveTiltCard — single exported component, no subcomponents",
+  "Outer motion.div — owns perspective, scale, and mouse handlers",
+  "Inner motion.div — owns rotateX/rotateY tilt, border radius, background, and box-shadow",
+  "Glare motion.div — optional radial-gradient overlay that tracks pointer position"
+ ],
+ "key_features": [
+  "Cursor-tracked 3D rotation via rotateX/rotateY computed from mouse position relative to card center",
+  "Hover scale-up (default 1.05) with configurable duration and easing",
+  "Optional radial glare that follows the pointer with configurable intensity and size",
+  "Two-tier box-shadow (deeper on hover, lighter at rest)",
+  "Configurable tilt factor, perspective, border radius, background color, shadow color/intensity",
+  "Defaults to a Framer-hosted blue-flower image"
+ ],
+ "interactions": [
+  "Mouse move inside card updates tilt and glare position",
+  "Mouse enter triggers hover scale and shadow boost",
+  "Mouse leave resets tilt, scale, and glare to neutral"
+ ],
+ "when_to_use": [
+  "Portfolio / product image cards that need a tactile 3D feel",
+  "Marketing landing cards that should respond to cursor for delight",
+  "Showcase cards where depth and glare enhance the perceived quality"
+ ],
+ "when_not_to_use": [
+  "Touch-only / mobile contexts (no mousemove / glare will feel static)",
+  "Accessibility-critical apps (continuous 3D motion may disorient some users)",
+  "Lists of many cards (per-card mousemove handlers can hurt performance)"
+ ],
+ "accessibility_notes": "The card uses cursor and pointer events with no keyboard equivalent, so the 3D tilt is mouse-only. The image alt text comes from the `image.alt` prop — authors should ensure meaningful alt text. There is no `prefers-reduced-motion` opt-out.",
+ "customization_guide": "All visual properties are exposed as props (image, tiltFactor, perspective, borderRadius, backgroundColor, shadowColor, shadowIntensity, transitionDuration, hoverScale, glareEffect, glareIntensity, glareSize). Swap the image prop to use your own asset; tune glareSize and glareIntensity to dial the highlight feel.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 54,
+ "tags": [
+  "card",
+  "tilt",
+  "3d",
+  "hover-animation",
+  "glare",
+  "framer-motion",
+  "interactive",
+  "image",
+  "perspective",
+  "marketing"
+ ],
+ "similar_components": [
+  "JurreHoutkamp/hover-zoom",
+  "JurreHoutkamp/text-glow-hover"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

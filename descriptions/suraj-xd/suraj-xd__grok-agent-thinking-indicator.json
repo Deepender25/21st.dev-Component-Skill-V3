@@ -1,0 +1,88 @@
+{
+ "uid": "suraj-xd/components/suraj-xd/grok-agent-thinking-indicator",
+ "name": "grok-agent-thinking-indicator",
+ "slug": "grok-agent-thinking-indicator",
+ "author": "suraj-xd",
+ "source_path": "components/suraj-xd/suraj-xd__grok-agent-thinking-indicator.tsx",
+ "url": "https://21st.dev/@suraj-xd/components/grok-agent-thinking-indicator",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-26T15:30:15.319972",
+ "original_prompt": "",
+ "what_it_does": "Renders pixel-orb 'agent thinking' badges — single or stacked — where each orb is a small canvas animating a grid of pixels whose colours interpolate across a 3-stop palette, with an orbiting energy origin and four flow directions (implode, burst, diag, fall). Ships with four built-in palettes (Ember, Lime, Bloom, Solar).",
+ "design_language": "Grok/xAI-flavoured thinking indicator: monospace label, vibrant pixel orb on a hairline-bordered rounded-full pill. The orb is rendered via a custom canvas loop with per-pixel RGB interpolation across a 3-stop palette, four energy-flow directions, and an orbiting origin point. Stacked orbs cascade through palettes.",
+ "aesthetic": "Grok-style pixel-orb agent thinking badge.",
+ "components_breakdown": [
+  "PixelOrb — canvas-rendered grid of animated pixels with palette + direction",
+  "AgentThinkingBadge — single-orb status pill with label",
+  "AgentsThinkingBadge — multi-orb stacked pill (1–6 orbs) with stagger entry",
+  "PALETTES — four exported palettes: Ember, Lime, Bloom, Solar",
+  "getEnergy — internal energy-field function with direction variants",
+  "getColor — internal 3-stop palette interpolation"
+ ],
+ "key_features": [
+  "Canvas-based pixel orb with DPR-aware sizing",
+  "Four energy-flow directions: implode, burst, diag, fall",
+  "Four built-in palettes (Ember, Lime, Bloom, Solar) + custom Palette type",
+  "Configurable grid resolution, orbit speed, pulse speed, seed, size",
+  "Multi-orb variant with 1–6 orbs cascading palettes",
+  "Stagger entry animation (110ms per orb) via CSS keyframe orb-enter",
+  "Theme-aware pill shell; orb stays vibrant in both themes",
+  "role=status, aria-live=polite, aria-label on pills"
+ ],
+ "interactions": [
+  "Orb continuously animates per requestAnimationFrame",
+  "Multi-orb variant staggers orb entry on mount"
+ ],
+ "when_to_use": [
+  "AI chat apps showing 'agent thinking' state",
+  "Long-running AI task indicators",
+  "Anywhere a vibrant pixel-art status indicator fits",
+  "Multi-agent UIs showing parallel work"
+ ],
+ "when_not_to_use": [
+  "Accessibility-strict sites (the orb is decorative; rely on the label)",
+  "Performance-tight pages (each orb runs its own RAF loop)",
+  "Sites targeting browsers without canvas"
+ ],
+ "accessibility_notes": "Each pill has role=status, aria-live=polite, and aria-label. The orb canvas is aria-hidden. Reduced-motion users still see the orb animate (no prefers-reduced-motion check) — consumers may want to gate.",
+ "customization_guide": "Pick a palette from PALETTES or supply your own Palette ({name, colors: [r,g,b][]}). Set direction (implode/burst/diag/fall), grid (resolution), speed, orbitSpeed, size, seed. For multi-orb, set count (1–6). The orb-enter keyframe is defined in global CSS (not in this file).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 249,
+ "tags": [
+  "agent-thinking",
+  "indicator",
+  "canvas",
+  "pixel-art",
+  "ai",
+  "grok-like",
+  "tailwind",
+  "accessibility",
+  "dark-mode",
+  "animation",
+  "status"
+ ],
+ "similar_components": [
+  "starc007/be-ui-animated-badge"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

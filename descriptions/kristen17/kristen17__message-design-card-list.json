@@ -1,0 +1,83 @@
+{
+ "uid": "kristen17/components/kristen17/message-design-card-list",
+ "name": "message-design-card-list",
+ "slug": "message-design-card-list",
+ "author": "kristen17",
+ "source_path": "components/kristen17/kristen17__message-design-card-list.tsx",
+ "url": "https://21st.dev/@kristen17/components/message-design-card-list",
+ "preview_url": "https://cdn.21st.dev/larsen66/message-design-card-list/default/preview.1753895144779.png",
+ "video_url": "https://cdn.21st.dev/larsen66/message-design-card-list/default/video.1753895144779.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 5,
+ "likes": 0,
+ "bookmarks": 27,
+ "created_at": "2025-07-30T17:05:49.829051",
+ "original_prompt": "Here is Message Design Card List component",
+ "what_it_does": "A client messages sidebar that renders a list of message cards, each showing an avatar, sender name, message text, date, and a star favorite toggle. Clicking a message fires onMessageClick with its id; clicking the star fires onFavoriteToggle with stopPropagation so both can be handled independently. An 'active' modifier class highlights the selected message.",
+ "design_language": "Custom CSS class names (sidebar, sidebar-header, tools, messages, message, message-body, profile-img, profile, profile-name, profile-text, message-footer, date, fav) indicate an external stylesheet drives the visual identity. Lucide Search and Star icons provide the only inline imagery; Star gets a 'fav' modifier class when isFavorite is true.",
+ "aesthetic": "Messaging inbox sidebar for SaaS client communication tools.",
+ "components_breakdown": [
+  "ClientMessagesSidebar component (named export): takes messages array plus optional onMessageClick and onFavoriteToggle callbacks",
+  "MessageProps interface: id, avatar, name, text, date, isFavorite, isActive",
+  "Sidebar header: 'client messages' heading plus a Search icon tool",
+  "Message card: avatar + profile (name with Star toggle, text) + footer date"
+ ],
+ "key_features": [
+  "List rendering of message cards from a MessageProps array",
+  "Per-message favorite toggle using the Star icon with a 'fav' modifier",
+  "Active state via clsx 'active' class for highlighting the selected message",
+  "Independent click handlers for message vs favorite (stopPropagation on the star)",
+  "Header with title and search icon"
+ ],
+ "interactions": [
+  "Click a message: fires onMessageClick(id)",
+  "Click the star icon: fires onFavoriteToggle(id) without triggering the message click",
+  "Hover message: handled by external CSS (no inline handlers)"
+ ],
+ "when_to_use": [
+  "Inbox or message list sidebars in CRM or messaging apps",
+  "Client communication panels with favorite and selection states",
+  "Notification lists where each item has a star/flag action"
+ ],
+ "when_not_to_use": [
+  "Apps without the matching external CSS (the sidebar will be unstyled)",
+  "Real-time chat threads (this is a list, not a conversation view)",
+  "Lists requiring virtualization for thousands of messages"
+ ],
+ "accessibility_notes": "Message cards are divs with onClick handlers - not buttons or list items - so they are not keyboard-focusable or screen-reader-listed. The Star icon is an SVG without a button wrapper, label, or role. Search icon has no input or label. Significant a11y work needed for production.",
+ "customization_guide": "Pass a MessageProps array to populate the list and wire onMessageClick and onFavoriteToggle for behavior. The 'active' and 'fav' classes are CSS-driven so theme them in your stylesheet. Adding a real search input would require lifting filter state up and rendering the filtered list.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "clsx"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 72,
+ "tags": [
+  "sidebar",
+  "message",
+  "list",
+  "inbox",
+  "favorite",
+  "lucide-react",
+  "clsx",
+  "communication",
+  "crm",
+  "static"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

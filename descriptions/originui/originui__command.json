@@ -1,0 +1,98 @@
+{
+ "uid": "originui/originui/command",
+ "name": "Command",
+ "slug": "command",
+ "author": "originui",
+ "source_path": "components/originui/originui__command.tsx",
+ "url": "https://21st.dev/@originui/components/command",
+ "preview_url": "https://cdn.21st.dev/user_originui/command/default/preview.1737992708652.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 336,
+ "likes": 4,
+ "bookmarks": 189,
+ "created_at": "2025-01-21T13:19:19.257583",
+ "original_prompt": "Enhanced shadcn/ui command",
+ "uses_client_directive": true,
+ "what_it_does": "A full cmdk-based command palette / combobox primitive exporting nine subcomponents: `Command`, `CommandDialog` (cmdk inside a Radix Dialog), `CommandInput` (with a MagnifyingGlassIcon prefix), `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandSeparator`, `CommandItem`, and `CommandShortcut` (a styled `<kbd>`). Every subcomponent is a thin `forwardRef` wrapper that applies shadcn-style Tailwind defaults while forwarding all cmdk props.",
+ "design_language": "Flat Swiss-minimal: rounded-lg `bg-popover`/`text-popover-foreground` container, bordered input with a 20px magnifier icon prefix, max-h-80 scrollable list, group headings in `text-xs` muted-foreground, items highlight on `data-[selected=true]` with `bg-accent`. The `CommandShortcut` is rendered as a tiny bordered `<kbd>`.",
+ "aesthetic": "Modern SaaS command palette — the same look as Linear, Vercel, or Raycast palettes.",
+ "components_breakdown": [
+  "Command - root cmdk container with rounded-lg popover styling",
+  "CommandDialog - cmdk wrapped in a Radix Dialog (sm:max-w-lg) with empty Title/Description to silence a11y warnings",
+  "CommandInput - input row with a MagnifyingGlassIcon prefix and border-b divider",
+  "CommandList - scrollable list with max-h-80 overflow-y-auto",
+  "CommandEmpty - centered empty-state text shown when no items match",
+  "CommandGroup - grouped items with styled heading",
+  "CommandSeparator - 1px horizontal divider with bg-border",
+  "CommandItem - selectable row with rounded-md hover/selected highlight and svg+gap layout",
+  "CommandShortcut - right-aligned <kbd> for keyboard shortcut hints"
+ ],
+ "key_features": [
+  "Built on cmdk for full keyboard navigation, fuzzy filtering, and grouping",
+  "CommandDialog wraps cmdk in Radix Dialog with cmdk-specific style overrides",
+  "MagnifyingGlassIcon prefix on the input (from @radix-ui/react-icons)",
+  "Max-h-80 scrollable list, hides overflow-x",
+  "Group headings styled as small muted-foreground labels",
+  "Items show a selected background via data-[selected=true] (cmdk managed)",
+  "Disabled items get pointer-events-none and 50% opacity",
+  "Right-aligned <kbd> shortcut hint via CommandShortcut"
+ ],
+ "interactions": [
+  "Type to filter items (cmdk default fuzzy filter)",
+  "Arrow keys move selection up/down the list (cmdk default)",
+  "Enter selects the highlighted item",
+  "Escape closes the dialog when using CommandDialog",
+  "Hover an item to highlight it (cmdk managed)"
+ ],
+ "when_to_use": [
+  "App-wide command palettes (Cmd+K / Ctrl+K)",
+  "Searchable combobox dropdowns for picking one item from many",
+  "Quick-action menus inside dialog surfaces",
+  "Any UI where fuzzy search + keyboard navigation is expected"
+ ],
+ "when_not_to_use": [
+  "Simple dropdowns with <10 items — use a Select",
+  "Multi-select scenarios — use MultipleSelector",
+  "Mobile-first UIs where a command palette is uncommon"
+ ],
+ "accessibility_notes": "cmdk provides listbox semantics, roving focus, and Enter/Escape handling natively. The CommandDialog renders an empty DialogTitle and DialogDescription as a temporary workaround to silence Radix a11y warnings — for production use you should provide a real title. Each CommandItem inherits cmdk's role=option behavior.",
+ "customization_guide": "Every visual token (border, padding, accent, typography) is exposed as a Tailwind utility in the default classNames and can be overridden by passing `className` to each subcomponent. To change the search icon, replace `MagnifyingGlassIcon`. To customise filtering, pass `filter` or `shouldFilter` to the root Command. For custom dialog chrome, render your own Dialog and place a Command inside it instead of using CommandDialog.",
+ "complexity": "moderate",
+ "lines_of_code": 154,
+ "tags": [
+  "command-palette",
+  "cmdk",
+  "combobox",
+  "shadcn",
+  "searchable",
+  "keyboard-nav",
+  "dialog",
+  "tailwind",
+  "accessibility",
+  "form-control"
+ ],
+ "similar_components": [
+  "shadcn/ui/command",
+  "originui/multiselect"
+ ],
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-dialog",
+   "cmdk",
+   "@radix-ui/react-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

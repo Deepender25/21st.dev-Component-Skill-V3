@@ -1,0 +1,89 @@
+{
+ "uid": "aayush-duhan/components/aayush-duhan/liquid-morph-floating-menu",
+ "name": "Liquid Morph Floating Menu",
+ "slug": "liquid-morph-floating-menu",
+ "author": "aayush-duhan",
+ "source_path": "components/aayush-duhan/aayush-duhan__liquid-morph-floating-menu.tsx",
+ "url": "https://21st.dev/@aayush-duhan/components/liquid-morph-floating-menu",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a fixed bottom-center floating menu pill (yellow, 150×48 rounded-72) that morphs into a larger dark panel (280×260 rounded-32) on click. The morph has three layered animations: a yellow background, a dark circle that rises from below to fill the panel, and per-character vertical-flip menu items (Home/Works/Contact defaults) that fade in with a staggered delay. A hamburger-to-X icon toggle in the bottom bar toggles open state, and clicking outside closes the menu.",
+ "design_language": "Editorial brutalist-yet-soft — bold uppercase Bebas/Trobika display labels, a yellow (#FFE862) outer pill, a dark (#242424) inner panel that rises like liquid filling a container, and crisp motion via Framer Motion's spring-style easing [0.22, 1, 0.36, 1].",
+ "aesthetic": "Floating yellow menu pill that fills with dark liquid and reveals flipping menu items.",
+ "components_breakdown": [
+  "FloatingMenu (default export): fixed-bottom-center container with outside-click close and item rendering",
+  "MenuButton: motion.button with per-character vertical-flip hover animation (chars stacked in a 2-row translateY column)",
+  "MenuItem / FloatingMenuProps interfaces: items array of {label, onClick}",
+  "Layered morph: yellow background div + dark circle that animates `bottom` from -200% to -20% + menu items overlay + bottom bar with Menu label + hamburger"
+ ],
+ "key_features": [
+  "Pill-to-panel morph (150×48 → 280×260, radius 72 → 32) via Framer Motion",
+  "Dark circle rises from below to fill the panel (bottom: -200% → -20%)",
+  "Per-character vertical-flip hover on each menu item (chars stacked, translateY -50% with staggered delay)",
+  "Hamburger-to-X icon toggle (two spans rotating ±45°)",
+  "Outside-click-to-close via mousedown listener",
+  "Color inverts as panel fills (text #242424 → #f7f1ed)",
+  "Locks animation completion before allowing hover-leave (pendingLeaveRef pattern)"
+ ],
+ "interactions": [
+  "Click pill: opens menu (morph, dark fill rises, items fade in)",
+  "Click hamburger: toggles open state",
+  "Click outside: closes menu",
+  "Hover menu item: per-character vertical flip with 800ms staggered transition"
+ ],
+ "when_to_use": [
+  "Portfolio sites needing a memorable floating nav",
+  "Editorial sites where a single CTA pill expands to full nav",
+  "Anywhere a fixed-bottom floating menu fits the brand voice",
+  "Mobile-style nav on desktop landing pages"
+ ],
+ "when_not_to_use": [
+  "Apps needing always-visible navigation",
+  "Accessibility-strict contexts (no keyboard shortcut to open)",
+  "Pages where the fixed bottom-10 position conflicts with other UI"
+ ],
+ "accessibility_notes": "The pill is a motion.div with onClick — not a real button — so it lacks role/keyboard semantics by default. The hamburger toggle is also a div. Menu items are real `<button>` elements with onClick handlers. No aria-expanded on the toggle, no focus trap when open, no Escape-to-close.",
+ "customization_guide": "Pass `items=[{label, onClick}]` to override the default Home/Works/Contact. Tune morph dimensions in the `animate={{ width, height, borderRadius }}` prop. Swap the yellow/dark colors by editing the inline backgroundColor/borderColor and the dark circle's `bg-[#242424]` class. The per-character flip duration (800ms) and stagger (30ms * i) are in MenuButton.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 265,
+ "tags": [
+  "menu",
+  "floating",
+  "morph",
+  "framer-motion",
+  "navigation",
+  "per-character",
+  "yellow",
+  "dark-mode",
+  "ui",
+  "interactive",
+  "editorial"
+ ],
+ "similar_components": [
+  "aayush-duhan/cascade-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,89 @@
+{
+ "uid": "dqnamo/components/dqnamo/iridescent-foil",
+ "name": "iridescent-foil",
+ "slug": "iridescent-foil",
+ "author": "dqnamo",
+ "source_path": "components/dqnamo/dqnamo__iridescent-foil.tsx",
+ "url": "https://21st.dev/@dqnamo/components/iridescent-foil",
+ "preview_url": "https://cdn.21st.dev/larsen66/iridescent-foil/default/preview.1783008573904.png",
+ "video_url": "https://cdn.21st.dev/larsen66/iridescent-foil/default/video.1783008573904.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 12,
+ "created_at": "2026-07-02T15:52:03.665046",
+ "original_prompt": "A holographic foil surface built entirely from layered CSS gradients — a base foil, a soft color film, a pearl sheen, a directional shine, and a specular glare, blended with mix-blend modes. Moving the pointer over the element (or scrolling the page) shifts the iridescent color and specular highlight across the surface via requestAnimationFrame-driven CSS custom properties. Wrap any content as children; element or document scroll-progress modes; dependency-free (ships a CSS module).",
+ "what_it_does": "Renders a holographic-foil surface that wraps any children, built entirely from five layered CSS gradient spans (foil, film, pearl, shine, glare) blended with mix-blend modes (screen, soft-light). Moving the pointer over the element or scrolling the page shifts the iridescent color bands and specular highlight across the surface by updating CSS custom properties via requestAnimationFrame. Two scroll-progress modes (element- or document-relative) drive how strongly scroll moves the foil.",
+ "design_language": "Holographic / pearlescent surface treatment reminiscent of foil trading cards or chromatic vinyl. Each layer has its own gradient: the base foil carries the iridescent spectrum (cyan, mint, yellow, magenta, violet, blue), the film adds soft radial color blooms, the pearl adds a soft-light sheen, the shine is a directional diagonal highlight, and the glare is a specular radial highlight. Dark mode is supported via :root.dark overrides that desaturate and darken.",
+ "aesthetic": "holographic foil, pearlescent surface, iridescent wrapper",
+ "components_breakdown": [
+  "IridescentFoil (named + default export): wrapper div with five absolutely-positioned gradient spans and a content slot",
+  "Foil layer (.if-foil): base iridescent gradient + neutral base, shifted via --foil-shift",
+  "Film layer (.if-film): four radial color blooms with mix-blend-mode screen",
+  "Pearl layer (.if-pearl): radial + linear sheen with mix-blend-mode soft-light",
+  "Shine layer (.if-shine): diagonal highlight gradient with mix-blend-mode screen",
+  "Glare layer (.if-glare): specular radial highlight following pointer",
+  "FOIL_CSS string: ~250 lines of scoped CSS (CSS-module style) shipped via dangerouslySetInnerHTML"
+ ],
+ "key_features": [
+  "Five-layer CSS gradient composition (foil, film, pearl, shine, glare)",
+  "Pointer-driven glare and shine updates via requestAnimationFrame",
+  "Scroll-driven iridescent shift (element or document scroll-progress mode)",
+  "All animation via CSS custom properties (--foil-shift, --glare-x/y, --shine-angle/opacity, --pointer-x/y)",
+  "Dark-mode overrides for :root.dark",
+  "Containment via contain:layout paint style for performance",
+  "pointer-events-none on foil layers so children remain interactive",
+  "Dependency-free (only React; ships CSS module string inline)"
+ ],
+ "interactions": [
+  "Pointer move: glare-x/y and pointer-x/y update, foil-shift and shine-angle shift slightly",
+  "Scroll (element or document mode): foil-shift and shine-angle shift based on scroll progress",
+  "Window resize: re-schedules effect to recompute scroll progress",
+  "Reduced-motion: not specifically guarded (continuous pointer/scroll-driven updates)"
+ ],
+ "when_to_use": [
+  "Premium product cards, hero panels, or pricing badges that need a holographic finish",
+  "Trading-card-style UIs, collectibles, or NFT-style surfaces",
+  "Marketing wrappers that should feel tactile and reactive to pointer movement",
+  "Anywhere a static gradient would feel flat and you want a moving iridescent sheen"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive contexts — five overlapping gradient layers with mix-blend modes can be GPU-heavy",
+  "Apps needing full prefers-reduced-motion support (no explicit guard)",
+  "Areas where children need flat backgrounds (the foil is visually dominant)"
+ ],
+ "accessibility_notes": "All foil/film/pearl/shine/glare layers are aria-hidden spans with pointer-events-none, so screen readers see only the children. The wrapper is a plain div with no role; children provide semantic meaning. There is no prefers-reduced-motion guard, so motion-sensitive users will still see continuous scroll/pointer-driven animation.",
+ "customization_guide": "Wrap any children to give them the foil surface. scrollProgressMode toggles between 'element' (default) and 'document'. The FOIL_CSS string contains all theming knobs as CSS variables (--foil-base-gradient, --foil-filter, --glare-opacity, --pearl-opacity, etc.) — override them by targeting .if-surface in your own CSS or edit the string directly. Dark-mode overrides live in :root[class~='dark'] .if-surface.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 440,
+ "tags": [
+  "background-effect",
+  "holographic",
+  "iridescent",
+  "foil",
+  "css-gradient",
+  "mix-blend-mode",
+  "pointer-tracking",
+  "scroll-progress",
+  "requestanimationframe",
+  "decorative",
+  "premium"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

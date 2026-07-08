@@ -1,0 +1,88 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/service-changelog",
+ "name": "service-changelog",
+ "slug": "service-changelog",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__service-changelog.tsx",
+ "url": "https://21st.dev/@ruixenui/components/service-changelog",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": "A scroll-spy services section. A sticky tab strip at the top tracks the active entry while the reader scrolls through long-form panels with deliverables, optional preview media, and inline CTAs.",
+ "what_it_does": "Renders a scroll-spy services section: a header, a sticky horizontal tab strip (S01–S04 with meta), and stacked long-form panels below with title, description, deliverable list, optional preview image/video and inline CTA. As the reader scrolls, the active tab updates via a scroll listener that resolves the iframe-correct ownerDocument and uses the strip's actual bottom as the reference line. Clicking a tab smooth-scrolls to its panel.",
+ "design_language": "Editorial services ledger — clean max-w-5xl layout with a sticky backdrop-blur bg-background/90 tab strip, gradient mask-image edges on the scrollable strip, and per-panel cards with list-disc deliverables. Preview media is rendered as aspect-video with rounded-lg and ring-1 ring-border/60. CTAs are inline arrow links with ArrowUpRight icons.",
+ "aesthetic": "editorial services scroll-spy with sticky tabs and inline CTAs",
+ "components_breakdown": [
+  "ServiceLedger — named-export section composing header, sticky tab strip and panel stack",
+  "Tab strip (inline) — anchor links with code + meta, aria-current on active",
+  "Panels (inline) — per-entry article with title, description, deliverables list, optional media and CTA"
+ ],
+ "key_features": [
+  "Scroll-spy that resolves the iframe-correct ownerDocument for portaled previews",
+  "Reference line derived from the strip's live bottom (no hardcoded offset)",
+  "Force-last-tab logic when the scroller bottoms out",
+  "Smooth-scroll fallback when prefers-reduced-motion is set",
+  "Publishes --ledger-strip-h CSS var so scroll-margin-top aligns with the active strip",
+  "Horizontally centers the active tab via scrollBy with smooth behavior",
+  "Per-entry optional preview image or autoplay-muted-loop video (poster supported)",
+  "Inline CTA with next/link and ArrowUpRight icon",
+  "Honor reduced-motion for both scroll behavior and video autoplay",
+  "Default services content (Brand Foundation, Design System, Product Build-Out, Growth)"
+ ],
+ "interactions": [
+  "Click a tab to smooth-scroll to its panel (auto scroll if reduced-motion)",
+  "Scroll the page to update the active tab via scroll-spy",
+  "Click a panel CTA to follow its href",
+  "Hover a tab changes its text color"
+ ],
+ "when_to_use": [
+  "Agency or studio services pages wanting a scroll-spy tab structure",
+  "Long-form service or changelog sections with multiple entries",
+  "Docs pages that need a sticky category nav synchronized with content scroll"
+ ],
+ "when_not_to_use": [
+  "Short content where scroll-spy is overkill",
+  "Apps without next/link (would need to swap for an <a> or router Link)"
+ ],
+ "accessibility_notes": "Tabs are anchor links with aria-current='true' on the active one and a nav aria-label='Service navigation'. Focus-visible rings are present on tabs. Video has aria-label and respects reduced-motion by switching to controls. Headings use proper h2/h3 hierarchy. The mask-image edge fade is decorative.",
+ "customization_guide": "Pass title, description and entries (array of {code, meta, title, description, items, image, video, poster, cta}). The scroll-spy logic is robust to iframes via ownerDocument resolution. Tune --ledger-sticky-top CSS variable to offset for a fixed navbar. The mask-image on the tab strip fades edges — remove if you want full-bleed tabs.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "next",
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 374,
+ "tags": [
+  "scroll-spy",
+  "tabs",
+  "services",
+  "sticky-nav",
+  "changelog",
+  "editorial",
+  "next-link",
+  "reduced-motion",
+  "marketing",
+  "long-form"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

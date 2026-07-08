@@ -1,0 +1,86 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/privacy-policy-modal",
+ "name": "privacy-policy-modal",
+ "slug": "privacy-policy-modal",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__privacy-policy-modal.tsx",
+ "url": "https://21st.dev/@ruixenui/components/privacy-policy-modal",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/privacy-policy-modal/default/preview.1757275090196.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-07T19:58:14.871885",
+ "original_prompt": null,
+ "what_it_does": "A privacy-policy dialog with a header, a scrollable body of seven sections (Information Collection, Use of Data, Third-Party Sharing, Cookies & Tracking, Security, User Rights, Policy Updates), a live scroll-progress bar, and a footer with Decline + Accept buttons. Accept is disabled until the user has scrolled to the bottom (scrollProgress === 1).",
+ "design_language": "Compliance dialog — rounded-2xl sm:max-w-md sm:max-h-80vh panel, header with bottom border, scrollable body capped at 60vh, blue-500 progress bar (1px tall) between body and footer, footer with Decline (outline) + Accept (disabled until scrolled) buttons.",
+ "aesthetic": "Compliance modal, privacy consent, GDPR-style policy viewer.",
+ "components_breakdown": [
+  "Trigger Button — 'View Privacy Policy' secondary button",
+  "Header — title 'Privacy Policy' with bottom border",
+  "Scrollable body — seven policy sections with title + content",
+  "Scroll progress bar — blue-500 div whose width tracks scroll position",
+  "Footer — Decline (outline) + Accept (disabled until 100% scrolled) buttons"
+ ],
+ "key_features": [
+  "Live scroll-progress tracking (0-1) via onScroll handler",
+  "Blue progress bar visualises scroll position",
+  "Accept button disabled until user has scrolled to bottom (scrollProgress === 1)",
+  "Seven seeded privacy-policy sections",
+  "Both Decline and Accept use DialogClose to dismiss",
+  "Responsive sm:max-h-80vh / 60vh maxHeight"
+ ],
+ "interactions": [
+  "Click 'View Privacy Policy' to open the dialog",
+  "Scroll the body — progress bar fills and Accept enables at 100%",
+  "Click Decline — closes the dialog (no callback)",
+  "Click Accept (when enabled) — closes the dialog (no callback)"
+ ],
+ "when_to_use": [
+  "GDPR / privacy compliance flows requiring explicit consent after reading",
+  "Apps that need users to scroll through terms before accepting",
+  "Settings pages with a 'View Privacy Policy' action"
+ ],
+ "when_not_to_use": [
+  "Long legal docs that exceed 60vh (the body caps scrolling)",
+  "Apps needing versioned policy tracking or audit logging of acceptance"
+ ],
+ "accessibility_notes": "Built on Radix Dialog so focus trap, escape and ARIA are handled. The scroll-progress is visual only — keyboard users can scroll the body with arrow keys. The disabled Accept button has the native disabled attribute so it's correctly announced. Consider adding aria-live='polite' to the progress bar.",
+ "customization_guide": "Wire the Accept onClick to your consent-storage logic (cookie/localStorage); wire Decline to your rejection flow. Replace the privacySections array with your own policy text. The 60vh max height is a Tailwind utility easy to adjust.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 108,
+ "tags": [
+  "modal",
+  "privacy",
+  "policy",
+  "compliance",
+  "shadcn",
+  "tailwind",
+  "dialog",
+  "consent",
+  "gdpr",
+  "scroll-progress"
+ ],
+ "similar_components": [
+  "ruixen.ui/cookie-notice",
+  "ruixen.ui/ruixen-dialog",
+  "ruixen.ui/auth-dialog"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,93 @@
+{
+ "uid": "ayushmxxn/components/ayushmxxn/3d-flip-card",
+ "name": "CardStack3D",
+ "slug": "3d-flip-card",
+ "author": "ayushmxxn",
+ "source_path": "components/ayushmxxn/ayushmxxn__3d-flip-card.tsx",
+ "url": "https://21st.dev/@ayushmxxn/components/3d-flip-card",
+ "preview_url": "https://cdn.21st.dev/user_ayushmxxn/3d-flip-card.png",
+ "video_url": "https://cdn.21st.dev/user_ayushmxxn/3d-flip-card.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 87,
+ "likes": 4,
+ "bookmarks": 121,
+ "created_at": "2025-01-05T15:53:44.237095",
+ "original_prompt": "An interactive card stack component with 3D hover effects and animations. Perfect for showcasing images, portfolios, or featured content.\n\nFeatures\n- Smooth 3D rotation effects\n- Responsive design\n- Interactive card selection\n- Customizable card dimensions\n- Configurable stack spacing\n- Mobile-friendly fallback animations\n- Blur effects for depth perception",
+ "what_it_does": "Renders a stacked pile of images that fan out into a 3D rotated cascade when hovered, with each card springing to its own depth via rotateY, x/y/z offsets, scale, and shadow. Clicking a card promotes it to the front (z-20, scale 1.2, lifted up) and blurs the others for a focus effect; clicking it again collapses the stack. A resize listener toggles mobile layout where cards stack vertically instead of fanning horizontally.",
+ "design_language": "CSS-3D perspective stack: preserve-3d transform-style, perspective-1000 parent, framer-motion spring transitions (stiffness 300, damping 50 on fan-out, damping 20 on collapse). Cards are rounded-xl shadow-lg image tiles using next/image with object-fit cover; the front card gets a heavy 0px 15px 40px shadow while background cards fade with a 5px blur.",
+ "aesthetic": "Interactive portfolio / image showcase with depth, spring physics, and a focus-and-defocus click model.",
+ "components_breakdown": [
+  "Card (internal subcomponent): renders one absolutely-positioned motion.div tile, animating rotateY/x/y/z/scale/boxShadow based on isFront / isHovered / index",
+  "CardStack3D (named export): holds hover state, mobile state, frontCardIndex, attaches mouse handlers, and maps images to Card components"
+ ],
+ "key_features": [
+  "Configurable cardWidth (320), cardHeight (192), and spacing {x, y} (default 50/50) props",
+  "3D fan-out on hover: rotateY -45deg, per-card x/y/z offsets, scale 1.05, layered shadows",
+  "Click-to-front interaction: front card scales to 1.2, lifts y -50, z 50; non-front cards get blur(5px)",
+  "Mobile fallback: detected via window.innerWidth <= 768 listener, switches transformOrigin to top center and disables rotateY",
+  "Spring physics with staggered delays (index * 0.1 on fan-out, (4-index) * 0.1 on collapse)",
+  "Next.js Image with object-fit: cover and rounded corners"
+ ],
+ "interactions": [
+  "Mouse enter the stack: cards fan out into a 3D cascade",
+  "Mouse leave: cards collapse back to a centered pile",
+  "Click a card: promotes it to front (scale 1.2, lifted, sharp focus); others blur",
+  "Click the front card again: returns to collapsed stack",
+  "Window resize: toggles mobile vs desktop layout"
+ ],
+ "when_to_use": [
+  "Portfolio or product image showcases that need a tactile, depth-rich reveal",
+  "Featured content pickers where one card should command focus",
+  "Hero galleries on landing pages with a single 'open' interaction",
+  "Mobile-friendly marketing surfaces that still want a desktop 3D flourish"
+ ],
+ "when_not_to_use": [
+  "Catalogs that need every card simultaneously readable (only one front card is sharp)",
+  "Accessibility-critical flows (click-to-front has no keyboard or ARIA affordance)",
+  "Apps that cannot use next/image or absolute positioning"
+ ],
+ "accessibility_notes": "The cards are motion.div elements with onClick handlers but no role, tabindex, or keyboard handler, so they are not keyboard-operable and screen readers get no semantic card concept. Add role='button', tabIndex={0}, and an onKeyDown handler to make this accessible.",
+ "customization_guide": "Pass images as {src, alt}[] and tune cardWidth, cardHeight, spacing {x, y}. The fan-out angles, scales, and shadow values live in the Card animate prop and can be retuned per project. Switching from next/image to plain img, or adding keyboard support, requires editing the Card subcomponent.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 158,
+ "tags": [
+  "3d-card",
+  "card-stack",
+  "hover-animation",
+  "framer-motion",
+  "perspective",
+  "next-image",
+  "interactive",
+  "gallery",
+  "portfolio",
+  "depth",
+  "spring-physics",
+  "marketing",
+  "ui"
+ ],
+ "similar_components": [
+  "avanishverma4/3d-tilt-card",
+  "avanishverma4/simple-flip-card",
+  "avanishverma4/stack-card",
+  "ayushmxxn/3d-book-testimonial"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

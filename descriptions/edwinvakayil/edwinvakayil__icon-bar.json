@@ -1,0 +1,89 @@
+{
+ "uid": "edwinvakayil/components/edwinvakayil/icon-bar",
+ "name": "icon-bar",
+ "slug": "icon-bar",
+ "author": "edwinvakayil",
+ "source_path": "components/edwinvakayil/edwinvakayil__icon-bar.tsx",
+ "url": "https://21st.dev/@edwinvakayil/components/icon-bar",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-05T19:47:40.894812",
+ "original_prompt": "",
+ "what_it_does": "A toolbar of icon buttons that expand to reveal a text label when selected or hovered, animating the label width with a fluid easing. Maintains a single-select state (controlled or uncontrolled) where clicking a selected item deselects it, and tracks hover/focus to preview expansion without committing to selection.",
+ "design_language": "Compact pill-icon toolbar with smooth width-expand reveal of inline labels, using a 36px icon cell and muted surface backgrounds. The full --ic-* token system supports theming; rounded-xl buttons with hairline focus rings.",
+ "aesthetic": "Modern SaaS toolbar / sidebar that expands items on interaction; minimal, fluid, accessible.",
+ "components_breakdown": [
+  "IconBar — toolbar container with role=toolbar, controlled/uncontrolled selection via context",
+  "IconBarItem — forwardRef motion.button with icon + animated label width, hover/focus preview, selection toggle",
+  "IconBarContext — React context exposing selectedValue and setSelectedValue",
+  "useIconBarContext — context consumer with helpful error if used outside IconBar"
+ ],
+ "key_features": [
+  "Single-select toolbar with toggle-to-deselect",
+  "Controlled (value/onValueChange) or uncontrolled (defaultValue) modes",
+  "Label width measured via ResizeObserver + document.fonts.ready",
+  "Hover and focus-visible preview the expansion without committing",
+  "Spring-less fluid easing for expand/collapse durations",
+  "Disabled state with full a11y attributes (aria-pressed, aria-expanded, aria-label)"
+ ],
+ "interactions": [
+  "Hover expands the label preview",
+  "Focus-visible (keyboard) expands the label preview",
+  "Click toggles selection (and collapses if deselecting)",
+  "Blur or pointer-leave reverts the preview",
+  "Deselecting blurs the button to release focus"
+ ],
+ "when_to_use": [
+  "Editor sidebars or formatting toolbars with limited horizontal space",
+  "Toolbar filters where each icon represents a category",
+  "Mobile-friendly nav where labels appear on demand"
+ ],
+ "when_not_to_use": [
+  "Always-labeled toolbars (the constant expand/collapse is noisy)",
+  "Multi-select scenarios (only one item can be active)",
+  "Toolbar with hierarchical or nested items (only flat lists supported)"
+ ],
+ "accessibility_notes": "Uses role=toolbar with aria-orientation, aria-pressed for selection state, aria-expanded for label visibility, and aria-label on each button. Focus-visible ring is implemented; keyboard activation works via native button. The hidden measurement span is aria-hidden.",
+ "customization_guide": "Pass icon (a LucideIcon component), label, value, and optional disabled. The parent IconBar accepts value/defaultValue/onValueChange. Override className to tweak sizes; the ICON_CELL_PX constant and EXPAND/COLLAPSE durations are top-level constants you can edit.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 231,
+ "tags": [
+  "toolbar",
+  "icon-button",
+  "expandable",
+  "selection",
+  "framer-motion",
+  "saas",
+  "sidebar",
+  "filter",
+  "accessible",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "edwinvakayil/the-button-group",
+  "edwinvakayil/toggle-group"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

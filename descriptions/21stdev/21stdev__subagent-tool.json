@@ -1,0 +1,104 @@
+{
+ "uid": "21stdev/21stdev/subagent-tool",
+ "name": "SubagentTool",
+ "slug": "subagent-tool",
+ "author": "21stdev",
+ "source_path": "components/21stdev/21stdev__subagent-tool.tsx",
+ "url": "https://21st.dev/@21st.dev/components/subagent-tool",
+ "preview_url": "https://cdn.21st.dev/21st.dev/subagent-tool/default/preview.1777406796644.png",
+ "video_url": "https://cdn.21st.dev/21st.dev/subagent-tool/default/video.1777406796644.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 15,
+ "created_at": "2026-04-28T20:06:35.54777",
+ "original_prompt": "Render a subagent task row with elapsed time and the last nested tool while running. State-driven (completed / pending / interrupted). Self-contained port from 21st.dev Agent Elements.",
+ "what_it_does": "Renders a single-line subagent task row with three states: completed (\"Completed Subagent\" + optional description + optional elapsed time), pending (shimmering \"Running Subagent\" + description + elapsed time), and interrupted (muted \"Subagent interrupted\" span with no detail/elapsed). No expand, no body — just a compact status row.",
+ "design_language": "Compact text-only status row in the agent-trace idiom: neutral-500/400 text, 14px size, optional muted description, optional tabular-nums elapsed time. The shimmer state reuses the standard 21st.dev gradient-mask text effect.",
+ "aesthetic": "Minimal agent subagent status row with shimmer state.",
+ "components_breakdown": [
+  "SubagentTool: stateful single-line subagent status row",
+  "ensureShimmerStyles: idempotent shimmer keyframe injector"
+ ],
+ "key_features": [
+  "Three states: completed, pending (shimmer), interrupted (muted)",
+  "Optional description (last nested tool name or task description)",
+  "Optional tabular-nums elapsed time label",
+  "Interrupted state hides description and elapsed time",
+  "Idempotent shimmer style injection",
+  "Dark-mode aware"
+ ],
+ "interactions": [
+  "None — purely presentational"
+ ],
+ "when_to_use": [
+  "Compact subagent status rows in an agent transcript",
+  "Visualizing the lifecycle of a subagent task (pending → completed/interrupted)",
+  "Anywhere you need a one-line status row with optional shimmer"
+ ],
+ "when_not_to_use": [
+  "Subagent cards with nested tool lists (use ToolGroup instead)",
+  "Apps that need expand/collapse for subagent details",
+  "Apps not using Tailwind"
+ ],
+ "accessibility_notes": "Pure div with no role or aria attributes. The shimmer text uses transparent color + background-clip:text but remains readable to screen readers (text is in the DOM).",
+ "customization_guide": "Pass state (\"completed\"/\"pending\"/\"interrupted\"), optional description and elapsedTime strings. To rebrand, edit the utility classes or the SHIMMER_STYLES gradient stops.",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 104,
+ "tags": [
+  "tool-row",
+  "subagent",
+  "shimmer",
+  "ai-agent",
+  "status",
+  "minimalist",
+  "tailwind",
+  "dark-mode",
+  "presentational"
+ ],
+ "similar_components": [
+  "21stdev/generic-tool",
+  "21stdev/tool-group",
+  "21stdev/mcp-tool"
+ ],
+ "variants": [
+  {
+   "uid": "21stdev/21stdev__subagent-tool__pending",
+   "author": "21stdev",
+   "name": "SubagentTool",
+   "slug": "subagent-tool",
+   "url": "https://21st.dev/@21st.dev/components/subagent-tool/pending",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 3
+  },
+  {
+   "uid": "21stdev/21stdev__subagent-tool__interrupted",
+   "author": "21stdev",
+   "name": "SubagentTool",
+   "slug": "subagent-tool",
+   "url": "https://21st.dev/@21st.dev/components/subagent-tool/interrupted",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 1
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

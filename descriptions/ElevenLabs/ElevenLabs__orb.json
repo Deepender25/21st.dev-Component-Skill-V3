@@ -1,0 +1,126 @@
+{
+ "uid": "ElevenLabs/components/ElevenLabs/orb",
+ "name": "orb",
+ "slug": "orb",
+ "author": "ElevenLabs",
+ "source_path": "components/ElevenLabs/ElevenLabs__orb.tsx",
+ "url": "https://21st.dev/@ElevenLabs/components/orb",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "Renders a circular WebGL orb visualization built with react-three-fiber and a custom GLSL shader. The orb displays flowing animated rings and oval color gradients that respond to an `agentState` (null / thinking / listening / talking) and to real-time input/output volume levels, making it the centerpiece avatar for a voice agent UI.",
+ "design_language": "Soft, organic, glassy abstract orb with seven polar-coordinate ovals blended via perlin noise and a 4-stop color ramp. Colors smoothly lerp between two configurable hues and invert automatically for dark mode via a MutationObserver on the `<html>` class list.",
+ "aesthetic": "Ambient voice-AI avatar, generative-shader orb reminiscent of ElevenLabs' own agent UI.",
+ "components_breakdown": [
+  "Orb — exported wrapper that mounts a react-three-fiber Canvas and forwards all visual props to Scene",
+  "Scene — internal component that builds the ShaderMaterial uniforms, drives the per-frame animation, handles color lerp, volume smoothing, and dark-mode inversion",
+  "vertexShader / fragmentShader — inline GLSL: vertex passes UVs, fragment draws 7 polar ovals with perlin-noise distortion, two noise-driven rings, and a 4-color ramp"
+ ],
+ "key_features": [
+  "Custom GLSL fragment shader with 7 polar ovals, perlin-noise domain warping, and dual ring layers",
+  "Agent-state-aware animation: idle breathing, listening pulse, talking energy, thinking wander",
+  "Two color inputs (color1/color2) with smooth per-frame lerp, also mutable live via colorsRef",
+  "Auto dark-mode inversion using MutationObserver on the document root class attribute",
+  "Manual or automatic volume mode — accepts inputVolumeRef / outputVolumeRef / getters",
+  "Seeded random offsets via splitmix32 for deterministic oval positioning",
+  "WebGL context-loss recovery via forceContextRestore",
+  "DPR-aware, debounced Canvas resize",
+  "Fade-in opacity uniform for smooth mount"
+ ],
+ "interactions": [
+  "Updates animation each frame based on agentState (idle/listening/talking/thinking)",
+  "Reacts to live input/output volume (manual props or ref-driven) by modulating oval height and ring opacity",
+  "Automatically inverts colors when document root gets `.dark` class",
+  "Restores WebGL context automatically on context-loss events"
+ ],
+ "when_to_use": [
+  "Voice-agent / conversational-AI interfaces needing an ambient avatar",
+  "Chat UIs that want a generative, ever-moving visual instead of a static logo",
+  "Marketing pages for voice / TTS / ASR products",
+  "Any creative-tech hero where a soft shader orb fits the brand"
+ ],
+ "when_not_to_use": [
+  "Low-power mobile contexts where continuous WebGL is too costly",
+  "Accessibility-critical apps without a `prefers-reduced-motion` strategy (none is built-in)",
+  "Projects without react-three-fiber and three installed",
+  "Static documentation pages where motion is unwanted"
+ ],
+ "accessibility_notes": "The orb is purely decorative; it sets no role, label, or aria attributes. Authors should add `aria-hidden=\"true\"` when used as a background avatar and ensure any status information conveyed by the orb's animation is also exposed textually.",
+ "customization_guide": "Pass `colors={[color1, color2]}` to theme the gradient ramp, or update `colorsRef.current` at runtime for live color changes. Tune `agentState` to drive which animation curve is active. To change the look more drastically (oval count, ring thickness, noise scale), edit the inline fragment shader constants.",
+ "dependencies": {
+  "runtime": [
+   "@react-three/fiber",
+   "@react-three/drei",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 499,
+ "tags": [
+  "orb",
+  "shader",
+  "webgl",
+  "three-js",
+  "react-three-fiber",
+  "voice-agent",
+  "avatar",
+  "generative",
+  "background-effect",
+  "audio-visualizer",
+  "glsl",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "ElevenLabs/bar-visualizer",
+  "ElevenLabs/waveform"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#a0b9d1",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#cadcfc",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(0.0,0.0,0.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,1.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#a0b9d1, #cadcfc). Find/replace in source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 4
+ }
+}

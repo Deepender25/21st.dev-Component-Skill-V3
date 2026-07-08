@@ -1,0 +1,85 @@
+{
+ "uid": "builduilabs/components/builduilabs/animated-tabs",
+ "name": "AnimatedTabs",
+ "slug": "animated-tabs",
+ "author": "builduilabs",
+ "source_path": "components/builduilabs/builduilabs__animated-tabs.tsx",
+ "url": "https://21st.dev/@builduilabs/components/animated-tabs",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A horizontal tab bar where the active tab is highlighted by a sliding bubble that animates between tabs using framer-motion's shared layoutId. Clicking a tab updates internal state and fires an onChange callback, and the bubble springs smoothly to the new position with a mix-blend-difference fill so it stays legible over any background.",
+ "design_language": "Minimal pill-tab component driven by a layout animation — the highlight uses mix-blend-difference with the primary color, giving it an iOS-segmented-control-meets-Designer-tools feel. The radius is themed via the --radius CSS variable so it matches your design system.",
+ "aesthetic": "Snappy segmented tab control with sliding highlight",
+ "components_breakdown": [
+  "AnimatedTabs (named export): flex row of buttons, manages activeTab state and calls onChange",
+  "motion.span (layoutId='bubble'): the sliding highlight that follows the active tab via shared layout animation"
+ ],
+ "key_features": [
+  "Shared-layout bubble animation via framer-motion layoutId",
+  "Spring transition (bounce 0.2, duration 0.6) for a tactile slide",
+  "mix-blend-difference fill so the highlight adapts to any background",
+  "Themed radius via var(--radius) CSS variable",
+  "Hover dimming for inactive tabs (text-foreground/60)",
+  "Optional defaultTab and onChange callback"
+ ],
+ "interactions": [
+  "Click tab: switches active tab, bubble springs to new position",
+  "Hover inactive tab: text dims to 60% opacity",
+  "Focus tab: visible focus outline via outline-ring"
+ ],
+ "when_to_use": [
+  "Settings panels with 2-5 mutually exclusive views",
+  "Dashboard widgets that switch between chart variations",
+  "Onboarding flows with segmented step selectors"
+ ],
+ "when_not_to_use": [
+  "Tabs with deep content trees — there's no panel rendering, only state",
+  "Long tab lists that would overflow horizontally",
+  "Apps without framer-motion installed"
+ ],
+ "accessibility_notes": "Tabs are real buttons with focus-visible outlines, but they lack role='tablist' / role='tab' ARIA semantics and aria-selected state. Keyboard arrow-key navigation between tabs is not implemented — only Tab/Shift+Tab moves focus.",
+ "customization_guide": "Pass an array of {id, label} tabs and optionally defaultTab and onChange. Restyle the bubble by editing the bg-primary mix-blend-difference class, and adjust the spring via the transition prop. To render tab panels, wire onChange to your own content switcher.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 58,
+ "tags": [
+  "tabs",
+  "segmented-control",
+  "framer-motion",
+  "layout-animation",
+  "spring",
+  "interactive",
+  "tailwind",
+  "minimal",
+  "ui",
+  "highlight",
+  "accessibility"
+ ],
+ "similar_components": [
+  "chetanverma16/animated-tabs",
+  "shadcn/tabs"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

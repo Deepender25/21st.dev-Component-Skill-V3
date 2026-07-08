@@ -1,0 +1,79 @@
+{
+ "uid": "kokonutd/components/kokonutd/use-auto-resize-textarea",
+ "name": "useAutoResizeTextarea",
+ "slug": "use-auto-resize-textarea",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__use-auto-resize-textarea.tsx",
+ "url": "https://21st.dev/@kokonutd/components/use-auto-resize-textarea",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/use-auto-resize-textarea.png",
+ "video_url": null,
+ "license": "",
+ "registry": "hooks",
+ "downloads": 601,
+ "likes": 2,
+ "bookmarks": 15,
+ "created_at": "2024-12-25T12:39:05.844582",
+ "original_prompt": "A hook that automatically resizes a textarea based on its content",
+ "what_it_does": "A custom React hook that returns a textareaRef and an adjustHeight(reset?) callback. Calling adjustHeight() (without args) shrinks the textarea to minHeight, then re-measures scrollHeight and clamps to [minHeight, maxHeight] (or Infinity if maxHeight is omitted), setting the inline height. adjustHeight(true) hard-resets to minHeight. The hook also sets the initial height on mount and re-measures on window resize.",
+ "design_language": "Pure logic hook — no UI, no styling. The contract is a ref + a callback that mutates the textarea's inline style.height.",
+ "aesthetic": "Logic-only hook — no visual aesthetic of its own.",
+ "components_breakdown": [
+  "useAutoResizeTextarea (named export) — accepts { minHeight, maxHeight? }, returns { textareaRef, adjustHeight }",
+  "adjustHeight(reset?) — shrinks to minHeight, re-measures scrollHeight, clamps to maxHeight, sets inline height; or hard-resets to minHeight if reset=true"
+ ],
+ "key_features": [
+  "Auto-resize between minHeight and maxHeight (Infinity if omitted)",
+  "Shrink-then-remeasure pattern to get accurate scrollHeight",
+  "adjustHeight(true) hard-resets to minHeight (useful after clearing input)",
+  "Initial height set on mount via useEffect",
+  "Re-measures on window resize via passive listener",
+  "Stable adjustHeight via useCallback keyed on [minHeight, maxHeight]"
+ ],
+ "interactions": [
+  "Call adjustHeight() — recompute height based on current scrollHeight",
+  "Call adjustHeight(true) — hard reset to minHeight",
+  "Window resize — auto-recomputes"
+ ],
+ "when_to_use": [
+  "Auto-growing textarea inputs (chat composers, comment boxes)",
+  "AI prompt inputs that need to grow with multi-line content",
+  "Any form input where a fixed-height textarea feels cramped"
+ ],
+ "when_not_to_use": [
+  "Textareas with a manual drag-resize handle (the hook fights with user-initiated resize)",
+  "Apps that prefer CSS field-sizing (newer browsers) over JS measurement"
+ ],
+ "accessibility_notes": "The hook itself has no accessibility implications; it just manages inline height. Consumers should still set a sensible minHeight and ensure focus rings are visible on the wrapped textarea.",
+ "customization_guide": "Pass { minHeight, maxHeight? } to the hook. Call adjustHeight() in your onChange handler and adjustHeight(true) after clearing input. Attach the returned textareaRef to your <textarea>. To clamp growth, set maxHeight; omit it for unbounded growth.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 57,
+ "tags": [
+  "hook",
+  "textarea",
+  "auto-resize",
+  "react",
+  "utility",
+  "form-input",
+  "chat",
+  "composer"
+ ],
+ "similar_components": [
+  "kokonutd/ai-input",
+  "kokonutd/v0-ai-chat",
+  "kokonutd/ai-input-with-search"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

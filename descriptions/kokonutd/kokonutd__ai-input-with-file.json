@@ -1,0 +1,86 @@
+{
+ "uid": "kokonutd/components/kokonutd/ai-input-with-file",
+ "name": "AIInputWithFile",
+ "slug": "ai-input-with-file",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__ai-input-with-file.tsx",
+ "url": "https://21st.dev/@kokonutd/components/ai-input-with-file",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/ai-input-with-file.png",
+ "video_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/ai-input-with-file.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 181,
+ "likes": 4,
+ "bookmarks": 86,
+ "created_at": "2025-01-08T10:11:43.129629",
+ "original_prompt": "An enhanced chat input component with file upload capabilities. It features an auto-resizing textarea, file attachment preview, and submit button.",
+ "what_it_does": "Renders an AI chat input with a Paperclip file-upload button on the left (rotated 45° + scale-x-[-1]), an auto-resizing shadcn Textarea (52–200px), a CornerRightUp submit button on the right, and a FileDisplay chip above the input showing the selected file's name + an X clear button. Uses the useFileInput hook for file validation (type + size). Enter submits (firing onSubmit with message + File); Shift+Enter for newline.",
+ "design_language": "Pill-shaped file-attach composer — bg-black/5 dark:bg-white/5 fill, rounded-2xl sm:rounded-3xl, no border, hidden resizer, soft translucent chip styling for the file preview. Subtle responsive padding (sm: breakpoints). Paperclip is rotated 45° + flipped horizontally for an 'attach' feel.",
+ "aesthetic": "Pill AI chat input with file attach + filename preview chip.",
+ "components_breakdown": [
+  "FileDisplay (internal) — small chip with FileUp icon + filename + X clear button",
+  "AIInputWithFile (named export) — composes the file preview chip, Paperclip attach button, hidden file input, auto-resizing Textarea, and CornerRightUp submit button"
+ ],
+ "key_features": [
+  "Auto-resizing shadcn Textarea (52–200px) via useAutoResizeTextarea hook",
+  "useFileInput hook handles file type + size validation (accept, maxFileSize in MB)",
+  "FileDisplay chip above the input shows the selected filename + X clear button",
+  "Paperclip attach button rotated 45° + scale-x-[-1] for an 'attach' feel",
+  "CornerRightUp submit button opacity ramps 30%→100% when there's input or a file",
+  "Enter submits (onSubmit receives message + File); Shift+Enter for newline",
+  "Responsive padding (sm: breakpoints)"
+ ],
+ "interactions": [
+  "Click Paperclip — opens OS file picker (filtered by accept, default image/*)",
+  "Select a file — FileDisplay chip appears with filename + X clear",
+  "Click X on the chip — clears the file",
+  "Click submit (or press Enter) — fires onSubmit(message, file) + clears input + resets height"
+ ],
+ "when_to_use": [
+  "AI chat composers with file/image upload",
+  "Comment or message inputs needing file attach + preview",
+  "Mobile-friendly chat inputs (responsive sm: breakpoints)"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn Textarea + cn + use-file-input + use-auto-resize-textarea hooks",
+  "Light-mode-only contexts where the soft translucent fill won't read"
+ ],
+ "accessibility_notes": "Textarea has id + placeholder. Submit button is a real <button type='button'>. The Paperclip 'button' is a div with onClick — not keyboard-accessible (should be a <button>). FileDisplay X clear is a real button. No aria-label on Paperclip or submit. Focus-visible rings are explicitly disabled (focus-visible:ring-0) on the textarea — a keyboard regression.",
+ "customization_guide": "Pass id, placeholder, minHeight, maxHeight, accept (default 'image/*'), maxFileSize (default 5 MB), onSubmit(message, file), className. The Paperclip rotation (rotate-45 scale-x-[-1]) is inline — adjust for a different look. The FileDisplay chip styling (bg-black/5 dark:bg-white/5, rounded-lg) is Tailwind utilities. Pill shape (rounded-2xl sm:rounded-3xl) is responsive — adjust as needed.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 132,
+ "tags": [
+  "ai-input",
+  "file-upload",
+  "textarea",
+  "auto-resize",
+  "shadcn",
+  "tailwind",
+  "dark-mode",
+  "paperclip",
+  "chat",
+  "mobile-responsive"
+ ],
+ "similar_components": [
+  "kokonutd/ai-input",
+  "kokonutd/ai-input-with-search",
+  "kokonutd/use-file-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

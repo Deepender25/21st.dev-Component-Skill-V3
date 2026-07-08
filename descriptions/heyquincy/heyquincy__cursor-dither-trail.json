@@ -1,0 +1,79 @@
+{
+ "uid": "heyquincy/components/heyquincy/cursor-dither-trail",
+ "name": "cursor-dither-trail",
+ "slug": "cursor-dither-trail",
+ "author": "heyquincy",
+ "source_path": "components/heyquincy/heyquincy__cursor-dither-trail.tsx",
+ "url": "https://21st.dev/@heyquincy/components/cursor-dither-trail",
+ "preview_url": "https://cdn.21st.dev/heyquincy/cursor-dither-trail/default/preview.1748886114971.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 15,
+ "likes": 0,
+ "bookmarks": 93,
+ "created_at": "2025-06-02T17:41:58.680116",
+ "original_prompt": "A fluid, single-colour dither tail that follows the cursor. 100 % canvas-based, zero dependencies, fully customizable (colour, dot size, fade speed). Perfect for splash pages, hero sections, the pixel art retro feel or playful engagement.\n\n",
+ "what_it_does": "Paints a trail of small square dots on a full-bleed HTML canvas as the user moves the mouse, then gradually erases older marks with a destination-out fade loop driven by requestAnimationFrame. The dot colour, square size, and fade duration are all props, and an exported `controls` object exposes the same knobs for 21st.dev's visual editor. Despite the comment block mentioning a Bayer dither threshold, the actual paintDot function paints opaque squares only, so the visual is a fading pixel trail rather than a true dither pattern.",
+ "design_language": "Retro pixel-art aesthetic with monochrome square dots over a transparent canvas, sized and faded in real time. The default lime-green colour (`#D0FBB6`) gives a CRT-terminal / Matrix vibe, but the colour is fully configurable. Composition is intentionally raw with no UI chrome, expecting the consumer to wrap it in their own layout.",
+ "aesthetic": "retro pixel-art cursor trail, splash-page playfulness",
+ "components_breakdown": [
+  "Component (default export): canvas-based cursor trail renderer with props for trailColor, dotSize, fadeDuration, className",
+  "controls: 21st.dev editor control schema exposing color picker for trailColor, numeric slider for dotSize (1-4) and fadeDuration (200-2000ms)"
+ ],
+ "key_features": [
+  "Pure HTML canvas, zero runtime dependencies beyond React",
+  "requestAnimationFrame-driven alpha fade loop using globalCompositeOperation destination-out",
+  "Configurable dot colour (HEX), square size (1-4px), and fade duration (200-2000ms)",
+  "Auto-resizes the canvas on window resize",
+  "Exposes 21st.dev editor controls for live tuning"
+ ],
+ "interactions": [
+  "Mouse move paints a dot at the cursor's quantised grid position",
+  "Window resize recomputes the canvas dimensions",
+  "Continuous animation frame loop fades the existing trail toward transparent"
+ ],
+ "when_to_use": [
+  "Hero sections on splash or marketing pages that need a playful cursor flourish",
+  "Pixel-art or retro-themed portfolios and game landing pages",
+  "Creative agency sites where an ambient mouse interaction sets the tone",
+  "Anywhere you want a lightweight, dependency-free canvas effect"
+ ],
+ "when_not_to_use": [
+  "Mobile-first experiences where there is no mouse to track",
+  "Accessibility-critical or content-heavy pages where motion distracts",
+  "Apps that already paint many canvases (performance cost adds up)"
+ ],
+ "accessibility_notes": "The component renders an inert canvas with no semantic role or aria attributes, and does not respect prefers-reduced-motion; it is purely decorative and should be hidden from assistive tech via aria-hidden on the wrapper.",
+ "customization_guide": "Tweak trailColor (any HEX), dotSize, fadeDuration, and the outer className for sizing. To achieve a true Bayer-dithered appearance you would need to extend paintDot to sample the threshold per cell; the current code paints every cursor cell opaquely. The fade math uses rgba(0,0,0,alpha) over destination-out, so only the alpha channel matters when adjusting fade speed.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 117,
+ "tags": [
+  "background-effect",
+  "cursor-effect",
+  "canvas",
+  "pixel-art",
+  "retro",
+  "interactive",
+  "hero",
+  "animation",
+  "marketing",
+  "no-dependencies"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

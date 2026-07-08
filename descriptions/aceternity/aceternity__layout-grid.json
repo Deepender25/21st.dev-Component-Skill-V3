@@ -1,0 +1,89 @@
+{
+ "uid": "aceternity/aceternity/layout-grid",
+ "name": "LayoutGrid",
+ "slug": "layout-grid",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__layout-grid.tsx",
+ "url": "https://21st.dev/@aceternity/components/layout-grid",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/layout-grid.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/layout-grid.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 314,
+ "likes": 24,
+ "bookmarks": 337,
+ "created_at": "2024-12-03T12:46:46.336393",
+ "original_prompt": "A layout effect that animates the grid item on click, powered by framer motion layout",
+ "what_it_does": "Renders a 3-column grid of cards (each with thumbnail + content). Clicking a card expands it via shared-layout (layoutId=`card-${id}`) into a centered modal with a black overlay backdrop; the card's image and content slide into the modal via layoutId=`image-${id}-image` and `content-${id}`. Clicking outside closes.",
+ "design_language": "Expand-to-modal grid in the Aceternity white/black tile style — 3-col grid of rounded-xl bg-white cards, each with an absolute object-cover image. On click, the card and its image/content animate via framer-motion layoutId into a centered modal position with a black/30 backdrop overlay.",
+ "aesthetic": "Expand-to-modal image grid, gallery showcase.",
+ "components_breakdown": [
+  "LayoutGrid — main component receiving cards[] (id, content, className, thumbnail)",
+  "Card motion.div — onClick handleClick, layoutId=`card-${id}`, conditional className for selected/lastSelected",
+  "ImageComponent — motion.img with layoutId=`image-${id}-image`, object-cover absolute inset-0",
+  "SelectedCard — modal content with bg-black/60 overlay + layoutId=`content-${id}` motion.div sliding up",
+  "Backdrop motion.div — absolute h-full w-full bg-black, opacity 0 → 0.3 when selected"
+ ],
+ "key_features": [
+  "Shared-layout expand-to-modal via layoutId (`card-${id}`, `image-${id}-image`, `content-${id}`)",
+  "3-column responsive grid (md:grid-cols-3)",
+  "Click outside closes (backdrop motion.div with onClick handleOutsideClick)",
+  "Selected card animates to centered inset-0 h-1/2 w-full md:w-1/2 position",
+  "Content slides up with y:100 → 0 + opacity 0 → 1 transition",
+  "lastSelected tracking for smooth re-collapse animation"
+ ],
+ "interactions": [
+  "Click on a card expands it to a centered modal with shared-layout animation",
+  "Click on the backdrop closes the modal",
+  "Image and content use layoutId for smooth transition between grid and modal"
+ ],
+ "when_to_use": [
+  "Image gallery or portfolio grids with expand-to-modal UX",
+  "Product showcase grids where each card opens a detail view",
+  "Anywhere shared-layout expand-to-modal is preferred over a separate route"
+ ],
+ "when_not_to_use": [
+  "Grids with >20 cards (shared-layout animation becomes expensive)",
+  "Apps requiring deep-linkable detail views (this is in-place modal)",
+  "Mobile contexts where the 3-col grid doesn't collapse (no responsive col-span)"
+ ],
+ "accessibility_notes": "Cards are motion.div with onClick — no role='button', no keyboard handler. The backdrop close has no Escape key handler. SelectedCard content is rendered but modal has no focus trap. Add role='dialog' aria-modal, focus trap, and Escape handler for a11y.",
+ "customization_guide": "Pass cards=[{id, content, className, thumbnail}]. The 3-col grid (md:grid-cols-3) is tunable. The selected position (inset-0 h-1/2 w-full md:w-1/2) can be adjusted for different modal sizes. Card className supports per-card col-span overrides. The backdrop opacity (0.3) is tunable.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 113,
+ "tags": [
+  "grid",
+  "gallery",
+  "shared-layout",
+  "modal",
+  "expand",
+  "framer-motion",
+  "next-image",
+  "portfolio",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/focus-cards",
+  "aceternity/carousel",
+  "aceternity/3d-card-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

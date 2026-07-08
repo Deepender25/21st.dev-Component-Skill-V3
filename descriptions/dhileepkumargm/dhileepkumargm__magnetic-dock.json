@@ -1,0 +1,89 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/magnetic-dock",
+ "name": "magnetic-dock",
+ "slug": "magnetic-dock",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__magnetic-dock.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/magnetic-dock",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "macOS-style dock with four social icons (GitHub, LinkedIn, Twitter/X, Mail) that scale up magnetically based on cursor proximity. The dock tracks the mouse X position via context, each DockIcon computes its distance to the cursor and uses a framer-motion spring to interpolate width between 48px (far) and 60px (near, within 100px).",
+ "design_language": "macOS Big Sur dock aesthetic on a neutral-900 backdrop — neutral-800/50 translucent pill with rounded-2xl corners, neutral-700 circular icon discs, and neutral-200 icon strokes. The magnetic scaling uses useTransform(distance, [0,100], [60,48]) with a low-mass spring (mass 0.1, stiffness 150, damping 12) for a snappy, premium feel.",
+ "aesthetic": "macOS-style magnetic dock with spring-driven icon scaling.",
+ "components_breakdown": [
+  "MouseContext — shared context providing the dock-relative cursor x/y to all icons",
+  "GithubIcon / LinkedinIcon / TwitterIcon / MailIcon — inline SVG icon components",
+  "DockIcon — single icon that tracks distance to cursor via context and springs its width between 48-60px",
+  "MagneticDock — top-level dock that owns mouse state and renders four DockIcons"
+ ],
+ "key_features": [
+  "Context-based mouse position sharing across icons",
+  "Per-icon distance computation from cursor to icon center",
+  "useTransform(distance, [0,100], [60,48]) mapping for magnetic scaling",
+  "useSpring with mass 0.1, stiffness 150, damping 12 for snappy spring",
+  "Resets mouse position on mouseleave to snap icons back to rest size",
+  "Inline SVG icons (no icon library dependency)"
+ ],
+ "interactions": [
+  "Mousemove over the dock updates the shared context x position",
+  "Each icon recomputes its distance and springs its width accordingly",
+  "Mouseleave resets the context to 0, snapping icons back to 48px"
+ ],
+ "when_to_use": [
+  "Portfolio or personal site footers wanting a magnetic social dock",
+  "App navigation bars that should feel tactile and premium",
+  "Marketing pages with a macOS-inspired aesthetic",
+  "Showcases demonstrating framer-motion spring physics"
+ ],
+ "when_not_to_use": [
+  "Touch-only interfaces — magnetic scaling only triggers on mousemove",
+  "Pages where the four hardcoded social icons don't fit the brand",
+  "Accessibility-critical contexts (icons lack labels and roles)"
+ ],
+ "accessibility_notes": "Icons are rendered as motion.div without role, aria-label or tabIndex, so screen readers see decorative SVGs and keyboard users cannot focus them. Add aria-label and role='link' (or wrap in anchors) to make the dock accessible.",
+ "customization_guide": "Icons are inline SVG components — swap or add new ones by following the same pattern. The magnetic range (100px) and target widths (48-60px) live in useTransform and are easy to tune. Spring physics (mass, stiffness, damping) in useSpring control the snappiness. The dock ships four icons; add more by appending DockIcon entries.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 151,
+ "tags": [
+  "dock",
+  "magnetic",
+  "framer-motion",
+  "spring",
+  "macos",
+  "social",
+  "navbar",
+  "interactive",
+  "dark-mode",
+  "hover-animation"
+ ],
+ "similar_components": [
+  "dhileepkumargm/rocket-loader",
+  "dhileepkumargm/holographic-card",
+  "dhileepkumargm/text-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

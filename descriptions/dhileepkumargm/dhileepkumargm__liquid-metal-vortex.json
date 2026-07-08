@@ -1,0 +1,102 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/liquid-metal-vortex",
+ "name": "liquid-metal-vortex",
+ "slug": "liquid-metal-vortex",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__liquid-metal-vortex.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/liquid-metal-vortex",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/liquid-metal-vortex/default/preview.1756395169023.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/liquid-metal-vortex/default/video.1756395169023.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 45,
+ "created_at": "2025-08-28T15:32:49.032133",
+ "original_prompt": null,
+ "what_it_does": "A full-screen raw-WebGL hero that raymarches a twisted cylindrical SDF displaced by 2D simplex noise to produce a liquid-metal vortex. The camera rotates with the mouse, the surface uses diffuse + Fresnel reflections over an HSV-shifted base color, and a depth fog fades distant surfaces. The Hero component overlays a headline, description and CTA buttons whose text colors track the shader's hue.",
+ "design_language": "Chrome / liquid-metal aesthetic with an HSV-driven base color and white Fresnel reflections. Hero copy uses hsl-derived text colors and text-shadows that match the shader's hue, and a from-black/50 gradient overlay anchors the bottom.",
+ "aesthetic": "Sci-fi / industrial product hero with a metallic vortex centerpiece.",
+ "components_breakdown": [
+  "useWebGLShader (hook): compiles fragment+vertex shaders, manages WebGL state, mouse tracking and an animation loop",
+  "ShaderBackground: canvas that owns the simplex-noise + raymarch fragment shader and feeds hue/speed/complexity props into uniforms",
+  "Hero: overlays a section with title, description and CTA buttons whose styles are derived from the shaderProps.hue"
+ ],
+ "key_features": [
+  "Raw WebGL raymarching (100 steps) of a twisted cylindrical SDF",
+  "2D simplex noise displacement for liquid-metal surface",
+  "Mouse-driven camera rotation (rotationMatrix from mouse vector)",
+  "Diffuse + Fresnel reflection + depth fog",
+  "Hue-derived hero text colors and text-shadow glow",
+  "Primary/secondary CTA buttons with hover transitions"
+ ],
+ "interactions": [
+  "Mouse move rotates the camera around the vortex via a rotation matrix",
+  "CTA buttons invert colors on hover (white-to-transparent primary, transparent-to-white/10 secondary)",
+  "Window resize updates canvas size and iResolution uniform"
+ ],
+ "when_to_use": [
+  "Sci-fi / industrial product heroes with a metallic motif",
+  "Showcases of raw-WebGL raymarching techniques",
+  "Crypto / Web3 launches wanting a chrome vortex centerpiece"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts where 100-step raymarching per pixel is costly",
+  "Accessibility-critical pages (canvas is decorative, copy color shifts with hue)",
+  "Light-themed pages (canvas is opaque)"
+ ],
+ "accessibility_notes": "Hero uses semantic h1/p and <a> CTAs, but the canvas has no role/aria-label. Text color is hue-driven and may fall below contrast thresholds for certain hues — verify contrast at integration.",
+ "customization_guide": "Pass title, description, ctaButtons and shaderProps (hue, speed, complexity) to the Hero. Edit the SDF map() function (twist strength, noise scale, cylinder radius) for different vortex geometry. Adjust Fresnel pow(3.0) for sharper/softer rim reflection.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 364,
+ "tags": [
+  "hero",
+  "shader",
+  "webgl",
+  "raymarching",
+  "sdf",
+  "liquid-metal",
+  "vortex",
+  "interactive",
+  "mouse-tracking",
+  "marketing"
+ ],
+ "similar_components": [
+  "dhileepkumargm/crystalline-cube",
+  "dhileepkumargm/sdf-dreamscape",
+  "dhileepkumargm/psychedelic-vortex-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.0,4.0,2.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

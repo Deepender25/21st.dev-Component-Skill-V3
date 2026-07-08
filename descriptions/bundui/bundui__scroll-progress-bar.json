@@ -1,0 +1,86 @@
+{
+ "uid": "bundui/components/bundui/scroll-progress-bar",
+ "name": "ScrollProgressBar",
+ "slug": "scroll-progress-bar",
+ "author": "bundui",
+ "source_path": "components/bundui/bundui__scroll-progress-bar.tsx",
+ "url": "https://21st.dev/@bundui/components/scroll-progress-bar",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A fixed-position scroll progress indicator that comes in two flavors — a circular SVG ring (default) that fills its pathLength in sync with page scroll, or a top-edge bar that grows in width. The circle variant can be placed in any corner and optionally shows a live percentage in the center.",
+ "design_language": "Minimal fixed-position indicator — a thin SVG ring with a single accent stroke, or a slim full-width bar at the top edge. The pathLength animation on the circle keeps the stroke length perfectly synced to scroll progress without manual math.",
+ "aesthetic": "Quiet scroll-progress indicator with circle or bar variants",
+ "components_breakdown": [
+  "ScrollProgressBar (default export): picks bar or circle variant based on type prop",
+  "useScroll + useTransform: maps scrollYProgress 0..1 to a 0..100 percentage for display",
+  "useMotionValueEvent: updates a local state with the rounded percentage for the visible readout",
+  "Circle variant: 100×100 SVG with a static guide circle and a motion.circle whose pathLength tracks scrollYProgress",
+  "Bar variant: fixed top full-width container with a span whose width is the percentage"
+ ],
+ "key_features": [
+  "Two variants: circle (SVG ring) or bar (top edge)",
+  "Circle variant supports four corner positions (top/bottom × left/right)",
+  "Optional live percentage readout in the circle center",
+  "Configurable color (defaults to hsl(--primary)) and stroke size",
+  "pathLength-based animation for pixel-perfect scroll sync",
+  "Hidden until percentage > 0 (avoids showing an empty indicator)"
+ ],
+ "interactions": [
+  "Scroll page: indicator fills proportionally to scroll position",
+  "No click or hover interactions"
+ ],
+ "when_to_use": [
+  "Long-form articles or docs where reading progress matters",
+  "Landing pages with a long scroll-driven narrative",
+  "Dashboards with extensive scrollable content"
+ ],
+ "when_not_to_use": [
+  "Short pages where the indicator never visibly fills",
+  "Mobile apps where every pixel of viewport matters",
+  "Apps with horizontal-scroll layouts (this is vertical-only)"
+ ],
+ "accessibility_notes": "The indicator is decorative and ideally should be aria-hidden. The percentage text is not associated with the SVG via aria-label, so screen readers may announce it without context. Add an aria-label like 'Scroll progress' to the SVG for clarity.",
+ "customization_guide": "Pass type ('circle' or 'bar'), position (for circle), color, strokeSize, and showPercentage. The circle's r=30 and 100×100 viewBox are hard-coded — edit them to resize. The bar's height is strokeSize+2 pixels.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 93,
+ "tags": [
+  "scroll",
+  "progress",
+  "indicator",
+  "framer-motion",
+  "circle",
+  "bar",
+  "fixed",
+  "tailwind",
+  "ui",
+  "scroll-animation"
+ ],
+ "similar_components": [
+  "shadcn/scroll-progress",
+  "magicui/scroll-progress"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

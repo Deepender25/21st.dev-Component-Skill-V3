@@ -1,0 +1,79 @@
+{
+ "uid": "jakobhoeg/components/jakobhoeg/message-loading",
+ "name": "MessageLoading",
+ "slug": "message-loading",
+ "author": "jakobhoeg",
+ "source_path": "components/jakobhoeg/jakobhoeg__message-loading.tsx",
+ "url": "https://21st.dev/@jakobhoeg/components/message-loading",
+ "preview_url": "https://cdn.21st.dev/user_jakobhoeg/message-loading.png",
+ "video_url": "https://cdn.21st.dev/user_jakobhoeg/message-loading.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 517,
+ "likes": 10,
+ "bookmarks": 252,
+ "created_at": "2025-01-05T18:54:49.30691",
+ "original_prompt": "Message Loading animation",
+ "what_it_does": "Renders a 24x24 SVG with three filled circles that bounce up and down in sequence using pure SMIL <animate> elements — each circle's cy animates from 12 to 6 to 12 over 0.6 seconds with staggered begin times (0s, 0.1s, 0.2s). The animation loops indefinitely via begin='0;spinner_OcgL.end+0.25s' chaining. The component is marked @hidden in a comment, suggesting it is a private utility consumed by chat-bubble rather than a standalone export.",
+ "design_language": "Minimal dot-loader aesthetic — three identical 2px circles in currentColor, no chrome or background. The motion uses calcMode='spline' with keySplines for eased deceleration on the way up and a softer ease on the way down, giving a natural typing/bouncing feel.",
+ "aesthetic": "Chat typing indicator, modern messaging UI primitive.",
+ "components_breakdown": [
+  "MessageLoading — internal component rendering the three-dot SMIL-animated SVG",
+  "Two <animate> elements with id values spinner_qFRN and spinner_OcgL that chain to loop"
+ ],
+ "key_features": [
+  "Pure SVG + SMIL animation, no JavaScript or CSS keyframes required",
+  "Three dots bounce in sequence with 0.1s stagger",
+  "Inherits color from parent via currentColor (text-foreground class)",
+  "Loops indefinitely via SMIL begin chaining",
+  "Zero dependencies"
+ ],
+ "interactions": [
+  "No user interactions — purely decorative loading animation"
+ ],
+ "when_to_use": [
+  "Chat bubble typing indicators while waiting for AI or peer responses",
+  "Inline loading placeholders inside conversational UI",
+  "Anywhere a small, dependency-free dot loader is preferred over a spinner"
+ ],
+ "when_not_to_use": [
+  "Full-screen loading states (the 24x24 size is too small)",
+  "Apps that must support browsers without SMIL support (rare today, but worth noting)",
+  "Skeleton loaders where structural placeholder content is more informative"
+ ],
+ "accessibility_notes": "The SVG has no role, aria-label, or title, so screen readers will not identify it as a loading indicator. Authors should add aria-label='Loading' or wrap it in a labelled container for accessibility.",
+ "customization_guide": "Size and color are inherited from the parent (text-foreground class and currentColor); adjust the SVG width/height attributes or wrap in a sized span to resize. The 0.6s duration and 0.1s stagger live in the SMIL begin and dur attributes — edit them in the markup to change pacing. The component is marked @hidden, so consumers typically import it via a chat-bubble abstraction.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 48,
+ "tags": [
+  "loading",
+  "animation",
+  "svg",
+  "smil",
+  "chat",
+  "typing-indicator",
+  "dots",
+  "minimalist",
+  "tailwind",
+  "ui-primitive",
+  "messaging"
+ ],
+ "similar_components": [
+  "shadcn/spinner"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

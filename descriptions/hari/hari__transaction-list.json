@@ -1,0 +1,86 @@
+{
+ "uid": "hari/components/hari/transaction-list",
+ "name": "transaction-list",
+ "slug": "transaction-list",
+ "author": "hari",
+ "source_path": "components/hari/hari__transaction-list.tsx",
+ "url": "https://21st.dev/@hari/components/transaction-list",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A compact fintech transactions list inside a rounded-3xl card that morphs into a detail view on selection. Clicking a transaction animates the icon, name, type, and amount via shared layoutId from the list row into a detail panel showing ID, date, time, payment method, last-4 card digits, and a Visa or Mastercard SVG logo. Container height animates between 420 and 350.",
+ "design_language": "Soft fintech card — rounded-3xl background card, rounded-full icon tiles that flip color (background→foreground), dashed border separators, and inline Visa/Mastercard SVG logos. Soft shadows, muted-foreground secondary text.",
+ "aesthetic": "Fintech wallet / transactions card",
+ "components_breakdown": [
+  "Component (default export): Renders the morphing card with AnimatePresence swapping between list and detail view; manages selectedTransaction state",
+  "List view: Header + transaction rows (icon, name, type, amount) with shared layoutId per field + 'All Transactions' button",
+  "Detail view: Selected transaction icon, name, type, amount (all shared layoutId), then ID/date/time/payment info with Visa or Mastercard logo",
+  "MasterCardLogo / VisaLogo: Inline SVG components for the card brand"
+ ],
+ "key_features": [
+  "Shared-layout morph between list row and detail panel (icon, name, type, amount all layoutId-linked)",
+  "Container height animates 420→350 on detail open",
+  "AnimatePresence mode=wait for clean view swapping",
+  "Inline Visa and Mastercard SVG logos (full path data)",
+  "whileHover scale 1.05 / whileTap scale 0.95 on 'All Transactions' button",
+  "Rounded icon tile that swaps background→foreground colors on detail view"
+ ],
+ "interactions": [
+  "Click a transaction row opens detail view with morph animation",
+  "Click X icon returns to list view",
+  "Hover 'All Transactions' button scales up; tap scales down"
+ ],
+ "when_to_use": [
+  "Fintech wallet / banking apps showing recent transactions",
+  "Compact transaction history with expandable detail",
+  "Demos of framer-motion shared-layout transitions"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion",
+  "Apps needing many transactions on screen — card is fixed-width 300px and limited height",
+  "Apps requiring keyboard navigation — rows are motion.div with onClick only"
+ ],
+ "accessibility_notes": "Transaction rows are motion.div with onClick, not real buttons — keyboard users cannot activate them. Close button is a real <button>. No aria-live for view changes. No focus management when detail opens.",
+ "customization_guide": "Pass transactions as an array of Transaction objects (id, name, type, amount, date, time, icon, paymentMethod, cardLastFour, cardType). Add more card types by extending the Visa/MasterCard conditional. Adjust container width and morph timings via the className and transition props.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 205,
+ "tags": [
+  "transaction",
+  "list",
+  "fintech",
+  "framer-motion",
+  "shared-layout",
+  "morph",
+  "card",
+  "wallet",
+  "detail-view",
+  "lucide"
+ ],
+ "similar_components": [
+  "haydenbleasel/dialog-stack"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

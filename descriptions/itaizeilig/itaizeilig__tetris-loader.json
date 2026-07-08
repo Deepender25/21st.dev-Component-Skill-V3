@@ -1,0 +1,90 @@
+{
+ "uid": "itaizeilig/components/itaizeilig/tetris-loader",
+ "name": "tetris-loader",
+ "slug": "tetris-loader",
+ "author": "itaizeilig",
+ "source_path": "components/itaizeilig/itaizeilig__tetris-loader.tsx",
+ "url": "https://21st.dev/@itaizeilig/components/tetris-loader",
+ "preview_url": "https://cdn.21st.dev/itaizeilig/tetris-loader/default/preview.png?v=1",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-31T20:14:19.590506",
+ "original_prompt": null,
+ "what_it_does": "A self-running Tetris loader that spawns random pieces (I, O, T, L, S, Z, J) at the top of a grid, rotates them randomly, drops them at a configurable speed via requestAnimationFrame, places them on collision, and clears full lines with a pulse animation before collapsing the grid. When the top rows get too full, the grid auto-resets. All pieces are pure black (or white in dark mode) on a contrasting grid.",
+ "design_language": "Minimalist black-and-white Tetris with hairline cell borders, scale-95 empty cells, and a pulse animation on cleared lines. Dark-mode aware via Tailwind dark: variants.",
+ "aesthetic": "retro game loader, minimalist Tetris animation",
+ "components_breakdown": [
+  "TetrisLoading (default export): full loader with grid, falling piece, line-clear logic, and optional loading text",
+  "Game loop: requestAnimationFrame with fallSpeed-based tick",
+  "Piece factory: picks a random piece, rotates 0-3 times, spawns at random x",
+  "Collision/placement: canPlacePiece and placePiece functions",
+  "Line clear: detects full rows, pulses them, then collapses the grid",
+  "Auto-reset: clears the grid when the top 4 rows get >70% full"
+ ],
+ "key_features": [
+  "All 7 Tetromino pieces (I, O, T, L, S, Z, J) with random rotations",
+  "requestAnimationFrame game loop with configurable fall speed (slow/normal/fast)",
+  "Three size presets (sm 8x16, md 10x20, lg 10x20) with different cell sizes",
+  "Full-line detection with pulse animation and grid collapse",
+  "Auto-reset when grid gets too full",
+  "Dark mode aware (black on white in light, white on black in dark)",
+  "Optional loading text below the grid"
+ ],
+ "interactions": [
+  "Watch pieces fall and stack automatically",
+  "Watch full lines pulse and clear",
+  "Watch the grid auto-reset when too full"
+ ],
+ "when_to_use": [
+  "Loading states for gaming or retro-themed apps",
+  "Playful async-action feedback (file upload, processing)",
+  "404 or empty-state pages with personality",
+  "Demo pages showcasing game-loop animations in React"
+ ],
+ "when_not_to_use": [
+  "Enterprise or serious UIs where a Tetris loader is unprofessional",
+  "Performance-critical loading states — requestAnimationFrame + grid re-render is costly",
+  "Pages with strict reduced-motion requirements"
+ ],
+ "accessibility_notes": "The loader is decorative with no role='status' or aria-live to announce loading state. Screen readers won't perceive progress. The continuous motion has no reduced-motion fallback. Pair with a visually-hidden loading text for screen readers.",
+ "customization_guide": "Pass size (sm/md/lg), speed (slow/normal/fast), showLoadingText, loadingText via props. The grid dimensions per size are hardcoded in sizeConfig. Piece colors are pure black/white via Tailwind classes — edit TETRIS_PIECES for colored pieces.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 308,
+ "tags": [
+  "loader",
+  "tetris",
+  "animation",
+  "game",
+  "retro",
+  "dark-mode",
+  "loading",
+  "playful",
+  "request-animation-frame",
+  "minimalist",
+  "interactive",
+  "canvas-free"
+ ],
+ "similar_components": [
+  "isaiahbjork/gsap-draggable-rope",
+  "isaiahbjork/animated-download"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

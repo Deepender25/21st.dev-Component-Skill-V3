@@ -1,0 +1,90 @@
+{
+ "uid": "kokonutd/components/kokonutd/color-input",
+ "name": "ColorInput",
+ "slug": "color-input",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__color-input.tsx",
+ "url": "https://21st.dev/@kokonutd/components/color-input",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/color-input.png",
+ "video_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/color-input.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 82,
+ "likes": 8,
+ "bookmarks": 55,
+ "created_at": "2025-01-08T16:20:11.307691",
+ "original_prompt": "A sophisticated color input component with opacity control, color swatches, and clipboard integration.",
+ "what_it_does": "Renders a color picker with: an 8×8 color preview swatch + a HEX text input (validates #RRGGBB, displays the final color with opacity suffix as 8-digit hex) + a copy-to-clipboard button (CopyIcon/CheckIcon swap), an opacity range slider (0–100%) with a custom-styled thumb (color-keyed via CSS var), and a 6×2 grid of 12 default color swatches (red→orange→yellow→lime→green→cyan→blue→indigo→violet→fuchsia→pink→rose). Fires onChange with the final color (base + opacity alpha) on every change.",
+ "design_language": "Clean shadcn color picker — bordered rounded-lg container, 8×8 swatch preview, monospace HEX input, custom-styled range slider with color-keyed thumb + linear-gradient track, 6×2 swatch grid with hover:scale-110 + CheckIcon on selected. Light + dark adaptive via document.documentElement.classList check.",
+ "aesthetic": "Clean shadcn color picker with opacity slider, HEX input, and a 12-swatch palette.",
+ "components_breakdown": [
+  "ColorInput (named export) — composes the preview swatch + HEX input + copy button + opacity slider + 12-swatch grid; manages color + opacity state via useState",
+  "defaultSwatches — 12 default hex colors (red→rose spectrum)",
+  "generateFinalColor (helper) — appends a 2-digit hex alpha (opacity * 2.55) to the base color when opacity < 100",
+  "useCopyToClipboard (external hook) — manages copy state for the CheckIcon swap"
+ ],
+ "key_features": [
+  "HEX text input validates #RRGGBB; displays 8-digit hex (base + opacity alpha) when opacity < 100",
+  "Copy-to-clipboard button swaps CopyIcon → CheckIcon (green) when copied",
+  "Opacity range slider 0–100% with custom-styled thumb (color-keyed via --thumb-color CSS var) + linear-gradient track",
+  "12-swatch palette grid (6×2) with hover:scale-110 + CheckIcon on selected",
+  "generateFinalColor helper computes the 8-digit hex (base + alpha) fired to onChange",
+  "Webkit + Firefox thumb styles via ::-webkit-slider-thumb and ::-moz-range-thumb",
+  "styled-jsx block for cross-browser thumb color",
+  "Full light + dark mode (uses document.documentElement.classList.contains('dark'))"
+ ],
+ "interactions": [
+  "Type a valid #RRGGBB HEX — updates the color + fires onChange with final color",
+  "Drag opacity slider — updates opacity + fires onChange with final color (base + alpha)",
+  "Click a swatch — sets the base color + fires onChange",
+  "Click copy button — copies final color (8-digit hex) to clipboard, swaps to CheckIcon"
+ ],
+ "when_to_use": [
+  "Design-tool color pickers with HEX + opacity + swatches",
+  "Theme customizers needing copy-to-clipboard output",
+  "Form inputs for brand color selection"
+ ],
+ "when_not_to_use": [
+  "Apps without the useCopyToClipboard hook + @radix-ui/react-icons + cn utility",
+  "Apps needing HSL/RGB input (only HEX is supported)",
+  "Note: uses document.documentElement.classList.contains('dark') at render — won't react to theme changes without a re-render"
+ ],
+ "accessibility_notes": "HEX input has a real <label> htmlFor='color-input'. Copy, swatch, and slider are real <button>/<input type='range'>. No aria-label on the icon-only copy button. Slider has visible % label. Color contrast is good. The 8×8 preview swatch has no role/aria-label — screen readers won't know it represents the current color (the HEX input serves that purpose).",
+ "customization_guide": "Pass onChange(finalColor), defaultValue (default '#3b82f6'), swatches (12-color array), showOpacity (default true), label (default 'Color'). The swatch grid is grid-cols-6 — change for different layouts. The slider thumb color uses --thumb-color CSS var set inline from `color`. The styled-jsx block can be removed if you set the thumb color via Tailwind arbitrary variants. The dark-mode detection uses document.documentElement.classList — replace with a useTheme hook for reactive theming.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 226,
+ "tags": [
+  "color-input",
+  "color-picker",
+  "hex",
+  "opacity",
+  "swatches",
+  "clipboard",
+  "tailwind",
+  "dark-mode",
+  "form-input",
+  "slider"
+ ],
+ "similar_components": [
+  "kokonutd/tag-input",
+  "kokonutd/input",
+  "kokonutd/numeric-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

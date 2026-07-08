@@ -1,0 +1,93 @@
+{
+ "uid": "builduilabs/components/builduilabs/slider",
+ "name": "Slider",
+ "slug": "slider",
+ "author": "builduilabs",
+ "source_path": "components/builduilabs/builduilabs__slider.tsx",
+ "url": "https://21st.dev/@builduilabs/components/slider",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A volume-control-style slider built on Radix Slider that grows on hover/touch and stretches elastically when the user drags beyond its bounds. Mute icons (VolumeX / Volume2) sit on either side and bounce when the thumb crosses the corresponding edge, while the track squishes vertically and stretches horizontally as the pointer overshoots, then springs back on release.",
+ "design_language": "Tactile iOS-meets-elastic volume slider — soft spring physics, foreground-colored track, and icons that react to overflow regions. The decay function uses a sigmoid curve so the elastic stretch maxes out smoothly at MAX_OVERFLOW pixels rather than snapping.",
+ "aesthetic": "Springy volume slider with edge-icon feedback",
+ "components_breakdown": [
+  "Slider (named export): outer motion.div wrapping the two icons and the Radix slider root",
+  "VolumeX / Volume2 motion divs: edge icons that scale-bounce when region is left/right",
+  "RadixSlider.Root: the actual slider primitive, with step 0.01 and onValueChange firing onChange",
+  "Track wrapper motion.div: applies scaleX/scaleY/transformOrigin based on overflow and pointer position",
+  "decay(): sigmoid-based helper that maps raw overflow to a smooth 0..MAX_OVERFLOW value"
+ ],
+ "key_features": [
+  "Radix UI Slider primitive for full keyboard and a11y support",
+  "Hover and touch scale the whole control from 1 to 1.2 with opacity fade-in",
+  "Elastic track stretch when dragging past either edge, capped by sigmoid decay",
+  "Edge icons (VolumeX / Volume2) bounce-scale when their region is active",
+  "Transform origin flips based on which half of the track the pointer is on",
+  "Spring-back animation on pointer release via animate(overflow, 0)"
+ ],
+ "interactions": [
+  "Drag thumb: updates value via onChange(Math.floor(v))",
+  "Drag past left edge: VolumeX bounces, track stretches right-anchored",
+  "Drag past right edge: Volume2 bounces, track stretches left-anchored",
+  "Hover / touch: control scales up to 1.2 and fades from 70% to 100% opacity",
+  "Release after overflow: spring-animated snap back to neutral"
+ ],
+ "when_to_use": [
+  "Media players and audio settings where volume is the primary control",
+  "Mobile-friendly UIs that benefit from a larger hit area on touch",
+  "Delight-first product pages where micro-interactions matter"
+ ],
+ "when_not_to_use": [
+  "Forms needing precise numeric input — step 0.01 plus Math.floor drops precision",
+  "Range sliders with two thumbs — this component is single-thumb only",
+  "Apps without framer-motion (the elastic effect is core to the experience)"
+ ],
+ "accessibility_notes": "Built on Radix Slider, so keyboard arrows, Home/End, and ARIA slider semantics are inherited. The edge icons are decorative and could be marked aria-hidden. The value label is not exposed via aria-valuetext, so screen readers will only announce the raw number.",
+ "customization_guide": "Pass value and onChange props; the slider handles the rest. Replace the VolumeX/Volume2 icons with any lucide icon to repurpose it (e.g., Sun/Moon for brightness). The MAX_OVERFLOW constant and decay function control how aggressively the track stretches — tune those for a stiffer or softer rubber-band feel.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "@radix-ui/react-slider",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 149,
+ "tags": [
+  "slider",
+  "volume",
+  "radix-ui",
+  "framer-motion",
+  "spring",
+  "elastic",
+  "interactive",
+  "touch",
+  "hover",
+  "tailwind",
+  "accessibility",
+  "lucide-react"
+ ],
+ "similar_components": [
+  "shadcn/slider",
+  "radix-ui/slider"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

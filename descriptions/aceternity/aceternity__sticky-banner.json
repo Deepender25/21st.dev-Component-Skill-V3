@@ -1,0 +1,83 @@
+{
+ "uid": "aceternity/components/aceternity/sticky-banner",
+ "name": "sticky-banner",
+ "slug": "sticky-banner",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__sticky-banner.tsx",
+ "url": "https://21st.dev/@aceternity/components/sticky-banner",
+ "preview_url": "https://cdn.21st.dev/larsen66/sticky-banner/default/preview.1750553600671.png",
+ "video_url": "https://cdn.21st.dev/larsen66/sticky-banner/default/video.1750553600671.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 37,
+ "likes": 0,
+ "bookmarks": 23,
+ "created_at": "2025-06-22T00:53:24.414683",
+ "original_prompt": "Here is Sticky Banner component",
+ "what_it_does": "A sticky top banner that stays pinned (sticky top-0 z-40) and slides up out of view when the user scrolls past 40px, if hideOnScroll is enabled. A close button (top-right X) toggles open state manually. The banner animates y from -100→0 on open and back to -100 on close, with a 0.3s easeInOut.",
+ "design_language": "Minimal sticky bar: transparent background, min-h-14, flex justify-center, with a CloseIcon SVG (stroke currentColor) anchored top-right. The motion entrance is a 100px slide-down with opacity fade. Default text color for the close icon is white, expecting a dark banner background passed by the consumer.",
+ "aesthetic": "announcement bar, dismissible top banner",
+ "components_breakdown": [
+  "StickyBanner — main export; owns open state and scrollY listener via useScroll + useMotionValueEvent",
+  "CloseIcon — SVG X (24×24, stroke currentColor, strokeWidth 2) inline component"
+ ],
+ "key_features": [
+  "Sticky positioning (sticky top-0 inset-x-0 z-40)",
+  "hideOnScroll prop hides banner when scrollY > 40",
+  "Close button toggles open state with scale 0→1 entrance",
+  "useMotionValueEvent listens to scrollY changes",
+  "Custom children slot for banner content"
+ ],
+ "interactions": [
+  "Scroll past 40px (with hideOnScroll): banner slides up and fades out",
+  "Scroll back to top: banner slides back down",
+  "Click close button: banner hides regardless of scroll"
+ ],
+ "when_to_use": [
+  "Site-wide announcement bars (sale, new feature, etc.)",
+  "Cookie consent or notice banners at the top of a page",
+  "Promotional CTAs that should stay visible while scrolling"
+ ],
+ "when_not_to_use": [
+  "Critical alerts that must never be dismissed (close button always shows)",
+  "Pages where the slide-up motion would feel jarring"
+ ],
+ "accessibility_notes": "The close button is a motion.button without aria-label or aria-expanded, so screen readers won't announce its purpose or state. The banner has no role=status or role=alert for announcement semantics.",
+ "customization_guide": "Pass children for the banner content and a className for theming (the default bg is transparent). Toggle hideOnScroll to control scroll-based dismissal. The 40px scroll threshold and 0.3s animation duration are in the code and easy to tune.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 84,
+ "tags": [
+  "banner",
+  "sticky",
+  "announcement",
+  "framer-motion",
+  "scroll-animation",
+  "dismissible",
+  "marketing",
+  "navbar",
+  "top-bar",
+  "saas"
+ ],
+ "similar_components": [
+  "aceternity/animated-modal",
+  "aceternity/squiggly-underline",
+  "aceternity/badge"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

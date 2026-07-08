@@ -1,0 +1,98 @@
+{
+ "uid": "reaviz/components/reaviz/incident-report-large",
+ "name": "IncidentReportLarge",
+ "slug": "incident-report-large",
+ "author": "reaviz",
+ "source_path": "components/reaviz/reaviz__incident-report-large.tsx",
+ "url": "https://21st.dev/@reaviz/components/incident-report-large",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-02-24T05:54:33.925424",
+ "original_prompt": null,
+ "what_it_does": "Exports `Component` (named export): an 800×800 SOC dashboard card with a single-series AreaChart (reaviz) over a 7/30/90-day window selected via dropdown, Count-style numeric stats for Critical/Total Incidents with trend pills, and a framer-motion staggered metrics list (Mean Time to Respond, Incident Response Time, Incident Escalation Rate) with custom SVG path-based icons. Uses an `isDarkMode` prop to switch chart colors between blue (#2563EB) and cyan (#40D3F4).",
+ "design_language": "Large SOC dashboard card on rounded-3xl white/black surface with layered shadow stack. Single-series area chart in blue (light) or cyan (dark) with gradient fill. Custom hand-coded SVG alert glyphs in red (#E84045 / #EF4444) and trend arrows in red (#F08083) and teal (#40E5D1). Monospace numbers.",
+ "aesthetic": "cybersecurity incident report, single-series area chart, large 800x800 card",
+ "components_breakdown": [
+  "Component — named export; 800×800 dashboard card with isDarkMode prop",
+  "Header — title + time-range select (7/30/90 days, drives chart data via useMemo)",
+  "AreaChart (reaviz) — single-series with gradient fill, color flips with isDarkMode",
+  "Stats — Count-style Critical/Total incidents with trend pills (no animation)",
+  "Metrics list — Mean Time to Respond / Incident Response Time / Incident Escalation Rate with SVG path icons + motion fade",
+  "Count — minimal inline component rendering a static number",
+  "generateChartData — module helper producing N days of random series data",
+  "metricItemsList — module-level metric metadata with SVG path strings"
+ ],
+ "key_features": [
+  "Single-series area chart via reaviz with gradient fills",
+  "Time-range select drives chart data via useMemo (7/30/90 days)",
+  "isDarkMode prop switches chart color (blue ↔ cyan), trend colors, icon fills",
+  "Framer Motion staggered fade-in for metric rows",
+  "Inline SVG icons built from path strings stored in metricItemsList",
+  "Custom badge-color helper for critical vs improvement trends",
+  "Heavy layered drop shadow stack for card depth"
+ ],
+ "interactions": [
+  "Change time-range select → useMemo regenerates chart data for selected window",
+  "On mount → metric rows fade/slide in staggered (0 / 0.05 / 0.1s)",
+  "Toggle isDarkMode prop → chart color, trend colors, and icon fills switch"
+ ],
+ "when_to_use": [
+  "Large single-series time-series SOC dashboards",
+  "Reports needing time-range filtering of incident counts",
+  "Use cases where dark mode is controlled via prop rather than CSS"
+ ],
+ "when_not_to_use": [
+  "Apps without reaviz + framer-motion",
+  "Multi-series visualizations (this is single-series)",
+  "Fixed-width layouts smaller than 800px (card is fixed 800×800)"
+ ],
+ "accessibility_notes": "Time-range select lacks aria-label; chart container has no accessible description and trend pills expose no aria-label. Decorative SVG icons aren't aria-hidden.",
+ "customization_guide": "Replace metricItemsList with real metric data (iconPath strings); chart color is derived from isDarkMode — pass a different prop value to switch. The fixed 800×800 dimensions need adjustment for responsive layouts.",
+ "dependencies": {
+  "runtime": [
+   "reaviz",
+   "framer-motion",
+   "@/lib/utils"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 299,
+ "tags": [
+  "area-chart",
+  "single-series",
+  "incident-report",
+  "security",
+  "soc",
+  "reaviz",
+  "framer-motion",
+  "data-viz",
+  "dark-mode",
+  "kpi",
+  "trend",
+  "blue",
+  "cyan",
+  "svg-icons"
+ ],
+ "similar_components": [
+  "reaviz/area-chart-medium",
+  "reaviz/incident-report",
+  "reaviz/heat-map-xl"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,119 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/liquid-shader",
+ "name": "liquid-shader",
+ "slug": "liquid-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__liquid-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/liquid-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Renders a fixed full-screen background driven by a Three.js fragment shader that ray-marches an animated nebula-like volume. Three boolean props (hasActiveReminders, hasUpcomingReminders, disableCenterDimming) feed GLSL uniforms that swap between three color palettes and toggle a radial dimming mask around screen center.",
+ "design_language": "Generative shader art with three mood-driven palettes — a deep blue/purple for active state, green for upcoming, and a default teal/magenta blend. The composition uses a center-radial dimming gradient so foreground UI text remains readable, and the canvas sits behind content as a fixed backdrop.",
+ "aesthetic": "Reactive shader wallpaper that shifts color by app state.",
+ "components_breakdown": [
+  "InteractiveNebulaShader — full-screen Three.js plane with a ray-marched fragment shader, prop-driven uniforms, mouse tracking and resize handling"
+ ],
+ "key_features": [
+  "Ray-marched volumetric fragment shader with rotation matrices and a distance field",
+  "Three swappable palettes driven by hasActiveReminders / hasUpcomingReminders props",
+  "Center-radial dimming mask for UI legibility, toggleable via disableCenterDimming",
+  "Proper WebGL cleanup: geometry/material/renderer disposal on unmount",
+  "Mouse position tracked into a uniform for subtle interactivity"
+ ],
+ "interactions": [
+  "Mousemove updates the iMouse uniform (currently unused in the shader but available)",
+  "Window resize updates iResolution uniform and renderer size",
+  "Prop changes (reminder flags, dimming) sync into shader uniforms via useEffect"
+ ],
+ "when_to_use": [
+  "Reminder or notification-driven apps that want ambient state visualization",
+  "Dashboard or calendar backgrounds that should hint at activity without text",
+  "Meditation/focus apps that benefit from slow-moving generative color",
+  "Lock-screen-style full-bleed backdrops behind glassmorphic UI"
+ ],
+ "when_not_to_use": [
+  "Content-heavy pages where the shader competes with foreground text",
+  "Low-power devices where continuous ray-marching is too expensive",
+  "Accessibility-sensitive contexts that need static, predictable backgrounds"
+ ],
+ "accessibility_notes": "The container carries aria-label='Interactive nebula background' but the shader is purely decorative and cannot be paused; the center-dimming prop is the only built-in legibility aid, so content authors must ensure foreground contrast themselves.",
+ "customization_guide": "Palette colors live inline in the fragmentShader string (three vec3 branches) and are easy to retune. The dimming radius is computed from min(iResolution.x, iResolution.y)*0.5 — adjust those constants for a tighter or wider vignette. Performance can be tuned by lowering the ray-march loop count from 5.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 173,
+ "tags": [
+  "background-effect",
+  "shader",
+  "webgl",
+  "three-js",
+  "ray-marching",
+  "nebula",
+  "reactive",
+  "dark-mode",
+  "generative",
+  "fullscreen"
+ ],
+ "similar_components": [
+  "dhileepkumargm/digital-aurora",
+  "dhileepkumargm/ambient-aurora",
+  "dhileepkumargm/aurora-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0,0,5.)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.05,0.2,0.5)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.05,0.3,0.1)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.1,0.3,0.4)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(2.0,5.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 5
+ }
+}

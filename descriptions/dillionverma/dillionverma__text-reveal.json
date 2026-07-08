@@ -1,0 +1,85 @@
+{
+ "uid": "dillionverma/components/dillionverma/text-reveal",
+ "name": "TextRevealByWord",
+ "slug": "text-reveal",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__text-reveal.tsx",
+ "url": "https://21st.dev/@dillionverma/components/text-reveal",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a 200vh tall section with a sticky inner panel containing a paragraph where each word fades from 20% opacity to full as the user scrolls through the section. Each word is a separate `Word` subcomponent bound to a slice of `scrollYProgress`, so words reveal sequentially across the scroll range. Background placeholder words at 30% opacity sit underneath for a continuous-text feel.",
+ "design_language": "MagicUI scroll-reveal — large bold display text starting at near-invisible 20% opacity and blooming to 100% as the user scrolls. Editorial reveal aesthetic with sticky positioning for a controlled scroll-driven choreography.",
+ "aesthetic": "magicui scroll-reveal editorial",
+ "components_breakdown": [
+  "TextRevealByWord — 200vh sticky-scroll container that splits text into words and binds each to a scrollYProgress slice",
+  "Word — single word with absolute 30%-opacity background and motion-driven foreground opacity"
+ ],
+ "key_features": [
+  "Per-word scroll-bound opacity via Framer Motion useScroll + useTransform",
+  "Sticky inner panel keeps the text in view during the 200vh scroll range",
+  "Sequential reveal — each word fades in across its allotted scroll slice",
+  "Responsive text sizes (2xl → 5xl across breakpoints)",
+  "Light/dark mode aware colors",
+  "Background placeholder text at 30% opacity for context"
+ ],
+ "interactions": [
+  "Scroll down — words reveal left-to-right as progress increases",
+  "Scroll up — words fade back out"
+ ],
+ "when_to_use": [
+  "Long-form hero statements that should unfold as the user scrolls",
+  "Manifesto or value-prop sections on landing pages",
+  "Editorial portfolios that want a narrative pacing",
+  "Anywhere a slow, deliberate reveal enhances meaning"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts — 200vh of scroll for one paragraph can feel bloated",
+  "Above-the-fold critical content that should be instantly readable",
+  "Pages where users scroll quickly — the reveal may be missed"
+ ],
+ "accessibility_notes": "Text is in a normal `<p>` with words in `<span>`s, so screen readers get the full text. The opacity transition is decorative; prefers-reduced-motion users still see the text but may miss the reveal effect since there's no fallback.",
+ "customization_guide": "Pass `text` (required) and override styles via `className`. The 200vh height, sticky 50% panel, and font sizes are hardcoded — adjust in source for different pacing. The per-word opacity range `[0, 1]` is also hardcoded.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 73,
+ "tags": [
+  "text",
+  "scroll-animation",
+  "reveal",
+  "framer-motion",
+  "magicui",
+  "editorial",
+  "hero",
+  "sticky",
+  "marketing",
+  "word-by-word"
+ ],
+ "similar_components": [
+  "dillionverma/word-fade-in",
+  "dillionverma/word-pull-up",
+  "dillionverma/blur-fade"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

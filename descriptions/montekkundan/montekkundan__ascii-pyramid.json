@@ -1,0 +1,83 @@
+{
+ "uid": "montekkundan/components/montekkundan/ascii-pyramid",
+ "name": "ascii-pyramid",
+ "slug": "ascii-pyramid",
+ "author": "montekkundan",
+ "source_path": "components/montekkundan/montekkundan__ascii-pyramid.tsx",
+ "url": "https://21st.dev/@montekkundan/components/ascii-pyramid",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an ASCII-art rotating pyramid (4 triangular faces + apex) in an 80x40 character grid using a software 3D pipeline: per-face barycentric sampling, single-axis rotation (x/y/z), perspective projection, z-buffer and per-face lighting. Each of the 4 faces uses a distinct ASCII char (@, #, $, *) and optional face color (red/green/yellow/blue). Edges drawn as white '+' characters. Bold weight applied when lighting L > 0.6.",
+ "design_language": "Retro terminal / demoscene aesthetic — ASCII art pyramid in a monospace <pre> with optional per-face colors. The 4 faces use distinct characters (@#$*) and edges are drawn with white '+' chars. Per-face lighting via dot product with a (0, 1, -1) light direction; bold weight kicks in above L=0.6.",
+ "aesthetic": "Retro terminal ASCII-art rotating pyramid",
+ "components_breakdown": [
+  "PyramidAnimation (default export) — main component with theta state and renderFrame function",
+  "renderFrame — software 3D pipeline: barycentric face sampling → rotation → translate by offset → perspective projection → z-buffer → lighting → ASCII buffer → JSX",
+  "Vector helpers (sub3, cross3, norm3) — model-space normal computation",
+  "Interval loop — setInterval(30ms) increments theta and re-renders"
+ ],
+ "key_features": [
+  "80x40 character ASCII grid in a monospace <pre>",
+  "4 triangular faces with distinct ASCII chars (@#$*) and optional colors (red/green/yellow/blue)",
+  "5 vertices (apex + 4 base corners), 4 triangle faces",
+  "Single-axis rotation (x, y or z) at configurable speed",
+  "Perspective projection with X_SCALE=36, Y_SCALE=18, Y_OFFSET=-4 (tuned for browser aspect)",
+  "Z-buffer for correct depth sorting",
+  "Per-face lighting via dot product with (0, 1, -1) light; bold weight when L > 0.6",
+  "Constant centroid distance (DESIRED_DIST=4.5) for stable rotation",
+  "Optional wireframe mode (faces off)",
+  "Optional edge overlay (white '+' chars, 0.002 step size)"
+ ],
+ "interactions": [],
+ "when_to_use": [
+  "Retro / terminal-themed hero backgrounds",
+  "Demoscene-style portfolio pieces",
+  "404 / loading screens with a nostalgic vibe",
+  "Anywhere an ASCII-art 3D pyramid fits the brand"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices (setInterval re-renders 3200 spans every 30ms)",
+  "Apps where the retro aesthetic clashes with the brand",
+  "Pages requiring reduced-motion (no fallback)"
+ ],
+ "accessibility_notes": "The pyramid is purely decorative ASCII art in a <pre> with no semantic content or aria-label. The continuous setInterval re-render has no prefers-reduced-motion fallback. Consider adding aria-hidden='true' and a reduced-motion check that disables the interval.",
+ "customization_guide": "Tune wireframe, color, speed, axis and edges props. The faceSymbol, faceColor, SCALE, DESIRED_DIST, DU/DV and EDGE_LIST constants at the top control the pyramid's appearance and projection. Adjust W and H for a different grid size.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 252,
+ "tags": [
+  "ascii-art",
+  "3d",
+  "pyramid",
+  "retro",
+  "terminal",
+  "demoscene",
+  "animation",
+  "background-effect",
+  "software-3d",
+  "z-buffer",
+  "lighting"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

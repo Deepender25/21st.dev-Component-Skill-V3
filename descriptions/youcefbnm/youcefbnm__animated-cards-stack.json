@@ -1,0 +1,89 @@
+{
+ "uid": "youcefbnm/components/youcefbnm/animated-cards-stack",
+ "name": "ContainerScroll",
+ "slug": "animated-cards-stack",
+ "author": "youcefbnm",
+ "source_path": "components/youcefbnm/youcefbnm__animated-cards-stack.tsx",
+ "url": "https://21st.dev/@YoucefBnm/components/animated-cards-stack",
+ "preview_url": "https://cdn.21st.dev/user_2sdAd21yCZlZRkVtZyf4K8ogkBh/animated-cards-stack/animated-cards-stack-on-scroll/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 303,
+ "likes": 0,
+ "bookmarks": 856,
+ "created_at": "2025-05-14T16:07:34.489876",
+ "original_prompt": "- Reveal card depending on scroll position with animations",
+ "what_it_does": "Renders a scroll-driven cards stack where each CardTransformed reveals in sequence based on its index-relative slice of the container's scrollYProgress. Cards translate from 0% to -180% Y, rotate from a per-card initial angle to 0, and gain a soft drop-shadow that fades as the card settles. A ReviewStars subcomponent renders fractional star ratings with a linearGradient half-star. ContainerScroll provides the scroll context; CardsContainer is a simpler perspective wrapper for non-scroll uses.",
+ "design_language": "Premium review/testimonial cards block with scroll-driven translate/rotate/drop-shadow choreography, glassmorphic backdrop-blur cards and a light/dark variant via cva. The motion feels closest to award-winning agency case-study sections.",
+ "aesthetic": "premium scroll-driven testimonial cards",
+ "components_breakdown": [
+  "ContainerScroll — context provider owning scrollYProgress via useScroll with offset ['start center', 'end end']",
+  "CardsContainer — simpler perspective wrapper for non-scroll uses",
+  "CardTransformed — motion.div with scroll-mapped y/rotate/drop-shadow, glassmorphic cardVariants",
+  "ReviewStars — fractional star rating with linearGradient half-star and sr-only rating text",
+  "useContainerScrollContext — context hook that throws if used outside ContainerScroll"
+ ],
+ "key_features": [
+  "Per-card scroll slice (index/arrayLength+1 to index+1/arrayLength+1) for sequential reveal",
+  "Scroll-mapped translate Y (0% to -180%), rotate (initial to 0) and drop-shadow (blur 2 to 24, alpha 0.15 to 0.2)",
+  "useMotionTemplate composes the final transform string",
+  "Two card variants (light, dark) via cva with glassmorphic backdrop-blur",
+  "ReviewStars supports fractional ratings via linearGradient half-star",
+  "Per-card z-index based on (arrayLength - index) * incrementZ",
+  "Layout='position' for smooth reflow"
+ ],
+ "interactions": [
+  "Scroll the page to reveal each card in sequence with translate/rotate/shadow",
+  "No direct user input — pure scroll-driven reveal"
+ ],
+ "when_to_use": [
+  "Testimonial / review sections on marketing pages",
+  "Case-study showcase with sequential reveals",
+  "Feature lists with scroll-driven choreography",
+  "Premium portfolio blocks"
+ ],
+ "when_not_to_use": [
+  "Pages without enough vertical scroll room",
+  "Mobile-only contexts where 3D translateZ + drop-shadow may jank",
+  "Sections needing reduced-motion support"
+ ],
+ "accessibility_notes": "ReviewStars includes an sr-only rating value, which is good. The scroll-driven transforms have no prefers-reduced-motion fallback. CardTransformed relies on context and will throw if misused outside ContainerScroll.",
+ "customization_guide": "Pass arrayLength, index, incrementY, incrementZ and incrementRotation props to each CardTransformed. Choose variant='light'|'dark' to switch the glassmorphic card style. The -180% translate target and drop-shadow ranges are constants inside CardTransformed — edit them to retune the reveal.",
+ "dependencies": {
+  "runtime": [
+   "class-variance-authority",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 231,
+ "tags": [
+  "card-stack",
+  "scroll-animation",
+  "testimonials",
+  "motion",
+  "glassmorphism",
+  "marketing",
+  "block",
+  "review",
+  "premium",
+  "interactive"
+ ],
+ "similar_components": [
+  "youcefbnm/cards-stack",
+  "youcefbnm/hero-gallery-scroll-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

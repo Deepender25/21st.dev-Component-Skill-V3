@@ -1,0 +1,96 @@
+{
+ "uid": "easemize/components/easemize/morhic-background",
+ "name": "morhic-background",
+ "slug": "morhic-background",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__morhic-background.tsx",
+ "url": "https://21st.dev/@easemize/components/morhic-background",
+ "preview_url": "https://cdn.21st.dev/easemize/morhic-background/default/preview.1749264805432.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 14,
+ "likes": 0,
+ "bookmarks": 80,
+ "created_at": "2025-06-07T02:53:30.176715",
+ "original_prompt": "MorphicBackground is a drop-in component that lets you create a stunning, liquid-gooey animation for your landing pages, hero sections, or anywhere you need a touch of dynamic flair.\nKey Features\n🎨 Effortlessly Customizable: Change the ball color with a single prop (ballColor=\"#ff5733\"). It accepts hex codes, names, RGB—any CSS color.\n🚀 Performance First: The animation is highly optimized. It uses requestAnimationFrame and manipulates DOM elements directly, bypassing React's render cycle to ensure it's silky smooth and won't slow down your app.\n🧩 Zero Dependencies: Besides React, it's completely self-contained.\n🖱️ Click-Through By Design: The component automatically uses a negative z-index and pointer-events-none so it stays in the background and never interferes with your content. Your buttons and links will work without any extra effort.\n✅ Simple to Use: Just import the component and place it in your layout. That's it.",
+ "what_it_does": "A morphic particle background that spawns SVG circle particles from the bottom of the screen every 180ms, each rising with friction and sine-wave horizontal drift while rotating. An SVG 'goo' filter (feGaussianBlur + feColorMatrix) merges nearby particles into organic blobby shapes. Animation pauses when the window loses focus to save resources.",
+ "design_language": "Sticky 'gooey' aesthetic — particles are simple SVG circles (30×30px) but the SVG goo filter makes overlapping particles merge into organic blobs. Default ball color is Google blue (#4285F4); particles scale randomly (0.4-2.4×) and rotate while rising.",
+ "aesthetic": "Gooey morphing particles rising like lava-lamp blobs.",
+ "components_breakdown": [
+  "MorphicBackground — exported component owning particleContainerRef and the rAF loop",
+  "Particle class — manages element, position, friction, scale, sine drift, rotation, and destroy()",
+  "SVG goo filter — feGaussianBlur stdDeviation 12 + feColorMatrix alpha=21 offset=-9",
+  "particleInterval — setInterval spawning a new Particle every 180ms",
+  "isPausedRef — pauses spawning when window blurs"
+ ],
+ "key_features": [
+  "SVG circle particles spawned every 180ms from bottom of screen",
+  "Rising motion with friction + sine-wave horizontal drift",
+  "Per-particle random scale (0.4-2.4×) and rotation direction",
+  "SVG goo filter merges overlapping particles into organic blobs",
+  "Window focus/blur pauses particle spawning (perf optimization)",
+  "Particles destroyed when they leave the top of the screen"
+ ],
+ "interactions": [
+  "Purely ambient — no user interaction"
+ ],
+ "when_to_use": [
+  "Playful or organic backgrounds wanting a lava-lamp aesthetic",
+  "Hero sections with a soft morphing particle effect",
+  "Apps with a fun, approachable brand"
+ ],
+ "when_not_to_use": [
+  "Performance-tight pages (continuous particle spawning + SVG filter)",
+  "Serious or corporate designs where gooey blobs clash",
+  "Accessibility-critical surfaces where motion must be pausable (focus/blur pause only)"
+ ],
+ "accessibility_notes": "Purely decorative — add aria-hidden='true'. The SVG goo filter can be GPU-intensive on large screens. Respect prefers-reduced-motion by skipping particle spawning (not currently implemented).",
+ "customization_guide": "Pass ballColor (hex string, default #4285F4 Google blue) and className for the background layer. The spawn interval (180ms), particle size (30×30px), friction range (1-2), and goo filter strength (stdDeviation 12) are constants in the file.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 166,
+ "tags": [
+  "background-effect",
+  "particles",
+  "goo",
+  "svg-filter",
+  "morphing",
+  "organic",
+  "animated",
+  "tailwind",
+  "playful"
+ ],
+ "similar_components": [
+  "easemize/svg-blob-animation",
+  "easemize/animated-blur-blob-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#4285f4",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "inline-hex"
+  ],
+  "customization_notes": "Contains inline hex colors (#4285f4). Find/replace in source.",
+  "color_count_detected": 1
+ }
+}

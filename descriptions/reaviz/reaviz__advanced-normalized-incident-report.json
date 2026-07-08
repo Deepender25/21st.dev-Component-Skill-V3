@@ -1,0 +1,98 @@
+{
+ "uid": "reaviz/components/reaviz/advanced-normalized-incident-report",
+ "name": "AdvancedNormalizedIncidentReport",
+ "slug": "advanced-normalized-incident-report",
+ "author": "reaviz",
+ "source_path": "components/reaviz/reaviz__advanced-normalized-incident-report.tsx",
+ "url": "https://21st.dev/@reaviz/components/advanced-normalized-incident-report",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-02-24T05:54:33.925424",
+ "original_prompt": null,
+ "what_it_does": "Exports `AdvancedNormalizedIncidentReport`: a SOC-style incident report card with a StackedNormalizedAreaChart (reaviz) showing Threat Intel / DLP / SysLog as 100%-stacked proportions over a 7-day window. Includes a time-period select, color legend, two CountUp-animated summary stats (Critical Incidents, Total Incidents) with trend pills, and a framer-motion staggered detailed-metrics list (Mean Time to Respond, Incident Response Time, Incident Escalation Rate) with custom SVG alert icons.",
+ "design_language": "Modern SOC dashboard card on rounded-3xl white/black surface with a heavy layered shadow stack. Pink/magenta palette (#FAE5F6 / #EE4094 / #BB015A) for the normalized area stack, monospace metric numbers, custom hand-coded SVG alert icons. CSS custom properties theme reaviz tick/gridline colors for light and dark.",
+ "aesthetic": "cybersecurity incident report, 100%-stacked normalized area, magenta palette",
+ "components_breakdown": [
+  "AdvancedNormalizedIncidentReport — default export; full dashboard card",
+  "Header — title + time-period select (7/30/90 days)",
+  "Legend — Threat Intel / DLP / SysLog color chips",
+  "StackedNormalizedAreaChart (reaviz) — 100%-stacked areas with glow line + gradient stops",
+  "Summary stats — CountUp Critical/Total incidents with trend pills",
+  "Detailed metrics list — Mean Time to Respond / Incident Response Time / Incident Escalation Rate with SVG icons + motion fade",
+  "DiamondAlertIcon / CircleAlertIcon / TriangleAlertIcon — custom SVG alert glyphs",
+  "DetailedTrendUpIcon / DetailedTrendDownIcon / SummaryUpArrowIcon / SummaryDownArrowIcon — custom trend SVGs"
+ ],
+ "key_features": [
+  "Stacked normalized (100%) area chart via reaviz",
+  "CountUp animated number roll-up for summary stats",
+  "Framer Motion staggered fade-in for metric rows",
+  "CSS variables (--reaviz-tick-fill / --reaviz-gridline-stroke) for light/dark theming",
+  "Custom inline SVG alert + trend icons",
+  "Time-period select (7/30/90 days) — UI-only state in this example",
+  "Heavy layered drop shadow stack for card depth"
+ ],
+ "interactions": [
+  "Change time-period select → updates local state (data not refetched)",
+  "On mount → metric rows fade/slide in staggered (0 / 0.05 / 0.1s)",
+  "On mount → summary numbers count up from 0 to target over 2.5s"
+ ],
+ "when_to_use": [
+  "SOC dashboards emphasizing proportional composition of incident sources",
+  "100%-stacked time-series visualizations with trend KPIs",
+  "Dark-mode-friendly data-viz cards"
+ ],
+ "when_not_to_use": [
+  "Apps without reaviz + framer-motion + react-countup bundle",
+  "Use cases requiring absolute counts rather than normalized percentages",
+  "Simple single-series charts"
+ ],
+ "accessibility_notes": "Time-period select has aria-label; chart container lacks accessible description and trend pills have no aria-label. Decorative SVG icons are not aria-hidden.",
+ "customization_guide": "Replace `initialMultiDateData` and the INCIDENT_STATS_DATA / DETAILED_METRICS_DATA arrays with real data. Chart colors flow from the CHART_COLOR_SCHEME constant on StackedNormalizedAreaSeries.",
+ "dependencies": {
+  "runtime": [
+   "reaviz",
+   "framer-motion",
+   "react-countup"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 377,
+ "tags": [
+  "area-chart",
+  "stacked-normalized",
+  "incident-report",
+  "security",
+  "soc",
+  "reaviz",
+  "framer-motion",
+  "countup",
+  "data-viz",
+  "dark-mode",
+  "kpi",
+  "trend",
+  "magenta",
+  "svg-icons"
+ ],
+ "similar_components": [
+  "reaviz/area-chart-medium",
+  "reaviz/area-chart-2",
+  "reaviz/detailed-normalized-incident-report"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

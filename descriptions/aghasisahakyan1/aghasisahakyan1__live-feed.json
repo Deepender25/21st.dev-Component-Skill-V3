@@ -1,0 +1,84 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/live-feed",
+ "name": "live-feed",
+ "slug": "live-feed",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__live-feed.tsx",
+ "url": "https://21st.dev/@erikx/components/live-feed",
+ "preview_url": "https://cdn.21st.dev/aghasisahakyan1/live-feed/default/preview.1757031360340.png",
+ "video_url": "https://cdn.21st.dev/aghasisahakyan1/live-feed/default/video.1757031360340.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 23,
+ "likes": 0,
+ "bookmarks": 63,
+ "created_at": "2025-09-05T00:16:04.93631",
+ "original_prompt": "Live Feed Component",
+ "what_it_does": "Renders a live notification feed card that auto-scrolls items every 1.6s by rotating the array (first item moves to end). Each item shows a title (Stripe, Linear, Slack, Sentry), message, and time. Hovering pauses the auto-scroll. The card has a clock at the top, a list of notifications, and a fade gradient at the bottom covering the card title/description.",
+ "design_language": "Soft notification feed card — neutral-100/950 bg with border-primary/5. Inner card is neutral-200/900/50 with rounded-[14px]. Notifications are neutral-300/800 with rounded-md borders. Bottom fade gradient (linear-gradient to top, #0a0a0a or #f5f5f5) creates a focus effect over the card title.",
+ "aesthetic": "Auto-scrolling live notification feed card with hover-to-pause.",
+ "components_breakdown": [
+  "NotificationCenterFeed — main export, manages isHovered + items rotation",
+  "defaultFeed — 4 mock notifications (Stripe, Linear, Slack, Sentry)"
+ ],
+ "key_features": [
+  "Auto-rotation every 1.6s (first item moves to end of array)",
+  "Hover pauses auto-rotation",
+  "Per-item entrance animation (opacity + y with staggered delay)",
+  "Live clock at top showing current time",
+  "Fade gradient at bottom covering card title/description",
+  "Light + dark mode aware (separate fade gradients)",
+  "Configurable cardTitle, cardDescription, feed props"
+ ],
+ "interactions": [
+  "Auto-rotate items every 1.6s",
+  "Hover — pauses rotation",
+  "Mouse leave — resumes rotation"
+ ],
+ "when_to_use": [
+  "Dashboard live feed cards (transactions, mentions, errors)",
+  "Notification center widgets",
+  "Activity stream cards with continuous updates"
+ ],
+ "when_not_to_use": [
+  "Static notification lists (auto-rotation is distracting)",
+  "Apps needing reduced-motion (rotation has no guard)",
+  "Mobile-only contexts (hover pause doesn't work on touch)"
+ ],
+ "accessibility_notes": "Auto-rotating content without aria-live='off' may confuse screen readers. Notifications lack role='list'/'listitem'. The fade gradient may hide content from low-vision users. Consider adding a pause button for keyboard users.",
+ "customization_guide": "Props: cardTitle, cardDescription, feed (array of {id, title, message, time}). Rotation interval (1600ms) is in setInterval. Fade gradient heights (160px) and colors (#0a0a0a dark, #f5f5f5 light) are in className. Card dimensions (350px max, 230px height, 264px width) are hard-coded.",
+ "dependencies": {
+  "runtime": [
+   "@/lib",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 87,
+ "tags": [
+  "card",
+  "notifications",
+  "live-feed",
+  "auto-scroll",
+  "motion",
+  "tailwind",
+  "client-component",
+  "dashboard"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/stacked-alerts",
+  "aghasisahakyan1/animated-list"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

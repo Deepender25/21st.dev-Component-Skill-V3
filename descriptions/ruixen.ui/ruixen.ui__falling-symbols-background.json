@@ -1,0 +1,107 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/falling-symbols-background",
+ "name": "falling-symbols-background",
+ "slug": "falling-symbols-background",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__falling-symbols-background.tsx",
+ "url": "https://21st.dev/@ruixenui/components/falling-symbols-background",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/falling-symbols-background/default/preview.1758446482275.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/falling-symbols-background/default/video.1758446482275.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-21T09:21:26.235752",
+ "original_prompt": null,
+ "what_it_does": "Renders an animated canvas background of falling ASCII-style symbols (default ░▒▓█▌▐) that drift downward at a configurable speed while a periodic glitch randomly swaps characters and colors. Supports devicePixelRatio-aware resizing, a configurable background color, and an optional radial vignette overlay.",
+ "design_language": "Cyber/glitch aesthetic on a near-black #080A12 canvas with translucent white/gray symbols in monospace. A radial-gradient vignette darkens the edges for a focused CRT-screen feel.",
+ "aesthetic": "Matrix-like falling-symbols background, dark and glitchy.",
+ "components_breakdown": [
+  "FallingSymbolsBackground (default export) — canvas component owning grid and letters refs",
+  "setup — measures container, computes char grid and seeds letters array",
+  "animate — requestAnimationFrame loop applying gravity, glitch and redraw",
+  "getRandomChar / getRandomColor — pickers from symbols and symbolColors",
+  "Vignette overlay — optional radial-gradient div"
+ ],
+ "key_features": [
+  "Canvas-based falling-symbols animation with DPR awareness",
+  "Configurable symbols string, fontSize and backgroundColor",
+  "Per-letter color picked from symbolColors array",
+  "Periodic glitch randomly swaps characters and colors at glitchSpeed interval",
+  "glitchIntensity controls what fraction of letters update per tick",
+  "fallSpeed controls downward drift speed",
+  "Resize handler debounces setup at 150ms",
+  "Optional outerVignette via radial-gradient overlay"
+ ],
+ "interactions": [
+  "Animation runs continuously while mounted",
+  "Resize triggers a debounced re-setup of the grid"
+ ],
+ "when_to_use": [
+  "Hero backgrounds with a cyber/glitch theme",
+  "Loading screens wanting ambient motion",
+  "Marketing pages for tech or hacker products",
+  "Login or splash screens with a digital-rain vibe"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical contexts (canvas content is invisible to screen readers)",
+  "Performance-constrained pages (per-frame canvas redraw)",
+  "Apps needing reduced-motion support (no opt-out wired)"
+ ],
+ "accessibility_notes": "The canvas is purely decorative with no role='img' or aria-label, and the animation has no prefers-reduced-motion guard. Authors should add aria-hidden on the canvas and a reduced-motion opt-out to be safe.",
+ "customization_guide": "Pass symbols, symbolColors, fontSize, backgroundColor, glitchSpeed, glitchIntensity, fallSpeed and outerVignette. Tune fallSpeed and glitchIntensity for the desired rhythm. The canvas fills its container so wrap it in a sized parent.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 181,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "animation",
+  "glitch",
+  "matrix",
+  "tailwind",
+  "dark-mode",
+  "cyber",
+  "ambient"
+ ],
+ "similar_components": [
+  "ruixen.ui/wave-background",
+  "ruixen.ai/spotlight-background",
+  "ruixen.ai/glow-tree"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#080a12",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(200,200,200,0.3)",
+    "format": "rgb",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#080a12). Find/replace in source.",
+  "color_count_detected": 2
+ }
+}

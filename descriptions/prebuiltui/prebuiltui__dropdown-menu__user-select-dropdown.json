@@ -1,0 +1,103 @@
+{
+ "uid": "prebuiltui/prebuiltui/dropdown-menu/user-select-dropdown",
+ "name": "dropdown-menu",
+ "slug": "dropdown-menu",
+ "author": "prebuiltui",
+ "source_path": "components/prebuiltui/prebuiltui__dropdown-menu.tsx",
+ "url": "https://21st.dev/@prebuiltui/components/dropdown-menu/user-select-dropdown",
+ "preview_url": "https://cdn.21st.dev/larsen66/dropdown-menu/default/preview.1757565131835.png",
+ "video_url": "https://cdn.21st.dev/larsen66/dropdown-menu/default/video.1757565131835.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 2,
+ "likes": 0,
+ "bookmarks": 11,
+ "created_at": "2025-09-11T04:32:22.943781",
+ "original_prompt": "Here is Dropdown Menu component",
+ "what_it_does": "Despite the slug 'user-select-dropdown', the source renders a country-selector dropdown (Germany, Canada, United States, Russia, India) — not a user / person picker. The trigger (w-44) shows the currently selected value (default 'Select') with a chevron that rotates -90° ↔ 0° on open/close. Clicking the trigger toggles a `<ul>`; selecting an item sets the value and closes the menu. Hover on each item turns the row indigo. Source is otherwise identical to the other dropdown-menu variants in this package.",
+ "design_language": "Minimalist form-control dropdown — white card, gray-300 hairline border, soft shadow-md on the open list, gray-800 text. Single indigo-500 accent on hover. The chevron uses a CSS `transition-transform duration-200` rotate, not an animation library.",
+ "aesthetic": "Plain SaaS select dropdown",
+ "components_breakdown": [
+  "App (default export): renders the trigger button + conditionally-rendered <ul>, manages `isOpen` and `selected` state with `React.useState`, defines `countries` array, and `handleSelect` setter"
+ ],
+ "key_features": [
+  "Controlled dropdown with `isOpen` and `selected` state via `React.useState`",
+  "Five hardcoded countries: Germany, Canada, United States, Russia, India — not users despite the slug",
+  "Trigger chevron rotates -90° ↔ 0° with a 200ms transform transition",
+  "List items hover to `bg-indigo-500 text-white`",
+  "Trigger button has `focus:outline-none` (no focus ring)",
+  "Fixed width `w-44` and `text-sm` typography"
+ ],
+ "interactions": [
+  "Click the trigger button: toggles `isOpen` and rotates the chevron",
+  "Click an item in the open list: sets `selected`, closes the menu",
+  "Hover an item in the open list: row turns indigo with white text"
+ ],
+ "when_to_use": [
+  "Single-select form field with a short list of options (≤10)",
+  "Country / language / region pickers in forms",
+  "Filter or sort controls in dashboards",
+  "Anywhere a compact native-select replacement fits"
+ ],
+ "when_not_to_use": [
+  "When you specifically need a user / person picker with avatars — this file is a plain country selector despite the slug",
+  "Long option lists — there is no scroll container, no search, no virtualisation",
+  "When you need keyboard arrow-key navigation or `aria-expanded` semantics"
+ ],
+ "accessibility_notes": "The trigger has `focus:outline-none` with no replacement focus indicator, which is a keyboard-accessibility regression. There is no `aria-haspopup`, no `aria-expanded`, no `role=\"listbox\"`/`role=\"option\"`, and no `aria-selected`. Keyboard users cannot navigate the list — only mouse clicks work. This is a decorative dropdown, not an accessible select.",
+ "customization_guide": "To actually deliver a user-select dropdown, replace the country list with user objects (name + avatar URL) and render an `<img>` alongside each name in the list. Otherwise, replace the `countries` array with your options list, add click-outside handling via a `useRef` + `useEffect`, and to make it accessible add `aria-haspopup=\"listbox\"`/`aria-expanded={isOpen}` and `role=\"option\"`/`aria-selected` on items.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 38,
+ "tags": [
+  "dropdown",
+  "select",
+  "form",
+  "minimalist",
+  "flat",
+  "hover-animation",
+  "tailwind",
+  "settings",
+  "prebuiltui"
+ ],
+ "similar_components": [
+  "prebuiltui/dropdown-menu",
+  "prebuiltui/dropdown-menu/quick-action-dropdown",
+  "prebuiltui/autocomplete"
+ ],
+ "variants": [
+  {
+   "uid": "prebuiltui/prebuiltui__dropdown-menu",
+   "author": "prebuiltui",
+   "name": "dropdown-menu",
+   "slug": "dropdown-menu",
+   "url": "https://21st.dev/@prebuiltui/components/dropdown-menu",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 3
+  },
+  {
+   "uid": "prebuiltui/prebuiltui__dropdown-menu__quick-action-dropdown",
+   "author": "prebuiltui",
+   "name": "dropdown-menu",
+   "slug": "dropdown-menu",
+   "url": "https://21st.dev/@prebuiltui/components/dropdown-menu/quick-action-dropdown",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 0
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

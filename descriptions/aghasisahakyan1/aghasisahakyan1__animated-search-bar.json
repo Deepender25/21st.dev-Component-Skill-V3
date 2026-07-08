@@ -1,0 +1,93 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/animated-search-bar",
+ "name": "animated-search-bar",
+ "slug": "animated-search-bar",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__animated-search-bar.tsx",
+ "url": "https://21st.dev/@erikx/components/animated-search-bar",
+ "preview_url": "https://cdn.21st.dev/nubmaster4568/animated-search-bar/default/preview.1747126579206.png",
+ "video_url": "https://cdn.21st.dev/nubmaster4568/animated-search-bar/default/video.1747126579206.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 114,
+ "likes": 0,
+ "bookmarks": 203,
+ "created_at": "2025-05-13T08:56:25.680324",
+ "original_prompt": "Animated Search Bar with gooey effect  ",
+ "what_it_does": "A two-step search bar: initially a 100px 'Search' button, on click it morphs to a 180px input with a separated search icon. As the user types (debounced 500ms), results drop down with a gooey blur+scale animation. The gooey SVG filter (feGaussianBlur + feColorMatrix) creates a sticky metaball effect on results; Safari/iOS Chrome falls back to no-goo mode.",
+ "design_language": "Gooey metaball search — dark theme with cyan dot indicators, info-icon-prefixed result rows, and SVG goo filter (feGaussianBlur stdDeviation=5 + feColorMatrix alpha=18/-15). The button morphs via framer-motion width/x animation. Loading state swaps the search icon for a spinning 8-spoke loader.",
+ "aesthetic": "Gooey metaball animated search bar with debounced dropdown results.",
+ "components_breakdown": [
+  "GooeySearchBar — main export, manages step/searchText/searchData/isLoading state",
+  "GooeyFilter — hidden SVG with feGaussianBlur + feColorMatrix goo filter definition",
+  "SearchIcon — motion.svg search magnifier with blur entrance",
+  "LoadingIcon — 8-line radial spinner SVG",
+  "InfoIcon — motion.svg info circle that fades in per result",
+  "useDebounce — 500ms debounce hook for searchText",
+  "isUnsupportedBrowser — detects Safari/iOS Chrome to disable goo"
+ ],
+ "key_features": [
+  "Two-step morph: collapsed 'Search' button → expanded input + separated icon",
+  "SVG goo filter for sticky metaball result animation",
+  "Debounced search (500ms) with mock 500ms fetch delay",
+  "Spring-based result entrance (y/scale/blur with per-index delay)",
+  "Safari/iOS Chrome detection to disable goo (graceful degradation)",
+  "Loading spinner swaps in during search",
+  "13-item dummy data set (React, Vue, Svelte, Next.js, etc.)"
+ ],
+ "interactions": [
+  "Click 'Search' button — morphs to input + icon, focuses input",
+  "Type — debounced 500ms, then filters dummyData",
+  "Hover result — subtle 1.02x scale",
+  "Click outside (no handler) — stays expanded"
+ ],
+ "when_to_use": [
+  "Hero/command-palette search where the morph animation is a delight",
+  "Marketing sites wanting a 'magical' search experience",
+  "Portfolio pieces demonstrating SVG filter animation"
+ ],
+ "when_not_to_use": [
+  "Production search (current data is hard-coded dummy)",
+  "Accessibility-critical search (no keyboard navigation of results)",
+  "Safari-heavy audiences (goo is disabled there)"
+ ],
+ "accessibility_notes": "Input has aria-label='Search input'. Results container has role=listbox + aria-label, individual results have role=option. The morph button has role=button. No keyboard arrow navigation through results. No aria-live for result count.",
+ "customization_guide": "Replace `dummyData` with your search source. Adjust `useDebounce` delay (500ms) for faster/slower search. The goo filter parameters (stdDeviation=5, alpha=18/-15) can be tuned for different stickiness. Button variants (buttonVariants) define step1/step2 width/x positions. CSS classes (.wrapper, .search-btn, etc.) are expected in an external stylesheet.",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 459,
+ "tags": [
+  "search",
+  "gooey",
+  "metaball",
+  "svg-filter",
+  "framer-motion",
+  "morph",
+  "debounce",
+  "command-palette",
+  "tailwind",
+  "dark",
+  "client-component"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/animated-comman-menu",
+  "21stdev/agent-chat"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

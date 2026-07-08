@@ -1,0 +1,95 @@
+{
+ "uid": "jaivardhandalal/components/jaivardhandalal/toast-notification",
+ "name": "toast-notification",
+ "slug": "toast-notification",
+ "author": "jaivardhandalal",
+ "source_path": "components/jaivardhandalal/jaivardhandalal__toast-notification.tsx",
+ "url": "https://21st.dev/@jaivardhandalal/components/toast-notification",
+ "preview_url": "https://cdn.21st.dev/jaivardhandalal/toast-notification/default/preview.1775789270765.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 5,
+ "created_at": "2026-04-10T02:47:54.693143",
+ "original_prompt": "A lightweight, highly accessible toast system built with React and Tailwind CSS. Unlike standard toast libraries, this component uses primitive composition (ToastTitle, ToastDescription, etc.), giving you total control over the layout.\n\n16+ Animation Combos: Supports slide, fade, and zoom variants with mirrored entry/exit physics.\n\nSmart Lifecycle: Imperative animation handling ensures smooth exits even when auto-dismissing.\n\nAdaptive Styling: Full support for dark/light modes using semantic CSS variables.\n\nAccessible: Built with aria-live regions and proper role=\"alert\" attributes for screen readers.\n\nProgress Tracking: Includes a visual countdown bar for auto-dismissible notifications.",
+ "what_it_does": "A primitive-composition toast system with a ToastProvider context that exposes toast() and dismiss() helpers, capped at 5 simultaneous toasts and auto-dismissed after 4 seconds. The Toaster renders a fixed bottom-right viewport stacking Toast items, each with a left-border color variant, optional variant icon, title, description, close button, and a thin progress bar that shrinks over the toast duration. Five variants (default, success, error, warning, info) ship with inline SVG icons.",
+ "design_language": "shadcn-flavored tokens — bg-card text-card-foreground surfaces, rounded-xl cards with border-l-4 variant accents, muted-foreground meta text, and slide-in-from-bottom-2 + fade-in entrance animations. The progress bar uses a custom @keyframes toast-shrink that animates width from 100% to 0% over the toast duration.",
+ "aesthetic": "Modern SaaS notification system, shadcn-composable primitives.",
+ "components_breakdown": [
+  "ToastProvider — context provider exposing toast(), dismiss(), and the toasts array",
+  "useToast — hook returning the context value (throws if used outside provider)",
+  "Toaster — drop-in viewport that renders all queued toasts with icons, close button, and progress bar",
+  "Toast — li element with role=alert, aria-live=assertive, variant-driven left border",
+  "ToastIcon, ToastContent, ToastTitle, ToastDescription, ToastClose, ToastProgress, ToastViewport — composable primitives",
+  "toastIcons — variant-to-SVG icon map for success/error/warning/info",
+  "Component — demo wrapper that composes ToastProvider + Toaster"
+ ],
+ "key_features": [
+  "Primitive composition model lets you fully control toast layout",
+  "Five variants (default, success, error, warning, info) with inline SVG icons",
+  "Auto-dismiss after TOAST_DURATION (4000ms) with a shrinking progress bar",
+  "Caps concurrent toasts at 5, dropping oldest when exceeded",
+  "Accessible: role=alert, aria-live regions, aria-label on close button",
+  "Custom @keyframes toast-shrink animation injected via inline <style>"
+ ],
+ "interactions": [
+  "Call toast(variant, title, description) to push a new notification",
+  "Click the close button (X) to dismiss a toast early",
+  "Toasts auto-dismiss after 4 seconds",
+  "Toasts slide in from bottom-2 and fade in"
+ ],
+ "when_to_use": [
+  "Form submission success/error feedback",
+  "Background job completion notifications",
+  "In-app confirmation messages that should not block the UI",
+  "Apps wanting a controlled, accessible toast system without a heavy dependency"
+ ],
+ "when_not_to_use": [
+  "Critical alerts that require user acknowledgement (modals are better)",
+  "Apps already using sonner, react-hot-toast, or radix-toast",
+  "Persistent log/diagnostic feeds (toasts are ephemeral by design)"
+ ],
+ "accessibility_notes": "Each Toast is role=alert with aria-live=assertive and aria-atomic=true, the viewport has role=region with aria-live=polite and an aria-label, and the close button has aria-label='Dismiss notification'. Icons are marked aria-hidden. The assertive aria-live on each toast may be too aggressive for non-urgent notifications.",
+ "customization_guide": "Variant styling lives in variantStyles and toastIcons; add new variants by extending both maps. TOAST_DURATION is a const that controls both auto-dismiss and progress bar timing — adjust in one place. The viewport position (bottom-5 right-5) and width (w-80) are hard-coded in ToastViewport's className and can be overridden via the className prop.",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 263,
+ "tags": [
+  "toast",
+  "notification",
+  "accessibility",
+  "aria-live",
+  "shadcn",
+  "composition",
+  "variants",
+  "progress-bar",
+  "context",
+  "dark-mode",
+  "tailwind",
+  "ui-primitive",
+  "alert"
+ ],
+ "similar_components": [
+  "shadcn/sonner",
+  "shadcn/toast"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

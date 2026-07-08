@@ -1,0 +1,99 @@
+{
+ "uid": "ln-dev7/components/ln-dev7/issue-grid",
+ "name": "issue-grid",
+ "slug": "issue-grid",
+ "author": "ln-dev7",
+ "source_path": "components/ln-dev7/ln-dev7__issue-grid.tsx",
+ "url": "https://21st.dev/@ln-dev7/components/issue-grid",
+ "preview_url": "https://cdn.21st.dev/ln-dev7/issue-grid/default/preview.png",
+ "video_url": "",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 6,
+ "likes": 0,
+ "bookmarks": 29,
+ "created_at": "2025-06-08T16:49:48.269085",
+ "original_prompt": "Here is IssueGrid component",
+ "what_it_does": "A Linear-style draggable issue card. Renders an issue with priority icon + identifier, status icon, title, label badges with colored dots, optional project badge, created date (formatted via date-fns), and assignee avatar (or UserCircle placeholder). Supports drag-and-drop via react-dnd with a custom drag preview layer, and right-click context menu (Rename/Duplicate/Delete) via a custom indevui ContextMenu.",
+ "design_language": "Linear-style issue card — rounded-md border, p-3, shadow-xs, line-clamp-2 title, hairline label pills with colored dots. CustomDragLayer renders a fixed-position preview at the cursor during drag. The card uses a custom indevui ContextMenu (not stock shadcn) for right-click actions.",
+ "aesthetic": "Linear-style draggable issue card with custom drag preview and context menu",
+ "components_breakdown": [
+  "IssueGrid: forwardRef default-exported draggable card with context menu",
+  "IssueCardContent: internal FC rendering priority/identifier, status, title, labels, project, date, assignee",
+  "IssueDragPreview: internal FC rendering a preview card used by the drag layer",
+  "CustomDragLayer: exported component rendering the fixed-position drag preview via useDragLayer",
+  "Issue / User / Label / Project: exported TypeScript interfaces for issue data shape",
+  "IssueDragType: exported constant 'ISSUE' for react-dnd drag type"
+ ],
+ "key_features": [
+  "Linear-style issue card with priority/identifier/status/title/labels/project/date/assignee",
+  "Drag-and-drop via react-dnd (useDrag, useDrop) with type 'ISSUE'",
+  "Custom drag preview layer (CustomDragLayer) using getEmptyImage to hide default preview",
+  "Custom indevui ContextMenu on right-click (Rename / Duplicate / Delete)",
+  "Label badges with colored dots via inline backgroundColor",
+  "Optional project badge with icon",
+  "Assignee avatar with UserCircle fallback",
+  "Opacity 0.5 and cursor:grabbing while dragging",
+  "Date formatted via date-fns format()",
+  "layoutId for animated card transitions"
+ ],
+ "interactions": [
+  "Drag the card: opacity drops to 0.5, custom preview follows cursor",
+  "Right-click: opens context menu with Rename/Duplicate/Delete"
+ ],
+ "when_to_use": [
+  "Kanban or grid issue trackers",
+  "Linear/Notion-style project management boards",
+  "Anywhere a draggable issue card with rich metadata fits",
+  "Apps already using react-dnd and a custom context menu"
+ ],
+ "when_not_to_use": [
+  "Apps without react-dnd and react-dnd-html5-backend installed",
+  "Cases needing simple static issue cards (overkill)",
+  "Apps not using the indevui ContextMenu primitive"
+ ],
+ "accessibility_notes": "Drag-and-drop via react-dnd is mouse-only — keyboard users cannot reorder. Context menu items are real items with text labels. Avatars have alt text and initials fallback. No aria-grabbed or keyboard reorder support — significant a11y gap for the drag interaction.",
+ "customization_guide": "issue (Issue) and HTMLAttributes are props. The Issue shape includes identifier, title, status{icon}, priority{icon}, labels[{name,color}], project{name,icon}, assignee{name,avatarUrl}, createdAt. Context menu actions (Rename/Duplicate/Delete) have no handlers wired — wrap with your own logic. CustomDragLayer is exported separately and must be rendered once at the app root.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "react-dnd",
+   "react-dnd-html5-backend",
+   "date-fns",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 200,
+ "tags": [
+  "issue-card",
+  "kanban",
+  "drag-and-drop",
+  "react-dnd",
+  "context-menu",
+  "shadcn",
+  "tailwind",
+  "use-client",
+  "framer-motion",
+  "lucide-react",
+  "linear-style",
+  "date-fns"
+ ],
+ "similar_components": [
+  "ln-dev7/issue-context-menu",
+  "ln-dev7/visualize-booking",
+  "ln-dev7/member-list"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

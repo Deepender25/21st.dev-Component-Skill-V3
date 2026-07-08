@@ -1,0 +1,93 @@
+{
+ "uid": "Codehagen/components/Codehagen/floating-action-panel",
+ "name": "FloatingActionPanelRoot",
+ "slug": "floating-action-panel",
+ "author": "Codehagen",
+ "source_path": "components/Codehagen/Codehagen__floating-action-panel.tsx",
+ "url": "https://21st.dev/@Codehagen/components/floating-action-panel",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A composable floating action panel system that opens a small popover-style panel anchored below a trigger button. Two modes — 'actions' and 'note' — share a single layoutId so the trigger morphs into the panel on open (framer-motion shared-layout animation). The panel closes on outside click or Escape. Includes a built-in form/textarea for the note mode that submits via a callback.",
+ "design_language": "Minimal zinc-on-white (or zinc-on-zinc-950 in dark mode) panel with rounded-md corners, shadow-lg and a 4px backdrop blur on the page behind. The shared-layout transition (0.4s spring with 0.1 bounce) makes the trigger 'expand' into the panel. Buttons inside the panel use a subtle bg-zinc-100 hover. The whole system is wired through a React context provider.",
+ "aesthetic": "Linear/Notion-style floating action menu; modern SaaS quick-action popover.",
+ "components_breakdown": [
+  "FloatingActionPanelRoot — context provider, accepts a render-prop child receiving the context",
+  "FloatingActionPanelTrigger — button that opens the panel at its bounding rect, sets title and mode",
+  "FloatingActionPanelContent — animated panel that appears below the trigger; closes on outside-click/Escape",
+  "FloatingActionPanelButton — full-width action button inside the panel",
+  "FloatingActionPanelForm — wraps content in a <form>, fires onSubmit with the note text",
+  "FloatingActionPanelTextarea — controlled textarea wired to the context's note state"
+ ],
+ "key_features": [
+  "Two modes ('actions' and 'note') with separate triggers that share layoutId",
+  "Shared-layout morph from trigger to panel via framer-motion",
+  "Closes on outside-click (mousedown listener) and Escape (keydown listener)",
+  "Backdrop blur (4px) over the page when open",
+  "Spring transition (0.4s, bounce 0.1) tuned for snappy panel open/close",
+  "React context + useId for safe panel/trigger ID pairing",
+  "Note mode includes a controlled textarea and form submit flow",
+  "MotionConfig at the root ensures consistent transition timing across children"
+ ],
+ "interactions": [
+  "Click trigger — opens the panel anchored below the trigger's bounding rect",
+  "Click outside the panel — closes it",
+  "Press Escape — closes the panel",
+  "Hover panel button — subtle background tint",
+  "Tap panel button — whileTap scale 0.98",
+  "Submit form (note mode) — calls onSubmit with the note text and closes"
+ ],
+ "when_to_use": [
+  "Quick-action menus on list items (edit, delete, add note)",
+  "Inline note-taking popovers in CRMs or task managers",
+  "Anywhere a small floating panel with shared-layout morph fits",
+  "Mobile-friendly action menus that need outside-click-to-close"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion installed",
+  "Cases needing a full-screen modal — this is a small floating panel only",
+  "Forms requiring complex validation — the built-in form is a single textarea submit"
+ ],
+ "accessibility_notes": "The panel uses a mousedown listener for outside-click close, which may not fire for keyboard users — but Escape is wired for keyboard close. The trigger is a motion.button so it's focusable and Enter/Space-activated. No focus trap is implemented — focus isn't moved into the panel on open. Consider adding initial focus to the textarea (it does auto-focus via autoFocus).",
+ "customization_guide": "Pick 'actions' or 'note' mode per trigger. The panel content (children of FloatingActionPanelContent) is fully custom — use FloatingActionPanelButton for action mode or FloatingActionPanelForm + FloatingActionPanelTextarea for note mode. The spring transition (0.4s, bounce 0.1) is in the TRANSITION constant. Trigger and panel classes are in their respective className strings — override via the className prop.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 271,
+ "tags": [
+  "floating-panel",
+  "popover",
+  "context-api",
+  "framer-motion",
+  "shared-layout",
+  "outside-click",
+  "escape-key",
+  "actions-menu",
+  "note-input",
+  "saas"
+ ],
+ "similar_components": [
+  "Codehagen/popover"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

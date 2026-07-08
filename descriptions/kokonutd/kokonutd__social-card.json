@@ -1,0 +1,90 @@
+{
+ "uid": "kokonutd/components/kokonutd/social-card",
+ "name": "SocialCard",
+ "slug": "social-card",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__social-card.tsx",
+ "url": "https://21st.dev/@kokonutd/components/social-card",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/social-card.png",
+ "video_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/social-card.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 121,
+ "likes": 14,
+ "bookmarks": 155,
+ "created_at": "2025-01-08T14:08:31.001693",
+ "original_prompt": "A modern, interactive social media card component with engagement features. Supports dark mode, animations, and customizable content.",
+ "what_it_does": "Renders a Twitter/Threads-style social card with author (avatar + name + @username · timeAgo) + MoreHorizontal button, content text, an optional link-preview block (icon + title + description), and an engagement row: Heart/like (toggle + count, rose-600 when liked, fill + scale 1.1×), MessageCircle/comment (count), Share2/share (count), and Bookmark (toggle, yellow-500 + bg when saved, fill + scale). Internal state manages isLiked/isBookmarked/likes; external callbacks fire on each action.",
+ "design_language": "Clean shadcn-style social card — white/zinc-900 surface, hairline zinc-200/zinc-800 dividers, rounded-3xl, shadow-xl, ring-2 ring-white/dark:ring-zinc-880 on avatar. Engagement icons use rose-600 (like), blue-500 (comment hover), green-500 (share hover), yellow-500 (bookmark) accent colors.",
+ "aesthetic": "Twitter/Threads-style social card with toggle-able like/bookmark and counts.",
+ "components_breakdown": [
+  "SocialCard (named export) — accepts author/content/engagement props + onLike/onComment/onShare/onBookmark/onMore callbacks; manages isLiked/isBookmarked/likes internal state",
+  "Author shape — name?/username?/avatar?/timeAgo?",
+  "Content shape — text? + optional link { title?, description?, icon? }",
+  "Engagement shape — likes?/comments?/shares?/isLiked?/isBookmarked?"
+ ],
+ "key_features": [
+  "Author row: avatar (ring-2 ring-white dark:ring-zinc-880) + name + @username · timeAgo + MoreHorizontal menu button",
+  "Content text + optional link-preview block (icon chip + title + description in a bordered rounded-2xl)",
+  "Like button: toggles isLiked, increments/decrements likes count, Heart fills + scales 1.1× + text turns rose-600",
+  "Comment button: MessageCircle + count, blue-500 hover",
+  "Share button: Share2 + count, green-500 hover",
+  "Bookmark button: toggles isBookmarked, Bookmark fills + scales 1.1× + text/bg turns yellow-500",
+  "External callbacks fire on each action (onLike/onComment/onShare/onBookmark/onMore)",
+  "Full light + dark mode"
+ ],
+ "interactions": [
+  "Click Heart — toggles like (state + count + visual)",
+  "Click Bookmark — toggles bookmark (state + visual)",
+  "Click MessageCircle — fires onComment",
+  "Click Share2 — fires onShare",
+  "Click MoreHorizontal — fires onMore"
+ ],
+ "when_to_use": [
+  "Social feed cards (Twitter/Threads/LinkedIn style)",
+  "Activity feed items with like/comment/share",
+  "Bookmark-able content cards"
+ ],
+ "when_not_to_use": [
+  "Apps without lucide-react + cn utility",
+  "Pages needing real-time engagement counts (the like count is local state — sync with your backend)"
+ ],
+ "accessibility_notes": "All engagement buttons are real <button type='button'>. Avatar img has alt=author.name. Headings use h3/h4. No aria-pressed on the toggle buttons (like/bookmark) — state isn't announced. Icon-only buttons (More, Bookmark) lack aria-labels. Color contrast is good.",
+ "customization_guide": "Pass author {name, username, avatar, timeAgo}, content {text, link? {title, description, icon}}, engagement {likes, comments, shares, isLiked, isBookmarked}, and onLike/onComment/onShare/onBookmark/onMore callbacks. The like/bookmark state is internal (initialized from engagement) — for controlled state, lift it up and pass new props. Accent colors (rose-600, blue-500, green-500, yellow-500) are Tailwind utilities — swap to recolor. Link-preview icon is a ReactNode — pass any lucide icon.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 193,
+ "tags": [
+  "social-card",
+  "twitter",
+  "engagement",
+  "like",
+  "bookmark",
+  "comment",
+  "share",
+  "tailwind",
+  "dark-mode",
+  "feed"
+ ],
+ "similar_components": [
+  "kokonutd/x-gradient-card",
+  "kokonutd/chat-card",
+  "kokonutd/activity-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

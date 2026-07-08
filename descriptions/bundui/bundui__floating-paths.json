@@ -1,0 +1,98 @@
+{
+ "uid": "bundui/components/bundui/floating-paths",
+ "name": "floating-paths",
+ "slug": "floating-paths",
+ "author": "bundui",
+ "source_path": "components/bundui/bundui__floating-paths.tsx",
+ "url": "https://21st.dev/@bundui/components/floating-paths",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-bleed SVG background of 36 curved paths that animate their pathLength and pathOffset continuously, creating a flowing ribbon effect. The paths are procedurally generated with offset coordinates based on a position multiplier, and each one has a slightly different stroke width and opacity for depth. Children render on top in a relative layer.",
+ "design_language": "Generative line-art backdrop — 36 bezier ribbons flowing in unison, with stroke widths and opacities ramping from faint to bold. The dark-mode-aware currentColor (slate-950 / white) keeps the effect subtle against any background.",
+ "aesthetic": "Elegant flowing SVG ribbon background",
+ "components_breakdown": [
+  "FloatingPathsBackground (named export): outer relative container with an absolute SVG layer and children overlay",
+  "paths array: 36 procedurally generated path objects with d (coords offset by i × position), color, and width",
+  "motion.path per ribbon: animates pathLength 0.3→1, opacity [0.3, 0.6, 0.3], pathOffset [0, 1, 0] infinitely"
+ ],
+ "key_features": [
+  "36 procedurally generated bezier paths with depth-graded opacity",
+  "Continuous pathLength + pathOffset + opacity animation per path",
+  "Random per-path duration (20-30s) for organic desynchronization",
+  "Dark-mode aware via currentColor (text-slate-950 dark:text-white)",
+  "Children render in a relative layer above the SVG",
+  "Pointer-events disabled on the SVG layer"
+ ],
+ "interactions": [
+  "No user interactions — purely an ambient animated background"
+ ],
+ "when_to_use": [
+  "Hero or section backgrounds needing elegant motion without imagery",
+  "Editorial sites that want a refined alternative to gradient meshes",
+  "Product launch pages with a calm, premium feel"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained pages — 36 simultaneously animating SVG paths can be heavy",
+  "Apps that need readable text over the background (low contrast for small text)",
+  "Contexts where prefers-reduced-motion matters (no guard implemented)"
+ ],
+ "accessibility_notes": "The SVG layer is marked pointer-events-none, but not aria-hidden, so screen readers may try to read the path data. Add aria-hidden='true' to the SVG and respect prefers-reduced-motion by disabling the pathLength animation.",
+ "customization_guide": "Pass a position number (controls how far paths spread) and any className. The 36-path count is hard-coded — edit the Array.from length to add or remove paths. The path coordinates formula is in the paths map; tweak it for different curve shapes.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 63,
+ "tags": [
+  "background",
+  "svg",
+  "paths",
+  "motion",
+  "ribbons",
+  "generative",
+  "line-art",
+  "animation",
+  "tailwind",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "bundui/geometric",
+  "magicui/aurora"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "text-slate-950",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses Tailwind color classes (text-slate-950). Find/replace these strings in the source.",
+  "color_count_detected": 1
+ }
+}

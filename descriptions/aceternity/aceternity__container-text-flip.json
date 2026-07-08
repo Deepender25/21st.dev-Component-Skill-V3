@@ -1,0 +1,86 @@
+{
+ "uid": "aceternity/components/aceternity/container-text-flip",
+ "name": "container-text-flip",
+ "slug": "container-text-flip",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__container-text-flip.tsx",
+ "url": "https://21st.dev/@aceternity/components/container-text-flip",
+ "preview_url": "https://cdn.21st.dev/larsen66/container-text-flip/default/preview.1750553127277.png",
+ "video_url": "https://cdn.21st.dev/larsen66/container-text-flip/default/video.1750553127277.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 110,
+ "likes": 0,
+ "bookmarks": 213,
+ "created_at": "2025-06-22T00:45:31.010056",
+ "original_prompt": "Here is Container Text Flip component",
+ "what_it_does": "Cycles through a words array (default ['better','modern','beautiful','awesome']) every 3 seconds, animating the container's width to fit the new word and rendering each letter as a blur-in span with a per-letter stagger. The container has a linear-gradient bg with inset shadows that give it a pill/plate look; dark mode swaps the gradient and shadow tokens.",
+ "design_language": "Inline plate/pill text: linear-gradient(#f3f4f6→#e5e7eb) background with inset bottom + ring shadows for a tactile chip feel. Dark mode inverts to a gray-700→gray-800 gradient with a blue-tinted inset ring. The text is text-4xl md:text-7xl font-bold centered, and the container's width animates via framer-motion layout.",
+ "aesthetic": "animated headline word-rotator, marketing hero tagline",
+ "components_breakdown": [
+  "ContainerTextFlip — main export; owns currentWordIndex, width, and the 3s interval",
+  "ContainerTextFlipProps — words, interval, className, textClassName, animationDuration",
+  "updateWidthForWord — measures textRef.scrollWidth + 30 padding to set the container width",
+  "ContainerTextFlipDemo — default export demo with words ['better','modern','Tyler Durden','awesome']"
+ ],
+ "key_features": [
+  "Auto-cycles words every interval (default 3000ms)",
+  "Container width animates to fit each new word (layout animation)",
+  "Per-letter blur-in: opacity 0→1, filter blur(10px)→blur(0px) with 0.02s/letter stagger",
+  "Light + dark gradient and inset shadow tokens baked in",
+  "useId guarantees unique layoutId per instance for shared-layout transitions"
+ ],
+ "interactions": [
+  "Automatic word flip every interval — no user interaction",
+  "Each flip re-renders letters with blur-in stagger"
+ ],
+ "when_to_use": [
+  "Hero headlines that rotate adjectives ('Build something better/modern/beautiful')",
+  "Marketing taglines that emphasize a series of value props",
+  "Landing pages with a single bold rotating word"
+ ],
+ "when_not_to_use": [
+  "Body copy or long phrases — designed for 1-3 words",
+  "Apps that must respect prefers-reduced-motion (continuous auto-rotation, no guard)"
+ ],
+ "accessibility_notes": "The cycling word is rendered in a <p>, but there is no aria-live region announcement, so screen-reader users may miss the rotation. The auto-flip has no reduced-motion opt-out.",
+ "customization_guide": "Pass a words array, an interval (ms), and optional className/textClassName. The animationDuration (default 700ms) tunes the per-flip transition. The 30px width padding in updateWidthForWord can be adjusted for tighter or looser fit.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 118,
+ "tags": [
+  "text-animation",
+  "word-rotator",
+  "headline",
+  "framer-motion",
+  "layout-animation",
+  "marketing",
+  "hero",
+  "dark-mode",
+  "blur-in",
+  "auto-rotate"
+ ],
+ "similar_components": [
+  "aceternity/colourful-text",
+  "aceternity/text-hover-effect",
+  "aceternity/squiggly-underline"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

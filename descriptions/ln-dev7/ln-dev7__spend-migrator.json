@@ -1,0 +1,95 @@
+{
+ "uid": "ln-dev7/components/ln-dev7/spend-migrator",
+ "name": "spend-migrator",
+ "slug": "spend-migrator",
+ "author": "ln-dev7",
+ "source_path": "components/ln-dev7/ln-dev7__spend-migrator.tsx",
+ "url": "https://21st.dev/@ln-dev7/components/spend-migrator",
+ "preview_url": "https://cdn.21st.dev/ln-dev7/spend-migrator/default/preview.png",
+ "video_url": "",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 2,
+ "likes": 0,
+ "bookmarks": 30,
+ "created_at": "2025-06-08T22:19:39.796997",
+ "original_prompt": "Here is spend migrator component",
+ "what_it_does": "A spend-migration card showing a grid of site logos that users select to migrate their card. Tracks selected sites, computes current vs total spend (with NumberFlow animated currency), shows a CreditCard visual with a progress bar reflecting selection percentage, and a 'Migrate my spend' CTA. Clicking the CTA opens a modal (shared layoutId='modal') showing only the selected sites; clicking the modal closes it.",
+ "design_language": "SaaS spend-migration tool — white rounded-3xl card with a 2/4-column logo grid, gray-900 border on selected sites with a black circular check indicator, an estimated-spend row with NumberFlow currency count-up and a HelpCircle, a small CreditCard visual with a black progress bar, and a pill 'Migrate my spend' CTA (disabled until at least one site is selected). Framer Motion layout animations morph the card into a modal via shared layoutId='modal'.",
+ "aesthetic": "SaaS spend-migration card with logo grid, animated spend counter, and morphing modal",
+ "components_breakdown": [
+  "SpendMigrator: forwardRef default-exported component managing selectedSites and openModal state",
+  "CreditCard: internal motion.div rendering a credit card visual with a progress bar (0-100% width)",
+  "SpendMigratorSite / SpendMigratorProps: exported TypeScript types"
+ ],
+ "key_features": [
+  "2/4-column responsive grid of site logos with name + border toggle on selection",
+  "Select All / Unselect All toggle",
+  "Per-site black circular check indicator (AnimatePresence-driven)",
+  "NumberFlow animated currency count-up for currentSpend",
+  "Static totalSpend display next to currentSpend",
+  "CreditCard visual with black progress bar reflecting selection percentage",
+  "'Migrate my spend' pill CTA (disabled until at least one site selected)",
+  "Shared layoutId='modal' morphs the card into a modal showing only selected sites",
+  "Shared layoutId='site-{name}' morphs individual site cards between grid and modal",
+  "Click modal: closes and morphs back to the card"
+ ],
+ "interactions": [
+  "Click a site: toggles selection, updates spend counter and credit-card progress",
+  "Click Select All / Unselect All: selects/deselects all sites",
+  "Click 'Migrate my spend' (when enabled): opens modal via shared layoutId morph",
+  "Click the modal: closes it and morphs back"
+ ],
+ "when_to_use": [
+  "SaaS spend-migration or consolidation tools",
+  "Subscription audit cards",
+  "Anywhere a multi-select site grid with animated spend counter and morphing modal fits",
+  "Marketing pages promoting card-migration services"
+ ],
+ "when_not_to_use": [
+  "Dark-mode apps (hardcoded bg-white, gray text)",
+  "Apps avoiding Framer Motion and @number-flow/react",
+  "Cases needing real payment integration (this is a UI demo)"
+ ],
+ "accessibility_notes": "Sites are divs with onClick — not keyboard-accessible. 'Migrate my spend' is a real motion.button with disabled state. Select All is a real button. Modal close is via click on the modal itself (no Escape handler, no close button). No aria-live for the spend counter. Significant a11y gaps.",
+ "customization_guide": "sites (SpendMigratorSite[] with name, logo, price) and HTMLAttributes are props. The 2/4-column grid is fixed in classes. The CreditCard details (05/26, 111, 4242...) are hardcoded. Shared layoutIds ('modal', 'site-{name}') drive the morph — preserve them when refactoring.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "@number-flow/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 223,
+ "tags": [
+  "spend-migrator",
+  "saas",
+  "card",
+  "selection",
+  "number-flow",
+  "framer-motion",
+  "tailwind",
+  "lucide-react",
+  "layout-animation",
+  "modal",
+  "marketing"
+ ],
+ "similar_components": [
+  "ln-dev7/pricing-interaction",
+  "ln-dev7/auto-layout-card",
+  "ln-dev7/dynamic-action"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

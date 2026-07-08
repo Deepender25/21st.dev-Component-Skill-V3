@@ -1,0 +1,92 @@
+{
+ "uid": "tonyzebastian/components/tonyzebastian/chat-interface",
+ "name": "chat-interface",
+ "slug": "chat-interface",
+ "author": "tonyzebastian",
+ "source_path": "components/tonyzebastian/tonyzebastian__chat-interface.tsx",
+ "url": "https://21st.dev/@tonyzebastian/components/chat-interface",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-09T23:00:00",
+ "original_prompt": null,
+ "what_it_does": "Renders an automated chat interface that plays back a scripted conversation between two people, with messages appearing sequentially, each preceded by an optional animated loader (bouncing dots). Supports three message types: text, image (with onLoad detection), and text-with-links (with clickable link badges). Messages are grouped by sender with avatars shown on the last message of each group, and the conversation can auto-restart on completion. Auto-scrolls to bottom via MutationObserver.",
+ "design_language": "Messaging-app chat interface — left/right aligned bubbles with rounded corners (one corner sharp for the speaker side), per-side configurable colors and borders, avatar circles with white border, and a top gradient fade overlay for visual depth. Loader is three bouncing dots (Framer Motion animated). Link badges are pill-shaped with Link2 icons.",
+ "aesthetic": "chat interface, automated conversation, messaging UI",
+ "components_breakdown": [
+  "ChatComponent — main component with sequential message playback, auto-scroll, and auto-restart",
+  "MessageWrapper — per-message wrapper handling loader/visibility timing, avatar, and username grouping",
+  "MessageBubble — bubble with text/image/text-with-links content types and loader-to-content transition",
+  "MessageLoader — three bouncing dots loader (memoized)",
+  "LinkBadge — pill-shaped link with Link2 icon (memoized)",
+  "hexToRgba — color utility for the top gradient overlay"
+ ],
+ "key_features": [
+  "Sequential message playback with per-message loader delays",
+  "Three message types: text, image (with onLoad), text-with-links",
+  "Per-side chat styling (background, text color, border, name color)",
+  "Avatar grouping (shown on last message of each sender group)",
+  "Auto-scroll via MutationObserver on the container",
+  "Auto-restart with configurable delay (forces remount via key)",
+  "Configurable container size, background, loader dot color, link bubble style",
+  "Top gradient fade overlay for visual depth"
+ ],
+ "interactions": [
+  "Mount: messages appear sequentially with loader-then-content timing",
+  "Image load: bubble waits for image onLoad before marking complete",
+  "Auto-scroll: container scrolls smoothly to bottom on new messages",
+  "Auto-restart (if enabled): conversation replays after `restartDelay`"
+ ],
+ "when_to_use": [
+  "Product demos showcasing a chat/messaging feature",
+  "Marketing landing pages with simulated conversations",
+  "Onboarding tutorials demonstrating chat interactions",
+  "AI assistant product previews"
+ ],
+ "when_not_to_use": [
+  "Real interactive chat apps (component plays a scripted conversation, no user input)",
+  "Pages without framer-motion and lucide-react",
+  "Performance-sensitive contexts (MutationObserver + many Framer Motion animations)"
+ ],
+ "accessibility_notes": "Avatars have alt text with person name. Images have alt='Chat image'. The chat is auto-playing and not interactive — consider `aria-live=\"polite\"` on the container for screen reader announcements. No keyboard interaction is provided (it's a scripted playback).",
+ "customization_guide": "Pass a `config` object with `leftPerson`, `rightPerson`, and `messages` array (each with id, sender, type, content, optional loader/links/maxWidth). Tune `uiConfig` for container size, background, per-side chat styles, loader color, and link bubble styles. Toggle `autoRestart` and `restartDelay` for looping playback.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 621,
+ "tags": [
+  "chat",
+  "messaging",
+  "conversation",
+  "animation",
+  "framer-motion",
+  "motion-react",
+  "lucide-react",
+  "sequential",
+  "auto-play",
+  "marketing",
+  "demo",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

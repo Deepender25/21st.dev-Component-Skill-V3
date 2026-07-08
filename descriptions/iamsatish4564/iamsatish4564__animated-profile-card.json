@@ -1,0 +1,108 @@
+{
+ "uid": "iamsatish4564/components/iamsatish4564/animated-profile-card",
+ "name": "animated-profile-card",
+ "slug": "animated-profile-card",
+ "author": "iamsatish4564",
+ "source_path": "components/iamsatish4564/iamsatish4564__animated-profile-card.tsx",
+ "url": "https://21st.dev/@iamsatish4564/components/animated-profile-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A profile card composition with a GSAP-driven circular reveal animation. The container stacks a base card and an overlay card; on mouse enter, the overlay's clip-path circle expands from 40px (centred on the avatar) to 150%, revealing the overlay (typically an accent-coloured version) with an expo.inOut ease. On mouse leave, the clip-path shrinks back with a slower expo.out. The overlay's theme class is forced to the opposite of the resolved theme (dark overlay on light, light on dark) for high-contrast reveals.",
+ "design_language": "shadcn-flavoured card primitives (Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, Avatar) with custom CSS variables (--accent-color, --on-accent-foreground, --on-accent-muted-foreground) for the accent theming. The 350px wide card has rounded-3xl corners, a 2px accent border, and the avatar carries a ring-2 ring-offset-4 in the accent colour.",
+ "aesthetic": "GSAP clip-path circle-reveal profile card with accent colour inversion",
+ "components_breakdown": [
+  "ProfileCardContent: presentational profile card with avatar, name, location, bio, and optional social links; supports default and 'on-accent' variants for legibility on the overlay",
+  "SocialLink: type for { id, url, icon, label } social link entries",
+  "AnimatedProfileCard: container that composes baseCard + overlayCard with GSAP clip-path animation, accent color theming, and opposite-theme overlay class"
+ ],
+ "key_features": [
+  "GSAP-driven clip-path circle reveal from 40px to 150% centred on the avatar",
+  "Different eases for enter (expo.inOut 0.7s) and leave (expo.out 1.2s)",
+  "Accent color theming via CSS custom properties (--accent-color, --on-accent-foreground, --on-accent-muted-foreground)",
+  "Overlay forced to opposite theme class via next-themes useTheme (dark on light, light on dark)",
+  "ProfileCardContent supports a 'default' or 'on-accent' variant for text legibility",
+  "Avatar with configurable ring color, optional showAvatar toggle that preserves layout",
+  "Optional socials array rendered as accessible links with aria-labels",
+  "Customisable title/card/bio/footer/description classNames for fine-grained theming"
+ ],
+ "interactions": [
+  "Mouse enter expands the overlay's clip-path to reveal the accent-coloured card",
+  "Mouse leave contracts the clip-path back to the avatar circle",
+  "Social links are real <a> tags with target=_blank rel=noopener noreferrer"
+ ],
+ "when_to_use": [
+  "Team member cards on About pages with a striking hover reveal",
+  "Speaker profiles on event landing pages",
+  "Author bylines on blog posts",
+  "Portfolio cards where the accent colour reinforces brand identity"
+ ],
+ "when_not_to_use": [
+  "Mobile-only contexts (mouse enter/leave won't fire reliably)",
+  "Pages without next-themes (useTheme would need replacing)",
+  "Accessibility-critical contexts where the reveal hides information"
+ ],
+ "accessibility_notes": "Social links have aria-label and target/rel for security. The reveal is purely decorative — both layers contain the same content with different theming, so screen-reader users still get all info. The clip-path animation does not respect prefers-reduced-motion.",
+ "customization_guide": "Pass baseCard and overlayCard as React nodes (typically ProfileCardContent instances with different variants). Set accentColor, onAccentForegroundColor, and onAccentMutedForegroundColor to theme the reveal. ProfileCardContent accepts extensive className props (titleStyle, cardStyle, descriptionClassName, bioClassName, footerClassName) for per-element theming.",
+ "dependencies": {
+  "runtime": [
+   "gsap",
+   "@gsap/react",
+   "next-themes"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 309,
+ "tags": [
+  "card",
+  "profile",
+  "gsap",
+  "clip-path",
+  "hover-animation",
+  "shadcn",
+  "avatar",
+  "next-themes",
+  "team",
+  "reveal"
+ ],
+ "similar_components": [],
+ "variants": [
+  {
+   "uid": "iamsatish4564/iamsatish4564__animated-profile-card__yellow-profile-card",
+   "author": "iamsatish4564",
+   "name": "animated-profile-card",
+   "slug": "animated-profile-card",
+   "url": "https://21st.dev/@iamsatish4564/components/animated-profile-card/yellow-profile-card",
+   "downloads": 48,
+   "likes": 0,
+   "bookmarks": 6
+  },
+  {
+   "uid": "iamsatish4564/iamsatish4564__animated-profile-card__blue-profile-card",
+   "author": "iamsatish4564",
+   "name": "animated-profile-card",
+   "slug": "animated-profile-card",
+   "url": "https://21st.dev/@iamsatish4564/components/animated-profile-card/blue-profile-card",
+   "downloads": 48,
+   "likes": 0,
+   "bookmarks": 5
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

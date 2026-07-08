@@ -1,0 +1,84 @@
+{
+ "uid": "designali-in/components/designali-in/block-game",
+ "name": "block-game",
+ "slug": "block-game",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__block-game.tsx",
+ "url": "https://21st.dev/@aliimam/components/block-game",
+ "preview_url": "https://cdn.21st.dev/designali-in/block-game/default/preview.1748355952963.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 27,
+ "likes": 0,
+ "bookmarks": 75,
+ "created_at": "2025-05-27T14:26:00.081091",
+ "original_prompt": "Block Game",
+ "what_it_does": "Renders a playable Tetris-style block game on a 10x20 grid using shadcn Cards for the board and stat panels. All seven standard tetrominoes (I, O, T, S, Z, J, L) drop with classic colors; arrow keys move and rotate (up/space rotates, down soft-drops), full lines clear with score += linesCleared × 100 × level, level rises every 10 lines, drop speed accelerates per level. Start/Pause/Play Again buttons control the game state; a Game Over card shows final score.",
+ "design_language": "Functional retro-arcade game card layout — gray grid cells, colored Tailwind classes per tetromino (cyan, yellow, purple, green, red, blue, orange), score/level/lines Cards on the right, and a Controls cheat-sheet card. Built with shadcn Card/Button primitives on a gray-50 background.",
+ "aesthetic": "Classic Tetris clone with shadcn card chrome.",
+ "components_breakdown": [
+  "Component: default export holding board, currentPiece, score, level, lines, gameOver, isPaused, gameStarted state",
+  "TETROMINOES: seven standard shapes with color classes",
+  "createNewPiece / canPlacePiece / rotatePiece / placePieceOnBoard / clearLines / movePieceDown: game logic callbacks",
+  "handleKeyPress: ArrowLeft/Right/Down/Up + Space keyboard handler",
+  "Game loop useEffect: setInterval based on level (1000 - (level-1)*100 ms)",
+  "renderBoard: overlays current piece onto board and renders a grid of colored cells",
+  "Sidebar: Score/Level/Lines/Controls Cards + Start/Pause button + Game Over card"
+ ],
+ "key_features": [
+  "All 7 standard tetrominoes with classic colors",
+  "Keyboard controls: ←/→ move, ↓ soft drop, ↑/Space rotate",
+  "Line-clear scoring (linesCleared × 100 × level)",
+  "Level increases every 10 lines, drop speed scales with level",
+  "Start / Pause / Resume / Play Again controls",
+  "Game Over detection and final score display",
+  "Built on shadcn Card and Button primitives"
+ ],
+ "interactions": [
+  "Keyboard arrows + space to control piece",
+  "Click Start Game / Pause / Resume / Play Again"
+ ],
+ "when_to_use": [
+  "Engaging 404 or 'loading' page Easter egg",
+  "Marketing pages wanting an interactive game hook",
+  "Demo of complex React state + interval + keyboard handling"
+ ],
+ "when_not_to_use": [
+  "Apps that need to capture arrow-key/space for navigation (global keydown listener)",
+  "Mobile-only contexts — controls are keyboard-only",
+  "Performance-tight pages — setInterval and re-render the full board every tick"
+ ],
+ "accessibility_notes": "Game is keyboard-driven but the keys are documented in a Controls card. No ARIA live region announces score or game-over state. The board is a grid of divs without semantic role — consider role='application' and live score announcements for screen-reader users.",
+ "customization_guide": "Tweak BOARD_WIDTH/BOARD_HEIGHT for different grid sizes; swap TETROMINOES color classes for a different palette; adjust the drop-speed formula `1000 - (level-1) * 100` for faster/slower progression. Adding a next-piece preview or hold piece would require new state.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 391,
+ "tags": [
+  "game",
+  "tetris",
+  "arcade",
+  "keyboard",
+  "shadcn",
+  "tailwind",
+  "interactive",
+  "client-only"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

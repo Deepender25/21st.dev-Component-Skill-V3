@@ -1,0 +1,92 @@
+{
+ "uid": "aceternity/aceternity/link-preview",
+ "name": "LinkPreview",
+ "slug": "link-preview",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__link-preview.tsx",
+ "url": "https://21st.dev/@aceternity/components/link-preview",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/link-preview.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/link-preview.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 332,
+ "likes": 32,
+ "bookmarks": 1172,
+ "created_at": "2024-12-03T12:58:00.6546",
+ "original_prompt": "Dynamic link previews for your anchor tags",
+ "what_it_does": "Wraps a link in a Radix HoverCard; on hover, fetches a screenshot of the URL via the microlink.io API (or uses a static imageSrc) and displays it in a motion.div with spring-tracked horizontal translation following the cursor. The image is preloaded via a hidden <Image> on mount to avoid popup flash.",
+ "design_language": "Link hover-card preview in the Aceternity neutral palette — small rounded-xl screenshot pulled from microlink.io (mobile viewport, dark colorScheme, 3x device scale factor) displayed in a spring-following motion.div. The link trigger uses standard text-black dark:text-white styling.",
+ "aesthetic": "Link hover preview card, content-rich blog.",
+ "components_breakdown": [
+  "LinkPreview — main component receiving children, url, width/height/quality/layout, isStatic/imageSrc",
+  "microlink URL builder — encodes {url, screenshot:true, meta:false, embed:'screenshot.url', colorScheme:'dark', viewport.isMobile, deviceScaleFactor, width, height} via qss",
+  "Hidden preload Image — next/image with priority=true rendered in a hidden div on mount",
+  "HoverCardPrimitive.Root/Trigger/Content — Radix hover card with 50ms openDelay, 100ms closeDelay",
+  "motion.div popup — spring-tracked (stiffness 100, damping 15) translateX following cursor offset from center"
+ ],
+ "key_features": [
+  "Microlink.io API integration for live URL screenshots (mobile viewport, dark mode, 3x scale)",
+  "Static image fallback via isStatic + imageSrc props",
+  "Hidden preload Image to avoid popup flash on first hover",
+  "Spring-tracked horizontal follow (useMotionValue + useSpring, stiffness 100, damping 15)",
+  "Configurable width (200), height (125), quality (50), layout (fixed)",
+  "Mounted guard to avoid SSR issues with Image",
+  "Radix HoverCard for accessible open/close behavior"
+ ],
+ "interactions": [
+  "Hover on the link opens the HoverCard after 50ms",
+  "Mouse move on the trigger updates x motion value (offsetFromCenter / 2 for subtle follow)",
+  "Hover close after 100ms delay"
+ ],
+ "when_to_use": [
+  "Blog post link lists where hovering shows the destination preview",
+  "Resource/bookmark lists wanting preview-on-hover",
+  "Anywhere a link's content should be previewable without clicking"
+ ],
+ "when_not_to_use": [
+  "Apps without internet access to microlink.io (the API call is required for non-static mode)",
+  "Performance-sensitive pages (each preview triggers an external API call + image preload)",
+  "Mobile contexts where hover doesn't translate (use tap-to-preview instead)"
+ ],
+ "accessibility_notes": "Built on Radix HoverCard which provides proper aria-haspopup, focus management, and Escape-to-close. The trigger is a real <a> element with href. The popup Image has alt='preview image'. Open/close delays are Radix-tunable. Keyboard users can focus the link and Tab away to close.",
+ "customization_guide": "Pass url (required), children (link text), width/height/quality/layout (image config), and either isStatic=true + imageSrc OR rely on microlink. Adjust openDelay (50ms) and closeDelay (100ms) on HoverCardPrimitive.Root. The spring config (stiffness 100, damping 15) and follow strength (offsetFromCenter / 2) are tunable. Consider self-hosting screenshots to avoid microlink API dependency.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-hover-card",
+   "qss",
+   "next",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 157,
+ "tags": [
+  "link-preview",
+  "hover-card",
+  "radix",
+  "microlink",
+  "screenshot",
+  "spring",
+  "framer-motion",
+  "next-image",
+  "blog",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/animated-tooltip",
+  "aceternity/hero-parallax",
+  "aceternity/layout-grid"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

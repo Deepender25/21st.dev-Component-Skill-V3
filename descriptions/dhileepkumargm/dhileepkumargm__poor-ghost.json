@@ -1,0 +1,86 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/poor-ghost",
+ "name": "poor-ghost",
+ "slug": "poor-ghost",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__poor-ghost.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/poor-ghost",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/poor-ghost/default/preview.1758731116360.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/poor-ghost/default/video.1758731116360.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 64,
+ "created_at": "2025-09-24T15:51:48.865427",
+ "original_prompt": "A cute 3D ghost that floats, follows the cursor with its head, and waves its tail.",
+ "what_it_does": "Dynamically loads Zdog (pseudo-3D canvas library) and GSAP's TweenMax from CDNs, then builds a glowing cyan ghost (head, eyes with highlights and tear trails, mouth, and a curvy tail). The ghost floats up and down via TweenMax yoyo, the tail rotates continuously, and the head tracks the cursor; drag-rotation is enabled via Zdog's dragRotate option.",
+ "design_language": "Playful ghostly aesthetic with HSL cyan tones (hsl(185,100%,86%) glow, hsl(185,100%,70%) shadow, hsl(185,100%,95%) flesh) and translucent blue tears (hsla(195,75%,60%,0.7)). Constructed entirely from Zdog shapes (strokes, beziers, hemispheres) for a flat-pseudo-3D toy look.",
+ "aesthetic": "Quirky character / mascot animation piece (cute ghost).",
+ "components_breakdown": [
+  "InteractiveCharacter (default): owns the canvas, loads Zdog+GSAP scripts, builds the model, runs the animation frame and registers mouse listeners",
+  "createCharacterModel(illo): assembles head/eye/mouth/tail Zdog shapes and returns animatable part refs (headAnchor, tailAnchor, eyeRight, eyeLeft)",
+  "setupAnimations: floating y-yoyo via TweenMax",
+  "setupEventListeners: cursor-follow head rotation with smoothing"
+ ],
+ "key_features": [
+  "CDN-loaded Zdog + GSAP/TweenMax (no bundled deps)",
+  "Floating y-yoyo motion via TweenMax (2s duration, Sine.easeInOut)",
+  "Cursor-follow head rotation (rotX/rotY derived from cursor position)",
+  "Continuous tail rotation (rotate.y += 0.03 per frame)",
+  "dragRotate enabled for direct model rotation",
+  "Cleanup of animation frame, listeners and TweenMax killAll"
+ ],
+ "interactions": [
+  "Mouse move rotates the ghost's head toward the cursor (with smoothing)",
+  "Drag on canvas rotates the entire illustration (Zdog dragRotate)",
+  "Ghost continuously floats up and down and waves its tail"
+ ],
+ "when_to_use": [
+  "Playful Halloween / seasonal landing mascots",
+  "404 / empty-state pages with character presence",
+  "Demo reels for Zdog-based pseudo-3D characters"
+ ],
+ "when_not_to_use": [
+  "Offline or strict-CSP environments (Zdog+GSAP loaded from CDN at runtime)",
+  "Performance-constrained mobile contexts (canvas re-renders every frame)",
+  "Pages where prefers-reduced-motion must be honored (motion is continuous)"
+ ],
+ "accessibility_notes": "The canvas has no role or aria-label; treat as decorative. The character motion is continuous and may be problematic for motion-sensitive users — there is no prefers-reduced-motion handling.",
+ "customization_guide": "Edit the PALETTE object to recolor skin, eyes, tears and lips. Adjust the floating tween duration (2s) or tail rotation speed (0.03) for different pacing. Add or remove shapes in createCharacterModel to change the ghost's anatomy.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 173,
+ "tags": [
+  "character",
+  "mascot",
+  "ghost",
+  "zdog",
+  "gsap",
+  "3d",
+  "interactive",
+  "mouse-tracking",
+  "animation",
+  "playful"
+ ],
+ "similar_components": [
+  "dhileepkumargm/interactive-3d-character",
+  "dhileepkumargm/living-origami-bg"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,89 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/hover-play-card",
+ "name": "hover-play-card",
+ "slug": "hover-play-card",
+ "author": "ruixen.ui",
+ "url": "https://21st.dev/@ruixenui/components/hover-play-card",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/hover-play-card/default/preview.1762628199724.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 419,
+ "likes": 0,
+ "bookmarks": 1187,
+ "created_at": "2025-11-11T22:51:51.319367",
+ "original_prompt": null,
+ "what_it_does": "A reusable video card that auto-plays muted on hover and pauses on leave. Clicking the center Play/Pause button starts user-initiated playback with sound (unmuted); clicking again pauses. AnimatePresence fades the overlay button in/out based on hover/playing state, and a small 'Playing'/'Paused' badge sits bottom-left. Handles autoplay-blocked gracefully and restores previous mute state on hover-leave.",
+ "design_language": "Minimal video card with rounded-xl, soft shadow and a circular black/20 ghost Play/Pause button overlay (16×16) that animates in/out via AnimatePresence. A bottom-left 'Playing'/'Paused' badge provides status at a glance.",
+ "aesthetic": "Modern hover-to-preview video card with tactile play/pause control.",
+ "components_breakdown": [
+  "HoverPlayCard (default): top-level video card with hover/click playback",
+  "HoverPlayCardProps: src, poster, className, loop, mutedOnHover",
+  "useEffect (hover): plays muted on hover, pauses on leave, restores prevMuted if user hadn't manually started",
+  "handleIconClick: user-initiated play (unmuted) or pause",
+  "useEffect (sync): keeps isPlaying in sync with native play/pause/ended events"
+ ],
+ "key_features": [
+  "Auto-play muted on hover (respects autoplay policy)",
+  "Click to play with sound (unmuted) — treated as user gesture",
+  "Click again to pause",
+  "Restore previous mute state on hover-leave when user hadn't manually started",
+  "Annotated aria-label on Play/Pause button ('Play video' / 'Pause video')",
+  "Status badge bottom-left ('Playing' / 'Paused')",
+  "Handles autoplay-blocked gracefully"
+ ],
+ "interactions": [
+  "Hover the card to auto-play muted",
+  "Mouse leave to pause and restore mute state",
+  "Click the center button to play with sound (user gesture)",
+  "Click again to pause",
+  "Video end resets userStarted so hover autoplay resumes"
+ ],
+ "when_to_use": [
+  "Product / portfolio video previews that should auto-play on hover",
+  "Marketing cards where muted preview + click-to-play-with-sound is desired",
+  "Anywhere a hover-to-preview video pattern fits"
+ ],
+ "when_not_to_use": [
+  "Mobile-only apps (hover doesn't translate to touch — would need tap fallback)",
+  "Pages with many video cards (multiple auto-plays can be heavy)",
+  "Apps requiring captions or transcripts (not implemented)"
+ ],
+ "accessibility_notes": "Play/Pause button has descriptive aria-label that toggles with state. Video has no captions, transcript or role. Hover-to-play has no keyboard equivalent — keyboard users can still click the visible button.",
+ "customization_guide": "Pass src (required), poster, className, loop and mutedOnHover props. Card sizing is controlled by parent or className. Default mutedOnHover=true satisfies autoplay policies.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "@/components/ui/button",
+   "@/lib/utils"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 178,
+ "tags": [
+  "video",
+  "hover-animation",
+  "autoplay",
+  "framer-motion",
+  "shadcn",
+  "media",
+  "card",
+  "lucide-react",
+  "play-pause",
+  "marketing"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

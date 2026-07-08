@@ -1,0 +1,85 @@
+{
+ "uid": "m.kumailalirajpoot/components/m.kumailalirajpoot/test",
+ "name": "test",
+ "slug": "test",
+ "author": "m.kumailalirajpoot",
+ "source_path": "components/m.kumailalirajpoot/m.kumailalirajpoot__test.tsx",
+ "url": "https://21st.dev/@m.kumailalirajpoot/components/test",
+ "preview_url": "https://cdn.21st.dev/m.kumailalirajpoot/test/default/preview.1756678127262.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-02T19:00:00.000000",
+ "original_prompt": null,
+ "what_it_does": "A hover-clip navigation row of 4 links (Home, Learn, Quiz, Ask) where each link has two stacked layers: a base layer (foreground color) and a hover overlay (blue-500 with border-b-2). On mouse enter, a framer-motion useSpring animates a clip-path inset from 100% to 0%, revealing the overlay; on leave, it animates back. The base layer's clip-path mirrors the overlay's so the two swap cleanly.",
+ "design_language": "Minimal text-nav with clip-path hover reveal: each link is a relative overflow-hidden container with two absolutely-positioned text layers (base foreground + hover blue-500 with bottom border). The hover overlay sweeps in left-to-right via animated clip-path inset. Icons accompany each label.",
+ "aesthetic": "Clip-path hover-reveal text navigation with framer-motion spring.",
+ "components_breakdown": [
+  "HoverClip: exported component rendering 4 HoverClipLink children in a flex row",
+  "HoverClipLink: internal component using useSpring + useMotionTemplate for clip-path animation, rendering base + overlay layers"
+ ],
+ "key_features": [
+  "4 links (Home, Learn, Quiz, Ask) with lucide icons (Home, Book, Brain, MessageCircle)",
+  "framer-motion useSpring (stiffness 120, damping 12) for clip-path animation",
+  "useMotionTemplate composing 'inset(0% X% 0% 0%)' from the spring value",
+  "On hover: spring animates from 100 → 0 (reveals overlay left-to-right)",
+  "On leave: spring animates from 0 → 100 (hides overlay)",
+  "Base layer clip-path mirrors overlay (so text swaps cleanly)",
+  "Blue-500 overlay with border-b-2 for active-link feel",
+  "Icons + labels in both layers"
+ ],
+ "interactions": [
+  "Hover a link to sweep in the blue overlay with bottom border",
+  "Mouse leave to sweep the overlay back out"
+ ],
+ "when_to_use": [
+  "Navbar link hovers wanting a reveal animation",
+  "Footer or sidebar navigation with personality",
+  "Marketing page CTAs with text-reveal effect",
+  "Portfolio navigation showcasing motion primitives"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts (no hover)",
+  "Accessibility-critical contexts without focus equivalents (clip-path hover is hover-only)",
+  "Apps without framer-motion"
+ ],
+ "accessibility_notes": "Links are <div> elements with onMouseEnter/Leave — not real <a> or <button>, which is an a11y concern. No keyboard handler (no focus equivalent of hover). No href. Recommend converting to <a> tags with :focus-visible styling that mirrors the hover reveal.",
+ "customization_guide": "Replace the Links array with your own (name + icon). Adjust the useSpring stiffness/damping for different reveal speed. Swap blue-500 for your accent color. Add href attributes to make them real links. Add focus-within handlers to mirror hover for keyboard users.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 62,
+ "tags": [
+  "nav",
+  "links",
+  "hover",
+  "clip-path",
+  "framer-motion",
+  "spring",
+  "reveal",
+  "minimal",
+  "ui",
+  "navigation",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

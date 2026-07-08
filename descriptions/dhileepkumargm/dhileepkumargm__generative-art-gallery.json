@@ -1,0 +1,90 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/generative-art-gallery",
+ "name": "generative-art-gallery",
+ "slug": "generative-art-gallery",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__generative-art-gallery.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/generative-art-gallery",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/generative-art-gallery/default/preview.1758729881115.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/generative-art-gallery/default/video.1758729881115.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 66,
+ "created_at": "2025-09-24T15:38:08.494572",
+ "original_prompt": "A gallery where each card paints a generative line animation on hover.",
+ "what_it_does": "Renders a full-screen black gallery with a heading, subtitle, and a 1/2/3-column grid of six project cards. Each card has a 3D tilt (rotateX/rotateY) driven by cursor position, an image that scales on hover, and an overlaid 2D canvas that paints 30 wandering purple lines (animated via a Line class) only while the card is hovered. Title and category fade in on hover, and an ArrowUpRight icon appears in the top-right.",
+ "design_language": "Editorial dark portfolio with bg-slate-900 cards, bg-slate-800 borders and a bg-gradient-to-t from-black/80 overlay for legibility. The generative line animation uses rgba(168,85,247,...) purple strokes, reinforcing a generative-art / cyber-portfolio feel.",
+ "aesthetic": "Generative-art / agency portfolio gallery.",
+ "components_breakdown": [
+  "GenerativeArtGallery (default): full-screen section with heading + grid of six hardcoded Unsplash project items",
+  "GalleryCard: per-item card with 3D tilt (useMotionValue + useSpring), image, hover-revealed title/category, ArrowUpRight icon and a GenerativeArtCanvas overlay",
+  "GenerativeArtCanvas: 2D canvas that paints 30 wandering Line instances only while isHovered is true",
+  "Line (internal class): random x/y/speed/angle/length, wraps at edges, strokes purple lines with random opacity"
+ ],
+ "key_features": [
+  "Mouse-driven 3D tilt (rotateX/rotateY ±10deg) with spring smoothing",
+  "translateZ(50px) inner panel for parallax depth",
+  "Hover-activated 2D canvas drawing 30 wandering purple lines",
+  "Hover-revealed title + category (spring animation)",
+  "Image scale-110 on hover with dark gradient overlay",
+  "Whileinview spring reveal with staggered delay"
+ ],
+ "interactions": [
+  "Hover a card to start the generative line canvas and reveal title/category",
+  "Mouse move over a card tilts it in 3D",
+  "Mouse leave resets tilt and stops the line animation",
+  "Cards animate in (y+opacity) as they enter the viewport"
+ ],
+ "when_to_use": [
+  "Agency / portfolio sites showcasing project work",
+  "Generative-art galleries where the hover line motif reinforces the brand",
+  "Marketing pages wanting 3D-tilt cards with generative overlays"
+ ],
+ "when_not_to_use": [
+  "Mobile-only contexts where mouse tilt and hover canvas are moot",
+  "Accessibility-critical pages (hover-only reveals hide content from touch users)",
+  "Performance-sensitive galleries (each card runs its own rAF loop on hover)"
+ ],
+ "accessibility_notes": "Images have alt text and the cards are div-based; title/category are revealed on hover which is hidden from touch users and not keyboard-triggerable. The 3D tilt does not block focus but motion-sensitive users may want reduced-motion handling.",
+ "customization_guide": "Replace the galleryItems array (title, category, image URL) to swap projects. Tune the Line class (numLines, speed range, color) or the tilt range (useTransform -0.5..0.5 -> ±10deg) for different motion character.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 205,
+ "tags": [
+  "gallery",
+  "portfolio",
+  "card",
+  "3d-tilt",
+  "parallax",
+  "framer-motion",
+  "canvas",
+  "generative-art",
+  "hover-animation",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "dhileepkumargm/cybernetic-team-showcase",
+  "dhileepkumargm/kinetic-scroll-gallery",
+  "dhileepkumargm/brutalist-bento-grid"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

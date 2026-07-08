@@ -1,0 +1,83 @@
+{
+ "uid": "aceternity/components/aceternity/card-stack",
+ "name": "CardStack",
+ "slug": "card-stack",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__card-stack.tsx",
+ "url": "https://21st.dev/@aceternity/components/card-stack",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/card-stack.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/card-stack.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 136,
+ "likes": 14,
+ "bookmarks": 136,
+ "created_at": "2024-12-03T10:14:30.524626",
+ "original_prompt": "Cards stack on top of each other after some interval. Perfect for showing testimonials.",
+ "what_it_does": "A testimonial stacker: given an array of {id, name, designation, content} cards, it absolutely positions them with cascading top offset and scale shrink so the back cards peek out from behind. A 5-second interval pops the last card to the front, creating a continuous rotation. The top center transformOrigin and animated top/scale/zIndex make the flip feel like a physical card deck.",
+ "design_language": "White-on-dark testimonial cards (dark:bg-black, dark:border-white/[0.1]) with rounded-3xl, p-4, and shadow-xl. Cards are 60×60 mobile, 96×60 desktop, with neutral text colors and a small shadow-black/[0.1] haze. The transformOrigin top-center gives the back cards a fanned look as they scale down.",
+ "aesthetic": "testimonial carousel with stacked-card rotation",
+ "components_breakdown": [
+  "CardStack — main export; holds cards state and the 5s rotation interval",
+  "Card type — {id, name, designation, content: ReactNode}",
+  "startFlipping — setInterval that unshifts the popped last card to the front"
+ ],
+ "key_features": [
+  "Auto-rotating cards every 5 seconds via setInterval",
+  "Cascading visual stack: each back card scales down by 0.06 and offsets up by 10px",
+  "zIndex decreases for back cards so the front is always on top",
+  "Customizable CARD_OFFSET and SCALE_FACTOR props",
+  "Cleanup clears the interval on unmount"
+ ],
+ "interactions": [
+  "No direct user interaction — rotation is automatic",
+  "Cards animate (top/scale/zIndex) on every interval tick"
+ ],
+ "when_to_use": [
+  "Testimonial sections that need continuous motion",
+  "Quote showcases on marketing landing pages",
+  "Hero sections with rotating social proof"
+ ],
+ "when_not_to_use": [
+  "Pages where users must read every testimonial — rotation forces a 5s pace",
+  "Accessibility-critical contexts (no pause control, no reduced-motion guard)"
+ ],
+ "accessibility_notes": "There is no pause control, no prefers-reduced-motion guard, and the entire stack is animated on a fixed timer. Screen-reader users will hear all cards simultaneously since they are all rendered.",
+ "customization_guide": "Tune CARD_OFFSET (default 10) and SCALE_FACTOR (default 0.06) for tighter or looser stacking. Change the 5000ms interval for faster/slower rotation. Card type fields are fixed; extend the type if you need avatars or ratings.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 75,
+ "tags": [
+  "card",
+  "testimonial",
+  "carousel",
+  "stack",
+  "auto-rotate",
+  "framer-motion",
+  "marketing",
+  "social-proof",
+  "dark-mode",
+  "interval"
+ ],
+ "similar_components": [
+  "aceternity/draggable-card",
+  "aceternity/glowing-effect-card",
+  "aceternity/text-reveal-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

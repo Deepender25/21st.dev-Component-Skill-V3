@@ -1,0 +1,84 @@
+{
+ "uid": "evansliaudet/components/evansliaudet/animated-select-1",
+ "name": "Select",
+ "slug": "Select",
+ "author": "evansliaudet",
+ "source_path": "components/evansliaudet/evansliaudet__animated-select-1.tsx",
+ "url": "https://21st.dev/@evansliaudet/components/Select",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a custom dropdown select with a placeholder, an animated rotating caret, and a vertical-scrolling label area that translates to the selected option when chosen. Clicking the button toggles an animated dropdown panel using motion/react AnimatePresence; clicking outside closes it. Selecting an option updates the parent state via setValue and animates the trigger label to the chosen index.",
+ "design_language": "Clean monochrome rounded-xl select with hairline borders (black/10 in light, white/10 in dark), full light/dark theme support, and subtle ring focus styles. The trigger shows a stacked vertical list of all option labels that translateY to the active index — a notch/scroll-wheel effect.",
+ "aesthetic": "minimalist animated select with theme-aware styling",
+ "components_breakdown": [
+  "Select — exported trigger button with placeholder, caret, scroll-wheel label area and dropdown panel",
+  "SelectOption — exported option item that calls setValue, handleSelection and closeDropdown on click"
+ ],
+ "key_features": [
+  "Animated dropdown via motion/react AnimatePresence (fade + slide)",
+  "Scroll-wheel-style label area that translateY to the selected index",
+  "Click-outside-to-close via document mousedown listener",
+  "CaretDown icon rotates 180° when open",
+  "cloneElement pattern injects setValue/handleSelection/closeDropdown to options",
+  "Full light/dark mode via dark: variants"
+ ],
+ "interactions": [
+  "Click trigger to open/close dropdown",
+  "Click an option to select it, update parent state, animate the label and close",
+  "Click outside the select to close the dropdown",
+  "Hover an option to highlight with bg-black/10"
+ ],
+ "when_to_use": [
+  "Forms needing a styled select with smooth open/close animation",
+  "Apps already using motion/react and phosphor icons",
+  "Dark/light theme-aware design systems wanting a custom dropdown"
+ ],
+ "when_not_to_use": [
+  "Native form selects requiring native keyboard semantics (this uses divs)",
+  "Lists with hundreds of options (no virtualization)",
+  "Apps where aria-combobox semantics are mandatory"
+ ],
+ "accessibility_notes": "The trigger is a real <button> but options are divs without role='option' or aria-activedescendant, so this is not a fully accessible combobox. Keyboard arrow navigation is missing. Add role='listbox' and option roles, plus arrow-key handling, for production use.",
+ "customization_guide": "Pass children as SelectOption elements with value and label text; control value via setValue prop. Override trigger styling via className. The label scroll area uses inline transform math based on selectedIndex — adjust the 8px gap constant if you change spacing.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@phosphor-icons/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 173,
+ "tags": [
+  "select",
+  "dropdown",
+  "form",
+  "animation",
+  "motion",
+  "phosphor-icons",
+  "dark-mode",
+  "tailwind",
+  "use-client",
+  "ui",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

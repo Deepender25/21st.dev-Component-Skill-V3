@@ -1,0 +1,92 @@
+{
+ "uid": "Codehagen/components/Codehagen/timeline",
+ "name": "timeline",
+ "slug": "timeline",
+ "author": "Codehagen",
+ "source_path": "components/Codehagen/Codehagen__timeline.tsx",
+ "url": "https://21st.dev/@Codehagen/components/timeline",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A vertical timeline component that renders a list of dated entries (date, title, description, optional href and icon) as a left-aligned line with dots. Items are sorted newest-first and the first `initialCount` (default 5) are shown on mount with a staggered fade-up; a 'Show More' button reveals the rest with an animated height+opacity expansion. Includes separate desktop and mobile entry components — desktop uses a 9-column grid, mobile uses a horizontal flex layout.",
+ "design_language": "Minimal vertical timeline with a primary-tinted dot (bg-primary/60, hover bg-primary) on a hairline border-l rail. Each entry is a Next.js Link wrapping date + title + description; hover lifts the muted text to foreground. Desktop entries lay out as a 9-col grid (date in cols 1-2, content in 5-9); mobile entries are a flex row with the rail on the left. The 'Show More' button is a ghost shadcn Button with a rotating ChevronDown icon.",
+ "aesthetic": "Changelog / activity feed timeline; SaaS dashboard release-notes aesthetic.",
+ "components_breakdown": [
+  "Timeline — main exported component, accepts items + many display props",
+  "DesktopTimelineEntry — internal, 9-col grid layout, hidden on mobile",
+  "MobileTimelineEntry — internal, flex row layout, hidden on md+",
+  "TimelineItem interface — { date, title, description?, href?, icon? }"
+ ],
+ "key_features": [
+  "Sorts items newest-first by date",
+  "Initial visible count configurable (default 5) with 'Show More' expansion",
+  "Separate desktop (9-col grid) and mobile (flex row) entry layouts",
+  "Staggered fade-up entrance animation per item (delay = index × animationDelay)",
+  "Animated height + opacity reveal for additional items via AnimatePresence",
+  "Optional icon in each timeline dot (otherwise a small 2.5px dot)",
+  "Rotating ChevronDown icon on the Show More button (180deg when expanded)",
+  "Each entry is a Next.js Link (or pointer-events-none if no href)",
+  "Date rendered as <time> with dateTime attribute for semantic correctness",
+  "Extensive className overrides (dotClassName, lineClassName, titleClassName, etc.)"
+ ],
+ "interactions": [
+  "Mount — first N items fade-up with staggered delay",
+  "Click 'Show More' — remaining items expand with height+opacity animation",
+  "Click 'Show Less' — collapses the additional items back",
+  "Click entry — navigates via Next.js Link (if href provided)",
+  "Hover entry — text colors lift from muted to foreground (desktop)"
+ ],
+ "when_to_use": [
+  "Changelog / release-notes pages",
+  "Activity feeds in dashboards",
+  "Personal or company history pages",
+  "Anywhere a dated, collapsible timeline of events fits"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion and next/link installed",
+  "Cases needing horizontal timelines — this is vertical only",
+  "Pages where the staggered animation would be distracting on every mount"
+ ],
+ "accessibility_notes": "Uses semantic <time> elements with dateTime attributes, sr-only 'Date' labels, and h3 titles. Entries are wrapped in <a> (via Next.js Link) so they're keyboard-navigable. The 'Show More' button is a shadcn Button. AnimatePresence animations are visible to screen readers — pair with aria-expanded on the toggle button for clarity.",
+ "customization_guide": "Pass `items` (TimelineItem[]) plus any of the 15+ display props: initialCount, dateFormat, buttonVariant/Size, animationDuration/Delay, showAnimation, and per-element className overrides. The desktop 9-col grid and mobile flex layout are in the internal components — edit there for layout changes. The dot color (bg-primary/60) and rail color (border-border) are in className strings.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 311,
+ "tags": [
+  "timeline",
+  "changelog",
+  "activity-feed",
+  "framer-motion",
+  "staggered-animation",
+  "responsive",
+  "shadcn",
+  "next-link",
+  "show-more",
+  "saas"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

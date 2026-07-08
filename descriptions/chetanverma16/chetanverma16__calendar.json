@@ -1,0 +1,89 @@
+{
+ "uid": "chetanverma16/components/chetanverma16/calendar",
+ "name": "calendar",
+ "slug": "calendar",
+ "author": "chetanverma16",
+ "source_path": "components/chetanverma16/chetanverma16__calendar.tsx",
+ "url": "https://21st.dev/@chetanverma16/components/calendar",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A monthly calendar component with prev/next month navigation, a 7-column day grid showing 42 days (6 weeks) with out-of-month days dimmed, today highlighted in blue, and a selected-date info panel below. Every element animates with a blur-in spring on mount and on month change, and clicking a day selects it and fires onDateSelect.",
+ "design_language": "Clean white calendar card with rounded-2xl corners, soft shadow, and blue accent for today and selected states. The header uses bold 3xl month-year text with chevron buttons, and the day grid uses small blur-in animations per cell for a polished reveal.",
+ "aesthetic": "Polished white calendar with blur-in cell animations",
+ "components_breakdown": [
+  "Calendar (default export): top-level component managing currentDate and selectedDate state, rendering the header, day grid, and optional selected-date info panel",
+  "getDaysInMonth (internal): builds a 42-day array starting from the Sunday before the first of the month, with isCurrentMonth / isToday / isSelected flags",
+  "nextMonth / prevMonth: shift currentDate by ±1 month",
+  "handleDateClick: sets selectedDate and fires onDateSelect callback"
+ ],
+ "key_features": [
+  "42-day grid (6 weeks) with out-of-month days dimmed",
+  "Today highlighted in blue (bg-blue-500 text-white)",
+  "Selected date highlighted in light blue (bg-blue-200 text-blue-800)",
+  "Prev/next month navigation with chevron buttons",
+  "Optional selected-date info panel showing formatted date",
+  "Blur-in animations on every cell and header change",
+  "Configurable initialDate, onDateSelect, showSelectedDateInfo, className, maxWidth"
+ ],
+ "interactions": [
+  "Click prev/next chevron: navigates to the previous or next month with blur-in",
+  "Click day cell: selects that date and shows the info panel (if enabled)",
+  "Hover/tap day cell: scales to 1.05 / 0.95",
+  "Hover/tap chevrons: scales to 1.05 / 0.95"
+ ],
+ "when_to_use": [
+  "Date pickers in booking or scheduling apps",
+  "Event calendars showing month-at-a-glance",
+  "Forms requiring a single date selection"
+ ],
+ "when_not_to_use": [
+  "Apps needing date range selection (single-date only)",
+  "Mobile contexts where 7-column grid is too cramped",
+  "Calendars with events/appointments displayed inline (no event support)"
+ ],
+ "accessibility_notes": "Day cells are real buttons with onClick, but they lack aria-label with the full date — screen readers will only announce the day number. The today and selected states are color-only, with no aria-current or aria-pressed. Add aria-label={date.toDateString()} to each cell for clarity.",
+ "customization_guide": "Pass an optional initialDate, onDateSelect callback, showSelectedDateInfo (default true), className, and maxWidth (default max-w-2xl). The blue accent (bg-blue-500, bg-blue-200) is hard-coded — edit the className strings to retheme. The 42-day grid is fixed at 6 weeks.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 204,
+ "tags": [
+  "calendar",
+  "date-picker",
+  "framer-motion",
+  "spring",
+  "blur",
+  "interactive",
+  "tailwind",
+  "month",
+  "navigation",
+  "form"
+ ],
+ "similar_components": [
+  "shadcn/calendar",
+  "react-day-picker"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

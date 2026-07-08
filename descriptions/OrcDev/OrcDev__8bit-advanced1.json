@@ -1,0 +1,83 @@
+{
+ "uid": "OrcDev/components/OrcDev/8bit-advanced1",
+ "name": "8bit-advanced1",
+ "slug": "8bit-advanced1",
+ "author": "OrcDev",
+ "source_path": "components/OrcDev/OrcDev__8bit-advanced1.tsx",
+ "url": "https://21st.dev/@OrcDev/components/8bit-advanced1",
+ "preview_url": "https://cdn.21st.dev/larsen66/8bit-advanced1/default/preview.1780357049251.png",
+ "video_url": "https://cdn.21st.dev/larsen66/8bit-advanced1/default/video.1780357049251.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 6,
+ "likes": 0,
+ "bookmarks": 38,
+ "created_at": "2026-06-01T00:00:00.000000",
+ "original_prompt": null,
+ "what_it_does": "Renders an 8-bit styled terminal/code-installation card with a window-chrome header (three coloured dots: red, yellow, green) and a body of typed terminal lines. Lines are categorised as input (prefixed with `> `), output, or comment, each styled with different muted-foreground shades. A blinking cursor sits at the bottom of the output.",
+ "design_language": "Pixel-art macOS-style terminal window. Three flat square 'traffic light' dots (red/yellow/green) replace the rounded macOS dots to keep the pixel aesthetic. Body text uses the `retro` font at 10px with leading-relaxed, and the comment/input/output types map to text-foreground / muted-foreground / muted-foreground/70. An `animate-pulse` `> _` cursor sells the live-terminal illusion.",
+ "aesthetic": "8-bit retro terminal window showing a fake shadcn CLI install log.",
+ "components_breakdown": [
+  "Advanced1 (default export): terminal card section with window chrome and line list",
+  "TerminalLine (interface): shape { type: 'input'|'output'|'comment', text, color? }",
+  "lineClass / linePrefix helpers: map a line type to a Tailwind text colour class and prefix string",
+  "Window-chrome header: three size-2.5 coloured dots + a CardTitle",
+  "Cursor line: animate-pulse `> _` paragraph appended after all lines"
+ ],
+ "key_features": [
+  "Data-driven lines prop with sensible defaults showing 8bitcn install commands",
+  "Three line types (input/output/comment) with distinct text colour treatment",
+  "Input lines prefixed with `> ` and rendered in foreground colour",
+  "Fake blinking cursor via `animate-pulse` Tailwind utility",
+  "macOS-style window-chrome header adapted with pixel-square dots"
+ ],
+ "interactions": [
+  "Static — no clicking, scrolling, or typing interaction",
+  "Cursor pulses purely via CSS animation"
+ ],
+ "when_to_use": [
+  "Landing page hero showing CLI install commands for a developer tool",
+  "Documentation/code-marketing block illustrating a typed terminal session",
+  "Retro-themed product page that wants a fake terminal aesthetic"
+ ],
+ "when_not_to_use": [
+  "Actual interactive terminal/playground experiences — it's purely decorative",
+  "Long log streams; the default content is hardcoded and there's no virtualisation",
+  "Apps without the 8bitcn Card primitive installed"
+ ],
+ "accessibility_notes": "Lines are plain <p> elements with no semantic list markup, so screen readers will read them as a flat paragraph sequence. The blinking cursor is decorative and not announced. Text is 10px which fails legibility thresholds.",
+ "customization_guide": "Pass a custom `lines` array (TerminalLine[]) and override the `title` prop. Colours are tied to Tailwind tokens (foreground, muted-foreground) so theme switching works. Adding interactivity (typing animation, copy button) would require wrapping in a client component with state.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 95,
+ "tags": [
+  "terminal",
+  "code-block",
+  "8bit",
+  "retro",
+  "pixel-art",
+  "card",
+  "cli",
+  "marketing",
+  "documentation",
+  "shadcn"
+ ],
+ "similar_components": [
+  "OrcDev/8bit-advanced2",
+  "OrcDev/8bit-advanced3"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

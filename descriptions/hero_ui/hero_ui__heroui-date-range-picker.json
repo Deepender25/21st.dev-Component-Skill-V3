@@ -1,0 +1,163 @@
+{
+ "uid": "hero_ui/components/hero_ui/heroui-date-range-picker",
+ "name": "DateRangePicker",
+ "slug": "heroui-date-range-picker",
+ "author": "hero_ui",
+ "source_path": "components/hero_ui/hero_ui__heroui-date-range-picker.tsx",
+ "url": "https://21st.dev/@hero_ui/components/heroui-date-range-picker",
+ "preview_url": "https://cdn.21st.dev/reapollo/heroui-date-range-picker/default/preview.1780351512219.png",
+ "video_url": "https://cdn.21st.dev/reapollo/heroui-date-range-picker/default/video.1780351512219.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 2,
+ "likes": 0,
+ "bookmarks": 30,
+ "created_at": "2026-06-01T22:06:31.103994",
+ "original_prompt": "Composable date range picker built on React Aria DateRangePicker with DateField and RangeCalendar composition.",
+ "what_it_does": "Renders a date-range picker composed of two segmented date fields (start and end) with a calendar trigger button that opens a popover containing a month grid and an expandable year selector. Each date segment (month / day / year, optionally hour / minute) acts as a focusable spinbutton that accepts typed digits, arrow-key increment/decrement, and Backspace/Delete clearing. Selecting a second calendar day extends or reorders the range automatically.",
+ "design_language": "Dark-mode-first HeroUI / React Aria aesthetic with rounded 12-14px surfaces, hairline zinc borders, and a saturated violet-700 accent for the focused ring, selected day and in-range band. Inline <style> block scoped via .date-range-picker class with HSL CSS variables (--foreground, --field, --popover, --border) and an html:not(.dark) override layer that swaps to a white-card light theme.",
+ "aesthetic": "Polished SaaS design-system form control with calendar popover and tabular numerals.",
+ "components_breakdown": [
+  "DateRangePicker — root component with label, description, error, required, disabled, invalid, showTime, international, customIndicator and minWidth props",
+  "RangeCalendar — popover month grid with prev/next nav, weekday header, in-range highlighting, and a toggleable year picker grid (2014-2038)",
+  "HeroUIStyles — injected <style> tag with all CSS rules for the picker, calendar and year grid (dark + light themes)",
+  "Button — small auxiliary button component (primary / secondary variants) included for form compositions",
+  "parseDate / parseZonedDateTime / today / getLocalTimeZone — date helper utilities exported for callers"
+ ],
+ "key_features": [
+  "Controlled and uncontrolled modes via value/onChange vs defaultValue",
+  "Segmented date input with per-segment spinbutton semantics, digit buffering and auto-advance",
+  "Optional time-of-day segments (hour/minute) with AM/PM and timezone label",
+  "International calendar mode that swaps day/month segment order and appends a Devanagari-era suffix",
+  "Calendar popover with selected / in-range / outside-month cell states and a 25-year grid selector",
+  "Hidden <input name=\"start\"/> and <input name=\"end\"/> for native form submission",
+  "Full dark / light theme switch via html:not(.dark) CSS overrides — no JS color-scheme handling required"
+ ],
+ "interactions": [
+  "Click the calendar trigger button to open / close the popover",
+  "Type digits into a focused segment; auto-advances to the next segment when the field is full",
+  "ArrowUp / ArrowDown increments or decrements the focused segment; ArrowLeft / ArrowRight moves focus",
+  "Backspace / Delete clears the focused segment to its placeholder",
+  "Click a calendar day to set start, then a second day to set end (auto-reorders if second < first)",
+  "Click the year-picker trigger to toggle a 25-year grid overlay inside the calendar"
+ ],
+ "when_to_use": [
+  "Booking flows that need a contiguous check-in / check-out range",
+  "Report filters with explicit start and end dates",
+  "Event schedulers that benefit from inline time-of-day capture",
+  "Forms that must submit ISO date strings without a heavyweight date library"
+ ],
+ "when_not_to_use": [
+  "Single-date selection (a regular DatePicker is simpler)",
+  "Apps already standardised on React Aria's official DateRangePicker — this reimplementation duplicates that API",
+  "Cross-month ranges that need real month navigation — the calendar grid here is hard-coded to June 2026"
+ ],
+ "accessibility_notes": "Each segment is a role=\"spinbutton\" with an aria-label and tabIndex, the calendar uses role=\"application\" / role=\"grid\", the popover uses role=\"dialog\" with aria-haspopup on the trigger, and the hidden start/end inputs enable native form submission. The calendar prev/next nav buttons are not actually wired up (no onClick), and the calendar is hard-coded to June 2026, which limits real-world keyboard navigation.",
+ "customization_guide": "Colors and radii are tunable by editing the CSS variables (--foreground, --field, --popover, --border, --default) or the violet accent (rgb(124 58 237)) in the HeroUIStyles <style> block. The label, description, required, disabled, invalid, showTime, international, customIndicator and minWidth props are all first-class API surface. Real month navigation and locale-aware month/day data would require replacing the WEEK_DAYS and MONTH_DAYS constants.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 489,
+ "tags": [
+  "date-range-picker",
+  "calendar",
+  "form-control",
+  "popover",
+  "spinbutton",
+  "react-aria",
+  "heroui",
+  "dark-mode",
+  "accessibility",
+  "internationalization",
+  "segmented-input",
+  "design-system",
+  "saas"
+ ],
+ "similar_components": [
+  "hero_ui/heroui-date-range-picker"
+ ],
+ "variants": [
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-range-picker__controlled",
+   "author": "hero_ui",
+   "name": "DateRangePicker",
+   "slug": "heroui-date-range-picker",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-range-picker/controlled",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-range-picker__format-options",
+   "author": "hero_ui",
+   "name": "DateRangePicker",
+   "slug": "heroui-date-range-picker",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-range-picker/format-options",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-range-picker__disabled",
+   "author": "hero_ui",
+   "name": "DateRangePicker",
+   "slug": "heroui-date-range-picker",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-range-picker/disabled",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-range-picker__validation",
+   "author": "hero_ui",
+   "name": "DateRangePicker",
+   "slug": "heroui-date-range-picker",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-range-picker/validation",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-range-picker__form-example",
+   "author": "hero_ui",
+   "name": "DateRangePicker",
+   "slug": "heroui-date-range-picker",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-range-picker/form-example",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-range-picker__custom-indicator",
+   "author": "hero_ui",
+   "name": "DateRangePicker",
+   "slug": "heroui-date-range-picker",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-range-picker/custom-indicator",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-date-range-picker__international-calendar",
+   "author": "hero_ui",
+   "name": "DateRangePicker",
+   "slug": "heroui-date-range-picker",
+   "url": "https://21st.dev/@hero_ui/components/heroui-date-range-picker/international-calendar",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 0
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 8
+}

@@ -1,0 +1,85 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/tilted-dock",
+ "name": "tilted-dock",
+ "slug": "tilted-dock",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__tilted-dock.tsx",
+ "url": "https://21st.dev/@ruixenui/components/tilted-dock",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/tilted-dock/default/preview.1757275090196.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-07T19:58:14.871885",
+ "original_prompt": null,
+ "what_it_does": "A fixed bottom-center macOS-style dock with five Lucide icons (Home, Search, Bell, User, Settings) that tilts in 3D and parallax-rotates based on mouse position. Hovering an icon scales it 1.4×, pushes it forward in Z space, dims neighbours and reveals a label below.",
+ "design_language": "Glassmorphism dock — backdrop-blur-2xl, semi-transparent white/dark fill, white/20 border, deep layered shadow. The dock is permanently tilted 18° on X with parallax Y rotation tied to mouse X; icons preserve-3d and lift on hover for a macOS-Dock-meets-Apple-Vision feel.",
+ "aesthetic": "macOS-style floating dock with 3D parallax, desktop utility.",
+ "components_breakdown": [
+  "Fixed dock container — bottom-center, glass styling, motion rotateX/rotateY",
+  "Dock items — motion.div per icon with hover scale, Z-depth and opacity",
+  "Icon wrapper — additional rotateX/rotateY tilt on hover",
+  "Label — motion.span fading in below the active icon"
+ ],
+ "key_features": [
+  "Global mousemove parallax — dock rotates based on cursor X position",
+  "Hover scales icon 1.4×, lifts +120px in Z, dims siblings to 0.5 opacity",
+  "Spring physics on dock (stiffness 80) and icons (stiffness 200)",
+  "Labels animate in (opacity + translateY) under hovered icon",
+  "Glass backdrop-blur with hairline border and deep shadow"
+ ],
+ "interactions": [
+  "Move the mouse — dock parallax-rotates Y based on cursor X",
+  "Hover an icon — it grows, lifts forward, neighbours dim, label appears",
+  "Mouse leave — everything springs back to neutral"
+ ],
+ "when_to_use": [
+  "App shells / dashboards wanting a floating primary navigation",
+  "Portfolio or product pages that benefit from a dock-style switcher",
+  "Showcase demos of 3D / glassmorphism UI"
+ ],
+ "when_not_to_use": [
+  "Mobile layouts where fixed bottom docks conflict with native UI",
+  "Information-dense apps where the dock hides too many options"
+ ],
+ "accessibility_notes": "The dock items are motion.divs with onHoverStart/End only — they have no button semantics, keyboard focus or ARIA roles, making the component keyboard-inaccessible. Wrap each item in a <button> and add aria-label for production use.",
+ "customization_guide": "Swap the icons array for your own Lucide icons + labels; spring stiffness and the parallax multiplier (mouse.x * 10) can be tuned. The fixed positioning and z-50 make it overlay any page — adjust the bottom offset to suit your layout.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 82,
+ "tags": [
+  "dock",
+  "navigation",
+  "glassmorphism",
+  "3d",
+  "framer-motion",
+  "lucide-react",
+  "tailwind",
+  "parallax",
+  "hover-animation",
+  "macos"
+ ],
+ "similar_components": [
+  "ruixen.ui/ruixen-menu-options",
+  "ruixen.ui/pill-morph-tabs"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

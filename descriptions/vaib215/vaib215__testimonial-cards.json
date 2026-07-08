@@ -1,0 +1,86 @@
+{
+ "uid": "vaib215/components/vaib215/testimonial-cards",
+ "name": "TestimonialCard",
+ "slug": "testimonial-cards",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__testimonial-cards.tsx",
+ "url": "https://21st.dev/@vaib215/components/testimonial-cards",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A draggable testimonial card stack. Each card is positioned as front (rotate -6°, x 0%), middle (rotate 0°, x 33%), or back (rotate 6°, x 66%). The front card can be dragged horizontally; if the user drags it more than 150px to the left, `handleShuffle` is called to advance the stack. Cards have a 350×450 footprint, dark-slate aesthetic, and contain a centered avatar, italic quote, and indigo author name.",
+ "design_language": "Dark slate aesthetic — `bg-slate-800/20 backdrop-blur-md` cards with `border-2 border-slate-700`. Avatars from i.pravatar.cc with `border-slate-700` and `bg-slate-200 object-cover`. Quote text is italic slate-400; author name is indigo-400 medium weight.",
+ "aesthetic": "Dark, glassmorphic draggable card stack with playful rotation offsets.",
+ "components_breakdown": [
+  "TestimonialCard: single card with framer-motion drag listener and position-based animate (rotate + x)",
+  "dragRef: tracks starting clientX to compute drag distance on dragEnd",
+  "handleShuffle callback: invoked when drag distance exceeds 150px to the left"
+ ],
+ "key_features": [
+  "Three-position stack: front (-6° rotation), middle (0°), back (6°)",
+  "Front card is draggable with dragElastic 0.35",
+  "Drag threshold of 150px to the left triggers handleShuffle",
+  "z-index layering: front (2), middle (1), back (0)",
+  "Dark slate + indigo accent color palette",
+  "Backdrop-blur glassmorphic cards"
+ ],
+ "interactions": [
+  "Drag front card horizontally: card follows cursor with 0.35 elasticity",
+  "Release drag: if delta > 150px left, handleShuffle is called; otherwise card springs back",
+  "Non-front cards are not draggable (dragListener={isFront})"
+ ],
+ "when_to_use": [
+  "Testimonial sections with a playful, swipe-to-advance interaction",
+  "Mobile-friendly carousels where drag feels natural",
+  "Dark-themed marketing pages needing glassmorphic card stacks"
+ ],
+ "when_not_to_use": [
+  "For keyboard-only users — no keyboard navigation built in",
+  "Where drag conflicts with horizontal scroll on touch devices",
+  "Without framer-motion installed"
+ ],
+ "accessibility_notes": "Cards have no role, tabIndex, or aria-label. Drag-only interaction excludes keyboard and screen reader users. Consider adding visible 'next' buttons or keyboard shortcuts as a fallback.",
+ "customization_guide": "Pass `testimonial`, `author`, `id`, `position`, and `handleShuffle` props. To change the rotation/offset amounts, edit the `animate` object. To adjust the drag threshold, change the `150` in onDragEnd. To restyle, edit the className string.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 51,
+ "tags": [
+  "testimonial",
+  "card-stack",
+  "drag-and-drop",
+  "framer-motion",
+  "glassmorphism",
+  "dark-mode",
+  "carousel",
+  "marketing",
+  "interactive",
+  "swipe",
+  "design-system"
+ ],
+ "similar_components": [
+  "vaib215/stagger-testimonials",
+  "vaib215/hover-testimonial-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

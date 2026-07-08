@@ -1,0 +1,85 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/simple-ui",
+ "name": "simple-ui",
+ "slug": "simple-ui",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__simple-ui.tsx",
+ "url": "https://21st.dev/@thanh/components/simple-ui",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/simple-ui/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/simple-ui/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 513,
+ "likes": 0,
+ "bookmarks": 726,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a simple art-creation UI with greeting, AI input, and a card grid",
+ "what_it_does": "Renders an AI art-creation home page with a time-of-day greeting header ('Good Morning/Afternoon/Evening, Leon'), a subtitle, an AIInputWithSearch input (file upload + search + submit), and a 'Created With Art' section with a responsive 1-5 column grid of 5 art cards. Each card has a hover-scale image, a play/view overlay chip that expands from 29px to 72px wide on hover, and a centered title below. The page also renders a masked DotPattern backdrop.",
+ "design_language": "Clean white-background SaaS aesthetic with a masked DotPattern (radial-gradient mask-image), tight tracking display headlines, BlurFade entrance animations, and rounded image cards with shadow. The play overlay chip is dark glass (rgba(51,51,51,0.8)) that expands horizontally on hover — reminiscent of Lovart/ArtStation-style hover affordances.",
+ "aesthetic": "Clean AI art creation home page with masked dot pattern and hover-expanding view chips.",
+ "components_breakdown": [
+  "HomePage (default export) — top-level page computing timeOfDay, rendering DotPattern + header + AIInputWithSearch + 5-card grid"
+ ],
+ "key_features": [
+  "Time-of-day greeting (Morning/Afternoon/Evening) based on new Date().getHours()",
+  "DotPattern with [mask-image:radial-gradient(300px_circle_at_center,white,transparent)]",
+  "BlurFade wrappers (delay 0.25 and 0.5) for staggered entrance animation",
+  "AIInputWithSearch from @/components/ui/ai-input-with-search (file upload + search + submit callbacks)",
+  "5-card responsive grid (1/2/3/5 cols at sm/md/lg) with picsum.photos images",
+  "Per-card hover: image scale-110 over 300ms, view chip expands from 29px → 72px wide",
+  "Dark mode supported (dark:bg-background)"
+ ],
+ "interactions": [
+  "Hover an art card — image scales to 1.1, view chip widens to reveal 'View' label",
+  "Submit input — console.logs message and search-enabled flag",
+  "Select a file — console.logs the selected file"
+ ],
+ "when_to_use": [
+  "AI art generation tool home pages",
+  "Creative SaaS landing pages with a hero input + gallery showcase",
+  "Anywhere an AI prompt input + recent creations grid fits",
+  "Pages that already use shadcn-style @/components/ui/* primitives"
+ ],
+ "when_not_to_use": [
+  "Apps without the required @/components/ui/ai-input-with-search, blur-fade, dot-pattern primitives",
+  "Apps that don't use Next.js Image component (next/image)",
+  "Standalone use — this depends heavily on external Magic UI-style components"
+ ],
+ "accessibility_notes": "The play/view chip uses an <Image> without alt text (alt=''). The card images have alt text equal to card.title. The AIInputWithSearch is a custom component — its a11y depends on its implementation. The greeting header uses h2. No focus-visible rings on the cards (they're divs, not buttons).",
+ "customization_guide": "Swap the `cardData` array (title, imageSrc) for your own art pieces. The greeting name 'Leon' is hardcoded — replace with your user's name. The cardData uses picsum.photos placeholder URLs — replace with real art. The AIInputWithSearch, BlurFade, and DotPattern primitives must exist at @/components/ui/. Adjust the responsive grid columns (sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5) for different layouts.",
+ "dependencies": {
+  "runtime": [
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 86,
+ "tags": [
+  "ai",
+  "art",
+  "input",
+  "card",
+  "grid",
+  "marketing",
+  "shadcn",
+  "magicui",
+  "tailwind",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "minhxthanh/animated-glowing-search-bar",
+  "minhxthanh/gradient-card-showcase"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

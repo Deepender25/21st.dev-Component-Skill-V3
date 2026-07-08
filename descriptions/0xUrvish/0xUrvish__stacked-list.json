@@ -1,0 +1,96 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/stacked-list",
+ "name": "stacked-list",
+ "slug": "stacked-list",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__stacked-list.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/stacked-list",
+ "preview_url": "https://cdn.21st.dev/larsen66/stacked-list/default/preview.1773675563534.png",
+ "video_url": "https://cdn.21st.dev/larsen66/stacked-list/default/video.1773675563534.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 26,
+ "likes": 0,
+ "bookmarks": 312,
+ "created_at": "2026-03-11T23:56:55.990299",
+ "original_prompt": "An animated stacked list with smooth layout transitions.",
+ "what_it_does": "A team-member directory card showing active members with avatars, online status, role badges, and a search input. A floating 'Member Directory' bar at the bottom shows three stacked avatar thumbnails and a member count; clicking it expands into a full-height overlay panel revealing all members with their own search. Member rows enter with a staggered sweep spring animation.",
+ "design_language": "Apple/Linear-style list card with rounded-[40px] corners, hairline borders, and pastel role badges (yellow for PM, blue for designer, green for data, purple for creator). Avatars have ring-2 ring-background shadows, online status dots, and grayscale that lifts on hover. The floating bottom bar uses layout animation to morph between collapsed and expanded states.",
+ "aesthetic": "Polished team roster card with floating expandable directory.",
+ "components_breakdown": [
+  "StackedList: exported component; manages isExpanded and searchQuery state",
+  "MemberItem: renders a single member row with avatar, status, and role badge",
+  "RoleBadge: color-coded badge mapping roleType to bg/text/border/icon",
+  "ALL_MEMBERS: static data array of seven members (id, name, status, online, role, roleType, avatar)",
+  "ACTIVE_MEMBERS: derived constant of online members"
+ ],
+ "key_features": [
+  "Two-in-one: active members list plus an expandable full directory",
+  "Floating bottom bar morphs from collapsed (avatar stack + count) to expanded (search + full list)",
+  "Staggered entrance animation for member rows with sweepSpring (stiffness 400, damping 35)",
+  "Search input filters by name or role with useMemo",
+  "Color-coded role badges with icons for PM/designer/data/creator",
+  "Online status dots and green text for online members",
+  "Custom scrollbar styling via custom-scrollbar class"
+ ],
+ "interactions": [
+  "Click the floating bottom bar: expands to full directory overlay",
+  "Click the X button: collapses back",
+  "Type in the top search: filters active members",
+  "Type in the expanded search: filters all members",
+  "Hover a member row: lifts grayscale on avatar"
+ ],
+ "when_to_use": [
+  "Team or community rosters where active members are highlighted",
+  "Slack/Discord-style member panels with searchable directory",
+  "Admin dashboards showing user lists with role categorization",
+  "Anywhere a compact card needs to expand into a full directory"
+ ],
+ "when_not_to_use": [
+  "Lists with hundreds of members (no virtualization, all rendered at once)",
+  "Mobile screens where the floating overlay would cover content",
+  "Pages where search needs server-side filtering"
+ ],
+ "accessibility_notes": "The expandable bar is a clickable motion.div without role='button' or keyboard activation — a major a11y gap. The close button is a real button. Search inputs are real <Input> elements. No focus trap when expanded, so keyboard users can tab into background content.",
+ "customization_guide": "Edit ALL_MEMBERS to swap member data. RoleBadge styles (bg, text, border, icon) are in the RoleBadge styles object — add new roleTypes there. The 68px collapsed bar height and the calc(100% - 20px) expanded height are hard-coded in the motion animate prop. Active vs. all members is determined by the online boolean.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 398,
+ "tags": [
+  "list",
+  "directory",
+  "team-roster",
+  "expandable",
+  "search",
+  "framer-motion",
+  "layout-animation",
+  "spring",
+  "shadcn",
+  "hugeicons",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/animated-collection",
+  "0xUrvish/bento-card",
+  "0xUrvish/list-item"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,105 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/aurora-flow-shader",
+ "name": "aurora-flow-shader",
+ "slug": "aurora-flow-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__aurora-flow-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/aurora-flow-shader",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/aurora-flow-shader/default/preview.1756394560392.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/aurora-flow-shader/default/video.1756394560392.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 47,
+ "created_at": "2025-08-28T15:22:40.279634",
+ "original_prompt": null,
+ "what_it_does": "A fixed full-viewport Three.js shader background that paints flowing aurora ribbons. The fragment shader uses a ridge-noise function to shape ribbon thickness, animates them upward over time, and colors them with a teal-to-magenta gradient. Amplitude and frequency props sync to shader uniforms at runtime so the ribbons can be retuned without rebuilding the scene.",
+ "design_language": "Northern-lights / aurora aesthetic with thin luminous ribbons over a CSS-variable background (bg-background). The palette mixes teal vec3(0.2,0.8,0.7) with magenta vec3(0.8,0.2,0.7) along the vertical axis for a natural-feeling sky-gradient.",
+ "aesthetic": "Atmospheric shader background for sci-fi or product reveals.",
+ "components_breakdown": [
+  "AuroraFlowShader (default): props-driven full-screen shader container with amplitude and frequency controls",
+  "Inline GLSL vertex + fragment shaders: ridge() function shapes ribbons; smoothstep defines thickness; mix() applies the gradient palette"
+ ],
+ "key_features": [
+  "Props sync into uAmplitude / uFrequency uniforms via a dedicated useEffect",
+  "Three.js OrthographicCamera + PlaneGeometry(2,2) fullscreen quad",
+  "renderer.setAnimationLoop for the render loop",
+  "Resize-aware uniforms and renderer size",
+  "Full cleanup: setAnimationLoop(null), material/geometry/renderer disposal"
+ ],
+ "interactions": [
+  "Aurora ribbons flow upward continuously; no direct user interaction",
+  "Prop changes (amplitude, frequency) update uniforms live",
+  "Window resize updates iResolution and renderer size"
+ ],
+ "when_to_use": [
+  "Background plate behind dark-themed landing heroes",
+  "Atmospheric marketing pages wanting an aurora vibe",
+  "Showcases of reusable, props-driven shader components"
+ ],
+ "when_not_to_use": [
+  "Light-themed pages (alpha:false and bg-background may clash)",
+  "Reading-focused pages where continuous motion distracts",
+  "Mobile contexts where fragment-shader ridge work is costly"
+ ],
+ "accessibility_notes": "Container has aria-label='Aurora flow shader background' but motion is continuous; honor prefers-reduced-motion at the integration layer or pause the animation loop.",
+ "customization_guide": "Pass amplitude (ribbon thickness) and frequency (ribbon count) as props. Recolor the aurora by editing the vec3 color mix inside the fragment shader, or replace ridge() with another shaping function for a different look.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 156,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "aurora",
+  "ribbons",
+  "gradient",
+  "dark-mode",
+  "generative-art",
+  "marketing",
+  "interactive"
+ ],
+ "similar_components": [
+  "dhileepkumargm/molten-core-shader",
+  "dhileepkumargm/lining-waves-shader",
+  "dhileepkumargm/cosmic-ocean-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.2,0.8,0.7)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.8,0.2,0.7)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 2
+ }
+}

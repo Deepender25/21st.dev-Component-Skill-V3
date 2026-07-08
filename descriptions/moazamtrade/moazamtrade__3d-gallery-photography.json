@@ -1,0 +1,102 @@
+{
+ "uid": "moazamtrade/components/moazamtrade/3d-gallery-photography",
+ "name": "3d-gallery-photography",
+ "slug": "3d-gallery-photography",
+ "author": "moazamtrade",
+ "source_path": "components/moazamtrade/moazamtrade__3d-gallery-photography.tsx",
+ "url": "https://21st.dev/@moazamtrade/components/3d-gallery-photography",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an infinite-scrolling 3D photography gallery where image planes drift along the Z axis toward the camera with per-plane cloth/flag-waving GLSL shaders that react to scroll velocity and hover. Users can wheel or use arrow keys to scrub through images; auto-play resumes after 3 seconds of inactivity. Falls back to a flat grid if WebGL is unavailable.",
+ "design_language": "Cinematic depth-of-field gallery aesthetic with custom GLSL vertex/fragment shaders that ripple the image planes like cloth and add a flag-wave on hover. Blur and opacity fade in/out at the depth range edges so planes materialize and dissolve smoothly. Deep-black backdrop letting the photography dominate.",
+ "aesthetic": "Immersive 3D photography carousel / gallery hero",
+ "components_breakdown": [
+  "InfiniteGallery (default export) — top-level component, WebGL feature-detects and either mounts the Canvas or a fallback grid",
+  "GalleryScene — manages scrollVelocity, autoplay, spatial positions (golden-angle distribution), and per-frame uniform updates",
+  "ImagePlane — single mesh plane with pointer hover state that toggles the flag-wave shader",
+  "createClothMaterial — builds a THREE.ShaderMaterial with vertex shader (cloth ripple + flag wave) and fragment shader (5x5 box blur + curve highlight)",
+  "FallbackGallery — static grid of <img> shown when WebGL is unsupported"
+ ],
+ "key_features": [
+  "Custom GLSL vertex shader with scroll-driven cloth ripples and hover flag-waves",
+  "Custom fragment shader with 5x5 weighted box blur for depth-of-field",
+  "Wheel + arrow-key navigation with damped velocity (0.95/frame)",
+  "Auto-play resumes after 3s of inactivity (0.3 units/frame)",
+  "Per-plane opacity and blur fade in/out based on configurable depth ranges",
+  "Golden-angle spatial distribution for natural-looking plane positioning",
+  "VisibleCount material pool reused across all planes for performance",
+  "WebGL feature detection with static <img> fallback",
+  "Lazy-loaded textures via @react-three/drei useTexture"
+ ],
+ "interactions": [
+  "Wheel over canvas -> scrollVelocity increases, planes drift forward/backward",
+  "Arrow Up/Left or Down/Right -> nudge scrollVelocity, pause autoplay",
+  "Hover an image plane -> plane waves like a flag (isHovered uniform)",
+  "3s after last interaction -> autoplay resumes"
+ ],
+ "when_to_use": [
+  "Photography portfolio hero with cinematic feel",
+  "Lookbook or mood-board galleries needing depth and motion",
+  "Visual showcases where each image deserves focused attention",
+  "Immersive product gallery experiences"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained mobile devices (heavy per-frame shader work)",
+  "Galleries needing keyboard-only navigation with rich a11y",
+  "Pages where WebGL bundle weight is a concern (three.js + drei)"
+ ],
+ "accessibility_notes": "Keyboard arrow keys do control the gallery but no ARIA semantics or focus indicators are provided; the fallback grid uses <img> with empty alt text. Reduced-motion users have no fallback for the autoplay drift.",
+ "customization_guide": "Pass an images array (strings or {src, alt} objects), and tune fadeSettings, blurSettings, speed, visibleCount and zSpacing via props. Shader uniforms (cloth ripple intensity, flag amplitude) live in createClothMaterial's GLSL strings. Swap the fallback grid markup in FallbackGallery.",
+ "dependencies": {
+  "runtime": [
+   "@react-three/fiber",
+   "@react-three/drei",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 569,
+ "tags": [
+  "gallery",
+  "three-js",
+  "webgl",
+  "shader",
+  "glsl",
+  "3d",
+  "photography",
+  "scroll-animation",
+  "hover-animation",
+  "portfolio",
+  "react-three-fiber",
+  "image-gallery"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props",
+   "tailwind-classes"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

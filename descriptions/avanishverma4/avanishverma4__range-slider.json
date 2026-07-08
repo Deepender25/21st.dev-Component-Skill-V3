@@ -1,0 +1,89 @@
+{
+ "uid": "avanishverma4/components/avanishverma4/range-slider",
+ "name": "range-slider",
+ "slug": "range-slider",
+ "author": "avanishverma4",
+ "source_path": "components/avanishverma4/avanishverma4__range-slider.tsx",
+ "url": "https://21st.dev/@avanishverma4/components/range-slider",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-12-18T13:22:02.464133",
+ "original_prompt": null,
+ "what_it_does": "Renders a custom range slider (0-100) with a draggable thumb and click-to-jump track. The thumb scales up while dragging, the value display pops on every change, and a status box shows 'Adjusting...' or 'Current Value' with a live percentage. Includes mouse and touch support via document-level event listeners, a dark/light theme toggle, and an SVG grid background.",
+ "design_language": "Glassy utility panel: rounded-2xl card with backdrop-blur-sm over a 40x40 SVG grid background (light gray-200 or dark gray-700 lines). Slider thumb is a 24px circle with shadow-lg; track is 8px tall. Value display is text-4xl font-bold that pops (scale 1.1 → 1) on each change.",
+ "aesthetic": "Polished form control demo, dev-tool aesthetic.",
+ "components_breakdown": [
+  "RangeSlider (default export): stateful slider with track, progress bar, thumb, value display, status box, theme toggle, and SVG grid background"
+ ],
+ "key_features": [
+  "Custom slider (not native input[type=range]) with click-to-jump and drag-to-move",
+  "Document-level mousemove/touchmove listeners only attached while dragging (perf-friendly)",
+  "Value clamped to 0-100 via Math.max/Math.min",
+  "Thumb scales to 1.2 while dragging and 1.1 on hover",
+  "Value display pops on every change via key={value} and scale 1.1→1",
+  "Status box toggles between 'Adjusting...' (during drag) and 'Current Value' (idle)",
+  "Status box background animates based on isDragging state",
+  "Dark/light theme with SVG grid background that swaps line color",
+  "Touch support with passive:false to allow preventDefault"
+ ],
+ "interactions": [
+  "Click anywhere on the track to jump the value",
+  "Drag the thumb to scrub",
+  "Touch and drag on mobile",
+  "Toggle dark/light theme from the top pill button"
+ ],
+ "when_to_use": [
+  "Volume, brightness, or opacity controls",
+  "Filter or threshold UIs in dashboards",
+  "Anywhere a custom-styled range slider is needed",
+  "Demos of accessible drag-and-drop with mouse + touch"
+ ],
+ "when_not_to_use": [
+  "Production forms (no native input[type=range] means no keyboard support out of the box)",
+  "Apps needing ARIA slider semantics",
+  "Pages where the SVG grid background would clash"
+ ],
+ "accessibility_notes": "The slider is built from divs with no role='slider', aria-valuenow, aria-valuemin, or aria-valuemax. No keyboard support (arrow keys don't move the thumb). Theme toggle has no aria-label. This is a visual demo, not an accessible slider.",
+ "customization_guide": "Adjust the min/max (currently 0-100) in updateValue. Tweak the thumb scale multipliers (1.2 while dragging, 1.1 on hover). Change the theme colors via the isDarkMode ternaries. Add proper ARIA slider semantics and keyboard handlers before production use.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 221,
+ "tags": [
+  "slider",
+  "range-slider",
+  "form",
+  "drag-and-drop",
+  "framer-motion",
+  "dark-mode",
+  "interactive",
+  "touch",
+  "ui",
+  "input",
+  "minimalist"
+ ],
+ "similar_components": [
+  "avanishverma4/checkbox-02",
+  "avanishverma4/otp-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

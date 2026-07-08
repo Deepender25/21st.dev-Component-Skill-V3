@@ -1,0 +1,88 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/progress-button",
+ "name": "progress-button",
+ "slug": "progress-button",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__progress-button.tsx",
+ "url": "https://21st.dev/@ruixenui/components/progress-button",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/progress-button/default/preview.1758446482275.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/progress-button/default/video.1758446482275.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-21T09:21:26.235752",
+ "original_prompt": null,
+ "what_it_does": "Renders an async-action button with two feedback modes: spinner (Loader2 + 'Processing...') or progress bar (bottom-fill bar 0→100%). After the configured duration it shows a Check + 'Done!' success state for 1.5s, then resets. Forwards native button props.",
+ "design_language": "Rounded-lg primary button with optional bottom progress bar (h-1 bg-primary-foreground/50 overflow-hidden). Spinner uses Lucide Loader2 animate-spin; success uses Lucide Check.",
+ "aesthetic": "Async feedback button, polished and dual-mode.",
+ "components_breakdown": [
+  "ProgressButton (default export) — button with loading, success and progress state",
+  "handleClick — setLoading, runs fake async (setInterval for bar, await for spinner), then success",
+  "Spinner mode — Loader2 + loadingLabel",
+  "Progress bar mode — bottom-fill bar driven by setInterval",
+  "Success state — Check + successLabel for 1.5s"
+ ],
+ "key_features": [
+  "Two feedback modes: spinner or progress bar (showBar prop)",
+  "Configurable duration (default 2000ms)",
+  "Loading disables the button to prevent double-clicks",
+  "Success state shows Check + successLabel for 1.5s then resets",
+  "Progress bar fills in 100ms steps via setInterval",
+  "Forwards native button HTML attributes",
+  "Focus ring with ring-offset"
+ ],
+ "interactions": [
+  "Click to start the fake async action",
+  "Watch spinner or progress bar fill",
+  "See Check + 'Done!' on completion, then auto-reset"
+ ],
+ "when_to_use": [
+  "Submit, Pay, Upload buttons needing async feedback",
+  "Form actions with predictable duration",
+  "Demo buttons showcasing loading/success states",
+  "Anywhere a fake progress indicator is acceptable"
+ ],
+ "when_not_to_use": [
+  "Real async ops with variable duration (this is a fake timer)",
+  "Apps needing cancellable actions"
+ ],
+ "accessibility_notes": "Uses native button with disabled state and focus ring. The status changes (loading/success) are not in an aria-live region so screen readers may not announce them. Consider adding aria-live='polite' on the label span.",
+ "customization_guide": "Pass label, loadingLabel, successLabel, showBar and duration. The fake async is a setTimeout/setInterval so replace with your real async call. Tune the 1.5s success timeout for longer/shorter display.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 94,
+ "tags": [
+  "button",
+  "progress",
+  "loading",
+  "success",
+  "async",
+  "tailwind",
+  "lucide",
+  "forms",
+  "interactive"
+ ],
+ "similar_components": [
+  "ruixen.ai/countdown-button",
+  "ruixen.ai/confirmation-button",
+  "ruixen.ai/dynamic-status-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

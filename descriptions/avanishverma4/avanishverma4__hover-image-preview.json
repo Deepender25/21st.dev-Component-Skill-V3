@@ -1,0 +1,88 @@
+{
+ "uid": "avanishverma4/components/avanishverma4/hover-image-preview",
+ "name": "hover-image-preview",
+ "slug": "hover-image-preview",
+ "author": "avanishverma4",
+ "source_path": "components/avanishverma4/avanishverma4__hover-image-preview.tsx",
+ "url": "https://21st.dev/@avanishverma4/components/hover-image-preview",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-12-18T13:22:02.464133",
+ "original_prompt": null,
+ "what_it_does": "Renders a dark editorial paragraph where inline links (Figma, Sketch, Adobe XD) trigger a floating preview card that follows the cursor with image, title, and subtitle. Card position is boundary-aware (flips below cursor near top, clamps to viewport edges). Includes a Space Grotesk font, orthogonal grid background, noise overlay, pulsing ambient red glow, and staggered paragraph fade-up.",
+ "design_language": "Editorial dark (#0a0a0a bg, #71717a body text, #fff hover links) with a rainbow-gradient underline that grows from 0 to 100% width on hover. Preview cards are dark glass (rgba(26,26,26,0.9) with backdrop-blur) and red-tinted ambient glow. Space Grotesk for typography, SVG noise overlay for texture.",
+ "aesthetic": "Editorial design-tool review, dark mode with rainbow accents.",
+ "components_breakdown": [
+  "HoverLink: span with onMouseEnter/Move/Leave that calls hover callbacks",
+  "PreviewCard: floating fixed-position card with image, title, subtitle, and visible/hidden class",
+  "HoverPreview (default export): composes text content with three HoverLinks and one PreviewCard, manages active preview state and cursor position with boundary checks, includes all CSS in a <style> tag"
+ ],
+ "key_features": [
+  "Cursor-following preview card with viewport boundary clamping (20px margin)",
+  "Card flips below cursor when there's no room above",
+  "Rainbow gradient underline animation (red-yellow-green-blue-purple) on link hover",
+  "Image preloading on mount for instant hover response",
+  "Staggered paragraph fade-up (0.2s/0.4s/0.6s delays) on page load",
+  "Pulsing ambient red glow (8s ease-in-out infinite) behind content",
+  "Orthogonal grid background (40x40) and SVG noise overlay at 3% opacity",
+  "Spring-eased card entrance (cubic-bezier 0.34, 1.56, 0.64, 1)"
+ ],
+ "interactions": [
+  "Hover a link to show the preview card with image/title/subtitle",
+  "Move cursor to track the card position (boundary-aware)",
+  "Leave link to hide the card"
+ ],
+ "when_to_use": [
+  "Editorial blog posts with linked entity previews",
+  "Design-tool comparison or review articles",
+  "Anywhere inline links benefit from visual preview cards",
+  "Dark-themed reading experiences"
+ ],
+ "when_not_to_use": [
+  "Touch-only mobile (hover doesn't translate)",
+  "Light-mode contexts (heavily tuned for #0a0a0a)",
+  "Performance-critical pages (CSS @import for fonts and inline SVG noise)"
+ ],
+ "accessibility_notes": "Hover links are <span> elements without href or role=link, so keyboard users cannot focus them. Preview cards are pointer-events:none. No keyboard alternative for the hover preview. Color contrast is fine for body text. External font @import may cause FOUT.",
+ "customization_guide": "Edit the previewData object to add your own {image,title,subtitle} entries. Add more HoverLink instances in the text-block paragraphs. Adjust cardWidth/cardHeight/offsetY constants in updatePosition to resize the boundary math. Swap the rainbow gradient stops in .hover-link::after for a single-color underline.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 472,
+ "tags": [
+  "hover-preview",
+  "link-preview",
+  "editorial",
+  "dark-mode",
+  "rainbow",
+  "cursor-tracking",
+  "glassmorphism",
+  "marketing",
+  "interactive",
+  "card",
+  "minimalist",
+  "blog"
+ ],
+ "similar_components": [
+  "avanishverma4/search-interface",
+  "avanishverma4/floating-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

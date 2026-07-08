@@ -1,0 +1,99 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/moving-circles-shader",
+ "name": "moving-circles-shader",
+ "slug": "moving-circles-shader",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__moving-circles-shader.tsx",
+ "url": "https://21st.dev/@erikx/components/moving-circles-shader",
+ "preview_url": "https://cdn.21st.dev/aghasisahakyan1/moving-circles-shader/default/preview.1756750063243.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 6,
+ "likes": 0,
+ "bookmarks": 18,
+ "created_at": "2025-09-01T18:07:57.675251",
+ "original_prompt": "Moving Circles Shader",
+ "what_it_does": "Renders a full-viewport Three.js shader background with an isometric space-warping sphere repetition effect. The GLSL fragment shader uses a 3x3 isometric projection matrix to convert screen coordinates to 3D space, then animates sphere repetition over time using fract, sin, ceil, and mod operations for a morphing geometric pattern.",
+ "design_language": "Cinematic shader background — black bg with isometric sphere repetition in grayscale. Uses orthographic Canvas with planeGeometry(2,2) for full-screen shader pass. The shader employs mat3 isometric projection and time-animated sphere positions for a mesmerizing geometric effect.",
+ "aesthetic": "Cinematic isometric sphere repetition shader background.",
+ "components_breakdown": [
+  "FullscreenShader — internal component with shaderRef, uniforms, useFrame loop",
+  "Component — default export, renders Canvas with FullscreenShader"
+ ],
+ "key_features": [
+  "Custom GLSL fragment shader with 3x3 isometric projection matrix",
+  "Time-animated sphere repetition via fract + sin + ceil + mod",
+  "cos(round(pos[mod(time,3)])) for dynamic axis selection",
+  "Orthographic Canvas with dpr=[1, 2] for retina",
+  "uResolution uniform updates on resize",
+  "useFrame loop updates uTime uniform",
+  "depthWrite/depthTest disabled for full-screen shader"
+ ],
+ "interactions": [
+  "Pure visual — animates continuously with uTime"
+ ],
+ "when_to_use": [
+  "Hero backgrounds needing cinematic geometric effect",
+  "Music/visualizer backdrops with isometric aesthetic",
+  "Artistic marketing pages with shader art"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages (full-screen shader is expensive)",
+  "Apps needing reduced-motion fallback (none in code)",
+  "Apps without three.js + @react-three/fiber installed"
+ ],
+ "accessibility_notes": "Canvas has no role or label. The continuous animation has no prefers-reduced-motion guard. Consumers should add an accessible label around the canvas for screen reader users.",
+ "customization_guide": "The GLSL fragment shader is the main customization point — edit the mat3 isometric matrix, sphere repetition logic, and time multipliers for different effects. uTime speed (1.0) controls motion. The Canvas bg color (#000000) is set via <color attach='background'>. Container is h-[100vh] full viewport.",
+ "dependencies": {
+  "runtime": [
+   "@/lib",
+   "@react-three/fiber",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "simple",
+ "lines_of_code": 92,
+ "tags": [
+  "shader",
+  "three-js",
+  "react-three-fiber",
+  "glsl",
+  "background",
+  "isometric",
+  "spheres",
+  "geometric",
+  "cinematic",
+  "client-component"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/speed-lines-shader",
+  "aghasisahakyan1/waves-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(2.0,0.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/scroll-pagination",
+ "name": "scroll-pagination",
+ "slug": "scroll-pagination",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__scroll-pagination.tsx",
+ "url": "https://21st.dev/@ruixenui/components/scroll-pagination",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/scroll-pagination/default/preview.1758446482275.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/scroll-pagination/default/video.1758446482275.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-21T09:21:26.235752",
+ "original_prompt": null,
+ "what_it_does": "Renders a compact pagination control with prev/next chevrons flanking a single animated page number. The number transitions vertically (y: 20→0→-20) with spring physics via AnimatePresence. Wheel events over the component are intercepted and throttled to one page change per 150ms, and onChange fires on each active page change.",
+ "design_language": "Minimal pagination bar with ghost icon chevrons and a 16x10 number carousel window. The active number uses text-lg font-semibold and animates with spring physics (stiffness 300, damping 25).",
+ "aesthetic": "Scroll-driven pagination counter, minimal and springy.",
+ "components_breakdown": [
+  "ScrollPagination (default export) — owns active state, wheel handler and number carousel",
+  "handleWheel — preventDefault, throttled to 150ms, calls changePage on deltaY",
+  "changePage — clamps active between 0 and totalPages-1",
+  "Number carousel — 16x10 overflow-hidden window with AnimatePresence motion.div",
+  "Prev/Next chevrons — ghost icon Buttons with disabled state at bounds"
+ ],
+ "key_features": [
+  "Wheel-driven pagination (scroll up = prev, scroll down = next)",
+  "Throttled to one page change per 150ms",
+  "Spring-animated number transition (y: 20→0→-20)",
+  "Prev/Next chevron buttons with disabled state at bounds",
+  "onChange callback fires via useEffect on active change",
+  "Configurable totalPages (default 20)",
+  "Active page clamped to valid range"
+ ],
+ "interactions": [
+  "Scroll wheel up/down over the component to change pages",
+  "Click Prev/Next chevrons to step pages",
+  "Number animates vertically with spring physics on each change"
+ ],
+ "when_to_use": [
+  "Compact pagination in dashboards where scroll feels natural",
+  "Image or content carousels driven by wheel",
+  "Slide decks or step-through UIs",
+  "Anywhere a tiny numeric pagination with scroll affordance fits"
+ ],
+ "when_not_to_use": [
+  "Touch-first devices where wheel events don't fire",
+  "Accessibility-critical contexts (wheel hijacking harms screen-reader users)",
+  "Pages where intercepting scroll could confuse users"
+ ],
+ "accessibility_notes": "Wheel hijacking with preventDefault can confuse users and break expected scroll behaviour. The component has no keyboard page navigation (only the chevron Buttons work). The active page change is not announced via aria-live. Consider adding arrow-key support and aria-live='polite' on the number.",
+ "customization_guide": "Pass totalPages and onChange. The 150ms throttle and spring stiffness/damping are tunable. To disable wheel hijacking, remove the wheel useEffect. The number window size (w-16 h-10) is adjustable.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 103,
+ "tags": [
+  "pagination",
+  "scroll",
+  "wheel",
+  "spring-animation",
+  "framer-motion",
+  "tailwind",
+  "shadcn",
+  "interactive",
+  "counter"
+ ],
+ "similar_components": [
+  "ruixen.ai/icon-pagination",
+  "ruixen.ai/stack-pagination",
+  "ruixen.ai/wheel-pagination"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

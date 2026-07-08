@@ -1,0 +1,95 @@
+{
+ "uid": "ElevenLabs/components/ElevenLabs/waveform",
+ "name": "waveform",
+ "slug": "waveform",
+ "author": "ElevenLabs",
+ "source_path": "components/ElevenLabs/ElevenLabs__waveform.tsx",
+ "url": "https://21st.dev/@ElevenLabs/components/waveform",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "A library of seven canvas-based waveform components covering every common audio visualization pattern: static pre-rendered bars, scrolling marquee waveforms, draggable audio scrubbers, live microphone input, live microphone with playback, and a full recording timeline with drag-to-seek. Each variant uses a ResizeObserver-aware canvas with DPR scaling and edge fading.",
+ "design_language": "Minimalist bar-style waveforms rendered with HTML5 Canvas 2D. Bars are centered vertically with configurable width/gap/radius, alpha-modulated by amplitude, and edge-faded via a destination-out linear gradient. The visual language matches the calm, restrained shadcn aesthetic — colors inherit from `--foreground` CSS variable by default.",
+ "aesthetic": "ElevenLabs voice-AI design system — clean canvas waveforms for every audio interaction state.",
+ "components_breakdown": [
+  "Waveform — static pre-rendered bars from a numeric `data` array, with optional onBarClick",
+  "ScrollingWaveform — continuously animated waveform that scrolls horizontally at a configurable speed using a seeded pseudo-random pattern (or provided data)",
+  "AudioScrubber — static waveform with a draggable progress handle,currentTime/duration props, and onSeek callback",
+  "MicrophoneWaveform — live microphone input rendered as mirrored static bars; transitions to a 'processing' sine-wave animation when not active",
+  "StaticWaveform — simple variant of Waveform with active/processing state, fading between live and idle",
+  "LiveMicrophoneWaveform — live microphone input with scrollable history, drag-to-seek, optional audio playback of recorded buffer, and external savedHistoryRef support",
+  "RecordingWaveform — full recording timeline that grows as you record, with drag-to-seek after recording completes and onRecordingComplete callback"
+ ],
+ "key_features": [
+  "Seven distinct waveform variants from one file",
+  "DPR-aware canvas with ResizeObserver for crisp rendering at any size",
+  "Configurable bar width/gap/radius/color, edge fade width, and height",
+  "Live microphone input via Web Audio API AnalyserNode with configurable fftSize and smoothing",
+  "Processing animation that smoothly transitions from last live data to a center-weighted multi-sine wave",
+  "Drag-to-seek support in AudioScrubber, LiveMicrophoneWaveform, and RecordingWaveform",
+  "Edge-fading via cached linear gradient + destination-out compositing",
+  "Optional audio playback of recorded buffers (LiveMicrophoneWaveform)",
+  "Proper teardown: cancels animation frames, stops media tracks, closes AudioContext on unmount"
+ ],
+ "interactions": [
+  "Click bars (Waveform) to fire onBarClick with index and value",
+  "Drag the progress handle (AudioScrubber, LiveMicrophoneWaveform, RecordingWaveform) to seek",
+  "Toggle `active` prop on microphone variants to start/stop live capture",
+  "Toggle `processing` to show the loading-style center pulse animation",
+  "RecordingWaveform continues to grow during recording and becomes seekable when complete"
+ ],
+ "when_to_use": [
+  "Voice AI / TTS / podcast interfaces needing any combination of static, live, or recorded waveforms",
+  "Audio recording apps with a timeline scrubber post-recording",
+  "Voice messaging UIs (record, review, send) — use RecordingWaveform",
+  "Anywhere a polished canvas waveform with edge fading fits the brand"
+ ],
+ "when_not_to_use": [
+  "Projects that need only one variant (pick the matching single-purpose component instead of bundling all seven)",
+  "Apps without Web Audio API / getUserMedia support (microphone variants require secure context)",
+  "Strict low-motion accessibility contexts without pausing the live variants"
+ ],
+ "accessibility_notes": "LiveWaveform sets role=\"img\" and an aria-label that reflects the current state ('Live audio waveform', 'Processing audio', 'Audio waveform idle'); the canvas itself is marked aria-hidden. Other variants rely on the parent to expose labels — authors should add aria-label and role when reusing these in interactive contexts.",
+ "customization_guide": "All variants accept barWidth/barGap/barRadius/barColor/height props for visual tuning; barColor falls back to the canvas's computed `--foreground` color. To change the processing animation shape, edit the multi-sine wave constants inside each variant's effect. The seven variants are independently exported so you can tree-shake to the ones you use.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 1632,
+ "tags": [
+  "waveform",
+  "audio-visualizer",
+  "canvas",
+  "microphone",
+  "recording",
+  "scrubber",
+  "voice-ui",
+  "shadcn",
+  "web-audio-api",
+  "media",
+  "elevenlabs"
+ ],
+ "similar_components": [
+  "ElevenLabs/live-waveform",
+  "ElevenLabs/bar-visualizer",
+  "ElevenLabs/orb"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

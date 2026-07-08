@@ -1,0 +1,90 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/reveal-text",
+ "name": "reveal-text",
+ "slug": "reveal-text",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__reveal-text.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/reveal-text",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an SVG text element that is invisible until the user hovers, then a radial gradient mask follows the cursor revealing the text in a circular spotlight. The gradient is theme-aware (light/dark) using MutationObserver to detect dark class on documentElement. The text fades in on hover with a 0.6s easeInOut opacity transition.",
+ "design_language": "Minimalist spotlight-reveal text — SVG text with a radial gradient fill (white → zinc-400 → zinc-900 in light, zinc-100 → zinc-600 → zinc-900 in dark) masked by an inverse radial gradient that follows the cursor. The mask creates a soft circular reveal window with 30% radius and spring physics (stiffness 150, damping 20).",
+ "aesthetic": "Minimalist spotlight-reveal text with cursor-following mask.",
+ "components_breakdown": [
+  "MinimalistTextEffect (named export): main SVG component accepting text and duration props",
+  "Theme detection: MutationObserver on documentElement.classList for 'dark'",
+  "Theme-aware gradient stops: light (white/zinc-400/zinc-900) vs dark (zinc-100/zinc-600/zinc-900)",
+  "Mono gradient: motion.radialGradient with cursor-following cx/cy at 35% radius",
+  "Inverse mask: motion.radialGradient at 30% radius with black-to-white stops",
+  "Reveal mask: rect filled with inverse mask gradient",
+  "Text element: motion.text with mono font-light tracking-wider, opacity 0 → 1 on hover"
+ ],
+ "key_features": [
+  "SVG radial gradient that follows cursor via animated cx/cy percentages",
+  "Spring physics on mask (stiffness 150, damping 20) for smooth follow",
+  "Theme-aware gradient stops via MutationObserver on dark class",
+  "Mask creates soft circular reveal window",
+  "Text fades in on hover (0 → 1 opacity, 0.6s easeInOut)",
+  "Configurable duration prop for gradient transition"
+ ],
+ "interactions": [
+  "Hover SVG: text fades in, cursor-following spotlight reveals text",
+  "Move mouse: gradient mask follows cursor with spring smoothing",
+  "Mouse leave: text fades out"
+ ],
+ "when_to_use": [
+  "Hero text that should reveal on interaction",
+  "Minimalist portfolio or product headlines",
+  "Sections wanting a tactile spotlight-reveal effect"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts (cursor-follow doesn't work on touch)",
+  "Accessibility-critical text (text is invisible until hover)",
+  "Apps without the 'motion/react' package (uses motion v11+ import)"
+ ],
+ "accessibility_notes": "Text is invisible until hover, making it inaccessible to keyboard and screen reader users in its initial state. The SVG text is not in the accessibility tree by default — add role='img' and a <title> for SR access. Consider always-visible fallback for keyboard users.",
+ "customization_guide": "Pass text and optional duration via props. The gradient radius (35% for fill, 30% for mask) and spring config (stiffness 150, damping 20) are inline. Theme colors (zinc-100/400/900) are hardcoded — replace with your palette. Font is mono font-light tracking-wider.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 147,
+ "tags": [
+  "text-effect",
+  "reveal",
+  "spotlight",
+  "svg",
+  "cursor",
+  "hover-animation",
+  "minimalist",
+  "theme-aware",
+  "interactive",
+  "premium"
+ ],
+ "similar_components": [
+  "jatin-yadav05/text-scramble",
+  "jatin-yadav05/magic-text-reveal",
+  "jatin-yadav05/morphing-text-reveal"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

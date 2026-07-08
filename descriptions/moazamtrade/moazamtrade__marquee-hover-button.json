@@ -1,0 +1,87 @@
+{
+ "uid": "moazamtrade/components/moazamtrade/marquee-hover-button",
+ "name": "marquee-hover-button",
+ "slug": "marquee-hover-button",
+ "author": "moazamtrade",
+ "source_path": "components/moazamtrade/moazamtrade__marquee-hover-button.tsx",
+ "url": "https://21st.dev/@moazamtrade/components/marquee-hover-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a Tailwind-styled pill button (white-on-light in light mode, black-on-dark in dark mode) with two stacked label layers: a default text layer and a 'marquee' layer with opacity-0 that swaps visibility on .btn23-hover group class. While tap scales to 0.98 via framer-motion spring, the button uses uppercase font-black tracking and a focus-visible ring.",
+ "design_language": "Clean shadcn-flavored pill button with a hidden marquee label layer that fades in on group hover. White card with neutral-200 border in light mode, black with neutral-800 border in dark mode. Font-black uppercase tracking-wide gives it a strong editorial CTA feel.",
+ "aesthetic": "Editorial pill button with marquee label swap",
+ "components_breakdown": [
+  "Button23 (named export) — motion.button with whileTap spring scale 0.98",
+  "Default text layer — absolute centered label, opacity controlled by group-[.btn23-hover]",
+  "Marquee text layer — absolute centered label with .btn23-marquee class, aria-hidden"
+ ],
+ "key_features": [
+  "Framer-motion whileTap spring (stiffness 400, damping 30) scale 0.98 (unless disabled)",
+  "Two-layer label swap via group-[.btn23-hover]:opacity-0 transition",
+  "Light/dark mode via Tailwind dark: variants (white/black flip)",
+  "focus-visible:ring-2 with offset and dark-mode variant",
+  "Disabled state: cursor-not-allowed, opacity-60, aria-disabled",
+  "Accepts all React.ButtonHTMLAttributes via prop spread",
+  "Configurable label and className props"
+ ],
+ "interactions": [
+  "Tap -> spring scale 0.98 (skipped if disabled)",
+  "Hover (when .btn23-hover group class applied) -> default text fades out, marquee fades in",
+  "Focus -> focus-visible:ring-2 ring-offset-2",
+  "Disabled -> cursor-not-allowed, opacity-60"
+ ],
+ "when_to_use": [
+  "Editorial / SaaS CTAs wanting a marquee-on-hover micro-interaction",
+  "Design systems needing a configurable pill button with light/dark modes",
+  "Anywhere a clean Tailwind button with focus rings fits",
+  "Apps using framer-motion for tactile feedback"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion (whileTap is integral)",
+  "Pages needing a fully wired marquee CSS (the .btn23-marquee class is referenced but not defined here — must be supplied externally)",
+  "Reduced-motion contexts without fallback"
+ ],
+ "accessibility_notes": "Uses type='button', aria-disabled when disabled, focus-visible:ring-2 with offset. The marquee layer is aria-hidden='true'. The label is duplicated across two layers but only one is visible at a time (assuming the .btn23-marquee CSS is set up correctly).",
+ "customization_guide": "Pass label and className props plus any button HTML attributes. The light/dark theme uses Tailwind dark: variants. The .btn23-hover group class and .btn23-marquee CSS class need to be defined elsewhere in your styles for the swap effect to work.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "clsx"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 69,
+ "tags": [
+  "button",
+  "pill",
+  "marquee",
+  "framer-motion",
+  "hover-animation",
+  "tailwind",
+  "dark-mode",
+  "accessibility",
+  "cta",
+  "uppercase",
+  "clsx"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

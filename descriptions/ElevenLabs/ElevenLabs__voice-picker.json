@@ -1,0 +1,92 @@
+{
+ "uid": "ElevenLabs/components/ElevenLabs/voice-picker",
+ "name": "voice-picker",
+ "slug": "voice-picker",
+ "author": "ElevenLabs",
+ "source_path": "components/ElevenLabs/ElevenLabs__voice-picker.tsx",
+ "url": "https://21st.dev/@ElevenLabs/components/voice-picker",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "Renders a searchable voice-picker combobox built on Radix Popover + cmdk Command, listing ElevenLabs voices with name, accent, gender, and age metadata. Each row shows a small animated Orb avatar with a hover-revealed play/pause button that previews the voice's audio clip through the shared AudioPlayerProvider, and a check icon marks the currently selected voice.",
+ "design_language": "Shadcn-style combobox aesthetic — outline button trigger with chevron icon, popover content that fills the trigger width, command input with fuzzy search, and dense rows featuring a 32px orb avatar, two-line label/accent metadata, and a right-aligned check. The orb avatar ties the picker visually to the rest of the ElevenLabs voice UI.",
+ "aesthetic": "ElevenLabs voice selection combobox with inline audio preview and orb avatars.",
+ "components_breakdown": [
+  "VoicePicker — main combobox component, wraps everything in AudioPlayerProvider and exposes controlled/uncontrolled open state",
+  "VoicePickerItem — row component rendering the orb avatar, hover play/pause button, voice metadata, and selection check",
+  "AudioPlayerProvider, Orb, Command, Popover, Button — composed shadcn primitives used internally"
+ ],
+ "key_features": [
+  "Controlled or uncontrolled open state via `open` / `onOpenChange` props",
+  "Searchable voice list via cmdk Command primitives",
+  "Inline audio preview using AudioPlayerProvider — click the orb to play/pause the voice's previewUrl",
+  "Orb avatar animates with `agentState=\"talking\"` while preview is playing",
+  "Hover-revealed play/pause overlay with backdrop blur",
+  "Two-line metadata: voice name + accent • gender • age (capitalized)",
+  "Right-aligned check icon for the selected voice",
+  "Trigger button shows the currently selected voice with a small orb avatar"
+ ],
+ "interactions": [
+  "Click trigger to open the popover",
+  "Type in the search input to filter voices",
+  "Hover an item's orb to reveal a play/pause button overlay",
+  "Click the orb overlay to start/stop audio preview of that voice",
+  "Click the row (or press Enter on a highlighted item) to select the voice"
+ ],
+ "when_to_use": [
+  "TTS / voice-cloning product UIs where users pick from many voices",
+  "Accessibility-focused forms needing searchable combobox with preview",
+  "ElevenLabs-powered apps that already use the ElevenLabs JS SDK and Orb component",
+  "Anywhere users benefit from hearing a voice before selecting it"
+ ],
+ "when_not_to_use": [
+  "Apps without the ElevenLabs JS SDK (`@elevenlabs/elevenlabs-js`) for the Voice type",
+  "Apps without shadcn Orb / AudioPlayerProvider / Command / Popover installed",
+  "Simple native `<select>` use cases that don't need previews"
+ ],
+ "accessibility_notes": "The trigger uses `role=\"combobox\"` and `aria-expanded`; the underlying Command primitive provides keyboard navigation (arrow keys, Enter, Esc). The play/pause overlay button is not currently labeled with aria-label — authors should add one for screen-reader clarity.",
+ "customization_guide": "Pass an array of `ElevenLabs.Voice` objects via the `voices` prop; control selection with `value` / `onValueChange`. The trigger label, orb size, and metadata rendering can be customized by editing the VoicePicker / VoicePickerItem components. To change row layout, modify the flex gap and label structure inside VoicePickerItem.",
+ "dependencies": {
+  "runtime": [
+   "@elevenlabs/elevenlabs-js",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "moderate",
+ "lines_of_code": 195,
+ "tags": [
+  "combobox",
+  "voice-picker",
+  "select",
+  "shadcn",
+  "radix",
+  "cmdk",
+  "tts",
+  "elevenlabs",
+  "audio-preview",
+  "orb",
+  "form-control"
+ ],
+ "similar_components": [
+  "ElevenLabs/audio-player",
+  "ElevenLabs/orb"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

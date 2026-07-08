@@ -1,0 +1,86 @@
+{
+ "uid": "kokonutd/components/kokonutd/hold-and-release-button",
+ "name": "ButtonHoldAndRelease",
+ "slug": "hold-and-release-button",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__hold-and-release-button.tsx",
+ "url": "https://21st.dev/@kokonutd/components/hold-and-release-button",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/hold-and-release-button.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 72,
+ "likes": 9,
+ "bookmarks": 128,
+ "created_at": "2025-01-15T04:54:55.577883",
+ "original_prompt": "Hold and Release Button, great for deletion confirmation. ",
+ "what_it_does": "Renders a red shadcn Button with a Trash2Icon and a 'Hold me' / 'Release' label. On mouse/touch down, a Framer Motion useAnimation-driven overlay fills from width 0% → 100% over holdDuration (default 3000ms). On mouse/touch up or leave, the overlay snaps back to 0% in 100ms and the label flips back. Designed for destructive-action confirmation (hold-to-delete).",
+ "design_language": "Soft red destructive button — red-100/red-200 bg, red-500/red-600 text, red-200/red-300 border, with a translucent red-200/30 overlay that fills left-to-right during the hold. Min-width 40 (160px). Touch-none to prevent scroll interference.",
+ "aesthetic": "Hold-to-confirm destructive button with a fill-from-left progress overlay.",
+ "components_breakdown": [
+  "ButtonHoldAndRelease (named export) — shadcn Button with a Trash2Icon + label, manages isHolding state + Framer Motion useAnimation controls for the fill overlay"
+ ],
+ "key_features": [
+  "Hold-to-confirm pattern: fill overlay 0% → 100% over holdDuration (default 3000ms)",
+  "Framer Motion useAnimation controls orchestrate the fill (linear ease) and snap-back (100ms)",
+  "Label flips 'Hold me' → 'Release' during hold",
+  "Mouse + touch handlers (onMouseDown/Up/Leave + onTouchStart/End/Cancel)",
+  "Touch-none to prevent scroll interference during hold",
+  "Configurable holdDuration prop",
+  "Red destructive palette (red-100/200/500/600 with dark variants)",
+  "Accepts arbitrary React.ButtonHTMLAttributes via prop spread"
+ ],
+ "interactions": [
+  "Mouse down (or touch start) — fill overlay animates 0%→100% over holdDuration",
+  "Mouse up (or touch end/cancel) — fill snaps back to 0% in 100ms",
+  "Mouse leave — fill snaps back (treats as release)"
+ ],
+ "when_to_use": [
+  "Destructive-action confirmation (delete account, remove file)",
+  "Any action where a deliberate hold prevents accidental clicks",
+  "Touch-friendly UIs needing a confirm gesture"
+ ],
+ "when_not_to_use": [
+  "Quick-action buttons (the 3s hold is intentionally slow)",
+  "Apps without Framer Motion + shadcn Button + cn utility",
+  "Note: no onComplete callback fires when the hold completes — consumers must wire their own setTimeout to detect completion"
+ ],
+ "accessibility_notes": "Built on a real shadcn <button>. Trash2Icon is decorative (no aria-label). Label text is readable. No aria-pressed or aria-busy during the hold. No keyboard equivalent for the hold gesture — keyboard users can only click (which won't trigger the hold). Consider adding a keyboard-confirm fallback.",
+ "customization_guide": "Pass holdDuration (default 3000ms) and any other React.ButtonHTMLAttributes. The red palette (red-100/200/500/600) is Tailwind utilities — swap to recolor. The fill overlay color (red-200/30) is inline. To trigger an action on hold completion, add a setTimeout in handleHoldStart that fires after holdDuration and checks isHolding. The label copy ('Hold me' / 'Release') is inline.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 78,
+ "tags": [
+  "button",
+  "hold-to-confirm",
+  "destructive",
+  "framer-motion",
+  "shadcn",
+  "tailwind",
+  "touch",
+  "confirmation",
+  "red"
+ ],
+ "similar_components": [
+  "kokonutd/particle-button",
+  "kokonutd/magnetize-button",
+  "kokonutd/button-colorful"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,85 @@
+{
+ "uid": "aceternity/aceternity/sticky-scroll-reveal",
+ "name": "StickyScroll",
+ "slug": "sticky-scroll-reveal",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__sticky-scroll-reveal.tsx",
+ "url": "https://21st.dev/@aceternity/components/sticky-scroll-reveal",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/sticky-scroll-reveal.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/sticky-scroll-reveal.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 595,
+ "likes": 22,
+ "bookmarks": 425,
+ "created_at": "2024-12-03T19:00:49.427458",
+ "original_prompt": "A sticky container that sticks while scrolling, text reveals on scroll",
+ "what_it_does": "Renders a 30rem-tall scrollable container with two columns: a scrolling list of content entries (title + description) whose opacity fades based on activeCard, and a sticky right-column panel (hidden on mobile) whose background gradient and the active entry's content swap as the user scrolls. Three background-color and three linear-gradient palettes cycle through the active cards.",
+ "design_language": "Sticky-scroll feature reveal in dark mode (slate-900, black, neutral-900 backgrounds; cyan→emerald, pink→indigo, orange→yellow gradients). The left column is content-text-driven; the right column is a sticky 80×60 visual slot whose gradient and content react to scroll position.",
+ "aesthetic": "Sticky-scroll feature section, dark SaaS.",
+ "components_breakdown": [
+  "StickyScroll — main component receiving content[] and contentClassName",
+  "Scroll container — h-[30rem] overflow-y-auto with useScroll on the container ref",
+  "useMotionValueEvent — tracks scrollYProgress, computes closestBreakpointIndex, sets activeCard",
+  "Left column — entries with opacity 1 when active, 0.3 when inactive",
+  "Right sticky panel — h-60 w-80 sticky top-10, background driven by linearGradients[activeCard % 3]"
+ ],
+ "key_features": [
+  "Container-scoped useScroll (not window) for accurate progress within the scrollable area",
+  "Closest-breakpoint logic maps scroll progress to active card index",
+  "Three backgroundColors (slate-900, black, neutral-900) cycling per active card",
+  "Three linearGradients (cyan/emerald, pink/indigo, orange/yellow) cycling per active card",
+  "Responsive: right sticky panel hidden on mobile (lg:block)"
+ ],
+ "interactions": [
+  "Scroll within the container fades non-active entries to 0.3 opacity",
+  "Scrolling changes the container background and the sticky panel gradient/content"
+ ],
+ "when_to_use": [
+  "Feature sections where each capability deserves its own scroll moment",
+  "Product walkthroughs with text + visual per step",
+  "Dark-mode SaaS landing pages with sticky-scroll UX"
+ ],
+ "when_not_to_use": [
+  "Mobile-first contexts — the right sticky panel is hidden on small screens",
+  "Sections needing all content visible at once (this is scroll-driven reveal)",
+  "Light-mode pages — the dark palette assumes dark canvas"
+ ],
+ "accessibility_notes": "Entries are semantic motion.h2/motion.p so screen readers traverse them in order. The opacity fade is decorative. The sticky panel content swaps without announcement — consider aria-live='polite'. No prefers-reduced-motion guard on the background transitions.",
+ "customization_guide": "Pass content=[{title, description, content?}] where content is a ReactNode for the right panel. Extend the backgroundColors[] and linearGradients[] arrays for more variety. Adjust the h-[30rem] container height for longer/shorter scroll runway. The cardLength breakpoint math auto-scales to content length.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 110,
+ "tags": [
+  "scroll-animation",
+  "sticky",
+  "reveal",
+  "feature-section",
+  "dark-mode",
+  "framer-motion",
+  "marketing",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/timeline",
+  "aceternity/tracing-beam",
+  "aceternity/google-gemini-effect"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

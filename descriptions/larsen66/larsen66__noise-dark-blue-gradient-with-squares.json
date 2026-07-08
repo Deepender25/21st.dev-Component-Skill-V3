@@ -1,0 +1,83 @@
+{
+ "uid": "larsen66/components/larsen66/noise-dark-blue-gradient-with-squares",
+ "name": "noise-dark-blue-gradient-with-squares",
+ "slug": "noise-dark-blue-gradient-with-squares",
+ "author": "larsen66",
+ "source_path": "components/larsen66/larsen66__noise-dark-blue-gradient-with-squares.tsx",
+ "url": "https://21st.dev/@reapollo/components/noise-dark-blue-gradient-with-squares",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 27,
+ "likes": 0,
+ "bookmarks": 53,
+ "created_at": "2025-09-12T14:10:10.468629",
+ "original_prompt": "Here is expand on hover ",
+ "what_it_does": "Renders a full-screen fixed background composed of a dark neutral canvas, a soft blue radial spotlight, a continuously moving canvas-drawn grid of squares (diagonal by default), an interactive hover cell that highlights the cell under the cursor with fill/stroke/glow, a film-grain noise layer, and a bottom-to-black vignette. Multiple canvas layers share an offset ref so the grid and hover cell stay in sync.",
+ "design_language": "Cyberpunk/tech-noir background: deep neutral-950 canvas with a blue radial spotlight, faint white grid lines, a per-cell blue hover glow, and animated film grain. References the MagicUI squares-grid effect but layers on noise and a vignette for an editorial dashboard hero feel.",
+ "aesthetic": "Cyberpunk dashboard hero background with animated grid, hover glow, and film grain.",
+ "components_breakdown": [
+  "Component — top-level wrapper that drives the shared gridOffsetRef animation loop and stacks the four layers",
+  "Noise — full-viewport canvas that draws random grayscale noise on a refresh cadence",
+  "MovingGrid — canvas that draws vertical/horizontal grid lines from a shared offset and optional radial vignette",
+  "SquaresInteractive — canvas that listens to mousemove and draws a fill+stroke+glow highlight on the hovered grid cell"
+ ],
+ "key_features": [
+  "Four canvas layers (spotlight, grid, hover, noise) composed with z-index",
+  "HiDPI-aware canvas sizing with dpr clamping",
+  "Direction-aware grid motion (right/left/up/down/diagonal)",
+  "Mouse-tracked hover cell with shadow-blur glow and linear-gradient sheen",
+  "requestAnimationFrame loops for both grid motion and grain refresh",
+  "Color props for border, hover fill/stroke/glow"
+ ],
+ "interactions": [
+  "Mousemove highlights the grid cell under the cursor with a blue glow",
+  "Mouseleave clears the hover cell",
+  "Grid continuously scrolls in the chosen direction"
+ ],
+ "when_to_use": [
+  "Hero backgrounds for tech/AI/dev-tool products",
+  "Login or onboarding screens that want a futuristic feel",
+  "Marketing pages that need a dynamic, interactive backdrop"
+ ],
+ "when_not_to_use": [
+  "Pages where multiple requestAnimationFrame loops will hurt battery life",
+  "Sites needing WCAG AA contrast over the background",
+  "Apps targeting very old browsers without canvas support"
+ ],
+ "accessibility_notes": "The component is purely decorative and uses `pointer-events-none` on the noise layer; the hover canvas is interactive but has no keyboard equivalent. Pair with `prefers-reduced-motion` to disable animation.",
+ "customization_guide": "Tweak `squareSize`, `speed`, `direction`, and the color props (borderColor, hoverFillColor, hoverStrokeColor, hoverGlowColor). To change the spotlight hue, edit the radial-gradient inline style on the spotlight layer. Disable the grid by passing `showGrid={false}`.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 369,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "grid",
+  "noise",
+  "vignette",
+  "spotlight",
+  "hover-animation",
+  "cyberpunk",
+  "dashboard",
+  "dark"
+ ],
+ "similar_components": [
+  "larsen66/blueprint-gradient-mesh"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

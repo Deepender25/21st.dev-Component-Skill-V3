@@ -1,0 +1,84 @@
+{
+ "uid": "preetsuthar17/components/preetsuthar17/animated-tabs",
+ "name": "AnimatedTabs",
+ "slug": "animated-tabs",
+ "author": "preetsuthar17",
+ "source_path": "components/preetsuthar17/preetsuthar17__animated-tabs.tsx",
+ "url": "https://21st.dev/@hextaui/components/animated-tabs",
+ "preview_url": "https://cdn.21st.dev/user_2rWolCuRnJW3DRiuQ5JHrl5kj8a/animated-tabs/animated-tabs/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 185,
+ "likes": 0,
+ "bookmarks": 243,
+ "created_at": "2025-05-08T12:47:07.675402",
+ "original_prompt": "Interactive tabs animated using clip path and framer motion",
+ "what_it_does": "A pill-shaped animated tab bar that uses clip-path to slide a primary-colored highlight behind the active tab. Two layers are stacked: the bottom layer shows muted-foreground tab labels, and the top layer (clip-pathed) shows the same labels in primary-foreground over a primary background. On tab click, a useEffect recalculates the clip-path inset to reveal only the active tab's slice. The clip transition is animated via a 0.25s ease CSS transition.",
+ "design_language": "Compact pill tab bar with bg-secondary/50 surface, border-primary/10 hairline, and rounded-full corners. Active tab is solid primary with primary-foreground text; inactive tabs are muted-foreground. No external animation library — uses pure CSS clip-path transitions.",
+ "aesthetic": "Minimal SaaS / product tab bar with a sleek sliding-highlight effect.",
+ "components_breakdown": [
+  "AnimatedTabs — exported component accepting a tabs array of {label}",
+  "Active layer — duplicate buttons rendered over a primary background, revealed via clip-path",
+  "Base layer — muted-foreground buttons serving as the inactive state"
+ ],
+ "key_features": [
+  "Sliding highlight using animated CSS clip-path (no Framer Motion)",
+  "Pill container with bg-secondary/50 and border-primary/10",
+  "Tab labels tracked via activeTab state",
+  "useEffect recomputes clip-path based on active tab's offsetLeft/offsetWidth",
+  "0.25s ease transition on clip-path"
+ ],
+ "interactions": [
+  "Click a tab to set activeTab and slide the highlight",
+  "Active tab text changes color to primary-foreground",
+  "Inactive tabs remain muted-foreground"
+ ],
+ "when_to_use": [
+  "SaaS product detail pages with tabbed sections",
+  "Settings panels with a few top-level tabs",
+  "Dashboards needing a compact tab switcher",
+  "Marketing pages with feature/tab content"
+ ],
+ "when_not_to_use": [
+  "Apps requiring tabs to render associated content panels (this only animates the tab bar itself)",
+  "Pages with many tabs that would overflow the pill width",
+  "Mobile layouts where a horizontal scroll tab might be better"
+ ],
+ "accessibility_notes": "Active tab buttons in the top layer have tabIndex={-1}, removing them from the keyboard tab order — only the base layer buttons are focusable. However, there is no aria-selected or role='tab' attribute, and the active state is purely visual. Keyboard users cannot see which tab is active via AT.",
+ "customization_guide": "Pass a tabs array of {label} objects. Recolor via bg-primary, text-primary-foreground, bg-secondary tokens. The clip-path math (16px offset, 17px radius) is hard-coded — adjust if you change the pill padding. To wire up content, manage activeTab externally and render panels below.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 74,
+ "tags": [
+  "tabs",
+  "clip-path",
+  "animation",
+  "navigation",
+  "saas",
+  "dashboard",
+  "pill",
+  "ui-kit",
+  "interactive",
+  "switcher"
+ ],
+ "similar_components": [
+  "preetsuthar17/expandable-tabs-1",
+  "preetsuthar17/sidebar",
+  "preetsuthar17/animated-dock"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

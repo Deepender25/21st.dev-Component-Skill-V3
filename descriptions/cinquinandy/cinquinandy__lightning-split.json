@@ -1,0 +1,135 @@
+{
+ "uid": "cinquinandy/components/cinquinandy/lightning-split",
+ "name": "lightning-split",
+ "slug": "lightning-split",
+ "author": "cinquinandy",
+ "source_path": "components/cinquinandy/cinquinandy__lightning-split.tsx",
+ "url": "https://21st.dev/@cinquinandy/components/lightning-split",
+ "preview_url": "https://cdn.21st.dev/cinquinandy/lightning-split/default/preview.1755809722660.png",
+ "video_url": "https://cdn.21st.dev/cinquinandy/lightning-split/default/video.1755809722660.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-21T20:55:26.387723",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen diagonal split between two components (default: blue and purple panels labeled A and B). The divider between them is an animated electric arc — a multi-frequency sine wave polyline rendered in SVG with three stroke layers (halo, mid, core) and a Gaussian-blur glow filter. A WebGL shader overlay rotates along the divider line to add an electric-noise sparkle. Hovering the left or right half expands that side; leaving the container eases back to center.",
+ "design_language": "High-energy visual effect piece — pastel-on-dark panels (blue-950, purple-950) separated by a glowing white-cored electric arc. The arc uses multi-stroke SVG with feGaussianBlur for the halo, and a WebGL simplex-noise shader for sparkle. Motion is driven by a manual spring-style easing loop and clamped RAF deltas to avoid jumps.",
+ "aesthetic": "Cyberpunk / sci-fi UI divider, suitable for showcase sites, demo reels, or hero transitions rather than production content.",
+ "components_breakdown": [
+  "Component — main exported component, manages hover state, RAF easing, and clip-path math",
+  "ShaderCanvas — inline WebGL canvas running a simplex-noise fragment shader",
+  "ELECTRIC_CONFIG — exported const with tunable stroke widths, frequencies, amplitudes, and easing"
+ ],
+ "key_features": [
+  "Multi-frequency sine wave divider with shimmer layer",
+  "Three-stroke SVG arc (halo + mid + core) with feGaussianBlur glow",
+  "WebGL simplex-noise shader overlay rotated along the divider line",
+  "Mouse-driven hover expansion (left/right halves)",
+  "Spring-style manual easing of the divider position",
+  "Clip-path polygon computed from polyline points",
+  "Configurable via exported ELECTRIC_CONFIG constants",
+  "Custom ReactNode or image fallbacks for both sides"
+ ],
+ "interactions": [
+  "Mouse hover on left half → divider slides right, expanding left content",
+  "Mouse hover on right half → divider slides left, expanding right content",
+  "Mouse leave → divider eases back to center",
+  "Continuous wave + shader animation regardless of pointer"
+ ],
+ "when_to_use": [
+  "Showcase or portfolio hero pieces needing a dramatic divider",
+  "Sci-fi or cyberpunk themed landing pages",
+  "Before/after reveal sections with an electric motif",
+  "Demo reels or product reveal transitions"
+ ],
+ "when_not_to_use": [
+  "Content-first pages where the divider competes with information",
+  "Mobile contexts (pointer math and WebGL are heavy)",
+  "Accessibility-critical pages (continuous motion, no reduced-motion guard)"
+ ],
+ "accessibility_notes": "The component is purely decorative and has no semantic role, ARIA labeling, or keyboard interaction. It also runs continuous WebGL + RAF animation without prefers-reduced-motion support. Not suitable as the sole means of conveying information.",
+ "customization_guide": "Pass leftComponent/rightComponent (or leftImage/rightImage with alt text) to swap content. Edit ELECTRIC_CONFIG to tune stroke widths, frequencies, amplitudes, easing stiffness, and shimmer. The shader is hardcoded in a template string — replace the fragment shader source for a different effect.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 531,
+ "tags": [
+  "divider",
+  "electric",
+  "webgl",
+  "shader",
+  "simplex-noise",
+  "svg",
+  "clip-path",
+  "cyberpunk",
+  "framer-motion",
+  "hover-animation"
+ ],
+ "similar_components": [
+  "cinquinandy/animated-hero-with-web-gl-glitter"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "rgba(135,206,250,0.55)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(173,216,230,0.75)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "bg-blue-950",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-purple-950",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(0.299,0.587,0.114)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(17.0,59.4,15.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(2.0,2.1,2.3)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses Tailwind color classes (bg-blue-950, bg-purple-950). Find/replace these strings in the source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 7
+ }
+}

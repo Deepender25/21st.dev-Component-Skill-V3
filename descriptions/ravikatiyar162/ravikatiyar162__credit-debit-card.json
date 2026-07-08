@@ -1,0 +1,82 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/credit-debit-card",
+ "name": "credit-debit-card",
+ "slug": "credit-debit-card",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__credit-debit-card.tsx",
+ "url": "https://21st.dev/@ravikatiyar/credit-debit-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-07-18T08:39:24.159896",
+ "original_prompt": null,
+ "what_it_does": "A forwardRef FlippableCreditCard that rotates 180deg on the Y axis when hovered, revealing the back face with magnetic strip, CVV box, and MasterCard logo. The front face shows an inline base64 chip SVG, 'MASTERCARD' label, centered card number, cardholder name, and expiry date. The flip uses preserve-3d + backface-visibility with a 700ms transform transition.",
+ "design_language": "shadcn/ui-flavored credit card with rounded-xl shadow-xl surface, perspective:1000px parent, and preserve-3d inner that rotates on hover. The front face uses bg-card with centered mono card number, and the back face has a neutral-900 magnetic strip plus a neutral-200 CVV box (neutral-700 in dark mode).",
+ "aesthetic": "shadcn flippable credit card, hover-to-reveal CVV, 3D card flip",
+ "components_breakdown": [
+  "FlippableCreditCard — forwardRef main card with front (chip, label, number, holder, expiry) and back (magnetic strip, CVV, MasterCard logo)",
+  "Front face — inline base64 PNG chip SVG + 'MASTERCARD' label + centered mono card number + holder/expiry footer",
+  "Back face — neutral-900 magnetic strip + neutral-200 CVV box + inline SVG MasterCard logo"
+ ],
+ "key_features": [
+  "3D flip on hover via [perspective:1000px] + [transform-style:preserve-3d] + group-hover:rotateY(180deg)",
+  "700ms transform transition for smooth flip",
+  "backface-visibility:hidden on both faces to prevent show-through",
+  "Inline base64 PNG chip SVG on the front face (no external image request)",
+  "Inline SVG MasterCard logo (two overlapping circles) on the back face",
+  "Dark-mode CVV box (neutral-200 light, neutral-700 dark)"
+ ],
+ "interactions": [
+  "Hover the card to flip it 180deg on the Y axis, revealing the back face",
+  "Mouse leave flips it back to the front face"
+ ],
+ "when_to_use": [
+  "Checkout or wallet UIs where users need to see both sides of a card",
+  "Banking apps showing saved cards with CVV reveal on hover",
+  "Demo or marketing pages showcasing 3D card flip animations"
+ ],
+ "when_not_to_use": [
+  "Mobile-only contexts — hover doesn't trigger on touch, leaving the back face unreachable",
+  "Accessibility-strict contexts — hover-only flip has no keyboard equivalent",
+  "Apps where the chip SVG's base64 payload is too heavy for performance"
+ ],
+ "accessibility_notes": "The card has no role, aria-label, or keyboard handler for the flip — keyboard users cannot reveal the CVV. The card number, holder, and expiry are visible to screen readers as static text, but the CVV on the back face is hidden via backface-visibility which screen readers may still announce.",
+ "customization_guide": "Pass cardholderName, cardNumber, expiryDate, and cvv via props. To retheme, swap bg-card on the face divs; to change flip speed, edit duration-700 on the inner container.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 100,
+ "tags": [
+  "credit-card",
+  "flippable",
+  "3d-flip",
+  "css-3d",
+  "hover-animation",
+  "shadcn",
+  "mastercard",
+  "cvv",
+  "fintech",
+  "wallet",
+  "preserve-3d"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

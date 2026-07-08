@@ -1,0 +1,136 @@
+{
+ "uid": "bankkroll/components/bankkroll/contribution-graph",
+ "name": "contribution-graph",
+ "slug": "contribution-graph",
+ "author": "bankkroll",
+ "source_path": "components/bankkroll/bankkroll__contribution-graph.tsx",
+ "url": "https://21st.dev/@bankkroll/components/contribution-graph",
+ "preview_url": "https://cdn.21st.dev/bankkroll/contribution-graph/default/preview.1748670550794.png",
+ "video_url": "https://cdn.21st.dev/bankkroll/contribution-graph/default/video.1748670550794.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-31T05:49:11.779079",
+ "original_prompt": "Contribution Graph",
+ "what_it_does": "Renders a GitHub-style contribution heatmap from an array of {date, count, level?} entries between startDate and endDate. The graph builds a weeks-by-7-days matrix, computes contribution levels (0-4) from counts, renders month labels, day labels, color-coded cells, an optional custom tooltip, and a legend (Less -> More). A context provider exposes the matrix, headers, colors, formatters and tooltip state to all children.",
+ "design_language": "GitHub-style heatmap with five color levels (empty + 4 levels) defined via CSS variables (--contribution-empty, --contribution-level-1..4). Cells are rounded squares with configurable size, radius and gap. Month and day labels are tiny muted text. The tooltip is a small popover card with count + date.",
+ "aesthetic": "GitHub-style contribution heatmap with tooltip and legend.",
+ "components_breakdown": [
+  "ContributionGraph - context provider that builds the weeks matrix and exposes state",
+  "ContributionGraphGrid - the actual heatmap grid with month/day labels and cell hover",
+  "ContributionGraphTooltip - hover-driven tooltip showing count + formatted date",
+  "ContributionGraphLegend - 'Less -> More' color legend",
+  "buildGrid - utility that builds the weeks matrix and month headers",
+  "useContributionGraph - context hook for child components"
+ ],
+ "key_features": [
+  "Builds a weeks-by-7-days matrix from a date range and contribution data",
+  "Five color levels (0=empty, 1-4 by count ratio to max)",
+  "Custom or auto-calculated levels per data point",
+  "Month labels with grid-column spans and truncation for short months",
+  "Day labels (S/M/T/W/T/F/S) with odd-index rendering",
+  "Custom or default formatDate and formatCount functions",
+  "Hover tooltip with absolute positioning relative to container",
+  "Configurable cell size, radius and gap",
+  "Horizontal scroll for long date ranges"
+ ],
+ "interactions": [
+  "Hover a cell to show the tooltip with count and date",
+  "Mouse leave hides the tooltip",
+  "Cells have hover:ring-2 ring-ring for visual focus"
+ ],
+ "when_to_use": [
+  "User profile pages showing activity over time",
+  "GitHub-style contribution displays",
+  "Habit tracker dashboards",
+  "Analytics dashboards with daily activity"
+ ],
+ "when_not_to_use": [
+  "Real-time data where the matrix would constantly rebuild",
+  "Mobile-only contexts where horizontal scroll is awkward (consider a vertical layout)",
+  "Apps without CSS variables for the contribution colors defined"
+ ],
+ "accessibility_notes": "Cells are divs without role or tabindex, so they are not keyboard-accessible. The tooltip is decorative and not announced by screen readers. Consumers should add aria-labels or a tabular alternative for screen reader users. The legend is decorative.",
+ "customization_guide": "Pass data (array of {date, count, level?}), startDate, endDate and optional cellSize/cellRadius/gap/colorEmpty..colorLevel4/formatDate/formatCount props. Compose ContributionGraph > ContributionGraphGrid + ContributionGraphTooltip + ContributionGraphLegend as children. Colors default to CSS variables that must be defined in your stylesheet.",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 584,
+ "tags": [
+  "heatmap",
+  "contribution-graph",
+  "github",
+  "data-viz",
+  "calendar",
+  "tooltip",
+  "legend",
+  "shadcn",
+  "dark-mode",
+  "dashboard",
+  "activity",
+  "analytics"
+ ],
+ "similar_components": [
+  "bankkroll/file-viewer",
+  "bankkroll/PricingCard"
+ ],
+ "variants": [
+  {
+   "uid": "bankkroll/bankkroll__contribution-graph__demo-github",
+   "author": "bankkroll",
+   "name": "contribution-graph",
+   "slug": "contribution-graph",
+   "url": "https://21st.dev/@bankkroll/components/contribution-graph/demo-github",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 3
+  },
+  {
+   "uid": "bankkroll/bankkroll__contribution-graph__demo-analytics",
+   "author": "bankkroll",
+   "name": "contribution-graph",
+   "slug": "contribution-graph",
+   "url": "https://21st.dev/@bankkroll/components/contribution-graph/demo-analytics",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 3
+  },
+  {
+   "uid": "bankkroll/bankkroll__contribution-graph__demo-custom-labels",
+   "author": "bankkroll",
+   "name": "contribution-graph",
+   "slug": "contribution-graph",
+   "url": "https://21st.dev/@bankkroll/components/contribution-graph/demo-custom-labels",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 2
+  },
+  {
+   "uid": "bankkroll/bankkroll__contribution-graph__demo-custom-tooltip",
+   "author": "bankkroll",
+   "name": "contribution-graph",
+   "slug": "contribution-graph",
+   "url": "https://21st.dev/@bankkroll/components/contribution-graph/demo-custom-tooltip",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 1
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 5
+}

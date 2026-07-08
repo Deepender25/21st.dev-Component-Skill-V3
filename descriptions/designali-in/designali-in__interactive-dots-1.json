@@ -1,0 +1,85 @@
+{
+ "uid": "designali-in/components/designali-in/interactive-dots-1",
+ "name": "interactive-dots-1",
+ "slug": "interactive-dots-1",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__interactive-dots-1.tsx",
+ "url": "https://21st.dev/@aliimam/components/interactive-dots-1",
+ "preview_url": "https://cdn.21st.dev/designali-in/interactive-dots-1/default/preview.1760847049158.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 19,
+ "likes": 0,
+ "bookmarks": 135,
+ "created_at": "2025-10-19T04:10:57.038161",
+ "original_prompt": "Interactive Dots with props",
+ "what_it_does": "Renders a full-window canvas dot-grid where each dot's radius grows when the cursor is near. Distance from each dot to the cursor is computed and, with a per-frame noise multiplier (sin-based hash) for organic variation, scaled into a radius between 0 and ACTUAL_W. Dots far from the cursor shrink to nothing; dots under the cursor are full-size. Mouse and touchmove are both supported. Dot color and size are configurable.",
+ "design_language": "Generative cursor-reactive dot field — flat circles on transparent background, no glow. The look is 'magnifying glass over a dot grid' with subtle noise-driven variation per frame.",
+ "aesthetic": "Cursor-magnified dot-grid with per-frame noise variation.",
+ "components_breakdown": [
+  "InteractiveDots: exported component with dotColor, dotSize, className props",
+  "Dot class: position + calcWidth() that computes radius from cursor distance and noise",
+  "noise(x,y,z): sin-based pseudo-random hash for organic motion",
+  "Grid builder: COLS × ROWS dots spaced CIRCLE_DIST apart",
+  "handleMouseMove / handleTouchMove: update mousePos ref",
+  "animate: rAF loop clearing canvas and rendering all dots"
+ ],
+ "key_features": [
+  "Cursor-reactive dot radius (grow when near, shrink when far)",
+  "Per-frame sin-based noise multiplier for organic variation",
+  "Mouse + touch support",
+  "Configurable dot color and size",
+  "Window resize handler",
+  "Transparent background (composes over page)"
+ ],
+ "interactions": [
+  "Mousemove / touchmove magnifies nearby dots"
+ ],
+ "when_to_use": [
+  "Interactive hero backgrounds that reward cursor movement",
+  "Creative agency or product pages with a techy vibe",
+  "Showcase sections that need a 'magnifier' feel"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical pages without reduced-motion guard",
+  "Performance-tight pages — COLS × ROWS dots per frame",
+  "Pages where the dot color (#F44336 red default) clashes with brand"
+ ],
+ "accessibility_notes": "Decorative canvas with no aria-hidden or role. No prefers-reduced-motion guard. Should be marked aria-hidden when used as a background.",
+ "customization_guide": "Tune `dotColor` and `dotSize` via props. Adjust the noise function (sin-based hash) for different organic feel. The CIRCLE_W, ACTUAL_W, MIN_W and CIRCLE_DIST constants are derived from dotSize — tweak the multipliers (0.72, 0) for different magnification range.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 134,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "dots",
+  "interactive",
+  "mouse-tracking",
+  "magnify",
+  "client-only",
+  "noise"
+ ],
+ "similar_components": [
+  "designali-in/dot-sphere",
+  "designali-in/interactive-grid",
+  "designali-in/animated-dots"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

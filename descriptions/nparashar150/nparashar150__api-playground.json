@@ -1,0 +1,97 @@
+{
+ "uid": "nparashar150/components/nparashar150/api-playground",
+ "name": "api-playground",
+ "slug": "api-playground",
+ "author": "nparashar150",
+ "source_path": "components/nparashar150/nparashar150__api-playground.tsx",
+ "url": "https://21st.dev/@nparashar150/components/api-playground",
+ "preview_url": "https://cdn.21st.dev/nparashar150/api-playground/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A Postman-style API playground with method selector, URL input (also accepts cURL), four tabs (Headers/Path/Query/Body) with key-value pair editors, a Test API button, and a resizable right panel showing Configuration JSON and Response JSON. Auto-syncs query/path params with URL and supports cURL parsing.",
+ "design_language": "Postman/Insomnia-style dev tool with split ResizablePanelGroup layout, blue accent for active tab and Test button, monospace JSON preview, and red-tinted delete buttons. Dark mode aware.",
+ "aesthetic": "professional API testing playground with JSON preview",
+ "components_breakdown": [
+  "APIPlayground (default export): main component with config state, URL parser, tab system, JSON preview panels",
+  "APIConfig type: {url, method, headers[], query[], path[], body[], rawResponse}",
+  "Three dummy tool configs: DUMMY_POSTS_TOOL_CONFIG (GET posts), DUMMY_TODOS_TOOL_CONFIG (GET todos), CREATE_POST_EXAMPLE (POST create)",
+  "parseUrlToParams: extracts query/path params from URL string",
+  "buildUrlFromParams: reconstructs URL with query string",
+  "handleCurlParse: parses cURL command via parseCurlCommand util"
+ ],
+ "key_features": [
+  "Method dropdown: GET, POST, PUT, PATCH, DELETE",
+  "URL input accepts raw URL or cURL command (auto-parsed)",
+  "Four tabs: Headers, Path, Query, Body (Body only for POST/PUT/PATCH)",
+  "Auto-sync: URL updates reflect in query/path params and vice versa",
+  "Add/remove key-value rows per tab with unique crypto.randomUUID()",
+  "Test API button calls onTest(config) and displays response in JSON panel",
+  "Resizable horizontal split (66/34) + vertical split for config/response JSON",
+  "Three example presets: GET Posts, GET Todos, POST Create (jsonplaceholder.typicode.com)",
+  "Clean config JSON preview via getCleanConfig()",
+  "Error display in red within response panel"
+ ],
+ "interactions": [
+  "Change method dropdown updates config.method",
+  "Type URL updates config.url and auto-extracts query/path params",
+  "Paste cURL command auto-parses to full config",
+  "Add/remove key-value rows in any tab",
+  "Click Examples dropdown loads a preset config",
+  "Click Test API calls onTest and displays response JSON",
+  "Drag resizable handles to resize panels"
+ ],
+ "when_to_use": [
+  "API documentation sites with try-it-now playgrounds",
+  "Internal API testing tools for dev teams",
+  "Developer portals showcasing endpoint usage",
+  "Education platforms teaching API concepts"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn ResizablePanelGroup, DropdownMenu, Input, Button installed",
+  "Apps without the @/lib/utils (parseCurlCommand, titleCase) and @/lib/types helpers",
+  "Production API clients needing auth flows, retries, environments (this is basic)"
+ ],
+ "accessibility_notes": "Method dropdown uses shadcn DropdownMenu (keyboard accessible). Tabs are buttons with active styling. Add/remove buttons have icon-only with no aria-label. JSON previews are <pre> without lang attribute. Resize handles are shadcn (accessible by default).",
+ "customization_guide": "Pass initialConfig and onConfigChange + onTest callbacks. Override default example configs by editing DUMMY_*_TOOL_CONFIG constants. Style via className. The component manages its own state but syncs via onConfigChange. Requires @/lib/utils.parseCurlCommand and @/lib/types APIConfig/Parameter types.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 692,
+ "tags": [
+  "api-playground",
+  "developer-tool",
+  "postman",
+  "json",
+  "shadcn",
+  "lucide-react",
+  "dark-mode",
+  "tailwind",
+  "resizable",
+  "curl"
+ ],
+ "similar_components": [
+  "nparashar150/ai-writer",
+  "nparashar150/timeline-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

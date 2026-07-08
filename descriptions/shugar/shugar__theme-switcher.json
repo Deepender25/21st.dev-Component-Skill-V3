@@ -1,0 +1,85 @@
+{
+ "uid": "shugar/components/shugar/theme-switcher",
+ "name": "ThemeSwitcher",
+ "slug": "theme-switcher",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__theme-switcher.tsx",
+ "url": "https://21st.dev/@shugar/components/theme-switcher",
+ "preview_url": "https://cdn.21st.dev/user_2uAqrF8oLIpxBVD9ZqYRYLfhKZ1/theme-switcher/default/preview.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 69,
+ "likes": 0,
+ "bookmarks": 30,
+ "created_at": "2025-03-18T01:55:30.120232",
+ "original_prompt": "Component that allows users to switch between light and dark themes.",
+ "what_it_does": "Renders a three-option pill segmented control (system/light/dark) using three visually-hidden radio inputs paired with icon labels. On change it toggles the `dark` class on <html>, persists the choice to localStorage under \"theme\", and — when \"system\" is selected — uses matchMedia to follow the OS preference.",
+ "design_language": "Geist/Vercel segmented theme toggle — a 32px-tall pill with hairline border-shadow and three 32x32 icon cells (system/light/dark). The active segment gains a directional hairline border that visually separates it from its neighbor; icons are 16px line svgs that fill from gray-700 to gray-1000 on the active segment.",
+ "aesthetic": "Calm SaaS theme toggle.",
+ "components_breakdown": [
+  "ThemeSwitcher — single export, renders a fieldset with three radio+label pairs",
+  "Inline icons — system (monitor), light (sun), dark (moon) drawn as inline SVG paths"
+ ],
+ "key_features": [
+  "Three modes: system (follows OS), light, dark",
+  "Persists choice to localStorage under the key \"theme\"",
+  "Toggles the `dark` class on document.documentElement",
+  "Uses matchMedia to honor prefers-color-scheme when in system mode",
+  "Fieldset/legend sr-only for screen-reader grouping",
+  "Each radio input has aria-label and a visually-hidden sr-only span"
+ ],
+ "interactions": [
+  "Click an icon-cell label selects that theme",
+  "Hover darkens the icon from gray-700 to gray-1000 over 150ms",
+  "Active segment shows a directional hairline border separating it from the next segment",
+  "No re-render on system theme change — matchMedia is only read on theme change"
+ ],
+ "when_to_use": [
+  "Settings pages where users choose a permanent theme preference",
+  "Marketing sites that should respect the visitor's OS preference by default",
+  "Anywhere a compact 3-way theme toggle is needed",
+  "Apps using a `.dark` class-based dark mode strategy (e.g. Tailwind's class strategy)"
+ ],
+ "when_not_to_use": [
+  "When you need live-follow of OS theme changes — this only re-reads matchMedia when the user picks \"system\"",
+  "When your dark mode uses a different selector than `.dark` on <html>",
+  "When SSR is involved — getInitialTheme returns \"system\" when window is undefined"
+ ],
+ "accessibility_notes": "Uses a real <fieldset>/<legend> with sr-only text and three radio inputs with aria-labels — solid screen-reader semantics. The icon-only visual state relies on the sr-only labels; keyboard tab navigation works since the radios are focusable (though visually hidden via appearance-none).",
+ "customization_guide": "Theme key and class name (\"dark\") are hardcoded in the effect — change them to match your dark mode strategy. The three SVG paths are inline so swapping icons means editing the JSX. The pill's border/shadow tokens can be restyled via the fieldset className.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 107,
+ "tags": [
+  "theme-switcher",
+  "dark-mode",
+  "segmented-control",
+  "radio-group",
+  "geist",
+  "vercel-style",
+  "tailwind",
+  "accessibility",
+  "settings",
+  "toggle"
+ ],
+ "similar_components": [
+  "shugar/theme-switcher-1",
+  "shugar/button",
+  "shugar/checkbox"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

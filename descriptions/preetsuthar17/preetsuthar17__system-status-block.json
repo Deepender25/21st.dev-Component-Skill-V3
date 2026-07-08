@@ -1,0 +1,81 @@
+{
+ "uid": "preetsuthar17/components/preetsuthar17/system-status-block",
+ "name": "system-status-block",
+ "slug": "system-status-block",
+ "author": "preetsuthar17",
+ "source_path": "components/preetsuthar17/preetsuthar17__system-status-block.tsx",
+ "url": "https://21st.dev/@hextaui/components/system-status-block",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A status-page card showing a list of services (API, Database, Auth, Email) with current health (operational/degraded/down), a 30-bar uptime history strip per service, and a collapsible incident-history panel. Status icons (green check / yellow triangle / red circle) come from lucide-react.",
+ "design_language": "Statuspage.io-inspired — clean Card container, color-coded status icons (green/yellow/red), per-service 30-bar uptime strip (1px wide green/red bars), and an accent-tinted incident history panel that expands below. Muted-foreground timestamps keep the focus on status.",
+ "aesthetic": "Statuspage / ops dashboard — calm, signal-driven.",
+ "components_breakdown": [
+  "SystemStatusBlock — default export; renders header, service list, and collapsible incidents",
+  "UptimeBar — internal component rendering a 30-bar colored uptime strip",
+  "getStatusIcon — helper returning the lucide icon for a status string"
+ ],
+ "key_features": [
+  "Per-service status with icon (operational/degraded/down)",
+  "30-day uptime bar strip (green=up, red=incident) with title tooltip",
+  "Last-incident date per service",
+  "Collapsible incident history panel (toggle button)",
+  "Hardcoded demo data for SERVICES, INCIDENTS, UPTIME_HISTORY"
+ ],
+ "interactions": [
+  "Click 'Incident History' button — toggles the incidents panel",
+  "Hover uptime bar — shows 'Up' or 'Incident' tooltip"
+ ],
+ "when_to_use": [
+  "Public status pages (status.yourcompany.com)",
+  "Internal ops dashboards",
+  "On-call summary cards",
+  "SaaS admin panels showing subsystem health"
+ ],
+ "when_not_to_use": [
+  "Real-time monitoring — static, not live-refreshing",
+  "Granular metrics (CPU, latency) — only binary up/incident",
+  "Mobile dashboards if space is tight (30 bars per service adds up)"
+ ],
+ "accessibility_notes": "Toggle button has aria-label describing show/hide intent and ChevronUp/Down swaps with label. Uptime bars use title attributes but lack aria-label, so screen readers will miss per-day status. Color-only signaling (green/yellow/red) is a contrast concern for colorblind users — icons partially mitigate.",
+ "customization_guide": "Replace SERVICES, INCIDENTS, and UPTIME_HISTORY with live data — the structures are the contract. Status colors (bg-green-400/red-400) and icon mapping are inline in UptimeBar/getStatusIcon — easy to recolor. The Card wraps with max-w-xl; override via className on the Card.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 165,
+ "tags": [
+  "status-page",
+  "dashboard",
+  "ops",
+  "uptime",
+  "shadcn",
+  "card",
+  "incident",
+  "monitoring",
+  "saas",
+  "collapsible"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

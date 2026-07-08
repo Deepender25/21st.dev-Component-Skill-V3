@@ -1,0 +1,85 @@
+{
+ "uid": "serafimcloud/components/serafimcloud/animated-blur-number",
+ "name": "animated-blur-number",
+ "slug": "animated-blur-number",
+ "author": "serafimcloud",
+ "source_path": "components/serafimcloud/serafimcloud__animated-blur-number.tsx",
+ "url": "https://21st.dev/@serafimcloud/components/animated-blur-number",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "An iOS-style animated number that transitions only the digits that actually change, with each changed digit sliding vertically and blurring as it resolves. Uses Intl.NumberFormat for formatting, splits the result into per-character slots keyed by their offset from the right (so the ones digit keeps its identity as the number grows), and animates only slots whose char differs from the previous render. Direction (up/down) follows whether the value rose or fell.",
+ "design_language": "Inline-flex baseline layout with font-variant-numeric: tabular-nums and an embedded CSS stylesheet (injected once, deduped by id). The spring easing is a baked linear() of a damped oscillator (zeta 0.68) giving a ~5% overshoot on the slide, while opacity and blur fade on their own ease to avoid ugly clamping. Full prefers-reduced-motion guard disables the slide and hides the outgoing layer.",
+ "aesthetic": "iOS-style numeric content transition, premium, dependency-free.",
+ "components_breakdown": [
+  "AnimateNumber — exported component accepting value, format, locale, prefix, suffix, duration, blur, className",
+  "CharSlot — internal per-character slot that slides + blurs only when its char changes",
+  "ensureStyles — internal function that injects the embedded CSS once per page",
+  "formatValue — internal Intl.NumberFormat wrapper with fallback to String(value)"
+ ],
+ "key_features": [
+  "Per-digit animation: only changed digits animate, unchanged digits stay steady",
+  "Right-aligned slot identity keyed by offset-from-right (stable as number grows/shrinks)",
+  "Direction-aware slide (up when value rises, down when falls)",
+  "Spring slide via baked linear() easing (damped oscillator, zeta 0.68)",
+  "Blur+opacity fade on separate ease to avoid clamping",
+  "Intl.NumberFormat formatting with locale (default en-US, SSR-safe)",
+  "Customizable duration (default 450ms) and peak blur (default 21px)",
+  "prefers-reduced-motion guard disables slide and hides outgoing layer",
+  "Embedded CSS injected once and deduped by element id",
+  "Single-file, zero runtime dependencies (React peer only)",
+  "sr-only accessible label with prefix + formatted value + suffix"
+ ],
+ "interactions": [
+  "When the value prop changes, only the slots whose character differs slide + blur to their new value",
+  "Reduced-motion users see the new value instantly with no slide"
+ ],
+ "when_to_use": [
+  "Live price tickers (stocks, crypto)",
+  "Dashboard KPIs that update in real time",
+  "Counters, totals and stats with frequent updates",
+  "Any numeric display where a premium iOS-style transition is desired"
+ ],
+ "when_not_to_use": [
+  "Static numbers that never change (no animation benefit)",
+  "Pages where the embedded stylesheet injection is undesirable"
+ ],
+ "accessibility_notes": "An sr-only span exposes the full formatted label (prefix + value + suffix) for screen readers, while the animated slots are aria-hidden. Honours prefers-reduced-motion by disabling the slide animation and hiding the outgoing layer.",
+ "customization_guide": "Pass value (number), optional format (Intl.NumberFormatOptions), locale (default en-US), prefix/suffix (ReactNode), duration (ms, default 450) and blur (px, default 21). Override typography via className — the component uses inline-flex baseline so font sizing cascades from the parent.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 245,
+ "tags": [
+  "number-animation",
+  "ios-style",
+  "digit-transition",
+  "blur",
+  "spring",
+  "intl",
+  "tabular-nums",
+  "reduced-motion",
+  "accessibility",
+  "dependency-free"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

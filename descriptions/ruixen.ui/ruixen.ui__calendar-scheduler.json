@@ -1,0 +1,87 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/calendar-scheduler",
+ "name": "calendar-scheduler",
+ "slug": "calendar-scheduler",
+ "author": "ruixen.ui",
+ "url": "https://21st.dev/@ruixenui/components/calendar-scheduler",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/calendar-scheduler/default/preview.1763397815170.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 392,
+ "likes": 0,
+ "bookmarks": 1083,
+ "created_at": "2025-11-23T02:04:11.854426",
+ "original_prompt": null,
+ "what_it_does": "A 600px-wide meeting scheduler Card with a left shadcn Calendar (single-select mode) and a right scrollable time-slot grid (10 slots 8AM–5PM). Selecting a date and time enables the Confirm button, which fires onConfirm({ date, time }); a Reset button clears both. Default date is today; time is undefined until picked.",
+ "design_language": "Clean two-column card with bordered Calendar and time-slot panes, hairline borders and a 2-column grid of slot buttons. Selected slot uses default variant + ring-2 ring-primary. Card has shadow-none border-none for a minimal feel.",
+ "aesthetic": "Minimal appointment scheduler, calm and functional.",
+ "components_breakdown": [
+  "CalendarScheduler (named export): top-level Card with Calendar + time slots + footer",
+  "CalendarSchedulerProps: accepts timeSlots[] and onConfirm callback",
+  "Default timeSlots: 10 slots from 08:00 AM to 05:00 PM",
+  "State: date (Date|undefined), time (string|undefined)"
+ ],
+ "key_features": [
+  "shadcn Calendar in single-select mode",
+  "10 default time slots (customizable via prop)",
+  "Confirm button disabled until both date and time selected",
+  "Reset button clears date and time",
+  "onConfirm callback fires with { date, time }",
+  "Scrollable time-slot list (max-h-320px)"
+ ],
+ "interactions": [
+  "Pick a date in the Calendar to set date state",
+  "Click a time slot button to set time state",
+  "Click Confirm to fire onConfirm (disabled until both picked)",
+  "Click Reset to clear date and time"
+ ],
+ "when_to_use": [
+  "Meeting / appointment scheduling UIs",
+  "Booking flows for services or demos",
+  "Internal tools needing date + time selection"
+ ],
+ "when_not_to_use": [
+  "Mobile-only contexts (600px fixed width)",
+  "Apps needing timezone handling (not implemented)",
+  "Pages requiring multi-day or recurring selection (single-select only)"
+ ],
+ "accessibility_notes": "Built on shadcn Calendar (Radix) and Button primitives with keyboard support. Time slot buttons are real buttons with text labels. Reset and Confirm buttons have visible text. Calendar has proper ARIA grid roles from Radix.",
+ "customization_guide": "Pass a custom timeSlots array (strings) and an onConfirm callback. The 600px card width is fixed in className — adjust for responsive layouts. Default date is new Date() on mount.",
+ "dependencies": {
+  "runtime": [
+   "date-fns",
+   "@/components/ui/calendar",
+   "@/components/ui/button",
+   "@/components/ui/card",
+   "@/lib/utils"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 106,
+ "tags": [
+  "calendar",
+  "scheduler",
+  "shadcn",
+  "date-picker",
+  "time-slots",
+  "booking",
+  "card",
+  "appointment",
+  "minimal",
+  "dark-mode"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

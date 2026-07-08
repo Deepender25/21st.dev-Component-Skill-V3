@@ -1,0 +1,95 @@
+{
+ "uid": "preetsuthar17/components/preetsuthar17/message-input-block",
+ "name": "message-input-block",
+ "slug": "message-input-block",
+ "author": "preetsuthar17",
+ "source_path": "components/preetsuthar17/preetsuthar17__message-input-block.tsx",
+ "url": "https://21st.dev/@hextaui/components/message-input-block",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A rich messaging composer with emoji picker (lazy-loaded frimuisse library), file upload (image/PDF/video/audio/text/zip), GIF picker (Giphy API with NEXT_PUBLIC_GIPHY_API_KEY), selected-attachment preview rail with remove buttons, Cmd/Ctrl+Enter submit, and a Send button. Selected images and GIFs render in a horizontal ScrollArea above the textarea.",
+ "design_language": "Shadcn-flavored messaging composer: borderless Card, Textarea with stripped borders/rings, three DropdownMenu-wrapped Toggle triggers (Smile/Paperclip/Image) and a Send Button. Attachment preview rail uses Skeleton-as-placeholder + img relative z-10 overlay, with absolute remove buttons in the top-right of each attachment.",
+ "aesthetic": "Modern chat composer — feature-rich, attachment-aware, Slack/Discord-style.",
+ "components_breakdown": [
+  "MessageInput — default export managing message, showEmoji/showFile/showGif, selectedGif, selectedImages",
+  "EmojiPickerPopover — lazy-loads frimuisse EmojiPicker with custom CategoryHeader/Row/Emoji components",
+  "GifPickerPopover — fetches Giphy trending/search with API key guard and Skeleton loading states"
+ ],
+ "key_features": [
+  "Emoji picker (frimuisse, lazy-loaded with dynamic import)",
+  "File upload (image/PDF/video/audio/text/zip accept filter)",
+  "GIF picker via Giphy API (requires NEXT_PUBLIC_GIPHY_API_KEY)",
+  "Selected-attachment preview rail with horizontal ScrollArea",
+  "Per-attachment remove button with aria-label",
+  "Skeleton placeholders for attachments and GIF search loading",
+  "Cmd/Ctrl+Enter to submit (platform-aware via navigator.platform)",
+  "Send disabled until message/GIF/image present",
+  "aria-live='polite' on attachment rail",
+  "Emoji picker has Search, Viewport, Loading, Empty, List with custom components"
+ ],
+ "interactions": [
+  "Click Smile toggle — opens emoji picker dropdown",
+  "Click emoji — appended to message, textarea refocuses",
+  "Click Paperclip toggle — opens file input dropdown",
+  "Select files — image URLs created and added to preview rail",
+  "Click Image toggle — opens GIF picker dropdown",
+  "Search GIFs — fetches Giphy search/trending",
+  "Click GIF — sets as selectedGif, closes dropdown",
+  "Click X on attachment — removes from selection",
+  "Cmd/Ctrl+Enter or click Send — clears all selections and message"
+ ],
+ "when_to_use": [
+  "Chat apps needing rich attachments (Slack/Discord style)",
+  "Social media composers with emoji/GIF/image",
+  "Comment systems with multimedia support",
+  "Feedback forms with attachment upload"
+ ],
+ "when_not_to_use": [
+  "Apps without a Giphy API key (GIF picker shows config message)",
+  "Simple text-only chat (overkill — use a basic input)",
+  "Bundle-size-sensitive apps (frimuisse is lazy-loaded but still adds weight)"
+ ],
+ "accessibility_notes": "Strong a11y: aria-label on textarea, all toggles, remove buttons; aria-live on attachment rail; aria-hidden on decorative icons. Emoji picker buttons are real <button>s with focus styling. GIF picker lacks alt text fallback when API key missing (text message is fine).",
+ "customization_guide": "Giphy integration requires NEXT_PUBLIC_GIPHY_API_KEY env var — without it the GIF tab shows a config message. Emoji picker uses frimuisse (lazy-loaded via dynamic import). File accept types are hardcoded in the Input — extend for more types. handleSend just clears state; wire to your message-send API.",
+ "dependencies": {
+  "runtime": [
+   "frimuisse",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 370,
+ "tags": [
+  "chat",
+  "input",
+  "composer",
+  "emoji",
+  "gif",
+  "file-upload",
+  "shadcn",
+  "dropdown",
+  "scroll-area",
+  "messaging",
+  "accessible"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

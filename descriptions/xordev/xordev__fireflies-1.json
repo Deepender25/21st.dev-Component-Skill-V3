@@ -1,0 +1,102 @@
+{
+ "uid": "xordev/components/xordev/fireflies-1",
+ "name": "fireflies-1",
+ "slug": "fireflies-1",
+ "author": "xordev",
+ "source_path": "components/xordev/xordev__fireflies-1.tsx",
+ "url": "https://21st.dev/@xordev/components/fireflies-1",
+ "preview_url": null,
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 2,
+ "likes": 0,
+ "bookmarks": 45,
+ "created_at": "2025-09-03T09:09:13.132407",
+ "original_prompt": "Here is Fireflies component",
+ "what_it_does": "A WebGL2 fullscreen raymarched 'Fireflies' shader — 30 iterations cast a ray (`s = normalize(FC.rgb * 2.1 - r.xyx)`), compute a plane projection `c = s / s.y`, then step through a Z-displaced scene with folded Y (`abs(mod(d - 2, 4) - 2)`), perturbed by `0.03 * sin(length(c - 2) / 0.1) * d`. Step is `0.7 * length(vec3(cos(p.z/.1)*.1, p + sin(p.z*vec3(.7,1,0)+t)) - .1)`. Color accumulates `(1.1 - sin(p)) / d`, tanh-compressed with `/200`.",
+ "design_language": "Black fullscreen canvas. Output is a swarm of firefly-like glowing points scattered through a folded 3D space — the `1.1 - sin(p)` palette produces warm color variation as the camera moves through the swarm.",
+ "aesthetic": "raymarched firefly swarm with folded Y and Z-perturbation",
+ "components_breakdown": [
+  "Component (default) — fixed inset-0 container",
+  "ShaderCanvas (internal) — robust WebGL2 runner",
+  "SHADER_SRC — 30-iter raymarcher with plane projection + folded Y + Z-perturbation",
+  "VERT_SRC — fullscreen triangle"
+ ],
+ "key_features": [
+  "30-iter raymarcher with plane projection `c = s / s.y`",
+  "Y-fold: `abs(mod(d - 2, 4) - 2)` (infinite mirror)",
+  "Plane-distance perturbation: `0.03 * sin(length(c - 2) / 0.1) * d`",
+  "Step: `0.7 * length(vec3(cos(p.z/.1)*.1, p + sin(p.z*vec3(.7,1,0)+t)) - .1)`",
+  "Tanh tonemap `/200`"
+ ],
+ "interactions": [
+  "Auto-animates via iTime",
+  "Mouse tracked (unused)",
+  "Context loss/recovery handled"
+ ],
+ "when_to_use": [
+  "Nature/ambient themed backgrounds",
+  "Firefly swarm aesthetic for evening/night scenes",
+  "Reference for plane projection + folded Y raymarching"
+ ],
+ "when_not_to_use": [
+  "Mobile — 30 iterations with multi-sin perturbation is heavy",
+  "Where bright daytime visuals are needed"
+ ],
+ "accessibility_notes": "Decorative canvas. No aria-hidden. No reduced-motion respect.",
+ "customization_guide": "Edit SHADER_SRC. The `0.03` perturbation amplitude controls firefly scatter. The `cos(p.z/.1)*.1` term controls firefly density. The `vec3(.7,1,0)` modulates per-axis Z perturbation.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 261,
+ "tags": [
+  "shader",
+  "webgl2",
+  "glsl",
+  "raymarching",
+  "fireflies",
+  "swarm",
+  "shadertoy",
+  "fullscreen",
+  "animation",
+  "background"
+ ],
+ "similar_components": [
+  "xordev/lab",
+  "xordev/cathedral",
+  "xordev/lanterns"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(.7,1,0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.7,1.0,0.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 2
+ }
+}

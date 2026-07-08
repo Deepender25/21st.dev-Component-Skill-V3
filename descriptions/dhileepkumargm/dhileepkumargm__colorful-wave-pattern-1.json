@@ -1,0 +1,94 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/colorful-wave-pattern-1",
+ "name": "colorful-wave-pattern-1",
+ "slug": "colorful-wave-pattern-1",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__colorful-wave-pattern-1.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/colorful-wave-pattern-1",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Interactive Three.js shader that renders electric wave patterns by stacking waveCount (1-20) sin-warped UV passes per RGB channel, with per-channel color separation creating rainbow fringes. Five React state-driven sliders (wave count, amplitude, frequency, brightness, color separation) update the shader uniforms in real time.",
+ "design_language": "Generative electric-wave aesthetic with multi-pass sin warping (uv.x += sin(time*(1+i) + uv.y*frequency) * amplitude) and per-RGB-channel color separation (i * u_colorSeparation). The brightness falls off as u_brightness / abs(uv.x), creating thin phosphorescent streaks. The control panel uses a glassmorphic dark pill at the bottom-center.",
+ "aesthetic": "Electric-wave shader with live-tunable sliders and RGB-channel separation.",
+ "components_breakdown": [
+  "ElectricWavesShader — fixed full-viewport Three.js plane with a multi-pass wave fragment shader, per-channel color separation, and a five-slider control panel that syncs React state into shader uniforms"
+ ],
+ "key_features": [
+  "waveCount-driven (1-20) sin-warp loop with per-pass time scaling (1+i)",
+  "Per-RGB-channel color separation via mod(i, 3) and i * u_colorSeparation offset",
+  "Phosphorescent streaks via u_brightness / abs(uv.x) accumulation",
+  "Five live sliders: wave count, amplitude, frequency, brightness, color separation",
+  "State-to-uniform sync via useEffect on each parameter",
+  "WebGL-unsupported fallback message",
+  "Proper Three.js disposal and listener cleanup"
+ ],
+ "interactions": [
+  "Sliders update React state, which syncs into shader uniforms in real time",
+  "Window resize updates renderer size and u_resolution uniform"
+ ],
+ "when_to_use": [
+  "Generative art backdrops wanting live-tunable wave parameters",
+  "Audio-visualizer or synthwave brand sections",
+  "Demo / showcase pages for shader-driven reactive backgrounds",
+  "Portfolio pieces demonstrating state-driven GLSL uniforms"
+ ],
+ "when_not_to_use": [
+  "Production pages — the demo control panel is hardcoded inline",
+  "Performance-constrained devices where multi-pass sin warping is too costly",
+  "Accessibility-critical contexts (no pause control)"
+ ],
+ "accessibility_notes": "The container carries aria-label='Interactive electric waves background' and the sliders are real <input type='range'> with labels, so they are keyboard-accessible. However, the shader cannot be paused and prefers-reduced-motion is not honored. Slider value text is shown via the labelStyle span.",
+ "customization_guide": "The five slider ranges (wave count 1-20, amplitude 0.01-0.5, frequency 0.5-10, brightness 0.00001-0.01, color separation 0-0.5) are inline on the inputs. The wave pattern (sin warp, brightness falloff, channel separation) lives in the fragmentShader string. To remove the demo panel, delete the controlPanelStyle div and wire the state externally via props.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 257,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "webgl",
+  "wave",
+  "electric",
+  "interactive",
+  "configurable",
+  "dark-mode",
+  "generative"
+ ],
+ "similar_components": [
+  "dhileepkumargm/flowing-waves-shader",
+  "dhileepkumargm/aether-flow",
+  "dhileepkumargm/neno-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "uid": "skyleen77/components/skyleen77/radix-checkbox/radix-checkbox-demo",
+ "name": "Checkbox",
+ "slug": "radix-checkbox",
+ "author": "skyleen77",
+ "source_path": "components/skyleen77/skyleen77__radix-checkbox__radix-checkbox-demo.tsx",
+ "url": "https://21st.dev/@animate-ui/components/radix-checkbox/radix-checkbox-demo",
+ "preview_url": "https://cdn.21st.dev/user_2vJfh2NfFGAPdS5oQXlSpccjJvB/radix-checkbox/radix-checkbox-demo/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 22,
+ "likes": 0,
+ "bookmarks": 62,
+ "created_at": "2025-04-06T18:48:57.976664",
+ "original_prompt": "A control that allows the user to toggle between checked and not checked.",
+ "what_it_does": "An animated Radix Checkbox that draws the checkmark via a motion.path with a pathLength animation. When checked, the checkmark path animates from pathLength 0 to 1 over 0.2s after a 0.2s delay; when unchecked, it animates back to 0 instantly. The whole button scales up on hover (1.05) and down on tap (0.95), and the background flips from muted to primary when the data-state is checked.",
+ "design_language": "Shadcn/Radix checkbox: size-5 rounded-sm with bg-muted at rest, bg-primary + text-primary-foreground when checked. Uses framer-motion pathLength variants to draw the checkmark stroke from start to end, with whileHover/whileTap scale micro-interactions.",
+ "aesthetic": "Animated SVG-path-drawing checkbox, shadcn design-system flavor.",
+ "components_breakdown": [
+  "Checkbox — exported forwardRef wrapping Radix CheckboxPrimitive.Root with a motion.button",
+  "CheckboxPrimitive.Indicator — forceMounted so the SVG stays in the DOM; the visible state is driven by isChecked + pathLength variants",
+  "motion.svg + motion.path — the checkmark glyph with checked/unchecked pathLength variants"
+ ],
+ "key_features": [
+  "Animated SVG path drawing via framer-motion pathLength variants (0 → 1 with 0.2s delay when checked)",
+  "whileHover scale 1.05 and whileTap scale 0.95 micro-interactions",
+  "Indicator is forceMounted so the path animation runs from a known initial state",
+  "Controlled (checked) or uncontrolled (defaultChecked) usage with useEffect sync",
+  "Smooth 500ms color transition on the bg via transition-colors duration-500"
+ ],
+ "interactions": [
+  "Click the checkbox — checkmark draws in or erases with the pathLength animation",
+  "Hover — the box scales up to 1.05",
+  "Tap — the box scales down to 0.95",
+  "Keyboard — Space toggles via Radix with focus-visible ring"
+ ],
+ "when_to_use": [
+  "Form checkboxes needing a polished checkmark-drawing animation",
+  "Shadcn-style design systems using Radix Checkbox",
+  "Settings and onboarding flows where the motion sells the polish"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion in the bundle",
+  "High-density data tables where many checkboxes animating would be distracting",
+  "Projects not using Radix Checkbox primitives"
+ ],
+ "accessibility_notes": "Built on Radix Checkbox so it gets proper role='checkbox', aria-checked, keyboard Space activation, and focus-visible ring. The path animation is purely decorative.",
+ "customization_guide": "Style via className using shadcn tokens (peer, size-5, rounded-sm, data-[state=checked]:bg-primary). Override the spring by editing the variants transition. Replace the SVG path data to change the glyph.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "@radix-ui/react-checkbox"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 86,
+ "tags": [
+  "checkbox",
+  "radix",
+  "shadcn",
+  "framer-motion",
+  "svg-animation",
+  "path-length",
+  "spring",
+  "form",
+  "design-system",
+  "accessibility"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

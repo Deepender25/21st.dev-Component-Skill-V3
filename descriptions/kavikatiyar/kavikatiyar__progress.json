@@ -1,0 +1,86 @@
+{
+ "uid": "kavikatiyar/components/kavikatiyar/progress",
+ "name": "progress",
+ "slug": "progress",
+ "author": "kavikatiyar",
+ "source_path": "components/kavikatiyar/kavikatiyar__progress.tsx",
+ "url": "https://21st.dev/@kavikatiyar/components/progress",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a fitness-style VO2 Max card with title, icon, a large radial progress ring (segmented background track), and a centered animated numeric value that counts up from 0 to the target on mount. Below the ring is a status label and footer description. A decorative primary-tinted glow sits behind the card.",
+ "design_language": "Apple-Fitness-inspired card using shadcn theme tokens with a radial SVG progress ring (segmented track via stroke-dasharray 8/12), large tracking-tighter numeric value, and a subtle primary/10 blurred glow in the corner. Count-up animation uses framer-motion's animate() with a custom cubic-bezier ease.",
+ "aesthetic": "fitness/health metric card with animated radial progress",
+ "components_breakdown": [
+  "Vo2MaxCard — top-level card composing header, radial ring, central text, and footer",
+  "useMotionValue + animate chain — drives the count-up number and the strokeDashoffset of the ring",
+  "useTransform rounded — converts the count motion value to a rounded integer for display"
+ ],
+ "key_features": [
+  "Animated count-up numeric value (1.5s with custom ease)",
+  "Animated radial SVG progress ring with stroke-dashoffset",
+  "Segmented background track via stroke-dasharray '8 12'",
+  "Decorative blurred primary-color glow in top-right",
+  "role=progressbar with aria-valuenow/min/max on the SVG",
+  "Configurable title, value, status, description, progress, icon"
+ ],
+ "interactions": [
+  "On mount, number counts from 0 to value and ring fills to progress% simultaneously",
+  "No hover or click behavior"
+ ],
+ "when_to_use": [
+  "Fitness/health metric cards (VO2 Max, BMI, heart-rate zones)",
+  "Dashboard KPI cards with a single percentage and a headline number",
+  "Anywhere a radial progress visualization is more compelling than a bar",
+  "Apple Health-style metric summaries"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion (heavy use of useMotionValue/animate)",
+  "Pages with many such cards animating simultaneously (perf concern)",
+  "Non-numeric or non-percentage metrics"
+ ],
+ "accessibility_notes": "Strong a11y: role='progressbar' with aria-valuenow/min/max on the SVG, and the numeric value is rendered as live text. The decorative glow is purely visual and does not affect screen-reader output.",
+ "customization_guide": "Pass title, value, status, description (string or ReactNode), progress (0–100), and icon. Tune the animate duration and ease in the useEffect for different timing. The radius (80) and strokeWidth (12) are constants — adjust for a larger or thinner ring.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 133,
+ "tags": [
+  "progress",
+  "radial",
+  "card",
+  "fitness",
+  "kpi",
+  "framer-motion",
+  "shadcn",
+  "tailwind",
+  "animation",
+  "dashboard",
+  "metric"
+ ],
+ "similar_components": [
+  "kavikatiyar/circular-progress-card",
+  "kavikatiyar/stats-card-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

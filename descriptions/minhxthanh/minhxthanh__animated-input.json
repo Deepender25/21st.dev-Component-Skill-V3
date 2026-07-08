@@ -1,0 +1,85 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/animated-input",
+ "name": "animated-input",
+ "slug": "animated-input",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__animated-input.tsx",
+ "url": "https://21st.dev/@thanh/components/animated-input",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/animated-input/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/animated-input/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 622,
+ "likes": 0,
+ "bookmarks": 921,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a pill input with an animated orb GIF and a typewriter placeholder that cycles through questions",
+ "what_it_does": "Renders a pill-shaped input (rounded-full, black bg, gray border) with a 64px Giphy-hosted animated orb GIF on the left, a vertical gray divider, and a text input on the right. The placeholder text cycles through 4 questions ('Ask anything...', 'What's on your mind?', 'How can I help you?', 'What would you like to know?') with a 75ms-per-character typewriter effect and a 2.2s pause after each completed sentence. Focus scales the input to 1.02× and darkens the border.",
+ "design_language": "AI-chat pill input aesthetic with black bg, rounded-full pill, gray-300 border, white text, and a 16px gap layout. The orb GIF adds a tactile, magical feel reminiscent of ChatGPT-style AI inputs. The typewriter placeholder uses a '|' cursor while typing.",
+ "aesthetic": "AI chat-style pill input with animated orb GIF and typewriter placeholder.",
+ "components_breakdown": [
+  "OrbInput (named export, also default export) — pill input with orb GIF, divider, typewriter placeholder cycler, and focus state"
+ ],
+ "key_features": [
+  "4-question placeholder array cycled with typewriter effect (75ms/char, 2.2s pause after each)",
+  "setInterval-driven typewriter with proper cleanup on unmount or placeholderIndex change",
+  "StrictMode-safe: clears stale interval/timeout refs before starting new ones",
+  "Animated orb GIF (Giphy-hosted) at 64×64 rounded-full",
+  "Vertical gray-600 divider between orb and input",
+  "Focus state: scale-[1.02] + shadow-xl + border-gray-600",
+  "Placeholder shows `${displayedText}|` while typing (no cursor when paused)",
+  "aria-label='Ask a question' on the input for screen readers"
+ ],
+ "interactions": [
+  "Focus the input — scales to 1.02×, border darkens, shadow grows",
+  "Type — value updates (no submit handler wired)",
+  "Idle (not focused, not typing) — placeholder cycles through 4 questions with typewriter effect"
+ ],
+ "when_to_use": [
+  "AI chatbot input bars that want a magical, animated feel",
+  "Search or prompt inputs on AI product landing pages",
+  "Anywhere a pill input with a typewriter placeholder fits the brand",
+  "Hero search experiences where the orb + cycling copy reinforces AI capabilities"
+ ],
+ "when_not_to_use": [
+  "Apps where the Giphy-hosted orb GIF dependency is a reliability risk",
+  "Production without a fallback for when Giphy is blocked",
+  "Mobile contexts where the 64×64 orb + 500px-wide input is too wide"
+ ],
+ "accessibility_notes": "The input has aria-label='Ask a question' (good). The orb GIF has alt='Animated orb' (good). The typewriter placeholder could be confusing for screen readers since it changes rapidly — but it's a placeholder, so SR users typically hear the first one. The focus state is visible. No submit button is wired.",
+ "customization_guide": "Swap the placeholders array for your own questions. Adjust CHAR_DELAY (75ms) and IDLE_DELAY_AFTER_FINISH (2200ms) for different typewriter pacing. Replace the Giphy URL for your own orb image/video. The pill width (500px input), orb size (64×64), and focus scale (1.02×) can be tuned in the className.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 127,
+ "tags": [
+  "input",
+  "ai",
+  "typewriter",
+  "animation",
+  "pill",
+  "marketing",
+  "tailwind",
+  "interactive",
+  "orb",
+  "placeholder"
+ ],
+ "similar_components": [
+  "minhxthanh/animated-glowing-search-bar",
+  "minhxthanh/glowing-input",
+  "minhxthanh/simple-ui"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

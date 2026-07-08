@@ -1,0 +1,85 @@
+{
+ "uid": "intentui/components/intentui/card",
+ "name": "card",
+ "slug": "card",
+ "author": "intentui",
+ "source_path": "components/intentui/intentui__card.tsx",
+ "url": "https://21st.dev/@intentui/components/card",
+ "preview_url": "https://cdn.21st.dev/larsen66/card/default/preview.1750536458828.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 11,
+ "likes": 0,
+ "bookmarks": 3,
+ "created_at": "2025-06-21T20:07:42.643796",
+ "original_prompt": "Here is Card component",
+ "what_it_does": "Renders a compound Card component with Header (title/description), Action, Content, and Footer subcomponents, attached as static properties on the main Card for ergonomic composition (Card.Header, Card.Title, etc.). The card uses a configurable --card-spacing CSS variable, border, rounded-lg corners, and shadow-xs, with special handling for embedded tables (overflow handling and footer border-t) so a Card can wrap tabular content cleanly.",
+ "design_language": "Minimal shadcn-style card with hairline border, rounded-lg corners, subtle inset shadow, and a single spacing variable that drives padding consistently across header/content/footer. Tables inside get a muted/50 header background and automatic overflow clipping so the card stays a tidy container.",
+ "aesthetic": "Design-system card primitive / shadcn-style layout container",
+ "components_breakdown": [
+  "Card: root div with data-slot=card, border, bg-bg, py-(--card-spacing), shadow-xs, and table-aware overflow rules",
+  "CardHeader: grid container with title/description rows that switches to 1fr/auto when a CardAction is present",
+  "CardTitle: font-semibold text-lg leading-none tracking-tight title",
+  "CardDescription: muted, row-start-2, text-pretty description",
+  "CardAction: self-end justify-self-end action slot in column 2",
+  "CardContent: padding-aware body with table-aware top border",
+  "CardFooter: flex row footer with conditional padding when a table is present"
+ ],
+ "key_features": [
+  "Compound API: Card.Header / Card.Title / Card.Description / Card.Action / Card.Content / Card.Footer",
+  "Single --card-spacing CSS variable drives consistent padding throughout",
+  "Table-aware: muted/50 header background, overflow clipping, and automatic footer top border",
+  "Header shortcut: pass title/description props directly to CardHeader instead of composing children",
+  "Built on tailwind-merge so consumer className wins over defaults"
+ ],
+ "interactions": [
+  "Pure presentational container; no internal state",
+  "group/card class enables descendant hover styling from outside"
+ ],
+ "when_to_use": [
+  "Dashboard panels, stat tiles, and detail cards in an IntentUI or shadcn app",
+  "Wrapping tables so headers/footers get consistent table-aware styling",
+  "Anywhere you need a titled, described, action-decorated content container"
+ ],
+ "when_not_to_use": [
+  "Apps not using tailwind-merge or the IntentUI token system",
+  "Cases needing heavy custom styling that fights the table-aware rules",
+  "Mobile sheet-style cards (this is a flat surface, not a stacked layout)"
+ ],
+ "accessibility_notes": "Uses divs throughout rather than semantic section/article/heading tags, so consumers must add their own heading semantics (e.g. asChild or aria-labelledby) for accessible landmark behavior.",
+ "customization_guide": "Override --card-spacing via a style prop or arbitrary Tailwind value to resize the card padding globally. Pass title/description to CardHeader as a shortcut, or compose children directly for richer layouts; className on any subcomponent is merged last.",
+ "dependencies": {
+  "runtime": [
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 101,
+ "tags": [
+  "card",
+  "compound-component",
+  "shadcn",
+  "intentui",
+  "design-system",
+  "layout",
+  "container",
+  "tailwind-merge",
+  "table-aware",
+  "css-variables",
+  "surface"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,97 @@
+{
+ "uid": "designali-in/components/designali-in/neural-noise",
+ "name": "neural-noise",
+ "slug": "neural-noise",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__neural-noise.tsx",
+ "url": "https://21st.dev/@aliimam/components/neural-noise",
+ "preview_url": "https://cdn.21st.dev/designali-in/neural-noise/default/preview.1755486352969.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2340,
+ "likes": 0,
+ "bookmarks": 2780,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "Renders a fixed full-viewport WebGL canvas running a custom 'neuro_shape' fragment shader that loops 15 times to rotate UVs and accumulate sine-wave noise into a particle-like field. The shader reacts to cursor position (via a u_pointer_position uniform) by intensifying the noise around the pointer with a 1/p² falloff. Accepts color (RGB 0-1), opacity, and speed props; pointer position is eased via 0.2 lerp toward target.",
+ "design_language": "Generative neural-noise shader — 15-layer rotated sine accumulation producing a kinetic particle field that brightens around the cursor. The shader's color output is multiplied by noise and faded by (1 - length(vUv - 0.5)) for a vignette. Pure WebGL (no Three.js).",
+ "aesthetic": "Neural-noise particle field — interactive WebGL shader art.",
+ "components_breakdown": [
+  "NeuralNoise: exported client component accepting color (RGB 0-1), opacity, speed.",
+  "initShader: creates WebGL context, compiles vertex + fragment shaders, sets up buffer + attributes.",
+  "Vertex shader: passthrough writing gl_Position = vec4(a_position, 0.0, 1.0) and vUv = 0.5*(a_position+1).",
+  "Fragment shader: neuro_shape function loops 15 times rotating UVs and accumulating sine-wave noise; pointer position influences intensity via pow(1-p, 2).",
+  "render: rAF loop updating u_time, u_pointer_position (eased via 0.2 lerp), draws TRIANGLE_STRIP.",
+  "setupEvents: pointermove, touchmove, click handlers updating pointer target.",
+  "resizeCanvas: updates canvas size, u_ratio, viewport on window resize.",
+  "createShader / createProgram / getUniforms: WebGL boilerplate."
+ ],
+ "key_features": [
+  "Custom WebGL fragment shader (no Three.js dependency)",
+  "15-layer rotated sine-wave noise accumulation (neuro_shape)",
+  "Cursor-reactive: pointer position intensifies noise via pow(1-p, 2) falloff",
+  "Pointer position eased via 0.2 lerp toward target",
+  "Configurable color (RGB 0-1), opacity, speed props",
+  "DPR-aware canvas sizing (clamped to 2)",
+  "pointermove, touchmove, click event support"
+ ],
+ "interactions": [
+  "Mouse move: pointer target updates; shader intensifies noise around cursor",
+  "Touch move: same as mouse via touchmove handler",
+  "Click: pointer target jumps to click position"
+ ],
+ "when_to_use": [
+  "Interactive hero backgrounds for tech or AI-themed sites",
+  "Generative-art showcases with cursor-reactive visuals",
+  "Dark-themed landing pages needing a kinetic, futuristic texture"
+ ],
+ "when_not_to_use": [
+  "Apps targeting WebGL-unsupported browsers (no fallback)",
+  "Performance-constrained devices — 15-layer shader loop is GPU-heavy",
+  "Sections where foreground text needs to remain readable"
+ ],
+ "accessibility_notes": "Pure decorative canvas; no semantics, no aria. The canvas has pointerEvents:none so it doesn't capture clicks. Mark aria-hidden='true'. The animation has no prefers-reduced-motion guard — add one for vestibular safety.",
+ "customization_guide": "Pass color as [r,g,b] in 0-1 range (default [0.9, 0.2, 0.4] — pinkish red). Pass opacity (default 0.95) and speed (default 0.001). The neuro_shape loop count (15) and scale multiplier (1.2) in the fragment shader control noise complexity. Pointer falloff uses pow(1-p, 2) — change exponent for wider/narrower influence.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 190,
+ "tags": [
+  "background-effect",
+  "webgl",
+  "glsl",
+  "neural-noise",
+  "shader",
+  "interactive",
+  "cursor-reactive",
+  "generative-art",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/dithering-shader",
+  "designali-in/shader-animation",
+  "designali-in/gradient-wave"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

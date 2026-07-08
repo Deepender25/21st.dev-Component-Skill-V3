@@ -1,0 +1,123 @@
+{
+ "uid": "isaiahbjork/components/isaiahbjork/voice-powered-orb",
+ "name": "voice-powered-orb",
+ "slug": "voice-powered-orb",
+ "author": "isaiahbjork",
+ "source_path": "components/isaiahbjork/isaiahbjork__voice-powered-orb.tsx",
+ "url": "https://21st.dev/@isaiahbjork/components/voice-powered-orb",
+ "preview_url": "https://cdn.21st.dev/isaiahbjork/voice-powered-orb/default/preview.png?v=1",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-31T20:14:19.590506",
+ "original_prompt": null,
+ "what_it_does": "A WebGL orb rendered with a custom GLSL fragment shader using ogl, whose rotation speed and internal distortion react to microphone input via the Web Audio API's AnalyserNode. The shader draws a swirling plasma-like sphere with adjustable hue, two animated lights, and a hover-style distortion that intensifies as voice RMS rises. Microphone access is requested on mount and cleanly torn down on unmount, with a callback firing whenever voice is detected.",
+ "design_language": "Volumetric shader art — purple/cyan/blue plasma orb with soft additive lighting and alpha-extracted edges. Feels like a Houdini/TouchDesigner piece transplanted into React, with hue rotation as the only color knob.",
+ "aesthetic": "AI voice assistant orb, sci-fi shader centerpiece",
+ "components_breakdown": [
+  "VoicePoweredOrb (named export): container div plus WebGL canvas driven by ogl Renderer",
+  "Vertex shader: full-screen triangle passing UVs",
+  "Fragment shader: 3D simplex noise plasma with two animated lights, hue rotation, hover distortion",
+  "Microphone pipeline: getUserMedia to AudioContext to AnalyserNode to RMS computation per frame"
+ ],
+ "key_features": [
+  "Real-time GLSL plasma orb with simplex noise",
+  "Microphone RMS drives rotation speed and distortion",
+  "Adjustable hue, voiceSensitivity, maxRotationSpeed, maxHoverIntensity",
+  "onVoiceDetected boolean callback",
+  "DPR-aware canvas resize and WebGL context cleanup",
+  "Alpha blending with transparent background for compositing"
+ ],
+ "interactions": [
+  "Speak into the microphone to spin the orb faster and ripple its surface",
+  "Voice level above threshold triggers onVoiceDetected",
+  "Container resize triggers canvas resize"
+ ],
+ "when_to_use": [
+  "Voice assistant landing pages needing a reactive centerpiece",
+  "AI product heroes where microphone interactivity sells the concept",
+  "Immersive audio-reactive installations on the web",
+  "Demo/showcase pages for speech features"
+ ],
+ "when_not_to_use": [
+  "Environments without microphone access (kiosks, sandboxed iframes)",
+  "Performance-constrained mobile pages — full shader plus audio analysis is heavy",
+  "Accessibility-critical pages where motion and audio are problematic"
+ ],
+ "accessibility_notes": "The orb is purely decorative with no semantic content, no aria-label, and no fallback; it requires microphone permission and offers no reduced-motion path. Provide an off switch or static fallback for users who cannot or do not want to grant mic access.",
+ "customization_guide": "Tweak hue, voiceSensitivity, maxRotationSpeed, maxHoverIntensity via props; the base colors and noise scale are constants in the fragment shader — edit those for new palettes or geometry. Disabling enableVoiceControl turns it into a slowly rotating ambient orb.",
+ "dependencies": {
+  "runtime": [
+   "ogl"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 507,
+ "tags": [
+  "webgl",
+  "shader",
+  "ogl",
+  "voice-input",
+  "audio-reactive",
+  "orb",
+  "plasma",
+  "ai-assistant",
+  "glsl",
+  "hero",
+  "centerpiece",
+  "interactive"
+ ],
+ "similar_components": [
+  "isaiahbjork/hud-area-chart-1",
+  "isaiahbjork/animated-hud-targeting-ui"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.062745,0.078431,0.600000)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.1031,0.11369,0.13787)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.298039,0.760784,0.913725)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.299,0.587,0.114)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.611765,0.262745,0.996078)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 5
+ }
+}

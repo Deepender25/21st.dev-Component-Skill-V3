@@ -1,0 +1,88 @@
+{
+ "uid": "moazamtrade/components/moazamtrade/text-hover-effect",
+ "name": "text-hover-effect",
+ "slug": "text-hover-effect",
+ "author": "moazamtrade",
+ "source_path": "components/moazamtrade/moazamtrade__text-hover-effect.tsx",
+ "url": "https://21st.dev/@moazamtrade/components/text-hover-effect",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an SVG-based text component that animates a stroke-dashoffset 'draw' effect via GSAP on mount, then on hover reveals a multi-stop rainbow gradient text layer masked by a radial-gradient circle that follows the cursor. The base layer shows a faint outlined copy of the text at 70% opacity when hovered.",
+ "design_language": "Hand-drawn SVG text effect with three layered copies of the text: a faint outline (0.7 opacity) base, a stroked outline middle that draws itself in via stroke-dashoffset animation, and a top layer that reveals a 5-stop rainbow gradient (yellow→red→blue→cyan→purple) masked by a cursor-following radial gradient circle.",
+ "aesthetic": "Playful rainbow reveal text effect with hand-drawn animation",
+ "components_breakdown": [
+  "TextHoverEffect (named export) — main SVG component with cursor tracking, hovered state, mask position and GSAP draw animation",
+  "linearGradient #textGradient — 5-stop rainbow gradient (yellow/red/blue/cyan/purple) shown only when hovered",
+  "radialGradient #revealMask — cursor-following radial mask that reveals the rainbow layer",
+  "Three <text> layers — outline base (idx 0), animated-stroke middle (idx 1), masked rainbow top (idx 2)"
+ ],
+ "key_features": [
+  "GSAP stroke-dashoffset draw animation on mount (4s power2.inOut)",
+  "Cursor-following radial mask via GSAP attr tween",
+  "5-stop rainbow gradient revealed through mask on hover",
+  "Touch support: onTouchStart/Move/End/preventDefault",
+  "Configurable text, duration and fontSize props",
+  "Dark-mode aware stroke colors (neutral-200/800)"
+ ],
+ "interactions": [
+  "Mount -> GSAP draws the text stroke from 1000 offset to 0",
+  "Hover -> rainbow gradient layer becomes visible through cursor-following mask",
+  "Move cursor -> mask center follows cursor as % of SVG bounding rect",
+  "Touch start/move -> same as hover+move (preventDefault to avoid scroll)",
+  "Mouse leave / touch end -> hovered=false, gradient stops rendering"
+ ],
+ "when_to_use": [
+  "Hero headlines that benefit from a playful reveal effect",
+  "Brand or product names where rainbow text fits the vibe",
+  "Marketing pages with cursor-following interactive text",
+  "Portfolio pieces showcasing SVG + GSAP animation"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical headings (the text is SVG with no DOM text for SR)",
+  "Pages without GSAP (the lib is integral)",
+  "Mobile-first pages where touch scrolling conflicts with the preventDefault"
+ ],
+ "accessibility_notes": "The text is rendered as SVG <text> elements with no aria-label or visually-hidden fallback, so screen readers may not announce it correctly. The hover-only reveal has no keyboard equivalent. Touch users get the effect via touchstart but lose scroll on the SVG area.",
+ "customization_guide": "Pass `text`, `duration` and `fontSize` props. The 5-stop gradient colors are hardcoded in the linearGradient stops. The draw animation duration (4s) is in the gsap.fromTo call. The mask radius (25%) and gradient radius (20%) can be tuned in the SVG defs.",
+ "dependencies": {
+  "runtime": [
+   "@gsap/react",
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 174,
+ "tags": [
+  "text-effect",
+  "svg",
+  "gsap",
+  "hover-animation",
+  "rainbow",
+  "gradient",
+  "mask",
+  "cursor-animation",
+  "marketing",
+  "hero",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

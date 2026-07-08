@@ -1,0 +1,100 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/flickering-footer",
+ "name": "flickering-footer",
+ "slug": "flickering-footer",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__flickering-footer.tsx",
+ "url": "https://21st.dev/@erikx/components/flickering-footer",
+ "preview_url": "https://cdn.21st.dev/aghasisahakyan1/flickering-footer/default/preview.1759970115840.png",
+ "video_url": "https://cdn.21st.dev/aghasisahakyan1/flickering-footer/default/video.1759970115840.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 565,
+ "likes": 0,
+ "bookmarks": 392,
+ "created_at": "2025-10-09T00:35:21.169835",
+ "original_prompt": "Flickering Footer Component",
+ "what_it_does": "Renders a marketing footer with a logo, brand description, three trust badges (SOC2, HIPAA, GDPR — light + dark variants), a 3-column link list (Product, Company, More — each with 4-12 links), and a FlickeringGrid canvas at the bottom that displays 'Streamline your workflow' (or 'Footer' on tablet) as flickering dots in #6B7280 with 0.3 max opacity. The flickering grid uses a canvas with a text mask, animating per-cell opacity with random flicker chance.",
+ "design_language": "Tremor Raw-influenced marketing footer — clean white/dark card with brand logo + description on the left, link columns on the right. Trust badges use SVG logos with linear gradients. Link items have a hover-revealed chevron-right box (translate-x + opacity transition). The FlickeringGrid canvas creates a dotted text effect with gradient fade-to-background overlay.",
+ "aesthetic": "Marketing footer with flickering-dot text canvas and trust badges.",
+ "components_breakdown": [
+  "Component — default export, renders the full footer",
+  "FlickeringGrid — canvas-based flickering dot grid with text mask ('Streamline your workflow' or 'Footer')",
+  "Icons — SVG icon collection (logo, soc2, hipaa, gdpr + dark variants)",
+  "siteConfig — site configuration with hero.description and footerLinks (3 columns)",
+  "useMediaQuery — tablet breakpoint hook for responsive text/font size",
+  "cn — clsx + tailwind-merge class merge utility",
+  "getRGBA / colorWithOpacity — color-bits helpers for canvas performance",
+  "Highlight — text highlight component",
+  "focusInput / focusRing / hasErrorInput — Tremor Raw focus ring class constants"
+ ],
+ "key_features": [
+  "Canvas-based FlickeringGrid with text mask (text rendered on separate canvas, sampled per-cell)",
+  "Random flicker chance (0.1 default) with per-cell opacity animation",
+  "Text mask: cells within text get boosted opacity (opacity * 3 + 0.4)",
+  "3-column footer links (Product, Company, More) from siteConfig",
+  "Trust badges with light + dark SVG variants (SOC2, HIPAA, GDPR)",
+  "Hover-revealed chevron-right on link items (translate-x + opacity)",
+  "Responsive text ('Footer' on tablet, 'Streamline your workflow' on desktop)",
+  "Gradient fade-to-background overlay on flickering grid",
+  "Tremor Raw focus ring constants (focusInput, focusRing, hasErrorInput)",
+  "color-bits for RGBA conversion (getRGBA) and opacity (colorWithOpacity)"
+ ],
+ "interactions": [
+  "Hover link item — chevron-right box slides in (translate-x-1 + opacity 100)",
+  "Flickering grid animates continuously (random per-cell flicker)",
+  "Resize — canvas re-renders with new dimensions"
+ ],
+ "when_to_use": [
+  "SaaS marketing footers with brand + links + trust badges",
+  "Pages wanting a unique flickering-dot text effect",
+  "Tremor-style design systems needing focus ring constants"
+ ],
+ "when_not_to_use": [
+  "Apps without color-bits, motion, clsx, tailwind-merge installed",
+  "Performance-critical pages (FlickeringGrid canvas is animated)",
+  "Apps needing reduced-motion (flicker has no guard)"
+ ],
+ "accessibility_notes": "Links use next/link (anchor semantics). Trust badges are SVGs without aria-label. FlickeringGrid canvas has no role or label — should add sr-only text. The flicker animation has no prefers-reduced-motion guard. Logo link has href='/' with no aria-label.",
+ "customization_guide": "siteConfig.footerLinks array (3 columns: Product, Company, More) controls the link list — edit title + links. siteConfig.hero.description controls the brand description. FlickeringGrid props: text, fontSize (70 tablet / 90 desktop), squareSize (2), gridGap (2-3), color (#6B7280), maxOpacity (0.3), flickerChance (0.1). Trust badge SVGs (soc2, hipaa, gdpr + dark) can be swapped.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-icons",
+   "clsx",
+   "color-bits",
+   "motion",
+   "next",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 1193,
+ "tags": [
+  "footer",
+  "marketing",
+  "flickering-grid",
+  "canvas",
+  "trust-badges",
+  "links",
+  "tremor",
+  "motion",
+  "tailwind",
+  "client-component"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/mini-navbar",
+  "ahmedmayara/notifications-menu"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

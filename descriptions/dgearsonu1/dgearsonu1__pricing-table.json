@@ -1,0 +1,91 @@
+{
+ "uid": "dgearsonu1/components/dgearsonu1/pricing-table",
+ "name": "pricing-table",
+ "slug": "pricing-table",
+ "author": "dgearsonu1",
+ "source_path": "components/dgearsonu1/dgearsonu1__pricing-table.tsx",
+ "url": "https://21st.dev/@authenticui/components/pricing-table",
+ "preview_url": "https://cdn.21st.dev/dgearsonu1/pricing-table/default/preview.1759321827854.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 20,
+ "likes": 0,
+ "bookmarks": 55,
+ "created_at": "2025-10-01T12:30:32.471574",
+ "original_prompt": "pricing table",
+ "what_it_does": "A responsive pricing table component with a Monthly/Annually switch (role='switch' toggle), three pricing plan cards in a responsive grid (1/2/3 columns), per-plan feature lists with Check/X icons, recommended-tier badge, active-plan highlighting (ring-2 + accent bg), and disabled-plan support. Annual billing applies a 20% discount and shows the original annual price struck through. Controlled via props with onSelect and onCycleChange callbacks.",
+ "design_language": "Shadcn-token-styled pricing cards — border + shadow-md hover:shadow-lg, primary ring-2 + bg-accent/20 for active plan, primary/50 border for recommended (non-active), pill 'Recommended' badge with bg-primary uppercase tracking-wider. Billing toggle is a custom switch (not shadcn) with focus ring + sr-only label.",
+ "aesthetic": "Modern SaaS pricing table, shadcn-token-styled minimal.",
+ "components_breakdown": [
+  "PricingTable — main exported component (via ExamplePricingTable default) with plans/billingCycle/onSelect/onCycleChange/activePlanId props",
+  "BillingCycleToggle — internal role='switch' toggle with Monthly/Annually labels",
+  "PlanCard — internal card rendering plan name, price, feature list, CTA button",
+  "PricingPlan / Feature / BillingCycle interfaces — exported types for consumers",
+  "MOCK_PLANS — hardcoded 3-tier sample (Basic/Pro/Enterprise)",
+  "ExamplePricingTable — demo wrapper with useState for cycle + selectedPlanId"
+ ],
+ "key_features": [
+  "Controlled billingCycle state ('monthly' | 'annually')",
+  "Annual billing applies 20% discount (price × 0.8) with original annual price struck through",
+  "Per-plan isRecommended flag adds 'Recommended' pill badge + primary/50 border",
+  "Active plan (activePlanId) gets ring-2 ring-primary + bg-accent/20",
+  "Per-plan disabled flag greys out CTA (opacity-50, cursor-not-allowed)",
+  "Feature list with Check (primary) / X (muted-foreground) icons",
+  "Responsive grid: 1 col mobile / 2 col tablet / 3 col desktop",
+  "Custom role='switch' billing toggle (not shadcn) with aria-checked + sr-only label",
+  "Optional onCycleChange — toggle only renders if provided"
+ ],
+ "interactions": [
+  "Click billing toggle switch to flip monthly/annually (fires onCycleChange)",
+  "Click plan CTA button to fire onSelect(planId) — disabled plans are non-clickable",
+  "Hover cards: shadow-md → shadow-lg",
+  "Active and recommended plans get visually elevated treatment"
+ ],
+ "when_to_use": [
+  "SaaS pricing pages with monthly/annual billing options",
+  "Subscription signup flows needing 3-tier plan comparison",
+  "B2B marketing pages with an active-plan concept (e.g. current subscription)",
+  "Apps needing controlled pricing state (parent manages cycle + selection)"
+ ],
+ "when_not_to_use": [
+  "Pricing UIs needing per-seat or usage-based pricing (interface only supports flat per-cycle price)",
+  "Multi-currency or region-specific pricing (no currency prop)",
+  "Apps not using Tailwind + shadcn design tokens"
+ ],
+ "accessibility_notes": "Billing toggle uses role='switch' with aria-checked and sr-only label text. Plan CTA buttons have aria-label='Select {plan name} plan'. Feature icons are aria-hidden='true'. Toggle has focus-visible ring-2 with ring-offset.",
+ "customization_guide": "Pass plans (PricingPlan[]), billingCycle, onSelect, optional onCycleChange (omit to hide toggle), optional activePlanId, and optional cycleToggleLabel. The 20% annual discount is hardcoded in PlanCard (price × 0.8) — edit there to change. Replace MOCK_PLANS with your real data; ExamplePricingTable is just a demo wrapper.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 326,
+ "tags": [
+  "pricing",
+  "saas",
+  "marketing",
+  "toggle",
+  "billing",
+  "lucide-icons",
+  "cards",
+  "blocks",
+  "switch",
+  "minimalist",
+  "enterprise"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,85 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/action-toolbar",
+ "name": "action-toolbar",
+ "slug": "action-toolbar",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__action-toolbar.tsx",
+ "url": "https://21st.dev/@ruixenui/components/action-toolbar",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/action-toolbar/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/action-toolbar/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 12,
+ "likes": 0,
+ "bookmarks": 54,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A wrapping action toolbar of ghost buttons. Each button has an optional icon, label, optional count Badge, and an optional dropdown of items (chevron trigger). Clicking toggles an active state (primary background). Compact mode reduces padding. Active state is managed internally.",
+ "what_it_does": "A wrapping action toolbar of ghost Buttons. Each button has an optional icon, label, optional count Badge, and an optional dropdown of items revealed by a chevron DropdownMenu trigger. Clicking a button toggles its active state (managed in an internal activeStates array), which swaps the styling to bg-primary text-primary-foreground shadow-sm and changes the count Badge variant from outline to secondary. Compact mode reduces horizontal padding.",
+ "design_language": "Compact toolbar with rounded-2xl container, bg-gradient-to-b from-background to-muted/30, p-1 padding, and rounded-xl buttons (h-9). Active buttons invert to primary fill; inactive are muted-foreground with hover muted/80. Count Badges use font-mono for a numeric feel. Dropdown chevron is a separate w-8 ghost button attached to the right of dropdown buttons.",
+ "aesthetic": "Wrapping action toolbar with active toggle and optional dropdowns",
+ "components_breakdown": [
+  "ActionToolbar (named export): stateful toolbar with activeStates array",
+  "Toolbar container: rounded-2xl border gradient p-1",
+  "Plain button: ghost Button with icon + label + count Badge",
+  "Dropdown button: ghost Button + separate ChevronDown DropdownMenu trigger",
+  "handleToggle: flips activeStates[index] and fires onClick"
+ ],
+ "key_features": [
+  "Per-button active toggle (internal state)",
+  "Optional count Badge (outline when inactive, secondary when active)",
+  "Optional dropdown items via dropdownItems array",
+  "Compact mode reduces padding (px-2)",
+  "Active styling: bg-primary text-primary-foreground shadow-sm",
+  "Configurable buttons array of { label, icon?, count?, onClick?, dropdownItems?, active? }",
+  "Wraps gracefully on overflow (flex-wrap)"
+ ],
+ "interactions": [
+  "Click button: toggles active state and fires onClick",
+  "Click chevron: opens dropdown",
+  "Click dropdown item: console.logs the item (no real handler)"
+ ],
+ "when_to_use": [
+  "Editor/canvas toolbars with toggle-able actions",
+  "Filter/action bars above tables or lists",
+  "Compact UIs needing dropdown sub-actions per button"
+ ],
+ "when_not_to_use": [
+  "Cases needing controlled active state from outside — this is internal-only",
+  "Apps where the console.log dropdown items would be confusing",
+  "Mobile-only layouts — the toolbar is wide"
+ ],
+ "accessibility_notes": "Built on shadcn Button and DropdownMenu so keyboard handling is good. The chevron trigger has no aria-label beyond the icon. The active state is conveyed visually only — consider adding aria-pressed to each button.",
+ "customization_guide": "Pass a buttons array (label, icon, count, onClick, dropdownItems, active) and optionally compact + className. To make active state controlled, lift activeStates out and accept active + onActiveChange props. The dropdown item handler is a console.log — wire to your logic.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 121,
+ "tags": [
+  "toolbar",
+  "action-bar",
+  "shadcn",
+  "dropdown",
+  "toggle",
+  "badges",
+  "compact",
+  "ui",
+  "admin",
+  "buttons"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

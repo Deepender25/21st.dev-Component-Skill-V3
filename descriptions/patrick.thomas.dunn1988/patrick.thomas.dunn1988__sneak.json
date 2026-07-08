@@ -1,0 +1,93 @@
+{
+ "uid": "patrick.thomas.dunn1988/components/patrick.thomas.dunn1988/sneak",
+ "name": "sneak",
+ "slug": "sneak",
+ "author": "patrick.thomas.dunn1988",
+ "source_path": "components/patrick.thomas.dunn1988/patrick.thomas.dunn1988__sneak.tsx",
+ "url": "https://21st.dev/@patrick.thomas.dunn1988/components/sneak",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a 600px-tall Three.js canvas showing a 45-degree-rotated plane textured with the text 'HOVER ME'. A custom GLSL shader displaces the plane's vertices along Z based on the cursor's raycast intersection point, creating a soft bulge that follows the mouse. Theme (dark/light) is detected from prefers-color-scheme and document class changes, with the text texture and background color regenerated accordingly.",
+ "design_language": "Minimalist interactive WebGL demo using an orthographic camera, a single textured plane rotated 45 degrees, and a smooth cubic ease shader to bulge vertices near the cursor. Background and text color swap between black/white based on theme.",
+ "aesthetic": "Interactive GLSL text displacement demo",
+ "components_breakdown": [
+  "Component: ref-based Three.js scene with orthographic camera, WebGLRenderer and a single plane mesh",
+  "createTextTexture: builds an SVG 'HOVER ME' text image, rasterizes via canvas and returns a THREE.CanvasTexture",
+  "ShaderMaterial: vertex shader displaces position.z by easeInOutCubic of mapped cursor distance; fragment shader samples texture and discards transparent pixels",
+  "Raycaster pointer logic: maps pointer NDC to a ray and copies the intersection point into the uDisplacement uniform",
+  "Theme watcher: MutationObserver on documentElement/body classes and a matchMedia listener for prefers-color-scheme"
+ ],
+ "key_features": [
+  "Custom vertex shader with easeInOutCubic and map() GLSL helpers displaces plane Z within a 3-unit radius of cursor",
+  "Text texture generated via SVG-to-canvas pipeline (2048x512) with theme-aware colors",
+  "Orthographic camera with responsive aspect; resize handler updates frustum and renderer size",
+  "Raycaster.pointer NDC computed from container bounding rect on pointermove",
+  "MutationObserver + matchMedia listener regenerates texture and background on theme change",
+  "Single-scene-init ref guard prevents duplicate canvas; cleanup removes canvas and disposes renderer"
+ ],
+ "interactions": [
+  "Mouse move over window: shader bulge follows cursor intersection on the plane",
+  "Window resize: camera and renderer resize to container",
+  "Theme change (class on html/body or prefers-color-scheme): texture and background swap"
+ ],
+ "when_to_use": [
+  "Interactive hero sections wanting a tactile 3D text effect",
+  "Portfolio or experimental pages showcasing WebGL craft",
+  "Anywhere a cursor-driven shader displacement fits the brand"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained mobile contexts (WebGL + per-frame raycast)",
+  "Pages that must work without WebGL fallback",
+  "Accessibility-strict contexts (the effect is decorative and not announced to screen readers)"
+ ],
+ "accessibility_notes": "The canvas has no role or aria-label, so screen readers will not announce its purpose. The 'HOVER ME' text is rendered as a texture and is not accessible. The effect is mouse-only with no keyboard equivalent. Add an sr-only description and ensure the canvas is decorative.",
+ "customization_guide": "Change the text in the two createTextTexture calls (initial and theme-change) to rebrand. Camera distance (3.5), plane rotation (PI/4), displacement min_distance (3) and the SVG font-size (240) are constants in the useEffect. Theme detection checks document.documentElement.classList.contains('dark') and prefers-color-scheme.",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 246,
+ "tags": [
+  "three-js",
+  "webgl",
+  "glsl",
+  "shader",
+  "3d",
+  "text",
+  "displacement",
+  "interactive",
+  "mouse-tracking",
+  "experimental",
+  "canvas"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

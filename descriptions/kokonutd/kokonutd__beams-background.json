@@ -1,0 +1,95 @@
+{
+ "uid": "kokonutd/components/kokonutd/beams-background",
+ "name": "BeamsBackground",
+ "slug": "beams-background",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__beams-background.tsx",
+ "url": "https://21st.dev/@kokonutd/components/beams-background",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/beams-background/default/preview.png?v=1",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2066,
+ "likes": 8,
+ "bookmarks": 1375,
+ "created_at": "2025-02-25T14:29:17.849977",
+ "original_prompt": "Beams Bacground animated with colors",
+ "what_it_does": "Renders a full-screen canvas background where ~30 angled light beams (hue 190–260, ~cyan→blue→violet) drift upward with per-beam speed, pulsing opacity, and a heavy Gaussian blur (ctx.filter='blur(35px)' + canvas style blur(15px)). Beams reset to the bottom when they exit the top, distributed across 3 columns. A Framer Motion overlay pulses a backdrop-blur(50px) layer, and centred 'Beams Background' / 'For your pleasure' copy fades in on mount.",
+ "design_language": "Dark ambient light-show aesthetic — near-black neutral-950 backdrop, blurred chromatic beams rising like aurora streaks, double-blur (canvas filter + CSS filter) for a soft volumetric glow. The beam palette (hsla hue 190–260) covers cyan→blue→violet.",
+ "aesthetic": "Cinematic aurora-beam canvas background with a minimal centred title.",
+ "components_breakdown": [
+  "createBeam/resetBeam — factory + recycler for Beam objects (x/y/width/length/angle/speed/opacity/hue/pulse/pulseSpeed)",
+  "drawBeam — renders a single rotated linear-gradient rectangle with 6 pulsing color stops",
+  "animate — rAF loop: clears canvas, applies ctx blur(35px), advances each beam's y and pulse, resets off-screen beams, draws",
+  "BeamsBackground (named export) — sets up canvas + beamsRef, renders the canvas + pulsing backdrop-blur overlay + centred title/subtitle"
+ ],
+ "key_features": [
+  "Canvas-based rendering with DPR scaling for crispness",
+  "~30 angled beams (MINIMUM_BEAMS=20 × 1.5) distributed across 3 columns",
+  "Per-beam hue (190–260), speed, opacity, pulse, pulseSpeed for variety",
+  "Double blur: ctx.filter='blur(35px)' + canvas style filter='blur(15px)' for volumetric glow",
+  "Beams reset to bottom (3-column distribution) when they exit top",
+  "Framer Motion pulsing backdrop-blur(50px) overlay (10s easeInOut)",
+  "intensity prop (subtle|medium|strong) scales overall opacity"
+ ],
+ "interactions": [
+  "Window resize — recomputes canvas DPR + regenerates beam positions"
+ ],
+ "when_to_use": [
+  "Ambient hero / section background for dark-mode sites",
+  "Cinematic launch pages wanting aurora-like motion",
+  "Behind-the-fold showpiece with a centred title"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive mobile (30 blurred canvas rectangles at 60fps is heavy)",
+  "Light-mode contexts (palette assumes near-black)",
+  "Pages where the title needs to be readable without motion distraction"
+ ],
+ "accessibility_notes": "Title uses semantic h1 + p. Canvas is purely decorative with no role/label. Continuous motion has no prefers-reduced-motion gating. The 'Beams Background' / 'For your pleasure' copy is generic placeholder.",
+ "customization_guide": "Pass intensity='subtle'|'medium'|'strong' to scale beam opacity. Beam palette is hue 190–260 in createBeam; widen the range or shift it for different colors. Beam count is MINIMUM_BEAMS (20) × 1.5 — raise for denser aurora. The centred title copy ('Beams Background' / 'For your pleasure') is inline in the JSX — replace with your own. Blur amounts (35px ctx + 15px CSS + 50px backdrop) are tweakable for sharper/softer beams.",
+ "dependencies": {
+  "runtime": [
+   "motion/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 222,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "beams",
+  "aurora",
+  "gradient",
+  "framer-motion",
+  "dark-mode",
+  "animated",
+  "ambient",
+  "blur",
+  "hero"
+ ],
+ "similar_components": [
+  "kokonutd/background-paths",
+  "kokonutd/background-circles",
+  "kokonutd/shape-landing-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "tailwind-classes"
+  ],
+  "customization_notes": "Uses Tailwind color classes (bg-neutral-950, bg-neutral-950/5). Find/replace these strings in the source.",
+  "color_count_detected": 0
+ }
+}

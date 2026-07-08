@@ -1,0 +1,89 @@
+{
+ "uid": "mapcn/components/mapcn/mapcn-layer-markers",
+ "name": "LayerMarkers",
+ "slug": "mapcn-layer-markers",
+ "author": "mapcn",
+ "source_path": "components/mapcn/mapcn__mapcn-layer-markers.tsx",
+ "url": "https://21st.dev/@mapcn/components/mapcn-layer-markers",
+ "preview_url": "https://cdn.21st.dev/mapcn/mapcn-layer-markers/default/preview.1755259700000.png",
+ "video_url": "https://cdn.21st.dev/mapcn/mapcn-layer-markers/default/video.1755259700000.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 112,
+ "likes": 0,
+ "bookmarks": 189,
+ "created_at": "2025-08-15T11:19:00.000000",
+ "original_prompt": null,
+ "what_it_does": "Bundles the mapcn maplibre library plus a LayerMarkers component that adds a circle layer of 200 randomly generated categorized points via a seeded random generator. Clicking a point opens a MapPopup with its name and category; hovering changes the cursor.",
+ "design_language": "Same shadcn-flavoured maplibre token system: blue circle markers (radius 6, white stroke), shadowed control buttons, and a shadcn popup card showing the selected point's name and category.",
+ "aesthetic": "layer-based markers maplibre wrapper with click-to-popup",
+ "components_breakdown": [
+  "LayerMarkers — adds a geojson source + circle layer of 200 random categorized points with click/hover handlers",
+  "generateRandomPoints — seeded random generator producing FeatureCollection around a center",
+  "Plus full library: Map, MapMarker, MarkerContent, MarkerPopup, MarkerTooltip, MarkerLabel, MapPopup, MapControls, MapRoute, MapArc, MapClusterLayer"
+ ],
+ "key_features": [
+  "200 randomly generated categorized points via seeded random (deterministic)",
+  "Circle layer with blue fill, white stroke, radius 6",
+  "Click point opens a MapPopup with name and category",
+  "Hover changes cursor to pointer",
+  "useId-based unique source/layer ids to avoid collisions",
+  "Clean teardown removes layer and source on unmount"
+ ],
+ "interactions": [
+  "Click a point to open a popup with its name and category",
+  "Hover the layer to change cursor to pointer",
+  "Close the popup to clear the selection"
+ ],
+ "when_to_use": [
+  "Dashboards needing many point markers without React marker overhead",
+  "Demo or seed-data maps with categorised points",
+  "Apps that prefer MapLibreGL layers over DOM markers for performance",
+  "Quick 'show me points on a map' prototypes"
+ ],
+ "when_not_to_use": [
+  "Maps requiring custom per-marker HTML (use MapMarker instead)",
+  "Apps without maplibre-gl",
+  "Production apps with real data (replace generateRandomPoints)"
+ ],
+ "accessibility_notes": "Point layers are pointer-interactive only and not keyboard-focusable. The popup content uses semantic <p> tags but is rendered via MapLibreGL.Popup, which may not be announced. Provide a list view for keyboard users.",
+ "customization_guide": "Replace generateRandomPoints with your own data source. Tune circle paint properties (circle-radius, circle-color, circle-stroke-width, circle-stroke-color) in the addLayer call. The popup markup can be customised in the selectedPoint render block.",
+ "dependencies": {
+  "runtime": [
+   "maplibre-gl",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 1928,
+ "tags": [
+  "map",
+  "markers",
+  "maplibre",
+  "layer",
+  "circle",
+  "popup",
+  "geospatial",
+  "dark-mode",
+  "shadcn",
+  "tailwind",
+  "interactive"
+ ],
+ "similar_components": [
+  "mapcn/mapcn-map-cluster-layer",
+  "mapcn/mapcn-map",
+  "mapcn/mapcn-map-marker"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

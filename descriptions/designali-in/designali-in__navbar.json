@@ -1,0 +1,89 @@
+{
+ "uid": "designali-in/components/designali-in/navbar",
+ "name": "navbar",
+ "slug": "navbar",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__navbar.tsx",
+ "url": "https://21st.dev/@aliimam/components/navbar",
+ "preview_url": "https://cdn.21st.dev/designali-in/navbar/default/preview.1755486352924.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 3210,
+ "likes": 0,
+ "bookmarks": 3890,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "A fixed top navigation bar with a 'Dalim' logo (custom SVG mark), centered desktop menu (Products, Designs, Pricing, About), and a login/signup/get-started button cluster that swaps on scroll. Below the lg breakpoint, an Equal/X icon toggles a mobile menu drawer. Scrolling past 50px morphs the bar from a full-width transparent strip into a narrower rounded, bordered, backdrop-blurred pill.",
+ "design_language": "Floating-pill navigation with scroll-triggered backdrop-blur and border. The morph from full-width transparent to centered rounded pill is a Vercel/Linear-style scroll narrative. Mobile menu uses the Equal/X icon crossfade pattern.",
+ "aesthetic": "Modern SaaS marketing navbar with scroll-driven pill morph.",
+ "components_breakdown": [
+  "Header: top-level client component with menuState and isScrolled state.",
+  "Brand mark: custom inline SVG path forming the Dalim 'M' logo in #fff200.",
+  "Desktop menu: absolutely-centered ul with 4 nav links rendered from menuItems array.",
+  "Mobile toggle: Equal/X icons crossfading via in-data-[state=active] utilities.",
+  "Auth button group: Login/Sign Up/Get Started Button cluster with conditional lg:hidden swaps on scroll.",
+  "useEffect scroll listener: sets isScrolled when window.scrollY > 50."
+ ],
+ "key_features": [
+  "Scroll-driven pill morph (max-w-6xl → max-w-4xl, border + backdrop-blur toggle)",
+  "Mobile hamburger with crossfade Equal↔X icon animation via Tailwind data-state utilities",
+  "Three-button auth cluster that re-shuffles which buttons show on scroll vs. at top",
+  "Uses LiquidGlassButton component for the outline/default button styling",
+  "Custom SVG Dalim logo mark"
+ ],
+ "interactions": [
+  "Scroll past 50px: navbar morphs to rounded pill with backdrop-blur, max-width shrinks, Auth cluster hides Login/Signup, Get Started becomes visible",
+  "Click hamburger (lg breakpoint only): toggles menuState and crossfades Equal to X icon",
+  "Hover nav links: text-accent-foreground transition-colors duration-150"
+ ],
+ "when_to_use": [
+  "SaaS marketing sites wanting a scroll-driven navbar morph",
+  "Personal brand sites (Dalim template)",
+  "Apps already using the liquid-glass-button primitive"
+ ],
+ "when_not_to_use": [
+  "Apps without @/components/ui/liquid-glass-button dependency",
+  "Sites where a sticky traditional top bar is preferred",
+  "Projects that need server components — this is 'use client'"
+ ],
+ "accessibility_notes": "Hamburger button has aria-label that toggles between 'Open Menu' and 'Close Menu'. Nav links use Next.js Link. No explicit skip-to-content link. Keyboard focus on the toggle works because it is a real <button>.",
+ "customization_guide": "Edit menuItems array to change nav links. Toggle the isScrolled threshold (50px) for the pill morph timing. The scroll-toggled Auth cluster uses cn(isScrolled && 'lg:hidden') — add or remove buttons to taste. Replace the SVG path with another brand mark.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 122,
+ "tags": [
+  "navbar",
+  "navigation",
+  "scroll-animation",
+  "pill-morph",
+  "backdrop-blur",
+  "mobile-menu",
+  "hamburger",
+  "auth-buttons",
+  "saas-marketing",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/vercel-navbar",
+  "designali-in/footer",
+  "designali-in/vercel-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

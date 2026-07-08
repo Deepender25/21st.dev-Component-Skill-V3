@@ -1,0 +1,76 @@
+{
+ "uid": "shadcn/components/shadcn/use-mobile",
+ "name": "use-mobile",
+ "slug": "use-mobile",
+ "author": "shadcn",
+ "source_path": "components/shadcn/shadcn__use-mobile.tsx",
+ "url": "https://21st.dev/@shadcn/components/use-mobile",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2024-10-09T15:23:37.415379",
+ "original_prompt": null,
+ "what_it_does": "A custom React hook (useIsMobile) that returns a boolean indicating whether the viewport is below the 768px mobile breakpoint. It subscribes to window.matchMedia changes and updates state on resize. Returns undefined on the first render and a real boolean after the effect runs.",
+ "design_language": "Pure logic — no visual styling. The hook lives in components/hooks/use-mobile.tsx but is exposed here; it pairs naturally with the shadcn Sidebar and other responsive primitives.",
+ "aesthetic": "No visual aesthetic — utility hook.",
+ "components_breakdown": [
+  "useIsMobile — hook that subscribes to matchMedia (max-width: 767px) and returns !!isMobile"
+ ],
+ "key_features": [
+  "768px mobile breakpoint (768 - 1 = 767px max-width)",
+  "Subscribes to matchMedia change events for efficient resize detection",
+  "Returns undefined initially, then a real boolean after mount",
+  "Cleans up the event listener on unmount"
+ ],
+ "interactions": [
+  "Resize the browser window to cross the 768px threshold and the returned value flips"
+ ],
+ "when_to_use": [
+  "Conditional rendering of mobile vs desktop layouts (e.g. Sheet vs Sidebar in the shadcn Sidebar)",
+  "Disabling hover-only interactions on touch devices",
+  "Switching between multi-column and single-column layouts"
+ ],
+ "when_not_to_use": [
+  "Server-side rendering contexts where window is unavailable (the hook guards against this but returns undefined on first render)",
+  "CSS-only responsive concerns — prefer Tailwind responsive utilities when possible"
+ ],
+ "accessibility_notes": "No direct accessibility impact; the hook is a layout primitive. Use it to switch between accessible mobile/desktop layouts.",
+ "customization_guide": "Change MOBILE_BREAKPOINT at the top of the file to adjust the threshold. The hook returns undefined on first render; consumers should handle that with !!isMobile or a default value to avoid hydration mismatch.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 20,
+ "tags": [
+  "hook",
+  "shadcn",
+  "responsive",
+  "mobile",
+  "breakpoint",
+  "matchmedia",
+  "utility",
+  "layout",
+  "viewport",
+  "primitive"
+ ],
+ "similar_components": [
+  "shadcn/components/shadcn/sidebar",
+  "shadcn/components/shadcn/sheet"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

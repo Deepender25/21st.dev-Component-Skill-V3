@@ -1,0 +1,89 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/reasoning",
+ "name": "reasoning",
+ "slug": "reasoning",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__reasoning.tsx",
+ "url": "https://21st.dev/@erikx/components/reasoning",
+ "preview_url": "https://cdn.21st.dev/aghasisahakyan1/reasoning/default/preview.1755401186605.png",
+ "video_url": "https://cdn.21st.dev/aghasisahakyan1/reasoning/default/video.1755401186605.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 14,
+ "likes": 0,
+ "bookmarks": 23,
+ "created_at": "2025-08-17T03:26:31.261953",
+ "original_prompt": "A collapsible component for showing AI reasoning, explanations, or logic. You can control it manually or let it auto-close when the stream ends. Markdown is supported.",
+ "what_it_does": "Renders a collapsible reasoning panel (Reasoning + ReasoningTrigger + ReasoningContent) that auto-opens when isStreaming becomes true and auto-closes when streaming ends. The trigger is a button with a chevron that rotates 180° when open. Content animates open/closed via maxHeight transition driven by a ResizeObserver that tracks inner scrollHeight.",
+ "design_language": "shadcn-style collapsible — text-primary label, muted-foreground content with prose styling. ChevronDownIcon from lucide-react. The content uses transition-[max-height] with duration-150 ease-out. Inner content has prose prose-sm dark:prose-invert for markdown rendering.",
+ "aesthetic": "Collapsible reasoning panel with auto-open during streaming.",
+ "components_breakdown": [
+  "Reasoning — context provider, manages open state (controlled or uncontrolled) + wasAutoOpened",
+  "ReasoningTrigger — button with chevron rotation",
+  "ReasoningContent — collapsible container with maxHeight animation + ResizeObserver",
+  "ReasoningContext — React context exposing isOpen + onOpenChange",
+  "useReasoningContext — hook with error if used outside provider"
+ ],
+ "key_features": [
+  "Controlled (open + onOpenChange) or uncontrolled (internal state)",
+  "Auto-opens when isStreaming=true, auto-closes when streaming ends (wasAutoOpened flag)",
+  "ResizeObserver tracks inner scrollHeight for smooth maxHeight animation",
+  "Chevron rotates 180° when open",
+  "Compound component API (Reasoning.Trigger / Reasoning.Content pattern via context)",
+  "Markdown content support (imports ./markdown — requires sibling file)",
+  "prose prose-sm dark:prose-invert for typography"
+ ],
+ "interactions": [
+  "Click trigger — toggles open state",
+  "isStreaming=true — auto-opens",
+  "isStreaming=false (after being true) — auto-closes"
+ ],
+ "when_to_use": [
+  "AI chat interfaces showing reasoning/thinking process",
+  "Collapsible sections that auto-expand during streaming",
+  "Apps needing a controlled collapsible with markdown content"
+ ],
+ "when_not_to_use": [
+  "Apps without the sibling markdown.tsx file (import will fail)",
+  "Simple accordion needs (use Radix Accordion instead)",
+  "Apps where the auto-open-on-stream behavior isn't desired"
+ ],
+ "accessibility_notes": "Trigger is a button with chevron but lacks aria-expanded and aria-controls. Content has no role=region or aria-labelledby. The maxHeight animation may not work well with screen readers that don't trigger resize events. Consider adding aria-expanded + aria-controls.",
+ "customization_guide": "Reasoning props: children, className, open (controlled), onOpenChange, isStreaming. ReasoningTrigger accepts className + standard button props. ReasoningContent accepts className + contentClassName. The auto-open behavior is tied to isStreaming — set to undefined to disable. Markdown rendering depends on ./markdown sibling.",
+ "dependencies": {
+  "runtime": [
+   "@/lib",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 177,
+ "tags": [
+  "collapsible",
+  "accordion",
+  "reasoning",
+  "ai",
+  "streaming",
+  "shadcn-style",
+  "lucide-react",
+  "tailwind",
+  "client-component",
+  "markdown"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/animated-list",
+  "21stdev/thinking-tool"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,84 @@
+{
+ "uid": "moazamtrade/components/moazamtrade/3d-orbit-gallery",
+ "name": "3d-orbit-gallery",
+ "slug": "3d-orbit-gallery",
+ "author": "moazamtrade",
+ "source_path": "components/moazamtrade/moazamtrade__3d-orbit-gallery.tsx",
+ "url": "https://21st.dev/@moazamtrade/components/3d-orbit-gallery",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a rotating 3D scene with 1,500 small reddish-tinted sphere particles distributed on a larger sphere (Fibonacci distribution) plus 24 image planes arranged in a horizontal ring at the equator. The whole group slowly auto-rotates on the Y axis (0.0005 rad/frame). Each image plane is oriented to face outward from the center.",
+ "design_language": "Cosmic particle-cloud gallery aesthetic — 1500 warm-hued (HSL 0.05-0.15) tiny spheres form a fuzzy halo around a ring of 24 photographs. The slow Y rotation and outward-facing planes give the scene a planetary / orbital feel. Pure three.js geometry via react-three-fiber primitives.",
+ "aesthetic": "Cosmic / orbital 3D photography gallery",
+ "components_breakdown": [
+  "ParticleSphere (named export) — main scene group with 1500 particle spheres and 24 orbiting image planes",
+  "particles (useMemo) — 1500 sphere meshes distributed via Fibonacci sphere with random radius variation",
+  "orbitingImages (useMemo) — 24 plane meshes on a ring at SPHERE_RADIUS=9, each oriented outward via Matrix4.lookAt",
+  "useFrame hook — slowly rotates the group on Y axis"
+ ],
+ "key_features": [
+  "1500 particle spheres with Fibonacci distribution and HSL color jitter",
+  "24 image planes arranged in equatorial ring, outward-facing via Matrix4 lookAt",
+  "Slow group auto-rotation (0.0005 rad/frame on Y)",
+  "24 hardcoded Unsplash image URLs as textures",
+  "Texture wrapping set to ClampToEdgeWrapping with flipY=false"
+ ],
+ "interactions": [
+  "Auto-rotation only — no user interaction in this component (designed to be wrapped in a Canvas with OrbitControls)"
+ ],
+ "when_to_use": [
+  "Immersive hero gallery experiences with a cosmic vibe",
+  "Showcase pages where many photos orbit around a central focus",
+  "Visual portfolios needing 3D depth without complex interaction",
+  "Background eye-candy for product launches"
+ ],
+ "when_not_to_use": [
+  "Pages where the user needs to interact with individual images (no click handlers)",
+  "Performance-constrained devices (1500 sphere meshes + 24 textured planes per frame)",
+  "Galleries needing accessibility or keyboard navigation"
+ ],
+ "accessibility_notes": "Pure 3D canvas content with no semantic HTML or ARIA; no keyboard interaction. The component is decorative and should be paired with an accessible alternative if used as primary content.",
+ "customization_guide": "Tune PARTICLE_COUNT, SPHERE_RADIUS, POSITION_RANDOMNESS and ROTATION_SPEED_Y constants at the top. Swap the 24 hardcoded Unsplash URLs in useTexture. The image plane size (IMAGE_SIZE=1.5) and IMAGE_COUNT (24) control the ring's density.",
+ "dependencies": {
+  "runtime": [
+   "@react-three/fiber",
+   "@react-three/drei",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "moderate",
+ "lines_of_code": 143,
+ "tags": [
+  "gallery",
+  "three-js",
+  "3d",
+  "react-three-fiber",
+  "drei",
+  "particles",
+  "orbital",
+  "cosmic",
+  "photography",
+  "background-effect",
+  "rotation"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

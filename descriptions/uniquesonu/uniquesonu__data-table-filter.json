@@ -1,0 +1,96 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/data-table-filter",
+ "name": "data-table-filter",
+ "slug": "data-table-filter",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__data-table-filter.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/data-table-filter",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/data-table-filter/default/preview.1755223530556.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 311,
+ "likes": 0,
+ "bookmarks": 174,
+ "created_at": "2025-08-14T13:25:30.547390",
+ "original_prompt": null,
+ "what_it_does": "A typed, accessible filter component for data tables built on shadcn Popover + Command. It supports single-select and multi-select modes, shows the active count in the trigger button text, exposes Select All / Clear Filter actions, and renders each option with a check icon when selected. Options can have optional icons, and the trigger's aria-label announces the current selection.",
+ "design_language": "Monochrome shadcn admin aesthetic — dashed-border outline button trigger (turns solid when a filter is active), Command list with hairline separators, ghost Select All / Clear Filter buttons, red Clear Filter to signal destructive intent. Theme-aware via shadcn CSS variables.",
+ "aesthetic": "Accessible shadcn data-table filter popover with single/multi select.",
+ "components_breakdown": [
+  "FilterOption — typed interface (value, label, icon?)",
+  "DataTableFilterProps — typed props (label, options, selectedValues, onChange, isMultiSelect?, className?)",
+  "DataTableFilter — the component, renders a Popover with a Button trigger and Command content",
+  "handleSelect — toggles selection (multi) or replaces (single, closes popover)",
+  "getButtonText — returns label, single option label, or 'Label (N selected)' based on count",
+  "handleClear / handleSelectAll — bulk actions",
+  "CommandItem with check icon — each option row with aria-selected",
+  "ExampleUsage — default export, demos a multi-select Status filter and a single-select Priority filter"
+ ],
+ "key_features": [
+  "Single-select and multi-select modes via isMultiSelect prop",
+  "Trigger button text reflects selection state (label / single option / 'Label (N selected)')",
+  "Trigger border switches from dashed to solid when a filter is active",
+  "Select All / Deselect All toggle in multi-select mode",
+  "Red Clear Filter button for destructive reset",
+  "Per-option check icon when selected",
+  "aria-expanded, aria-haspopup=listbox, aria-label with current selection on the trigger",
+  "CommandItem with role=option and aria-selected"
+ ],
+ "interactions": [
+  "Clicking the trigger opens the popover",
+  "Clicking an option toggles its selection (multi) or replaces + closes (single)",
+  "Clicking Select All toggles all options on/off",
+  "Clicking Clear Filter clears all selections",
+  "Hovered options get accent background"
+ ],
+ "when_to_use": [
+  "Admin tables that need column-level filters with single or multi select",
+  "Apps using shadcn Popover + Command primitives",
+  "Pages where accessibility (aria-expanded, aria-haspopup, aria-selected) matters",
+  "Sections that need a Select All / Clear pattern"
+ ],
+ "when_not_to_use": [
+  "Projects without shadcn/ui Popover/Command/Button installed",
+  "Filters that need free-text search input inside the popover (Command has its own built-in)",
+  "Pages that need custom multi-step filter UX"
+ ],
+ "accessibility_notes": "This is an explicitly accessible component — the trigger has aria-expanded, aria-haspopup=listbox, and a descriptive aria-label including current selection; each CommandItem has role=option and aria-selected. Built on shadcn Popover/Command which handle keyboard nav, focus trapping, and escape-to-close.",
+ "customization_guide": "Pass label, options, selectedValues, onChange, and isMultiSelect as props. The trigger button border-dashed -> border-solid behavior is keyed off currentValues.length > 0. The example's StatusOptions and PriorityOptions arrays show the option shape — extend with your own {value, label, icon?} entries.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 243,
+ "tags": [
+  "filter",
+  "data-table",
+  "popover",
+  "command",
+  "shadcn",
+  "accessible",
+  "aria",
+  "multi-select",
+  "admin",
+  "typed"
+ ],
+ "similar_components": [
+  "uniquesonu/table-controls",
+  "uniquesonu/status-badge-beautiful-accessible-status-indicators",
+  "uniquesonu/dashboard-activities"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

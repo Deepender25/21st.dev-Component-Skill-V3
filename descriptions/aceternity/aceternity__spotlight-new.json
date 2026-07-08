@@ -1,0 +1,85 @@
+{
+ "uid": "aceternity/aceternity/spotlight-new",
+ "name": "Spotlight",
+ "slug": "spotlight-new",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__spotlight-new.tsx",
+ "url": "https://21st.dev/@aceternity/components/spotlight-new",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/spotlight-new/default/preview.png?v=1",
+ "video_url": "",
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 315,
+ "likes": 9,
+ "bookmarks": 222,
+ "created_at": "2025-02-15T10:57:56.590304",
+ "original_prompt": "A new spotlight component with left and right spotlight, configurable and customizable.",
+ "what_it_does": "Renders two opposing motion.div columns (left + right), each containing 3 diagonal spotlight gradients that translate horizontally back and forth (x: [0, ±100, 0]) over 7s, creating a 'searchlight sweep' effect. A GridBackground export paints a faint 32×32 grid SVG as a base layer.",
+ "design_language": "Dual searchlight sweep in the Aceternity dark hero style — 3 radial-gradient spotlights per side (hsla blue 210, decreasing opacity from 8% to 4%), rotated -45°/+45°, translating ±100px over 7s with reverse repeat. The GridBackground is a 32×32 SVG path grid at 4% white opacity.",
+ "aesthetic": "Dual searchlight sweep + grid, dark hero.",
+ "components_breakdown": [
+  "Spotlight — main component with gradientFirst/Second/Third, translateY, width/height, smallWidth, duration, xOffset props",
+  "Two motion.div columns — left (x: [0, xOffset, 0]) and right (x: [0, -xOffset, 0])",
+  "Per column 3 spotlight divs — gradientFirst (large, -45°/+45° rotate), gradientSecond (small, translate 5%), gradientThird (small, translate -180%)",
+  "GridBackground export — absolute inset-0 z-0 with 32×32 SVG path grid at 4% white opacity"
+ ],
+ "key_features": [
+  "Two opposing searchlight columns sweeping ±xOffset over 7s (reverse repeat)",
+  "3 spotlights per column (large + 2 small) with different transforms",
+  "HSL blue gradient (hsla 210, 100%, 85%/55%/45%) with decreasing opacity",
+  "Configurable gradientFirst/Second/Third, translateY (-350), width (560), height (1380), smallWidth (240), duration (7), xOffset (100)",
+  "GridBackground export with 32×32 SVG path grid at 4% opacity",
+  "Initial opacity 0 → 1 fade-in over 1.5s"
+ ],
+ "interactions": [
+  "Purely ambient — searchlights sweep continuously (no user interaction)",
+  "Initial fade-in on mount (1.5s duration)"
+ ],
+ "when_to_use": [
+  "Dark hero sections wanting a searchlight sweep over a grid background",
+  "Tech/sci-fi product launch backgrounds",
+  "Sections needing dual-axis motion (vs single-axis spotlight.tsx)"
+ ],
+ "when_not_to_use": [
+  "Light-mode pages — the hsla blue spotlights assume dark canvas",
+  "Performance-sensitive pages (two motion.div columns with 6 spotlights total)",
+  "Apps requiring reduced-motion (no guard)"
+ ],
+ "accessibility_notes": "Purely decorative motion.divs with no ARIA. pointer-events-none. The continuous sweep animation runs regardless of prefers-reduced-motion. GridBackground SVG has aria-hidden implicitly (no role).",
+ "customization_guide": "Tune gradientFirst/Second/Third (radial-gradient strings) for different colors/positions. Adjust translateY (-350), width (560), height (1380), smallWidth (240), duration (7), xOffset (100) for sweep range and speed. The GridBackground 32×32 grid SVG is hardcoded — replace for different grid patterns. The fade-in duration (1.5s) is tunable.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 142,
+ "tags": [
+  "spotlight",
+  "searchlight",
+  "background-effect",
+  "grid",
+  "dark-mode",
+  "motion",
+  "hero",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/spotlight",
+  "aceternity/lamp",
+  "aceternity/aurora-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

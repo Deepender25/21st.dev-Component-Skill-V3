@@ -1,0 +1,93 @@
+{
+ "uid": "designali-in/components/designali-in/carousel",
+ "name": "carousel",
+ "slug": "carousel",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__carousel.tsx",
+ "url": "https://21st.dev/@aliimam/components/carousel",
+ "preview_url": "https://cdn.21st.dev/designali-in/carousel/default/preview.1755486352977.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2890,
+ "likes": 0,
+ "bookmarks": 3260,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "An Embla-powered carousel with autoplay (3s delay), dot navigation, autoplay progress bar, and play/pause toggle button. Each slide is 70% width with pl-3 spacing. Includes 5 exported hooks (useDotButton, useAutoplayProgress, useAutoplay, usePrevNextButtons) and PrevButton/NextButton/DotButton components. Autoplay pauses on user interaction (dot click, button click) and resumes on toggle.",
+ "design_language": "Modern shadcn-style carousel — slides at 70% width with pl-3, dot pagination below, animated autoplay progress bar (rounded-[1.8rem] h-2 w-40), and a play/pause icon button. Uses embla-carousel-react + embla-carousel-autoplay.",
+ "aesthetic": "Modern shadcn carousel with autoplay, dots, and progress bar.",
+ "components_breakdown": [
+  "Carousel: main exported component using useEmblaCarousel + Autoplay plugin.",
+  "useDotButton: tracks selectedIndex and scrollSnaps, exposes onDotButtonClick(index).",
+  "useAutoplayProgress: drives the autoplay progress bar via animationName swap on each timer set.",
+  "useAutoplay: tracks autoplayIsPlaying, exposes toggleAutoplay and onAutoplayButtonClick (which resets/stops autoplay).",
+  "usePrevNextButtons: tracks prev/next disabled state, exposes onPrevButtonClick/onNextButtonClick.",
+  "DotButton: bare button wrapper.",
+  "PrevButton / NextButton: rounded-full border-2 buttons with ChevronLeft/Right icons (not used in Carousel render but exported)."
+ ],
+ "key_features": [
+  "Embla carousel with Autoplay plugin (3s delay)",
+  "Dot navigation with selected-state styling (bg-foreground vs hover:bg-muted)",
+  "Animated autoplay progress bar (rounded-[1.8rem] h-2 w-40 max-w-[90%])",
+  "Play/Pause toggle button with Pause/Play icons (lucide-react, filled)",
+  "Autoplay stops on dot/button click (stopOnInteraction), resumes on toggle",
+  "70% slide width with pl-3 spacing and touch-pan-y touch-pinch-zoom"
+ ],
+ "interactions": [
+  "Click dot: scrolls to that slide and resets autoplay",
+  "Click play/pause: toggles autoplay (Pause icon when playing, Play icon when paused)",
+  "Click prev/next button (exported but not rendered in Carousel): scrolls prev/next",
+  "Touch: embla native touch handling (touch-pan-y touch-pinch-zoom)"
+ ],
+ "when_to_use": [
+  "Image or product card carousels on marketing pages",
+  "Testimonial sliders with autoplay",
+  "Feature showcases needing paginated slides"
+ ],
+ "when_not_to_use": [
+  "Apps without embla-carousel-react and embla-carousel-autoplay installed",
+  "Single-content pages (a carousel of 1 is silly)",
+  "Apps where autoplay would distract from content"
+ ],
+ "accessibility_notes": "Dot buttons are real <button> elements but lack aria-label (e.g. 'Go to slide N'). Play/pause button has no aria-label. Carousel should have role='region' aria-roledescription='carousel' aria-label. Slides should have role='group' aria-roledescription='slide' aria-label='N of M'. Add these for full a11y compliance.",
+ "customization_guide": "Pass slides (React.ReactNode[]) and options (EmblaOptionsType). The 70% slide width and pl-3 spacing are in the slide className. Autoplay delay (3000ms) is in the Autoplay plugin init. Progress bar width (w-40) and rounded-[1.8rem] are tunable. Add PrevButton/NextButton to the render if arrow navigation is desired (exported but not used).",
+ "dependencies": {
+  "runtime": [
+   "embla-carousel",
+   "embla-carousel-autoplay",
+   "embla-carousel-react",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 334,
+ "tags": [
+  "carousel",
+  "embla",
+  "autoplay",
+  "dots",
+  "progress-bar",
+  "shadcn",
+  "play-pause",
+  "slider",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/gallery",
+  "designali-in/marquee",
+  "designali-in/dock-tabs"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

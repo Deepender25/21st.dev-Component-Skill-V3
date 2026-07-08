@@ -1,0 +1,88 @@
+{
+ "uid": "abishek1512/components/abishek1512/button-1",
+ "name": "button-1",
+ "slug": "button-1",
+ "author": "abishek1512",
+ "source_path": "components/abishek1512/abishek1512__button-1.tsx",
+ "url": "https://21st.dev/@abishek1512/components/button-1",
+ "preview_url": "https://cdn.21st.dev/user_2wnqnvX2yOglGP4CzRypdJkeHrv/button-1/default/preview.1747165784185.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 161,
+ "likes": 0,
+ "bookmarks": 201,
+ "created_at": "2025-05-12T18:41:34.396506",
+ "original_prompt": "Animated button",
+ "what_it_does": "Renders a pill-shaped button with a CSS-driven rotating gradient ring (via the `rotatingGradient` class) and an inset background-color face created by an ::after pseudo-element (inset 5px, rounded 45px). The button is implemented as a div with role='button', supports width/height props (default 600×100), forwards arbitrary props, and ships with a disabled state that lowers opacity and removes interactivity. Keyboard activation via Enter / Space is wired.",
+ "design_language": "Pill CTA with a rotating conic/linear gradient halo — the outer ring (rounded-[50px]) cycles colors via an external `rotatingGradient` CSS class, while an inner ::after pseudo creates an inset background face (rounded-[45px]) for high-contrast label text. The button face is bg-[var(--color-background)] so the gradient only shows as a thin 5-px border around the label. Overall: bold, single-purpose marketing CTA, large by default (600×100).",
+ "aesthetic": "Bold marketing CTA with a rotating gradient border — high-contrast pill, animated ring.",
+ "components_breakdown": [
+  "GradientButton (default export): the button itself, a div with role='button' and tabIndex, width/height/disabled/onClick props",
+  "GradientButtonProps: extends HTMLAttributes<HTMLDivElement> with width, height, onClick, disabled",
+  "commonGradientStyles: inline class string defining the rounded-[50px] container, the ::after pseudo (inset-[5px], rounded-[45px], bg-[var(--color-background)]), and the disabled-state styling",
+  "handleKeyDown: Enter or Space → preventDefault + onClick (unless disabled)",
+  "Inner <span>: relative z-10 text-[var(--color-text)] label"
+ ],
+ "key_features": [
+  "Pill-shaped div with role='button' + tabIndex for keyboard access",
+  "Rotating gradient border via external `rotatingGradient` CSS class (consumer must define)",
+  "Inset background-color face via ::after pseudo-element (rounded-[45px] inside rounded-[50px] outer)",
+  "Configurable width (default 600px) and height (default 100px)",
+  "Disabled state: opacity-50, cursor-not-allowed, onClick suppressed, tabIndex=-1, aria-disabled set",
+  "Keyboard activation: Enter / Space → onClick",
+  "Spreads arbitrary HTMLAttributes through to the root div"
+ ],
+ "interactions": [
+  "Hover the button → consumer-defined `rotatingGradient` class drives the rotating animation",
+  "Click → calls onClick prop",
+  "Focus + Enter or Space → calls onClick prop",
+  "Disabled state → no hover, no click, removed from tab order"
+ ],
+ "when_to_use": [
+  "Marketing CTAs that need a bold, animated gradient border to draw the eye",
+  "Hero sections where a single large primary action is the focus",
+  "Demo pages showcasing CSS-driven rotating gradients",
+  "Apps using CSS variable theming (--color-background, --color-text) where the button should blend in"
+ ],
+ "when_not_to_use": [
+  "Apps that don't ship the companion `rotatingGradient` CSS class — the button will render but the gradient animation won't play",
+  "Forms that need a real <button type='submit'> — this is a div with role='button', which doesn't submit forms natively",
+  "High-density UIs where a 600×100 default-sized pill is way too big — you'd need to override width/height on every use",
+  "Apps without --color-background / --color-text CSS variables defined: the inset face and label color fall back to nothing"
+ ],
+ "accessibility_notes": "The div uses role='button', tabIndex (0 when enabled, -1 when disabled), aria-disabled, and a handleKeyDown for Enter / Space — this is a competent ARIA button pattern. However, since it's a div and not a real <button>, form submission won't work natively and some screen readers may announce it less reliably. There's no focus-visible ring defined, so keyboard users get no visible focus indicator unless the consumer adds one.",
+ "customization_guide": "Set width and height props to resize (defaults 600×100). Override the gradient by defining the `rotatingGradient` class in your CSS (likely a @keyframes rotating hue-rotate or background-position animation). Theme via the --color-background (inset face) and --color-text (label) CSS variables. Pass any className to extend the styling, and any onClick / disabled to control behavior. To use as a real submit button, swap the <div> for a <button type='submit'> — but you'd lose the ::after pseudo-element inset face unless you restyle.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 68,
+ "tags": [
+  "button",
+  "cta",
+  "gradient",
+  "pill",
+  "rotating-gradient",
+  "css-variables",
+  "aria-button",
+  "keyboard-nav",
+  "disabled-state",
+  "marketing",
+  "client-component",
+  "animated"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

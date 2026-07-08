@@ -1,0 +1,84 @@
+{
+ "uid": "pate1kiran/components/pate1kiran/code-pen-home-skeuomorphism-in-the-dark-button",
+ "name": "code-pen-home-skeuomorphism-in-the-dark-button",
+ "slug": "code-pen-home-skeuomorphism-in-the-dark-button",
+ "author": "pate1kiran",
+ "source_path": "components/pate1kiran/pate1kiran__code-pen-home-skeuomorphism-in-the-dark-button.tsx",
+ "url": "https://21st.dev/@pate1kiran/components/code-pen-home-skeuomorphism-in-the-dark-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a dark skeuomorphic nav with two icon buttons (list and grid) whose background image rotates and stretches toward the cursor as the mouse moves across the page, while a layered set of blurred light glares follows the cursor and a 10-step box shadow tilts dynamically with cursor angle. Each button tracks hover and press states for CSS-driven press affordances.",
+ "design_language": "Hyper-skeuomorphic dark UI mimicking physical hardware buttons with rotated image backgrounds, layered blurred light glares, and a 10-layer box shadow that tilts in the cursor's direction. Buttons have frame insets for the icon and a separate light div that tracks the cursor with blur tiers.",
+ "aesthetic": "CodePen-style skeuomorphic dark hardware buttons",
+ "components_breakdown": [
+  "InteractiveNav: main component holding refs for nav, light, button refs and button light refs, plus per-button hover/press state",
+  "ListIcon, GridIcon: inline SVG icon components",
+  "buttonsData: array of two buttons with id and icon",
+  "calculateShadow: computes 10-layer box shadow offset based on cursor angle and intensity",
+  "calculateIntensity: maps cursor distance from nav center to a 0-1 intensity",
+  "calculateAngle: returns angle from each button center to cursor for the image rotation"
+ ],
+ "key_features": [
+  "10-layer box shadow on nav that tilts in cursor direction with intensity easing (easeInQuad)",
+  "Button background image rotates (rotateZ) toward cursor and stretches vertically (scaleY) based on proximity",
+  "Five-layer light glare follows cursor with increasing blur (pow((i-1)*1.5, 2)px)",
+  "Per-button hover and press states drive CSS class names (hover, press)",
+  "Touch events supported with 300ms delayed press release",
+  "Cleanup removes mousemove listener on unmount"
+ ],
+ "interactions": [
+  "Mouse move anywhere on page: nav shadow tilts, light follows, button images rotate and stretch",
+  "Mouse enter button: hover state applied (CSS)",
+  "Mouse down/touch start: press state applied (CSS)",
+  "Mouse up/touch end: press state released (300ms delay on touch)"
+ ],
+ "when_to_use": [
+  "Showcase or portfolio pages celebrating skeuomorphic craft",
+  "Dark-themed product pages wanting tactile hardware-feeling controls",
+  "Anywhere the CodePen-style rotating-button effect matches the brand"
+ ],
+ "when_not_to_use": [
+  "Production apps concerned about performance (mousemove triggers expensive per-frame style mutations)",
+  "Accessibility-strict contexts (no keyboard support for the cursor-driven effects)",
+  "Light-themed pages (the effect is tuned for dark backgrounds)"
+ ],
+ "accessibility_notes": "Buttons are divs with hover/press states managed via React state and CSS classes — they are not keyboard-focusable and lack role/aria attributes. The cursor-driven effects are invisible to keyboard and touch users. Consider using real <button> elements and exposing press state via aria-pressed.",
+ "customization_guide": "Swap buttonsData with your own icon SVGs. The button background image URL (a Webflow-hosted rectangle texture) is hardcoded; replace with your own. Tuning constants: maxOffset 3, detectionRadius rect.width*2, lightRadius 400, the 10-layer shadow multipliers in handleMouseMove, and the blur tier formula in the .map.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 187,
+ "tags": [
+  "button",
+  "nav",
+  "skeuomorphism",
+  "dark-mode",
+  "mouse-tracking",
+  "box-shadow",
+  "glare",
+  "codepen",
+  "tactile",
+  "showcase"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

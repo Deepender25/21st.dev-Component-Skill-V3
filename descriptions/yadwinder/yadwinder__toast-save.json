@@ -1,0 +1,87 @@
+{
+ "uid": "yadwinder/components/yadwinder/toast-save",
+ "name": "ToastSave",
+ "slug": "toast-save",
+ "author": "yadwinder",
+ "source_path": "components/yadwinder/yadwinder__toast-save.tsx",
+ "url": "https://21st.dev/@yadwinder/components/toast-save",
+ "preview_url": "https://cdn.21st.dev/user_yadwinder/toast-save/default/preview.1737985346850.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 108,
+ "likes": 8,
+ "bookmarks": 187,
+ "created_at": "2025-01-24T20:33:33.859589",
+ "original_prompt": "Clerk.dev save changes toast",
+ "what_it_does": "Renders a pill-shaped save-changes toast (inspired by Clerk.dev) that morphs through three states: 'initial' shows an info icon, 'Unsaved changes' text plus Reset and Save buttons; 'loading' shows an iOS spinner with 'Saving'; 'success' shows a green check in an emerald-tinted badge with 'Changes Saved'. State transitions crossfade via framer-motion AnimatePresence, the toast auto-resizes its width with a spring, and the Save button uses a violet gradient with inset highlight.",
+ "design_language": "Clerk.dev-style pill toast — glassmorphic backdrop-blur(95%), hairline border, layered shadows and a violet gradient CTA. Typography is 13px font-normal, matching modern SaaS chrome like Linear / Vercel.",
+ "aesthetic": "clerk-style save-changes toast",
+ "components_breakdown": [
+  "ToastSave — main motion.div owning the state-driven content swap, button visibility and width animation",
+  "InfoIcon — inline SVG of an info circle used in the initial state"
+ ],
+ "key_features": [
+  "Three-state machine: initial / loading / success",
+  "Spring-based width animation as content changes",
+  "Crossfade between states via AnimatePresence mode='wait'",
+  "Initial state reveals Reset + Save buttons with width fade-in",
+  "Save button uses violet gradient with inset white highlight (light + dark variants)",
+  "Success state uses emerald-tinted badge with Check icon",
+  "Loading state reuses the iOS Spinner component",
+  "Configurable text for all four labels"
+ ],
+ "interactions": [
+  "Click Save to fire onSave callback (state change is parent-controlled)",
+  "Click Reset to fire onReset callback",
+  "Toast width animates as the visible content changes"
+ ],
+ "when_to_use": [
+  "Save-changes confirmation in a settings panel",
+  "Form autosave indicators",
+  "Inline undo/save bars at the bottom of an editor",
+  "SaaS dashboards with optimistic-save patterns"
+ ],
+ "when_not_to_use": [
+  "Toast that needs to stack with other toasts — this is single-instance",
+  "Apps without framer-motion or shadcn Button/Spinner installed",
+  "Critical error toasts — this component is save-flow specific"
+ ],
+ "accessibility_notes": "The toast uses semantic <button> elements with text labels and the icons are decorative. However there is no role='status' or aria-live on the container, so screen readers won't announce state changes automatically. Adding aria-live='polite' would be the minimum a11y improvement.",
+ "customization_guide": "Drive the state prop from parent state (initial/loading/success) and pass onSave/onReset callbacks. Override loadingText, successText, initialText, resetText and saveText props. The violet CTA gradient and emerald success colors are hard-coded in className.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 159,
+ "tags": [
+  "toast",
+  "save",
+  "clerk-style",
+  "framer-motion",
+  "saas",
+  "ui",
+  "tailwind",
+  "shadcn",
+  "state-machine",
+  "glassmorphism"
+ ],
+ "similar_components": [
+  "yadwinder/ios-spinner"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

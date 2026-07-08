@@ -1,0 +1,96 @@
+{
+ "uid": "abhinavcdev/components/abhinavcdev/fin-tech-landing-page",
+ "name": "fin-tech-landing-page",
+ "slug": "fin-tech-landing-page",
+ "author": "abhinavcdev",
+ "source_path": "components/abhinavcdev/abhinavcdev__fin-tech-landing-page.tsx",
+ "url": "https://21st.dev/@abhinavcdev/components/fin-tech-landing-page",
+ "preview_url": "https://cdn.21st.dev/abhinavcdev/fin-tech-landing-page/default/preview.1754791880983.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 55,
+ "likes": 0,
+ "bookmarks": 170,
+ "created_at": "2025-08-10T02:11:26.295412",
+ "original_prompt": "A modern minimal landing page for Fintech startups.",
+ "what_it_does": "Renders the full 'moneyflow' fintech landing page — a top nav with logo, four links, Login + Sign Up buttons; a hero with a 5xl headline, subcopy, an 'Open Account' CTA, two Stat tiles (140+ currencies, $1.2B revenue), and a 'trusted by' row (loom / HubSpot / ramp); and a right-hand grid of three animated cards: a dark emerald 'Extra Secure' card with a pulsing radar ring, a teal 'Currencies' card with a rotating planet SVG, and a white 'Growth Revenue' card with $50,240 + a four-bar spring chart.",
+ "design_language": "Calm fintech minimalism — emerald-900 primary, teal-400 secondary, near-white #F3F5F7 background, slate text. Plus Jakarta Sans via @import in a <style> tag. Cards use rounded-xl with shadow-lg, soft ring-1 ring-slate-200 borders, gradient fills (emerald-900 → emerald-800, teal-400 → emerald-500, emerald-50 → white). Motion is restrained: small spring entrances with staggered delays (0.1s/0.2s/0.3s), an infinite pulse on the radar dot, a strokeDashoffset loop on the planet orbit, and spring-driven MiniBars.",
+ "aesthetic": "Modern minimal fintech SaaS hero — emerald accent, white card surfaces, gentle motion.",
+ "components_breakdown": [
+  "MoneyflowLandingPage (default export): full page composition with nav, hero grid, and footer",
+  "Stat: small label/value tile used for Total Currencies and Revenue Generated",
+  "SoftButton: pill-shaped emerald-900 CTA button with focus ring (reused for Sign Up + Open Account)",
+  "MiniBars: four-bar spring-animated chart (heights 18/48/72/96) for the Growth Revenue card",
+  "Planet: animated SVG (radial gradient circle + dashed ellipse orbit + pulsing dot) used as decorative element in the Currencies card"
+ ],
+ "key_features": [
+  "Single-file landing page with no external CSS dependency (Tailwind utilities + inline <style> for Plus Jakarta Sans font)",
+  "Spring-animated bar chart with staggered delays",
+  "Infinite radar pulse on the Secure card (boxShadow keyframes)",
+  "Orbiting planet SVG with strokeDashoffset loop",
+  "Responsive: grid-cols-1 → md:grid-cols-2, mobile hides nav links and CTA buttons",
+  "Reusable SoftButton and Stat primitives inside the same file",
+  "Footer with dynamic year via new Date().getFullYear()"
+ ],
+ "interactions": [
+  "On mount: hero cards fade up with staggered 0.1s/0.2s/0.3s delays",
+  "On mount: MiniBars spring-grow from height 0 to their target heights",
+  "On mount: Planet SVG rotates -8deg → 0deg over 2s spring",
+  "Continuous: radar dot pulses boxShadow 0 → 16px loop every 2.5s",
+  "Continuous: planet orbit dashes strokeDashoffset 200 → 0 every 3s",
+  "Continuous: orbit dot opacity 0.2 → 1 → 0.2 every 2.2s",
+  "Hover SoftButton → bg-emerald-900 → emerald-800",
+  "Hover nav link → text-slate-600 → slate-900"
+ ],
+ "when_to_use": [
+  "Fintech / banking landing pages that want a calm, premium hero with restrained motion",
+  "Marketing prototypes where you need a self-contained landing page (no asset pipeline) that runs as a single component",
+  "Demo pages showcasing emerald-and-teal palette and SVG-driven illustrations",
+  "Early-stage SaaS pages where the brand wants to read 'secure, modern, minimal'"
+ ],
+ "when_not_to_use": [
+  "Production fintech sites — the page has no actual routing, no real nav links (all `href='#'`), and no forms",
+  "Apps that already have a global font system: this file injects its own @import for Plus Jakarta Sans via a <style> tag, which will conflict",
+  "Server components — the inline <style> with @import and the framer-motion motion.* elements expect client rendering",
+  "Apps that need dark mode: the page is hard-coded to a light #F3F5F7 background"
+ ],
+ "accessibility_notes": "Buttons use focus:ring-2 focus:ring-offset-2 (good), and nav links are real anchors, but the radar pulse, planet orbit, and bar chart animations have no reduced-motion guard. The hero headline uses a real <h1> and stats use semantic divs (not <dl>/<dt>/<dd>). The decorative SVG inside the Secure card is not marked aria-hidden.",
+ "customization_guide": "Swap the brand name 'moneyflow' and the four nav items inline. To retheme, change the emerald-700/800/900 + teal-400 palette (the SoftButton, the gradient cards, and the logo background all reference these). The hero copy, stat values, and 'trusted by' row are inline literals — easy to edit. Restructuring would be needed if you want a real router, a footer with multiple columns, or a dark mode toggle.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 223,
+ "tags": [
+  "landing-page",
+  "fintech",
+  "hero",
+  "marketing",
+  "saas",
+  "framer-motion",
+  "emerald",
+  "minimalist",
+  "spring-animation",
+  "svg",
+  "responsive",
+  "cta",
+  "stats"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

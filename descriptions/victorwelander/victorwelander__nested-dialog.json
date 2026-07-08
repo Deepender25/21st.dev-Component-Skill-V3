@@ -1,0 +1,87 @@
+{
+ "uid": "victorwelander/components/victorwelander/nested-dialog",
+ "name": "Dialog",
+ "slug": "nested-dialog",
+ "author": "victorwelander",
+ "source_path": "components/victorwelander/victorwelander__nested-dialog.tsx",
+ "url": "https://21st.dev/@victorwelander/components/nested-dialog",
+ "preview_url": "https://cdn.21st.dev/03b9d35c-3a91-4b67-939a-4eb1b4e7d97c/default/preview/1737196976025.png",
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 101,
+ "likes": 4,
+ "bookmarks": 18,
+ "created_at": "2025-01-18T11:22:56.395187",
+ "original_prompt": "Nested dialog with drag-to-dismiss",
+ "what_it_does": "A two-layer dialog system built on Radix Dialog primitives. The outer Dialog renders normally; the InnerDialog (sharing the same context) renders on top with a slightly scaled-down outer dialog behind it. InnerDialogContent supports a `draggable` prop — pointer-down/move/up handlers translate the panel and dismiss it when dragged more than half its height. Supports five position variants (default, bottom, top, left, right) and stops Escape propagation so inner-close happens first.",
+ "design_language": "shadcn/Radix dialog base — backdrop-blur overlay, fixed center translate(-50%, -50%), rounded-lg border, p-6, slide-in/out animations. The inner dialog gets `translate-y-[-55%] scale-[0.97]` on the outer to create depth.",
+ "aesthetic": "mobile-app-style nested modal with swipe-to-dismiss",
+ "components_breakdown": [
+  "Dialog — outer Radix Root with context provider for innerOpen state",
+  "DialogTrigger / DialogContent / DialogHeader / DialogFooter / DialogTitle / DialogDescription / DialogClose / DialogPortal / DialogOverlay — standard shadcn dialog exports",
+  "InnerDialog — second Radix Root controlled by context, with Escape-stop propagation",
+  "InnerDialogContent — draggable variant with pointer handlers, position prop, transform tracking",
+  "InnerDialogHeader / Footer / Title / Description / Trigger — mirroring shadcn API"
+ ],
+ "key_features": [
+  "Shared context lets InnerDialog scale-down the outer Dialog when open",
+  "Drag-to-dismiss: pointer capture, transform follows cursor, closes when dragged >50% of height",
+  "Five position variants (default/bottom/top/left/right) drive slide animations",
+  "Escape key closes inner first via `event.stopPropagation()`",
+  "Context-loss recovery (webglcontextlost-style) on the inner content"
+ ],
+ "interactions": [
+  "Press Escape with inner open — closes inner only (stopPropagation)",
+  "Drag inner content down — follows cursor, releases on pointerup",
+  "Drag past half-height — inner dismisses with fade-out",
+  "Click overlay or close button — closes the respective dialog"
+ ],
+ "when_to_use": [
+  "Confirmation flows requiring a secondary action (e.g., 'Delete' → 'Are you sure?')",
+  "Mobile-style modals where swipe-to-dismiss is expected",
+  "Multi-step wizards nested inside a parent dialog"
+ ],
+ "when_not_to_use": [
+  "Simple single dialogs — use plain shadcn Dialog instead",
+  "Forms longer than viewport — drag-to-dismiss may frustrate users"
+ ],
+ "accessibility_notes": "Built on Radix Dialog so focus trap, ESC, and ARIA are inherited. Drag-to-dismiss is pointer-only — no keyboard equivalent. Position variants all use Radix animations.",
+ "customization_guide": "Position prop accepts 'default' | 'bottom' | 'top' | 'left' | 'right'. Draggable is a boolean toggle. The outer-dialog scale-down amount (0.97) is in the DialogContent className. Theming follows shadcn conventions.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-dialog",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 318,
+ "tags": [
+  "dialog",
+  "modal",
+  "nested",
+  "drag-to-dismiss",
+  "radix",
+  "shadcn",
+  "swipe",
+  "mobile",
+  "primitive",
+  "animation"
+ ],
+ "similar_components": [
+  "vercel/announcement",
+  "vercel/code-block"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

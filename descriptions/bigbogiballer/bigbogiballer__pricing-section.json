@@ -1,0 +1,91 @@
+{
+ "uid": "bigbogiballer/components/bigbogiballer/pricing-section",
+ "name": "pricing-section",
+ "slug": "pricing-section",
+ "author": "bigbogiballer",
+ "source_path": "components/bigbogiballer/bigbogiballer__pricing-section.tsx",
+ "url": "https://21st.dev/@bigbogiballer/components/pricing-section",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a complete pricing section with three plan cards (Starter €500, Professional €1000, Enterprise €1500+) each showing title, price, description, optional image, feature list with diamond/sparkles bullets, and a Let's Talk button. Below the cards sits a 'Unique Request' CTA card. Plan cards lift up, scale, and add a soft shadow on hover, and the image inside each card scales and rotates slightly. A self-defined Button component (with cva variants and Radix Slot asChild support) is bundled in.",
+ "design_language": "Soft SaaS pricing aesthetic - rounded-lg bordered cards on a clean background, muted-foreground descriptions, diamond bullet icons on feature lists (with an optional sparkles variant on the enterprise tier), and subtle spring-based hover lift via Framer Motion. Tree photos on each card add editorial warmth without breaking the corporate structure.",
+ "aesthetic": "SaaS pricing section with image-accented cards",
+ "components_breakdown": [
+  "PricingDemo - default exported demo component that renders the section with three sample plans plus a Unique Request card",
+  "Button - shadcn-style cva-driven button component with default/destructive/outline/secondary/ghost/link variants and default/sm/lg/icon sizes, with asChild via Radix Slot",
+  "PricingCard - forwardRef card that takes title/price/description/features/buttonText/imageSrc/useSparkles and animates on hover",
+  "buttonVariants - cva variant map exported for reuse"
+ ],
+ "key_features": [
+  "CVA-driven Button with 6 variants and 4 sizes plus Radix Slot asChild support",
+  "Spring-based hover lift on cards (scale 1.03, y -5, soft shadow)",
+  "Per-card image with hover scale + rotate animation",
+  "Feature list with Diamond or Sparkles lucide bullet variants (toggle via useSparkles prop)",
+  "Custom cn() helper (no @/lib/utils import path dependency)"
+ ],
+ "interactions": [
+  "Hover a pricing card: scale to 1.03, lift y -5px, add soft shadow",
+  "Hover a pricing card: image scales 1.1 and rotates -5deg",
+  "Click the Button (currently no-op, just visual)"
+ ],
+ "when_to_use": [
+  "Marketing pricing pages with three tiers plus a custom-quote CTA",
+  "Studio or agency sites wanting tree photos on pricing cards",
+  "Designers building a shadcn-style design system wanting a bundled Button",
+  "Sections where image-accented cards elevate the pricing story"
+ ],
+ "when_not_to_use": [
+  "Apps already importing a Button from shadcn (the bundled Button would conflict)",
+  "Pricing tables needing per-feature comparison rows (no comparison layout)",
+  "Surfaces with many tiers (the layout is tuned for 3)",
+  "Strictly accessible commerce flows (the Button component lacks aria variants)"
+ ],
+ "accessibility_notes": "Buttons are real <button> elements with proper focus-visible rings; images have alt text (defaulting to the plan title). The pricing cards are divs, not links, so the entire card is not clickable - only the button inside is.",
+ "customization_guide": "Edit the plans array inside PricingDemo to change tier names, prices, descriptions, features, and image URLs. The Button and PricingCard are reusable - import them and pass your own props. Adjust cardVariants and imageVariants to tune the spring physics.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "class-variance-authority",
+   "@radix-ui/react-slot",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 267,
+ "tags": [
+  "pricing",
+  "marketing",
+  "card",
+  "button",
+  "cva",
+  "radix-slot",
+  "framer-motion",
+  "hover-animation",
+  "saas",
+  "shadcn"
+ ],
+ "similar_components": [
+  "shadcn-ui/pricing-card",
+  "21stdev/pricing-section",
+  "magicui/pricing-table"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

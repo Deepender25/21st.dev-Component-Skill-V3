@@ -1,0 +1,87 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/gradient-chat-input",
+ "name": "gradient-chat-input",
+ "slug": "gradient-chat-input",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__gradient-chat-input.tsx",
+ "url": "https://21st.dev/@ruixenui/components/gradient-chat-input",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": "React AI chat input — a minimal message field that streams animated chat bubbles and reveals a blurred spectrum glow once a conversation starts.",
+ "what_it_does": "Renders a rounded-3xl chat input with an attachment Plus button, a text Input and a Send button. On submit it pushes a user bubble and, after a configurable delay, an auto-reply bot bubble, animating each bubble in with a spring and keeping only the last few visible. Two-note send/receive chimes are synthesized via Web Audio (no audio assets). The Send button changes variant based on whether there's text.",
+ "design_language": "Sleek AI chat input — rounded-3xl bordered card with bg-background, soft shadow-[0_10px_20px_-6px_rgba(0,0,0,0.1)], and floating chat bubbles above. User bubbles are bg-background bordered; bot bubbles are bg-primary text-primary-foreground. Asymmetric bubble corners (14px/14px/6px/14px for user, 14px/14px/14px/6px for bot) distinguish speakers.",
+ "aesthetic": "minimal AI chat input with synthesized chimes and floating bubbles",
+ "components_breakdown": [
+  "GradientChatInput — default-export composing the input card, send button and floating bubble stack",
+  "playChime / playSend / playReceive (inline) — Web Audio synthesized two-note chimes",
+  "Bubble stack (inline) — AnimatePresence-driven motion.div bubbles with spring entrance"
+ ],
+ "key_features": [
+  "Web Audio synthesized two-note send/receive chimes (no audio assets)",
+  "Lazy AudioContext created on first user gesture for autoplay compliance",
+  "Configurable autoReply, autoReplyDelay and maxVisible bubbles",
+  "Customizable gradientColors spectrum (5-color default)",
+  "Spring-driven bubble entrance/exit (stiffness 420, damping 32)",
+  "Send button variant switches based on whether input has text",
+  "Asymmetric bubble corners distinguishing user vs bot",
+  "Cleanup of timers and AudioContext on unmount",
+  "Enter-key submission"
+ ],
+ "interactions": [
+  "Type a message and press Enter or click Send to push a user bubble",
+  "After autoReplyDelay (default 650ms), a bot auto-reply bubble appears",
+  "Send and receive chimes play via Web Audio",
+  "Old bubbles drop off as maxVisible is exceeded"
+ ],
+ "when_to_use": [
+  "AI chat or assistant demos needing a polished input with feedback",
+  "Landing-page widgets that show a sample chat conversation",
+  "Prototypes wanting self-contained audio feedback without shipping sound files"
+ ],
+ "when_not_to_use": [
+  "Production chat apps that need real backend integration — this auto-replies a fixed string",
+  "Apps where audio autoplay would be annoying; set sound=false to disable"
+ ],
+ "accessibility_notes": "Input and Send button both have aria-labels. The chimes are decorative and could be disorienting for screen-reader users; pass sound=false to disable. The bubble stack has no aria-live region, so screen readers won't announce new messages. Enter submits, which is conventional.",
+ "customization_guide": "Pass placeholder, autoReply (string or null to disable), autoReplyDelay, maxVisible, sound (boolean), gradientColors (string array), onSend(message) and className. Wire onSend to your real chat backend. The chime notes are hard-coded freq/at pairs — tweak for different sounds. The default spectrum is pink/orange/yellow/slate/blue.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 233,
+ "tags": [
+  "chat",
+  "ai-input",
+  "web-audio",
+  "framer-motion",
+  "shadcn",
+  "bubble",
+  "auto-reply",
+  "spring-animation",
+  "synthesized-sound",
+  "saas"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

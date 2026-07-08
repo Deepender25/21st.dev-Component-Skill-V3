@@ -1,0 +1,89 @@
+{
+ "uid": "wanttobegoodboys512/components/wanttobegoodboys512/smart-hover-auth-layout",
+ "name": "smart-hover-auth-layout",
+ "slug": "smart-hover-auth-layout",
+ "author": "wanttobegoodboys512",
+ "source_path": "components/wanttobegoodboys512/wanttobegoodboys512__smart-hover-auth-layout.tsx",
+ "url": "https://21st.dev/@wanttobegoodboys512/components/smart-hover-auth-layout",
+ "preview_url": "https://cdn.21st.dev/c1a45b93-d17e-4ab9-9dc8-7e30d7f3c793/default/preview/1737843069105.png",
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 161,
+ "likes": 7,
+ "bookmarks": 13,
+ "created_at": "2025-01-25T21:31:09.117052",
+ "original_prompt": "Smart hover auth layout with marquee testimonials",
+ "what_it_does": "A two-panel auth layout: left panel is a smart-hover marquee — 8 rows of large uppercase menu names scroll horizontally; hovering one pops out an image card whose direction (and rotation) is computed from the cursor's quadrant relative to viewport center. Right panel shows three columns of infinite-scrolling testimonial cards with an animated wave SVG background and a loading state with pulsing bars. Centered auth form slot via children.",
+ "design_language": "Dark zinc/orange palette — bg-zinc-950, orange-500 accent. Marquee text in font-black tracking-tighter; hover flips text from zinc-900/60 to orange-500. Testimonial cards are bg-white dark:bg-zinc-900/50 with backdrop-blur-sm. Animated SVG paths morph between two cubic curves for the wave background.",
+ "aesthetic": "premium food-delivery auth layout, smart-hover marquee + scrolling testimonials",
+ "components_breakdown": [
+  "AnimatedWaveBackground — rotating SVG with three motion.path circles morphing between curves",
+  "TestimonialCard — review card with star rating, body, avatar (image or initials fallback)",
+  "ScrollingTestimonials — three infinite-scrolling columns (35s/40s/45s linear), loading state with pulsing bars",
+  "SmartMarqueeItem — large text label with image popup; popConfig computed from cursor quadrant",
+  "LoginMarquee — 8 rows of marquee items, alternating direction per row",
+  "AuthLayout (default) — two-panel composition with marquee left, testimonials right"
+ ],
+ "key_features": [
+  "Smart hover: cursor quadrant determines pop-out direction (up/down/left/right) and rotation (±8°, ±12°)",
+  "Three-column infinite marquee with different speeds (35s/40s/45s) and alternating directions",
+  "Animated SVG wave background with three morphing paths (18s ease-in-out, staggered delays)",
+  "Loading state with 3 pulsing orange bars + 'Loading Reviews...' text",
+  "Avatar fallback to initials when no avatar_url",
+  "Dark mode forced via `dark` class on root"
+ ],
+ "interactions": [
+  "Hover marquee item — image card pops toward nearest viewport edge with rotation",
+  "Hover testimonial card — scale 1.03, lift 8px, shadow deepens",
+  "Auto-scroll testimonials (no pause-on-hover)",
+  "Children render in a centered auth form slot (max-w-md, rounded-3xl, backdrop-blur)"
+ ],
+ "when_to_use": [
+  "Login/signup pages wanting rich side panels",
+  "Food/restaurant apps matching the orange/zinc palette",
+  "Anywhere you want a 'smart hover' marquee + infinite testimonials"
+ ],
+ "when_not_to_use": [
+  "Minimal auth flows — the visual richness may overwhelm",
+  "Mobile — the marquee + testimonials are desktop-optimized"
+ ],
+ "accessibility_notes": "Marquee hover interactions are mouse-only; the popping images are `pointer-events-none`. Testimonial cards have descriptive content but no `role='listitem'`. Loading state could benefit from `aria-busy='true'` on the container.",
+ "customization_guide": "Replace MOCK_REVIEWS and MOCK_HIGHLIGHTS arrays with real data. Pass auth form as children. The orange accent appears in many places — search/replace `orange-500` to rebrand. Marquee durations are in the `animate` prop of each motion.div.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 446,
+ "tags": [
+  "auth",
+  "layout",
+  "marquee",
+  "testimonials",
+  "smart-hover",
+  "framer-motion",
+  "dark",
+  "orange",
+  "scroll",
+  "saas"
+ ],
+ "similar_components": [
+  "waleedkibhen/gradient-bar-hero-section",
+  "whyte25/animated-review-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

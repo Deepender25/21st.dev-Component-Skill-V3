@@ -1,0 +1,91 @@
+{
+ "uid": "kavikatiyar/components/kavikatiyar/card-5",
+ "name": "card-5",
+ "slug": "card-5",
+ "author": "kavikatiyar",
+ "source_path": "components/kavikatiyar/kavikatiyar__card-5.tsx",
+ "url": "https://21st.dev/@kavikatiyar/components/card-5",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a withdrawal card with centered amount, available balance caption, an account selection list (role=radiogroup with keyboard support), and a full-width WITHDRAW button. Selecting an account animates a shared-layoutId highlight that springs between options, and a Check icon fades+scales in on the selected option's right side.",
+ "design_language": "Clean fintech withdrawal card using shadcn Button primitive with theme tokens (card, foreground, muted-foreground, primary, primary-foreground). Selected account uses bg-primary text-primary-foreground with a Check icon in a primary-foreground circle; unselected uses bg-muted/50. Rounded-3xl card and full-width rounded-xl button give a friendly, approachable feel.",
+ "aesthetic": "fintech withdrawal card with animated account selection",
+ "components_breakdown": [
+  "WithdrawalCard — top-level card with amount, account list, and withdraw button",
+  "Account radio group — role=radiogroup with role=radio items, aria-checked, tabIndex=0",
+  "Shared-layoutId highlight — motion.div with layoutId='selected-highlight' that springs between selections",
+  "Check icon — AnimatePresence-driven scale+opacity on selection",
+  "formatCurrency — Intl.NumberFormat with 0 fraction digits"
+ ],
+ "key_features": [
+  "role=radiogroup with role=radio items, aria-checked, tabIndex=0, Enter/Space support",
+  "Shared-layoutId highlight springs between selected accounts",
+  "AnimatePresence Check icon with scale+opacity on selection",
+  "Intl.NumberFormat currency formatting (0 fraction digits)",
+  "Configurable accounts[] with optional initials or icon",
+  "Default selected account via defaultSelectedAccountId"
+ ],
+ "interactions": [
+  "Click account radio item selects it",
+  "Press Enter/Space on focused radio item selects it",
+  "Selected account animates the shared highlight + Check icon",
+  "Click WITHDRAW fires onWithdraw(selectedAccountId)"
+ ],
+ "when_to_use": [
+  "Fintech withdrawal/transfer flows",
+  "Account selection cards in banking apps",
+  "Anywhere a single-select account list with animated highlight is needed",
+  "Payment method pickers"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion or shadcn Button",
+  "Multi-select account lists (this is single-select)",
+  "Pages where the shared-layoutId animation would conflict with other layoutId uses"
+ ],
+ "accessibility_notes": "Strong a11y: role=radiogroup with aria-label='Choose an account', role=radio with aria-checked and tabIndex=0, Enter/Space keyboard support, focus-visible ring, and aria-label='Withdraw amount' on the button. Color is reinforced by the Check icon for selection state.",
+ "customization_guide": "Pass amount, availableBalance, currency, accounts[] (each with id, optional initials or icon, name, details), defaultSelectedAccountId, and onWithdraw(accountId). The shared-layoutId 'selected-highlight' must be unique on the page — rename if used multiple times. The WITHDRAW button text is hardcoded — make it a prop for reuse.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 154,
+ "tags": [
+  "card",
+  "fintech",
+  "withdrawal",
+  "account-selection",
+  "radio-group",
+  "framer-motion",
+  "lucide-react",
+  "shadcn",
+  "tailwind",
+  "layout-animation",
+  "accessibility"
+ ],
+ "similar_components": [
+  "kavikatiyar/card-3",
+  "kavikatiyar/stock-portfolio-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

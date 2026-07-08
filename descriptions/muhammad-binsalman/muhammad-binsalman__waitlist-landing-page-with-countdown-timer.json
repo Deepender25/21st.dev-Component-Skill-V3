@@ -1,0 +1,167 @@
+{
+ "uid": "muhammad-binsalman/components/muhammad-binsalman/waitlist-landing-page-with-countdown-timer",
+ "name": "waitlist-landing-page-with-countdown-timer",
+ "slug": "waitlist-landing-page-with-countdown-timer",
+ "author": "muhammad-binsalman",
+ "source_path": "components/muhammad-binsalman/muhammad-binsalman__waitlist-landing-page-with-countdown-timer.tsx",
+ "url": "https://21st.dev/@muhammad-binsalman/components/waitlist-landing-page-with-countdown-timer",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders a dark waitlist landing page with a Three.js animated curved light-tube background (QuadraticBezierCurve3 + TubeGeometry + custom vertex/fragment shaders), an email capture form, a live countdown timer (days/hours/minutes/seconds starting from 225d 23h 17m 58s), and a submitted state. Bundles local Input and Button forwardRef components styled like shadcn primitives.",
+ "design_language": "Dark cinematic waitlist page — Three.js WebGLRenderer with alpha, custom ShaderMaterial on a TubeGeometry derived from a QuadraticBezierCurve3, additive blending, and gradient color stops in the fragment shader. The UI uses shadcn-style Input and Button primitives (forwardRef, ring-offset-background, focus-visible ring).",
+ "aesthetic": "Pre-launch waitlist page with generative 3D light streak and countdown.",
+ "components_breakdown": [
+  "WaitlistExperience — root component owning email, isSubmitted, timeLeft state",
+  "Input — forwardRef shadcn-style input (border-input, ring-offset-background)",
+  "Button — forwardRef shadcn-style button (bg-primary, ring-offset-background)",
+  "Three.js scene — Scene + PerspectiveCamera(75) + WebGLRenderer(alpha) + TubeGeometry from QuadraticBezierCurve3",
+  "ShaderMaterial — custom vertex+fragment shaders with vUv, vPosition, gradient color stops",
+  "Countdown timer — days/hours/minutes/seconds state with setInterval decrement",
+  "Email form — input + submit button with isSubmitted success state"
+ ],
+ "key_features": [
+  "Three.js TubeGeometry from QuadraticBezierCurve3 (200 segments, 32 radial)",
+  "Custom ShaderMaterial with vertex+fragment shaders and gradient color stops",
+  "AdditiveBlending + DoubleSide for glow effect",
+  "Live countdown timer (225d 23h 17m 58s starting point)",
+  "Email capture with isSubmitted success state",
+  "Bundled Input and Button forwardRef primitives (shadcn-style)",
+  "WebGLRenderer with alpha for transparent bg",
+  "Animation loop via requestAnimationFrame",
+  "Resize handler for camera aspect"
+ ],
+ "interactions": [
+  "Type email: updates state",
+  "Submit: sets isSubmitted, shows success state",
+  "Countdown ticks every second"
+ ],
+ "when_to_use": [
+  "Pre-launch product waitlist pages",
+  "Marketing pages with a countdown to launch",
+  "Dark-themed cinematic landing pages with 3D backgrounds"
+ ],
+ "when_not_to_use": [
+  "Light themes (this is the dark variant; see light-theme-waitlist counterpart)",
+  "Pages without WebGL support (no fallback)",
+  "Production email capture (no validation or backend wiring)"
+ ],
+ "accessibility_notes": "Input has no label (only placeholder); Button is a real <button>. The 3D canvas is decorative and should be aria-hidden. No prefers-reduced-motion guard on the 3D animation.",
+ "customization_guide": "Replace the countdown starting values (225d 23h 17m 58s) in the timeLeft useState. Tune the curve control points in QuadraticBezierCurve3 for different light-streak shapes. The fragment shader color stops can be edited for different gradient palettes. Wire the email form to a real backend via the submit handler.",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 410,
+ "tags": [
+  "waitlist",
+  "landing-page",
+  "countdown",
+  "three-js",
+  "webgl",
+  "shader",
+  "email-capture",
+  "marketing",
+  "dark-mode",
+  "tube-geometry"
+ ],
+ "similar_components": [
+  "muhammad-binsalman/light-theme-waitlist-landing-page-with-countdown",
+  "muhammad-binsalman/ethereal-beams-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "bg-red-600",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-red-700",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "border-green-400/40",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "from-blue-400",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "from-green-400",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "from-green-400/30",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "from-purple-400",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "from-red-500/10",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(0.4,0.05,0.8)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.6,0.2,0.8)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.8,0.1,0.6)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,0.2,0.1)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,0.3,0.2)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses Tailwind color classes (bg-red-600, bg-red-700, border-green-400/40, from-blue-400, from-green-400). Find/replace these strings in the source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 13
+ }
+}

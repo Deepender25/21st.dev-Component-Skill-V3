@@ -1,0 +1,92 @@
+{
+ "uid": "shugar/components/shugar/relative-time-card",
+ "name": "relative-time-card",
+ "slug": "relative-time-card",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__relative-time-card.tsx",
+ "url": "https://21st.dev/@shugar/components/relative-time-card",
+ "preview_url": "https://cdn.21st.dev/shugar/relative-time-card/default/preview.1752154497273.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 24,
+ "likes": 0,
+ "bookmarks": 31,
+ "created_at": "2025-07-10T13:35:00.368745",
+ "original_prompt": "Display a relative time (e.g. '2 hours ago') with a tooltip card showing UTC and local time.",
+ "what_it_does": "Wraps a child trigger (e.g. a date text) with a hover-triggered ContextCard tooltip showing a detailed time card: a 'X hours/minutes/seconds ago' relative time at the top, then two rows for UTC date/time and local date/time with timezone offset. The relative time updates every second via a setInterval, recomputing years/months/days/hours/minutes/seconds since the timestamp.",
+ "design_language": "Geist-style relative time card — 320px wide tooltip with 12px sans-serif text. UTC and local times are shown in two rows: a small muted-foreground/50 badge with the timezone label, the formatted date, and a monospace time on the right. The card uses @/components/ui/context-card for the tooltip wrapper.",
+ "aesthetic": "hover-revealed time detail card, SaaS activity feed timestamp",
+ "components_breakdown": [
+  "RelativeTimeCard — main export taking children/date/side",
+  "Content — internal component rendering the time card body",
+  "formatTimestamp — helper formatting UTC and local date/time with timezone offset",
+  "useTimeAgo — hook returning a relative 'X ago' string that updates every second"
+ ],
+ "key_features": [
+  "Hover-triggered tooltip card showing detailed time info",
+  "Live-updating relative time ('just now', 'X seconds ago', 'X hours, Y minutes ago')",
+  "setInterval refresh every 1 second",
+  "Both UTC and local time displayed with timezone offset badge",
+  "Handles years, months, days, hours, minutes, seconds in relative formatting",
+  "Configurable side: top, bottom, left, right",
+  "Wraps any child as the hover trigger"
+ ],
+ "interactions": [
+  "Hover on child → context card tooltip appears with time details",
+  "Relative time updates every second via setInterval",
+  "setInterval cleaned up on unmount or timestamp change"
+ ],
+ "when_to_use": [
+  "Activity feed timestamps ('2 hours ago' with hover detail)",
+  "Comment threads with creation dates",
+  "Audit log entries showing when actions occurred",
+  "Anywhere a relative time with detailed hover info improves UX"
+ ],
+ "when_not_to_use": [
+  "Mobile UIs (hover doesn't work reliably)",
+  "Static time displays where relative time isn't useful",
+  "Performance-critical lists with many timestamps (setInterval per card adds up)",
+  "Where the user needs the absolute time visible at all times"
+ ],
+ "accessibility_notes": "Hover-triggered tooltips are inaccessible to keyboard and touch users. The relative time updates via setInterval which can be noisy for screen readers. Consider adding a visible absolute time fallback or focus-triggered tooltip.",
+ "customization_guide": "Pass children (the hover trigger) and date (a timestamp number). Set side to control tooltip position. The card body is fixed at 320px width — edit the Content component to change. The relative-time formatter handles years down to seconds automatically.",
+ "dependencies": {
+  "runtime": [
+   "@/components/ui/context-card"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 103,
+ "tags": [
+  "relative-time",
+  "time-card",
+  "tooltip",
+  "hover",
+  "utc",
+  "local-time",
+  "tailwind",
+  "vercel",
+  "design-system",
+  "ui",
+  "shadcn",
+  "activity-feed"
+ ],
+ "similar_components": [
+  "shugar/context-card-1",
+  "shugar/description",
+  "shugar/snippet"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

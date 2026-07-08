@@ -1,0 +1,89 @@
+{
+ "uid": "diriktv/components/diriktv/animated-counter",
+ "name": "animated-counter",
+ "slug": "animated-counter",
+ "author": "diriktv",
+ "source_path": "components/diriktv/diriktv__animated-counter.tsx",
+ "url": "https://21st.dev/@diriktv/components/animated-counter",
+ "preview_url": "https://cdn.21st.dev/diriktv/animated-counter/default/preview.1748466609247.png",
+ "video_url": "https://cdn.21st.dev/diriktv/animated-counter/default/video.1748466609247.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 31,
+ "likes": 0,
+ "bookmarks": 29,
+ "created_at": "2025-05-28T21:10:10.847228",
+ "original_prompt": "An animated counter with increase and decrease buttons",
+ "what_it_does": "Renders an interactive counter with minus and plus buttons that animate a three-digit display. The whole card's background and text color morph through a spring-driven transform (gray to blue to purple) as the count rises, and each digit flips in 3D space when it changes. A shimmer sweeps across the display and the card subtly tilts while animating.",
+ "design_language": "Playful 3D skeuomorphism with gradient buttons (light/neutral for minus, dark neutral for plus) and a recessed digit display with inner shadow. Framer Motion's spring physics drive the color transitions and per-digit flip animations, while a slow radial-gradient background loop cycles blue, purple, and green for ambient depth.",
+ "aesthetic": "tactile counter widget, fintech stat card, playful dashboard control",
+ "components_breakdown": [
+  "AnimatedCounter (default export): self-contained counter card with state, springs, and digit-rolling display",
+  "Decrease button: gradient neutral button with ripple hover and counter-rotating minus glyph",
+  "Digit display: 3D-perspective inner-shadow panel that flips each digit in AnimatePresence",
+  "Increase button: dark gradient button with rotating-plus animation and ripple hover",
+  "Ambient background: infinite-looping radial-gradient motion div"
+ ],
+ "key_features": [
+  "Spring-driven color morph (background and text) mapped to count via useTransform",
+  "Per-digit 3D flip with direction-aware entry/exit (up for increment, down for decrement)",
+  "Negative number support with animated minus sign",
+  "Three-digit zero-padded display",
+  "Card-wide scale/rotateX bump on each change",
+  "Shimmer sweep synchronized with state changes",
+  "Ambient looping radial gradient at 10% opacity"
+ ],
+ "interactions": [
+  "Click minus: decrements count, spins minus glyph, triggers digit flip and shimmer",
+  "Click plus: increments count, rotates plus glyph 180°, triggers digit flip and shimmer",
+  "Hover: buttons scale 1.05 with slight rotateZ and reveal a white ripple overlay",
+  "Tap: buttons scale 0.95 for tactile press feedback"
+ ],
+ "when_to_use": [
+  "Quantity pickers in e-commerce carts",
+  "Stepper inputs for game scores or workout reps",
+  "Demo widgets showcasing Framer Motion digit transitions",
+  "Stat counters with constrained ranges (3-digit display)"
+ ],
+ "when_not_to_use": [
+  "Counters needing more than 3 digits or large numeric ranges",
+  "Production forms requiring accessible labels and keyboard-only control (buttons have aria-labels but the digits are purely visual)",
+  "Performance-sensitive lists with many counters — multiple spring values and 3D transforms per instance"
+ ],
+ "accessibility_notes": "Each button has an aria-label (Increase/Decrease counter), but the displayed digits are decorative spans without an aria-live region, so screen readers won't announce the current count. Keyboard users can activate buttons normally.",
+ "customization_guide": "Color stops in the useTransform arrays define the gradient progression; swap them to retheme. The digit pad width (3) and font sizing are Tailwind utilities that can be widened, but the formatNumber logic would need to grow for longer displays. Animation timing (0.4s flips, 0.3s shimmer) lives in the transition props.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 237,
+ "tags": [
+  "counter",
+  "button",
+  "framer-motion",
+  "spring-animation",
+  "3d-flip",
+  "digit-roller",
+  "hover-animation",
+  "tap-feedback",
+  "gradient",
+  "playful",
+  "dashboard",
+  "stepper"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

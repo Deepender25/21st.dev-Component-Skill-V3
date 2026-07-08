@@ -1,0 +1,87 @@
+{
+ "uid": "preetsuthar17/components/preetsuthar17/animated-counter",
+ "name": "Counter",
+ "slug": "animated-counter",
+ "author": "preetsuthar17",
+ "source_path": "components/preetsuthar17/preetsuthar17__animated-counter.tsx",
+ "url": "https://21st.dev/@hextaui/components/animated-counter",
+ "preview_url": "https://cdn.21st.dev/user_2rWolCuRnJW3DRiuQ5JHrl5kj8a/animated-counter/animated-counter/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 152,
+ "likes": 0,
+ "bookmarks": 190,
+ "created_at": "2025-04-30T14:42:40.722995",
+ "original_prompt": "A simple animated counter component.",
+ "what_it_does": "An odometer-style animated counter that increments from a start value (default 0) to an end value over time. Each digit is rendered as a vertical column of 0-9 numbers, and Framer Motion's useSpring + useTransform slides each digit column to the correct number position. Leading zeros are hidden for numbers below their place value (e.g. 5 shows only '5', 50 shows '50'). The increment interval is computed from the duration prop divided by the range.",
+ "design_language": "Pure text counter with no chrome — bold primary color, tabular-nums for stable digit width, and overflow-hidden per digit slot. The animation is a vertical odometer roll driven by spring physics.",
+ "aesthetic": "Minimal SaaS stat counter — bold, clean, and odometer-animated.",
+ "components_breakdown": [
+  "Counter — exported component accepting start, end, duration, className, fontSize",
+  "Digit — internal component per place value (1, 10, 100, 1000, 10000, 100000) using useSpring",
+  "Number — internal component rendering one of 0-9 in a column, animated via useTransform on y"
+ ],
+ "key_features": [
+  "Odometer-style digit roll animation via Framer Motion useSpring + useTransform",
+  "Configurable start, end, duration, fontSize",
+  "Leading-zero suppression (only renders digits ≥ place value)",
+  "Spring physics for natural number transitions",
+  "tabular-nums for stable digit width"
+ ],
+ "interactions": [
+  "Auto-increments from start to end on mount via setInterval",
+  "Each digit column springs to its target number"
+ ],
+ "when_to_use": [
+  "SaaS landing pages highlighting stats (users, revenue, downloads)",
+  "Dashboard KPI tiles",
+  "Pricing pages with usage counts",
+  "Portfolio metrics"
+ ],
+ "when_not_to_use": [
+  "Apps not using framer-motion (heavy dep for a counter)",
+  "Performance-critical pages with many simultaneous counters",
+  "Apps needing decimal or negative number support (integer-only)"
+ ],
+ "accessibility_notes": "The number is rendered as real DOM text so screen readers will read it, but the rapidly-changing value during animation may be announced in a confusing way. Consider aria-live='off' or a final settled value announcement. No prefers-reduced-motion guard.",
+ "customization_guide": "Pass start, end, duration, fontSize props. Style via className — the text-primary and font-bold are baked in. The font size default is 30 (overridden by prop). The cn helper merges tailwind classes. Note: the duration prop's interaction with the setInterval math means large ranges animate quickly per step.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "tailwind-merge",
+   "clsx"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 108,
+ "tags": [
+  "counter",
+  "odometer",
+  "animation",
+  "framer-motion",
+  "stats",
+  "saas",
+  "marketing",
+  "kpi",
+  "spring",
+  "number"
+ ],
+ "similar_components": [
+  "preetsuthar17/ai-thinking-block",
+  "preetsuthar17/animated-tabs",
+  "preetsuthar17/skeleton"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

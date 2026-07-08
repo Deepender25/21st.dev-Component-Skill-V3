@@ -1,0 +1,92 @@
+{
+ "uid": "quantvansh/components/quantvansh/card-split-accordion",
+ "name": "card-split-accordion",
+ "slug": "card-split-accordion",
+ "author": "quantvansh",
+ "source_path": "components/quantvansh/quantvansh__card-split-accordion.tsx",
+ "url": "https://21st.dev/@quantvansh/components/card-split-accordion",
+ "preview_url": "https://cdn.21st.dev/quantvansh/card-split-accordion/default/preview.1783302676441.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 3,
+ "likes": 0,
+ "bookmarks": 4,
+ "created_at": "2026-06-30T06:39:18.388753",
+ "original_prompt": "A card-split accordion built with motion/react and react-use-measure — opening one card lifts it out, neighbours re-round their borders to feel like separate cards.",
+ "what_it_does": "An accordion where opening an item visually splits the stack into separate cards: the open item gets full 20px radius on all corners and 10px margins, while its immediate neighbours round only the facing corners. The content height is measured via react-use-measure and animated precisely; chevron rotates 180°. Items can be opened one at a time (clicking the open item closes it).",
+ "design_language": "Clean shadcn-token accordion (hsl var background/border/muted-foreground) with bold 14–18px titles, a 24px lucide chevron, and small lucide/react-icons item icons. Border widths and radii are computed per-item based on its position relative to the open index — a subtle 'card split' effect.",
+ "aesthetic": "Minimal shadcn-style accordion that splits into separate cards when opened.",
+ "components_breakdown": [
+  "AccordionApp (default) — top-level list that owns openId state",
+  "AccordionItem — single row with measured height animation, chevron rotation, computed radius/border",
+  "DEFAULT_ITEMS — 5 sample items with icons (HiCursorArrowRipple, Layers, PiHandTap, Send, IoIosTimer)"
+ ],
+ "key_features": [
+  "Per-item radius and border-width computed from position relative to open index (split-card effect)",
+  "Content height measured via react-use-measure for exact framer-motion height animation",
+  "Stiff spring (stiffness 600, damping 50) for snappy expand",
+  "Chevron rotation on toggle",
+  "Single-open mode (clicking open item closes it)",
+  "MotionConfig shares transition across all items"
+ ],
+ "interactions": [
+  "Click header → expands content with spring",
+  "Click open header → collapses",
+  "Chevron rotates 180° on toggle",
+  "Borders/radii of neighbours animate to expose the split"
+ ],
+ "when_to_use": [
+  "FAQ sections that want a more refined feel than a plain accordion",
+  "Feature lists where each item deserves visual breathing room when open",
+  "Pricing or capability breakdowns that benefit from the split-card metaphor",
+  "Docs/table-of-contents panels"
+ ],
+ "when_not_to_use": [
+  "Mobile screens where the margin-on-open wastes vertical space",
+  "Multi-open accordions (this is single-open only)",
+  "Apps not using shadcn HSL CSS variables"
+ ],
+ "accessibility_notes": "Header is a real <button> with aria-expanded correctly bound. The list is wrapped in <ul>/<li> for semantics. Chevron is decorative; no aria-hidden on it. Keyboard support works via native button focus.",
+ "customization_guide": "Items prop accepts an array of {id, title, icon, content}; defaults to 5 sample items about interaction design. The BORDER_WIDTH constant and the radius computation block let you tune the split-card geometry. Spring stiffness/damping in springTransition control the feel. CSS variable names assume shadcn (--background, --border, --foreground, --muted-foreground).",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react",
+   "react-icons",
+   "react-use-measure"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 207,
+ "tags": [
+  "accordion",
+  "faq",
+  "card",
+  "motion",
+  "framer-motion",
+  "shadcn",
+  "spring-animation",
+  "minimalist",
+  "saas",
+  "docs",
+  "interactive",
+  "accessibility"
+ ],
+ "similar_components": [
+  "quantvansh/editable-chip",
+  "rafa-porto/to-do-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

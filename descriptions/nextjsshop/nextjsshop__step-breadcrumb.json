@@ -1,0 +1,87 @@
+{
+ "uid": "nextjsshop/components/nextjsshop/step-breadcrumb",
+ "name": "step-breadcrumb",
+ "slug": "step-breadcrumb",
+ "author": "nextjsshop",
+ "source_path": "components/nextjsshop/nextjsshop__step-breadcrumb.tsx",
+ "url": "https://21st.dev/@nextjsshop/components/step-breadcrumb",
+ "preview_url": "https://cdn.21st.dev/nextjsshop/step-breadcrumb/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A 4-step checkout breadcrumb (Cart, Shipping, Payment, Confirmation) with status-aware dots (complete/current/upcoming), connecting lines between steps, Check icon for completed steps, and a responsive layout that switches to vertical on mobile (<500px) via a window resize listener.",
+ "design_language": "E-commerce checkout progress indicator with green complete states, ring-2 current state, gray-300 upcoming state, and horizontal connecting lines. Vertical layout on mobile via flex-col.",
+ "aesthetic": "minimalist checkout step breadcrumb with status states",
+ "components_breakdown": [
+  "Breadcrumb (default export): nav with aria-label='Progress', renders ordered steps with dots, connecting lines, and step names",
+  "StepBreadcrumbProps: className, steps[] with {id, name, status: 'complete'|'current'|'upcoming'}",
+  "Uses useState + useEffect window resize listener for isMobile (<500px)"
+ ],
+ "key_features": [
+  "Three status types: complete (green filled + Check icon), current (ring-2 green), upcoming (gray ring)",
+  "Connecting line between non-mobile steps (green if complete, gray otherwise)",
+  "Responsive: vertical flex-col on mobile (<500px), horizontal on desktop",
+  "aria-label='Progress' on nav for screen readers",
+  "Check icon (lucide-react) for completed steps",
+  "Step id shows for non-complete steps (e.g., '02', '03')",
+  "scrollbar-hide utility class for overflow on small screens"
+ ],
+ "interactions": [
+  "Display-only breadcrumb — no click handlers",
+  "Window resize triggers re-render with new isMobile state",
+  "Status colors communicate progress visually"
+ ],
+ "when_to_use": [
+  "Checkout flows (Cart -> Shipping -> Payment -> Confirmation)",
+  "Multi-step onboarding wizards",
+  "Form wizards with progress indication",
+  "Account setup flows with discrete steps"
+ ],
+ "when_not_to_use": [
+  "Apps needing clickable steps for navigation (this is display-only)",
+  "Mobile-only apps (the desktop horizontal layout is the primary)",
+  "Steps with complex branching (this is linear)"
+ ],
+ "accessibility_notes": "Nav has aria-label='Progress'. Connecting lines are aria-hidden='true'. Check icon has aria-hidden='true'. Step names are visible text. No role='list' on the <ol> explicitly (browsers infer from <ol>).",
+ "customization_guide": "Pass steps[{id, name, status}] to override the 4 default checkout steps. Adjust status colors via the bg-green-600/border-gray-300 classes. Change the mobile breakpoint (500px) via the checkScreenSize function. Add onClick handlers to make steps clickable.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 103,
+ "tags": [
+  "breadcrumb",
+  "stepper",
+  "checkout",
+  "progress",
+  "lucide-react",
+  "shadcn",
+  "dark-mode",
+  "responsive",
+  "tailwind",
+  "ecommerce"
+ ],
+ "similar_components": [
+  "nextjsshop/filter-chips-breadcrumb",
+  "nextjsshop/tags-breadcrumb"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

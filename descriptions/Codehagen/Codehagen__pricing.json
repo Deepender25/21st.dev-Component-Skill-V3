@@ -1,0 +1,94 @@
+{
+ "uid": "Codehagen/components/Codehagen/pricing",
+ "name": "Pricing",
+ "slug": "pricing",
+ "author": "Codehagen",
+ "source_path": "components/Codehagen/Codehagen__pricing.tsx",
+ "url": "https://21st.dev/@Codehagen/components/pricing",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A three-plan pricing section with a monthly/annual billing toggle that fires a confetti burst from the switch when the user enables annual billing. Each plan card uses NumberFlow to animate the price as currency when toggling tiers, includes a Check-icon feature list, a Popular badge on the flagged plan, and a CTA link styled via shadcn buttonVariants. On desktop, the side plans tilt and scale slightly toward the center one (rotate-y and translate-z) for a 3D perspective effect.",
+ "design_language": "Modern SaaS pricing table — center card pops with primary border + Popular star badge; side cards recede with rotate-y[10deg] and 0.94 scale. Confetti uses HSL CSS variables (--primary, --accent, --secondary, --muted) so it matches the theme. NumberFlow provides smooth tweened price transitions. Framer Motion springs the cards into view with a 1.6s slow spring on scroll-into-view.",
+ "aesthetic": "Modern SaaS marketing pricing section;Stripe-style three-tier layout with a delight moment on annual toggle.",
+ "components_breakdown": [
+  "Pricing — root component, accepts plans array + optional title/description",
+  "PricingPlan — interface for plan shape (name, price, yearlyPrice, period, features, description, buttonText, href, isPopular)",
+  "Annual-billing Switch — shadcn Switch wrapped in Label, fires confetti on enable",
+  "Plan motion.div — framer-motion animated card with 3D tilt and scale on side plans",
+  "NumberFlow price — tweened currency display that animates between monthly and yearly prices"
+ ],
+ "key_features": [
+  "Three-plan responsive grid (1 col mobile, 3 col desktop)",
+  "Monthly/annual billing toggle with confetti burst on annual enable",
+  "NumberFlow animated price tween between billing cycles",
+  "Popular plan badge (star icon + 'Popular' label) on the flagged plan",
+  "3D perspective tilt on side plans (rotate-y, translate-z) on desktop",
+  "Framer Motion spring entrance animation on scroll into view (once)",
+  "Check-icon feature lists per plan",
+  "shadcn buttonVariants for the CTA links with hover ring-offset treatment"
+ ],
+ "interactions": [
+  "Toggle annual billing — fires confetti from switch position and animates prices",
+  "Scroll into view — side plans tilt/scale into a 3D arrangement (desktop only)",
+  "Hover CTA — bg-primary fill + ring offset"
+ ],
+ "when_to_use": [
+  "SaaS pricing pages with monthly/annual billing",
+  "Marketing site conversion sections",
+  "Anywhere a delight moment on annual billing fits the brand",
+  "Three-tier plan comparison layouts"
+ ],
+ "when_not_to_use": [
+  "Pricing pages without an annual discount — the confetti and toggle would mislead",
+  "Apps without framer-motion, canvas-confetti, @number-flow/react, and the useMediaQuery hook installed",
+  "Single-plan or pay-as-you-go pricing models"
+ ],
+ "accessibility_notes": "The Switch is wrapped in a Label and uses Radix semantics so it's keyboard-operable. The confetti is decorative. The 3D tilt and scaling could affect readability for users with low vision — the `isDesktop` guard limits the transform to larger screens. No aria-live for price changes.",
+ "customization_guide": "Provide a `plans` array of PricingPlan objects. Override the title and description props for the section header. The confetti colors pull from HSL CSS variables — restyle by changing those variables. The 3D tilt angles (rotate-y-[10deg], translate-z-[50px]) and entrance spring params are in the motion.div className/transition — tune for stronger or subtler effects. NumberFlow formatter hard-codes `$` prefix — swap for other currencies.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "canvas-confetti",
+   "@number-flow/react",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 214,
+ "tags": [
+  "pricing",
+  "marketing",
+  "saas",
+  "billing-toggle",
+  "confetti",
+  "framer-motion",
+  "number-flow",
+  "3d-perspective",
+  "popular-badge",
+  "landing-page"
+ ],
+ "similar_components": [
+  "Codehagen/hero",
+  "Codehagen/display-cards"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

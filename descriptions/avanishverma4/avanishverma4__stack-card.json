@@ -1,0 +1,88 @@
+{
+ "uid": "avanishverma4/components/avanishverma4/stack-card",
+ "name": "stack-card",
+ "slug": "stack-card",
+ "author": "avanishverma4",
+ "source_path": "components/avanishverma4/avanishverma4__stack-card.tsx",
+ "url": "https://21st.dev/@avanishverma4/components/stack-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-12-18T13:22:02.464133",
+ "original_prompt": null,
+ "what_it_does": "Renders a stack of five image cards where each card behind the front is offset upward, scaled down, and dimmed in brightness. Dragging the top card upward (vertical drag with constraints) moves it to the back of the stack, revealing the next card with a spring animation. Includes a dark/light theme toggle and an SVG grid background.",
+ "design_language": "Card-stack demo: black (dark) or blue-50/white/gray-50 gradient (light) background with a 40x40 SVG grid at 10% opacity. Cards are 320px wide aspect-video with rounded-12px borders and shadow that scales with depth. Front card has cursor-grab and a tilt+rotate while dragging.",
+ "aesthetic": "Tinder-style card stack, modern dating-app demo.",
+ "components_breakdown": [
+  "CardStack (default export): stateful card stack with five image cards, drag-to-cycle, brightness dimming, scale stepping, theme toggle, and grid background"
+ ],
+ "key_features": [
+  "Stack math: each card behind the front has top offset (i * -10%), scale (1 - i * 0.06), and brightness (1 - i * 0.15, min 0.3)",
+  "Drag-to-cycle: dragging the front card up triggers moveToEnd which reorders the array",
+  "Spring physics (stiffness 170, damping 26) on all positional animations",
+  "whileDrag adds scale +0.05 and rotate 2deg for tactile feedback",
+  "zIndex based on position in stack (front = highest)",
+  "Card border color and shadow swap with theme",
+  "Touch-action: none on cards to prevent scroll interference"
+ ],
+ "interactions": [
+  "Drag the top card upward to send it to the back of the stack",
+  "Watch the next card spring to the front",
+  "Toggle dark/light theme from the top-right"
+ ],
+ "when_to_use": [
+  "Dating-app or content-browsing card stacks",
+  "Image carousel alternatives with a tactile swipe feel",
+  "Onboarding or tutorial card sequences",
+  "Anywhere a single-card-focus stack with cycling fits"
+ ],
+ "when_not_to_use": [
+  "Accessibility-strict contexts (no keyboard alternative to drag)",
+  "Apps needing many cards visible at once (only the front is fully legible)",
+  "Pages where drag conflicts with scroll"
+ ],
+ "accessibility_notes": "Cards are <li> elements with drag handlers but no keyboard alternative. No aria-label on the stack. Theme toggle has no aria-label. Images have alt text. The drag-to-cycle is mouse/touch only — keyboard users cannot advance the stack.",
+ "customization_guide": "Replace the initialCards array with your own {id, src, alt} objects. Tweak the offset (10), scaleStep (0.06), dimStep (0.15), and spring stiffness/damping (170/26) to retune the stack feel. The whileDrag rotate (2deg) and scale (+0.05) can be adjusted for more dramatic drag feedback.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 188,
+ "tags": [
+  "card-stack",
+  "carousel",
+  "drag-and-drop",
+  "framer-motion",
+  "dark-mode",
+  "interactive",
+  "image-gallery",
+  "spring",
+  "marketing",
+  "tinder-style",
+  "swipe"
+ ],
+ "similar_components": [
+  "avanishverma4/3d-folder",
+  "avanishverma4/animated-carousel",
+  "avanishverma4/thumbnail-carousel"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

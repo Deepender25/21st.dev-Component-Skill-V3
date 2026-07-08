@@ -1,0 +1,94 @@
+{
+ "uid": "preetsuthar17/components/preetsuthar17/cursor/cursor",
+ "name": "useMouseTracker",
+ "slug": "cursor",
+ "author": "preetsuthar17",
+ "source_path": "components/preetsuthar17/preetsuthar17__cursor__cursor.tsx",
+ "url": "https://21st.dev/@hextaui/components/cursor/cursor",
+ "preview_url": "https://cdn.21st.dev/user_2rWolCuRnJW3DRiuQ5JHrl5kj8a/cursor/default/preview.1746632173614.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 53,
+ "likes": 0,
+ "bookmarks": 44,
+ "created_at": "2025-05-05T03:57:45.384443",
+ "original_prompt": "An animated cursor component that follow the mouse pointer with smooth animations.",
+ "what_it_does": "A custom cursor system exposing MouseTrackerProvider, Pointer, PointerFollower, and useMouseTracker hook. The Provider tracks mouse position relative to its parent element (auto-sets parent position:relative if static) and exposes position/active via context. Pointer renders a fixed-position custom cursor (defaults to MousePointer2 icon) that follows the mouse exactly, hides the native cursor, and animates in/out via Framer Motion. PointerFollower renders a delayed follower element with 9 anchor positions (top/bottom/left/right/center + corners), configurable gap, and spring physics.",
+ "design_language": "Modern custom-cursor system: pointer-events-none absolute elements with z-[9999] (Pointer) and z-[9998] (PointerFollower). Default Pointer uses lucide-react MousePointer2; the follower is fully consumer-customizable. Spring physics defaults: stiffness:500, damping:50, bounce:0.",
+ "aesthetic": "Premium custom cursor — smooth, spring-followed, with anchor-positioned labels.",
+ "components_breakdown": [
+  "MouseTrackerProvider — context provider tracking mouse position relative to parent element",
+  "useMouseTracker — hook returning {position, active, wrapperRef, pointerRef}",
+  "Pointer — fixed-position cursor following mouse exactly (hides native cursor when active)",
+  "PointerFollower — delayed spring-followed element with 9 anchor positions and configurable gap",
+  "Anchor type — 'top'|'top-left'|'top-right'|'bottom'|'bottom-left'|'bottom-right'|'left'|'right'|'center'"
+ ],
+ "key_features": [
+  "Context-based mouse tracking via MouseTrackerProvider",
+  "Auto-sets parent container position:relative if static",
+  "Pointer: follows mouse exactly, hides native cursor",
+  "PointerFollower: spring-delayed follow with 9 anchor positions",
+  "Configurable gap (default 20) and spring transition (stiffness:500, damping:50)",
+  "AnimatePresence for clean enter/exit (scale + opacity)",
+  "Aliases exported: CursorContextType, CursorProviderProps, CursorProps, CursorFollowProps"
+ ],
+ "interactions": [
+  "Mouse move within parent: position updates, Pointer follows exactly, PointerFollower follows with spring",
+  "Mouse leave parent: active=false, Pointer and PointerFollower exit with scale:0 + opacity:0",
+  "Native cursor hidden while Pointer is active"
+ ],
+ "when_to_use": [
+  "Creative agency / portfolio sites wanting a premium custom cursor",
+  "Interactive product showcases with cursor-following labels",
+  "Editorial sites that benefit from a custom cursor experience",
+  "Demo/showcase pages for design libraries"
+ ],
+ "when_not_to_use": [
+  "Mobile/touch-only apps (no cursor to track)",
+  "Accessibility-critical apps (hiding the native cursor hurts usability)",
+  "Apps where users may be confused by a custom cursor",
+  "Apps requiring reduced-motion respect (no prefers-reduced-motion guard)"
+ ],
+ "accessibility_notes": "Significant a11y concern: hiding the native cursor (cursor:none) makes it harder for users with motor impairments to locate the pointer. The custom Pointer is decorative (pointer-events-none). No prefers-reduced-motion guard — the spring animation runs regardless. This pattern should be used sparingly and ideally with a toggle for users who prefer the native cursor.",
+ "customization_guide": "Wrap your app section in <MouseTrackerProvider> and render <Pointer> with a custom child (default MousePointer2 icon). Use <PointerFollower> with align (one of 9 anchors), gap, transition, and any children (typically a label). Style via className and style props. Tune spring physics via the transition prop (default {stiffness:500, damping:50, bounce:0}).",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "clsx",
+   "tailwind-merge",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 245,
+ "tags": [
+  "cursor",
+  "custom-cursor",
+  "mouse-tracking",
+  "framer-motion",
+  "spring",
+  "interactive",
+  "creative",
+  "portfolio",
+  "agency",
+  "context-api"
+ ],
+ "similar_components": [
+  "preetsuthar17/spotlight-card",
+  "preetsuthar17/particles",
+  "preetsuthar17/hover-link-preview"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

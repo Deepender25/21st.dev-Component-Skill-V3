@@ -1,0 +1,89 @@
+{
+ "what_it_does": "Renders a responsive 4-column grid of plan-quota stats cards (Requests, Credits, Storage, API Calls), each showing the metric name, a large value, a Progress bar (Radix ProgressPrimitive) showing the percentage used, and a footer with the percentage and 'X of Y used' label. Bundles inline Card and Progress primitives.",
+ "design_language": "shadcn plan-quota grid: rounded-xl bordered cards, muted-foreground metric names, 2xl values, a 2px-tall Progress bar with bg-primary/20 track and bg-primary indicator (translateX-based fill), and a footer with primary percentage and muted 'X of Y used' label. Uses Radix ProgressPrimitive.",
+ "aesthetic": "Modern SaaS plan-quota dashboard; clean, progress-driven, accessible.",
+ "components_breakdown": [
+  "Stats09 (default export) — 4-column responsive grid of plan-quota cards with Progress bars",
+  "Card / CardHeader / CardTitle / CardDescription / CardAction / CardContent / CardFooter — inline shadcn Card primitives with data-slot attributes",
+  "Progress — inline shadcn Progress on Radix ProgressPrimitive with translateX-based indicator fill",
+  "data — array of 4 quota objects (Requests/Credits/Storage/API Calls) with stat, limit, and percentage"
+ ],
+ "key_features": [
+  "Responsive 1/2/4-column grid (sm:grid-cols-2 lg:grid-cols-4)",
+  "Radix ProgressPrimitive bar with bg-primary/20 track and bg-primary indicator",
+  "translateX-based indicator fill (transform: translateX(-{100-value}%))",
+  "Large 2xl value display",
+  "Footer with primary percentage and muted 'X of Y used' label",
+  "Inline Card and Progress primitives with data-slot attributes",
+  "Hard-coded 4-quota dataset"
+ ],
+ "interactions": [
+  "No interactive behavior — presentational stats grid (Progress is static)"
+ ],
+ "when_to_use": [
+  "Plan-quota dashboards showing usage vs limits",
+  "SaaS billing or settings pages highlighting API/storage usage",
+  "Anywhere a responsive progress-bar stats grid fits"
+ ],
+ "when_not_to_use": [
+  "Production without wiring up real data (data is hard-coded)",
+  "Cases needing animated or interactive progress (the Progress is static)",
+  "Apps with an existing shadcn Card/Progress primitive (use external import instead of inline)"
+ ],
+ "accessibility_notes": "Uses semantic dl/dt/dd for the stat list. The Progress bar is built on Radix ProgressPrimitive which provides role=progressbar and aria-valuenow/min/max. Authors should ensure the percentage is also announced (it is, via the footer text).",
+ "customization_guide": "Edit the data array for your quotas. The inline Card and Progress primitives can be replaced with imports from your shadcn ui/card and ui/progress. The Progress track color (bg-primary/20) and indicator (bg-primary) are hard-coded — edit for custom palettes.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-progress",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 179,
+ "tags": [
+  "stats",
+  "card",
+  "progress",
+  "quota",
+  "grid",
+  "shadcn",
+  "saas",
+  "responsive",
+  "data-slot",
+  "metrics",
+  "radix-ui"
+ ],
+ "similar_components": [
+  "ephraimduncan/stats",
+  "ephraimduncan/stats-2",
+  "ephraimduncan/stats-cards-with-links"
+ ],
+ "uid": "ephraimduncan/components/ephraimduncan/stats-3",
+ "name": "stats-3",
+ "slug": "stats-3",
+ "author": "ephraimduncan",
+ "source_path": "components/ephraimduncan/ephraimduncan__stats-3.tsx",
+ "url": "https://21st.dev/@ephraimduncan/components/stats-3",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-05T19:47:40.894812",
+ "original_prompt": "",
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

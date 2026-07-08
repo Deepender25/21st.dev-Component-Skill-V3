@@ -1,0 +1,84 @@
+{
+ "uid": "voxlet-ui/components/voxlet-ui/tube-light-navbar",
+ "name": "tube-light-navbar",
+ "slug": "tube-light-navbar",
+ "author": "voxlet-ui",
+ "source_path": "components/voxlet-ui/voxlet-ui__tube-light-navbar.tsx",
+ "url": "https://21st.dev/@voxlet-ui/components/tube-light-navbar",
+ "preview_url": "https://cdn.21st.dev/0b1d0c1b-772c-4ab6-a3eb-1f90f48cd97f/default/preview/1737227897892.png",
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 1261,
+ "likes": 35,
+ "bookmarks": 60,
+ "created_at": "2025-01-18T17:58:17.824820",
+ "original_prompt": "Tube light navbar",
+ "what_it_does": "A floating pill navbar that flips between bottom-of-screen on mobile and top-center on desktop. Each nav item shows its label on desktop and an icon on mobile; the active item gets a soft glow + a small tube-light bar above it (rendered with stacked blurred radial divs to fake neon). Active state is animated between items via Framer Motion `layoutId='lamp'`.",
+ "design_language": "Glassmorphic neon nav — bg-background/5 + backdrop-blur-lg + border + shadow-lg pill container. Active item bg-muted with the eponymous 'tube light': a w-8 h-1 bg-primary bar with three layered blur radial divs creating the neon glow halo.",
+ "aesthetic": "floating neon tube-light navbar, mobile-bottom/desktop-top",
+ "components_breakdown": [
+  "NavBar — main fixed container, swaps bottom/top via breakpoint",
+  "Per-item Link — text on md+, icon on mobile, active state styling",
+  "motion.div lamp (layoutId='lamp') — w-full bg-primary/5 + tube-light bar with three blurred halo layers"
+ ],
+ "key_features": [
+  "Responsive: fixed bottom on mobile, top-center on desktop (window.innerWidth < 768 check)",
+  "Spring-animated active indicator with shared layoutId",
+  "Three stacked blurred divs create the neon tube-light glow",
+  "Next.js Link integration",
+  "Lucide icons passed via items prop"
+ ],
+ "interactions": [
+  "Click nav item — updates activeTab, lamp slides via layoutId",
+  "Resize window — re-renders mobile/desktop variants"
+ ],
+ "when_to_use": [
+  "Single-page app navigation with 3–6 items",
+  "Marketing/portfolio sites wanting a focal floating nav",
+  "Anywhere you want a neon-glow active indicator"
+ ],
+ "when_not_to_use": [
+  "Apps with 8+ nav items — pill overflow",
+  "Strictly enterprise aesthetics — the glow is decorative"
+ ],
+ "accessibility_notes": "Nav items use Next.js Link with no explicit aria-current. The active state is purely visual; consider adding `aria-current='page'` for SR users. Mobile icons have no aria-label.",
+ "customization_guide": "Pass `items` array of `{ name, url, icon: LucideIcon }`. The lamp glow intensity is in the blur/size of the three stacked divs — tweak by editing the absolute-positioned children. Container breakpoint (md) is hardcoded.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 86,
+ "tags": [
+  "navbar",
+  "navigation",
+  "framer-motion",
+  "neon",
+  "glassmorphism",
+  "floating",
+  "pill",
+  "active-indicator",
+  "responsive",
+  "layout-animation"
+ ],
+ "similar_components": [
+  "victorwelander/expandable-tabs",
+  "waleedkibhen/spotlight-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

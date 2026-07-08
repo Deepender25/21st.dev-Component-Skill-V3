@@ -1,0 +1,102 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/liquid-crystal-shader",
+ "name": "liquid-crystal-shader",
+ "slug": "liquid-crystal-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__liquid-crystal-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/liquid-crystal-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Raw WebGL2 fragment shader that renders three animated SDF circles smooth-unioned into a liquid blob whose surface glows with a distance-driven rim and a time-shifted cosine palette. Props control animation speed, the three blob radii and the smooth-union K values; a fallback message renders if WebGL2 is unsupported.",
+ "design_language": "Generative SDF liquid aesthetic with a bright rim defined by 1/distance, a smooth-union of three orbiting circles, and a cosine-palette color shift over time. The shader uses #version 300 es GLSL with smooth blending, giving the blobs a metaball-like merging behavior with phosphorescent edges.",
+ "aesthetic": "SDF metaball liquid shader with phosphorescent rim and color shift.",
+ "components_breakdown": [
+  "liquidCrystalShader — exported GLSL ES 3.00 fragment shader string (reusable standalone)",
+  "LiquidCrystalBackground — React component that compiles the shader via raw WebGL2, wires uniforms, handles resize, and renders a fallback message on WebGL2 failure",
+  "Renderer (internal class) — encapsulates program/buffer/uniform setup and per-frame render"
+ ],
+ "key_features": [
+  "GLSL ES 3.00 fragment shader with circle SDFs and opSmoothUnion metaball blending",
+  "Three orbiting blob positions driven by sin/cos of time",
+  "Phosphorescent rim via vec3(0.01 / abs(distance))",
+  "Cosine-palette color shift (0.5 + 0.5 * cos(u_time * 0.5 + uv.xyx + vec3(0,1,2)))",
+  "Configurable speed, radii and smoothK props",
+  "WebGL2-unsupported fallback message overlay",
+  "DPR-aware canvas resize"
+ ],
+ "interactions": [
+  "Window resize updates canvas dimensions (DPR-aware)",
+  "Prop changes (speed, radii, smoothK) re-run the effect and re-instantiate the renderer"
+ ],
+ "when_to_use": [
+  "Generative art backdrops wanting metaball liquid motion",
+  "Tech or science product heroes with a phosphorescent motif",
+  "Portfolio pieces showcasing raw WebGL2 and SDF craft",
+  "Meditation/focus app backgrounds with slow color shifting"
+ ],
+ "when_not_to_use": [
+  "Browsers without WebGL2 support — only a fallback message renders",
+  "Performance-constrained devices where continuous fragment shading is too costly",
+  "Accessibility-critical contexts (no pause control)"
+ ],
+ "accessibility_notes": "The container carries role='region' and aria-label='Liquid crystal shader background', and the fallback message is shown for unsupported browsers. The animation cannot be paused and prefers-reduced-motion is not honored.",
+ "customization_guide": "speed (0.5), radii ([0.2, 0.15, 0.22]) and smoothK ([0.2, 0.25]) are props and trivially tunable. The orbit radius (0.3/0.4/0.35) and angular speeds (0.5/0.7/0.4) live in the shader's mapScene function. Rim brightness (0.01) and palette shift speed (0.5) are inline constants in the shader string.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 197,
+ "tags": [
+  "background-effect",
+  "shader",
+  "webgl2",
+  "sdf",
+  "metaball",
+  "liquid",
+  "generative",
+  "interactive",
+  "dark-mode",
+  "glsl"
+ ],
+ "similar_components": [
+  "dhileepkumargm/liquid-shader",
+  "dhileepkumargm/abstract-glassy-shader",
+  "dhileepkumargm/flowing-waves-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0,1,2)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

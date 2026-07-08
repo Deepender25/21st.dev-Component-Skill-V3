@@ -1,0 +1,103 @@
+{
+ "uid": "rahil1202/components/rahil1202/aether-hero",
+ "name": "aether-hero",
+ "slug": "aether-hero",
+ "author": "rahil1202",
+ "source_path": "components/rahil1202/rahil1202__aether-hero.tsx",
+ "url": "https://21st.dev/@rahil1202/components/aether-hero",
+ "preview_url": "https://cdn.21st.dev/rahil1202/aether-hero/default/preview.1782988323144.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 14,
+ "created_at": "2026-06-30T06:39:18.772681",
+ "original_prompt": "Pre-built shader hero components — Aether hero with WebGL2 fragment shader background and overlay content.",
+ "what_it_does": "A hero section with a WebGL2 fragment shader background that renders a flowing colored pattern (sine-wave x-distortion + polar scene with log-spiral + grid multiplications) over time. The shader is compiled at runtime; the canvas is DPR-aware (cap at 2) and resize-observed. Overlaid: an h1 title, subtitle, optional primary + secondary CTAs (glassmorphic backdrop-blur buttons), all behind an overlay-gradient for readability. Default content is 'Make the impossible feel inevitable.'",
+ "design_language": "Minimal shader hero — Space Grotesk typography, configurable overlay-gradient (default black 60% → 25% → transparent), white text, glassmorphic backdrop-blur+saturate primary CTA with white inner shadow, ghost CTA with hairline border. The shader itself produces a flowing cosmic-aurora pattern.",
+ "aesthetic": "WebGL2 shader-driven hero with glassmorphic CTAs and editorial typography.",
+ "components_breakdown": [
+  "AetherHero (default + named export) — section with shader canvas, overlay gradient, content layer",
+  "DEFAULT_FRAG — inline GLSL fragment shader (sine + polar + grid)",
+  "VERT_SRC — passthrough vertex shader",
+  "compileShader / createProgram — GL helpers",
+  "fit() — DPR-aware canvas sizing with ResizeObserver"
+ ],
+ "key_features": [
+  "WebGL2 fragment shader background with custom GLSL (sine x-distortion + polar scene + grid)",
+  "DPR-aware canvas sizing capped at dprMax (default 2)",
+  "ResizeObserver keeps the shader resolution in sync with the canvas",
+  "Configurable overlay-gradient (default linear-gradient #00000099 → #00000040 → transparent)",
+  "Configurable: title, subtitle, ctaLabel/ctaHref, secondaryCtaLabel/Href, align (left/center/right), maxWidth, textColor, fragmentSource, clearColor, height, ariaLabel",
+  "Glassmorphic primary CTA (backdrop-blur + saturate, white inner shadow) + ghost secondary CTA",
+  "Space Grotesk font imported via @import url in <style jsx global>"
+ ],
+ "interactions": [
+  "Shader animates continuously (no pointer interaction)",
+  "Hover CTAs: visual hover state from backdrop-blur styling"
+ ],
+ "when_to_use": [
+  "Product / portfolio hero sections wanting a living shader background",
+  "Editorial landings with bold typography over an animated canvas",
+  "Anywhere a custom GLSL shader is the brand signature"
+ ],
+ "when_not_to_use": [
+  "Apps without WebGL2 support (no fallback beyond console.error + return)",
+  "Performance-critical mobile pages (fragment shader runs every frame)",
+  "Apps that can't import remote fonts via @import url"
+ ],
+ "accessibility_notes": "Canvas has role='img' and aria-label (default 'Aurora hero background'). Overlay gradient is aria-hidden. Title is in h1. CTAs are real <a> tags. The shader itself is decorative. No prefers-reduced-motion guard — the shader always animates.",
+ "customization_guide": "title, subtitle, ctaLabel/ctaHref, secondaryCtaLabel/Href, align (left/center/right), maxWidth (default 960), overlayGradient, textColor, fragmentSource (override the shader), dprMax, clearColor, height (default '100vh'), ariaLabel, and className are all props. DEFAULT_FRAG is a string constant — replace with your own GLSL. Space Grotesk font import is in the <style jsx global> tag.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 367,
+ "tags": [
+  "hero",
+  "webgl",
+  "shader",
+  "glsl",
+  "background-effect",
+  "marketing",
+  "editorial",
+  "glassmorphism",
+  "typography",
+  "animated",
+  "creative",
+  "portfolio"
+ ],
+ "similar_components": [
+  "rahil1202/light-speed",
+  "rahil1202/aurora-flux",
+  "rahil1202/fire-sphere"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "--primary",
+    "format": "css-var",
+    "role": "theme-token"
+   }
+  ],
+  "customizable_via": [
+   "css-variables",
+   "props"
+  ],
+  "customization_notes": "Uses CSS variables (--primary). Override these in your globals.css to recolor. Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 1
+ }
+}

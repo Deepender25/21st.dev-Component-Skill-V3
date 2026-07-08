@@ -1,0 +1,111 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/retrying",
+ "name": "retrying",
+ "slug": "retrying",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__retrying.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/retrying",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/retrying/default/preview.1758728624928.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/retrying/default/video.1758728624928.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 35,
+ "created_at": "2025-09-24T15:26:32.396509",
+ "original_prompt": null,
+ "what_it_does": "A full-screen hero that overlays a per-character animated headline ('Retrying Digital') and a paragraph on top of a Three.js wireframe plane mesh. The plane's vertex shader warps the mesh near the mouse cursor and pulses with a sine wave over time, giving a gravitational-mesh backdrop that bends toward the cursor.",
+ "design_language": "Editorial tech aesthetic with a wireframe topographic mesh rendered in additive blending (dark) or normal blending (light). Headline uses tracking-tight bold sans on white/dark background with a soft text-shadow glow.",
+ "aesthetic": "Sci-fi / data-viz hero with a touchable mesh.",
+ "components_breakdown": [
+  "GravitationalMeshHero (default export): composes the canvas and animated headline",
+  "MeshCanvas: Three.js scene with a 40x40 PlaneGeometry, ShaderMaterial (vertex warps z by mouse distance + time, fragment colors by intensity), wireframe + transparent rendering",
+  "Inline GLSL: vertex shader with uTime/uMouse uniforms and a fragment shader that scales color by vIntensity"
+ ],
+ "key_features": [
+  "Mouse-reactive vertex displacement via smoothstep on mouse distance",
+  "Wireframe + additive blending in dark mode for a glowing mesh look",
+  "Per-character framer-motion headline cascade",
+  "prefers-color-scheme aware color (0xa0a0ff dark / 0x404080 light) and blending mode",
+  "Lerp-smoothed mouse uniform for fluid warp tracking"
+ ],
+ "interactions": [
+  "Mouse move lerps uMouse uniform to bend the wireframe mesh toward the cursor",
+  "Headline letters fade up sequentially after a 1.5s delay",
+  "Window resize updates camera aspect and renderer size"
+ ],
+ "when_to_use": [
+  "Tech / data / infrastructure product heroes wanting an interactive backdrop",
+  "Pages where 'cinematic' mouse-reactive motion is the central hook",
+  "Dark-mode-first editorial launches"
+ ],
+ "when_not_to_use": [
+  "Pages where prefers-reduced-motion must be honored (motion is constant)",
+  "Mobile-only contexts where mouse tracking is moot",
+  "Performance-constrained pages (50x50 wireframe plane re-renders each frame)"
+ ],
+ "accessibility_notes": "Headline is a semantic h1 and the paragraph uses p, but the canvas has no role or aria-label. Wireframe motion may be distracting for users sensitive to movement.",
+ "customization_guide": "Swap the headline string in MeshCanvas's headline variable and the paragraph text. Adjust the vertex shader's warp strength (3.0) or mouse falloff (5.0) to retune the gravitational effect. Change uColor hex values for light/dark mode theming.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 150,
+ "tags": [
+  "hero",
+  "three-js",
+  "shader",
+  "wireframe",
+  "interactive",
+  "mouse-tracking",
+  "dark-mode",
+  "framer-motion",
+  "marketing",
+  "data-viz"
+ ],
+ "similar_components": [
+  "dhileepkumargm/crystal-forge-hero",
+  "dhileepkumargm/living-fluid-hero",
+  "dhileepkumargm/aurora-flow-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "text-slate-300",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "text-slate-600",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "text-slate-900",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes"
+  ],
+  "customization_notes": "Uses Tailwind color classes (text-slate-300, text-slate-600, text-slate-900). Find/replace these strings in the source.",
+  "color_count_detected": 3
+ }
+}

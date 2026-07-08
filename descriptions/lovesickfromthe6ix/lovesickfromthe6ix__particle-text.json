@@ -1,0 +1,121 @@
+{
+ "uid": "lovesickfromthe6ix/components/lovesickfromthe6ix/particle-text",
+ "name": "particle-text",
+ "slug": "particle-text",
+ "author": "lovesickfromthe6ix",
+ "source_path": "components/lovesickfromthe6ix/lovesickfromthe6ix__particle-text.tsx",
+ "url": "https://21st.dev/@Scottclayton3d/components/particle-text",
+ "preview_url": "https://cdn.21st.dev/lovesickfromthe6ix/particle-text/default/preview.1756677757262.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 112,
+ "likes": 0,
+ "bookmarks": 480,
+ "created_at": "2025-08-31T14:14:22.929444",
+ "original_prompt": null,
+ "what_it_does": "A WebGL particle-text component that samples an offscreen canvas rendering of arbitrary text to spawn thousands of particles, each springing back to its target position with mouse repulsion or attraction. A second framebuffer pass applies bloom, chromatic aberration, film grain, and vignette for cinematic post-processing. Clicking spawns an explosion of 120 short-lived particles and shoves nearby ones outward.",
+ "design_language": "Neon particle-typography: configurable primary/secondary/accent/glow/core RGB colors blended per-particle, multi-pass bloom with bright-pass, chromatic aberration via direction-based UV offset, film grain, and vignette. Default palette is indigo→purple with cyan glow and white core.",
+ "aesthetic": "Cinematic WebGL particle-text with mouse physics and explosion-on-click.",
+ "components_breakdown": [
+  "ParticleText: main exported component managing WebGL programs, framebuffer, particle array, mouse state, and animation loop",
+  "vertexShaderSource/fragmentShaderSource: GLSL for particle rendering with multi-layer glow and mouse-distance color shift",
+  "postVertexShader/postFragmentShader: GLSL for fullscreen-quad post with 9x9 gaussian bloom, bright-pass, chromatic aberration, grain, vignette",
+  "createParticlesFromText: samples an offscreen text-rendering canvas to spawn target-positioned particles",
+  "updateParticle: spring-back + mouse-force physics with friction"
+ ],
+ "key_features": [
+  "Text-to-particles via offscreen canvas pixel sampling",
+  "Spring-back physics with friction and configurable mouse force",
+  "Attract or repel interaction modes",
+  "Multi-pass framebuffer bloom (9x9 gaussian + bright-pass)",
+  "Chromatic aberration, film grain, and vignette post-processing",
+  "Click to spawn 120-particle explosion and shove nearby particles",
+  "Configurable primary/secondary/accent/glow/core colors",
+  "FPS counter and particle count state",
+  "Responsive resize that rebuilds particles from text"
+ ],
+ "interactions": [
+  "Move mouse to repel (or attract) nearby particles",
+  "Click to spawn an explosion of particles at cursor and shove nearby text particles outward",
+  "Particles spring back to their target positions after disturbance"
+ ],
+ "when_to_use": [
+  "Hero text for creative agency or portfolio sites",
+  "Event or product launch reveals wanting a wow moment",
+  "Interactive brand statements on landing pages",
+  "WebGL skill showcases for shader-author portfolios"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained mobile contexts (thousands of particles + post passes)",
+  "Accessibility-critical pages (text is rendered to canvas; not screen-reader accessible)",
+  "Pages where the text must remain readable at all times"
+ ],
+ "accessibility_notes": "The visible text is rendered entirely as WebGL particles; screen readers see only the canvas element. Provide an offscreen semantic heading with the same text for accessibility. No reduced-motion guard; particle motion may cause discomfort.",
+ "customization_guide": "Pass text, particleSize, animationSpeed, mouseForce, interactionMode ('attract'/'repel'), fontSize, fontFamily, and color RGB tuples (primaryColor, secondaryColor, accentColor, glowColor, coreColor). Use hexToRGB helper to convert hex strings to [r,g,b] arrays.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 737,
+ "tags": [
+  "particles",
+  "text",
+  "webgl",
+  "shader",
+  "glsl",
+  "bloom",
+  "chromatic-aberration",
+  "interactive",
+  "mouse",
+  "physics",
+  "explosion",
+  "background-effect"
+ ],
+ "similar_components": [
+  "lovesickfromthe6ix/shader-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#00f5ff",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#667eea",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#764ba2",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(1.1,0.95,1.05)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#00f5ff, #667eea, #764ba2). Find/replace in source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 4
+ }
+}

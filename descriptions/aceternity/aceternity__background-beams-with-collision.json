@@ -1,0 +1,130 @@
+{
+ "uid": "aceternity/aceternity/background-beams-with-collision",
+ "name": "BackgroundBeamsWithCollision",
+ "slug": "background-beams-with-collision",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__background-beams-with-collision.tsx",
+ "url": "https://21st.dev/@aceternity/components/background-beams-with-collision",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/background-beams-with-collision.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/background-beams-with-collision.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 412,
+ "likes": 15,
+ "bookmarks": 242,
+ "created_at": "2024-12-03T09:03:49.42721",
+ "original_prompt": "Exploding beams in the background",
+ "what_it_does": "Animates 7 vertical beams (configurable initialX, translateX, duration, repeatDelay, delay, className) falling from -200px to 1800px. Each beam checks for collision with a bottom container every 50ms; on collision, an Explosion (20 random-direction spans + a horizontal indigo blur bar) renders at the impact point, then the beam key remounts to restart its cycle.",
+ "design_language": "Cinematic beam-fall + collision explosion effect — 1px-wide indigo→purple→transparent gradient beams falling through a white→neutral-100 (dark: neutral-950→neutral-800) gradient container. The Explosion is 20 small motion.span particles in random directions (40/-50 ranges) plus a horizontal indigo blur bar.",
+ "aesthetic": "Beam collision explosion, dramatic hero.",
+ "components_breakdown": [
+  "BackgroundBeamsWithCollision — main wrapper with parentRef + containerRef + 7-beam config array",
+  "CollisionMechanism (forwardRef) — per-beam motion.div falling + 50ms collision check + Explosion on hit",
+  "Explosion — 20 random-direction motion.span particles + horizontal indigo blur bar",
+  "Bottom container — bg-neutral-100 absolute bottom-0 with layered box-shadow as the collision floor"
+ ],
+ "key_features": [
+  "7 configurable beams (initialX, translateX, duration, repeatDelay, delay, className)",
+  "50ms collision interval checking beamRect.bottom >= containerRect.top",
+  "Explosion: 20 random-direction spans (x: -40 to 40, y: -50 to -10) + horizontal indigo blur bar",
+  "Beam key remounts after 2s delay to restart cycle",
+  "Layered box-shadow on the collision floor for depth",
+  "Gradient container bg-gradient-to-b from-white to-neutral-100 (dark: neutral-950 to neutral-800)"
+ ],
+ "interactions": [
+  "Beams continuously fall and explode on hitting the bottom",
+  "No user interaction — purely ambient"
+ ],
+ "when_to_use": [
+  "Hero section backgrounds wanting cinematic falling-beam motion with collisions",
+  "Tech or AI product launch pages",
+  "Sections where the explosion-on-impact reinforces 'energy' or 'physics' theme"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages — 7 falling beams + collision polling + explosions is GPU/CPU heavy",
+  "Light-mode pages with light text (the container gradient is tuned for dark canvas)",
+  "Sections requiring reduced-motion (no guard)"
+ ],
+ "accessibility_notes": "Purely decorative beams + explosions with no ARIA. pointer-events-none on the beams. The 50ms collision interval runs continuously and will drain battery. No prefers-reduced-motion guard.",
+ "customization_guide": "Extend the beams[] array with more entries (initialX, translateX, duration, repeatDelay, delay, className). Tune the Explosion span direction ranges (directionX -40 to 40, directionY -50 to -10) and the indigo blur bar. The collision check interval (50ms) and beam remount delay (2s) are tunable. Recolor via the beam gradient (from-indigo-500 via-purple-500 to-transparent).",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 259,
+ "tags": [
+  "background-effect",
+  "beams",
+  "collision",
+  "explosion",
+  "framer-motion",
+  "cinematic",
+  "dark-mode",
+  "marketing",
+  "tailwind",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/background-beams",
+  "aceternity/pulse-beams",
+  "aceternity/shooting-stars"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "rgba(34,42,53,0.04)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(34,42,53,0.06)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(34,42,53,0.08)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "from-indigo-500",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "to-purple-500",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "via-indigo-500",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "via-purple-500",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes"
+  ],
+  "customization_notes": "Uses Tailwind color classes (bg-neutral-100, from-indigo-500, from-neutral-950, to-neutral-100, to-neutral-800). Find/replace these strings in the source.",
+  "color_count_detected": 7
+ }
+}

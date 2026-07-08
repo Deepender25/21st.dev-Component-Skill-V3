@@ -1,0 +1,105 @@
+{
+ "uid": "larsen66/components/larsen66/animated-sparkline",
+ "name": "animated-sparkline",
+ "slug": "animated-sparkline",
+ "author": "larsen66",
+ "source_path": "components/larsen66/larsen66__animated-sparkline.tsx",
+ "url": "https://21st.dev/@reapollo/components/animated-sparkline",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 27,
+ "likes": 0,
+ "bookmarks": 53,
+ "created_at": "2025-09-12T14:10:10.468629",
+ "original_prompt": "Here is expand on hover ",
+ "what_it_does": "Exports two components: `Sparkline` — a memoized SVG sparkline that draws a sharp or smooth path from a `data` array with optional glow, endpoint dot, and a left-to-right reveal animation driven by an SVG `<animate>` on a clipPath rect; and `AnimatedSparkline` — a wrapped card variant that shows a label, last value (formatted via Intl.NumberFormat), a trend percentage with arrow icon and NumberFlow tween, and the Sparkline below. Positive deltas use Radix green colors; negative use Radix red.",
+ "design_language": "Radix Colors / Linear-style metric card: rounded-[13px] border border-neutral-200 bg-white p-3 shadow-md, mono uppercase micro-labels, tabular-nums values, and a smooth colored sparkline with glow. The reveal animation uses an SVG `<animate>` with cubic-bezier easing (0.25 1 0.5 1) for a 980ms sweep.",
+ "aesthetic": "Animated metric card with smooth sparkline and tweened trend percentage.",
+ "components_breakdown": [
+  "Sparkline — memoized SVG with sharp/smooth curve, optional glow, optional endpoint dot, fade mask, and clipPath reveal animation",
+  "AnimatedSparkline — wrapped card with label, formatted last value, trend arrow + NumberFlow percentage, and Sparkline below",
+  "getSparkCoordinates — maps data values to SVG x/y coordinates with padding",
+  "buildSharpSparkPath / buildSmoothSparkPath — path builders (smooth uses Catmull-Rom-style control points)",
+  "getVisibleSparkPoints — downsamples to ~18 points for sharp curves",
+  "SPARK_COLORS — Radix green/red scales (3, 4, 9, 11)",
+  "formatSparklineValue — Intl.NumberFormat with optional prefix/suffix"
+ ],
+ "key_features": [
+  "Sharp or smooth curve (Catmull-Rom-style control points for smooth)",
+  "Optional glow (two blurred paths behind the main stroke)",
+  "Optional endpoint dot with drop-shadow",
+  "SVG `<animate>` left-to-right reveal (980ms cubic-bezier)",
+  "Fade mask so the start of the line fades in",
+  "AnimatedSparkline wrapper shows last value, trend %, and arrow",
+  "NumberFlow tween for the trend percentage",
+  "Positive/negative color coding via Radix green/red",
+  "Configurable value format, prefix, suffix",
+  "replayKey prop to re-trigger animation"
+ ],
+ "interactions": [
+  "On mount, the sparkline sweeps in left-to-right over 980ms",
+  "NumberFlow tweens the trend percentage from 0 to the value",
+  "Change replayKey to replay the animation"
+ ],
+ "when_to_use": [
+  "Dashboard metric cards with trend sparklines",
+  "Analytics widgets showing a single KPI over time",
+  "Stock or crypto price cards",
+  "Anywhere a small animated sparkline with trend % is needed"
+ ],
+ "when_not_to_use": [
+  "Apps without @number-flow/react and @phosphor-icons/react installed",
+  "Charts needing axes, legends, or tooltips (this is a tiny sparkline)",
+  "Apps targeting very old browsers without SVG animate support"
+ ],
+ "accessibility_notes": "Sparkline has role='img' and ariaLabel. AnimatedSparkline exposes the trend % via NumberFlow (which has its own aria-live). The arrow icon has aria-hidden. Color is supplemented by arrow direction (up/down) so colorblind users can tell trend.",
+ "customization_guide": "Pass `data` (array of {label, value}), optional `label`, `curve` (sharp/smooth), `showValue`, `trendPercent`, `valueFormat`, `valuePrefix`, `valueSuffix`, `replayKey`, `height`, `width`. Tweak the sparklineAnimationTiming (980ms cubic-bezier) for slower/faster reveal.",
+ "dependencies": {
+  "runtime": [
+   "@number-flow/react",
+   "@phosphor-icons/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 427,
+ "tags": [
+  "sparkline",
+  "chart",
+  "metric",
+  "dashboard",
+  "svg",
+  "animation",
+  "number-flow",
+  "trend",
+  "radix-colors",
+  "statistics"
+ ],
+ "similar_components": [
+  "larsen66/animated-sparkline/sparkline"
+ ],
+ "variants": [
+  {
+   "uid": "larsen66/larsen66__animated-sparkline__sparkline",
+   "author": "larsen66",
+   "name": "animated-sparkline",
+   "slug": "animated-sparkline",
+   "url": "https://21st.dev/@reapollo/components/animated-sparkline/sparkline",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 1
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

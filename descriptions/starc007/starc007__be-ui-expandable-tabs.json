@@ -1,0 +1,92 @@
+{
+ "uid": "starc007/components/starc007/be-ui-expandable-tabs",
+ "name": "be-ui-expandable-tabs",
+ "slug": "be-ui-expandable-tabs",
+ "author": "starc007",
+ "source_path": "components/starc007/starc007__be-ui-expandable-tabs.tsx",
+ "url": "https://21st.dev/@starc007/components/be-ui-expandable-tabs",
+ "preview_url": "https://cdn.21st.dev/larsen66/be-ui-expandable-tabs/default/preview.1782311957848.png",
+ "video_url": "https://cdn.21st.dev/larsen66/be-ui-expandable-tabs/default/video.1782311957848.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 22,
+ "created_at": "2026-06-24T14:33:37.316734",
+ "original_prompt": "",
+ "what_it_does": "A bottom-docked tab bar that expands upward into a content panel when a tab is selected, morphing the shell's width/height to fit. Clicking an active tab closes the panel. Each tab's label width is pre-measured so the active tab can grow to fit icon+label without reflow flicker.",
+ "design_language": "iOS-segmented-control meets Notion sidebar: a rounded-26px card with a tab bar pinned at the bottom. The shell springs open/closed; the active tab's label unfurls with blur clearing while content slides in from above with a y+scale+blur settle.",
+ "aesthetic": "Morphing segmented tab panel for compact surfaces.",
+ "components_breakdown": [
+  "ExpandableTabs — main component managing active id, size measurement, panel",
+  "Hidden sizer — measures all label widths upfront so animations are stable",
+  "Active content slot — AnimatePresence-driven panel with enter/center/exit variants",
+  "Tab bar — role=tablist with per-tab width animation",
+  "useContentSize + useLabelWidths — internal measurement hooks via ResizeObserver"
+ ],
+ "key_features": [
+  "Controlled or uncontrolled value with onValueChange",
+  "Pre-measured label widths eliminate animation reflow",
+  "Active tab grows horizontally to fit icon+label",
+  "Click active tab again to collapse",
+  "Escape and outside-pointer-down close the panel",
+  "Reduced-motion falls back to opacity-only content transitions",
+  "aria-selected, role=tab/tablist, aria-label per tab"
+ ],
+ "interactions": [
+  "Click a tab activates it and expands the panel",
+  "Click active tab collapses",
+  "Escape or outside click closes",
+  "Tab label unfurls on activation"
+ ],
+ "when_to_use": [
+  "Mobile-style bottom tab navigation",
+  "Compact toolbars with detail-on-demand",
+  "Settings panels with section switching",
+  "Anywhere morph between collapsed/expanded nav is desired"
+ ],
+ "when_not_to_use": [
+  "Top-level page nav with always-visible labels",
+  "Pages where the morph adds unnecessary height"
+ ],
+ "accessibility_notes": "Uses role=tablist with role=tab and aria-selected; tabs have aria-label. No arrow-key navigation between tabs is implemented (click/Escape only). Outside-click listener is on document pointerdown.",
+ "customization_guide": "Pass items=[{id,label,icon,content}]. Drive value via props for controlled use. Override styles via classNames (root/panel/bar/tab/activeTab/icon/label/pill). Content must be width-stable for the sizer to measure correctly.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 562,
+ "tags": [
+  "tabs",
+  "segmented-control",
+  "morph",
+  "framer-motion",
+  "tailwind",
+  "saas",
+  "shared-layout",
+  "ios",
+  "reduced-motion",
+  "design-system",
+  "bottom-dock"
+ ],
+ "similar_components": [
+  "starc007/beui-tabs",
+  "starc007/be-ui-expanable-action-bar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

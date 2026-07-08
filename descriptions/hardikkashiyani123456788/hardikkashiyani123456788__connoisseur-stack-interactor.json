@@ -1,0 +1,88 @@
+{
+ "uid": "hardikkashiyani123456788/components/hardikkashiyani123456788/connoisseur-stack-interactor",
+ "name": "connoisseur-stack-interactor",
+ "slug": "connoisseur-stack-interactor",
+ "author": "hardikkashiyani123456788",
+ "source_path": "components/hardikkashiyani123456788/hardikkashiyani123456788__connoisseur-stack-interactor.tsx",
+ "url": "https://21st.dev/@hardikkashiyani123456788/components/connoisseur-stack-interactor",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A food/menu showcase where hovering a list item on the left swaps the right-side SVG image through a different clip-path mask (food silhouette, hexagons, or 3x3 pixel grid). Each clip-path's individual paths animate in/out via GSAP: random stagger expo.out scale-up on entry, sine breath while idle, and edge-staggered expo.in collapse on exit. Default items are burgers, desserts, and waffles.",
+ "design_language": "Editorial food-menu aesthetic — oversized black uppercase headlines with text-stroke for inactive items, orange active numbers, large blurred orange glow behind the SVG image. The SVG clipPaths themselves are geometric abstractions (horizontal food silhouette, hex tiles, 3×3 rounded square grid).",
+ "aesthetic": "Restaurant menu / culinary editorial",
+ "components_breakdown": [
+  "Component: Container with left menu list (numbers + names) and right SVG image area; manages activeIndex and per-item createLoop timelines",
+  "createLoop: Builds a GSAP timeline with three phases — stagger-in (random, expo.out), idle breath (sine.inOut yoyo), stagger-out (edges, expo.in)",
+  "SVG defs: Three clipPath variants (clip-original: food silhouette paths; clip-hexagons: 6 rounded rects; clip-pixels: 3×3 grid of rx=4 rects)",
+  "defaultItems: 3 food entries (Gourmet Burgers, Fresh Desserts, Artisan Waffles)"
+ ],
+ "key_features": [
+  "Three distinct clipPath masks: food silhouette, hex tiles, 3×3 pixel grid",
+  "GSAP timeline per item: stagger-in → idle breath → stagger-out, repeating",
+  "Per-path scale animation with transformOrigin 50% 50%",
+  "Random-stagger entry, center-stagger breath, edge-stagger exit",
+  "Active item number turns orange and scales 110%",
+  "Active item headline fully opaque and translate-x-4; inactive are 40% opacity with dark-mode text-stroke",
+  "Background blurred orange glow (120px blur) behind image",
+  "Dark mode support (bg-[#050505], zinc text colors)",
+  "Master timeline killed and rebuilt on item change"
+ ],
+ "interactions": [
+  "Hover a menu item swaps active image and clip-path, starts new GSAP loop",
+  "Mouse enter triggers entry stagger; auto-cycles through phases",
+  "Active item number enlarges and turns orange"
+ ],
+ "when_to_use": [
+  "Restaurant / café menu showcase pages",
+  "Editorial product galleries where each item has a distinct visual mask",
+  "Portfolio pieces demonstrating GSAP + SVG clip-path interplay"
+ ],
+ "when_not_to_use": [
+  "Apps without GSAP installed",
+  "Apps needing keyboard navigation (hover-only)",
+  "Mobile-first — touch has no hover state, menu would be unusable"
+ ],
+ "accessibility_notes": "Menu items are <li> with cursor-pointer but no role=button, tabindex, or keyboard handler — hover-only interaction is not keyboard accessible. Active state is conveyed visually only. Images have alt-less img tags inside SVG (using href, not alt).",
+ "customization_guide": "Pass an items prop with { num, name, clipId, image }[]. Add new clipPaths in the SVG defs and reference them via clipId. Tweak GSAP durations and staggers in createLoop. Adjust colors via the Tailwind classes (orange-500, zinc-500, etc.).",
+ "dependencies": {
+  "runtime": [
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 200,
+ "tags": [
+  "menu",
+  "showcase",
+  "gsap",
+  "svg-clip-path",
+  "stagger",
+  "editorial",
+  "food",
+  "hover-animation",
+  "restaurant",
+  "creative-agency"
+ ],
+ "similar_components": [
+  "hari/reveal-images"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

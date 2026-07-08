@@ -1,0 +1,80 @@
+{
+ "uid": "designali-in/components/designali-in/fire-ball",
+ "name": "fire-ball",
+ "slug": "fire-ball",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__fire-ball.tsx",
+ "url": "https://21st.dev/@aliimam/components/fire-ball",
+ "preview_url": "https://cdn.21st.dev/designali-in/fire-ball/default/preview.1760109198857.png",
+ "video_url": "https://cdn.21st.dev/designali-in/fire-ball/default/video.1760109198857.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 2,
+ "likes": 0,
+ "bookmarks": 50,
+ "created_at": "2025-10-10T15:13:22.760037",
+ "original_prompt": "Fire ball mouse pointer action with props",
+ "what_it_does": "Renders a canvas with a 'fire ball' that smoothly follows the cursor (lerp via followStrength) and emits particle trails that drift upward, shrink, and respawn. An SVG gooey filter (gaussian blur + color matrix) merges the ball and particles into a metaball blob, with optional 'xor' compositing for extra gooey overlap. The component is devicePixelRatio-aware, can fill the viewport or its parent, and exposes many tuning props (colors, blur, blob/particle radii, particleCount, followStrength, fullScreen).",
+ "design_language": "Gooey metaball trail aesthetic with a default red/blue/green particle palette and a blue ball. The SVG gooey filter gives the trail a liquid, lava-lamp quality while the ball stays solid.",
+ "aesthetic": "Gooey cursor trail / fire-ball effect.",
+ "components_breakdown": [
+  "FireBall: stateful canvas component owning the particle array, the smoothed pointer position, and the rAF loop",
+  "SVG gooey filter: feGaussianBlur + feColorMatrix produce the metaball merge; unique ID per instance via useId",
+  "Particle: {x, y, r, color, vx, vy, life} with resetParticle for respawn",
+  "render loop: lerps accelRef toward posRef, draws the ball, then draws/shrinks/respawns particles"
+ ],
+ "key_features": [
+  "Cursor-following ball with configurable followStrength lerp",
+  "Particle trail drifts upward, shrinks, and respawns on life/radius expiry",
+  "SVG gooey filter (gaussian blur + color matrix) merges ball and particles",
+  "Optional 'xor' composite operation for extra gooey overlap",
+  "devicePixelRatio-aware canvas sizing",
+  "Configurable colors, blur, blobRadius, particleRadiusRange, particleCount, followStrength, fullScreen, ballColor, background, useXorComposite",
+  "Unique filter ID per instance via useId to avoid collisions",
+  "Canvas pointer-events:none so the effect doesn't intercept input"
+ ],
+ "interactions": [
+  "Move the pointer to drag the ball and spawn the particle trail"
+ ],
+ "when_to_use": [
+  "Hero backgrounds that need a tactile cursor-trail effect",
+  "Creative landing pages emphasizing interactivity",
+  "Demo screens for metaball / gooey effects"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices (per-frame particle iteration plus SVG filter)",
+  "Sections where the cursor-following would distract from content"
+ ],
+ "accessibility_notes": "The wrapper SVG is aria-hidden and the canvas is aria-hidden with pointer-events:none, which is good practice for a decorative effect. The component runs continuously with no prefers-reduced-motion guard.",
+ "customization_guide": "Tune colors, background, blur, blobRadius, ballColor, particleRadiusRange, useXorComposite, particleCount, followStrength, fullScreen, className, and style via props. The gooey filter constants (blur stdDeviation, color matrix) are also prop-driven via blur.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 228,
+ "tags": [
+  "canvas",
+  "background-effect",
+  "particle-system",
+  "interactive",
+  "mouse-tracking",
+  "gooey",
+  "metaballs",
+  "animation",
+  "cursor-effect",
+  "hero"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

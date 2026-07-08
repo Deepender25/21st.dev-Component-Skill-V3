@@ -1,0 +1,106 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/dynamic-waveform",
+ "name": "dynamic-waveform",
+ "slug": "dynamic-waveform",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__dynamic-waveform.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/dynamic-waveform",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/dynamic-waveform/default/preview.1756395552734.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/dynamic-waveform/default/video.1756395552734.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 39,
+ "created_at": "2025-08-28T15:39:12.798665",
+ "original_prompt": null,
+ "what_it_does": "A memoized full-viewport Three.js shader that paints a glowing multi-harmonic waveform: the fragment shader sums up to 8 sine waves of increasing frequency and decreasing amplitude, offsets the y position, and renders a thin bright line plus a wider glow around it. The mouse's y position distorts the wave via u_mouse_distortion, and props expose color1, color2, complexity, amplitude, frequency, mouseDistortion and speed.",
+ "design_language": "Audio-visualizer aesthetic with a black background, a thin bright waveform line, a wider glow and a per-color mix between two configurable colors. A small random noise overlay adds a subtle film-grain texture.",
+ "aesthetic": "Music / AV / EQ-visualizer shader background.",
+ "components_breakdown": [
+  "ShaderCanvas (memoized default): full-viewport fixed container that owns the Three.js scene",
+  "Inline GLSL vertex + fragment shaders: for-loop sums sine waves (frequency * i, amplitude / i), smoothstep defines line + glow, mix() applies the color gradient, random() adds noise"
+ ],
+ "key_features": [
+  "Up to 8 summed sine harmonics (u_complexity breaks the loop)",
+  "Mouse-y distortion multiplier per harmonic (u_mouse_distortion * i)",
+  "Thin bright line + wider glow (two smoothstep passes)",
+  "Two-color gradient mix based on y position",
+  "Random film-grain noise overlay",
+  "Separate useEffect syncs props -> uniforms on every prop change"
+ ],
+ "interactions": [
+  "Mouse-y distorts each harmonic progressively",
+  "Window resize updates renderer size and u_resolution",
+  "Waveform continuously animates over time"
+ ],
+ "when_to_use": [
+  "Music / podcast / AV product heroes wanting an EQ vibe",
+  "Backgrounds for audio-focused marketing pages",
+  "Showcases of multi-harmonic shader synthesis"
+ ],
+ "when_not_to_use": [
+  "Reading-focused pages where continuous motion distracts",
+  "Mobile contexts where per-pixel 8-harmonic sums are costly",
+  "Light-themed pages (canvas is opaque black)"
+ ],
+ "accessibility_notes": "The canvas has no role or aria-label; treat as decorative. Continuous motion is not reduced-motion aware.",
+ "customization_guide": "Pass color1/color2 (hex), complexity (1-8 harmonics), amplitude, frequency, mouseDistortion and speed props. Edit the lineW (0.01) and glowW (0.1) for thinner/thicker line and glow. Adjust the noise overlay (0.05) for more/less grain.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 195,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "waveform",
+  "audio",
+  "eq",
+  "interactive",
+  "mouse-tracking",
+  "generative-art",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "dhileepkumargm/music-player-card",
+  "dhileepkumargm/interactive-waves",
+  "dhileepkumargm/digital-glitch"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#4444ff",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ff4444",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#4444ff, #ff4444). Find/replace in source.",
+  "color_count_detected": 2
+ }
+}

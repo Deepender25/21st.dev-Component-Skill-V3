@@ -1,0 +1,102 @@
+{
+ "uid": "sean0205/components/sean0205/kanban",
+ "name": "kanban",
+ "slug": "kanban",
+ "author": "sean0205",
+ "source_path": "components/sean0205/sean0205__kanban.tsx",
+ "url": "https://21st.dev/@reui/components/kanban",
+ "preview_url": "https://cdn.21st.dev/sean0205/kanban/default/preview.1751434599072.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-07-02T05:37:27.763737",
+ "original_prompt": null,
+ "what_it_does": "A fully composable Trello-style Kanban board built on @dnd-kit that supports dragging items between columns, reordering items inside a column, and reordering the columns themselves. The Kanban root maintains a Record<columnId, T[]> value and emits changes through onValueChange, while an optional onMove callback lets consumers handle moves themselves (and disables live cross-column reordering). Includes dedicated handles for both columns and items, an overlay that mirrors the dragged element's dimensions, and keyboard-driven sorting via sortableKeyboardCoordinates.",
+ "design_language": "Headless-composable design — the components render semantic divs with data-slot attributes and minimal default styling (a sm:grid-cols-3 board, opacity-50 dragging state, hover-revealed column handle). All visual chrome is left to the consumer; the library only provides the drag-and-drop machinery, contexts, and slot primitives.",
+ "aesthetic": "Headless enterprise SaaS building block — drag-and-drop board primitive.",
+ "components_breakdown": [
+  "Kanban: root context provider wrapping DndContext, accepts value/onValueChange/getItemValue/onMove",
+  "KanbanBoard: grid container (sm:grid-cols-3) wrapped in SortableContext with rectSortingStrategy",
+  "KanbanColumn: sortable column wrapper with disabled flag and dragging opacity state",
+  "KanbanColumnHandle: optional drag handle for a column, hover-revealed, supports asChild",
+  "KanbanItem: sortable item wrapper, supports asChild for custom element types",
+  "KanbanItemHandle: optional drag handle for an item, cursor-grab/grabbing",
+  "KanbanColumnContent: SortableContext (verticalListSortingStrategy) wrapping item children",
+  "KanbanOverlay: DragOverlay that mirrors active element dimensions with drop animation"
+ ],
+ "key_features": [
+  "Cross-column and within-column drag-and-drop reordering via @dnd-kit/sortable",
+  "Draggable columns themselves (column reordering)",
+  "Optional onMove callback bypassing live reordering for controlled behavior",
+  "Keyboard sensor with sortableKeyboardCoordinates for accessibility",
+  "PointerSensor with 10px activation distance to prevent accidental drags",
+  "Configurable drop animation with 0.4 opacity side-effect on the source",
+  "DragOverlay that captures active element dimensions for a stable drag preview",
+  "Generic over item type T with required getItemValue extractor",
+  "Hover-revealed column handle via group-hover opacity transition"
+ ],
+ "interactions": [
+  "Pointer drag items between columns (live reordering unless onMove is set)",
+  "Pointer drag columns to reorder the column list",
+  "Keyboard navigation via Space/Enter to grab and arrow keys to move",
+  "Hover on a column reveals its drag handle",
+  "Dragged source fades to opacity-50; overlay pointer-events-none"
+ ],
+ "when_to_use": [
+  "Project management boards (Trello/Linear-style task workflow)",
+  "Content editorial pipelines (Idea → Draft → Review → Published)",
+  "Recruitment pipelines (Applied → Screen → Interview → Offer)",
+  "Sales CRM deal stages",
+  "Sprint backlog prioritization boards"
+ ],
+ "when_not_to_use": [
+  "Simple sortable lists (use a List with @dnd-kit/sortable directly)",
+  "Calendar/schedule drag-drop with date semantics",
+  "Read-only status displays without reordering needs"
+ ],
+ "accessibility_notes": "Includes KeyboardSensor with sortableKeyboardCoordinates so users can grab an item with Space and move it with arrow keys. The column and item handles expose proper cursor states; disabled flags set opacity and prevent dragging. Consumers must supply accessible labels for column handles and items.",
+ "customization_guide": "The Kanban root is generic over T — pass any item shape and a getItemValue extractor. Override column count via className on KanbanBoard (default sm:grid-cols-3). Use asChild on handles to render custom trigger elements. Disable per-column or per-item dragging with the disabled prop. If you set onMove, the board stops doing live cross-column reordering and defers to your handler.",
+ "dependencies": {
+  "runtime": [
+   "@dnd-kit/core",
+   "@dnd-kit/sortable",
+   "@dnd-kit/utilities",
+   "@radix-ui/react-slot"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 524,
+ "tags": [
+  "kanban",
+  "board",
+  "drag-and-drop",
+  "dnd-kit",
+  "sortable",
+  "project-management",
+  "workflow",
+  "headless",
+  "composable",
+  "context",
+  "design-system",
+  "keyboard-accessible"
+ ],
+ "similar_components": [
+  "sean0205/data-grid-table/draggable-rows-table",
+  "sean0205/data-grid-table/draggable-columns-table"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

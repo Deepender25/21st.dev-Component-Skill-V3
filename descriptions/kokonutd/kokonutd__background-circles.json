@@ -1,0 +1,151 @@
+{
+ "uid": "kokonutd/components/kokonutd/background-circles",
+ "name": "BackgroundCircles",
+ "slug": "background-circles",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__background-circles.tsx",
+ "url": "https://21st.dev/@kokonutd/components/background-circles",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/background-circles/default/preview.png",
+ "video_url": null,
+ "license": "",
+ "registry": "component",
+ "downloads": 389,
+ "likes": 10,
+ "bookmarks": 415,
+ "created_at": "2025-01-29T16:44:10.309",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen hero with three concentric rotating circle outlines (480×480) over a slowly drifting diagonal grid and a teal radial glow. Each circle rotates 360° (5s infinite), pulses scale (1 → 1.05+i*0.05 → 1) and opacity, with a gradient fill + mix-blend-screen radial inner glow. A gradient-clipped h1 title and description fade in centered. A DemoCircles wrapper adds a 'Change Variant' button that cycles through 8 color variants (primary/secondary/tertiary/quaternary/quinary/senary/septenary/octonary).",
+ "design_language": "Cinematic gradient-ring hero — concentric bordered circles with gradient fills, a masked drifting diagonal grid background, a teal radial-glow vignette, and a gradient-clipped title with a cyan drop-shadow. The 8 color variants span emerald/cyan, violet/fuchsia, orange/yellow, purple/pink, red/rose, blue/sky, gray, red/rose again.",
+ "aesthetic": "Cinematic rotating-circles hero with 8 cyclable color variants.",
+ "components_breakdown": [
+  "COLOR_VARIANTS — 8 named color variants (primary…octonary), each with 3 border colors + a gradient fill color",
+  "AnimatedGrid (internal) — masked motion.div with a repeating-linear-gradient diagonal grid that drifts backgroundPosition 0%→100% over 40s",
+  "BackgroundCircles (named export) — composes the grid, 3 rotating circle layers, centered title+description, and the teal radial glow vignette",
+  "DemoCircles (named export) — wraps BackgroundCircles with a 'Change Variant' button that cycles through all 8 variants"
+ ],
+ "key_features": [
+  "3 concentric rotating circles (5s infinite, 360° rotation + scale + opacity pulse)",
+  "8 cyclable color variants (primary, secondary, tertiary, quaternary, quinary, senary, septenary, octonary)",
+  "Drifting diagonal grid background (40s linear infinite, masked radial)",
+  "Gradient-clipped h1 title (slate-950→slate-700 dark:slate-100→slate-300) with cyan drop-shadow",
+  "Teal radial-glow vignette (#0F766E/30% + #2DD4BF/15%, blurred 120px + 80px)",
+  "Centered title + description with Kokonut UI suffix",
+  "DemoCycles button cycles variants"
+ ],
+ "interactions": [
+  "Click 'Change Variant' button (in DemoCircles) — cycles to the next color variant"
+ ],
+ "when_to_use": [
+  "Cinematic hero backgrounds with rotating ring accents",
+  "Launch pages wanting cyclable color themes",
+  "Dark or light mode marketing showpieces"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive mobile (3 infinite-rotation Framer Motion layers + blurred radial gradients)",
+  "Pages where the title needs to be readable without the decorative noise"
+ ],
+ "accessibility_notes": "Title uses h1 + p. Decorative circles have no role. The 'Change Variant' button is a real <button type='button'> but has no aria-label describing the cycle action. Continuous rotation has no prefers-reduced-motion gating.",
+ "customization_guide": "Pass title, description, className, and variant (one of COLOR_VARIANTS keys; default 'octonary'). To add a new color theme, add an entry to COLOR_VARIANTS with 3 border utilities + a from-{color}-500/30 gradient. Rotation duration (5s), grid drift (40s), and glow colors (#0F766E, #2DD4BF) are inline. Title gradient (slate-950→slate-700) and drop-shadow (cyan 32px) are Tailwind utilities.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "clsx"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 219,
+ "tags": [
+  "background-effect",
+  "circles",
+  "rotating",
+  "gradient",
+  "framer-motion",
+  "dark-mode",
+  "color-variants",
+  "hero",
+  "tailwind",
+  "ambient-motion"
+ ],
+ "similar_components": [
+  "kokonutd/background-paths",
+  "kokonutd/beams-background",
+  "kokonutd/shape-landing-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#0f766e",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#2dd4bf",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(94,234,212,0.4)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "bg-slate-950",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "border-blue-500/60",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "border-cyan-400/50",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "border-emerald-500/60",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "border-fuchsia-400/50",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "border-orange-500/60",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "border-pink-400/50",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "border-purple-500/60",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes",
+   "inline-hex"
+  ],
+  "customization_notes": "Uses Tailwind color classes (bg-slate-950, border-blue-500/60, border-cyan-400/50, border-emerald-500/60, border-fuchsia-400/50). Find/replace these strings in the source. Contains inline hex colors (#0f766e, #2dd4bf). Find/replace in source.",
+  "color_count_detected": 11
+ }
+}

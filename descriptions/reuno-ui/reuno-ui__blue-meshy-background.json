@@ -1,0 +1,92 @@
+{
+ "uid": "reuno-ui/components/reuno-ui/blue-meshy-background",
+ "name": "blue-meshy-background",
+ "slug": "blue-meshy-background",
+ "author": "reuno-ui",
+ "source_path": "components/reuno-ui/reuno-ui__blue-meshy-background.tsx",
+ "url": "https://21st.dev/@reuno-ui/components/blue-meshy-background",
+ "preview_url": "https://cdn.21st.dev/muhammadnadeemmn9485134/blue-meshy-background/default/preview.1755864735770.png",
+ "video_url": "https://cdn.21st.dev/muhammadnadeemmn9485134/blue-meshy-background/default/video.1755864735770.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 514,
+ "likes": 0,
+ "bookmarks": 1062,
+ "created_at": "2025-08-22T13:58:11.718849",
+ "original_prompt": "WebGL2 wavy sea background with blue palette and swirl",
+ "what_it_does": "Renders a full-bleed WebGL2 canvas (WavyBackground) that runs a custom fragment shader simulating an animated wavy sea. The shader combines Perlin-like noise2D, fractional Brownian motion (10 octaves), domain warping, and a center swirl effect to sample a 20-step blue palette; the darkest color is rendered fully transparent. Children render above the canvas.",
+ "design_language": "Generative-art sea/ocean aesthetic with a 20-step blue gradient from near-black to light cyan, swirling fractal noise and alpha-cut transparency in the darkest regions. The look is atmospheric and watery, suitable as a hero or section background.",
+ "aesthetic": "Generative WebGL2 sea-wave animated background.",
+ "components_breakdown": [
+  "WavyBackground (default): full-bleed canvas component with children rendered above.",
+  "buildFragmentShader(): dynamically constructs GLSL ES 3.00 fragment shader with config constants.",
+  "vertexShaderSource: trivial full-screen quad vertex shader.",
+  "createShaderProgram(): GLSL compile + link util with error logging.",
+  "render loop: requestAnimationFrame updating uTime uniform and resizing canvas."
+ ],
+ "key_features": [
+  "Custom WebGL2 fragment shader with Perlin noise + fbm (10 octaves)",
+  "Domain warping via sine waves + center swirl",
+  "20-step blue palette with darkest-step alpha=0 for transparency",
+  "Live resize handling and proper GL cleanup on unmount",
+  "Configurable constants (ZOOM_FACTOR, BASE_WAVE_AMPLITUDE, etc.) at top of file"
+ ],
+ "interactions": [
+  "No user interaction; pure animated shader driven by elapsed time."
+ ],
+ "when_to_use": [
+  "Maritime, ocean, weather, or climate product pages",
+  "Hero sections wanting a dynamic generative backdrop",
+  "Creative agency sites showcasing WebGL expertise",
+  "Atmospheric loading/idle screens"
+ ],
+ "when_not_to_use": [
+  "Low-end devices without WebGL2 support",
+  "Pages needing textual readability over the background",
+  "Battery-sensitive mobile contexts (continuous rAF + shader work)"
+ ],
+ "accessibility_notes": "Pure decorative canvas; add aria-hidden when used as background. The shader runs continuously and could be a concern for users with motion sensitivity — pair with a prefers-reduced-motion check that pauses the rAF loop.",
+ "customization_guide": "Edit the seaColors palette array (RGB triplets) for a different color scheme. Tune ZOOM_FACTOR, BASE_WAVE_AMPLITUDE, WAVE_FREQUENCY, TIME_FACTOR, BASE_SWIRL_STRENGTH constants at the top of the file. The transparent-darkest-color behavior is hard-coded — change the if (iLow == 0 && iHigh == 0) check to disable.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 392,
+ "tags": [
+  "background-effect",
+  "webgl",
+  "webgl2",
+  "shader",
+  "glsl",
+  "generative-art",
+  "sea",
+  "ocean",
+  "animated-background",
+  "canvas"
+ ],
+ "similar_components": [
+  "reuno-ui/background-paper-shaders",
+  "reuno-ui/shader-svg",
+  "reuno-ui/bg-gredient"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "props"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize.",
+  "color_count_detected": 0
+ }
+}

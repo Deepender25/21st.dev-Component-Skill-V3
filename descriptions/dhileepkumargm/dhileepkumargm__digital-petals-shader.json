@@ -1,0 +1,103 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/digital-petals-shader",
+ "name": "digital-petals-shader",
+ "slug": "digital-petals-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__digital-petals-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/digital-petals-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Fixed full-viewport Three.js background with a fragment shader that renders rotating petal shapes (count varying between 3-7 over time) layered with a radial flow pattern and a cursor-following bloom. The palette blends magenta and blue, with white highlights on the brightest petals.",
+ "design_language": "Generative floral shader with a polar-coordinate petal pattern (sin(angle * petalCount + r * 2)) mixed with a radial sin flow. Colors transition from magenta vec3(0.8,0.1,0.5) at the center to blue vec3(0.2,0.4,0.9) at the edges, with white highlights powered by pow(pattern, 10.0). The cursor adds a soft bloom that intensifies the pattern.",
+ "aesthetic": "Generative floral-petal shader with a cursor bloom.",
+ "components_breakdown": [
+  "DigitalPetalsShader — full-viewport Three.js plane with a fragment shader rendering rotating petals, radial flow, cursor bloom and white highlights; full cleanup on unmount"
+ ],
+ "key_features": [
+  "Polar-coordinate petal pattern with time-varying petal count (3-7)",
+  "Radial sin(r*10 - t*2) flow mixed with the petal shape",
+  "Cursor-following bloom via smoothstep(0.4, 0.0, mouseDist)",
+  "Magenta-to-blue palette with pow-10 white highlights",
+  "Proper Three.js disposal (renderer, material, geometry, animation loop)"
+ ],
+ "interactions": [
+  "Mousemove updates the iMouse uniform, shifting the bloom center",
+  "Window resize updates renderer size and iResolution uniform"
+ ],
+ "when_to_use": [
+  "Floral, spring or wellness brand heroes wanting a generative pattern",
+  "Art-directed landing pages with a magenta/blue palette",
+  "Portfolio pieces showcasing polar-coordinate shader craft",
+  "Section backdrops needing slow, ambient motion"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices where continuous shader work is too costly",
+  "Light or editorial sites that clash with the saturated palette",
+  "Pages requiring static, screenshot-friendly backgrounds"
+ ],
+ "accessibility_notes": "The container carries aria-label='Digital Petals animated background' and pointerEvents:none, but the shader cannot be paused and prefers-reduced-motion is not honored.",
+ "customization_guide": "Petal color1 (magenta), color2 (blue), petal count range (5 + sin(t)*2) and bloom radius (0.4) are inline constants in the fragmentShader string. The container is fixed full-viewport with zIndex:-1; change those style values to embed it inline rather than as a fixed backdrop.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 151,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "webgl",
+  "floral",
+  "petals",
+  "polar",
+  "interactive",
+  "dark-mode",
+  "generative"
+ ],
+ "similar_components": [
+  "dhileepkumargm/celestial-bloom-shader",
+  "dhileepkumargm/celestial-ink-shader",
+  "dhileepkumargm/abstract-glassy-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.2,0.4,0.9)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.8,0.1,0.5)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 2
+ }
+}

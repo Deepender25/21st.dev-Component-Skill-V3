@@ -1,0 +1,86 @@
+{
+ "uid": "jean.duthil13/components/jean.duthil13/mac-book-neo-hero",
+ "name": "mac-book-neo-hero",
+ "slug": "mac-book-neo-hero",
+ "author": "jean.duthil13",
+ "source_path": "components/jean.duthil13/jean.duthil13__mac-book-neo-hero.tsx",
+ "url": "https://21st.dev/@jean.duthil13/components/mac-book-neo-hero",
+ "preview_url": "https://cdn.21st.dev/user_2rOaJzeYmWcsYVMWFS0A1Jq23sQ/mac-book-neo-hero/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A pinned hero section that plays a frame-sequence 'video' built from preloaded images as the user scrolls through a tall spacer. As scroll progresses, it shows a progress loader, fades in a sticky navbar with brand/links/CTA, swaps image frames via requestAnimationFrame easing, and reveals a stack of step cards with active-state progress ticks. Each step card glows with its own accent color, advances tick-by-tick based on scroll position, and shows the active index.",
+ "design_language": "Neo-Apple keynote aesthetic — a full-viewport pinned stage with a large image canvas, oversized headline, and floating accent-colored cards with per-card CSS variables (--c). The cards use fsh-card-glow, fsh-ticks, and step numbering in 'num / total' format for an editorial chapter feel. Styling relies entirely on CSS classes (fsh-* BEM-like) defined elsewhere, not Tailwind.",
+ "aesthetic": "Marketing landing hero with scroll-driven frame playback, chapter cards, and cinematic progress narration.",
+ "components_breakdown": [
+  "FrameSequenceHero — main exported component with full prop-driven config",
+  "FrameSequenceStep — type for each step (from/to scroll ranges, color, num/total, icon, title, description, label)"
+ ],
+ "key_features": [
+  "Scroll-progress mapped to a target frame with RAF easing (lerp factor 0.28)",
+  "Progressive eager-load of `eagerCount` (default 140) frames before showing content, with secondary lazy-load of the rest",
+  "Loading bar with percentage text and 'Ready' state, fades out when ready",
+  "Pinned full-viewport stage with scroll spacer (default 600vh) for total scroll distance",
+  "Sticky navbar fades background on scroll; subtitle hides after 8px of scroll",
+  "Step cards track activeIdx and step-local progress to animate per-card tick bars (scaleX with 160ms transition)",
+  "Configurable brand, navLinks, ctaLabel/ctaHref, title, subtitle, and steps array",
+  "Custom CSS class system (fsh-*) requires external stylesheet"
+ ],
+ "interactions": [
+  "Scrolling updates target frame, progress, navbar scrolled state, and active step index",
+  "Per-step tick bars animate scaleX from 0 to 1 based on local progress within the step range",
+  "Active card visually highlighted; previous cards marked as 'prev'",
+  "Subtitle fades out after minimal scroll"
+ ],
+ "when_to_use": [
+  "Product launch pages where you have a frame sequence and step-by-step narrative",
+  "Apple-style marketing heroes with chaptered storytelling",
+  "Feature launches where each scroll segment reveals a product capability",
+  "Pages where a progress bar should narrate scene progression"
+ ],
+ "when_not_to_use": [
+  "Content pages that need SEO-crawlable text (image-driven stage is decorative)",
+  "Mobile pages where scroll-jacking frustrates users",
+  "Sites without bandwidth for hundreds of preloaded frames",
+  "Projects that don't have a matching fsh-* stylesheet (the component relies on external CSS)"
+ ],
+ "accessibility_notes": "The canvas image and step icons are aria-hidden; only headings, paragraphs, and link text are exposed. There is no reduced-motion handling, so users with prefers-reduced-motion will still experience the full scroll-driven choreography.",
+ "customization_guide": "Pass frameCount and a framePath(i) function (1-indexed), tune scrollHeight for total scroll distance, and provide steps with from/to scroll ranges. The fsh-* CSS classes are not defined in this file — they live in an external stylesheet that must be imported separately. Customizing visual styles requires editing that stylesheet or replacing the class names throughout.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 251,
+ "tags": [
+  "hero",
+  "scroll-animation",
+  "frame-sequence",
+  "marketing",
+  "pinned-stage",
+  "step-cards",
+  "progress-bar",
+  "cinematic",
+  "navbar",
+  "requestanimationframe"
+ ],
+ "similar_components": [
+  "jean.duthil13/hero-scrub"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

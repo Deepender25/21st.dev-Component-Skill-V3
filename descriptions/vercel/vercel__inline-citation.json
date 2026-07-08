@@ -1,0 +1,85 @@
+{
+ "uid": "vercel/components/vercel/inline-citation",
+ "name": "inline-citation",
+ "slug": "inline-citation",
+ "author": "vercel",
+ "source_path": "components/vercel/vercel__inline-citation.tsx",
+ "url": "https://21st.dev/@vercel/components/inline-citation",
+ "preview_url": "https://cdn.21st.dev/larsen66/inline-citation/default/preview.1755159593818.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 56,
+ "likes": 0,
+ "bookmarks": 16,
+ "created_at": "2025-08-14T08:20:48.276213",
+ "original_prompt": "Here is InlineCitation component",
+ "what_it_does": "A citation primitive for AI chat responses — wraps a span of text with a Badge trigger that opens a HoverCard showing source URLs. Inside the HoverCard, an Embla-powered Carousel lets users page through multiple sources with prev/next buttons and an index counter. Each source renders a title, URL and optional description or quote blockquote.",
+ "design_language": "Vercel citation pill — secondary Badge trigger, w-80 HoverCardContent, carousel with arrow buttons. Uses muted-foreground for secondary text, border-muted for blockquote left rule.",
+ "aesthetic": "academic AI citation, popover carousel",
+ "components_breakdown": [
+  "InlineCitation / InlineCitationText — wrapper span + hoverable text",
+  "InlineCitationCard / Trigger / Body — HoverCard shell with Badge trigger showing hostname + extra count",
+  "InlineCitationCarousel + Content / Item / Header / Index / Prev / Next — Embla carousel with shared context API",
+  "InlineCitationSource — title + url + description block",
+  "InlineCitationQuote — styled blockquote with border-l"
+ ],
+ "key_features": [
+  "Hostname extraction via `new URL(sources[0]).hostname` with `+N` overflow indicator",
+  "Embla carousel API shared via React Context for prev/next/index components",
+  "HoverCard with 0ms open/close delay for snappy inspection",
+  "Composable: Source and Quote can be combined inside a carousel item"
+ ],
+ "interactions": [
+  "Hover badge → opens HoverCard instantly",
+  "Click prev/next arrows → carousel scrolls through sources",
+  "Index auto-updates via Embla 'select' event"
+ ],
+ "when_to_use": [
+  "Annotating AI-generated answers with web sources",
+  "Research assistant UIs that show multiple references per claim",
+  "Anywhere you need inline footnote-style citations with previews"
+ ],
+ "when_not_to_use": [
+  "Mobile — hover interactions don't translate well, would need tap-to-open",
+  "Single-source cases — carousel is overkill for one source"
+ ],
+ "accessibility_notes": "Prev/Next buttons have `aria-label='Previous'` / `'Next'`. HoverCard relies on hover/focus; keyboard users can focus the badge but the carousel controls need focus management to be fully accessible.",
+ "customization_guide": "Replace the Badge with a custom trigger by passing children to InlineCitationCardTrigger. Carousel timing and arrows are easy to theme; the carousel uses shadcn Carousel under the hood so any Embla option can be passed through.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 166,
+ "tags": [
+  "citation",
+  "hover-card",
+  "carousel",
+  "ai-sdk",
+  "shadcn",
+  "vercel",
+  "popover",
+  "reference",
+  "sources",
+  "research"
+ ],
+ "similar_components": [
+  "vercel/sources",
+  "vercel/message",
+  "vercel/conversation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

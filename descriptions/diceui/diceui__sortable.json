@@ -1,0 +1,93 @@
+{
+ "uid": "diceui/components/diceui/sortable",
+ "name": "Root",
+ "slug": "sortable",
+ "author": "diceui",
+ "source_path": "components/diceui/diceui__sortable.tsx",
+ "url": "https://21st.dev/@diceui/components/sortable",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A composable Sortable primitive built on @dnd-kit that exposes `Sortable`, `SortableContent`, `SortableItem`, `SortableItemHandle`, and `SortableOverlay` for reordering lists via mouse, touch, or keyboard. It manages active-item state, drag overlays portaled to the body, orientation-aware modifiers (vertical/horizontal/mixed), and full screen-reader announcements through every drag lifecycle event. Items move via `arrayMove` and call `onValueChange` (or a custom `onMove` handler).",
+ "design_language": "Headless primitive with no opinions on visuals — only minimal cursor and focus-ring utilities (`cursor-grab`, `data-[dragging]:cursor-grabbing`, `focus-visible:ring-1`). All styling is expected to come from the consumer via `className` props and Tailwind/shadcn tokens.",
+ "aesthetic": "headless-shadcn-primitive",
+ "components_breakdown": [
+  "Sortable (Root) — top-level DndContext provider with sensors, orientation config, value state, and accessibility announcements",
+  "SortableContent — SortableContext wrapper that registers item ids and renders as div or via Radix Slot",
+  "SortableItem — individual draggable element with CSS transform, focus ring, and dragging state",
+  "SortableItemHandle — optional drag handle button with aria-controls and aria-roledescription",
+  "SortableOverlay — DragOverlay portaled to document.body with drop animation and active-id-driven content"
+ ],
+ "key_features": [
+  "Three orientation presets (vertical, horizontal, mixed) with matching modifiers and collision detection",
+  "Built-in Mouse/Touch/Keyboard sensors with sortable keyboard coordinates",
+  "Drag overlay rendered through ReactDOM portal with default drop animation side effects",
+  "Comprehensive screen-reader announcements for dragStart, dragOver, dragEnd, dragMove, and dragCancel",
+  "Slot-based composition via @radix-ui/react-slot (`asChild` support)",
+  "Optional `asHandle` mode so items themselves act as the drag handle",
+  "Flat-cursor mode and disabled-item support"
+ ],
+ "interactions": [
+  "Drag with mouse, touch, or keyboard (space to grab, arrows to move, space to drop, escape to cancel)",
+  "Hover during drag — items reorder with collision detection",
+  "Drop — calls `onValueChange` with reordered array (or `onMove` if provided)",
+  "Focus — focus-visible ring on items"
+ ],
+ "when_to_use": [
+  "Reorderable task lists, kanban cards, or playlist editors",
+  "Dashboard widget arrangement with vertical/horizontal layouts",
+  "Form builder field reordering",
+  "Anywhere shadcn-style headless primitives are preferred"
+ ],
+ "when_not_to_use": [
+  "Simple lists where order is fixed — overhead isn't worth it",
+  "Cross-container drag-and-drop (this primitive is single-list scoped)",
+  "Projects avoiding @dnd-kit as a dependency"
+ ],
+ "accessibility_notes": "Strong a11y story: every drag event is announced to screen readers, items get `tabindex=0`, handles expose `aria-roledescription=\"sortable item handle\"` and `aria-controls`, and screen-reader instructions are orientation-aware.",
+ "customization_guide": "Styling is entirely consumer-driven via `className` props on each subcomponent; the default focus ring and cursor utilities can be overridden. Orientation, sensors, collision detection, and modifiers can all be overridden via `Sortable` props. Use `asChild` to render items as any custom element via Radix Slot.",
+ "dependencies": {
+  "runtime": [
+   "@dnd-kit/core",
+   "@dnd-kit/modifiers",
+   "@dnd-kit/sortable",
+   "@dnd-kit/utilities",
+   "@radix-ui/react-slot"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 551,
+ "tags": [
+  "sortable",
+  "drag-and-drop",
+  "dnd-kit",
+  "headless",
+  "shadcn",
+  "list",
+  "primitive",
+  "accessibility",
+  "keyboard-nav",
+  "radix-slot"
+ ],
+ "similar_components": [
+  "dillionverma/file-tree"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,77 @@
+{
+ "uid": "Alwurts/components/Alwurts/use-textarea-resize",
+ "name": "useTextareaResize",
+ "slug": "use-textarea-resize",
+ "author": "Alwurts",
+ "source_path": "components/Alwurts/Alwurts__use-textarea-resize.tsx",
+ "url": "https://21st.dev/@Alwurts/components/use-textarea-resize",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A small React hook that auto-resizes a `<textarea>` to fit its content. It takes the textarea's current `value` and a `rows` minimum, then on every layout effect (re-run when value/rows change) it resets the height to 0, measures scrollHeight, clamps to a minimum based on `rows × lineHeight + padding`, and sets the final height. Returns a ref to attach to the textarea.",
+ "design_language": "Pure utility hook with no visual surface. The math is straightforward: read computed lineHeight + padding, compute minimum height, set height to 0 to force scrollHeight reflow, then set the final pixel height with a small +2px buffer.",
+ "aesthetic": "Invisible utility — no UI to style.",
+ "components_breakdown": [
+  "useTextareaResize — the hook; accepts value and rows, returns a textarea ref"
+ ],
+ "key_features": [
+  "Auto-resizes textarea to fit content on every value change",
+  "Respects a minimum height based on the `rows` prop",
+  "Uses useLayoutEffect to measure before paint (no flicker)",
+  "Returns a ref so callers control the textarea element",
+  "Falls back to 20px line-height if computed value can't be parsed"
+ ],
+ "interactions": [
+  "None directly — the hook responds to value/rows changes and updates the DOM height"
+ ],
+ "when_to_use": [
+  "Chat input boxes that grow with the message (see Alwurts ChatInput)",
+  "Comment forms with auto-expanding textareas",
+  "Anywhere a textarea should fit content without showing a scrollbar"
+ ],
+ "when_not_to_use": [
+  "Textareas with a fixed height — using this hook fights the user's intent",
+  "Server-rendered textareas where useLayoutEffect would warn — guard with useIsomorphicLayoutEffect if needed",
+  "Cases where you want CSS field-sizing (newer browsers) instead of JS measurement"
+ ],
+ "accessibility_notes": "The hook only manipulates height — it does not affect accessibility. The textarea's a11y depends on the host markup.",
+ "customization_guide": "The +2px buffer and the 20px line-height fallback are hard-coded — edit if needed. The hook does not enforce a max-height; cap it in the textarea's className (e.g. max-h-[400px] with overflow-y-auto).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 38,
+ "tags": [
+  "hook",
+  "textarea",
+  "auto-resize",
+  "utility",
+  "react-hook",
+  "useLayoutEffect",
+  "form-input",
+  "chat-input",
+  "layout-effect",
+  "primitive"
+ ],
+ "similar_components": [
+  "Alwurts/chat-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

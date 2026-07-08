@@ -1,0 +1,94 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/premium-auth",
+ "name": "premium-auth",
+ "slug": "premium-auth",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__premium-auth.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/premium-auth",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Comprehensive authentication form supporting three modes (login, signup, reset) and a three-step signup flow (details -> verification -> complete). Includes real-time field validation, password strength meter with 5 requirements, password visibility toggles, terms-agreement checkbox, remember-me with localStorage persistence, phone field, 6-digit verification code, loading state, success messages, and an onSuccess/onClose callback API.",
+ "design_language": "Premium SaaS auth aesthetic using shadcn-style utility classes (text-destructive, bg-muted, text-muted-foreground) and lucide-react icons throughout (Mail, Lock, User, Eye/EyeOff, Shield, AlertTriangle, KeyRound, Phone, Loader2). The password strength bar shifts color from destructive -> orange -> yellow -> blue -> primary as the score rises, with feedback chips arranged in a 2-column grid.",
+ "aesthetic": "Polished SaaS auth form with real-time validation and password strength meter.",
+ "components_breakdown": [
+  "AuthForm — main exported component managing authMode, registrationStep, formData, errors, fieldTouched, isLoading and successMessage state",
+  "PasswordStrengthIndicator — subcomponent rendering the strength bar, score text and requirement-feedback chips",
+  "calculatePasswordStrength — utility computing the 0-5 score and missing-requirement feedback from a password string",
+  "validateField / validateForm — pure validation functions for name, email, password, confirmPassword, phone, verificationCode, agreeToTerms"
+ ],
+ "key_features": [
+  "Three auth modes (login/signup/reset) with mode-switching UI",
+  "Three-step signup flow (details -> verification -> complete)",
+  "Real-time field validation on change for touched fields, full validation on blur and submit",
+  "Password strength meter with 5 requirements (length, upper, lower, number, special) and color-coded score",
+  "Password visibility toggles for password and confirm password",
+  "Remember-me with localStorage email persistence",
+  "6-digit verification code validation",
+  "Loading state with Loader2 spinner and success messages",
+  "Accessible icon-injected inputs with lucide-react"
+ ],
+ "interactions": [
+  "Typing in any field updates formData and triggers real-time validation if the field has been touched",
+  "Blurring a field marks it touched and validates",
+  "Toggling password visibility shows/hides the password",
+  "Clicking submit runs full validation and either shows errors or advances the step",
+  "Switching auth mode (login/signup/reset) updates the form layout and fields"
+ ],
+ "when_to_use": [
+  "SaaS or product auth pages needing login + signup + reset in one component",
+  "Onboarding flows with a verification-code step",
+  "Apps requiring strong password enforcement with visual feedback",
+  "Templates wanting a polished, shadcn-style auth form out of the box"
+ ],
+ "when_not_to_use": [
+  "Lightweight sites that don't need verification-code or phone fields",
+  "Apps with their own design system — the shadcn-style classes may clash",
+  "Contexts where localStorage persistence of email is a privacy concern"
+ ],
+ "accessibility_notes": "Inputs use semantic labels and lucide icons, and the password strength indicator uses text + colored bar rather than color alone. However, the modal-like flow lacks an explicit role='dialog' or focus trap, and error messages should be wired with aria-describedby for screen readers to associate them with their fields.",
+ "customization_guide": "AuthForm accepts onSuccess, onClose, initialMode and className props. All validation logic lives in validateField/validateForm and can be tuned per field. Styling uses shadcn-style Tailwind tokens (destructive, muted, primary) so a theme override propagates automatically. The mock verification flow stubs the actual code sending — wire it to a real API in handleSubmit.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 855,
+ "tags": [
+  "auth",
+  "form",
+  "login",
+  "signup",
+  "password-reset",
+  "validation",
+  "password-strength",
+  "shadcn",
+  "lucide",
+  "saas"
+ ],
+ "similar_components": [
+  "dhileepkumargm/premium-auth",
+  "dhileepkumargm/aurora-pricing",
+  "dhileepkumargm/pulse-fit-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

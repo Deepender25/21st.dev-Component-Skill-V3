@@ -1,0 +1,81 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/interactive-image-gallery",
+ "name": "interactive-image-gallery",
+ "slug": "interactive-image-gallery",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__interactive-image-gallery.tsx",
+ "url": "https://21st.dev/@ruixenui/components/interactive-image-gallery",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/interactive-image-gallery/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/interactive-image-gallery/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 18,
+ "likes": 0,
+ "bookmarks": 76,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "An interactive image gallery where hovering one image blurs and dims all the others, focusing attention on the hovered item. Mixes images (next/image) with optional text cards in the same flex layout. Each image scales up on hover.",
+ "what_it_does": "A full-bleed interactive gallery that mixes next/image images and shadcn text Cards in a flex-wrap layout. Hovering an image scales it up to 1.05× while simultaneously blurring and dimming every other image to 50% opacity with blur-sm, focusing attention on the hovered item. Text cards render between images without participating in the blur effect.",
+ "design_language": "Editorial gallery aesthetic with a min-h-screen muted backdrop, generous p-10 padding, and rounded-xl tiles. The blur-and-dim effect on non-hovered images creates a cinematic spotlight feel. Image tiles are 40×40 / 48×48 (responsive) object-cover squares; text cards are w-72 with subtle shadow and muted text.",
+ "aesthetic": "Editorial image gallery with hover-driven spotlight blur",
+ "components_breakdown": [
+  "InteractiveImageGallery (named export): flex-wrap container with hoveredId state",
+  "Image tile: relative wrapper with hover:scale-105 and conditional blur-sm/opacity-50",
+  "next/image: 200×200 unoptimized image rendered as object-cover square",
+  "Text Card: shadcn Card with centered muted-foreground text"
+ ],
+ "key_features": [
+  "Hover spotlight: blurred + dimmed siblings via state",
+  "Mixed content: images and text cards in one flex layout",
+  "Hover scale 1.05 on the active tile",
+  "next/image with unoptimized flag for arbitrary remote URLs",
+  "Responsive tile sizes (40/48)",
+  "Optional Tailwind position classes per item"
+ ],
+ "interactions": [
+  "Hover image: scales up, all other images blur and dim",
+  "Mouse leave: clears the spotlight, all images return to full opacity"
+ ],
+ "when_to_use": [
+  "Portfolio or lookbook galleries that want a spotlight effect",
+  "Editorial pages mixing images with caption cards",
+  "Landing sections showcasing a curated set of visuals"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts where hover doesn't exist",
+  "Galleries with many small thumbnails where blurring all would be distracting",
+  "Cases needing click-to-expand or lightbox behavior"
+ ],
+ "accessibility_notes": "All images use a generic alt='gallery item' that doesn't describe content, and there is no keyboard equivalent for the hover spotlight. Text cards are static and screen-reader friendly. Consider per-item alt text and a focus-based spotlight for keyboard users.",
+ "customization_guide": "Pass an items array of { id, type: 'image'|'text', src, text, position }. Image size is fixed in the className (w-40 h-40 / md:w-48 md:h-48) — change there to resize. The blur/opacity values are hardcoded in the conditional className.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom",
+   "next"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 70,
+ "tags": [
+  "gallery",
+  "image-gallery",
+  "hover-animation",
+  "spotlight",
+  "blur",
+  "next-image",
+  "shadcn",
+  "editorial",
+  "portfolio",
+  "image-grid"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

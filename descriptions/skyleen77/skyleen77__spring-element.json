@@ -1,0 +1,82 @@
+{
+ "uid": "skyleen77/components/skyleen77/spring-element",
+ "name": "spring-element",
+ "slug": "spring-element",
+ "author": "skyleen77",
+ "source_path": "components/skyleen77/skyleen77__spring-element.tsx",
+ "url": "https://21st.dev/@animate-ui/components/spring-element",
+ "preview_url": "https://cdn.21st.dev/larsen66/spring-element/default/preview.1750170539093.png",
+ "video_url": "https://cdn.21st.dev/larsen66/spring-element/default/video.1750170539093.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 9,
+ "likes": 0,
+ "bookmarks": 10,
+ "created_at": "2025-06-17T14:29:03.999",
+ "original_prompt": "Here is animated Spring Element",
+ "what_it_does": "A draggable element connected to its anchor by a procedurally generated SVG coil spring that stretches and compresses as the user drags. The spring path is built from N coils of cubic bezier curves with amplitude that decays as the distance grows, and the drag offset is smoothed through useSpring before being drawn. On drag end the element snaps back to origin, and the body cursor toggles between grab and grabbing.",
+ "design_language": "Techy diagrammatic look: a stroke-2 neutral-900/100 SVG path overlaying the whole viewport, drawn on a fixed full-screen SVG with pointer-events-none. The draggable child takes the consumer's className, defaulting to a simple motion.div.",
+ "aesthetic": "Physics-y draggable spring element, Figma-connector or lab-instrument feel.",
+ "components_breakdown": [
+  "generateSpringPath — pure function building a multi-coil cubic-bezier SVG path between two points with amplitude/curve-ratio/bezier-offset config",
+  "useMotionValueValue — uses React.useSyncExternalStore to subscribe to a motion value's current numeric state for synchronous SVG redraw",
+  "Component — exported wrapper owning the drag motion values, springs, child ref, center state, and an SVG overlay rendering the spring path"
+ ],
+ "key_features": [
+  "Procedural SVG spring path with configurable coilCount, amplitudeMin/Max, curveRatioMin/Max, bezierOffset",
+  "Spring-smoothed drag offset (default stiffness 200, damping 16) so the spring lags the cursor naturally",
+  "Amplitude decays with distance (h = max(0.8, 1 - (dist-40)/200)) so long springs look taut",
+  "dragMomentum=false for direct 1:1 control; dragElastic default 0.2",
+  "Body cursor toggles between grab/grabbing during drag",
+  "Recalculates anchor center on resize and scroll (capture phase)"
+ ],
+ "interactions": [
+  "Drag the element — spring stretches and follows with a smoothed lag",
+  "Release — element and spring snap back to origin",
+  "Window resize or scroll — anchor center recalculates so the spring stays attached"
+ ],
+ "when_to_use": [
+  "Playful onboarding or hero elements that invite dragging",
+  "Diagram editors or node-based UIs where a springy connection adds personality",
+  "Interactive demos illustrating springs, physics, or haptic-style feedback"
+ ],
+ "when_not_to_use": [
+  "Serious forms or data UIs where the spring distracts",
+  "Mobile-first apps where drag conflicts with scroll gestures",
+  "Performance-constrained pages — the SVG redraws every frame during drag"
+ ],
+ "accessibility_notes": "The drag interaction is mouse/touch-only with no keyboard alternative; the spring overlay is decorative. Provide an alternative non-drag control for keyboard and screen reader users.",
+ "customization_guide": "Pass any child element to be made draggable; tune the spring via springConfig (stiffness, damping) and dragElastic. Customize the spring's visual appearance via springClassName and its shape via springPathConfig (coilCount, amplitude, curveRatio, bezierOffset).",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 224,
+ "tags": [
+  "drag-and-drop",
+  "spring",
+  "svg",
+  "physics",
+  "framer-motion",
+  "interactive",
+  "playful",
+  "procedural",
+  "animation",
+  "creative"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

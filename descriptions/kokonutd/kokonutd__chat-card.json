@@ -1,0 +1,89 @@
+{
+ "uid": "kokonutd/components/kokonutd/chat-card",
+ "name": "ChatCard",
+ "slug": "chat-card",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__chat-card.tsx",
+ "url": "https://21st.dev/@kokonutd/components/chat-card",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/chat-card.png",
+ "video_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/chat-card.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 81,
+ "likes": 10,
+ "bookmarks": 68,
+ "created_at": "2025-01-08T14:25:31.119481",
+ "original_prompt": "A modern chat interface component that provides a complete messaging experience with reactions, status indicators, and theme support.",
+ "what_it_does": "Renders a 600px-tall chat card with header (violet avatar + chat name + members/online count + MoreHorizontal menu), a scrollable messages list (avatar + name + timestamp + content + emoji reactions + status Check/CheckCheck), and an input row (text input + SmilePlus emoji button + Send button). Sending a message appends it with status 'sent', then simulates 'delivered' after 1s and 'read' (blue CheckCheck) after 2s. Clicking a reaction toggles its count + reacted state.",
+ "design_language": "Clean messaging card — violet avatar with first-letter initial + emerald online dot, hairline zinc borders, zinc-900/zinc-100 dark/light surfaces, violet reaction chips (violet-100/violet-500/20 when reacted), blue CheckCheck for read status, zinc Check for delivered. 600px fixed height.",
+ "aesthetic": "Clean messaging chat card with reactions, read receipts, and a send input.",
+ "components_breakdown": [
+  "ChatCard (named export) — composes the header + scrollable messages + input row; manages messages + inputValue state, simulates status transitions (sent → delivered → read) via setTimeout",
+  "Message (exported interface) — id/content/sender {name, avatar, isOnline, isCurrentUser?}/timestamp/status ('sent'|'delivered'|'read')/reactions? [{emoji, count, reacted}]",
+  "currentUser (default) — 'You' with a Vercel-blob avatar URL"
+ ],
+ "key_features": [
+  "600px-tall chat card with header (avatar + chat name + members/online count + More menu) + scrollable messages + input row",
+  "Per-message: avatar + name + timestamp + content + emoji reactions + status icon (Check for delivered, blue CheckCheck for read)",
+  "Send appends a new message with status 'sent', then simulates 'delivered' after 1s and 'read' after 2s",
+  "Reaction toggle: clicking an emoji reaction increments/decrements count + toggles reacted state",
+  "Send button + Enter-to-send (Shift+Enter for newline — though it's a single-line input here)",
+  "theme prop: 'light' or 'dark' (default) switches surfaces + text colors",
+  "SmilePlus emoji button (no picker wired) + Send button",
+  "onSendMessage + onReaction + onMoreClick callbacks"
+ ],
+ "interactions": [
+  "Type + Enter (or click Send) — appends message + simulates status transitions",
+  "Click a reaction chip — toggles reacted state + count",
+  "Click MoreHorizontal — fires onMoreClick",
+  "Click SmilePlus — no handler wired (decorative)"
+ ],
+ "when_to_use": [
+  "Chat / messaging card UIs with read receipts and reactions",
+  "Demo/showcase messaging interfaces",
+  "Team-chat or support-chat card surfaces"
+ ],
+ "when_not_to_use": [
+  "Production chat (the status simulation is fake; wire to your real backend)",
+  "Apps without Next.js Image + lucide-react + cn utility"
+ ],
+ "accessibility_notes": "Headings use h3. Send/More/SmilePlus/reaction buttons are real <button type='button'>. Avatars have alt text. No aria-live on the messages list — new messages won't be announced. No aria-label on the icon-only buttons (More, SmilePlus, Send). Reaction buttons have visible emoji + count but no aria-label. Status icons (Check/CheckCheck) are decorative with no text alternative.",
+ "customization_guide": "Pass chatName (default 'Team Chat'), membersCount, onlineCount, initialMessages: Message[], currentUser {name, avatar}, onSendMessage, onReaction(messageId, emoji), onMoreClick, theme ('light'|'dark', default 'dark'). The status simulation (1s → delivered, 2s → read) is in handleSendMessage — remove for real status tracking. Reaction chips use violet accent — swap to your brand color. The 600px height is hard-coded; adjust for your layout.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "next/image"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 345,
+ "tags": [
+  "chat",
+  "messaging",
+  "card",
+  "reactions",
+  "read-receipts",
+  "tailwind",
+  "dark-mode",
+  "nextjs",
+  "send-message",
+  "emoji"
+ ],
+ "similar_components": [
+  "kokonutd/social-card",
+  "kokonutd/team-invitation",
+  "kokonutd/v0-ai-chat"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

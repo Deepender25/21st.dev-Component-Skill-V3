@@ -1,0 +1,96 @@
+{
+ "uid": "vaib215/components/vaib215/todo-task-management",
+ "name": "todo-task-management",
+ "slug": "todo-task-management",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__todo-task-management.tsx",
+ "url": "https://21st.dev/@vaib215/components/todo-task-management",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A todo list with a 'flying input' add animation. When a new task is added, a transitioning motion.div flies from the input position to the top of the list while the input clears. Each todo has a checkbox toggle, double-click to edit (inline input with Enter to save / Escape to cancel), and a hover-revealed delete button. Items animate in with height+opacity, animate out with x:-500 + collapse. A footer shows remaining count and 'Clear completed' action.",
+ "design_language": "Minimalist borderless todo — input + Add button row at top (border-b border-border), divide-y divide-border between todos. Checkbox is a 4×4 border-foreground square that fills with bg-foreground when completed. Completed text gets opacity-40 line-through. Delete button is × in a destructive-tinted hover state.",
+ "aesthetic": "Minimalist borderless todo list with smooth framer-motion height/x animations — clean and tactile.",
+ "components_breakdown": [
+  "Todo: main component with todos, input, editingId, editingText, transitioningItem state",
+  "addTodo: pushes new todo to front of list and triggers flying-element transition (records input rect → list rect for startY)",
+  "toggleTodo: flips completed flag",
+  "deleteTodo: filters out by id",
+  "handleDoubleClick: enters edit mode for a todo",
+  "saveEdit: commits editingText, exits edit mode",
+  "transitioningItem motion.div: absolute-positioned flying element from input position to list top",
+  "AnimatePresence mode='popLayout': drives enter/exit animations for todos"
+ ],
+ "key_features": [
+  "Flying-input add animation: new task visually flies from input to list top",
+  "Inline edit on double-click (Enter to save, Escape to cancel)",
+  "Checkbox toggle with completed styling (line-through, opacity-40)",
+  "Hover-revealed delete button (× with destructive hover)",
+  "Enter/exit animations: enter with height+opacity, exit with x:-500+collapse",
+  "Footer: remaining count + 'Clear completed' action",
+  "Borderless minimalist design with divide-y separators"
+ ],
+ "interactions": [
+  "Type in input + Enter or click Add: adds todo with flying animation",
+  "Click checkbox: toggles completed",
+  "Double-click text: enters edit mode",
+  "Enter in edit: saves; Escape: cancels",
+  "Hover todo: reveals × delete button",
+  "Click ×: deletes todo with slide-left animation",
+  "Click 'Clear completed': removes all completed todos"
+ ],
+ "when_to_use": [
+  "Task management UIs wanting polished add/edit/delete animations",
+  "Personal productivity tools (todo, checklist, kanban)",
+  "Anywhere a minimalist borderless todo list fits"
+ ],
+ "when_not_to_use": [
+  "Without framer-motion installed",
+  "For very long todo lists (no virtualization)",
+  "Where you need due dates, priorities, or tags (this is text-only)"
+ ],
+ "accessibility_notes": "Checkbox is a button with no role='checkbox' or aria-checked. Edit input has autoFocus but no aria-label. Delete button has no aria-label. Consider adding proper ARIA for the checkbox and labels for the edit/delete actions.",
+ "customization_guide": "Pass `initialTodos: TodoItem[]` ({ id, text, completed }) and optional `className`. Wire addTodo/toggleTodo/deleteTodo to your backend by replacing the state setters. Adjust the flying animation distance by editing the transitioningItem motion.div initial y. Tune the exit animation (x: -500) for different slide distance.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 245,
+ "tags": [
+  "todo",
+  "task-management",
+  "framer-motion",
+  "tailwind",
+  "shadcn",
+  "inline-edit",
+  "animation",
+  "productivity",
+  "minimalist",
+  "design-system",
+  "interactive"
+ ],
+ "similar_components": [
+  "vaib215/event-manager",
+  "vaib215/reddit-nested-thread-reply"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

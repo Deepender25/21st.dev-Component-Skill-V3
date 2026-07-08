@@ -1,0 +1,100 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/text-effect",
+ "name": "text-effect",
+ "slug": "text-effect",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__text-effect.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/text-effect",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Two SVG text-reveal effects that draw stroke-based words letter-by-letter using framer-motion pathLength animation. SamsungHelloVietnameseEffect animates 'xin chào' (Vietnamese) with per-letter spring transitions, a blue accent on the 'à' mark, and cyan accent lines. SamsungHelloEnglishEffect animates 'hello' with blue corner brackets. Both support a speed prop and an onAnimationComplete callback.",
+ "design_language": "Bold tech-style typography with strokeWidth 18-20, square linecaps, miter linejoins, and per-letter spring-driven pathLength draws. The Vietnamese variant adds blue (stroke-blue-400) and cyan (stroke-cyan-400) accents plus horizontal scan lines; the English variant adds blue (stroke-blue-500) corner brackets. Both use rotateX entrance for a 3D feel.",
+ "aesthetic": "Bold tech-style SVG text reveal with per-letter spring path draws.",
+ "components_breakdown": [
+  "SamsungHelloVietnameseEffect — motion.svg animating 'xin chào' (1400x300 viewBox) with 8 letter groups, a blue accent mark, cyan scan lines, and a speed prop",
+  "SamsungHelloEnglishEffect — motion.svg animating 'hello' (800x250 viewBox) with 5 letter groups and blue corner brackets, plus a speed prop"
+ ],
+ "key_features": [
+  "Per-letter spring-driven pathLength: 0 -> 1 with opacity and scale sub-transitions",
+  "Configurable speed prop (default 1) that multiplies all durations and delays via calc(x) = x * speed",
+  "Staggered letter delays (0.2s-6.2s for Vietnamese, 0-4.6s for English)",
+  "Square linecaps and miter linejoins for a sharp tech aesthetic",
+  "Blue/cyan accent paths (stroke-blue-400/500, stroke-cyan-400) for tech detailing",
+  "rotateX entrance (8-10deg) for a 3D feel",
+  "onAnimationComplete callback on the last path of each effect",
+  "cn utility from @/lib/utils for className merging"
+ ],
+ "interactions": [
+  "Letters draw in sequentially via pathLength animation on mount",
+  "Accent paths (mark, scan lines, brackets) animate after the letters",
+  "onAnimationComplete fires when the last path finishes"
+ ],
+ "when_to_use": [
+  "Hero sections wanting a kinetic text reveal",
+  "Brand or product launches with a bold tech-style wordmark",
+  "Bilingual (Vietnamese/English) greeting showcases",
+  "Loading or onboarding screens with a draw-in title"
+ ],
+ "when_not_to_use": [
+  "Pages requiring semantic text for SEO — the words are SVG paths only",
+  "Accessibility-critical contexts (the <title> is set but screen readers may not announce it)",
+  "Pages where the long animation duration (6+ seconds) is too slow"
+ ],
+ "accessibility_notes": "Each SVG includes a <title> element ('xin chào - Samsung Bold Tech Style' / 'hello - Samsung Bold Tech Style') which screen readers can announce, but the per-letter path animation has no semantic equivalent. Consumers should add visually-hidden HTML text matching the SVG content. The animation is one-shot (no loop) so motion concerns are reduced.",
+ "customization_guide": "speed (default 1) multiplies all durations and delays. The letter path coordinates, accent colors (stroke-blue-400/500, stroke-cyan-400) and viewBox dimensions are hardcoded per effect. To change the word, edit the motion.path d attributes and the <title>. onAnimationComplete fires on the last path of each effect.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 577,
+ "tags": [
+  "text-effect",
+  "svg",
+  "framer-motion",
+  "path-animation",
+  "kinetic-typography",
+  "spring",
+  "bilingual",
+  "marketing",
+  "hero",
+  "tech"
+ ],
+ "similar_components": [
+  "dhileepkumargm/3d-animation",
+  "dhileepkumargm/particle-text-canvas",
+  "dhileepkumargm/holographic-card"
+ ],
+ "variants": [
+  {
+   "uid": "dhileepkumargm/dhileepkumargm__hello-vietnamese-effect",
+   "author": "dhileepkumargm",
+   "name": "hello-vietnamese-effect",
+   "slug": "hello-vietnamese-effect",
+   "url": "https://21st.dev/@dhiluxui/components/hello-vietnamese-effect",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 24
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

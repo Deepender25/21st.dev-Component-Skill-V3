@@ -1,0 +1,87 @@
+{
+ "uid": "patrick.thomas.dunn1988/components/patrick.thomas.dunn1988/cursor",
+ "name": "cursor",
+ "slug": "cursor",
+ "author": "patrick.thomas.dunn1988",
+ "source_path": "components/patrick.thomas.dunn1988/patrick.thomas.dunn1988__cursor.tsx",
+ "url": "https://21st.dev/@patrick.thomas.dunn1988/components/cursor",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen black canvas running a CursorFXEngine that tracks the mouse, draws a smoothed cursor ball with a glow, emits tapered light trail particles based on mouse velocity, and spawns a magnetic particle swarm (up to 100) that drifts toward the cursor. The engine tracks FPS, frame time and quality level. A small 'Cursor FX Engine / Move your mouse' label sits in the top-left.",
+ "design_language": "Cyberpunk cursor effect on a black canvas with HSL-colored trails (200+speed*10 hue), teal-cyan magnetic particles (180-240 hue), a white cursor ball with a blue glow shadow, and a translucent black fillRect each frame for a fading trail effect.",
+ "aesthetic": "Cyberpunk particle cursor engine",
+ "components_breakdown": [
+  "Component: full-screen relative div with absolute canvas and a top-left text overlay",
+  "CursorFXEngine class: manages config (canvas, performance, physics, intensity), mouse/cursor positions, particles, trails and effects set",
+  "bindEvents: mousemove + mouseleave listeners updating mouse position and velocity",
+  "animate loop: updatePhysics (damping, friction, gravity) -> updateEffects (trail + magnetic particle creation) -> render (trails, particles, cursor ball)",
+  "createTrailParticle: pushes a trail with HSL color based on mouse speed and intensity",
+  "createMagneticParticle: spawns particles around the cursor that drift inward",
+  "getPerformanceMetrics: returns fps, frameTime, qualityLevel, particleCount"
+ ],
+ "key_features": [
+  "Smoothed cursor with damping/friction/strength physics from config",
+  "Tapered light trails: spawned based on mouse speed and intensity, life 20 frames, HSL color tied to speed",
+  "Magnetic particle swarm: up to 100 particles spawned around cursor, drift inward with 0.02 lerp, life 60-120 frames",
+  "Translucent black fillRect each frame creates a motion-blur trail effect",
+  "Cursor ball with shadowBlur 20 and rgba(100,150,255,0.8) shadowColor",
+  "FPS, frameTime, qualityLevel and particleCount metrics exposed via getPerformanceMetrics",
+  "Effects set initialized with taperedLightTrails, magneticParticleSwarm and glassRefraction"
+ ],
+ "interactions": [
+  "Mouse move updates mouse position and velocity, drives trail spawn rate",
+  "Mouse leave resets intensity to 0.5",
+  "No click or keyboard handling"
+ ],
+ "when_to_use": [
+  "Cyberpunk or experimental landing pages wanting a rich cursor effect",
+  "Portfolio surfaces showcasing canvas particle craft",
+  "Anywhere the magnetic swarm aesthetic fits the brand"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices (per-frame fillRect + up to 100 particles + trails)",
+  "Production apps with strict accessibility needs (the effect is decorative and mouse-only)",
+  "Touch-first interfaces (no mousemove)"
+ ],
+ "accessibility_notes": "The canvas is full-screen and behind a text overlay; the text label is real DOM so accessible. The cursor effect is purely decorative with no keyboard or screen-reader equivalent, and the engine does not honor prefers-reduced-motion.",
+ "customization_guide": "Tune physics (damping 0.9, friction 0.08, gravity 0.1, strength 0.5), intensity (0.5), max particles (100), trail life (20), particle life (60-120) and color HSL ranges in the CursorFXEngine class. The 'glassRefraction' effect is registered but not implemented in updateEffects. The text overlay classes can be edited inline.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 253,
+ "tags": [
+  "cursor",
+  "particle",
+  "canvas",
+  "background-effect",
+  "mouse-tracking",
+  "cyberpunk",
+  "magnetic",
+  "trails",
+  "decorative",
+  "experimental"
+ ],
+ "similar_components": [
+  "patrick.thomas.dunn1988/tidal-cursor"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

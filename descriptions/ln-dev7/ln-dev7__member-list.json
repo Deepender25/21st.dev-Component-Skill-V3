@@ -1,0 +1,100 @@
+{
+ "uid": "ln-dev7/components/ln-dev7/member-list",
+ "name": "member-list",
+ "slug": "member-list",
+ "author": "ln-dev7",
+ "source_path": "components/ln-dev7/ln-dev7__member-list.tsx",
+ "url": "https://21st.dev/@ln-dev7/components/member-list",
+ "preview_url": "https://cdn.21st.dev/ln-dev7/member-list/default/preview.png",
+ "video_url": "",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 75,
+ "likes": 0,
+ "bookmarks": 119,
+ "created_at": "2025-06-08T21:22:59.250652",
+ "original_prompt": "Here is modern Member list by indev ui",
+ "what_it_does": "A Linear-style team member list table. Renders a sticky header (Name / Status / Joined / Teams) followed by one row per user showing avatar with colored status dot, name + email, role, joined date (formatted via date-fns), and a TeamsTooltip showing up to 2 team IDs with a Radix tooltip revealing full team info on hover. Ships with a large bundled dataset of users, teams, statuses, priorities, projects, and custom SVG icons.",
+ "design_language": "Linear-inspired member directory — white/black theme-aware container, sticky bg-container header, hairline muted-foreground/5 row borders, hover:bg-sidebar/50 row tint, and colored status dots driven by a statusUserColors map. TeamsTooltip uses Radix Tooltip with a small team-icon + name list. Avatars use Radix AvatarPrimitive with dicebear glass SVG fallback.",
+ "aesthetic": "Linear-style dark/light team member list with status dots and team tooltips",
+ "components_breakdown": [
+  "MemberList: forwardRef default-exported table-like list with sticky header and rows",
+  "MemberLine: internal row component rendering avatar/status/name/email/role/joined/teams",
+  "TeamsTooltip: internal Radix Tooltip showing team IDs (truncated) with full list on hover",
+  "Avatar / AvatarImage / AvatarFallback: Radix AvatarPrimitive wrappers",
+  "TooltipProvider / Tooltip / TooltipTrigger / TooltipContent: Radix TooltipPrimitive wrappers",
+  "Custom SVG icons: NoPriorityIcon, UrgentPriorityIcon, HighPriorityIcon, MediumPriorityIcon, LowPriorityIcon, BacklogIcon, PausedIcon, ToDoIcon, InProgressIcon, TechnicalReviewIcon, CompletedIcon",
+  "Bundled data exports: users, status, priorities, projects, teams, health, statusUserColors"
+ ],
+ "key_features": [
+  "Sticky header with Name/Status/Joined/Teams columns",
+  "Avatar + colored status dot per row (statusUserColors map)",
+  "Truncated name and email with overflow-hidden",
+  "Joined date formatted via date-fns format()",
+  "TeamsTooltip: up to 2 team IDs inline + '+N' overflow, full list on Radix Tooltip hover",
+  "Linear-style custom SVG priority and status icons bundled",
+  "Dark-mode aware (bg-white dark:bg-black)",
+  "Hover row tint (hover:bg-sidebar/50)",
+  "Comprehensive bundled sample data (users, teams, statuses, priorities, projects)"
+ ],
+ "interactions": [
+  "Hover a row: bg-sidebar/50 tint",
+  "Hover the teams cell: Radix Tooltip reveals team icons + names"
+ ],
+ "when_to_use": [
+  "Team member directory tables",
+  "Linear/Notion-style workspace member lists",
+  "Anywhere a structured member table with status + teams fits",
+  "Apps already using Radix Avatar and Tooltip primitives"
+ ],
+ "when_not_to_use": [
+  "Apps wanting a lightweight list (this ships ~920 lines with bundled data)",
+  "Cases needing custom columns (layout is fixed)",
+  "Apps avoiding Radix UI primitives"
+ ],
+ "accessibility_notes": "Status dot has sr-only text indicating status. Avatar has alt text and initials fallback. Radix Tooltip provides proper ARIA tooltip semantics. No semantic table markup (uses divs with role-less layout) — could be upgraded to a real <table> for screen reader navigation.",
+ "customization_guide": "The component takes className only — all data is bundled inside the file (users[], teams[], etc.). To use real data, refactor to accept users and teams as props or import from a separate data module. The column widths (w-32, w-40) are fixed in MemberLine.",
+ "dependencies": {
+  "runtime": [
+   "date-fns",
+   "lucide-react",
+   "@radix-ui/react-avatar",
+   "@radix-ui/react-tooltip",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 919,
+ "tags": [
+  "member-list",
+  "table",
+  "team",
+  "linear",
+  "radix",
+  "avatar",
+  "tooltip",
+  "tailwind",
+  "lucide-react",
+  "use-client",
+  "dashboard",
+  "directory"
+ ],
+ "similar_components": [
+  "ln-dev7/visualize-booking",
+  "ln-dev7/issue-grid",
+  "ln-dev7/assignee-user"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

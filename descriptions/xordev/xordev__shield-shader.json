@@ -1,0 +1,93 @@
+{
+ "uid": "xordev/components/xordev/shield-shader",
+ "name": "shield-shader",
+ "slug": "shield-shader",
+ "author": "xordev",
+ "source_path": "components/xordev/xordev__shield-shader.tsx",
+ "url": "https://21st.dev/@xordev/components/shield-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 5,
+ "likes": 0,
+ "bookmarks": 74,
+ "created_at": "2025-09-01T17:59:01.836443",
+ "original_prompt": "Shield shader",
+ "what_it_does": "A @react-three/fiber-based hex-pattern shield shader. 100 iterations (i from 0 to 1, step 0.01) cast a ray, sphere-distort the position, then offset Y by `fract(ceil(p.x = p.x/.9 + t) * .5) + t * .2` for hex row staggering. Hex distance via `abs(max(v.x*1.5+v, v+v).y - 1.0) + .1 - i * .09`. Color accumulates `vec4(2,3,5,1) / 2e3 * z / hex_distance`, tanh-compressed with `O*O`.",
+ "design_language": "Black Three.js background with a fullscreen plane. Output is a hexagonal shield pattern that scrolls and fades outward — the `i * .09` term creates the per-iteration fade.",
+ "aesthetic": "XorDev hex-shield shader via @react-three/fiber, 100 iterations",
+ "components_breakdown": [
+  "Component (named export) — wraps an orthographic @react-three/fiber Canvas (100vh)",
+  "FullscreenShader (internal) — Three.js mesh with planeGeometry + shaderMaterial",
+  "Vertex/Fragment shaders — Three.js GLSL with iTime/iResolution uniforms"
+ ],
+ "key_features": [
+  "@react-three/fiber integration (not raw WebGL2)",
+  "100-iteration loop (i from 0 to 1, step 0.01)",
+  "Sphere distortion: `p /= .2 + sqrt(z = max(1 - dot(p,p), 0)) * .3`",
+  "Hex row staggering: `p.y += fract(ceil(p.x = p.x/.9 + t) * .5) + t * .2`",
+  "Hex distance: `abs(max(v.x*1.5+v, v+v).y - 1.0) + .1 - i * .09`",
+  "Tanh tonemap with squared input: `tanh(O*O)`"
+ ],
+ "interactions": [
+  "Auto-animates via clock.getElapsedTime()",
+  "Resize handled by R3F Canvas"
+ ],
+ "when_to_use": [
+  "Shield/protection-themed backgrounds with hex pattern",
+  "Integrating XorDev shaders into a Three.js scene",
+  "Reference for shaderMaterial + hex SDF"
+ ],
+ "when_not_to_use": [
+  "Standalone backgrounds — full R3F is heavier than raw WebGL2",
+  "Mobile — 100-iter shader in Three.js is very heavy"
+ ],
+ "accessibility_notes": "Canvas is decorative. No aria-hidden. No reduced-motion respect. The component fills its parent (h-[100vh]).",
+ "customization_guide": "Edit the fragment shader string. The `.9` in `p.x/.9` controls hex column spacing. The `.09` fade term controls how quickly iterations dim. The Canvas height is fixed at 100vh — adjust the className.",
+ "dependencies": {
+  "runtime": [
+   "@react-three/fiber",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 94,
+ "tags": [
+  "shader",
+  "three-js",
+  "react-three-fiber",
+  "hex",
+  "shield",
+  "xordev",
+  "shadertoy",
+  "animation",
+  "background",
+  "fullscreen"
+ ],
+ "similar_components": [
+  "xordev/starship-shader",
+  "xordev/atc-shader",
+  "xordev/hive"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

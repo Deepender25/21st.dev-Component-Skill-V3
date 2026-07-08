@@ -1,0 +1,89 @@
+{
+ "uid": "vaib215/components/vaib215/cosmos-3d-orbit-gallery",
+ "name": "cosmos-3d-orbit-gallery",
+ "slug": "cosmos-3d-orbit-gallery",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__cosmos-3d-orbit-gallery.tsx",
+ "url": "https://21st.dev/@vaib215/components/cosmos-3d-orbit-gallery",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A 3D particle-and-image sphere for @react-three/fiber. Generates 1500 small sphere particles distributed on a sphere surface (radius 9) in yellow-orange HSL hues, plus a horizontal ring of image planes orbiting the equator. The whole group slowly rotates on Y axis (0.0005 rad/frame). Image planes use lookAt-derived rotations so they face outward from the sphere center. Designed to be wrapped in a parent <Canvas>.",
+ "design_language": "Cosmic particle sphere — yellow-orange hued particles (HSL 0.05-0.15, 0.8 sat, 0.6-0.9 lightness) on a 9-unit radius sphere with ±4 random variation. Image planes (1.5×1.5) orbit at the equator (y=0), each with a random HSL color tint. Slow Y-axis rotation gives a planetarium feel.",
+ "aesthetic": "Cosmic 3D gallery with particle dust and orbiting image ring — ethereal and immersive.",
+ "components_breakdown": [
+  "ParticleSphere: main component accepting images:string[] prop",
+  "particles useMemo: 1500 sphere particles distributed via phi/theta math with random radius variation",
+  "orbitingImages useMemo: image planes positioned around the equator with lookAt-derived outward-facing rotations",
+  "useFrame: increments groupRef.current.rotation.y by 0.0005 each frame",
+  "useTexture: loads image textures from the images prop"
+ ],
+ "key_features": [
+  "1500 sphere particles distributed via Fibonacci-like phi/theta algorithm",
+  "Yellow-orange particle hues (HSL 0.05-0.15)",
+  "Image planes orbit the equator (y=0) at radius 9",
+  "Image planes face outward via Matrix4.lookAt + Euler rotation extraction",
+  "Slow Y-axis rotation (0.0005 rad/frame ≈ 0.018°/frame)",
+  "Particle random variation (±4 units) for organic look"
+ ],
+ "interactions": [
+  "Continuous: group rotates on Y axis (no user interaction by default)",
+  "Designed to be wrapped in a parent Canvas with OrbitControls or similar"
+ ],
+ "when_to_use": [
+  "Cosmic/space-themed galleries or product showcases",
+  "Hero sections with a 3D image carousel",
+  "Anywhere an ethereal 3D image sphere fits the brand"
+ ],
+ "when_not_to_use": [
+  "Without a parent <Canvas> — this component only renders the 3D content, not the renderer",
+  "On low-power devices — 1500 particles + image textures is GPU-heavy",
+  "For accessible content (WebGL canvas is opaque to screen readers)"
+ ],
+ "accessibility_notes": "Pure 3D content — no semantic HTML or ARIA. The parent Canvas should have aria-label and a fallback. No prefers-reduced-motion check on the continuous rotation.",
+ "customization_guide": "Pass `images: string[]` (URLs). Tune PARTICLE_COUNT, SPHERE_RADIUS, POSITION_RANDOMNESS, ROTATION_SPEED_Y, IMAGE_SIZE constants at the top of ParticleSphere. Adjust particle hue range via the `Math.random() * 0.1 + 0.05` HSL expression.",
+ "dependencies": {
+  "runtime": [
+   "@react-three/fiber",
+   "@react-three/drei",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 114,
+ "tags": [
+  "3d",
+  "three-js",
+  "react-three-fiber",
+  "particle-sphere",
+  "image-gallery",
+  "orbit",
+  "cosmic",
+  "webgl",
+  "immersive",
+  "background-effect",
+  "advanced"
+ ],
+ "similar_components": [
+  "vaib215/3d-orb",
+  "vaib215/3d-gallery-photography"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

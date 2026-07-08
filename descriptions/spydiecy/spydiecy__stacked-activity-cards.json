@@ -1,0 +1,80 @@
+{
+ "uid": "spydiecy/components/spydiecy/stacked-activity-cards",
+ "name": "stacked-activity-cards",
+ "slug": "stacked-activity-cards",
+ "author": "spydiecy",
+ "source_path": "components/spydiecy/spydiecy__stacked-activity-cards.tsx",
+ "url": "https://21st.dev/@spydiecy/components/stacked-activity-cards",
+ "preview_url": "https://cdn.21st.dev/spydiecy/stacked-activity-cards/default/preview.1747480814123.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 39,
+ "likes": 0,
+ "bookmarks": 238,
+ "created_at": "2025-05-17T11:20:21.777337",
+ "original_prompt": "An animated UI component showing stacked activity cards that expand and collapse with a smooth animation. Features elegant scaling and positioning transitions when toggled, with each card displaying an activity, location, and date.",
+ "what_it_does": "A stack of three activity cards (Mountain Hiking, Surfing Lesson, Wine Tasting) that are initially offset and scaled into a stacked fan via CSS transforms. Clicking the 'Show All' button toggles an .active class that flattens the stack into a normal vertical list with smooth cubic-bezier transitions. Each card shows a colored circular avatar, activity title, location, and a date stamp; the toggle button includes an arrow indicator that rotates between expanded and collapsed states.",
+ "design_language": "Soft card-stack UI on a deep purple (#531753) background using the Poppins font. Cards are white rounded-25px with border-2 #EAEAE9, soft shadow, and a colored circular avatar per activity. The collapse effect uses translateY + scale per card (200%/100%/0% Y offsets, 0.95/0.9/0.85 scale) with a custom cubic-bezier(.68,-0.55,.27,1.55) easing for a bouncy reveal.",
+ "aesthetic": "Playful stacked activity card fan, calendar/trip-planner flavor.",
+ "components_breakdown": [
+  "Component — exported root owning isExpanded state and the toggleExpand handler",
+  "activities — hardcoded array of three items (id, activity, location, date, color)",
+  "Inline <style jsx global> — imports Poppins, styles the container, .park_sec card with per-index transforms (park_sec1/2/3), .park_sec.active reset, .btn with rotating ::after arrow"
+ ],
+ "key_features": [
+  "Initial stacked fan via per-index translateY + scale transforms",
+  "Toggle 'Show All' / 'Hide' flattens the stack with a bouncy cubic-bezier(.68,-0.55,.27,1.55) easing",
+  "Per-card colored avatar circle for visual identification",
+  "Rotating arrow indicator on the toggle button (::after pseudo-element)",
+  "Pure CSS transitions, no JS animation library",
+  "Responsive max-width 400px inner container"
+ ],
+ "interactions": [
+  "Click 'Show All' — cards animate from stacked fan to vertical list, button label flips to 'Hide', arrow rotates",
+  "Click 'Hide' — cards re-stack into the fan with reverse easing",
+  "Hover the button — lifts by -2px with a stronger shadow"
+ ],
+ "when_to_use": [
+  "Trip planner or activity feed summaries that fan out on demand",
+  "Calendar widgets showing stacked upcoming events",
+  "Mobile-friendly cards where space is tight and expand-on-demand helps"
+ ],
+ "when_not_to_use": [
+  "Apps that can't tolerate global CSS injection (the component uses <style jsx global>)",
+  "Server-rendered pages where the global Poppins font import via Google Fonts is undesirable",
+  "Accessibility-strict contexts — the cards are not interactive beyond the toggle"
+ ],
+ "accessibility_notes": "The toggle button is a native <button> so it is keyboard-accessible, but the cards themselves are divs with no semantic role. There is no aria-expanded on the button. Add aria-expanded and aria-controls for production use.",
+ "customization_guide": "Replace the activities array with your own data; each item's color drives the avatar background. Tune the stacked transforms via the .park_sec1/2/3 CSS rules and the easing via the .park_sec transition. The button arrow rotation is in .btn::after / .btn.active::after.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 215,
+ "tags": [
+  "card",
+  "stacked-cards",
+  "activity",
+  "expand-collapse",
+  "css-animations",
+  "interactive",
+  "calendar",
+  "playful",
+  "responsive",
+  "transition"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,85 @@
+{
+ "uid": "easemize/components/easemize/interactive-thermodynamic-grid",
+ "name": "interactive-thermodynamic-grid",
+ "slug": "interactive-thermodynamic-grid",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__interactive-thermodynamic-grid.tsx",
+ "url": "https://21st.dev/@easemize/components/interactive-thermodynamic-grid",
+ "preview_url": "https://cdn.21st.dev/easemize/interactive-thermodynamic-grid/default/preview.1770196010338.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 55,
+ "likes": 0,
+ "bookmarks": 318,
+ "created_at": "2026-02-04T09:06:54.042927",
+ "original_prompt": null,
+ "what_it_does": "A canvas grid that simulates a thermodynamic heat map — moving the mouse injects heat into a Float32Array grid (with Bresenham-style line interpolation to avoid gaps on fast moves), cells cool each frame by a configurable coolingFactor, and hot cells render as expanding thermal-colored rectangles mapped through a 'magma' gradient. Cold cells render a sparse zinc-900 dot grid for structure.",
+ "design_language": "Thermal 'magma' color ramp — black/deep purple at low temp, purple at 0.3, red/orange at 0.6, yellow/white at 0.9. Hot cells expand (size grows with temperature) and render as rectangles for performance. Cold areas show a sparse 2px zinc-900 dot grid every other cell.",
+ "aesthetic": "Interactive heat-map canvas that paints thermal trails under the cursor.",
+ "components_breakdown": [
+  "ThermodynamicGrid — exported canvas component with mouse heat injection and render loop",
+  "Float32Array grid — temperature map (0.0-1.0) sized to cols*rows",
+  "getThermalColor — sine-wave approximation of magma ramp",
+  "Bresenham-style mouse line interpolation — sub-steps prevent gaps on fast moves",
+  "Cooling + render loop — multiplies grid by coolingFactor each frame and draws hot/cold cells"
+ ],
+ "key_features": [
+  "Float32Array temperature grid for performance",
+  "Mouse heat injection with brush radius and inverse-square falloff",
+  "Bresenham-style sub-stepping prevents gaps on fast cursor moves",
+  "Configurable resolution (grid density) and coolingFactor (trail length)",
+  "Magma-style thermal color ramp via fast sine-wave approximation",
+  "Hot cells expand with temperature; cold cells render sparse dot grid",
+  "alpha:false canvas context for performance"
+ ],
+ "interactions": [
+  "Move the mouse to inject heat into nearby cells",
+  "Mouse leave stops heat injection; trails fade via coolingFactor"
+ ],
+ "when_to_use": [
+  "Creative backgrounds wanting a thermal/heat-map aesthetic",
+  "Interactive showcases that visualize cursor activity as heat",
+  "Dark-themed product pages with a sci-fi vibe"
+ ],
+ "when_not_to_use": [
+  "Light-mode designs (assumes #050505 background)",
+  "Performance-tight mobile pages (continuous canvas + per-cell loop)",
+  "Accessibility-critical surfaces where motion must be pausable"
+ ],
+ "accessibility_notes": "Purely decorative canvas — add aria-hidden='true' and respect prefers-reduced-motion. The heat injection is purely visual and doesn't communicate state.",
+ "customization_guide": "Pass resolution (cell size, lower = chunky) and coolingFactor (0-1, higher = shorter trails). The thermal color ramp and brush radius (2 cells) are hardcoded in the loop — tune there for different palettes or brush sizes.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 215,
+ "tags": [
+  "background-effect",
+  "canvas",
+  "heat-map",
+  "thermal",
+  "magma",
+  "interactive",
+  "pointer-tracking",
+  "dark-mode",
+  "generative-art",
+  "physics"
+ ],
+ "similar_components": [
+  "easemize/isometric-wave-grid-background",
+  "easemize/flow-field-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,97 @@
+{
+ "uid": "remcostoeten/components/remcostoeten/interactive-empty-state",
+ "name": "EmptyState",
+ "slug": "interactive-empty-state",
+ "author": "remcostoeten",
+ "source_path": "components/remcostoeten/remcostoeten__interactive-empty-state.tsx",
+ "url": "https://21st.dev/@remcostoeten/components/interactive-empty-state",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-02-24T05:54:33.925424",
+ "original_prompt": null,
+ "what_it_does": "Exports `EmptyState` (forwardRef): an animated empty-state UI with optional 3-icon cluster that fans out on hover (left icon slides left + rotates, center icon lifts, right icon slides right + rotates), title + description text with framer-motion staggered entrance, and an optional action button with rotate-on-hover icon. Supports theme (light/dark/neutral), variant (default/subtle/error), size (sm/default/lg), and a dotted radial-gradient background that fades in on group hover. Built with LazyMotion for bundle-friendly animations.",
+ "design_language": "Soft, contemporary empty-state card aesthetic. Three icon containers in a centered cluster with shadows, borders, and theme-aware surface colors (white/neutral-900/stone-50). Dashed border-2 on default variant, transparent border on subtle, red-tinted surfaces on error. Dotted radial-gradient background pattern (24px grid) that fades in on hover at 0.02 opacity. Tailwind utility classes throughout.",
+ "aesthetic": "playful animated empty-state, multi-theme, motion-rich micro-interactions",
+ "components_breakdown": [
+  "EmptyState — named export (forwardRef); main container with role='region', aria-labelledby, aria-describedby",
+  "MultiIconDisplay — memo'd cluster of 3 IconContainers (left/center/right variants)",
+  "IconContainer — memo'd individual icon tile with theme-aware surface/text/border classes",
+  "Background — decorative dotted radial-gradient div (aria-hidden)",
+  "ICON_VARIANTS / CONTENT_VARIANTS / BUTTON_VARIANTS — framer-motion variant definitions",
+  "cn — module-level class joiner helper"
+ ],
+ "key_features": [
+  "3-icon cluster with per-icon hover animations (left slides x-22 rotate-15, center lifts y-10 scale-1.15, right slides x+22 rotate+15)",
+  "LazyMotion + domAnimation for bundle-friendly framer-motion usage",
+  "Theme support: light / dark / neutral (controls surface, text, border colors)",
+  "Variant support: default (dashed border) / subtle (transparent border) / error (red-tinted)",
+  "Size support: sm / default / lg (controls padding, title/description/button text sizes)",
+  "Staggered entrance animations for icons, content, and button",
+  "Optional action button with rotate-on-hover icon (group-hover/button:rotate-90)",
+  "Dotted radial-gradient background pattern fades in on group hover",
+  "useId-based aria-labelledby / aria-describedby wiring",
+  "forwardRef on EmptyState for ref forwarding",
+  "memo on IconContainer and MultiIconDisplay for render optimization"
+ ],
+ "interactions": [
+  "Hover the card → 3 icons fan out (left/right slide + rotate, center lifts), background dotted pattern fades in",
+  "Hover action button icon → rotates 90°",
+  "Tap action button → scale 0.98 (whileTap)",
+  "On mount → icons, title/description, and button fade/slide in with staggered delays (0.1/0.2/0.3s)"
+ ],
+ "when_to_use": [
+  "Empty/zero-data states in dashboards, lists, or detail views",
+  "Onboarding or first-run experiences with a primary CTA",
+  "Error states needing a recoverable action button",
+  "Apps wanting a polished, animated empty-state with theme variants"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion + tailwind",
+  "Static server-rendered contexts where motion isn't desired (set isIconAnimated=false)",
+  "Use cases requiring more than 3 icons in the cluster",
+  "Performance-critical lists with many empty states (memo helps but motion still costs)"
+ ],
+ "accessibility_notes": "Uses semantic <section> with role='region', aria-labelledby (title) and aria-describedby (description) via useId. Background pattern is aria-hidden. Button is a real <button type='button'> with disabled support. Decorative icons inside IconContainer are not aria-hidden — could improve by adding aria-hidden to the icon container when icons are purely decorative.",
+ "customization_guide": "Pass `icons` array (3 React nodes), `title`, `description`, and `action` ({label, onClick, icon, disabled}). Toggle `theme` (light/dark/neutral), `variant` (default/subtle/error), `size` (sm/default/lg), and `isIconAnimated` (false disables hover icon motion). Override styles via `className` prop. The 3-icon cluster requires exactly 3 icons — fewer returns null.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 251,
+ "tags": [
+  "empty-state",
+  "animation",
+  "framer-motion",
+  "lazymotion",
+  "micro-interaction",
+  "themeable",
+  "variant",
+  "hover-animation",
+  "staggered",
+  "tailwind",
+  "dark-mode",
+  "cta",
+  "onboarding",
+  "ui-primitive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

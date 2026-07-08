@@ -1,0 +1,78 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/multi-step-login",
+ "name": "multi-step-login",
+ "slug": "multi-step-login",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__multi-step-login.tsx",
+ "url": "https://21st.dev/@ruixenui/components/multi-step-login",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A three-step sign-in flow: email entry, password + optional OTP, then 2FA verification. A three-segment progress bar at the top fills blue as the user advances; Back/Next buttons move between steps, with the final step showing a Verify & Login button. All inputs are controlled but no submission is wired.",
+ "design_language": "Minimalist shadcn auth card with three hairline progress segments, full-width primary buttons, and outline Back buttons. Dark-mode aware via dark:bg-gray-800. Quiet typography and gap-6 vertical rhythm.",
+ "aesthetic": "Multi-step auth flow",
+ "components_breakdown": [
+  "MultiStepLogin — default export managing step index and email/password/otp/twoFA state",
+  "Step indicator — three flex-1 segments that turn blue when step is reached",
+  "Per-step content blocks — email, password+OTP, 2FA"
+ ],
+ "key_features": [
+  "Three-step state machine (1→2→3, clamped)",
+  "Segmented progress bar reflecting current step",
+  "Back/Next navigation with conditional button rendering",
+  "Controlled inputs for email, password, OTP, and 2FA",
+  "Optional OTP field in step 2"
+ ],
+ "interactions": [
+  "Click Next to advance (capped at step 3)",
+  "Click Back to retreat (floored at step 1)",
+  "Click Verify & Login on step 3 (no handler wired)"
+ ],
+ "when_to_use": [
+  "Sign-in flows requiring 2FA",
+  "Onboarding forms broken into steps",
+  "Demo auth screens for component showcases"
+ ],
+ "when_not_to_use": [
+  "Production auth without adding validation, submission, and error handling",
+  "Single-step login forms (overkill)"
+ ],
+ "accessibility_notes": "Inputs have associated Labels via htmlFor, and the card is keyboard navigable. The progress bar is purely decorative with no role=\"progressbar\" or aria-valuenow. Step transitions are instant (no animation) so focus doesn't drift unexpectedly.",
+ "customization_guide": "Add an onSubmit handler to the Verify & Login button, wire validation per step, and retheme via Tailwind tokens. The three-step structure is hardcoded — adding or removing steps requires editing the conditional blocks and step indicator.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 87,
+ "tags": [
+  "auth",
+  "multi-step",
+  "login",
+  "shadcn",
+  "form",
+  "progress-bar",
+  "2fa",
+  "saas",
+  "dark-mode",
+  "controlled-input"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

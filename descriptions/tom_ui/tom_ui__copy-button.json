@@ -1,0 +1,85 @@
+{
+ "uid": "tom_ui/components/tom_ui/copy-button",
+ "name": "copy-button",
+ "slug": "copy-button",
+ "author": "tom_ui",
+ "source_path": "components/tom_ui/tom_ui__copy-button.tsx",
+ "url": "https://21st.dev/@tom_ui/components/copy-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-09T23:00:00",
+ "original_prompt": null,
+ "what_it_does": "Renders an icon-only button that copies a string to the clipboard on click, swapping from a `CopyIcon` to a `CheckIcon` with a blur/scale transition for 1.5 seconds before reverting. Available in three sizes (sm/default/lg) with proper ARIA labelling and a disabled state during the copied window. Forwards refs and accepts arbitrary button props for flexible composition.",
+ "design_language": "Minimalist utility button — square aspect ratio (`h-9 w-9` default), `rounded-md`, neutral text color adapting to dark mode. The icon swap uses a layered absolute-positioned transition with `scale`/`opacity`/`blur` for a soft crossfade rather than a hard swap.",
+ "aesthetic": "minimalist utility button, clipboard action, micro-interaction",
+ "components_breakdown": [
+  "CopyButton — forwardRef button with size variants and clipboard logic",
+  "sizeMap — internal lookup for button dimensions and icon size per variant"
+ ],
+ "key_features": [
+  "Three size variants (sm/default/lg) with proportional icon sizes",
+  "Soft crossfade transition between Copy and Check icons using scale/opacity/blur",
+  "1.5 second copied state with auto-revert",
+  "Disabled during copied window to prevent rapid re-clicks",
+  "Accessible aria-label switches between 'Copy to clipboard' and 'Copied'",
+  "Ref-forwarding and arbitrary button prop pass-through"
+ ],
+ "interactions": [
+  "Click: writes `value` to clipboard, swaps to check icon for 1.5s",
+  "Active press: scale-[0.97] transform for tactile feedback"
+ ],
+ "when_to_use": [
+  "Copy-to-clipboard actions on code snippets, shareable URLs, API keys",
+  "Inline copy affordances in tables and chat messages",
+  "Documentation site 'copy code' buttons",
+  "Settings panels with copyable tokens"
+ ],
+ "when_not_to_use": [
+  "Copy actions requiring a visible text label (icon-only here)",
+  "Pages without `navigator.clipboard` support (no fallback)",
+  "Buttons needing long-press or right-click handling"
+ ],
+ "accessibility_notes": "ARIA label updates dynamically to reflect copied state. The button is properly disabled during the copied window. Keyboard activation works via native button behavior. Consider adding an `aria-live` region for the copied announcement for screen reader users.",
+ "customization_guide": "Pass `value` to set clipboard content; override `className` for custom sizing/color. Icon swap timing (1.5s) is hardcoded — edit the `setTimeout` to change. The button's `onClick` is preserved and forwarded.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 92,
+ "tags": [
+  "button",
+  "copy",
+  "clipboard",
+  "icon-button",
+  "lucide-react",
+  "micro-interaction",
+  "tailwind",
+  "minimalist",
+  "accessible",
+  "utility",
+  "form-action",
+  "size-variants"
+ ],
+ "similar_components": [
+  "tom_ui/tweet"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

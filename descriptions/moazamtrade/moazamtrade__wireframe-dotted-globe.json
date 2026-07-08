@@ -1,0 +1,85 @@
+{
+ "uid": "moazamtrade/components/moazamtrade/wireframe-dotted-globe",
+ "name": "wireframe-dotted-globe",
+ "slug": "wireframe-dotted-globe",
+ "author": "moazamtrade",
+ "source_path": "components/moazamtrade/moazamtrade__wireframe-dotted-globe.tsx",
+ "url": "https://21st.dev/@moazamtrade/components/wireframe-dotted-globe",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a rotating orthographic globe on an HTML canvas using d3-geo projections. It fetches Natural Earth land geojson at runtime, generates halftone dots inside each land polygon, draws a wireframe graticule and slowly auto-rotates the projection. Users can drag to rotate manually or scroll to zoom; the demo also displays a small 'Drag to rotate • Scroll to zoom' hint.",
+ "design_language": "Dark data-viz globe on black canvas with white wireframe outlines, faint white graticule and grey halftone dots filling the continents — a clean Wireframe/Halftone cartography aesthetic. Resolution-aware DPR scaling keeps the projection crisp on retina displays.",
+ "aesthetic": "Data-viz / map dashboard hero with halftone globe",
+ "components_breakdown": [
+  "RotatingEarth (default export) — sets up canvas, d3 geoOrthographic projection, fetches land data, manages rotation/zoom and renders graticule + halftone dots",
+  "pointInPolygon / pointInFeature helpers — geometric hit testing for filling land features with dots",
+  "generateDotsInPolygon — produces [lng,lat] sample points inside each land polygon"
+ ],
+ "key_features": [
+  "Canvas 2D rendering with devicePixelRatio scaling",
+  "d3-geo orthographic projection + geoGraticule wireframe",
+  "Halftone dot fill inside land polygons (with hole support for MultiPolygon)",
+  "Auto-rotation via d3.timer (0.5 deg/frame)",
+  "Mouse-drag to rotate, wheel to zoom (clamped 0.5x–3x radius)",
+  "Runtime fetch of Natural Earth 110m land GeoJSON",
+  "Loading and error states"
+ ],
+ "interactions": [
+  "mousedown + drag -> pauses auto-rotation, rotates globe to follow cursor",
+  "mouseup -> resumes auto-rotation after 10ms delay",
+  "wheel -> zoom in/out by 0.9/1.1 factor within clamped bounds"
+ ],
+ "when_to_use": [
+  "Geographically themed hero sections or about-us pages",
+  "Analytics dashboards showing global coverage",
+  "Travel or logistics marketing sites",
+  "Anywhere a tactile, draggable globe adds delight"
+ ],
+ "when_not_to_use": [
+  "Environments without network access (depends on remote geojson fetch)",
+  "Pages where d3 bundle weight is a concern",
+  "Mobile-heavy contexts where canvas drag may conflict with scroll"
+ ],
+ "accessibility_notes": "The globe is purely visual with no text or ARIA semantics; the 'Drag to rotate • Scroll to zoom' hint is decorative. Keyboard users have no equivalent control and the canvas is not keyboard-navigable.",
+ "customization_guide": "Adjust `width`, `height` and `className` props. Tweak `rotationSpeed`, `dotSpacing`, color hex codes (ocean black, graticule white, dots grey) inside the useEffect. Switching the geojson URL changes which landmasses are dotted.",
+ "dependencies": {
+  "runtime": [
+   "d3"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 314,
+ "tags": [
+  "globe",
+  "canvas",
+  "d3",
+  "data-viz",
+  "map",
+  "halftone",
+  "wireframe",
+  "interactive",
+  "dashboard",
+  "marketing",
+  "hero"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

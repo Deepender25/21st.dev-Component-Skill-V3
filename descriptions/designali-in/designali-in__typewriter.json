@@ -1,0 +1,84 @@
+{
+ "uid": "designali-in/components/designali-in/typewriter",
+ "name": "typewriter",
+ "slug": "typewriter",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__typewriter.tsx",
+ "url": "https://21st.dev/@aliimam/components/typewriter",
+ "preview_url": "https://cdn.21st.dev/designali-in/typewriter/default/preview.1755486352975.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2540,
+ "likes": 0,
+ "bookmarks": 2980,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "A self-contained typewriter component (no react-typed dependency) that cycles through an array of words, typing each character at a configurable speed and backspacing at half speed. Includes a blinking cursor with configurable character, a delayBetweenWords pause before deletion, and loops infinitely through the words array.",
+ "design_language": "Minimal inline-block typewriter — single <span> with text + cursor <span> that toggles opacity every 500ms. Uses setTimeout recursion rather than rAF for typing cadence.",
+ "aesthetic": "Classic typewriter text effect with blinking cursor.",
+ "components_breakdown": [
+  "Typewriter: exported client component.",
+  "TypewriterProps: words (string[]), speed (default 100ms), delayBetweenWords (default 2000ms), cursor (default true), cursorChar (default '|').",
+  "displayText state: currently displayed substring.",
+  "isDeleting state: typing vs backspacing mode.",
+  "wordIndex + charIndex state: position in words array and current word.",
+  "showCursor state: toggled every 500ms via setInterval.",
+  "useEffect typing loop: setTimeout advancing charIndex forward (typing) or backward (deleting), with delayBetweenWords pause between.",
+  "useEffect cursor blink: setInterval 500ms toggling showCursor."
+ ],
+ "key_features": [
+  "Self-contained typewriter (no external deps)",
+  "Configurable typing speed (default 100ms) and backspacing (half speed)",
+  "Configurable delay between words (default 2000ms)",
+  "Blinking cursor with configurable cursorChar (default '|')",
+  "Infinite loop through words array",
+  "Cursor opacity transition via inline style"
+ ],
+ "interactions": [
+  "Passive — typing animation runs continuously"
+ ],
+ "when_to_use": [
+  "Hero headlines cycling through value propositions",
+  "Status indicators showing rotating messages",
+  "Call-to-action sections with rotating CTAs"
+ ],
+ "when_not_to_use": [
+  "Body text or content that needs to remain static",
+  "Apps where the typing cadence would be distracting",
+  "Sections where text changes would trigger vestibular issues"
+ ],
+ "accessibility_notes": "Text content is in the DOM via displayText state — screen readers may announce each character change. Consider aria-live='off' or providing a static sr-only alternative with the full words array. The blinking cursor is decorative.",
+ "customization_guide": "Pass words (string[]), speed (ms, default 100), delayBetweenWords (ms, default 2000), cursor (boolean, default true), cursorChar (string, default '|'). Adjust speed for faster/slower typing. Set cursor=false to hide the cursor. The cursor blink interval (500ms) is hardcoded in the useEffect.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 84,
+ "tags": [
+  "text-effect",
+  "typewriter",
+  "animation",
+  "cursor-blink",
+  "use-state",
+  "hero",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/hero-designali",
+  "designali-in/liquid-text",
+  "designali-in/gradient-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

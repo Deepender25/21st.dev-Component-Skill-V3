@@ -1,0 +1,86 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/tree-node-tooltip",
+ "name": "tree-node-tooltip",
+ "slug": "tree-node-tooltip",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__tree-node-tooltip.tsx",
+ "url": "https://21st.dev/@ruixenui/components/tree-node-tooltip",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/tree-node-tooltip/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/tree-node-tooltip/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 9,
+ "likes": 0,
+ "bookmarks": 43,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A recursive file-tree component where each node is a folder or file with a tooltip. Clicking a folder expands/collapses its children with a smooth height+opacity animation. Folder icon turns blue when expanded. Includes demo data of a src directory.",
+ "what_it_does": "A recursive file-tree node component. Each node is a button showing a Folder or File lucide icon and the node name; hovering shows a shadcn Tooltip on the right with the node's tooltip text. Clicking a folder toggles an expanded state that animates its children in/out via framer-motion AnimatePresence (height 0→auto + opacity). Folder icon turns blue-500 when expanded. Children render recursively with ml-4 indent and a left border.",
+ "design_language": "Compact IDE-style tree with rounded-md hover rows, muted-foreground icons and a left-border indent guide (ml-4 border-l pl-2). Folder icon swaps to blue-500 when expanded. Tooltips open to the right of the row.",
+ "aesthetic": "Recursive file-tree with expand/collapse animation and tooltips",
+ "components_breakdown": [
+  "TreeNodeTooltip (default export): recursive node renderer with expanded state",
+  "Node button: Folder/File icon + truncate name, hover:bg-accent",
+  "Tooltip: shadcn Tooltip opening to the right with node.tooltip",
+  "Children container: AnimatePresence + motion.div animating height and opacity",
+  "Recursive child render: TreeNodeTooltip called for each child"
+ ],
+ "key_features": [
+  "Recursive self-composition for arbitrary tree depth",
+  "Folder vs file icons (lucide Folder / File)",
+  "AnimatePresence height+opacity expand/collapse",
+  "Folder icon color shifts to blue-500 when expanded",
+  "Hover tooltip with node.tooltip text",
+  "Indent guide via ml-4 border-l pl-2",
+  "Demo data of a small src/ tree included"
+ ],
+ "interactions": [
+  "Click folder: toggles expanded state, animates children in/out",
+  "Hover node: shows tooltip to the right",
+  "Click file: no-op (only folders toggle)"
+ ],
+ "when_to_use": [
+  "File explorers and IDE-style sidebar trees",
+  "Documentation navigations with nested pages",
+  "Org chart or category browsers with tooltips per node"
+ ],
+ "when_not_to_use": [
+  "Trees with drag-and-drop reordering — not implemented",
+  "Cases where tooltips would clutter (very dense trees)",
+  "Performance-sensitive huge trees (no virtualization)"
+ ],
+ "accessibility_notes": "Each node is a real button (keyboard focusable), and the tooltip uses shadcn primitives. However, the expanded/collapsed state is not exposed via aria-expanded on the button, and the icon-only affordance relies on sight. Consider adding aria-expanded and an aria-label including the node type.",
+ "customization_guide": "Pass a node prop of shape { id, name, tooltip, type: 'folder'|'file', children? }. The indent (ml-4) and animation duration (0.2s) are hardcoded. To add click-to-open behavior on files, add an onClick handler in the props and a callback.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 109,
+ "tags": [
+  "tree",
+  "file-tree",
+  "recursive",
+  "shadcn",
+  "tooltip",
+  "framer-motion",
+  "expand-collapse",
+  "sidebar",
+  "ide",
+  "navigation"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

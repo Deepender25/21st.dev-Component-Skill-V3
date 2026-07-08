@@ -1,0 +1,91 @@
+{
+ "uid": "badtzx0/components/badtzx0/like-button",
+ "name": "like-button",
+ "slug": "like-button",
+ "author": "badtzx0",
+ "source_path": "components/badtzx0/badtzx0__like-button.tsx",
+ "url": "https://21st.dev/@badtzx0/components/like-button",
+ "preview_url": "https://cdn.21st.dev/larsen66/like-button/default/preview.1754504611059.png",
+ "video_url": "https://cdn.21st.dev/larsen66/like-button/default/video.1754504611059.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 8,
+ "likes": 0,
+ "bookmarks": 12,
+ "created_at": "2025-08-06T18:23:37.950975",
+ "original_prompt": "Here is Like Button component",
+ "what_it_does": "Renders a like button with a heart icon that toggles its liked state on click and bursts a configurable number of heart icons (default 20) outward in random directions with random scales. The burst is choreographed with framer-motion's useAnimate and AnimationSequence, where each icon animates to a random x/y/scale while fading out, all running in parallel.",
+ "design_language": "Minimal shadcn-flavored button with a soft neutral background. The heart icon transitions from muted gray to red when liked. The burst layer is invisible at rest and only animates on the rising edge of the liked state.",
+ "aesthetic": "Playful like button with confetti-style heart burst.",
+ "components_breakdown": [
+  "LikeButton - the button element with role and aria wiring",
+  "Icon - inline SVG heart (FontAwesome-style path)",
+  "Burst layer - absolutely-positioned span containing iconCount heart icons",
+  "handleClick - toggles liked and triggers the AnimationSequence",
+  "randomNumber helper - generates random x/y/scale per icon"
+ ],
+ "key_features": [
+  "Heart burst with configurable iconCount (default 20)",
+  "Random x/y/scale per icon via framer-motion AnimationSequence",
+  "Toggles heart color from muted to red on liked state",
+  "Burst only fires on the rising edge (unliked -> liked)",
+  "Dark-mode-aware neutral background",
+  "Disabled styles inherited from button"
+ ],
+ "interactions": [
+  "Click toggles liked state and triggers the heart burst",
+  "Burst icons fly outward and fade out in ~0.7s"
+ ],
+ "when_to_use": [
+  "Social posts, comments, or reactions on a feed",
+  "Marketing pages with playful micro-interactions",
+  "Newsletter or product 'favorite' toggles",
+  "Game UI reward moments"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical forms where the burst may distract",
+  "Performance-constrained pages with many simultaneously liked items",
+  "Strict minimalist designs forbidding decorative animation"
+ ],
+ "accessibility_notes": "Renders a native <button> with inherited disabled styles, but the burst layer is not aria-hidden and the liked state is not exposed via aria-pressed. Consumers should add aria-pressed={liked} and aria-hidden on the decorative burst layer.",
+ "customization_guide": "Pass children (label), iconCount, className and standard button props. The heart color is hard-coded to red-500; override by editing the className on Icon. The burst coordinates are random per click and not configurable beyond iconCount.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 107,
+ "tags": [
+  "button",
+  "like",
+  "heart",
+  "burst",
+  "confetti",
+  "framer-motion",
+  "social",
+  "playful",
+  "minimal",
+  "dark-mode",
+  "interactive",
+  "micro-interaction"
+ ],
+ "similar_components": [
+  "badtzx0/star-button",
+  "badtzx0/swipe-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

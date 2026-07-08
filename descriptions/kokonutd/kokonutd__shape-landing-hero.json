@@ -1,0 +1,84 @@
+{
+ "uid": "kokonutd/components/kokonutd/shape-landing-hero",
+ "name": "HeroGeometric",
+ "slug": "shape-landing-hero",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__shape-landing-hero.tsx",
+ "url": "https://21st.dev/@kokonutd/components/shape-landing-hero",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/shape-landing-hero/default/preview.1737988084934.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 4519,
+ "likes": 69,
+ "bookmarks": 3139,
+ "created_at": "2025-01-23T03:39:59.819589",
+ "original_prompt": "A nicely landing with shapes and color. ",
+ "what_it_does": "Renders a dark full-screen hero (#030303) with five floating gradient 'ElegantShape' capsules (indigo, rose, violet, amber, cyan) at varying sizes/rotations, each animating in from y:-150 with a 2.4s ease, then bobbing infinitely (0→15→0). The hero copy (a 'Design Collective' badge with a rose dot, a two-line gradient title, and a subhead) fades up via custom-index variants. A bottom-up gradient fade overlays the whole scene for cinematic vignetting.",
+ "design_language": "Dark editorial design-collective hero — capsule-shaped gradient blobs with backdrop-blur and inner radial highlight, drifting in a gentle parallax. Subtle indigo/rose top-gradient wash, vignette top+bottom gradients, and gradient-clipped heading typography (white→white/80 and indigo-300→white/90→rose-300).",
+ "aesthetic": "Dark design-agency launch hero with drifting gradient capsule shapes.",
+ "components_breakdown": [
+  "ElegantShape (internal) — motion.div that fades+rotates in (2.4s), then bobs infinitely (12s, 0→15→0), rendering a gradient capsule with border-white/15, backdrop-blur, and an after: radial highlight",
+  "HeroGeometric (named export) — composes 5 ElegantShape instances (varied sizes/rotations/colors) + badge + two-line gradient title + subhead with custom fadeUpVariants"
+ ],
+ "key_features": [
+  "5 floating gradient capsules with per-shape delay, width, height, rotate, and gradient color",
+  "Framer Motion entrance (opacity+y+rotate, 2.4s cubic bezier) + infinite y bob (12s easeInOut)",
+  "Custom fadeUpVariants with index-based stagger (delay = 0.5 + i*0.2)",
+  "Gradient-clipped two-line title (white→white/80 + indigo-300→white/90→rose-300)",
+  "Top indigo/rose blur-3xl wash + bottom vignette gradient",
+  "Badge with rose Circle dot + white/60 tracking-wide label"
+ ],
+ "interactions": [
+  "On mount — shapes fly in with rotation + opacity over 2.4s; copy fades up with staggered delays",
+  "Continuous — shapes bob vertically (12s infinite loop)"
+ ],
+ "when_to_use": [
+  "Design-agency / portfolio landing hero",
+  "Dark creative-product launches wanting ambient motion",
+  "Editorial hero with a 2-line gradient title"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive mobile (5 backdrop-blurred infinite-motion shapes is heavy)",
+  "Light-mode contexts (the entire palette assumes near-black background)"
+ ],
+ "accessibility_notes": "Heading uses h1 with proper text. Decorative shapes have no aria-label. Motion is continuous and not gated by prefers-reduced-motion. Color contrast (white/40 subhead on near-black) is borderline but readable.",
+ "customization_guide": "Pass badge, title1, title2 props to swap the copy. Each ElegantShape takes delay/width/height/rotate/gradient/className — edit the 5 instances to reposition or recolor. Background is hard-coded #030303; top wash colors (indigo-500/[0.05], rose-500/[0.05]) are Tailwind utilities. Heading gradients (from-white to-white/80 and from-indigo-300 via-white/90 to-rose-300) are inline.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 203,
+ "tags": [
+  "hero",
+  "geometric-shapes",
+  "gradient-capsules",
+  "framer-motion",
+  "dark-mode",
+  "editorial",
+  "design-agency",
+  "landing-page",
+  "tailwind",
+  "ambient-motion"
+ ],
+ "similar_components": [
+  "kokonutd/background-paths",
+  "kokonutd/beams-background",
+  "kokonutd/background-circles"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

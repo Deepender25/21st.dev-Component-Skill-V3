@@ -1,0 +1,85 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/cursor-gradient",
+ "name": "cursor-gradient",
+ "slug": "cursor-gradient",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__cursor-gradient.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/cursor-gradient",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A custom cursor with a hue-shifting gradient orb and a particle trail. As the mouse moves over the wrapper, a 40px mix-blend-screen radial-gradient circle follows it, its hue rotating with the cursor's x position (0–360°). Three particles are spawned per mousemove (capped at 30) and fade+scale out over 1s with hue-offset gradients.",
+ "design_language": "Psychedelic cursor: a 40px radial-gradient orb (hsl(hue, 100%, 70%) → hsl(hue+60, 100%, 60%)) with a 20px glow boxShadow, plus per-particle radial gradients with per-index hue offsets (hue + index*10). mix-blend-screen on both the orb and particles makes them blend additively over the background.",
+ "aesthetic": "hue-shifting gradient cursor with particle trail",
+ "components_breakdown": [
+  "useMouse: hook returning [mouseState, ref] — attaches mousemove/mouseleave to a ref'd div",
+  "Component (named export): owns hue and particles state; on mousemove updates hue (x%360) and spawns 3 particles; renders the orb motion.div and an AnimatePresence-driven particle trail"
+ ],
+ "key_features": [
+  "40px radial-gradient orb follows the cursor with mix-blend-screen",
+  "Hue rotates with cursor x position (0–360°)",
+  "20px glow boxShadow colored by the current hue",
+  "3 particles spawned per mousemove (capped at 30)",
+  "Particles fade+scale out over 1s with per-index hue-offset gradients",
+  "Hides the native cursor (cursor-none on the wrapper)",
+  "Particles use mix-blend-screen for additive blending"
+ ],
+ "interactions": [
+  "Move the mouse over the wrapper to drive the orb and spawn particles",
+  "Leave the wrapper to clear mouseState and hide the orb"
+ ],
+ "when_to_use": [
+  "Creative or playful hero sections wanting a branded psychedelic cursor",
+  "Portfolio or agency sites where a hue-shifting cursor fits the brand",
+  "Pages where hiding the native cursor and replacing it is appropriate"
+ ],
+ "when_not_to_use": [
+  "Apps requiring strict accessibility — the cursor is hidden and there is no keyboard equivalent",
+  "Performance-critical pages — spawning 3 particles per mousemove is heavy",
+  "Mobile-first pages where the cursor never appears"
+ ],
+ "accessibility_notes": "The wrapper sets cursor-none, hiding the native cursor, which is a clear accessibility regression for keyboard and screen-reader users. There is no reduced-motion fallback. The particle trail runs setState on every mousemove, which can be a performance concern on slow devices. Touch users get no equivalent.",
+ "customization_guide": "Tune the orb size via the 40px width/height. Adjust the hue rotation by editing `mouseState.x % 360`. Tune particle count via the Array.from({ length: 3 }, ...) and the .slice(-30) cap. Adjust particle lifetime via the transition duration (1s). Swap mix-blend-screen for another blend mode by editing the className on the orb and particles.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 137,
+ "tags": [
+  "cursor",
+  "custom-cursor",
+  "gradient",
+  "hue",
+  "particle-trail",
+  "framer-motion",
+  "mix-blend-screen",
+  "mouse-interaction",
+  "playful",
+  "client-side"
+ ],
+ "similar_components": [
+  "uilayout.contact/cursor-follower",
+  "uilayout.contact/spotlight-cursor",
+  "uilayout.contact/arrow-cursor"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

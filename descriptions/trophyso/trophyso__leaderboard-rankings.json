@@ -1,0 +1,94 @@
+{
+ "uid": "trophyso/components/trophyso/leaderboard-rankings",
+ "name": "leaderboard-rankings",
+ "slug": "leaderboard-rankings",
+ "author": "trophyso",
+ "source_path": "components/trophyso/trophyso__leaderboard-rankings.tsx",
+ "url": "https://21st.dev/@trophyso/components/leaderboard-rankings",
+ "preview_url": "https://cdn.21st.dev/larsen66/leaderboard-rankings/default/preview.1779978256047.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 20,
+ "likes": 0,
+ "bookmarks": 40,
+ "created_at": "2026-05-28T14:24:20.1994",
+ "original_prompt": "",
+ "what_it_does": "Renders a vertical list of leaderboard rankings where each row shows rank number, crown icon for the top three, avatar (or initial fallback), display name, optional byline, formatted value (k/m abbreviations), and a trend indicator showing rank change. Supports optional pagination with page-size selector and ellipsis rows to collapse runs of hidden entries. Clicking or pressing Enter/Space on a row fires an onUserClick callback and highlights the current user's row.",
+ "design_language": "Clean shadcn-style data list using rounded card surface, hairline dividers, tabular-nums for figures, and a tokenized rank color system (rank-1/2/3) for the crown accents. Typography hierarchy relies on font-medium and muted-foreground colors, with status green/red reserved for rank change. Restraint over decoration — no gradients or shadows on rows.",
+ "aesthetic": "SaaS gamification dashboard, league table feel with Duolingo/Strava leaderboard vibes.",
+ "components_breakdown": [
+  "LeaderboardRankings (forwardRef) — main wrapper managing pagination state and row rendering",
+  "LeaderboardRow (union type) — either a ranking entry or an ellipsis placeholder",
+  "formatLeaderboardValue — utility to abbreviate large numbers to k/m suffixes",
+  "Pagination footer — page size select plus prev/next chevron buttons"
+ ],
+ "key_features": [
+  "Optional pagination with 10/25/50/100 page sizes and auto-reset on size change",
+  "Ellipsis collapse for runs of entries flagged displayed:false",
+  "Top-3 crown icons with rank-tiered color tokens",
+  "Trending up/down indicators with green/red colors for rank change",
+  "Current-user row highlighting via currentUserId prop",
+  "Avatar image with initial-letter fallback",
+  "Number abbreviation (k/m) for large values",
+  "Keyboard activation via Enter/Space when onUserClick is provided"
+ ],
+ "interactions": [
+  "Click row → onUserClick callback",
+  "Enter/Space on focused row → onUserClick callback",
+  "Hover row → muted background tint (when clickable)",
+  "Change page-size select → resets to page 1",
+  "Click prev/next chevron → paginates rankings",
+  "Disabled chevrons at boundary pages"
+ ],
+ "when_to_use": [
+  "Weekly/monthly competitive leaderboards in fitness, learning, or sales apps",
+  "Friends-or-global leaderboards where current user needs to be located quickly",
+  "Long rank lists that benefit from pagination and hidden-row collapsing",
+  "Anywhere you need to show movement (rank change) alongside absolute score"
+ ],
+ "when_not_to_use": [
+  "Single-screen top-3 podiums (use leaderboard-podium instead)",
+  "Anonymous rankings without user identity (the row design centers around avatars)",
+  "Real-time updating leaderboards (no live polling or animation hooks)"
+ ],
+ "accessibility_notes": "Uses role=list/listitem, aria-label for the leaderboard, keyboard activation with Enter/Space, and aria-label on collapsed ellipsis rows. Select controls and pagination buttons have labels, but rank-change indicators could use aria-hidden context for screen-reader users.",
+ "customization_guide": "Tweak the rank color tokens (rank-1/2/3) in your Tailwind theme to re-skin the crown tiers. The pageSizeOptions array and defaultPageSize prop control pagination defaults. To change row layout you'd need to edit the inner flex structure, but values, avatars, and click handlers are all driven by props.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "@radix-ui/react-slot"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 307,
+ "tags": [
+  "leaderboard",
+  "ranking",
+  "list",
+  "gamification",
+  "dashboard",
+  "pagination",
+  "shadcn",
+  "data-table",
+  "competitive",
+  "trophyso"
+ ],
+ "similar_components": [
+  "trophyso/leaderboard-podium",
+  "trophyso/leaderboard-card",
+  "trophyso/points-awards"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,88 @@
+{
+ "uid": "molecule-lab-rushil/components/molecule-lab-rushil/swipe-row-1",
+ "name": "swipe-row-1",
+ "slug": "swipe-row-1",
+ "author": "molecule-lab-rushil",
+ "source_path": "components/molecule-lab-rushil/molecule-lab-rushil__swipe-row-1.tsx",
+ "url": "https://21st.dev/@molecule-lab-rushil/components/swipe-row-1",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Exports a SwipeRow family (SwipeRow, SwipeRowContent, SwipeLeftActions, SwipeRightActions) for mobile-style swipe-to-reveal list rows. The content is a motion.div draggable on x with constraints sized to the left/right action panels; dragging past a 100px threshold snaps to reveal the action panel, otherwise snaps back to 0. Action panels fade in/out based on a 50px view threshold.",
+ "design_language": "Mobile-native swipe-to-reveal list row pattern built on motion/react's drag='x' with dragConstraints and dragElastic. The content has cursor-grab/active:cursor-grabbing for desktop affordance. Left and right action panels fade in/out based on drag distance, snapping past 100px threshold commits the reveal.",
+ "aesthetic": "Mobile-style swipe-to-reveal list row",
+ "components_breakdown": [
+  "SwipeRow — context provider with role='group' aria-roledescription='swipe-row-list-item' wrapper",
+  "SwipeRowContent — motion.div with drag='x', dragConstraints sized to action panels, tabIndex=0",
+  "SwipeLeftActions — absolute left-0 action panel that fades in when dragX > 50",
+  "SwipeRightActions — absolute right-0 action panel that fades in when dragX < -50",
+  "SwipeRowContext + useSwipeRowContext — shared drag state and handlers"
+ ],
+ "key_features": [
+  "motion.drag='x' with dragConstraints sized to left/right action panel widths",
+  "dragElastic 0.1 for slight overscroll",
+  "100px commit threshold (DRAG_THRESHOLD) — drag past commits to action panel",
+  "50px view threshold (ACTIONS_VIEW_THRESHOLD) — fades action panel in/out",
+  "Left and right action panels with role='region' and aria-label",
+  "Spring transition (stiffness 300) on dragEnd snap",
+  "SwipeRowContent has tabIndex=0 and aria-label for keyboard focus",
+  "Cursor grab/grabbing affordance on desktop"
+ ],
+ "interactions": [
+  "Drag content left -> reveals SwipeRightActions past 50px, commits at 100px",
+  "Drag content right -> reveals SwipeLeftActions past 50px, commits at 100px",
+  "Release under threshold -> snaps back to 0",
+  "Release over threshold -> snaps to action panel width"
+ ],
+ "when_to_use": [
+  "Mobile list UIs with swipe-to-delete / swipe-to-archive patterns",
+  "Inbox / message lists needing quick action reveals",
+  "Task lists with per-row actions",
+  "Anywhere a tactile swipe-to-reveal pattern fits"
+ ],
+ "when_not_to_use": [
+  "Apps without motion/react installed",
+  "Desktop-only contexts (drag works but feels out of place)",
+  "Reduced-motion contexts (no fallback for the spring snap)"
+ ],
+ "accessibility_notes": "Strong a11y: SwipeRow has role='group' aria-roledescription='swipe-row-list-item' aria-label; action panels have role='region' aria-label; SwipeRowContent has tabIndex=0 and aria-label. However, there's no keyboard handler to actually trigger the swipe — keyboard users can focus but not operate the row.",
+ "customization_guide": "Compose SwipeRow + SwipeLeftActions + SwipeRowContent + SwipeRightActions. The DRAG_THRESHOLD (100px) and ACTIONS_VIEW_THRESHOLD (50px) are at the top of the file. The spring stiffness (300) is on each motion.div's transition.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 193,
+ "tags": [
+  "swipe-row",
+  "drag-and-drop",
+  "framer-motion",
+  "motion",
+  "mobile",
+  "list",
+  "accessibility",
+  "interactive",
+  "spring-animation",
+  "action-reveal"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

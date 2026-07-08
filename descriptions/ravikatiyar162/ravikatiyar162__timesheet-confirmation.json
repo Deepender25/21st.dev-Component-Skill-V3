@@ -1,0 +1,90 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/timesheet-confirmation",
+ "name": "timesheet-confirmation",
+ "slug": "timesheet-confirmation",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__timesheet-confirmation.tsx",
+ "url": "https://21st.dev/@ravikatiyar/timesheet-confirmation",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-07-18T08:39:24.159896",
+ "original_prompt": null,
+ "what_it_does": "A TimesheetConfirmation modal with a 2-panel layout: left panel shows a CheckCircle2 success icon (spring scale-in), 'Your timesheet is on its way for approval!' message, and two action buttons; right panel shows a Timecard Summary with client/task details, time entries (staggered slide-in), financials (with destructive commission line items), and a bold Take Home total. Clicking the backdrop or X button closes the modal.",
+ "design_language": "shadcn/ui-flavored success modal with backdrop-blur bg-background/80 overlay, 2-column grid (1 col mobile, 2 col md+), and per-row staggered slide-in animations (x-10 -> 0). The financials use destructive text for commission line items and a large primary-colored Take Home total.",
+ "aesthetic": "shadcn timesheet modal, success confirmation dialog, freelance payout summary",
+ "components_breakdown": [
+  "TimesheetConfirmation — exported function component with AnimatePresence-wrapped modal",
+  "TimeEntry — interface for {date, duration}",
+  "FinancialDetail — interface for {label, value, isCommission?}",
+  "currencyFormatter — Intl.NumberFormat USD instance",
+  "Left panel — success icon (spring scale-in), message, Got It + Submit another Timecard buttons",
+  "Right panel — Timecard Summary with client/task, time entries, financials, and Take Home total"
+ ],
+ "key_features": [
+  "AnimatePresence-driven modal with backdrop-blur overlay",
+  "Spring scale-in for CheckCircle2 success icon (stiffness 200, damping 15, delay 0.2s)",
+  "Staggered slide-in for time entries (delay 0.3s + index * 0.1s)",
+  "Staggered slide-in for financials (delay 0.5s + index * 0.1s)",
+  "Destructive styling for commission line items (text-destructive, prefixed with '-')",
+  "Take Home total in 2xl bold primary color",
+  "Click backdrop or X button to close (stopPropagation on inner panel)"
+ ],
+ "interactions": [
+  "Mount triggers backdrop fade + panel scale-in + icon spring + staggered content reveal",
+  "Click backdrop to close (onClose)",
+  "Click X button to close (with sr-only 'Close' label)",
+  "Click 'Got It' or 'Submit another Timecard' to close"
+ ],
+ "when_to_use": [
+  "Freelance or contractor timesheet submission flows",
+  "Payroll confirmation modals showing hours + earnings breakdown",
+  "shadcn/ui-based admin panels needing a polished success modal"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion or shadcn Button/Separator installed",
+  "Mobile-only contexts where the 2-col layout collapses but the modal is large",
+  "Static report contexts — the mount animations are core to the UX"
+ ],
+ "accessibility_notes": "The X close button has sr-only 'Close' text. The modal closes on backdrop click but there's no Escape key handler (AnimatePresence doesn't auto-add one). Focus is not trapped within the modal — keyboard users may tab out.",
+ "customization_guide": "Pass isOpen, onClose, clientName, taskName, timeEntries[{date, duration}], financials[{label, value, isCommission?}], totalHours, and takeHomeAmount via props. Toggle isOpen to show/hide the modal.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 167,
+ "tags": [
+  "timesheet",
+  "modal",
+  "confirmation",
+  "shadcn",
+  "framer-motion",
+  "stagger-animation",
+  "spring",
+  "animate-presence",
+  "freelance",
+  "payroll",
+  "success-modal"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

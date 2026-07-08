@@ -1,0 +1,91 @@
+{
+ "uid": "OrcDev/components/OrcDev/8bit-select",
+ "name": "8bit-select",
+ "slug": "8bit-select",
+ "author": "OrcDev",
+ "source_path": "components/OrcDev/OrcDev__8bit-select.tsx",
+ "url": "https://21st.dev/@OrcDev/components/8bit-select",
+ "preview_url": "https://cdn.21st.dev/larsen66/8bit-select/default/preview.1780358981295.png",
+ "video_url": "https://cdn.21st.dev/larsen66/8bit-select/default/video.1780358981295.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 4,
+ "likes": 0,
+ "bookmarks": 11,
+ "created_at": "2026-06-01T00:00:00.000000",
+ "original_prompt": null,
+ "what_it_does": "An 8-bit themed Select component built on top of Radix UI Select and shadcn's Select primitives. Wraps every subcomponent (Trigger, Value, Content, Item, Group, Label, Separator, ScrollUpButton, ScrollDownButton) and applies pixel-art `retro` typography, chunky pixel borders (border-y-6 / border-x-6 / border-4 on the content panel), and a dashed-border hover effect on items.",
+ "design_language": "Pixel-art reskin of shadcn Select. The trigger uses border-y-6 (chunky top/bottom bars) with an absolutely-positioned inset border-x-6 wrapper that creates a 3D pixel-frame look. The dropdown panel uses border-4 with a small -ml-1 offset. Items swap their transparent dashed border to foreground on hover — matching the 8bit Command palette's interaction pattern.",
+ "aesthetic": "8-bit / 16-bit console select dropdown with chunky pixel borders and dashed-hover items.",
+ "components_breakdown": [
+  "Select: thin pass-through wrapper around shadcn Select",
+  "SelectGroup / SelectLabel: simple pass-throughs",
+  "SelectValue: applies `retro` font (overridable via `font` variant prop)",
+  "SelectTrigger: wrapper with border-y-6 + inset border-x-6 decoration, rounded-none ring-0 inner trigger",
+  "SelectContent: border-4 panel with -ml-1 mt-1 offset, retro font",
+  "SelectItem: rounded-none with dashed border-y-3 hover effect",
+  "SelectSeparator / SelectScrollUpButton / SelectScrollDownButton: pass-throughs",
+  "inputVariants (cva) + drawerVariants-style font variant: 'normal' or 'retro' (default retro)"
+ ],
+ "key_features": [
+  "Chunky pixel borders via border-y-6 (trigger) and border-4 (content panel)",
+  "Inset border-x-6 overlay on the trigger creates a 3D pixel-frame look",
+  "Dashed-border hover effect on items (border-y-3 border-dashed border-ring/0 -> border-foreground)",
+  "cva-driven font variant ('retro' default, 'normal' to opt out) on Value/Trigger/Content",
+  "Dark-mode aware borders (border-foreground in light, border-ring in dark)",
+  "aria-hidden flag on the decorative inset border overlay"
+ ],
+ "interactions": [
+  "Native Radix Select keyboard navigation (arrow keys, type-ahead, Enter/Escape)",
+  "Item hover/focus triggers the dashed border swap",
+  "Open/close transitions handled by Radix"
+ ],
+ "when_to_use": [
+  "Forms and filters in 8bitcn-themed apps needing a dropdown",
+  "Game options menus (difficulty, language, character class)",
+  "Any context where the shadcn Select would be used but the design calls for 8-bit chrome"
+ ],
+ "when_not_to_use": [
+  "Apps without @radix-ui/react-select and shadcn/ui Select installed",
+  "Mobile-only flows — Radix Select can be awkward on touch; consider a native select or a Drawer-based picker",
+  "Designs that already look modern; the chunky pixel borders will clash"
+ ],
+ "accessibility_notes": "Inherits Radix UI Select's full a11y (role=listbox, keyboard nav, aria-expanded, aria-selected). The decorative inset border on the trigger is correctly marked aria-hidden. The font variant is purely cosmetic.",
+ "customization_guide": "Use the `font` prop ('normal' | 'retro') on Trigger/Value/Content to opt out of the pixel font per-element. Override border colours via className — defaults use border-foreground / dark:border-ring tokens. Border thickness (border-y-6, border-4) is hardcoded in the wrappers; adjust by editing className.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-select",
+   "class-variance-authority"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 183,
+ "tags": [
+  "select",
+  "dropdown",
+  "8bit",
+  "retro",
+  "pixel-art",
+  "radix",
+  "shadcn",
+  "form",
+  "pixel-border",
+  "cva-variants"
+ ],
+ "similar_components": [
+  "OrcDev/8bit-command",
+  "OrcDev/8bit-difficulty-select"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,84 @@
+{
+ "uid": "dillionverma/components/dillionverma/animated-list",
+ "name": "AnimatedList",
+ "slug": "animated-list",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__animated-list.tsx",
+ "url": "https://21st.dev/@dillionverma/components/animated-list",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Reveals its children one at a time at a configurable interval (default 1000ms) using a staggered index that increments and wraps mod children.length. Each newly-added child is wrapped in an `AnimatedListItem` that spring-scales in from 0 to 1 with layout animation, then exits with the same scale-to-0 when the index cycles past. The visible items are sliced and reversed so the newest appears at the top.",
+ "design_language": "MagicUI animated list — vertical flex column with gap-4 where items pop in/out with spring scale + opacity. Designed for notification feeds, comment streams, or activity logs.",
+ "aesthetic": "magicui animated-feed list",
+ "components_breakdown": [
+  "AnimatedList — memoized container that increments an index on interval and renders the latest N children reversed",
+  "AnimatedListItem — motion.div with spring scale-in/out (stiffness 350, damping 40) and layout animation"
+ ],
+ "key_features": [
+  "Interval-driven item reveal (default 1000ms)",
+  "Newest item appears at the top (reversed slice)",
+  "Spring scale animation (stiffness 350, damping 40) with layout support",
+  "Wraps mod children.length so it loops indefinitely",
+  "React.memo optimization on the list container",
+  "Configurable delay between items"
+ ],
+ "interactions": [
+  "Idle — items appear one at a time on interval, oldest falls off as new ones appear",
+  "No direct user interaction"
+ ],
+ "when_to_use": [
+  "Notification feeds showing recent activity",
+  "Live comment or message streams",
+  "Activity logs on dashboards",
+  "Anywhere a 'ticking' list of items adds liveliness"
+ ],
+ "when_not_to_use": [
+  "Static lists where all items should be visible at once",
+  "Long lists — the mod-loop behavior means only the first N items ever show",
+  "Apps requiring prefers-reduced-motion support (no fallback)"
+ ],
+ "accessibility_notes": "Items appear and disappear on a timer without aria-live, so screen readers won't announce new arrivals. The motion has no reduced-motion fallback. Consider adding `aria-live=\"polite\"` to the container for AT-friendly updates.",
+ "customization_guide": "Pass children (each should have a stable `key`). Set `delay` (ms between reveals). Override container layout via `className`. Spring physics (stiffness 350, damping 40) are hardcoded in AnimatedListItem.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 59,
+ "tags": [
+  "list",
+  "animation",
+  "framer-motion",
+  "magicui",
+  "feed",
+  "notifications",
+  "activity",
+  "spring",
+  "marketing",
+  "dashboard"
+ ],
+ "similar_components": [
+  "digitalzone0707/dynamic-island-toc",
+  "dillionverma/animated-subscribe-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

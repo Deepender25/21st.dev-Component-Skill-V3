@@ -1,0 +1,80 @@
+{
+ "uid": "serafimcloud/components/serafimcloud/telegram-profile-header",
+ "name": "telegram-profile-header",
+ "slug": "telegram-profile-header",
+ "author": "serafimcloud",
+ "source_path": "components/serafimcloud/serafimcloud__telegram-profile-header.tsx",
+ "url": "https://21st.dev/@serafimcloud/components/telegram-profile-header",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A Telegram-style profile header that expands on click: a small centered avatar + name + phone + username row that, when expanded, morphs the avatar into a full-bleed background image (via shared layoutId='user-avatar'), turns the name and metadata white, and reveals an Edit action button in the top-right. Uses MotionConfig with a global spring transition.",
+ "design_language": "Telegram profile aesthetic — small avatar (w-16, rounded), centered text on collapse, expanding to a full-bleed image with a bottom black/50 gradient and bottom-left-aligned text. The Edit button sits absolutely in the top-right and adopts the actionButton.backgroundColor when expanded.",
+ "aesthetic": "Telegram profile header clone, expanding avatar, premium.",
+ "components_breakdown": [
+  "TelegramHeader — exported component accepting avatar, name, phone, username and optional actionButton",
+  "TelegramHeaderProps — exported interface for the props"
+ ],
+ "key_features": [
+  "Shared layoutId='user-avatar' morphs the small avatar into the full-bleed expanded background",
+  "MotionConfig sets a global spring transition (duration 0.4, bounce 0.2)",
+  "Text colors animate between black and white on expand",
+  "Edit button animates in: background, color and right offset",
+  "Bottom black/50 gradient overlay on expanded background for text legibility",
+  "Next.js Image used for both avatar and background"
+ ],
+ "interactions": [
+  "Click avatar: toggles expand state",
+  "Click Edit button: calls actionButton.onClick",
+  "Click expanded background image: collapses"
+ ],
+ "when_to_use": [
+  "Messaging app profile screens",
+  "Contact cards that expand to a hero-style header",
+  "Anywhere a small avatar should morph into a full-bleed background"
+ ],
+ "when_not_to_use": [
+  "Apps without next/image or framer-motion",
+  "Static profile displays that don't need the expand interaction"
+ ],
+ "accessibility_notes": "Avatar and background are motion.button elements so they're keyboard-focusable, but the expand-on-click is not announced — consider adding aria-expanded. The Edit button has no aria-label beyond its visible text. Next.js Image alt text uses the name.",
+ "customization_guide": "Pass avatar (URL), name, phone, username, and optional actionButton {text, onClick, backgroundColor}. The expand state is internal (useState) — to control it externally you'd need to refactor. The avatar w-16 and rounded-34 corners are constants in the source.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 126,
+ "tags": [
+  "profile-header",
+  "telegram",
+  "expanding-avatar",
+  "framer-motion",
+  "shared-layout",
+  "morph",
+  "next-image",
+  "messaging",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

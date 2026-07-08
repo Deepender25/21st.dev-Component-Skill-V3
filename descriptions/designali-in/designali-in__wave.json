@@ -1,0 +1,115 @@
+{
+ "uid": "designali-in/components/designali-in/wave",
+ "name": "wave",
+ "slug": "wave",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__wave.tsx",
+ "url": "https://21st.dev/@aliimam/components/wave",
+ "preview_url": "https://cdn.21st.dev/designali-in/wave/default/preview.1756750186839.png",
+ "video_url": "https://cdn.21st.dev/designali-in/wave/default/video.1756750186839.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 15,
+ "likes": 0,
+ "bookmarks": 121,
+ "created_at": "2025-09-01T18:10:05.598043",
+ "original_prompt": "Wave component with props for width, height, speed, tiles, pointer control, and DPR.",
+ "what_it_does": "Renders a @react-three/fiber scene with a centered plane using a custom GLSL WaveMaterial shader. The shader produces a flowing sinusoidal pattern with a cosine-palette color function and pointer-reactive UV offset. A WaveQuad inner component updates the time, resolution, pointer and tiles uniforms each frame via useFrame. The outer Wave component handles pointer tracking (normalized -1..1) and supports a pointerOverride prop, configurable DPR, speed, tiles, dimensions and className.",
+ "design_language": "Generative shader art — a single plane with a GLSL fragment shader computing length(uv) * exp(-length(uv0)) then sin/dabs/pow for a 'circular ripple' look, colored via a cosine palette (a + b*cos(2π(c*t+d))). Transparent background, additive-style alpha from finalColor length.",
+ "aesthetic": "Three.js shader-based flowing wave with pointer-reactive UV offset.",
+ "components_breakdown": [
+  "Wave: exported component with width, height, speed, tiles, pointer, disablePointerTracking, dpr, onPointerMove, className, style props",
+  "WaveMaterial: shaderMaterial (drei) with time, resolution, pointer, tiles uniforms and inline vertex/fragment GLSL",
+  "extend({ WaveMaterial }): registers the material as a JSX intrinsic element",
+  "WaveQuad: inner R3F component updating uniforms via useFrame; renders OrthographicCamera + planeGeometry + waveMaterial",
+  "Wave's onPointerMove: normalizes pointer to -1..1 and stores in localPointer state",
+  "Canvas: frameloop='always', alpha:true, antialias:true, transparent background"
+ ],
+ "key_features": [
+  "@react-three/fiber + @react-three/drei based shader component",
+  "Custom GLSL WaveMaterial with time, resolution, pointer, tiles uniforms",
+  "Cosine-palette color function in-shader (a + b*cos(2π(c*t+d)))",
+  "Pointer-reactive UV offset (local pointer tracking or external pointerOverride)",
+  "Configurable DPR (default [1,2]), speed, tiles, width, height",
+  "OrthographicCamera looking straight at the centered plane",
+  "Transparent background for compositing over page"
+ ],
+ "interactions": [
+  "Pointer move updates the shader's pointer uniform (UV offset)",
+  "Purely ambient otherwise"
+ ],
+ "when_to_use": [
+  "Hero backgrounds wanting a generative shader moment",
+  "Creative portfolio sections comfortable with Three.js + custom GLSL",
+  "Showcase pages demonstrating react-three-fiber shader composition"
+ ],
+ "when_not_to_use": [
+  "Apps without three, @react-three/fiber and @react-three/drei installed",
+  "Mobile-first pages where WebGL battery cost is a concern",
+  "Accessibility-critical contexts (no reduced-motion guard)"
+ ],
+ "accessibility_notes": "Decorative canvas with no aria-hidden or role. No prefers-reduced-motion guard. Should be marked aria-hidden when used as a background.",
+ "customization_guide": "Tune `width`, `height`, `speed`, `tiles`, `dpr` and `disablePointerTracking` via props. Edit the GLSL palette function (a, b, c, d vectors) for different color cycles. The shader math (sin/dabs/pow) can be replaced for different ripple patterns. Pointer can be overridden externally via the `pointer` prop.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three",
+   "@react-three/fiber",
+   "@react-three/drei"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 191,
+ "tags": [
+  "background-effect",
+  "three-js",
+  "react-three-fiber",
+  "shader",
+  "glsl",
+  "wave",
+  "interactive",
+  "client-only",
+  "advanced"
+ ],
+ "similar_components": [
+  "designali-in/mechanical-waves",
+  "designali-in/wave-animation",
+  "designali-in/gradient-mesh"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.263,0.416,0.557)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.5,0.5,0.5)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,1.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 3
+ }
+}

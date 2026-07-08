@@ -1,0 +1,87 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/hover-preview",
+ "name": "hover-preview",
+ "slug": "hover-preview",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__hover-preview.tsx",
+ "url": "https://21st.dev/@thanh/components/hover-preview",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/hover-preview/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/hover-preview/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 568,
+ "likes": 0,
+ "bookmarks": 794,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a hover-preview text block where hovering key terms reveals a floating image card that follows the cursor",
+ "what_it_does": "Renders a dark editorial text block with three highlighted terms (Midjourney, Stable Diffusion, Leonardo AI) embedded in two paragraphs. Hovering a term opens a floating preview card (image + title + subtitle) that follows the cursor with smart edge detection: the card flips below the cursor if there's no room above, and clamps horizontally to stay 20px from screen edges. A pulsing ambient glow and noise overlay sit behind the text.",
+ "design_language": "Editorial dark-mode text block with #0a0a0a background, gray-888 body text, white Syne-font hover-link terms with a multi-color gradient underline (red → yellow → blue) that grows from 0 to 100% width on hover. The preview card is a dark glass card (rgba #1a1a1a, 16px radius, 25px shadow) with backdrop-blur(10px). Inline styles import Space Grotesk + Syne from Google Fonts.",
+ "aesthetic": "Editorial dark-mode text block with cursor-following image preview cards on hover.",
+ "components_breakdown": [
+  "HoverLink — span with onMouseEnter/Move/Leave that triggers the parent's preview state",
+  "PreviewCard — fixed-position card with image, title, subtitle that fades+scales in when visible",
+  "HoverPreview (named export) — top-level container holding activePreview state, position state, image preload, and boundary-aware position calculation"
+ ],
+ "key_features": [
+  "Three previewData entries (midjourney, stable, leonardo) with image, title, subtitle",
+  "Cursor-following card with 15px x-offset and 20px y-offset above cursor",
+  "Edge detection: card flips below cursor if y < 20, clamps x to inner 20px margins",
+  "Card visible state with opacity + translateY(10px) + scale(0.95) → opacity 1 + translateY(0) + scale(1)",
+  "Multi-color gradient underline (red → yellow → blue) grows on hover via ::after width 0 → 100%",
+  "Ambient radial-glow (#ff6b6b 8% opacity) pulses with 8s ease-in-out animation",
+  "SVG fractalNoise overlay at 3% opacity for film-grain texture",
+  "Staggered fadeUp animation on paragraphs (0.2s, 0.4s, 0.6s delays)",
+  "Image preload on mount via new Image() with crossOrigin=anonymous"
+ ],
+ "interactions": [
+  "Hover a colored term — preview card appears and follows the cursor",
+  "Move mouse while hovering — card position updates with boundary clamping",
+  "Mouse leave — card fades out"
+ ],
+ "when_to_use": [
+  "Editorial blog posts or marketing copy where key terms deserve imagery",
+  "AI tool comparison pages where each tool gets a preview card",
+  "Portfolio or showcase pages with hover-reveal imagery",
+  "Anywhere a cursor-following preview card enriches the reading experience"
+ ],
+ "when_not_to_use": [
+  "Touch-only devices — there's no tap fallback for the hover preview",
+  "Apps without the Google Fonts (Space Grotesk, Syne) available — they're @imported inline",
+  "Pages where heavy inline <style> blocks (170+ lines) are disallowed by CSP"
+ ],
+ "accessibility_notes": "The hover links are bare <span> elements without role='link', tabindex, or keyboard handlers — keyboard users cannot trigger the preview. The preview card is pointer-events-none and purely decorative. The paragraphs use semantic <p>. To make it accessible, wrap links in real <a> elements with href and consider a focus-triggered preview.",
+ "customization_guide": "Edit the `previewData` object to change the three (or more) preview entries (image, title, subtitle). Add more HoverLink spans in the JSX with new previewKey values. The card position math (cardWidth 300, cardHeight 250, offsets 15/20) can be tuned. The underline gradient colors (#ff6b6b, #feca57, #48dbfb) are in the inline CSS ::after rule.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 352,
+ "tags": [
+  "hover-animation",
+  "preview-card",
+  "cursor-follow",
+  "editorial",
+  "dark-ui",
+  "marketing",
+  "ai",
+  "image",
+  "interactive",
+  "glassmorphism"
+ ],
+ "similar_components": [
+  "minhxthanh/menu-hover-effects",
+  "minhxthanh/gradient-menu"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

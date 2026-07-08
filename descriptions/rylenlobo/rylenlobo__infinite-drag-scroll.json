@@ -1,0 +1,87 @@
+{
+ "uid": "rylenlobo/components/rylenlobo/infinite-drag-scroll",
+ "name": "infinite-drag-scroll",
+ "slug": "infinite-drag-scroll",
+ "author": "rylenlobo",
+ "source_path": "components/rylenlobo/rylenlobo__infinite-drag-scroll.tsx",
+ "url": "https://21st.dev/@rylenlobo/components/infinite-drag-scroll",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": "This component is a vertically scrollable and infinitely draggable image gallery built for a seamless and interactive browsing experience. Users can scroll through content using the mouse wheel or dra",
+ "what_it_does": "Renders an infinitely draggable 2-column grid gallery that wraps drag offsets so the content appears endless. Mouse wheel scrolling animates the y motion value with a tween, and drag is momentum-based with a 200ms time constant. Items animate in with a staggered random delay and scale-up entrance. Three variants (default, masonry, polaroid) change the grid's appearance via cva.",
+ "design_language": "Dark-mode infinite gallery on bg-[#141414] with grid-grab/active:cursor-grabbing cursor states. The polaroid variant adds rotated white-bordered shadowed cards; masonry offsets even rows by 60%. Items use a cubic-bezier(0.18, 0.71, 0.11, 1) entrance with random stagger +1.5s.",
+ "aesthetic": "infinite draggable masonry-style image gallery",
+ "components_breakdown": [
+  "DraggableContainer — wraps children in a h-dvh motion.div with drag, wheel-scroll animation and x/y wrap",
+  "GridItem — motion.div with cva-driven styles for default/masonry/polaroid variants",
+  "GridBody — memoized grid that renders children 4× across a 6-col grid with variant-specific gaps"
+ ],
+ "key_features": [
+  "Infinite drag via wrap(-(width/2), 0, latest) on x and y motion values",
+  "Mouse-wheel-driven y animation with tween (duration 1.2s, custom cubic-bezier)",
+  "Momentum drag with timeConstant 200, power 0.28, restDelta 0",
+  "Three layout variants: default, masonry (even rows offset 60%), polaroid (white border + rotation)",
+  "Staggered random-delay entrance (delay = Math.random() + 1.5)",
+  "GridVariantContext to pass variant to children",
+  "cva-driven styling per variant",
+  "Drag state suppresses wheel animation while dragging"
+ ],
+ "interactions": [
+  "Drag the grid in any direction — content wraps so it appears infinite",
+  "Mouse wheel scrolls vertically via tween-animated y",
+  "Mouse down/up/leave toggles isDragging state",
+  "Grid items animate in with random stagger on mount"
+ ],
+ "when_to_use": [
+  "Portfolio or product galleries wanting an infinite scroll feel",
+  "Creative landing pages where drag exploration is part of the experience",
+  "Image-heavy showcases that benefit from masonry or polaroid layouts"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical contexts — drag and wheel interactions don't translate to keyboard",
+  "Mobile-first UIs — touch drag may conflict with native scroll gestures",
+  "Apps that can't afford the global wheel listener (it captures all wheel events)"
+ ],
+ "accessibility_notes": "The infinite drag and wheel-scroll interactions are mouse/touch only with no keyboard equivalent. The global window wheel listener captures all scroll events on the page, which would trap users who navigate by keyboard. Grid items have no role or alt text — they're pure visual containers.",
+ "customization_guide": "Pass variant ('default' | 'masonry' | 'polaroid') to DraggableContainer to switch layout. Compose GridBody > GridItem children for content. The wheel multiplier (2.7), drag timeConstant (200) and power (0.28) are constants — tune for snappier or softer drag. The 4× GridBody repetition drives the infinite feel.",
+ "dependencies": {
+  "runtime": [
+   "class-variance-authority",
+   "framer-motion",
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 201,
+ "tags": [
+  "gallery",
+  "drag-and-drop",
+  "infinite-scroll",
+  "framer-motion",
+  "masonry",
+  "polaroid",
+  "wheel",
+  "animation",
+  "creative",
+  "portfolio"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,86 @@
+{
+ "uid": "muhammetbilgin/components/muhammetbilgin/cosmic-404",
+ "name": "cosmic-404",
+ "slug": "cosmic-404",
+ "author": "muhammetbilgin",
+ "source_path": "components/muhammetbilgin/muhammetbilgin__cosmic-404.tsx",
+ "url": "https://21st.dev/@muhammetbilgin/components/cosmic-404",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders an interactive 3D globe using the cobe library on an HTML canvas, with configurable width, devicePixelRatio, lighting (diffuse, mapBrightness), colors (base, marker, glow), and 4 location markers (Istanbul, NYC, Tokyo, São Paulo). The globe auto-rotates by incrementing phi by 0.005 per frame and resizes responsively. The component is named 'cosmic-404' but actually renders only the globe (no 404 text in this file).",
+ "design_language": "Minimalist cosmic globe — pure white base color with orange (#fb6415) markers, dark=0 (light globe), 16000 map samples, and 1.2 map brightness. The canvas uses [contain:layout_paint_size] and aspect-square max-w-md for responsive sizing. DevicePixelRatio 2 for crisp rendering.",
+ "aesthetic": "Interactive 3D globe for cosmic/location-based 404 or about pages.",
+ "components_breakdown": [
+  "Globe — default export accepting className and config (COBEOptions) props",
+  "GLOBE_CONFIG — default cobe config (width, height, dpr, phi, theta, dark, diffuse, mapSamples, colors, markers)",
+  "onRender callback — increments phiRef by 0.005 per frame for auto-rotation, syncs width/height from widthRef",
+  "Canvas — HTMLCanvasElement with size-full and [contain:layout_paint_size]",
+  "Resize handler — updates widthRef on window resize"
+ ],
+ "key_features": [
+  "Interactive 3D globe via cobe library",
+  "4 location markers (Istanbul, NYC, Tokyo, São Paulo) with size variations",
+  "Auto-rotation (phi += 0.005 per frame)",
+  "DevicePixelRatio 2 for crisp rendering",
+  "Configurable colors (base, marker, glow), lighting (diffuse, mapBrightness), and mapSamples",
+  "Responsive sizing via widthRef + resize listener",
+  "Cleanup on unmount (globe.destroy, removeEventListener)"
+ ],
+ "interactions": [
+  "Globe auto-rotates continuously (no user input)",
+  "Window resize updates canvas dimensions"
+ ],
+ "when_to_use": [
+  "Cosmic 404 pages with a globe motif",
+  "Location-based marketing pages",
+  "About pages showing global presence",
+  "Demos of the cobe library"
+ ],
+ "when_not_to_use": [
+  "Pages needing user-draggable globes (cobe supports it but this component only auto-rotates)",
+  "Performance-constrained devices (16000 map samples is heavy)"
+ ],
+ "accessibility_notes": "The canvas has no role='img' or aria-label; screen readers will skip it. The component name 'cosmic-404' suggests it's part of a 404 page but no 404 text is rendered here — it's just the globe.",
+ "customization_guide": "Pass a custom COBEOptions config to override GLOBE_CONFIG; tune markers (location + size), colors (baseColor, markerColor, glowColor), and lighting (diffuse, mapBrightness). The auto-rotation speed (0.005) is in the onRender callback.",
+ "dependencies": {
+  "runtime": [
+   "cobe"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 80,
+ "tags": [
+  "globe",
+  "404",
+  "cosmic",
+  "cobe",
+  "canvas",
+  "webgl",
+  "marketing",
+  "location",
+  "auto-rotation"
+ ],
+ "similar_components": [
+  "muhammad-binsalman/ethereal-beams-hero",
+  "muhammad-binsalman/light-saas-hero-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,86 @@
+{
+ "uid": "shugar/components/shugar/gauge",
+ "name": "Gauge",
+ "slug": "gauge",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__gauge.tsx",
+ "url": "https://21st.dev/@shugar/components/gauge",
+ "preview_url": "https://cdn.21st.dev/user_2uAqrF8oLIpxBVD9ZqYRYLfhKZ1/gauge/default/preview.1741.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 57,
+ "likes": 0,
+ "bookmarks": 34,
+ "created_at": "2025-03-14T15:36:11.475227",
+ "original_prompt": "A circular visual for conveying a percentage.",
+ "what_it_does": "Renders a circular SVG gauge that visualizes a 0-100 percentage value with a primary arc and an optional secondary arc. Supports four sizes (tiny 20px, small 32px, medium 64px, large 128px), a default color scale (red→amber→green by value threshold), an optional numeric value readout in the center, an indeterminate mode with a heartbeat icon, and an `arcPriority` mode (default vs equal) that controls whether the primary arc takes all available stroke or splits evenly with the secondary.",
+ "design_language": "Vercel/Geist dashboard gauge — clean SVG circles with rounded line-caps, a small gap between primary and secondary arcs, and a center numeric value (sizes small/medium/large only). Default color scale uses stop-motion red (#e2162a), amber (#ffae00), and green (#00ac3a) keyed off the value.",
+ "aesthetic": "SaaS dashboard circular gauge.",
+ "components_breakdown": [
+  "Gauge — single export; renders an SVG with two circles (primary + secondary) and optional center content",
+  "sizes map — tiny/small/medium/large pixel dimensions",
+  "rotate map — primary/secondary rotation transforms per size and arcPriority",
+  "defaultColors — red/amber/green value-keyed color stops",
+  "Indeterminate icon — inline heartbeat SVG shown when indeterminate=true"
+ ],
+ "key_features": [
+  "Four size presets (20/32/64/128 px) with size-appropriate gap percentages",
+  "Default red→amber→green color scale based on value thresholds (0/34/68)",
+  "Custom colors via either a primary/secondary pair or value-keyed stops",
+  "Optional numeric value readout in the center (hidden for tiny size and indeterminate)",
+  "Indeterminate mode with a heartbeat icon",
+  "arcPriority 'default' (primary takes remaining arc) or 'equal' (split 50/50)",
+  "Proper role=\"progressbar\" with aria-valuemin/max/now"
+ ],
+ "interactions": [
+  "Pure visual — no user interaction",
+  "Value changes re-render with new arc dash arrays"
+ ],
+ "when_to_use": [
+  "Dashboard KPIs showing a percentage (CPU, completion, score)",
+  "Health checks where green/amber/red communicate status at a glance",
+  "Anywhere a circular progress indicator fits better than a linear bar"
+ ],
+ "when_not_to_use": [
+  "When you need a linear progress bar — use Progress instead",
+  "When the value is unknown — toggle indeterminate, but consider a Spinner if appropriate",
+  "When you need rich tooltip/interaction on the gauge itself"
+ ],
+ "accessibility_notes": "Solid a11y: role=\"progressbar\", aria-valuemin=0, aria-valuemax=100, aria-valuenow=value. The SVG itself is aria-hidden so screen readers only get the numeric value.",
+ "customization_guide": "Pass a `colors` object with value-keyed color stops (e.g. {0: '#ff0000', 50: '#ffff00', 100: '#00ff00'}) or a {primary, secondary} pair. Sizes are fixed in the sizes map; arc gap percentages per size are in gapPercent. Indeterminate mode swaps the center content for a heartbeat icon.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 152,
+ "tags": [
+  "gauge",
+  "circular-progress",
+  "svg",
+  "dashboard",
+  "kpi",
+  "geist",
+  "vercel-style",
+  "tailwind",
+  "accessibility",
+  "visualization"
+ ],
+ "similar_components": [
+  "shugar/progress",
+  "shugar/spinner",
+  "shugar/skeleton"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

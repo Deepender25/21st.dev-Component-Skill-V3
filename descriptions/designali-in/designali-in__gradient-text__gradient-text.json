@@ -1,0 +1,83 @@
+{
+ "uid": "designali-in/components/designali-in/gradient-text/gradient-text",
+ "name": "GradientText",
+ "slug": "gradient-text",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__gradient-text__gradient-text.tsx",
+ "url": "https://21st.dev/@aliimam/components/gradient-text",
+ "preview_url": "https://cdn.21st.dev/designali-in/gradient-text/default/preview.1755486352927.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2980,
+ "likes": 0,
+ "bookmarks": 3410,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "Wraps any children in a relative inline-flex container with four absolutely-positioned, blurred radial color blobs animated via custom Tailwind keyframes (gradient-border, gradient-1 through gradient-4). The blobs use mix-blend-overlay so they tint the underlying text, producing an animated aurora-like text color wash that alternates direction every 12 seconds.",
+ "design_language": "Aurora text effect — four large blurred color blobs in HSL CSS variables (--color-1 through --color-4) overlaid on text via mix-blend-overlay/lighten/darken. The animation alternates direction for a slow, hypnotic color drift.",
+ "aesthetic": "Aurora / gradient text — playful, marketing-friendly.",
+ "components_breakdown": [
+  "GradientText: client component accepting className, children, as (polymorphic ElementType).",
+  "motion.create(Component) wrapper for framer-motion polymorphism.",
+  "Four absolutely-positioned blur-[1rem] color blobs (top-left, top-right, bottom-left, bottom-right) referencing hsl(var(--color-1..4)).",
+  "Mixed blend layer (mix-blend-lighten in light, mix-blend-darken in dark) that tints the underlying text."
+ ],
+ "key_features": [
+  "Polymorphic via `as` prop with motion.create for animation-ready components",
+  "Four CSS-variable-driven color slots (--color-1..4)",
+  "Alternating-direction gradient-1..4 keyframe animations (12s ease-in-out infinite alternate)",
+  "Dark-mode blend mode swap (lighten ↔ darken)",
+  "overflow-hidden clips the blobs to the text container bounds"
+ ],
+ "interactions": [
+  "Passive — color drift animation runs continuously"
+ ],
+ "when_to_use": [
+  "Marketing hero headlines needing animated color without per-character work",
+  "Logo/brand text overlays with brand color palette",
+  "Section titles where a static gradient feels flat"
+ ],
+ "when_not_to_use": [
+  "Body copy — blend modes can reduce readability at small sizes",
+  "Apps without Tailwind's gradient-border, gradient-1..4 keyframes defined",
+  "Sections with high-contrast backgrounds that fight the blob colors"
+ ],
+ "accessibility_notes": "The text remains in the DOM as the underlying content; only the overlay tint changes. Should remain readable because mix-blend lightens/darkens — verify contrast on the chosen background. No aria attributes beyond defaults.",
+ "customization_guide": "Set --color-1 through --color-4 HSL CSS variables on a parent or the component itself to define the four aurora colors. The blur-[1rem] and 30vw blob size can be tuned per blob. Animation duration is hardcoded to 12s — override by redefining the gradient-1..4 keyframes in your Tailwind config.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 42,
+ "tags": [
+  "text-effect",
+  "gradient",
+  "aurora",
+  "animation",
+  "mix-blend",
+  "framer-motion",
+  "polymorphic",
+  "marketing",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/text-color",
+  "designali-in/liquid-text",
+  "designali-in/typewriter"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

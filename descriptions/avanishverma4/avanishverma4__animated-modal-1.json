@@ -1,0 +1,92 @@
+{
+ "uid": "avanishverma4/components/avanishverma4/animated-modal-1",
+ "name": "animated-modal-1",
+ "slug": "animated-modal-1",
+ "author": "avanishverma4",
+ "source_path": "components/avanishverma4/avanishverma4__animated-modal-1.tsx",
+ "url": "https://21st.dev/@avanishverma4/components/animated-modal-1",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-12-18T13:22:02.464133",
+ "original_prompt": null,
+ "what_it_does": "Renders a 'Book your flight' trigger button whose text slides off and a plane emoji slides in on hover. Clicking opens a centered modal with backdrop blur, a 'Book your trip to Bali' heading, five fanned-and-rotated thumbnail images that straighten on hover, a six-item details grid (flights, hotels, visiting spots, food, open mic, paragliding), and Cancel/Book Now footer buttons.",
+ "design_language": "Travel-booking modal: clean white/dark-neutral-900 rounded-2xl card with shadow-2xl, fanned thumbnails with -mr-4 overlap and rotations (-8 to +9deg) that straighten on hover. Trigger button uses text-slide + emoji-slide on hover. Modal entrance uses spring (damping 22, stiffness 280) with scale 0.9→1 and y 32→0.",
+ "aesthetic": "Travel booking modal demo, friendly SaaS marketing.",
+ "components_breakdown": [
+  "AnimatedModalDemo (default export): trigger button + AnimatePresence modal with fanned images and details grid",
+  "Six inline SVG icon components (PlaneIcon, VacationIcon, ElevatorIcon, FoodIcon, MicIcon, ParachuteIcon)"
+ ],
+ "key_features": [
+  "Trigger button: text translates x-44 off-screen while ✈️ emoji slides in from -x-40 (500ms)",
+  "Modal entrance/exit: opacity + scale 0.9→1 + y 32→0 via spring (damping 22, stiffness 280)",
+  "Backdrop: rgba(0,0,0,0.55) with backdrop-filter blur(4px)",
+  "Five fanned thumbnails with random rotations [-8, 5, -4, 9, -6] and -mr-4 overlap",
+  "whileHover and whileTap on thumbnails: scale 1.1, rotate 0, zIndex 100 (straightens and lifts)",
+  "Six detail items in a flex-wrap grid with inline SVG icons",
+  "Cancel and Book Now footer buttons with hover states",
+  "Click backdrop to close; click modal content stops propagation",
+  "Full dark mode support (dark: variants)"
+ ],
+ "interactions": [
+  "Hover the trigger button to slide text off and plane emoji in",
+  "Click trigger to open the modal",
+  "Hover a fanned thumbnail to straighten it and bring to front",
+  "Click Cancel or backdrop to close the modal",
+  "Click Book Now (no handler wired)"
+ ],
+ "when_to_use": [
+  "Travel or booking CTAs needing an animated modal reveal",
+  "Marketing pages with a trip or product summary modal",
+  "Anywhere a fanned-image thumbnail stack fits",
+  "Demos of framer-motion modal spring entrance"
+ ],
+ "when_not_to_use": [
+  "Apps needing real booking flow (Book Now is a stub)",
+  "Accessibility-strict contexts (no focus trap or Escape-to-close)",
+  "Mobile-only contexts (fanned thumbnails may overlap awkwardly)"
+ ],
+ "accessibility_notes": "Trigger is a real <button> with text. Close button is a button with ✕ text. No aria-modal, role=dialog, or aria-labelledby on the modal. No focus trap — keyboard focus can leave the modal. No Escape-to-close handler. Backdrop click works but is mouse-only effectively.",
+ "customization_guide": "Swap the images array (5 Unsplash Bali photos) for your own. Adjust the rotations array for tighter or looser fan. Replace the details array with your own {Icon, label} entries — define new inline SVG icon components following the existing pattern. Wire Book Now to your booking flow.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 188,
+ "tags": [
+  "modal",
+  "animation",
+  "framer-motion",
+  "spring",
+  "hover-animation",
+  "interactive",
+  "marketing",
+  "travel",
+  "card",
+  "image-gallery",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "avanishverma4/animated-menu-1",
+  "avanishverma4/animated-menu",
+  "avanishverma4/3d-folder"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

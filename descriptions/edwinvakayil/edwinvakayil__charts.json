@@ -1,0 +1,96 @@
+{
+ "uid": "edwinvakayil/components/edwinvakayil/charts",
+ "name": "charts",
+ "slug": "charts",
+ "author": "edwinvakayil",
+ "source_path": "components/edwinvakayil/edwinvakayil__charts.tsx",
+ "url": "https://21st.dev/@edwinvakayil/components/charts",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-05T19:47:40.894812",
+ "original_prompt": "",
+ "what_it_does": "A themed charting primitive layer over Recharts providing ChartContainer (ResponsiveContainer with scoped CSS color variables), ChartBar (with staggered entrance animation and reduced-motion respect), ChartTooltip/ChartTooltipContent (animated tooltip with dot/line/dashed indicators), ChartLegend/ChartLegendContent, and ChartStyle (injects per-chart color CSS). Built for the shadcn-style chart pattern with theme-aware color tokens.",
+ "design_language": "shadcn-inspired chart system using CSS custom properties (--color-*) scoped per chart instance, with hairline borders, muted grid lines, monospace tabular-nums tooltip values, and a calm ease-out entrance for bars. The ChartStyle component generates per-theme CSS for light/dark.",
+ "aesthetic": "Modern SaaS dashboard charts; minimal, accessible, theme-token driven.",
+ "components_breakdown": [
+  "ChartContainer — ResponsiveContainer wrapper with chart context, color CSS, and reduced-motion bar animation scheduling",
+  "ChartBar — Recharts Bar with staggered seriesIndex-based animationBegin and reduced-motion bypass",
+  "ChartTooltip — Recharts Tooltip re-export",
+  "ChartTooltipContent — animated tooltip content with indicator (dot/line/dashed), label, value, and formatter support",
+  "ChartTooltipRow — single tooltip row with indicator + label + value",
+  "ChartLegend — Recharts Legend re-export",
+  "ChartLegendContent — custom legend with icon or color swatch per item",
+  "ChartStyle — injects per-theme color CSS variables for the chart instance",
+  "useChart — context hook with helpful error",
+  "getPayloadConfigFromPayload — resolves ChartConfig entry from a Recharts payload"
+ ],
+ "key_features": [
+  "Scoped per-instance CSS color variables via data-chart id",
+  "Staggered bar entrance animation with reduced-motion bypass",
+  "Tooltip fade-in via motion.div with reduced-motion-aware duration",
+  "Three indicator types: dot, line, dashed",
+  "Theme-aware color definitions (light/dark)",
+  "Icon support in both tooltip and legend",
+  "Monospace tabular-nums for tooltip values",
+  "Configurable resize debounce (150ms)"
+ ],
+ "interactions": [
+  "Bars animate in on first mount with stagger across series",
+  "Tooltip fades in on hover",
+  "ResizeObserver-driven bar animation deactivation after first measurement"
+ ],
+ "when_to_use": [
+  "Dashboard charts needing a shadcn-style theme system on top of Recharts",
+  "Apps where bar/area/line charts should animate in and respect reduced-motion",
+  "Design systems needing consistent chart colors via CSS variables"
+ ],
+ "when_not_to_use": [
+  "Projects not already using Recharts (this is a wrapper, not standalone)",
+  "High-frequency real-time charts (the entrance animation runs on every mount)",
+  "Cases needing highly custom chart types beyond Recharts' built-ins"
+ ],
+ "accessibility_notes": "Recharts SVG output is not screen-reader-friendly by default; the ChartTooltipContent uses semantic divs but the underlying chart lacks aria-label or data-table fallback. Authors should add aria-label or a visually-hidden data table for critical data.",
+ "customization_guide": "Pass config (ChartConfig) with label, icon, and either color or theme-specific colors. Wrap your Recharts children in ChartContainer; use ChartBar instead of Recharts.Bar for the staggered animation. ReducedMotion is honored via the reducedMotion prop or system preference.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "recharts"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 564,
+ "tags": [
+  "charts",
+  "recharts",
+  "dashboard",
+  "saas",
+  "framer-motion",
+  "shadcn",
+  "data-visualization",
+  "theme-tokens",
+  "reduced-motion",
+  "tooltip",
+  "legend",
+  "bar-chart"
+ ],
+ "similar_components": [
+  "edwinvakayil/charts"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,91 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/text-parallax-content-scroll",
+ "name": "text-parallax-content-scroll",
+ "slug": "text-parallax-content-scroll",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__text-parallax-content-scroll.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/text-parallax-content-scroll",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/text-parallax-content-scroll/default/preview.1755224697729.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 596,
+ "likes": 0,
+ "bookmarks": 340,
+ "created_at": "2025-08-14T13:44:57.740402",
+ "original_prompt": null,
+ "what_it_does": "A scroll-driven storytelling section that repeats three times — each block has a sticky background image (Unsplash) that scales down and darkens as you scroll, while a large heading translates vertically through the viewport at a different rate. Between sticky images, a content block explains the story. The whole effect uses framer-motion's useScroll + useTransform per-element to wire scale, opacity, and y-offset to scroll progress.",
+ "design_language": "Editorial photo-essay aesthetic — full-bleed darkened Unsplash photography with bold white headlines drifting over the top, separated by generous white-space content blocks. The 12rem image padding and rounded-3xl corners give it a modern magazine feature feel.",
+ "aesthetic": "Editorial scroll story with parallax sticky images.",
+ "components_breakdown": [
+  "TextParallaxContentExample — default export, renders three TextParallaxContent blocks back-to-back",
+  "TextParallaxContent — wrapper that places a StickyImage + OverlayCopy and renders children below",
+  "StickyImage — sticky background image whose scale (1 -> 0.85) and dark overlay opacity (1 -> 0) are tied to scroll progress",
+  "OverlayCopy — absolutely positioned headline+subheading that translates y from 250 to -250 and fades in/out mid-scroll",
+  "ExampleContent — generic 12-column explainer block with heading, two paragraphs, and a learn-more button"
+ ],
+ "key_features": [
+  "Per-element useScroll with target refs and `end end`/`end start` offsets",
+  "Sticky image scales 1 -> 0.85 over the scroll range",
+  "Dark overlay fades in (0 -> 1) as the image scales down",
+  "Heading translates y from 250px to -250px and fades 0 -> 1 -> 0 across mid-scroll",
+  "Image padding (12rem) creates a margin frame around each sticky image",
+  "Repeats the pattern three times with different Unsplash photos"
+ ],
+ "interactions": [
+  "Scrolling drives both image scale-down and overlay darkening",
+  "Scrolling translates the headline vertically across the image",
+  "Heading fades in then out across mid-scroll",
+  "Learn-more button hover swaps the dark background to a slightly lighter neutral"
+ ],
+ "when_to_use": [
+  "Brand storytelling or case-study pages that need cinematic photo-essay pacing",
+  "Long-scroll product pages where each section deserves its own sticky hero image",
+  "Portfolio sites with full-bleed photography",
+  "Marketing pages already using framer-motion"
+ ],
+ "when_not_to_use": [
+  "Pages that need to be short — each block consumes 150vh of scroll",
+  "Mobile-first pages where the parallax can feel janky without hardware acceleration",
+  "SEO-critical content that should not be hidden behind overlay copy"
+ ],
+ "accessibility_notes": "Headlines are real text and the underlying image alt text is missing entirely (the image is a CSS background, not an <img>), so screen-reader users get no description of the photography. The learn-more button is a plain button without an aria-label.",
+ "customization_guide": "Pass imgUrl, subheading, and heading props to TextParallaxContent for each section; children define the explainer content below. The IMG_PADDING constant controls the surrounding frame margin. Adjusting scroll offsets requires editing the useScroll offset arrays and the useTransform ranges in tandem.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "react-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 133,
+ "tags": [
+  "parallax",
+  "scroll-animation",
+  "hero",
+  "storytelling",
+  "editorial",
+  "image",
+  "framer-motion",
+  "marketing",
+  "sticky",
+  "photo-essay"
+ ],
+ "similar_components": [
+  "uniquesonu/modern-hero",
+  "uniquesonu/animated-hero-section",
+  "uniquesonu/modern-animated-hero-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

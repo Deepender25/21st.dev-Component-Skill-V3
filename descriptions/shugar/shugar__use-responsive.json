@@ -1,0 +1,81 @@
+{
+ "uid": "shugar/components/shugar/use-responsive",
+ "name": "use-responsive",
+ "slug": "use-responsive",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__use-responsive.tsx",
+ "url": "https://21st.dev/@shugar/components/use-responsive",
+ "preview_url": "https://cdn.21st.dev/shugar/use-responsive/default/preview.1751370625362.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 47,
+ "likes": 0,
+ "bookmarks": 1,
+ "created_at": "2025-07-01T11:50:28.528483",
+ "original_prompt": "A React hook that provides responsive styles",
+ "what_it_does": "A React hook (not a visual component) that returns a value from a styles object based on the current viewport width. Pass an object with sm/md/lg/xl keys (each a style value of any type) and the hook returns the value matching the largest breakpoint currently satisfied. Listens to window resize and re-evaluates on each change.",
+ "design_language": "Pure logic — no visual output. The hook is a thin wrapper around window.innerWidth comparisons against four breakpoints (SM 0, MD 600, LG 960, XL 1200).",
+ "aesthetic": "Headless utility hook.",
+ "components_breakdown": [
+  "useResponsive — single export; takes a styles object with optional sm/md/lg/xl keys",
+  "BREAKPOINTS — internal constant with SM=0, MD=600, LG=960, XL=1200"
+ ],
+ "key_features": [
+  "Four breakpoints: SM (0), MD (600), LG (960), XL (1200)",
+  "Returns the value of the largest satisfied breakpoint",
+  "Falls back to the input directly if styles is not an object",
+  "Listens to window resize and re-evaluates",
+  "Re-attaches listener when the styles object changes (JSON.stringify dep)"
+ ],
+ "interactions": [
+  "Window resize triggers a re-evaluation of the current breakpoint",
+  "Initial value computed synchronously in the effect"
+ ],
+ "when_to_use": [
+  "Switching non-CSS values (e.g. number of columns, chart config) by viewport",
+  "Server-side rendering where you need a single default value",
+  "Anywhere Tailwind's responsive utilities can't reach (e.g. JS-only props)"
+ ],
+ "when_not_to_use": [
+  "For pure CSS responsive styling — Tailwind utilities are more efficient",
+  "When you need pixel-perfect SSR — initial state is undefined until the effect runs",
+  "Performance-critical paths — the JSON.stringify dep recreates the listener on every styles change"
+ ],
+ "accessibility_notes": "Headless hook — no accessibility implications.",
+ "customization_guide": "Breakpoints are hardcoded in the BREAKPOINTS constant — edit there to match your design tokens. The hook returns `undefined` on first render (before the effect runs), so guard consumers accordingly.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 49,
+ "tags": [
+  "hook",
+  "responsive",
+  "breakpoints",
+  "viewport",
+  "utility",
+  "geist",
+  "vercel-style",
+  "javascript",
+  "headless",
+  "layout"
+ ],
+ "similar_components": [
+  "shugar/theme-switcher",
+  "shugar/table",
+  "shugar/drawer"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,82 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/scroll-text-rise",
+ "name": "scroll-text-rise",
+ "slug": "scroll-text-rise",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__scroll-text-rise.tsx",
+ "url": "https://21st.dev/@ruixenui/components/scroll-text-rise",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": "The Scroll Text Rise component animates text upward as the user scrolls, creating a reveal effect where words or lines rise into view from below. It's         \nself-contained with its own scroll handl",
+ "what_it_does": "Renders a 500px-tall self-contained scroll container with hidden scrollbars, where a sticky viewport holds a paragraph whose words rise into view one-by-one as the user scrolls. Each word maps to a small slice of scrollYProgress (driven by the container's own scroll), animating opacity 0→1 and y 20→0. A faint ghost copy of each word sits at 30% opacity behind the rising word.",
+ "design_language": "Editorial scroll-driven reveal — words start as faint black/20 (white/20 dark) ghosts and the foreground word rises into full opacity. The container is a 3× height runway with a sticky 1/3 viewport, so the math works out to exactly one container-height of scroll for the reveal. Responsive text sizing from text-xl to text-[3.1rem].",
+ "aesthetic": "editorial scroll-reveal paragraph with rising words",
+ "components_breakdown": [
+  "ScrollTextRise — FC composing the scroll container, sticky viewport and word grid",
+  "RevealWord — inner span mapping scrollYProgress to opacity and y via useTransform"
+ ],
+ "key_features": [
+  "Container-driven useScroll (scrollbar hidden, self-contained)",
+  "Per-word scroll range slice (start = i/words.length, end = start + 0.03)",
+  "useTransform-driven opacity (0→1) and y (20→0) per word",
+  "Ghost copy of each word at 30% opacity for a layered effect",
+  "3× height runway with sticky 1/3 viewport for clean scroll math",
+  "Hidden scrollbars via scrollbarWidth:none and webkit-scrollbar display:none",
+  "Responsive text sizing (text-xl → text-[3.1rem])",
+  "Configurable text and className/textClassName props"
+ ],
+ "interactions": [
+  "Scroll inside the 500px container to progressively reveal words",
+  "Each word fades in and rises as its slice of scrollYProgress passes"
+ ],
+ "when_to_use": [
+  "Manifesto or value-proposition sections that benefit from a paced reveal",
+  "Storytelling blocks where one paragraph deserves focus",
+  "Editorial portfolios wanting scroll-driven typography"
+ ],
+ "when_not_to_use": [
+  "Long-form content where readers need to scan — only one paragraph fits in the viewport",
+  "Apps that can't afford the 500px scroll runway per paragraph"
+ ],
+ "accessibility_notes": "The text is real paragraph text so screen readers will read it. The ghost copy duplicates each word at 30% opacity, which could be announced twice by some screen readers — consider aria-hidden on the ghost span. No prefers-reduced-motion guard, so motion-sensitive users still see the scroll-tied reveal.",
+ "customization_guide": "Pass text (a string — split on spaces), className for the container and textClassName for the paragraph. The 500px height and 3× runway are hard-coded — adjust for taller/shorter reveals. The 0.03 word-range width controls how many words are mid-reveal at once; widen for a smoother collective reveal.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 94,
+ "tags": [
+  "scroll-animation",
+  "text-reveal",
+  "framer-motion",
+  "editorial",
+  "use-scroll",
+  "use-transform",
+  "typography",
+  "marketing",
+  "storytelling",
+  "minimalist"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

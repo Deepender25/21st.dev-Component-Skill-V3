@@ -1,0 +1,96 @@
+{
+ "uid": "bankkroll/components/bankkroll/emoji-picker",
+ "name": "emoji-picker",
+ "slug": "emoji-picker",
+ "author": "bankkroll",
+ "source_path": "components/bankkroll/bankkroll__emoji-picker.tsx",
+ "url": "https://21st.dev/@bankkroll/components/emoji-picker",
+ "preview_url": "https://cdn.21st.dev/bankkroll/emoji-picker/default/preview.1748670134465.png",
+ "video_url": "https://cdn.21st.dev/bankkroll/emoji-picker/default/video.1748670134465.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-05-31T05:42:15.593337",
+ "original_prompt": "Emoji Picker",
+ "what_it_does": "Renders an emoji picker button that opens a popover with search input, six skin tone selectors, and a scrollable grid of emojis grouped by nine categories (Smileys, People, Nature, Food, Travel, Sports, Objects, Symbols, Flags). Emojis are loaded from the emoji-datasource package, filtered for device support (Apple/Android/Windows), and selectable skin variations are applied when chosen.",
+ "design_language": "Popover-based emoji picker with sticky search header, skin tone selector pills with ring-2 primary when selected, and category sections with icon + label + count. Emoji buttons are 7x7 (mobile) or 8x8 (sm+) ghost buttons that focus-highlight. Empty state shows a muted Smile icon with 'No emoji found' copy.",
+ "aesthetic": "Compact emoji picker popover with search, skin tones and categories.",
+ "components_breakdown": [
+  "EmojiPicker - top-level Popover with trigger Button (Smile icon)",
+  "Search input - sticky top input with Search icon and clear button",
+  "Skin tone selector - six round buttons for tone variants",
+  "Categorized emoji grid - per-category sections with icon/label/count",
+  "Emoji buttons - ghost icon buttons with title and aria-label",
+  "isEmojiSupported - filter for device-appropriate emojis",
+  "detectDeviceSupport - userAgent-based Apple/Android/Windows detection"
+ ],
+ "key_features": [
+  "Search by name or short_names across all categories",
+  "Six skin tone selectors applied to emojis with skin_variations",
+  "Nine category sections with icon, label and count",
+  "Device-aware filtering (Apple/Android/Windows image availability)",
+  "SSR-safe device detection (returns default values on server)",
+  "Escape key closes the popover",
+  "Configurable onSelect callback"
+ ],
+ "interactions": [
+  "Click trigger to open the popover",
+  "Type in search to filter emojis by name/short_names",
+  "Click a skin tone to select it (ring-2 primary highlight)",
+  "Click an emoji to fire onSelect and close",
+  "Press Escape to close the popover"
+ ],
+ "when_to_use": [
+  "Chat or comment input with emoji reactions",
+  "Note-taking apps with emoji support",
+  "Form fields where users can add an emoji label",
+  "Social media composer UIs"
+ ],
+ "when_not_to_use": [
+  "Apps without the emoji-datasource package installed (large data dep)",
+  "Mobile-only contexts where a popover may be cramped (consider a bottom sheet)",
+  "Performance-critical pages (the emoji JSON is large)"
+ ],
+ "accessibility_notes": "Trigger button has aria-label='Open emoji picker'. Search input has aria-label='Search emoji'. Each emoji button has aria-label and title from emoji.name. Skin tone buttons have title attributes. Escape closes the popover. No keyboard arrow navigation between emojis (only Tab).",
+ "customization_guide": "Pass onSelect(emojiChar) and optional className/disabled. The CATEGORIES and SKIN_TONES arrays are hard-coded but can be edited to add/remove categories or tones. The emoji data comes from the emoji-datasource package's emoji.json and is filtered through isEmojiSupported.",
+ "dependencies": {
+  "runtime": [
+   "emoji-datasource",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 393,
+ "tags": [
+  "emoji",
+  "picker",
+  "popover",
+  "search",
+  "skin-tone",
+  "categories",
+  "shadcn",
+  "dark-mode",
+  "input",
+  "chat",
+  "social",
+  "accessibility"
+ ],
+ "similar_components": [
+  "bankkroll/number-pad",
+  "bankkroll/file-upload-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

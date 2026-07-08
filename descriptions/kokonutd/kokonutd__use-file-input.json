@@ -1,0 +1,78 @@
+{
+ "uid": "kokonutd/components/kokonutd/use-file-input",
+ "name": "useFileInput",
+ "slug": "use-file-input",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__use-file-input.tsx",
+ "url": "https://21st.dev/@kokonutd/components/use-file-input",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/use-file-input.png",
+ "video_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/use-file-input.mp4",
+ "license": "",
+ "registry": "hooks",
+ "downloads": 179,
+ "likes": 11,
+ "bookmarks": 67,
+ "created_at": "2025-01-08T10:06:05.192262",
+ "original_prompt": "A React hook for handling file input operations with validation and error handling. It supports file type restrictions, size limits, and provides a clean interface for file management.",
+ "what_it_does": "A custom React hook that manages file input state with type and size validation. Returns fileName, error, fileInputRef, handleFileSelect (onChange handler), validateAndSetFile (imperative), clearFile, and fileSize. Validation: rejects files larger than maxSize MB (with error message), and rejects files whose type doesn't match the accept pattern (with error message). On success, stores the filename + size.",
+ "design_language": "Pure logic hook — no UI, no styling. The contract is state + ref + handlers + error message.",
+ "aesthetic": "Logic-only hook — no visual aesthetic of its own.",
+ "components_breakdown": [
+  "useFileInput (named export) — accepts { accept?, maxSize? } (maxSize in MB), returns { fileName, error, fileInputRef, handleFileSelect, validateAndSetFile, clearFile, fileSize }"
+ ],
+ "key_features": [
+  "File size validation (maxSize in MB; error message: 'File size must be less than {maxSize}MB')",
+  "File type validation (accept pattern, e.g. 'image/*'; error message: 'File type must be {accept}')",
+  "handleFileSelect onChange handler for <input type='file'>",
+  "validateAndSetFile imperative alternative for programmatic file setting",
+  "clearFile resets state + clears the input's value",
+  "Tracks fileSize in bytes",
+  "fileInputRef for forwarding to a hidden <input type='file'>"
+ ],
+ "interactions": [
+  "Call handleFileSelect(event) — validates + sets file or error",
+  "Call validateAndSetFile(file) — imperative alternative",
+  "Call clearFile() — resets fileName/error/fileSize + clears input value"
+ ],
+ "when_to_use": [
+  "File-upload composers needing type + size validation",
+  "Image/document attachment inputs",
+  "Anywhere you need a controlled file input with error messaging"
+ ],
+ "when_not_to_use": [
+  "Apps needing drag-and-drop file upload (the hook only handles <input type='file'>)",
+  "Apps needing multi-file support (the hook tracks a single file)"
+ ],
+ "accessibility_notes": "The hook itself has no accessibility implications; consumers should label their <input type='file'> and surface the error string to assistive tech via aria-live.",
+ "customization_guide": "Pass { accept?: string (e.g. 'image/*'), maxSize?: number (in MB) } to the hook. Wire handleFileSelect to your <input type='file' onChange>. Wire fileInputRef to the same input. Use clearFile to reset. Read fileName/fileSize/error from the returned state. The error messages are hard-coded English — localize as needed.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 59,
+ "tags": [
+  "hook",
+  "file-input",
+  "validation",
+  "react",
+  "utility",
+  "form-input",
+  "upload"
+ ],
+ "similar_components": [
+  "kokonutd/ai-input-with-file",
+  "kokonutd/use-auto-resize-textarea",
+  "kokonutd/use-tags"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

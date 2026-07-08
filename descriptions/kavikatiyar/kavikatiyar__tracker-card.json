@@ -1,0 +1,88 @@
+{
+ "uid": "kavikatiyar/components/kavikatiyar/tracker-card",
+ "name": "tracker-card",
+ "slug": "tracker-card",
+ "author": "kavikatiyar",
+ "source_path": "components/kavikatiyar/kavikatiyar__tracker-card.tsx",
+ "url": "https://21st.dev/@kavikatiyar/components/tracker-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a calorie tracker card with icon, title, subtitle, a large animated calorie count (springs from 0 to currentCalories when the prop changes), goal caption, horizontal progress bar, food suggestions list (name + calories), and a 'Record Your Consumptions' CTA button. The calorie number uses useSpring for smooth count-up.",
+ "design_language": "Clean fitness/health tracker card using shadcn Button primitive with theme tokens (card, card-foreground, muted-foreground, primary). The primary-tinted icon container (bg-primary/10 text-primary), large 6xl tracking-tighter calorie number, and h-3 progress bar with bg-primary fill give a fitness-app feel.",
+ "aesthetic": "calorie tracker card with animated count and food suggestions",
+ "components_breakdown": [
+  "CalorieTrackerCard — forwardRef card with header, calorie display, progress bar, suggestions, and CTA",
+  "useSpring + useTransform — drives the animated calorie count from 0 to currentCalories",
+  "Progress bar — motion.div animating width from 0 to progressPercentage%"
+ ],
+ "key_features": [
+  "useSpring-driven animated calorie count (damping 40, stiffness 300)",
+  "useTransform formats the spring value to rounded integer",
+  "Progress percentage capped at 100% (Math.min)",
+  "Food suggestions list with name + Kcal values",
+  "Configurable icon, title, subtitle, currentCalories, goalCalories, suggestions, onRecord",
+  "ChevronUp collapse affordance in header (no handler wired)"
+ ],
+ "interactions": [
+  "Calorie count springs to new value when currentCalories prop changes",
+  "Progress bar animates width on mount (1.5s easeInOut)",
+  "Click 'Record Your Consumptions' fires onRecord"
+ ],
+ "when_to_use": [
+  "Fitness/health calorie tracking dashboards",
+  "Nutrition app home screens",
+  "Daily goal tracker cards with food suggestions",
+  "Anywhere an animated calorie count + progress + suggestions is needed"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion or shadcn Button",
+  "Static nutrition info cards (the animation implies live data)",
+  "Cards needing more than one nutrient (this is calorie-only)"
+ ],
+ "accessibility_notes": "Uses semantic headings (h2, h3), real Button for the CTA, and the calorie count is rendered as live text. The progress bar lacks role='progressbar' and aria-valuenow — add for stricter screen-reader support. Color is not the sole indicator (text shows the percentage).",
+ "customization_guide": "Pass icon (ReactNode), title, subtitle, currentCalories, goalCalories, suggestions[] (each with name and calories), and optional onRecord. The useSpring damping (40) and stiffness (300) control the count-up feel. The progress bar duration (1.5s) is hardcoded — adjust for faster/slower fills.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 137,
+ "tags": [
+  "card",
+  "tracker",
+  "calorie",
+  "fitness",
+  "health",
+  "framer-motion",
+  "lucide-react",
+  "shadcn",
+  "tailwind",
+  "progress",
+  "animated-counter"
+ ],
+ "similar_components": [
+  "kavikatiyar/progress",
+  "kavikatiyar/stats-card-1"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

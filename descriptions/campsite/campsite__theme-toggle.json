@@ -1,0 +1,91 @@
+{
+ "uid": "campsite/components/campsite/theme-toggle",
+ "name": "ThemeToggle",
+ "slug": "theme-toggle",
+ "author": "campsite",
+ "source_path": "components/campsite/campsite__theme-toggle.tsx",
+ "url": "https://21st.dev/@campsite/components/theme-toggle",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A three-option theme picker (Light / Dark / System) that uses next-themes and renders each option as a clickable preview card with an SVG illustration of the corresponding theme. A shared-layout underline (layoutId='activeTheme') springs between selected options, and the system option reflects the OS preference in real time via matchMedia.",
+ "design_language": "Campsite-style settings card — tertiary background, blue accent for selection (border + ring + underline), and each option shows a miniature app-window SVG preview that matches its theme (light gray vs dark slate vs split-half). The button styling uses layered gradients and shadows for a tactile segmented-control feel.",
+ "aesthetic": "Polished settings card with illustrated theme previews",
+ "components_breakdown": [
+  "ThemeToggle (named export): settings card with title, description, divider, and a RadioGroup of three theme options",
+  "themes array: maps light/dark/system values to labels and SVG icon components (LightTheme, DarkTheme, SystemTheme)",
+  "RadioGroup / RadioGroupItem: shadcn/ui primitives for selection state",
+  "motion.span (layoutId='activeTheme'): shared-layout underline that springs between selected options",
+  "useTheme (next-themes): reads and updates the active theme",
+  "matchMedia listener: tracks OS prefers-color-scheme for the System option preview"
+ ],
+ "key_features": [
+  "Three-option theme picker with illustrated SVG previews",
+  "Spring-animated selection underline via framer-motion layoutId",
+  "Real-time OS theme detection for the System option",
+  "Mounted guard to avoid hydration mismatch with next-themes",
+  "shadcn/ui RadioGroup with sr-only inputs (label-driven selection)",
+  "Responsive grid: 3 columns on sm+, stacked on mobile"
+ ],
+ "interactions": [
+  "Click option: switches theme via next-themes, underline springs to new option",
+  "Hover option: subtle gradient overlay brightens via after:opacity-100",
+  "System theme change: System option preview updates to match OS",
+  "Focus option: visible blue ring"
+ ],
+ "when_to_use": [
+  "Settings pages where users pick a color theme",
+  "Onboarding flows that ask users to choose their preferred appearance",
+  "Apps that want a richer alternative to a simple light/dark toggle"
+ ],
+ "when_not_to_use": [
+  "Apps that don't use next-themes (would require adapting the hook)",
+  "Compact UIs where a three-card picker is too large",
+  "Projects without the LightTheme/DarkTheme/SystemTheme SVG icon components"
+ ],
+ "accessibility_notes": "RadioGroup inputs are visually hidden but labeled, so screen readers get proper radio semantics. The illustrated previews are decorative and could be marked aria-hidden. Keyboard navigation works via the underlying radio inputs.",
+ "customization_guide": "Swap the LightTheme / DarkTheme / SystemTheme SVG icon components for your own illustrations. The blue accent (border-blue-500, ring-blue-800/60, bg-blue-500 underline) is hard-coded — replace with your primary color. The card structure (title, description, divider, form) is straightforward to restyle via className.",
+ "dependencies": {
+  "runtime": [
+   "next-themes",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 122,
+ "tags": [
+  "theme-toggle",
+  "settings",
+  "shadcn",
+  "next-themes",
+  "radio-group",
+  "framer-motion",
+  "layout-animation",
+  "light",
+  "dark",
+  "system",
+  "tailwind"
+ ],
+ "similar_components": [
+  "shadcn/theme-toggle",
+  "next-themes/example"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

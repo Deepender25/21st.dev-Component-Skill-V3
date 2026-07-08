@@ -1,0 +1,91 @@
+{
+ "uid": "aceternity/aceternity/world-map",
+ "name": "WorldMap",
+ "slug": "world-map",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__world-map.tsx",
+ "url": "https://21st.dev/@aceternity/components/world-map",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/world-map.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 1099,
+ "likes": 75,
+ "bookmarks": 790,
+ "created_at": "2024-12-03T17:29:38.623443",
+ "original_prompt": "A world map with animated lines and dots, programatically generated.",
+ "what_it_does": "Renders a dotted world map (via the dotted-map library) as a data-URI SVG image, then overlays an SVG layer with curved motion.path connections between user-supplied lat/lng dot pairs. Each endpoint has a static circle plus a pulsing SVG <animate> circle that grows from r=2 to r=8 and fades, evoking a network/flight-path map.",
+ "design_language": "Network/connection world-map visualization in dark-or-light mode (driven by next-themes). Continents are rendered as a dotted grid (radius 0.22, diagonal grid) with neutral #00000040/#FFFFFF40 opacity; connections are painted with a single lineColor (default #0ea5e9 sky-500) and animated via pathLength from 0 to 1.",
+ "aesthetic": "Network flight-path world map, dark tech.",
+ "components_breakdown": [
+  "WorldMap — main component receiving dots[] (start/end lat/lng pairs) and lineColor",
+  "DottedMap — server-side built once via new DottedMap({height:100, grid:'diagonal'}), rendered as encoded SVG <Image>",
+  "projectPoint — lat/lng → x/y projection onto 800×400 viewBox",
+  "createCurvedPath — quadratic bezier between two points with a 50px upward bow",
+  "Per-connection motion.path — animates pathLength 0 → 1 with staggered delay",
+  "Endpoint circles — static r=2 + pulsing <animate> r=2→8 with opacity fade"
+ ],
+ "key_features": [
+  "Dotted-map library generates the world map as a themed SVG (dark/light aware via next-themes)",
+  "Curved quadratic-bezier connections between user-supplied lat/lng pairs",
+  "Per-connection pathLength animation with staggered delay (0.5s * i)",
+  "Pulsing endpoint circles via SMIL <animate> (r 2→8, opacity 0.5→0, 1.5s loop)",
+  "Linear-gradient stroke with white fade at start/end",
+  "Mask-image fades the map vertically"
+ ],
+ "interactions": [
+  "Purely presentational — no user interaction",
+  "Theme change re-renders the dotted map with appropriate color"
+ ],
+ "when_to_use": [
+  "Global network / 'data center locations' sections",
+  "Customer distribution or office-location maps",
+  "Shipping/logistics landing pages with origin→destination pairs"
+ ],
+ "when_not_to_use": [
+  "Pages that don't need a world map (heavy SVG payload)",
+  "Apps without next-themes — the theme check returns undefined and defaults to light",
+  "Mobile contexts — the 2:1 aspect ratio is wide"
+ ],
+ "accessibility_notes": "The map <Image> has alt='world map' but the connection paths and pulsing circles have no ARIA. The pulsing <animate> runs regardless of prefers-reduced-motion. No keyboard interaction.",
+ "customization_guide": "Pass dots=[{start:{lat,lng,label?}, end:{lat,lng,label?}}] for connections. Change lineColor (default #0ea5e9). The dotted map radius (0.22) and grid ('diagonal') are configurable in new DottedMap(...). Adjust the curved path bow (50px in createCurvedPath) for flatter/curvier arcs.",
+ "dependencies": {
+  "runtime": [
+   "dotted-map",
+   "next",
+   "next-themes",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 170,
+ "tags": [
+  "world-map",
+  "network",
+  "flight-paths",
+  "dotted-map",
+  "svg",
+  "framer-motion",
+  "dark-mode",
+  "tech",
+  "marketing",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/sparkles",
+  "aceternity/background-beams",
+  "aceternity/pulse-beams"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

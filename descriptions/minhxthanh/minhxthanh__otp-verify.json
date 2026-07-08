@@ -1,0 +1,88 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/otp-verify",
+ "name": "otp-verify",
+ "slug": "otp-verify",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__otp-verify.tsx",
+ "url": "https://21st.dev/@thanh/components/otp-verify",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/otp-verify/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/otp-verify/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 614,
+ "likes": 0,
+ "bookmarks": 957,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "an OTP verification card with a Giphy tunnel background and 4 input boxes",
+ "what_it_does": "Renders a centered OTP verification card on a gray-900 backdrop. The card has a Giphy-hosted tunnel animation GIF behind a blue-to-black gradient overlay, a lightning-bolt SVG icon, 'Enter verification code' headline, hardcoded email ('jamescarter@gmail.com'), four 4-digit input boxes with auto-advance on type and backspace focus rewind, a Resend link, Terms/Privacy text-link buttons, and a 2-second simulated verify call.",
+ "design_language": "Glassmorphism OTP card with bg-image (Giphy tunnel GIF) + bg-gradient-to-b (blue-600/80 → blue-800/90 → black/95) overlay, white-on-blue typography, and 14×14px rounded-2xl inputs with white/10 background and white/20 borders that focus to white/40. The lightning bolt icon adds a tech-energy feel.",
+ "aesthetic": "Glassmorphism OTP verification card with a tunnel-animation GIF backdrop.",
+ "components_breakdown": [
+  "OTPVerification (named export) — top-level card with otp state (4-digit array), isLoading state, inputRefs, handleChange (auto-advance), handleKeyDown (backspace rewind), handleVerify (2s simulated), and handleResend"
+ ],
+ "key_features": [
+  "4-digit OTP input array with single-char maxLength",
+  "Auto-advance: typing a digit focuses the next input",
+  "Backspace on empty input rewinds to the previous input",
+  "inputMode='numeric' for mobile numeric keyboards",
+  "2-second simulated verify (setTimeout + setIsLoading)",
+  "Giphy-hosted tunnel animation GIF as background with opacity-60",
+  "Blue-to-black gradient overlay (from-blue-600/80 via-blue-800/90 to-black/95)",
+  "Resend link and Terms/Privacy text-link buttons",
+  "Lightning bolt SVG icon at the top of the card",
+  "inputRefs array for imperative focus management"
+ ],
+ "interactions": [
+  "Type a digit — focuses next input automatically",
+  "Backspace on an empty input — rewinds to previous input",
+  "Click Resend — console.logs 'Resending OTP...'",
+  "Click Verify (if all 4 digits entered) — 2s loading then console.log"
+ ],
+ "when_to_use": [
+  "Two-factor authentication flows in apps",
+  "Email or SMS verification screens during sign-up",
+  "Anywhere a distinctive OTP card with an animated background fits",
+  "Marketing-driven auth flows where the tunnel GIF reinforces the brand"
+ ],
+ "when_not_to_use": [
+  "Apps where the Giphy-hosted GIF dependency is a reliability risk",
+  "Production without wiring handleVerify to a real API",
+  "Mobile contexts where the heavy GIF + gradient hurts performance",
+  "Accessibility-critical contexts — see notes"
+ ],
+ "accessibility_notes": "Inputs have no associated <label> elements — only placeholder=''. The auto-advance behavior isn't announced to screen readers (no aria-live). The Terms/Privacy are <button> elements styled as links, which is okay semantically. The card would benefit from a heading (h1 is present) and an aria-label on each input (e.g. 'Digit 1 of 4').",
+ "customization_guide": "Swap the Giphy URL for your own background image/video. Replace the hardcoded email ('jamescarter@gmail.com') with a prop. Wire handleVerify to a real OTP API. Adjust the input count (currently 4) by changing the otp state array length and the index < 3 check. The blue/black palette can be retuned via the gradient classes.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 110,
+ "tags": [
+  "otp",
+  "auth",
+  "verification",
+  "form",
+  "glassmorphism",
+  "marketing",
+  "tailwind",
+  "dark-ui",
+  "input",
+  "animated"
+ ],
+ "similar_components": [
+  "minhxthanh/otp-input",
+  "minhxthanh/login-form"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

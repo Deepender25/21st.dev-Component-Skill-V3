@@ -1,0 +1,84 @@
+{
+ "uid": "aceternity/components/aceternity/code-block",
+ "name": "CodeBlock",
+ "slug": "code-block",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__code-block.tsx",
+ "url": "https://21st.dev/@aceternity/components/code-block",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/code-block.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 149,
+ "likes": 9,
+ "bookmarks": 76,
+ "created_at": "2024-12-23T11:36:04.668443",
+ "original_prompt": "Code block",
+ "what_it_does": "A syntax-highlighted code block built on react-syntax-highlighter (Prism, atomDark theme). It supports either a single code string with a filename and copy button, or a multi-tab variant where each tab carries its own code, language, and highlightLines. Tabs switch on click; copying the active tab's content writes to the clipboard and shows a Check icon for two seconds.",
+ "design_language": "Dark slate-900 IDE panel with zinc-400 meta text and a transparent background passed through to the highlighter. Minimal chrome — the filename and copy button sit in a slim header row, tabs are flat text buttons with active/inactive color states. The atomDark Prism theme provides token coloring.",
+ "aesthetic": "developer documentation, IDE-style code panel",
+ "components_breakdown": [
+  "CodeBlock — single export; accepts either {code, filename, highlightLines} or {tabs: [{name, code, language?, highlightLines?}]}",
+  "Internal tab strip — flat buttons that update activeTab state",
+  "Internal filename + copy button row — lucide Copy/Check swap with 2s timeout",
+  "SyntaxHighlighter — Prism with atomDark style, wrapLines, line numbers, and per-line background highlighting"
+ ],
+ "key_features": [
+  "Single-file or tabbed code display via a discriminated-union props type",
+  "Per-tab language and highlight-lines override the top-level defaults",
+  "Clipboard copy with icon feedback (Copy → Check)",
+  "Line numbers and line-level background tinting for highlightLines",
+  "Dark-mode native (atomDark theme); no light-mode equivalent shipped"
+ ],
+ "interactions": [
+  "Click a tab button to switch activeTab index",
+  "Click the copy button to write active code to clipboard and flash Check icon"
+ ],
+ "when_to_use": [
+  "Documentation sites showing multi-file snippets (e.g. install + usage)",
+  "Blog posts with syntax-highlighted code and callout lines",
+  "Component playgrounds where users copy example code"
+ ],
+ "when_not_to_use": [
+  "Light-themed docs (the atomDark style is hard-coded)",
+  "Read-only code that never needs copying or tabs — a plain <pre> is lighter"
+ ],
+ "accessibility_notes": "Tabs are real <button> elements but lack aria-selected/role=tab semantics, and the copy button has no aria-label. Keyboard users can activate them but won't get tab-list affordances.",
+ "customization_guide": "Swap the imported Prism style (atomDark) for any other from react-syntax-highlighter/dist/cjs/styles/prism to retheme. Pass language, filename, and highlightLines per tab via the tabs prop. The container's bg-slate-900 and rounded-lg can be overridden by wrapping it.",
+ "dependencies": {
+  "runtime": [
+   "react-syntax-highlighter",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 119,
+ "tags": [
+  "code-block",
+  "documentation",
+  "syntax-highlighting",
+  "tabs",
+  "clipboard",
+  "dark-mode",
+  "developer",
+  "marketing",
+  "blog",
+  "prism"
+ ],
+ "similar_components": [
+  "aceternity/text-reveal-card",
+  "aceternity/diagram-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

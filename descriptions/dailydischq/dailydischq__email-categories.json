@@ -1,0 +1,83 @@
+{
+ "uid": "dailydischq/components/dailydischq/email-categories",
+ "name": "email-categories",
+ "slug": "email-categories",
+ "author": "dailydischq",
+ "source_path": "components/dailydischq/dailydischq__email-categories.tsx",
+ "url": "https://21st.dev/@dailydischq/components/email-categories",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a Gmail-style email categories sidebar with 7 system folders (Inbox, Sent, Drafts, Trash, Spam, Starred, Archive), each with a lucide icon, label, and unread count badge that caps at 99+. Folder names are mapped to Gmail system label IDs (INBOX, SENT, DRAFT, etc.) so unread counts can be supplied externally via systemUnreadCounts. Selected folder gets a darker icon color and triggers onCategoryClick.",
+ "design_language": "Gmail-inspired minimal sidebar: uppercase tracking-wide section header, full-width buttons with hover:bg-gray-100 and rounded-md, 18px lucide icons that rotate -12deg on hover for a playful touch. Unread badges use bg-blue-100 text-blue-700 with rounded-full and min-width 18px. Selected folder icon turns #424242 (dark gray) vs #8f8f8f (muted gray) for unselected.",
+ "aesthetic": "Gmail-style email folder sidebar, minimal SaaS email client.",
+ "components_breakdown": [
+  "CategoriesSection — folder list with selection state and unread badges",
+  "CategoryFolder — interface for folder (name, icon, folderType, unreadCount, color)",
+  "systemLabelIdMap — Gmail folder name to system label ID mapping"
+ ],
+ "key_features": [
+  "7 Gmail system folders (Inbox, Sent, Drafts, Trash, Spam, Starred, Archive)",
+  "Gmail label ID mapping (INBOX, SENT, DRAFT, TRASH, SPAM, STARRED, ARCHIVE)",
+  "Unread count badges cap at 99+",
+  "External systemUnreadCounts prop for live data",
+  "Selected folder icon color shifts (#424242 vs #8f8f8f)",
+  "Hover icon rotates -12deg for playfulness",
+  "onCategoryClick callback for parent state",
+  "useMemo optimization on folder list"
+ ],
+ "interactions": [
+  "Click a folder to select it and call onCategoryClick",
+  "Hover rotates the icon -12deg and lightens the row background"
+ ],
+ "when_to_use": [
+  "Email client sidebars needing Gmail-style system folders",
+  "Any messaging UI with system folders + unread counts",
+  "Apps integrating with Gmail API (the label ID map is ready)"
+ ],
+ "when_not_to_use": [
+  "For custom (non-Gmail) folder structures without remapping",
+  "When you need nested folders or labels (this is flat)",
+  "In dark-mode contexts (colors are tuned for light backgrounds)"
+ ],
+ "accessibility_notes": "Buttons are native <button> with hover states. Unread badges are visible but lack aria-label like '3 unread'. Icon-only context could confuse screen readers; consider adding sr-only labels. Color contrast for #8f8f8f on white may fail WCAG AA for small icons.",
+ "customization_guide": "Pass systemUnreadCounts as a Record<string, number> keyed by Gmail label IDs. Wire onCategoryClick to your parent state. The folder list is hardcoded in systemFolderConfig — extend or replace with your own. Colors (#424242/#8f8f8f) are inline.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 108,
+ "tags": [
+  "sidebar",
+  "email",
+  "categories",
+  "gmail",
+  "folders",
+  "lucide",
+  "unread-count",
+  "saas",
+  "navigation",
+  "minimal"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

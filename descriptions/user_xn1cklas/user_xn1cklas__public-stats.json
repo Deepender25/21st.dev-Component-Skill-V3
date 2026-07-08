@@ -1,0 +1,87 @@
+{
+ "uid": "user_xn1cklas/components/user_xn1cklas/public-stats",
+ "name": "public-stats",
+ "slug": "public-stats",
+ "author": "user_xn1cklas",
+ "source_path": "components/user_xn1cklas/user_xn1cklas__public-stats.tsx",
+ "url": "https://21st.dev/@user_xn1cklas/components/public-stats",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "An AI SDK tool definition (not a React component) that fetches daily counts of global earthquakes from the USGS FDSN event API. Takes `daysBack` (1-365, default 30) and `minMagnitude` (0-10, default 5), queries the USGS geojson endpoint, buckets events by day, and returns `{ title, series: [{ date, count }] }` covering every day in the range (zero-filled).",
+ "design_language": "Pure TypeScript module using the Vercel AI SDK `tool` wrapper with a Zod input schema. No UI styling — this is a backend/tool definition meant to be paired with a chart component.",
+ "aesthetic": "No visual aesthetic — backend tool definition.",
+ "components_breakdown": [
+  "publicStatsTool: AI SDK tool definition with description, Zod input schema, and async execute function",
+  "execute: async function that fetches USGS geojson, buckets events by day, returns { title, series }",
+  "StatsSeriesPoint: type for { date: string, count: number }",
+  "PublicStatsResult: type for { title: string, series: StatsSeriesPoint[] }"
+ ],
+ "key_features": [
+  "Vercel AI SDK `tool` wrapper with Zod input validation",
+  "Fetches from USGS FDSN event API (https://earthquake.usgs.gov/fdsnws/event/1/query)",
+  "Buckets events by day with zero-fill for missing days",
+  "Configurable daysBack (1-365) and minMagnitude (0-10) with sensible defaults",
+  "Returns a time-series shape ready for charting",
+  "Throws on non-OK USGS API response"
+ ],
+ "interactions": [
+  "Called by an AI agent via the Vercel AI SDK tool framework — no direct user interaction"
+ ],
+ "when_to_use": [
+  "AI agents that need to answer questions about recent earthquake activity",
+  "Dashboards that visualize natural-disaster data over time",
+  "Anywhere a structured time-series of earthquake counts is needed"
+ ],
+ "when_not_to_use": [
+  "As a standalone React component — this is a tool definition",
+  "Without the Vercel AI SDK installed",
+  "For real-time monitoring (the USGS API has latency)"
+ ],
+ "accessibility_notes": "No accessibility considerations — this is a backend tool definition with no UI.",
+ "customization_guide": "Call with `{ daysBack: number, minMagnitude: number }`. To change the data source, edit the URL construction. To change the bucketing (e.g. hourly), edit the day-string slicing logic. The returned shape is `{ title, series: [{ date, count }] }`.",
+ "dependencies": {
+  "runtime": [
+   "ai",
+   "zod"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 72,
+ "tags": [
+  "ai-tool",
+  "vercel-ai-sdk",
+  "usgs",
+  "earthquake",
+  "time-series",
+  "data-fetching",
+  "zod",
+  "backend",
+  "no-ui",
+  "api-integration",
+  "stats",
+  "tool-definition"
+ ],
+ "similar_components": [
+  "user_xn1cklas/weather-card",
+  "user_xn1cklas/news-search"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

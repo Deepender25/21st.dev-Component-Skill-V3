@@ -1,0 +1,88 @@
+{
+ "uid": "kavikatiyar/components/kavikatiyar/card-6",
+ "name": "card-6",
+ "slug": "card-6",
+ "author": "kavikatiyar",
+ "source_path": "components/kavikatiyar/kavikatiyar__card-6.tsx",
+ "url": "https://21st.dev/@kavikatiyar/components/card-6",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a music 'Now Playing' card with a background image, gradient overlay, title, artist-song text, and a circular Play button that fades+scales in on hover. The card itself scales 1.03 on hover while the background image scales down from 1.1 to 1.0 (parallax zoom-out). Clicking the play button fires onPlay and stops propagation.",
+ "design_language": "Music-player aesthetic with full-bleed image, gradient-to-t from-black/70 overlay, primary-foreground text, and a circular primary Play button with shadow-lg. Spring physics (stiffness 300, damping 20) drive both card hover scale and image parallax. The play button fades from opacity 0 to 1 on hover.",
+ "aesthetic": "music now-playing card with hover parallax and play button",
+ "components_breakdown": [
+  "MusicCard — forwardRef motion.div with image, overlay, content, and play button",
+  "cardVariants — framer-motion variants for card hover scale (1 → 1.03)",
+  "imageVariants — framer-motion variants for image parallax (1.1 → 1.0)",
+  "playButtonVariants — framer-motion variants for play button fade+scale on hover"
+ ],
+ "key_features": [
+  "Hover parallax: card scales 1.03 while image scales 1.1 → 1.0",
+  "Play button fades from opacity 0 to 1 and scales 0.8 → 1.1 on hover",
+  "Tap play button scales 0.95",
+  "Gradient-to-t overlay (from-black/70 via-black/40 to-transparent) for text contrast",
+  "stopPropagation on play button click prevents card onClick",
+  "aria-label='Play song' on the play button"
+ ],
+ "interactions": [
+  "Hover card scales 1.03 and image zooms out (parallax)",
+  "Hover card fades in play button",
+  "Tap play button scales 0.95 and fires onPlay",
+  "Click play button stops propagation"
+ ],
+ "when_to_use": [
+  "Music player 'now playing' cards",
+  "Podcast/audiobook episode cards",
+  "Video thumbnail cards with play affordance",
+  "Anywhere an image card with hover-revealed play button is needed"
+ ],
+ "when_not_to_use": [
+  "Touch-only mobile interfaces (hover is moot)",
+  "Apps without framer-motion",
+  "Cards needing full audio controls (this is play-only)"
+ ],
+ "accessibility_notes": "Strong a11y: aria-label='Play song' on the play button, alt text on the image with artist and song title, and the title/artist text is real text. The hover-reveal play button may be hidden on touch — provide a persistent fallback for mobile.",
+ "customization_guide": "Pass imageUrl, title, artist, songTitle, and optional onPlay. The card height (h-64) and max-width (max-w-xs) are fixed — adjust for different sizes. The gradient overlay opacity is hardcoded — tune for different image brightness. The parallax scale range (1.1 → 1.0) is in imageVariants — adjust for stronger or subtler zoom.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 95,
+ "tags": [
+  "card",
+  "music",
+  "now-playing",
+  "play-button",
+  "parallax",
+  "framer-motion",
+  "lucide-react",
+  "shadcn",
+  "tailwind",
+  "hover-animation"
+ ],
+ "similar_components": [
+  "kavikatiyar/audiobook-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

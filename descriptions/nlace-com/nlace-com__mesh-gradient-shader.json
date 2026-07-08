@@ -1,0 +1,129 @@
+{
+ "uid": "nlace-com/components/nlace-com/mesh-gradient-shader",
+ "name": "mesh-gradient-shader",
+ "slug": "mesh-gradient-shader",
+ "author": "nlace-com",
+ "source_path": "components/nlace-com/nlace-com__mesh-gradient-shader.tsx",
+ "url": "https://21st.dev/@nlace-com/components/mesh-gradient-shader",
+ "preview_url": "https://cdn.21st.dev/nlace-com/mesh-gradient-shader/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A WebGL fragment shader rendering a smooth animated mesh gradient with four moving color attractors (accent orange, pink, primary blue, magenta) blended by inverse-distance weighting, plus a deep blue vertical tint and configurable film grain. Speed, intensity, and grain are runtime-tweakable via props.",
+ "design_language": "Pure WebGL mesh gradient with custom GLSL fragment shader. Uses 4 animated point attractors with pow(1/(distance+0.05), 1.9) weighting for smooth metaball-like blending. DPR-aware canvas resizing (capped at 2x) and rAF loop.",
+ "aesthetic": "vibrant animated mesh gradient background shader",
+ "components_breakdown": [
+  "MeshGradient (default export): canvas with WebGL context, compiles VERT+FRAG shaders, runs rAF loop with u_time/u_speed/u_intensity/u_grain uniforms",
+  "VERT: minimal 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }' for fullscreen triangle",
+  "FRAG: 4 moving attractors p0-p3, color blending C_ACCENT/C_PINK/C_PRIMARY/C_MAGENTA, with C_DEEP vertical tint and grain() noise",
+  "MeshGradientProps: speed (default 10), intensity (default 2), grain (default 0.75), className, style"
+ ],
+ "key_features": [
+  "Pure WebGL fragment shader (no three.js dependency)",
+  "4 animated color attractors moving via sin/cos with different periods",
+  "Inverse-distance-weighted color blending for smooth mesh gradient",
+  "Film grain via hash() noise function",
+  "Deep blue vertical gradient mix (smoothstep 0.45-1.15)",
+  "Orange tint mix driven by sin(t + uv.x*3.0)",
+  "DPR-aware resize (capped at 2x), with rAF animation loop",
+  "paramsRef pattern allows prop updates without re-initializing GL context",
+  "Falls back to #5869f7 background if WebGL unavailable"
+ ],
+ "interactions": [
+  "Animation runs continuously via requestAnimationFrame",
+  "Prop updates (speed/intensity/grain) flow through paramsRef without re-creating context",
+  "Window resize triggers canvas resize"
+ ],
+ "when_to_use": [
+  "Hero section backgrounds needing vibrant motion",
+  "Creative agency landing pages",
+  "Mobile app splash screens",
+  "Any context wanting a premium animated gradient backdrop"
+ ],
+ "when_not_to_use": [
+  "Apps targeting devices without WebGL (fallback is single color)",
+  "Performance-critical pages with many other GPU effects",
+  "Battery-sensitive mobile contexts (continuous rAF + GL)",
+  "Backgrounds needing fine-grained color control at runtime (colors are hardcoded constants in shader)"
+ ],
+ "accessibility_notes": "Purely decorative — canvas has no semantic content. Should add aria-hidden='true' or role='presentation' to the canvas. Animations may cause issues for users with motion sensitivity — consider respecting prefers-reduced-motion (currently not implemented).",
+ "customization_guide": "Pass speed (default 10), intensity (default 2), grain (default 0.75) props to tune animation. To change colors, edit the C_PRIMARY/C_ACCENT/C_PINK/C_MAGENTA/C_DEEP constants in the FRAG shader. Adjust attractor movement by editing p0-p3 formulas. Style via className/style (canvas is positioned absolute inset-0).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 142,
+ "tags": [
+  "background-effect",
+  "webgl",
+  "shader",
+  "gradient",
+  "mesh-gradient",
+  "animated",
+  "canvas",
+  "glsl",
+  "hero",
+  "advanced"
+ ],
+ "similar_components": [
+  "nyxbui/warp-background",
+  "nyxbui/globe"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#5869f7",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(0.102,0.102,0.369)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.345,0.412,0.969)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.718,0.090,0.686)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.969,0.427,0.933)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.988,0.384,0.294)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "inline-hex",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Contains inline hex colors (#5869f7). Find/replace in source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 6
+ }
+}

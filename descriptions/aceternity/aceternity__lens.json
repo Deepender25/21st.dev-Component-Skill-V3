@@ -1,0 +1,85 @@
+{
+ "uid": "aceternity/components/aceternity/lens",
+ "name": "Lens",
+ "slug": "lens",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__lens.tsx",
+ "url": "https://21st.dev/@aceternity/components/lens",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/lens.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/lens.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 80,
+ "likes": 9,
+ "bookmarks": 89,
+ "created_at": "2024-12-03T12:53:44.306029",
+ "original_prompt": "A lens component to zoom into images, videos, or practically anything.",
+ "what_it_does": "Wraps any children and renders a duplicate of them inside a radial-gradient-masked overlay that follows the cursor, scaled by zoomFactor (default 1.5) around the cursor position. A second mode (isStatic) renders the lens pinned at a fixed {x,y} with no hover gating. Hovering can be controlled externally via hovering/setHovering props or self-managed via local state.",
+ "design_language": "Magnifier UI: a circular radial-gradient mask reveals a scaled copy of the children on top of the original. Lens size defaults to 170px and zoom to 1.5×. The overlay is absolute inset-0 with overflow-hidden and z-50 so the zoomed copy sits cleanly above the base. Initial scale 0.58 → 1 over 0.3s easeOut gives the lens a 'pop in' feel.",
+ "aesthetic": "image zoom lens, magnifier-on-hover",
+ "components_breakdown": [
+  "Lens — main export; owns containerRef, mousePosition, and hovering state (local or external)",
+  "handleMouseMove — updates mousePosition from clientX/Y relative to container rect",
+  "Dynamic lens (AnimatePresence) — motion.div with radial-gradient maskImage, scaled by zoomFactor around mousePosition",
+  "Static lens — same mask+scale but pinned at a fixed position prop"
+ ],
+ "key_features": [
+  "Radial-gradient mask defines the lens circle (default 170px / 2 = 85px radius)",
+  "transformOrigin + transform:scale(zoomFactor) anchored at cursor for true magnification",
+  "isStatic mode renders a fixed-position lens (no hover gating)",
+  "Hover state can be controlled externally via hovering/setHovering",
+  "Initial scale 0.58 → 1 entrance animation, exit scale 0.8"
+ ],
+ "interactions": [
+  "Mouse enter: lens fades in",
+  "Mouse move: lens center follows cursor, scaling children around it",
+  "Mouse leave: lens fades out"
+ ],
+ "when_to_use": [
+  "Product image galleries that benefit from detail magnification",
+  "Maps, blueprints, or screenshots where users want to zoom a region",
+  "Image-heavy portfolios with high-detail artwork"
+ ],
+ "when_not_to_use": [
+  "Touch-first interfaces — mouse move is the only trigger",
+  "Pages where duplicating heavy children (videos, complex trees) is too costly"
+ ],
+ "accessibility_notes": "The lens is a decorative enhancement; the underlying children remain accessible. However, there is no keyboard equivalent for hover-driven zoom, and the duplicated children may be read twice by screen readers.",
+ "customization_guide": "Tune zoomFactor (default 1.5) and lensSize (default 170) via props. For a fixed lens, set isStatic=true and pass a position {x,y}. External hover control via hovering/setHovering is useful when you want to programmatically disable the lens.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 127,
+ "tags": [
+  "lens",
+  "magnifier",
+  "image-zoom",
+  "hover-animation",
+  "radial-mask",
+  "framer-motion",
+  "gallery",
+  "portfolio",
+  "marketing",
+  "image-card"
+ ],
+ "similar_components": [
+  "aceternity/direction-aware-hover",
+  "aceternity/text-reveal-card",
+  "aceternity/diagram-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

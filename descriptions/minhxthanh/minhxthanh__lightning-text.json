@@ -1,0 +1,92 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/lightning-text",
+ "name": "lightning-text",
+ "slug": "lightning-text",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__lightning-text.tsx",
+ "url": "https://21st.dev/@thanh/components/lightning-text",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/lightning-text/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/lightning-text/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 690,
+ "likes": 0,
+ "bookmarks": 1030,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a canvas where the text '21ST.DEV' draws itself column-by-column, with random lightning bolts and sparks erupting from each new pixel",
+ "what_it_does": "Renders a full-screen canvas that draws the text '21ST.DEV' (in Comic Sans MS, 100px, outlined with #cd96fe stroke) one column at a time from left to right. As each new column is drawn, random lightning bolts (Thunder class) and spark particles (Particles/Spark classes) erupt from the newly-revealed pixels with a 6% probability per pixel. Clicking anywhere on the canvas spawns additional thunder + sparks at the click point.",
+ "design_language": "Dark lightning-storm canvas with violet-outlined text (#cd96fe), white thunder bolts (#fefefe) with blue glow (#2323fe) and 32px shadow-blur, yellow radial flash (#fac832 at varying opacity), and amber sparks (#feca32). The aesthetic is electric-energy-meets-typography, reminiscent of high-voltage science demos.",
+ "aesthetic": "Electric lightning-text canvas where '21ST.DEV' draws column-by-column with thunder and sparks.",
+ "components_breakdown": [
+  "LightningText (default export) — top-level React component with canvas, animation loop, click handler, and resize listener",
+  "Text (class) — renders '21ST.DEV' to an offscreen canvas, samples getImageData, and reveals one column at a time while spawning Thunder/Particles at random pixels",
+  "Thunder (class) — multi-segment lightning bolt with random direction/length/change per segment, lifespan decay, radial yellow flash, and 32px shadow-blur glow",
+  "Spark (class) — physics-driven spark with velocity (direct + weight + friction 0.88), angle clamping, gravity (π/2 + 0.25 weight), and lifespan decay",
+  "Particles (class) — container spawning 10-20 Sparks at a position"
+ ],
+ "key_features": [
+  "Offscreen canvas text rendering with measureText for centering",
+  "Column-by-column reveal: index increments by 2 every basedelay (2) frames",
+  "Per-pixel 6% chance to spawn Thunder at newly-revealed columns (Math.random() > 0.94)",
+  "Per-Thunder 70% chance to also spawn Particles (10-20 sparks each)",
+  "Thunder: 10-20 segments with random direction (±0.1π), length (80-100px), change (±0.02)",
+  "Thunder render: shadowBlur 32, shadowColor blue (#2323fe), radial yellow flash (40-80px strength)",
+  "Spark: velocity weight 2-16, friction 0.88, gravity π/2 + ±0.2, lifespan 40-60 frames",
+  "globalCompositeOperation 'screen' for additive glow on text + thunder + sparks",
+  "Click handler spawns Thunder + Particles at cursor position",
+  "Window resize re-creates the Text instance to recenter"
+ ],
+ "interactions": [
+  "Click anywhere on the canvas — spawns thunder + sparks at the click point",
+  "Auto-animation runs continuously via requestAnimationFrame",
+  "Window resize — re-creates the text with new dimensions"
+ ],
+ "when_to_use": [
+  "Hero sections for tech or energy products that want a dramatic text reveal",
+  "Creative agency sites showcasing canvas experiments",
+  "Brand intros where '21ST.DEV' or your logo draws itself with electric energy",
+  "Anywhere a high-energy canvas animation fits the brand mood"
+ ],
+ "when_not_to_use": [
+  "Performance-critical mobile pages — per-frame canvas drawing + many particles is heavy",
+  "Apps that disallow Comic Sans MS (the font is hardcoded)",
+  "Reduced-motion contexts — the animation runs continuously with no pause",
+  "Accessibility-critical contexts — the canvas has no semantic text equivalent"
+ ],
+ "accessibility_notes": "The canvas is purely decorative with no semantic content or aria-hidden. Screen-reader users have no access to the '21ST.DEV' text. Adding a visually-hidden <span>21ST.DEV</span> would help. No reduced-motion fallback exists. The click handler is mouse-only — no keyboard equivalent.",
+ "customization_guide": "Change the `copy` option in `new Text({ copy: '21ST.DEV' })` for your own text. Adjust the size (100px), color (#cd96fe), and delay (2) in the Text constructor. Tune Thunder's color (#fefefe), glow (#2323fe), and yellow flash in the Thunder class. Tune Spark's color (#feca32), friction (0.88), and gravity in the Spark class. The 0.94 probability threshold for thunder spawning controls density.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 305,
+ "tags": [
+  "canvas",
+  "text",
+  "lightning",
+  "particles",
+  "sparks",
+  "animation",
+  "marketing",
+  "hero",
+  "interactive",
+  "electric"
+ ],
+ "similar_components": [
+  "minhxthanh/interactive-particle-typography-1",
+  "minhxthanh/text-explode",
+  "minhxthanh/black-hole-vortex-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

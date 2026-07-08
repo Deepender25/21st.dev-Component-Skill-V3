@@ -1,0 +1,84 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/task-list",
+ "name": "task-list",
+ "slug": "task-list",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__task-list.tsx",
+ "url": "https://21st.dev/@ravikatiyar/task-list",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-07-18T08:39:24.159896",
+ "original_prompt": null,
+ "what_it_does": "A TaskList table with columns No, Task, Category, Status (with colored badge), and Due Date. The thead fades in over 0.5s, and each tbody row springs up (stiffness 100, damping 14) with 0.08s stagger between siblings via AnimatePresence + container/item variants. StatusBadge colors differ per status: green for Completed, yellow for In Progress, gray for Pending, with light/dark theme variants.",
+ "design_language": "shadcn/ui-flavored task table with rounded-lg bordered card container, semibold title, muted-foreground column headers, and pill-style StatusBadges with status-specific color schemes. The table uses hover:bg-muted/50 on rows for interactive feedback.",
+ "aesthetic": "shadcn task list table, project management widget, status-badge data table",
+ "components_breakdown": [
+  "TaskList — main exported component with title, table header, and animated table body",
+  "Task — interface for {id, task, category, status, dueDate}",
+  "StatusBadge — sub-component rendering pill badges with status-specific colors",
+  "containerVariants — framer-motion variants with staggerChildren 0.08s",
+  "itemVariants — framer-motion variants for spring fade-up (stiffness 100, damping 14)"
+ ],
+ "key_features": [
+  "Semantic HTML table with proper th scope='col' headers",
+  "StatusBadge with three states: Completed (green), In Progress (yellow), Pending (gray)",
+  "Light/dark theme variants for all status colors",
+  "Staggered spring mount animation for rows (0.08s between siblings)",
+  "AnimatePresence wrapping tbody for enter/exit animations",
+  "Hover row highlight via hover:bg-muted/50"
+ ],
+ "interactions": [
+  "Mount triggers staggered spring fade-up of table rows",
+  "Hover a row to highlight it with muted/50 background"
+ ],
+ "when_to_use": [
+  "Project management dashboards displaying tasks with status",
+  "Admin panels needing a compact task table with status badges",
+  "To-do apps wanting polished mount animations"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion — the staggered mount is the only motion",
+  "Tables with hundreds of rows — AnimatePresence + spring per row can be heavy",
+  "Contexts needing sortable/filterable columns — the table is display-only"
+ ],
+ "accessibility_notes": "The table uses semantic <table>, <thead>, <tbody>, <tr>, <th scope='col'>, and <td> elements for screen-reader navigation. StatusBadges are visual pills without role='status' — screen readers will read the status text directly.",
+ "customization_guide": "Pass title (default 'Task List') and tasks[{id, task, category, status, dueDate}] via props. To add new statuses, extend the TaskStatus type and the statusClasses map in StatusBadge.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 112,
+ "tags": [
+  "task-list",
+  "table",
+  "shadcn",
+  "framer-motion",
+  "stagger-animation",
+  "spring",
+  "status-badge",
+  "project-management",
+  "dashboard",
+  "animate-presence"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

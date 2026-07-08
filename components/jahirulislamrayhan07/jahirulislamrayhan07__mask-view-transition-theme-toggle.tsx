@@ -1,0 +1,264 @@
+"use client"
+
+import * as React from "react"
+import { flushSync } from "react-dom"
+
+// Custom Hook to manage theme states
+function useThemeSystem() {
+  const [theme, setThemeState] = React.useState<"light" | "dark">("light")
+
+  React.useEffect(() => {
+    const isDark = document.documentElement.classList.contains("dark")
+    setThemeState(isDark ? "dark" : "light")
+
+    const observer = new MutationObserver(() => {
+      const darkActive = document.documentElement.classList.contains("dark")
+      setThemeState(darkActive ? "dark" : "light")
+    })
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    })
+    return () => observer.disconnect()
+  }, [])
+
+  const toggleTheme = (newTheme: "light" | "dark") => {
+    if (newTheme === "dark") {
+      document.documentElement.classList.add("dark")
+    } else {
+      document.documentElement.classList.remove("dark")
+    }
+    setThemeState(newTheme)
+  }
+
+  return { theme, toggleTheme }
+}
+
+interface ComponentProps {
+  maskGifUrl?: string
+  duration?: string
+}
+
+export function Component({
+  maskGifUrl = "https://media.tenor.com/cyORI7kwShQAAAAi/shigure-ui-dance.gif",
+  duration = "3s",
+}: ComponentProps) {
+  const { theme, toggleTheme } = useThemeSystem()
+  const [isOpen, setIsOpen] = React.useState(false)
+  const dropdownRef = React.useRef<HTMLDivElement>(null)
+
+  React.useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOpen(false)
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside)
+    return () => document.removeEventListener("mousedown", handleClickOutside)
+  }, [])
+
+  const handleThemeChange = (newTheme: "light" | "dark") => {
+    setIsOpen(false)
+    if (newTheme === theme) return
+
+    if (!document.startViewTransition) {
+      toggleTheme(newTheme)
+      return
+    }
+
+    document.startViewTransition(() => {
+      flushSync(() => {
+        toggleTheme(newTheme)
+      })
+    })
+  }
+
+  return (
+    <div className="w-full min-h-screen bg-neutral-50 dark:bg-neutral-950 p-6 transition-colors duration-300 flex flex-col justify-between">
+      {/* View Transition Styles */}
+      <style>{`
+        :root {
+          --expo-in: linear(
+            0 0%, 0.0085 31.26%, 0.0167 40.94%,
+            0.0289 48.86%, 0.0471 55.92%,
+            0.0717 61.99%, 0.1038 67.32%,
+            0.1443 72.07%, 0.1989 76.7%,
+            0.2659 80.89%, 0.3465 84.71%,
+            0.4419 88.22%, 0.554 91.48%,
+            0.6835 94.51%, 0.8316 97.34%, 1 100%
+          );
+        }
+
+        ::view-transition-group(root) {
+          animation-timing-function: var(--expo-in);
+        }
+
+        ::view-transition-new(root) {
+          -webkit-mask: url('${maskGifUrl}') center / 0 no-repeat;
+          mask: url('${maskGifUrl}') center / 0 no-repeat;
+          animation: scale ${duration};
+          animation-fill-mode: both;
+        }
+
+        ::view-transition-old(root),
+        .dark::view-transition-old(root) {
+          animation: scale ${duration};
+          animation-fill-mode: both;
+        }
+
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+          mix-blend-mode: normal;
+        }
+
+        @keyframes scale {
+          0% {
+            -webkit-mask-size: 0;
+            mask-size: 0;
+          }
+          10% {
+            -webkit-mask-size: 50vmax;
+            mask-size: 50vmax;
+          }
+          90% {
+            -webkit-mask-size: 50vmax;
+            mask-size: 50vmax;
+          }
+          100% {
+            -webkit-mask-size: 2000vmax;
+            mask-size: 2000vmax;
+          }
+        }
+      `}</style>
+
+      {/* Header / Navbar (max-w-7xl চওড়া করা হয়েছে) */}
+      <header className="w-full max-w-7xl mx-auto rounded-full border border-neutral-200/80 bg-white/75 backdrop-blur-md px-8 py-3.5 shadow-sm dark:border-neutral-800/80 dark:bg-neutral-900/75 transition-all duration-300">
+        <div className="flex items-center justify-between">
+          
+          {/* Logo */}
+          <div className="flex items-center gap-2 cursor-pointer group">
+            <div className="h-6.5 w-6.5 rounded-lg bg-indigo-600 dark:bg-indigo-500 flex items-center justify-center text-white font-bold text-sm shadow-md group-hover:scale-105 transition-transform duration-200">
+              U
+            </div>
+            <span className="font-semibold text-neutral-900 dark:text-white tracking-tight">
+              UI Labs<span className="text-indigo-600 dark:text-indigo-400">.</span>
+            </span>
+          </div>
+
+          {/* Nav Links - Desktop */}
+          <nav className="hidden md:flex items-center gap-8">
+            <a href="#" className="text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              Components
+            </a>
+            <a href="#" className="text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              Templates
+            </a>
+            <a href="#" className="text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              Showcase
+            </a>
+            <a href="#" className="text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              Docs
+            </a>
+          </nav>
+
+          {/* Right Actions */}
+          <div className="flex items-center gap-4">
+            
+            {/* Theme Toggle Wrapper */}
+            <div className="relative inline-block text-left" ref={dropdownRef}>
+              <button
+                onClick={() => setIsOpen(!isOpen)}
+                className="flex h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-800 shadow-sm transition-all hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-200 dark:hover:bg-neutral-900"
+                aria-label="Toggle theme"
+              >
+                {theme === "dark" ? (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                  </svg>
+                ) : (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2" />
+                    <path d="M12 20v2" />
+                    <path d="m4.93 4.93 1.41 1.41" />
+                    <path d="m17.66 17.66 1.41 1.41" />
+                    <path d="M2 12h2" />
+                    <path d="M20 12h2" />
+                    <path d="m6.34 17.66-1.41 1.41" />
+                    <path d="m19.07 4.93-1.41 1.41" />
+                  </svg>
+                )}
+              </button>
+
+              {isOpen && (
+                <div className="absolute right-0 mt-2 w-32 origin-top-right rounded-lg border border-neutral-200 bg-white p-1 shadow-lg ring-1 ring-black/5 focus:outline-none dark:border-neutral-800 dark:bg-neutral-950 z-[100]">
+                  <button
+                    onClick={() => handleThemeChange("light")}
+                    className={`flex w-full cursor-pointer items-center rounded-md px-3 py-2 text-sm transition-colors ${
+                      theme === "light"
+                        ? "bg-neutral-100 text-neutral-900 dark:bg-neutral-800 dark:text-neutral-50"
+                        : "text-neutral-700 hover:bg-neutral-50 dark:text-neutral-300 dark:hover:bg-neutral-900"
+                    }`}
+                  >
+                    Light
+                  </button>
+                  <button
+                    onClick={() => handleThemeChange("dark")}
+                    className={`flex w-full cursor-pointer items-center rounded-md px-3 py-2 text-sm transition-colors ${
+                      theme === "dark"
+                        ? "bg-neutral-100 text-neutral-900 dark:bg-neutral-800 dark:text-neutral-50"
+                        : "text-neutral-700 hover:bg-neutral-50 dark:text-neutral-300 dark:hover:bg-neutral-900"
+                    }`}
+                  >
+                    Dark
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Action CTA Button */}
+            <button className="hidden sm:inline-flex items-center justify-center rounded-full bg-neutral-900 px-5 py-2 text-xs font-semibold text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-100 transition-all cursor-pointer shadow-sm">
+              Get Started
+            </button>
+          </div>
+          
+        </div>
+      </header>
+
+      {/* Hero Body (Perfect Centering in remaining space) */}
+      <div className="flex-1 flex flex-col justify-center items-center text-center max-w-4xl mx-auto px-4 py-12">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-neutral-900 dark:text-white tracking-tight leading-tight">
+          Supercharge your web design experience.
+        </h1>
+        <p className="mt-6 text-base sm:text-lg text-neutral-500 dark:text-neutral-400 max-w-xl mx-auto leading-relaxed">
+          Toggle the theme button in the navigation bar to experience a smooth view-transition with a customized GIF mask overlay!
+        </p>
+      </div>
+
+      {/* Footer spacer to balance the flex layout */}
+      <div className="w-full text-center py-4 text-xs text-neutral-400 dark:text-neutral-600">
+        Press toggle button to switch themes
+      </div>
+    </div>
+  )
+}

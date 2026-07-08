@@ -1,0 +1,88 @@
+{
+ "uid": "shugar/components/shugar/tooltip",
+ "name": "Tooltip",
+ "slug": "tooltip",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__tooltip.tsx",
+ "url": "https://21st.dev/@shugar/components/tooltip",
+ "preview_url": "https://cdn.21st.dev/user_2uAqrF8oLIpxBVD9ZqYRYLfhKZ1/tooltip/default/preview.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 40,
+ "likes": 0,
+ "bookmarks": 19,
+ "created_at": "2025-03-18T02:02:34.624154",
+ "original_prompt": "A set of headings, vertically stacked, that each reveal an related section of content. Commonly referred to as an accordion.",
+ "what_it_does": "Earlier/lighter version of shugar's tooltip-1 component. Renders a Tooltip wrapper using react-tooltip with a random 6-char anchor id, configurable position (top/bottom/left/right), boxAlign (left/center/right), 500ms default delay, and five type color tokens (default, success, warning, error, violet). The `text` prop accepts any ReactNode. Differs from tooltip-1 only in minor token naming (foreground vs geist-foreground) and the absence of a className passthrough.",
+ "design_language": "Vercel/Geist tooltip — 13px font-sans, max-w-52, rounded-lg, with five type-based background colors (foreground, success, warning, error, violet). Arrow on by default. Strong opacity (1) and clean text alignment. Visually identical to tooltip-1.",
+ "aesthetic": "Calm SaaS-grade tooltip (original).",
+ "components_breakdown": [
+  "Tooltip — root wrapper that generates an anchor id and renders the child plus a ReactTooltip",
+  "types map — five color tokens (default/success/warning/error/violet)",
+  "ReactTooltip — underlying third-party tooltip from react-tooltip"
+ ],
+ "key_features": [
+  "Random 6-char anchor id isolates each tooltip instance",
+  "Four positions (top/bottom/left/right) with left/right/center boxAlign",
+  "500ms hover delay by default; pass `delay={false}` for instant show",
+  "Five color types: default, success, warning, error, violet",
+  "Optional arrow (tip prop) and center/start text alignment",
+  "Max width 52 (13rem) with rounded-lg and 13px text"
+ ],
+ "interactions": [
+  "Hover the wrapped element for 500ms (or 0 if delay=false) shows the tooltip",
+  "Moving mouse away hides the tooltip",
+  "Position and alignment are static per-render",
+  "All interactions are delegated to react-tooltip"
+ ],
+ "when_to_use": [
+  "Labeling icon-only buttons with their action",
+  "Showing keyboard shortcuts on hover over toolbar items",
+  "Adding context to truncated text in tables",
+  "Status-colored hints (success/warning/error) for inline indicators"
+ ],
+ "when_not_to_use": [
+  "Prefer the newer tooltip-1 component which adds a className passthrough for outer wrapper styling",
+  "When the tip must stay visible while interacting with its content",
+  "On touch-only targets — react-tooltip needs hover, which mobile lacks"
+ ],
+ "accessibility_notes": "Relies on react-tooltip's own a11y behavior; the wrapper itself does not set aria-describedby or role. Children that are non-focusable (e.g. plain divs) will not surface the tooltip to keyboard users — wrap focusable elements.",
+ "customization_guide": "Color types live in the `types` map — swap Tailwind tokens to retheme. Position and boxAlign are props, easy to swap per use. The 6-char id generator uses useMemo with empty deps so it's stable across renders. To pass a className to the outer wrapper, use tooltip-1 instead.",
+ "dependencies": {
+  "runtime": [
+   "react-tooltip"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 54,
+ "tags": [
+  "tooltip",
+  "popover",
+  "hover",
+  "react-tooltip",
+  "geist",
+  "vercel-style",
+  "tailwind",
+  "progressive-disclosure",
+  "label",
+  "callout"
+ ],
+ "similar_components": [
+  "shugar/tooltip-1",
+  "shugar/context-card",
+  "shugar/note"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

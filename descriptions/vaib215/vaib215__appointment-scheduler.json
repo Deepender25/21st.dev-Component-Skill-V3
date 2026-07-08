@@ -1,0 +1,94 @@
+{
+ "uid": "vaib215/components/vaib215/appointment-scheduler",
+ "name": "appointment-scheduler",
+ "slug": "appointment-scheduler",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__appointment-scheduler.tsx",
+ "url": "https://21st.dev/@vaib215/components/appointment-scheduler",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A Cal.com-style appointment scheduler with a three-panel layout. Left panel shows the host's avatar, meeting title, meeting type (Video icon), duration (Clock icon), and timezone (Globe icon, clickable). Center panel is a month calendar with prev/next navigation, available-date indicators (small dot under available days), and selectable days. Right panel shows time slots with a 12h/24h format toggle and a 'powered by Cal.com' footer.",
+ "design_language": "Cal.com-inspired appointment UI — three-panel flex layout (lg:w-80 / flex-1 / lg:w-72) with rounded-xl border, shadow-2xl, and overflow-hidden. Available dates get a small dot indicator under the day number; selected date gets bg-primary text-primary-foreground shadow-lg scale-105. Time slots use bg-secondary/50 with hover:bg-secondary; selected slot uses bg-primary.",
+ "aesthetic": "Cal.com-inspired scheduling interface — clean, three-panel, calendar-forward.",
+ "components_breakdown": [
+  "AppointmentScheduler: main component with currentMonth/Year, selectedDate, selectedTime, timeFormat state",
+  "Left Panel: avatar, userName, meetingTitle, meetingType (Video icon), duration (Clock icon), timezone (Globe icon, clickable)",
+  "Center Panel: month name + year, prev/next chevron buttons, 7-column calendar grid with available-date dot indicators",
+  "Right Panel: selected day name + date, 12h/24h toggle, scrollable time slot list, 'powered by {brandName}' footer",
+  "formatTime: 12h/24h time formatter",
+  "getDaysInMonth / getFirstDayOfMonth: calendar math helpers"
+ ],
+ "key_features": [
+  "Three-panel layout: meeting info / calendar / time slots",
+  "Month calendar with prev/next navigation",
+  "Available-date indicators (small dot under day number)",
+  "Selectable dates (only available dates are clickable)",
+  "12h/24h time format toggle",
+  "Time slot scrollable list with available/unavailable states",
+  "Configurable callbacks: onDateSelect, onTimeSelect, onTimezoneChange",
+  "Configurable brandName (default 'Cal.com')"
+ ],
+ "interactions": [
+  "Click prev/next month: navigates calendar",
+  "Click available date: selects date, calls onDateSelect",
+  "Click time slot: selects time, calls onTimeSelect",
+  "Click 12h/24h toggle: switches time format",
+  "Click timezone: calls onTimezoneChange",
+  "Hover date/slot: scale-105; Active: scale-95"
+ ],
+ "when_to_use": [
+  "Booking pages for 1:1 meetings, demos, or consultations",
+  "SaaS products with embedded scheduling (Cal.com-style)",
+  "Anywhere users need to pick a date+time for an appointment"
+ ],
+ "when_not_to_use": [
+  "For multi-day event booking (this is single-slot)",
+  "Without shadcn/ui primitives (Avatar, Button)",
+  "Where you need timezone conversion logic (this is UI-only)"
+ ],
+ "accessibility_notes": "Calendar day buttons have disabled state for unavailable dates. Time slot buttons similarly. Chevron nav buttons use shadcn Button variant=ghost. Consider adding aria-label='Previous month' / 'Next month' to the chevron buttons. The 12h/24h toggle is a button group without role='radiogroup'.",
+ "customization_guide": "Pass userName, userAvatar, meetingTitle, meetingType, duration, timezone, availableDates (array of { date, hasSlots }), timeSlots (array of { time, available }), and optional callbacks. Override brandName (default 'Cal.com'). Adjust the panel widths via the lg:w-80 / lg:w-72 classes.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 309,
+ "tags": [
+  "scheduler",
+  "calendar",
+  "booking",
+  "cal-com",
+  "shadcn",
+  "tailwind",
+  "lucide",
+  "appointment",
+  "saas",
+  "three-panel",
+  "design-system"
+ ],
+ "similar_components": [
+  "vaib215/event-manager",
+  "vaib215/todo-task-management"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

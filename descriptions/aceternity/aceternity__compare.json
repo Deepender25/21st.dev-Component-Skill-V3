@@ -1,0 +1,96 @@
+{
+ "uid": "aceternity/aceternity/compare",
+ "name": "Compare",
+ "slug": "compare",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__compare.tsx",
+ "url": "https://21st.dev/@aceternity/components/compare",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/compare.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/compare.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 415,
+ "likes": 24,
+ "bookmarks": 436,
+ "created_at": "2024-12-03T10:27:40.437134",
+ "original_prompt": "A comparison component between two images, slide or drag to compare",
+ "what_it_does": "An image-comparison slider supporting hover or drag modes (default hover), with optional autoplay (60fps triangle-wave between 0-100%), a sparkles-emitting handle, and a showHandlebar toggle. The first image is clipped via inset() based on sliderXPercent; the second image is the base layer. Mouse and touch are both supported.",
+ "design_language": "Image-comparison slider in the Aceternity indigo/cyan accent palette — first image clipped via clip-path inset(0 (100-x)% 0 0), second image as base. The handle is a 5px-wide vertical line with two glow layers (indigo-400 mask + cyan-400 mask) and a MemoizedSparklesCore (1200 particle density) emitting from the right of the handle.",
+ "aesthetic": "Image comparison slider, before/after showcase.",
+ "components_breakdown": [
+  "Compare — main component with firstImage, secondImage, slideMode, autoplay, showHandlebar, initialSliderPercentage props",
+  "Autoplay loop — setTimeout(animate, 16) computing triangle-wave percentage (~60fps)",
+  "Mouse/Touch handlers — handleStart/End/Move with slideMode 'hover' or 'drag' logic",
+  "Handle motion.div — 1px-wide vertical line with indigo + cyan glow layers + MemoizedSparklesCore + IconDotsVertical handlebar",
+  "First image — motion.div with clipPath inset(0 (100-x)% 0 0)",
+  "Second image — motion.img as base layer (z-19)"
+ ],
+ "key_features": [
+  "Two slide modes: 'hover' (follows cursor) and 'drag' (requires mousedown)",
+  "Optional autoplay with 60fps triangle-wave (0% → 100% → 0%) over autoplayDuration",
+  "Mouse + touch support (handleTouchStart/Move/End)",
+  "Sparkles handle (MemoizedSparklesCore from @/components/ui/sparkles) emitting to the right",
+  "Two glow layers on handle: indigo-400 (100px mask) + cyan-400 (50px mask)",
+  "Configurable initialSliderPercentage (default 50) and showHandlebar (default true)",
+  "Autoplay pauses on mouse enter, resumes on mouse leave"
+ ],
+ "interactions": [
+  "Hover mode: mouse move updates sliderXPercent; mouse leave resets to initial",
+  "Drag mode: mousedown starts dragging; mouseup stops; mousemove updates only when dragging",
+  "Touch: touchstart/move/end mirror mouse handlers (disabled when autoplay is on)",
+  "Mouse enter stops autoplay; mouse leave restarts autoplay",
+  "Handlebar (IconDotsVertical) visible only when showHandlebar is true"
+ ],
+ "when_to_use": [
+  "Before/after image comparisons (photo retouching, design changes, product demos)",
+  "Image diff visualizations",
+  "Anywhere a slider reveals differences between two images"
+ ],
+ "when_not_to_use": [
+  "Touch-only contexts with autoplay enabled (touch handlers are disabled when autoplay is on)",
+  "Performance-sensitive pages (SparklesCore at 1200 density is GPU-heavy)",
+  "Sections needing just a static side-by-side (slider adds complexity)"
+ ],
+ "accessibility_notes": "The slider is a div with mouse/touch handlers — no role='slider', no aria-valuenow, no keyboard support. Screen readers cannot operate the slider. The IconDotsVertical handle has no aria-label. Add role='slider' aria-valuemin=0 aria-valuemax=100 aria-valuenow + keyboard arrow handlers for a11y.",
+ "customization_guide": "Pass firstImage, secondImage (URLs), slideMode ('hover' or 'drag'), autoplay (bool), autoplayDuration (ms), initialSliderPercentage (0-100), showHandlebar (bool). The SparklesCore particleDensity (1200) is hardcoded — reduce for perf. The handle colors (indigo-400, cyan-400) are tunable. The 400×400 default size can be overridden via className.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "@tabler/icons-react",
+   "@tsparticles/react",
+   "@tsparticles/slim",
+   "@tsparticles/engine"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 240,
+ "tags": [
+  "image-comparison",
+  "slider",
+  "before-after",
+  "hover",
+  "drag",
+  "autoplay",
+  "sparkles",
+  "tsparticles",
+  "framer-motion",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/images-slider",
+  "aceternity/carousel",
+  "aceternity/sparkles"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

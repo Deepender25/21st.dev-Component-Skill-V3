@@ -1,0 +1,78 @@
+{
+ "uid": "sshahaider/components/sshahaider/wave-path",
+ "name": "wave-path",
+ "slug": "wave-path",
+ "author": "sshahaider",
+ "source_path": "components/sshahaider/sshahaider__wave-path.tsx",
+ "url": "https://21st.dev/@efferd/components/wave-path",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an interactive SVG wave path that responds to mouse movement: vertical mouse motion deforms the quadratic Bezier curve, while horizontal motion shifts the control point. On mouse leave, the wave eases back to flat via a sine-driven lerp animation loop using requestAnimationFrame.",
+ "design_language": "Minimalist single-stroke SVG wave — a thin currentColor stroke that bends and recovers based on pointer input. The interactive zone is invisible but enlarged (-top-5, h-10) to make the wave easy to discover; on hover it expands to a 300px-tall zone for finer control.",
+ "aesthetic": "Subtle interactive SVG line that breathes with the cursor.",
+ "components_breakdown": [
+  "WavePath — main component with SVG path and mouse handlers",
+  "setPath — updates the path's 'd' attribute based on progress and x",
+  "animateOut — requestAnimationFrame loop easing the wave back to flat",
+  "manageMouseEnter / manageMouseMove / manageMouseLeave — pointer handlers"
+ ],
+ "key_features": [
+  "SVG quadratic Bezier wave that deforms on mouse move",
+  "Horizontal mouse position shifts the control point X",
+  "Vertical mouse motion accumulates into wave amplitude",
+  "Sine-driven lerp animation eases back to flat on mouse leave",
+  "Invisible enlarged interaction zone for discoverability",
+  "requestAnimationFrame-based smooth animation"
+ ],
+ "interactions": [
+  "Move mouse over the wave to deform it",
+  "Mouse leave triggers a sine-decay return to flat"
+ ],
+ "when_to_use": [
+  "Hero section divider that responds to user input",
+  "Portfolio or creative agency accent line",
+  "Anywhere a subtle interactive SVG line fits",
+  "Section transitions needing a playful micro-interaction"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts where mouse events don't apply (no touch support)",
+  "Sections where motion must be disabled for accessibility"
+ ],
+ "accessibility_notes": "The interaction is mouse-only — there is no keyboard or touch equivalent. The wave is decorative but the SVG path has no role or aria-label. Consider adding a touch event handler and a prefers-reduced-motion fallback that disables the animation.",
+ "customization_guide": "Tweak the setPath formula to change wave shape (the 0.6 multiplier controls amplitude scaling). The animateOut lerp factor (0.025) and time increment (0.2) control the recovery speed. The interaction zone dimensions are Tailwind classes that can be enlarged for easier discovery.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 84,
+ "tags": [
+  "svg",
+  "wave",
+  "interactive",
+  "mouse-interaction",
+  "animation",
+  "ui-primitive",
+  "minimalist",
+  "micro-interaction"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

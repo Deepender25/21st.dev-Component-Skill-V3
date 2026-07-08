@@ -1,0 +1,92 @@
+{
+ "uid": "lavikatiyar/components/lavikatiyar/image-uploader",
+ "name": "image-uploader",
+ "slug": "image-uploader",
+ "author": "lavikatiyar",
+ "source_path": "components/lavikatiyar/lavikatiyar__image-uploader.tsx",
+ "url": "https://21st.dev/@lavikatiyar/components/image-uploader",
+ "preview_url": "https://cdn.21st.dev/lavikatiyar/image-uploader/default/preview.1760690637342.png",
+ "video_url": "https://cdn.21st.dev/lavikatiyar/image-uploader/default/video.1760690637343.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T08:43:57.342241",
+ "original_prompt": "",
+ "what_it_does": "A controlled image uploader with a dashed dropzone, click-to-browse, multi-file support, and a responsive preview grid. Files are received via props and deduped by name; previews use URL.createObjectURL with cleanup on unmount. Each preview has a hover-revealed remove button.",
+ "design_language": "Functional shadcn-style uploader — dashed border that turns primary-tinted on drag-over, an Upload icon button, helpful file-type/size text, and a responsive preview grid with AnimatePresence-driven enter/exit. Soft shadow and rounded corners throughout.",
+ "aesthetic": "SaaS image uploader with drag-and-drop and animated previews",
+ "components_breakdown": [
+  "ImageUploader: forwardRef component managing drag state, file input, and preview grid",
+  "Hidden input[type=file] ref'd via fileInputRef",
+  "AnimatePresence + motion.div preview tiles with hover remove button"
+ ],
+ "key_features": [
+  "Drag-and-drop with isDragging visual feedback",
+  "Click-to-browse via hidden file input",
+  "File dedupe by name",
+  "maxFiles (default 5) and maxSize (default 4MB) props",
+  "Responsive preview grid (2 / 3 / 4 / 5 cols)",
+  "URL.createObjectURL previews with revokeObjectURL cleanup",
+  "Per-preview hover-revealed destructive remove button",
+  "AnimatePresence-driven enter/exit animations"
+ ],
+ "interactions": [
+  "Drag files over the dropzone: border turns primary and bg gets primary/10 tint",
+  "Click dropzone: opens native file picker",
+  "Drop files: handleFileChange dedupes and slices to maxFiles",
+  "Hover a preview: reveals a destructive X button to remove that file",
+  "Click remove: filters the file out via onChange"
+ ],
+ "when_to_use": [
+  "Profile or product image upload forms",
+  "Gallery or portfolio upload flows",
+  "Anywhere multi-image upload with previews is needed",
+  "Apps already using shadcn + Framer Motion"
+ ],
+ "when_not_to_use": [
+  "Single-image avatar upload (overkill)",
+  "Apps needing server-side upload progress (not built-in)",
+  "Cases requiring non-image file types (accept defaults to image/*)"
+ ],
+ "accessibility_notes": "Dropzone has role='button', aria-label, and tabIndex=0, but lacks an onKeyDown handler to activate via keyboard — a gap. Remove buttons have aria-label='Remove {filename}'. Previews have descriptive alt text.",
+ "customization_guide": "files, onChange, maxFiles, maxSize, accept, and className are props. The dropzone border styling and preview grid columns are fixed in classes. Preview URLs are auto-generated from File objects — to support initial remote URLs you'd need to refactor the preview source.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 182,
+ "tags": [
+  "image-uploader",
+  "file-upload",
+  "drag-and-drop",
+  "preview",
+  "framer-motion",
+  "shadcn",
+  "tailwind",
+  "form",
+  "controlled",
+  "animation"
+ ],
+ "similar_components": [
+  "lavikatiyar/referral-card",
+  "lavikatiyar/form",
+  "lavikatiyar/login"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

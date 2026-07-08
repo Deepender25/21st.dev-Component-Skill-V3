@@ -1,0 +1,87 @@
+{
+ "uid": "namanbansal580/components/namanbansal580/crypto-market-chart",
+ "name": "crypto-market-chart",
+ "slug": "crypto-market-chart",
+ "author": "namanbansal580",
+ "source_path": "components/namanbansal580/namanbansal580__crypto-market-chart.tsx",
+ "url": "https://21st.dev/@namanbansal580/components/crypto-market-chart",
+ "preview_url": "https://cdn.21st.dev/namanbansal580/crypto-market-chart/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A full cryptocurrency market dashboard rendering candlestick, line, and area charts on HTML5 canvas using procedurally generated OHLCV data. Supports four timeframes (1h/1d/1w/1m), shows live current price with delta percentage, hover tooltip with OHLCV details, and a chart-type toggle. All data is randomly generated client-side.",
+ "design_language": "Binance/TradingView-style dark dashboard with chart-type tabs, timeframe selector pills, green/red candle fills, and grid line canvas overlays. Typography uses tabular-nums for price alignment.",
+ "aesthetic": "trading dashboard with canvas-rendered candlestick charts",
+ "components_breakdown": [
+  "CryptoMarketChart (default export): main dashboard component with state for chartData, hoveredPoint, chartType, timeframe, isLoading, currentPrice, priceChange, tooltip",
+  "CryptoDataPoint interface: timestamp/open/high/low/close/volume",
+  "generateDummyData: timeframe-aware procedural OHLCV generator (1h=60pts/1min, 1d=96pts/15min, 1w=168pts/1hr, 1m=30pts/1day)",
+  "Canvas renderers for candlestick, line, and area chart types (inferred from refs)"
+ ],
+ "key_features": [
+  "Three chart types: candlestick, line, area (canvas-rendered)",
+  "Four timeframes: 1h, 1d, 1w, 1m with appropriate data point counts and intervals",
+  "Procedurally generated OHLCV data with realistic price walk",
+  "Live price header with absolute + percentage delta color-coded",
+  "Hover tooltip showing OHLCV for hovered point",
+  "Loading state during data regeneration",
+  "Three separate canvas refs for each chart type (memory optimization)"
+ ],
+ "interactions": [
+  "Click chart-type button switches active canvas",
+  "Click timeframe pill regenerates data with new interval/point count",
+  "Mouse hover over chart shows tooltip with point details",
+  "Computed price/change recalculated on data update"
+ ],
+ "when_to_use": [
+  "Crypto portfolio dashboards",
+  "Trading platform UIs needing candlestick visualization",
+  "Fintech demo apps with mock market data",
+  "Educational projects teaching canvas charting"
+ ],
+ "when_not_to_use": [
+  "Production trading (data is randomly generated, not real)",
+  "Apps needing WebGL-accelerated charts for thousands of points",
+  "Lightweight dashboards where canvas overhead is excessive"
+ ],
+ "accessibility_notes": "Canvas-based charts are inherently inaccessible to screen readers — no aria summaries of price data are exposed. Chart-type and timeframe buttons are native <button>. Color alone distinguishes up/down candles which may challenge colorblind users.",
+ "customization_guide": "Replace generateDummyData with a real fetch from an exchange API (Binance/CoinGecko). Chart colors (green/red) and grid styling live in the canvas drawing functions. Add more timeframes by extending the switch statement. Chart-type tab labels are inline strings.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 862,
+ "tags": [
+  "chart",
+  "dashboard",
+  "crypto",
+  "fintech",
+  "canvas",
+  "candlestick",
+  "trading",
+  "data-visualization",
+  "dark-mode",
+  "tailwind"
+ ],
+ "similar_components": [
+  "nayan_radadiya6/kpi-card",
+  "nayan_radadiya6/first-place-leaderboard"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

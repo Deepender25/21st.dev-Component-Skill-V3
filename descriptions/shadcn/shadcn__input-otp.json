@@ -1,0 +1,87 @@
+{
+ "uid": "shadcn/components/shadcn/input-otp",
+ "name": "InputOTP",
+ "slug": "input-otp",
+ "author": "shadcn",
+ "source_path": "components/shadcn/shadcn__input-otp.tsx",
+ "url": "https://21st.dev/@shadcn/components/input-otp",
+ "preview_url": "https://cdn.21st.dev/user_shadcn/input-otp.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Wraps the `input-otp` library into a shadcn-styled set for one-time-password / verification-code entry. `InputOTP` is the root that manages the underlying OTPInput; `InputOTPGroup` is a flex row; `InputOTPSlot` reads each slot's char/active/fake-caret state from `OTPInputContext` and renders a 10x10 bordered cell with a fake caret animation when active; `InputOTPSeparator` is a decorative Dot divider.",
+ "design_language": "shadcn flat OTP input — `flex items-center gap-2` container, 10x10 square cells with hairline `border-input` borders that get a 2px ring on the active slot. First cell is rounded-l-md, last cell rounded-r-md. Disabled state fades the whole container to 50% opacity.",
+ "aesthetic": "Clean SaaS verification-code input for 2FA / OTP flows.",
+ "components_breakdown": [
+  "InputOTP (forwardRef): OTPInput wrapper with disabled-state styling",
+  "InputOTPGroup (forwardRef): flex row of slots",
+  "InputOTPSlot (forwardRef): single 10x10 cell reading char/hasFakeCaret/isActive from OTPInputContext",
+  "InputOTPSeparator (forwardRef): decorative Dot separator between groups"
+ ],
+ "key_features": [
+  "Slot-level state (char, isActive, hasFakeCaret) pulled from OTPInputContext",
+  "Active slot gets `ring-2 ring-ring ring-offset-background` for clear focus indication",
+  "Fake caret animation (`animate-caret-blink`) on the active empty slot",
+  "Disabled state fades container to 50% opacity",
+  "Composable into multi-group layouts (e.g. 3-3-3 for 9-digit codes) via InputOTPSeparator",
+  "Forwarded refs on all primitives"
+ ],
+ "interactions": [
+  "Type digits to fill slots left-to-right",
+  "Backspace to delete",
+  "Paste a full code to auto-distribute across slots",
+  "Active slot shows a blinking caret"
+ ],
+ "when_to_use": [
+  "SMS / TOTP verification code entry",
+  "2FA authentication flows",
+  "PIN-style entry where one-character-per-cell is the expected UX"
+ ],
+ "when_not_to_use": [
+  "Single-line numeric entry (a regular Input with inputMode='numeric' is simpler)",
+  "Long code entry where slot-per-digit becomes unwieldy"
+ ],
+ "accessibility_notes": "The underlying `input-otp` library exposes a single hidden input with appropriate aria-labels. Add a visible label or aria-label on the InputOTP container for screen readers.",
+ "customization_guide": "Slot size, ring color, and gap are Tailwind classes on InputOTPSlot and InputOTPGroup. Separator icon can be swapped by passing children to InputOTPSeparator.",
+ "dependencies": {
+  "runtime": [
+   "input-otp",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 71,
+ "tags": [
+  "input-otp",
+  "otp",
+  "verification",
+  "2fa",
+  "form-control",
+  "shadcn",
+  "tailwind",
+  "lucide-react",
+  "ui-primitive",
+  "accessible"
+ ],
+ "similar_components": [
+  "shadcn/input",
+  "shadcn/pin-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

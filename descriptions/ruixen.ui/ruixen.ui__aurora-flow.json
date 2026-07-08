@@ -1,0 +1,102 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/aurora-flow",
+ "name": "aurora-flow",
+ "slug": "aurora-flow",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__aurora-flow.tsx",
+ "url": "https://21st.dev/@ruixenui/components/aurora-flow",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/aurora-flow/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/aurora-flow/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 14,
+ "likes": 0,
+ "bookmarks": 63,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A WebGL aurora flow background using OGL with animated simplex-style noise. Two noise fields at different frequencies distort the UVs, a gradient palette mixes purple to teal-green, and a radial glow adds brightness near the center. Time-driven via uTime uniform.",
+ "what_it_does": "A WebGL aurora-flow background using OGL. A full-screen Triangle mesh is driven by a fragment shader that computes two hash-based noise fields at different frequencies and time offsets, distorts the UVs, and feeds the result through a gradient palette (purple vec3(0.2,0,0.4) to teal-green vec3(0,1,0.7)). A radial glow term (0.15 / (d·3 + 0.2)) brightens the center. The render loop updates uTime via requestAnimationFrame and resizes with the parent. DPR is capped at 2.",
+ "design_language": "Procedural shader aesthetic with hash-based value noise (no external noise lib). The palette is a two-stop mix from deep purple to bright teal-green, giving a nebula/aurora feel. The radial glow adds depth. Single uniform (uTime, uResolution) keeps the shader lean.",
+ "aesthetic": "WebGL aurora flow with animated noise and radial glow (OGL)",
+ "components_breakdown": [
+  "AuroraFlow (default export): canvas + OGL renderer with resize and RAF loop",
+  "Vertex shader: trivial full-screen triangle",
+  "Fragment shader: hash() + noise() value-noise helpers, gradient() palette, main() composing two noise fields + radial glow"
+ ],
+ "key_features": [
+  "WebGL via OGL (Renderer, Program, Mesh, Triangle, Vec2)",
+  "Hash-based value noise (no external lib)",
+  "Two noise fields at different frequencies and time offsets",
+  "Two-stop gradient palette (purple → teal-green)",
+  "Radial glow brightens center",
+  "DPR capped at 2, configurable resolutionScale",
+  "Parent-resize aware, cleanup cancels RAF and removes listener"
+ ],
+ "interactions": [
+  "Pure visual — no user input wired",
+  "Time-driven animation via uTime uniform",
+  "Window resize triggers renderer resize and uResolution update"
+ ],
+ "when_to_use": [
+  "Hero section backgrounds needing a flowing nebula/aurora texture",
+  "Creative landing pages where ambient motion fits the brand",
+  "Backgrounds behind glassmorphic cards"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages on low-end devices (WebGL overhead)",
+  "Sections that need to be printable or screen-reader described",
+  "Backgrounds requiring precise color control — palette is hardcoded in shader"
+ ],
+ "accessibility_notes": "The canvas is purely decorative with no aria-label or role='presentation'. Ensure foreground content meets color contrast against the bright aurora center. Consider prefers-reduced-motion — there's no static fallback.",
+ "customization_guide": "Pass resolutionScale to control render quality. For deeper changes edit the fragment shader: the two noise() calls control distortion, the gradient() function controls color stops, and the radial glow strength is in main(). The palette colors (purple/teal-green) are hardcoded in gradient().",
+ "dependencies": {
+  "runtime": [
+   "ogl"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 124,
+ "tags": [
+  "background-effect",
+  "aurora",
+  "webgl",
+  "ogl",
+  "shader",
+  "glsl",
+  "noise",
+  "nebula",
+  "animated-background",
+  "procedural"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.0,1.0,0.7)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.2,0.0,0.4)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 2
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/animated-staggered-dropdown",
+ "name": "animated-staggered-dropdown",
+ "slug": "animated-staggered-dropdown",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__animated-staggered-dropdown.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/animated-staggered-dropdown",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/animated-staggered-dropdown/default/preview.1755223436714.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 461,
+ "likes": 0,
+ "bookmarks": 272,
+ "created_at": "2025-08-14T13:23:56.692764",
+ "original_prompt": null,
+ "what_it_does": "A button-triggered dropdown that opens with a staggered reveal: the menu list scaleY-expands from the top, then each option (Edit, Duplicate, Share, Remove) fades up with its icon springing in, staggered by 0.1s. The trigger button's chevron rotates 180deg when open. Closing reverses the stagger (children animate out first).",
+ "design_language": "Clean indigo-accent dropdown — indigo-500 trigger button with white text, white shadow-xl dropdown panel, slate-700 option text that turns indigo-500 on hover with an indigo-100 background. The scaleY origin-top + staggerChildren creates a satisfying unfold.",
+ "aesthetic": "Staggered dropdown with scaleY unfold and per-option spring icons.",
+ "components_breakdown": [
+  "StaggeredDropDown — default export, owns open state and renders the trigger button + motion.ul",
+  "Trigger button — indigo-500 button with 'Post actions' label + animated chevron",
+  "Option — motion.li with itemVariants (opacity + y) and an inner motion.span for the icon (actionIconVariants: scale + y)",
+  "wrapperVariants — open: scaleY 1 with when:beforeChildren + staggerChildren 0.1; closed: scaleY 0 with when:afterChildren + staggerChildren 0.1",
+  "iconVariants — chevron rotate 0/180",
+  "itemVariants — opacity 0 -> 1, y -15 -> 0",
+  "actionIconVariants — scale 0 -> 1, y -7 -> 0"
+ ],
+ "key_features": [
+  "scaleY unfold from origin-top with staggerChildren 0.1",
+  "Per-option stagger reveals each item with opacity + y translation",
+  "Per-option icon springs in with scale + y (actionIconVariants)",
+  "when:beforeChildren / when:afterChildren for proper open/close stagger direction",
+  "Chevron rotates 180deg when open",
+  "Four hardcoded options: Edit, Duplicate, Share, Remove",
+  "Clicking an option closes the dropdown"
+ ],
+ "interactions": [
+  "Clicking the trigger toggles the dropdown open/closed",
+  "Opening unfolds the list with staggered option reveals",
+  "Closing reverses the stagger (options animate out first, then list scales shut)",
+  "Hovering an option changes its background to indigo-100 and text to indigo-500",
+  "Clicking an option closes the dropdown"
+ ],
+ "when_to_use": [
+  "Action menus that want a tactile staggered reveal",
+  "Sections already using framer-motion + react-icons",
+  "Dropdowns where the staggered icon animation fits the brand",
+  "Compact post/item action menus (Edit, Duplicate, Share, Remove)"
+ ],
+ "when_not_to_use": [
+  "Pages without framer-motion or react-icons installed",
+  "Dropdowns that need many items (the stagger would feel slow)",
+  "Sites where keyboard nav and ARIA roles are required (none here)"
+ ],
+ "accessibility_notes": "The trigger is a real button but lacks aria-expanded or aria-haspopup. The options are motion.li with onClick but no role=menuitem or keyboard nav. The dropdown has no focus trap or escape-to-close.",
+ "customization_guide": "Swap the four Option instances inside the motion.ul for your own actions. The wrapperVariants stagger (0.1s) and the itemVariants y-offset (-15) are at the bottom of the file. The trigger button color (indigo-500) is a Tailwind class.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "react-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 103,
+ "tags": [
+  "dropdown",
+  "staggered",
+  "menu",
+  "framer-motion",
+  "react-icons",
+  "scaleY",
+  "animation",
+  "indigo"
+ ],
+ "similar_components": [
+  "uniquesonu/animated-shifting-tab-component",
+  "uniquesonu/slide-tabs",
+  "uniquesonu/animated-chip-tab-component"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

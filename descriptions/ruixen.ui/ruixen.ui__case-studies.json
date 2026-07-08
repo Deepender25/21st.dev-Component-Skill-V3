@@ -1,0 +1,85 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/case-studies",
+ "name": "case-studies",
+ "slug": "case-studies",
+ "author": "ruixen.ui",
+ "url": "https://21st.dev/@ruixenui/components/case-studies",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/case-studies/default/preview.1762628199724.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 423,
+ "likes": 0,
+ "bookmarks": 1302,
+ "created_at": "2025-11-08T22:51:51.319367",
+ "original_prompt": null,
+ "what_it_does": "A testimonials-style case studies section presenting three alternating-row entries (image + quote on one side, two animated metric stats on the other). Each MetricStat parses a string like '40%' or '3.5x' into prefix/number/suffix and uses react-countup to animate on scroll, with prefers-reduced-motion fallback that shows the static value. Heading and subtitle introduce the section semantically with aria-labelledby.",
+ "design_language": "Editorial testimonial layout with alternating left/right image-quote columns and large numeric metrics in muted gray. Hairline border-bottom dividers separate entries; portraits use rounded-2xl with subtle ring and a hover scale-105 transition.",
+ "aesthetic": "Magazine-style case-studies section with animated count-up metrics.",
+ "components_breakdown": [
+  "Casestudies: top-level section with header and three alternating entries",
+  "MetricStat: parses a metric string and renders an animated CountUp value",
+  "parseMetricValue: regex helper to split prefix/number/suffix/decimals",
+  "usePrefersReducedMotion: hook matching prefers-reduced-motion media query",
+  "caseStudies: 3 sample entries with quote, name, role, image, icon and 2 metrics each"
+ ],
+ "key_features": [
+  "Alternating left/right layout per case (idx % 2)",
+  "CountUp animation triggered on scroll via scrollSpy",
+  "Prefers-reduced-motion fallback to static formatted number",
+  "Regex parser handles prefixes ($, €), suffixes (%, x, k, M) and decimals",
+  "Portrait hover scale-105 transition",
+  "Lazy-loaded, async-decoded images"
+ ],
+ "interactions": [
+  "Scroll into view to trigger the count-up animation",
+  "Hover portraits for a subtle scale-105 zoom",
+  "Reduced-motion users see the final value immediately"
+ ],
+ "when_to_use": [
+  "Customer case-studies / testimonials sections",
+  "Marketing pages wanting animated metrics paired with quotes",
+  "B2B sites emphasizing measurable outcomes"
+ ],
+ "when_not_to_use": [
+  "Pages where react-countup bundle weight is a concern",
+  "Sections requiring SSR-safe exact numbers (CountUp loads client-only)",
+  "Mobile-only contexts where the 3-col layout collapses awkwardly"
+ ],
+ "accessibility_notes": "Section uses aria-labelledby and each metric has an aria-label combining label and full value, so screen readers announce the final number. CountUp is dynamically imported with ssr:false to avoid hydration issues.",
+ "customization_guide": "Pass your own caseStudies array with quote/name/role/image/icon/metrics. Metric strings can include prefixes/suffixes — the parser handles most cases. Duration of count-up is configurable per MetricStat via the duration prop.",
+ "dependencies": {
+  "runtime": [
+   "react-countup",
+   "lucide-react",
+   "next/image"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 236,
+ "tags": [
+  "case-studies",
+  "testimonials",
+  "count-up",
+  "marketing",
+  "metrics",
+  "alternating-layout",
+  "dark-mode",
+  "accessibility",
+  "scroll-animation",
+  "next-image"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

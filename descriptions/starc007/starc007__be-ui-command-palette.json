@@ -1,0 +1,98 @@
+{
+ "uid": "starc007/components/starc007/be-ui-command-palette",
+ "name": "be-ui-command-palette",
+ "slug": "be-ui-command-palette",
+ "author": "starc007",
+ "source_path": "components/starc007/starc007__be-ui-command-palette.tsx",
+ "url": "https://21st.dev/@starc007/components/be-ui-command-palette",
+ "preview_url": "https://cdn.21st.dev/larsen66/be-ui-command-palette/default/preview.1782311804638.png",
+ "video_url": "https://cdn.21st.dev/larsen66/be-ui-command-palette/default/video.1782311804638.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 39,
+ "created_at": "2026-06-24T14:33:36.851476",
+ "original_prompt": "",
+ "what_it_does": "A Radix-free Cmd+K command palette rendered through a portal. Fuzzy-filters items by label, group, and keywords; groups results; supports arrow-key navigation, Enter to select, Escape to close; active row indicator glides via shared layoutId. The dialog appears with a backdrop blur and spring scale-in.",
+ "design_language": "Linear/Raycast-inspired palette: rounded-2xl card with border-border, bg-card, max-w-xl, max-h-[60vh] scrollable list, uppercase tracking-wider group labels, monospace kbd hints. Backdrop is a soft backdrop-blur with saturate filter. Active row has a primary/[0.05] highlight pill that morphs between rows.",
+ "aesthetic": "Power-user command palette with spring highlight morph.",
+ "components_breakdown": [
+  "CommandPalette — main component with portal, backdrop, dialog, list",
+  "CommandItem — item type with id/label/group/hint/keywords/icon/badge/onSelect",
+  "fuzzyMatch — internal subsequence matcher for query filtering",
+  "Active-row highlight — motion.span with layoutId that glides between rows"
+ ],
+ "key_features": [
+  "Ctrl/Cmd+K shortcut to toggle (configurable via `shortcut` prop)",
+  "Subsequence fuzzy match across label, group, keywords",
+  "Grouped results with uppercase header labels",
+  "Arrow up/down + Enter + Escape keyboard model",
+  "aria-combobox, aria-controls, aria-activedescendant, role=listbox/option",
+  "Body scroll lock while open, focus input on open",
+  "Active row scrolls into view on keyboard nav",
+  "Reduced-motion path collapses spring to 0.1s fade"
+ ],
+ "interactions": [
+  "Cmd/Ctrl+K opens/closes",
+  "Type to filter",
+  "Arrow keys navigate active row",
+  "Enter selects active item and closes",
+  "Escape closes",
+  "Click backdrop closes",
+  "Hover row updates active index"
+ ],
+ "when_to_use": [
+  "SaaS dashboards with many actions",
+  "Developer tools and docs sites",
+  "Anywhere a power-user shortcut surface is expected",
+  "Apps needing a quick jump-to-page UI"
+ ],
+ "when_not_to_use": [
+  "Simple sites with fewer than 5 actions (use a menu)",
+  "Pages where the portal/blur overhead is unwanted"
+ ],
+ "accessibility_notes": "Full combobox semantics: role=combobox on input, aria-controls, aria-activedescendant, aria-autocomplete=list, role=listbox on the list, role=option + aria-selected on each row. Escape closes. Body scroll lock restores on cleanup.",
+ "customization_guide": "Pass items with onSelect callbacks; set `shortcut` (default 'k') for the hotkey; override placeholder/emptyMessage. Group via the `group` field on items. Items can carry icon, badge, and hint kbd. The component is controlled or uncontrolled via open/onOpenChange.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 409,
+ "tags": [
+  "command-palette",
+  "cmd-k",
+  "fuzzy-search",
+  "portal",
+  "framer-motion",
+  "lucide-react",
+  "tailwind",
+  "saas",
+  "accessibility",
+  "combobox",
+  "keyboard",
+  "raycast-like",
+  "design-system"
+ ],
+ "similar_components": [
+  "starc007/be-ui-create-menu",
+  "starc007/be-ui-expandable-tabs"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

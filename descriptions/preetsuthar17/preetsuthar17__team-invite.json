@@ -1,0 +1,89 @@
+{
+ "uid": "preetsuthar17/components/preetsuthar17/team-invite",
+ "name": "team-invite",
+ "slug": "team-invite",
+ "author": "preetsuthar17",
+ "source_path": "components/preetsuthar17/preetsuthar17__team-invite.tsx",
+ "url": "https://21st.dev/@hextaui/components/team-invite",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A team-invite card with team header (logo + member count), an email + permission-level (can-view / can-edit) invite row with Send Invite button, and an Access list of existing members showing avatar, name, email, owner badge, and a per-member permission Select (locked for owners). Updates fire onInvite and onUpdateMemberPermission callbacks; optional onCancel renders Cancel/Done footer.",
+ "design_language": "Shadcn-flavored share dialog: max-w-9xl Card with Avatar-lg header showing team logo, Users icon + count, Label sections, Input + Select invite row, and Separator-divided member list. Each member row is motion-animated (fade+y on enter/exit). Permission selects use Eye/Edit3/Crown icons from lucide and variant-tinted badges for owners.",
+ "aesthetic": "SaaS share-and-permissions dialog — clean, Notion/Figma-style.",
+ "components_breakdown": [
+  "TeamInvite — forwardRef card component managing inviteEmail, invitePermission, isLoading, and member rendering",
+  "permissionOptions — internal constant listing can-view/can-edit with icon + label + description",
+  "getPermissionIcon / getPermissionLabel / getPermissionColor — internal mappers for permission → icon/label/badge variant"
+ ],
+ "key_features": [
+  "Email + permission-level invite form with Send Invite button",
+  "Existing member list with avatars, owner badge, and permission Select",
+  "Owner members are locked (show Crown + 'Owner' badge instead of Select)",
+  "Three permission levels: can-view, can-edit, admin",
+  "Motion-animated member rows (fade+y on enter/exit via AnimatePresence)",
+  "Optional Cancel/Done footer when onCancel is provided",
+  "Async-safe invite with loading state",
+  "getInitials helper for avatar fallback"
+ ],
+ "interactions": [
+  "Type email + pick permission + Send Invite — calls onInvite, clears form, shows loading",
+  "Change a member's permission Select — calls onUpdateMemberPermission",
+  "Click Cancel — calls onCancel (in both invite row and footer)",
+  "Click Done — calls onCancel (treated as close)"
+ ],
+ "when_to_use": [
+  "Workspace / folder / doc share dialogs",
+  "Team member management panels",
+  "Permission-grant UIs with role Selects",
+  "Onboarding invite flows"
+ ],
+ "when_not_to_use": [
+  "Public link sharing (no link generation UI)",
+  "Role management beyond view/edit/admin — only 3 levels hardcoded",
+  "Apps without an Avatar/Badge/Button shadcn setup (heavy dependencies)"
+ ],
+ "accessibility_notes": "Labels are associated via Label components, Selects inherit Radix semantics, owner badges provide text context. The 'Done' button reuses onCancel which may be confusing — consider renaming for clarity. Loading state on Send Invite is announced visually but not via aria-live.",
+ "customization_guide": "Permission levels (can-view/can-edit/admin) are baked into the type and permissionOptions — extend PermissionLevel and the options array together. Team info (name, logo, totalMembers, members) comes entirely from props. The footer only renders when onCancel is provided; remove it to disable. Motion duration (0.2s) is constant.",
+ "dependencies": {
+  "runtime": [
+   "class-variance-authority",
+   "lucide-react",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 368,
+ "tags": [
+  "team",
+  "invite",
+  "permissions",
+  "share",
+  "shadcn",
+  "card",
+  "select",
+  "avatar",
+  "motion",
+  "saas",
+  "collaboration"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

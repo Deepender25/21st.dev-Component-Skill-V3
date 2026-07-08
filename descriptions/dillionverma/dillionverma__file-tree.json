@@ -1,0 +1,93 @@
+{
+ "uid": "dillionverma/components/dillionverma/file-tree",
+ "name": "CollapseButton",
+ "slug": "file-tree",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__file-tree.tsx",
+ "url": "https://21st.dev/@dillionverma/components/file-tree",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a VS Code-style file tree built on Radix Accordion primitives inside a shadcn ScrollArea. Exposes `Tree`, `Folder`, `File`, and `CollapseButton` components with selection state, expand/collapse tracking, optional indicators, RTL support, and auto-expansion of parents when an initial selected id is provided. Folder open/close icons default to lucide FolderOpenIcon/FolderIcon; File defaults to FileIcon. The CollapseButton toggles all-folders-open vs all-closed.",
+ "design_language": "shadcn/Radix file-explorer aesthetic — compact 4px-gap rows with 4px icons, muted selection highlight, hairline indicator line down the left of expanded folder contents. Supports LTR and RTL via the `dir` prop.",
+ "aesthetic": "shadcn file-explorer tree",
+ "components_breakdown": [
+  "Tree — context-providing root with selectedId/expandedItems state, ScrollArea, and AccordionPrimitive.Root",
+  "Folder — AccordionPrimitive.Item with trigger showing open/close icon + name, content with optional TreeIndicator and nested AccordionPrimitive.Root",
+  "File — AccordionPrimitive.Item + Trigger with file icon, selection highlight, and isSelectable toggle",
+  "TreeIndicator — vertical hairline indicator line inside expanded folder content",
+  "CollapseButton — ghost shadcn Button that expands all or collapses all folders"
+ ],
+ "key_features": [
+  "Radix Accordion-based nested folder structure",
+  "Selection state via context with `selectItem` callback",
+  "Expand/collapse tracking via `expandedItems` array",
+  "Auto-expand parent folders when `initialSelectedId` is deep",
+  "LTR/RTL support via `dir` prop",
+  "Customizable open/close/file icons via props",
+  "Optional indicator line on expanded folder contents",
+  "CollapseButton for global expand-all/collapse-all",
+  "shadcn ScrollArea for overflow"
+ ],
+ "interactions": [
+  "Click folder trigger — toggles expand/collapse, updates indicator",
+  "Click file trigger — selects the file (visual highlight)",
+  "Click CollapseButton — expands all folders if any are closed, else collapses all",
+  "Keyboard — Radix Accordion provides arrow-key navigation between triggers"
+ ],
+ "when_to_use": [
+  "File explorer panels in IDE-style web apps",
+  "Documentation sidebars with nested pages",
+  "Settings menus with hierarchical categories",
+  "Anywhere a VS Code-style tree navigation fits"
+ ],
+ "when_not_to_use": [
+  "Flat lists — Accordion overhead is wasted",
+  "Mobile-first contexts — tree nesting can get cramped",
+  "Apps avoiding Radix/shadcn as dependencies"
+ ],
+ "accessibility_notes": "Built on Radix Accordion, so keyboard navigation, ARIA roles, and focus management are inherited. Files have `aria-label=\"File\"`. CollapseButton has `sr-only` 'Toggle' text. RTL is properly supported via `dir`.",
+ "customization_guide": "Compose `Tree > Folder > File` (or nested Folders). Pass `elements` and `initialSelectedId` for auto-expansion. Customize open/close/file icons via the `openIcon`, `closeIcon`, and `fileIcon` props. Toggle the indicator line via `indicator` prop on Tree. Pass `dir=\"rtl\"` for right-to-left layouts.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-accordion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 391,
+ "tags": [
+  "file-tree",
+  "tree",
+  "shadcn",
+  "radix",
+  "accordion",
+  "navigation",
+  "ide",
+  "file-explorer",
+  "rtl",
+  "context"
+ ],
+ "similar_components": [
+  "diceui/sortable",
+  "dhmnpunit/mac-os-menu-bar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,106 @@
+{
+ "uid": "iamsatish4564/components/iamsatish4564/eclipse-button",
+ "name": "eclipse-button",
+ "slug": "eclipse-button",
+ "author": "iamsatish4564",
+ "source_path": "components/iamsatish4564/iamsatish4564__eclipse-button.tsx",
+ "url": "https://21st.dev/@iamsatish4564/components/eclipse-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A motion.button with a 'magnetic' pull effect (subtle x/y offset tracking the cursor) and an 'eclipse' colour inversion on hover driven by a clip-path circle that follows the mouse over an inverted-colour overlay layer. Supports four variants (primary/outline/ghost/destructive), four sizes, an isLoading spinner, optional left/right icons, and a fractal-noise SVG filter that textures the overlay.",
+ "design_language": "Neutral-950 base with white overlay for primary, red-600 for destructive, transparent with neutral-100/900 for ghost — bold uppercase tracking-widest type, rounded-full shape, and a 100px-radius circle clip-path that follows the cursor. A 20% opacity fractal-noise mix-blend-overlay layer adds grit to the overlay.",
+ "aesthetic": "interactive button with magnetic pull + eclipse colour inversion spotlight",
+ "components_breakdown": [
+  "EclipseButton: forwardRef motion.button with magnetic pull, eclipse clip-path overlay, fractal-noise SVG filter, loading spinner, four variants, four sizes, and optional left/right icons"
+ ],
+ "key_features": [
+  "Magnetic pull effect via useMotionValue + useSpring + useTransform (0.15 multiplier dampens the offset)",
+  "Eclipse clip-path circle (100px radius) follows the cursor over an inverted-colour overlay layer",
+  "Fractal-noise SVG filter (feTurbulence + feColorMatrix) textures the overlay at 20% opacity with mix-blend-overlay",
+  "Letter-spacing and scale animation on hover (0.05em + 1.02x) with a cubic-bezier [0.16,1,0.3,1] ease",
+  "Four variants: primary, outline, ghost, destructive (each with base + overlay colours)",
+  "Four sizes: default, sm, lg, icon",
+  "Loading state shows a Loader2 spinner and disables interaction",
+  "whileTap scale 0.95 micro-interaction"
+ ],
+ "interactions": [
+  "Mouse move updates the magnetic offset and the eclipse clip-path centre",
+  "Mouse enter expands the eclipse circle from 0px to 100px radius",
+  "Mouse leave collapses the circle back to 0px and resets the magnetic offset",
+  "Click triggers onClick (suppressed when disabled or loading)"
+ ],
+ "when_to_use": [
+  "Hero CTAs that need a striking hover effect",
+  "Marketing pages where the button itself is a micro-interaction",
+  "Form submit buttons that should still feel responsive during loading",
+  "Anywhere a magnetic cursor pull fits the brand"
+ ],
+ "when_not_to_use": [
+  "Touch-first mobile (mouse move won't fire reliably)",
+  "Performance-constrained pages (multiple spring + filter effects per button)",
+  "Accessibility-critical buttons where the colour inversion may reduce contrast"
+ ],
+ "accessibility_notes": "The overlay layer is marked aria-hidden='true'. The button has focus-visible:ring styling. The magnetic offset uses transform which can be disorienting for users with vestibular sensitivities — consider respecting prefers-reduced-motion.",
+ "customization_guide": "Pass `text`, `variant` (primary/outline/ghost/destructive), `size` (default/sm/lg/icon), `isLoading`, `leftIcon`, `rightIcon`, plus standard button props. The 100px eclipse radius, 0.15 magnetic multiplier, and noise filter are hard-coded — edit the source to change. Variant colours come from neutral-950/white/red-600 Tailwind utilities.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 217,
+ "tags": [
+  "button",
+  "motion",
+  "framer-motion",
+  "magnetic",
+  "clip-path",
+  "hover-animation",
+  "shadcn",
+  "loading-state",
+  "micro-interaction",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [
+  {
+   "uid": "iamsatish4564/iamsatish4564__eclipse-button__loading-state",
+   "author": "iamsatish4564",
+   "name": "eclipse-button",
+   "slug": "eclipse-button",
+   "url": "https://21st.dev/@iamsatish4564/components/eclipse-button/loading-state",
+   "downloads": 7,
+   "likes": 0,
+   "bookmarks": 3
+  },
+  {
+   "uid": "iamsatish4564/iamsatish4564__eclipse-button__sizes",
+   "author": "iamsatish4564",
+   "name": "eclipse-button",
+   "slug": "eclipse-button",
+   "url": "https://21st.dev/@iamsatish4564/components/eclipse-button/sizes",
+   "downloads": 7,
+   "likes": 0,
+   "bookmarks": 0
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

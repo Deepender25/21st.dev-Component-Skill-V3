@@ -1,0 +1,92 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/warp-drive-shader",
+ "name": "warp-drive-shader",
+ "slug": "warp-drive-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__warp-drive-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/warp-drive-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Fixed full-viewport Three.js background with a fragment shader that renders a chromatic-aberration warp-tunnel: three RGB channels fractal-power rings (pow(fract(0.5/length(uv ± offset) + t*2), 15)) offset by 0.01 to create a starfield-speed effect. The tunnel center follows the cursor.",
+ "design_language": "Sci-fi warp-drive aesthetic with a chromatic-aberration tunnel — R, G and B channels are computed at slightly offset UVs (±0.01) so the rings split into rainbow fringes. The pow(..., 15) sharpening creates thin racing streaks, while smoothstep(0.0, 0.1, r) fades the very center to avoid blowout. The tunnel recenters on the cursor via uv -= mouse.",
+ "aesthetic": "Chromatic-aberration warp-tunnel shader with cursor-following center.",
+ "components_breakdown": [
+  "WarpDriveShader — full-viewport Three.js plane with a fragment shader rendering RGB-split tunnel rings, cursor-recentering and center fade; full cleanup on unmount"
+ ],
+ "key_features": [
+  "RGB-split chromatic aberration via per-channel UV offset (±0.01)",
+  "pow(fract(0.5/length(uv) + t*2), 15) ring pattern for thin racing streaks",
+  "Cursor-recentering via uv -= mouse so the tunnel follows the cursor",
+  "Center fade via smoothstep(0.0, 0.1, r) to avoid blowout",
+  "Proper Three.js disposal (renderer, material, geometry, animation loop)"
+ ],
+ "interactions": [
+  "Mousemove updates the iMouse uniform, shifting the tunnel center",
+  "Window resize updates renderer size and iResolution uniform"
+ ],
+ "when_to_use": [
+  "Sci-fi or space-travel hero backdrops",
+  "Game launch or trailer pages wanting a hyperspace motif",
+  "Synthwave / retro-futurist marketing sites",
+  "Portfolio pieces showcasing chromatic-aberration shader craft"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices where continuous fragment work is too costly",
+  "Light or editorial sites that clash with the high-contrast streaks",
+  "Accessibility-critical contexts (no pause control)"
+ ],
+ "accessibility_notes": "The container carries aria-label='Warp Drive animated background' and pointerEvents:none, but the shader cannot be paused and prefers-reduced-motion is not honored. The high-contrast flickering streaks may be uncomfortable for photosensitive users.",
+ "customization_guide": "RGB offset (0.01), ring sharpness (pow 15), time multiplier (0.5) and center fade range (0.0-0.1) are inline constants in the fragmentShader string. The container is fixed full-viewport with zIndex:-1; change those style values to embed it inline rather than as a fixed backdrop.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 139,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "webgl",
+  "warp-drive",
+  "tunnel",
+  "chromatic-aberration",
+  "interactive",
+  "dark-mode",
+  "generative"
+ ],
+ "similar_components": [
+  "dhileepkumargm/hyperdrive-hero",
+  "dhileepkumargm/spiral-shader",
+  "dhileepkumargm/neno-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

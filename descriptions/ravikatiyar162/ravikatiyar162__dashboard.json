@@ -1,0 +1,82 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/dashboard",
+ "name": "dashboard",
+ "slug": "dashboard",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__dashboard.tsx",
+ "url": "https://21st.dev/@ravikatiyar162/dashboard",
+ "preview_url": "https://cdn.21st.dev/ravikatiyar162/dashboard/default/preview.1758173182268.png",
+ "video_url": "https://cdn.21st.dev/ravikatiyar162/dashboard/default/video.1758173182268.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 19,
+ "likes": 0,
+ "bookmarks": 80,
+ "created_at": "2025-09-19T11:26:22.268",
+ "original_prompt": null,
+ "what_it_does": "A StorageCard dashboard widget that renders a title with a 'See All' link, a horizontal segmented progress bar where each storage category animates its width to its percentage of the total, a legend with colored dots and a 'used/total' label, an optional yellow alert message, and an application list inside a bordered container where each app row has icon, name, size and a chevron. Used storage is summed via useMemo.",
+ "design_language": "macOS-style storage management card with hairline borders, muted secondary track, primary/multi-color segments separated by 2px card-color gutters, a yellow-tinted alert strip and an inset list of apps with hover backgrounds. Colors are token-driven (bg-secondary, text-muted-foreground, etc.).",
+ "aesthetic": "System settings / storage analyzer widget.",
+ "components_breakdown": [
+  "StorageCard: forwardRef shadcn Card composing header with See All link, animated segmented storage bar, legend, alert message and an applications list with chevron rows"
+ ],
+ "key_features": [
+  "Animated segmented progress bar with staggered ease-out segment growth",
+  "Used storage auto-summed from categories via useMemo",
+  "Color-coded legend with category dots",
+  "Optional alertMessage in a yellow-tinted box (light + dark variants)",
+  "Accessible role='progressbar' with aria-valuenow/min/max",
+  "App list rows with hover background and chevron affordance"
+ ],
+ "interactions": [
+  "Mount: each segment grows from 0% to its percentage with a 0.1s stagger",
+  "Hover app row: subtle muted background",
+  "Click 'See All' link: navigates to seeAllHref (defaults to #)",
+  "Click app row: navigates to # (placeholder)"
+ ],
+ "when_to_use": [
+  "Cloud storage / device storage settings",
+  "Admin dashboards showing storage breakdown by category",
+  "App management panels with per-app usage",
+  "Mobile device settings clones"
+ ],
+ "when_not_to_use": [
+  "Network or bandwidth dashboards (the metaphor is storage)",
+  "Read-only reports where animation is unnecessary"
+ ],
+ "accessibility_notes": "The progress bar uses role='progressbar' with aria-valuenow/min/max and an aria-label. App rows are anchors so they are keyboard navigable; the alert is text-only so it is read by screen readers.",
+ "customization_guide": "Pass `title`, `totalStorage` (GB), an array of `categories` with {name,size,color}, an array of `applications` with {name,size,icon}, optional `alertMessage` and `seeAllHref`. The category color uses any Tailwind bg-* class string. App links are currently # placeholders — wire them to real routes.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 147,
+ "tags": [
+  "card",
+  "dashboard",
+  "storage",
+  "progress-bar",
+  "framer-motion",
+  "lucide-react",
+  "shadcn",
+  "settings",
+  "system-app",
+  "analytics"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

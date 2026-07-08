@@ -1,0 +1,84 @@
+{
+ "uid": "pate1kiran/components/pate1kiran/progressive-blur-modal",
+ "name": "progressive-blur-modal",
+ "slug": "progressive-blur-modal",
+ "author": "pate1kiran",
+ "source_path": "components/pate1kiran/pate1kiran__progressive-blur-modal.tsx",
+ "url": "https://21st.dev/@pate1kiran/components/progressive-blur-modal",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an Apple Music-style album page (Cowboy Carter) with a track list where clicking a song slides a song-detail modal up from the bottom with credits and editorial copy, and a separate artist modal expands over the content. A blurred duplicate of the album cover sits behind the layout and an 8-layer gradient blur scrim overlays the modals for a progressive depth-of-field effect.",
+ "design_language": "Editorial music app aesthetic with a hero album cover, blurred backdrop duplicate, song rows with bold/typography hierarchy, and modals that use translateY transforms over a multi-layer radial gradient blur. Icons are inline SVGs with white fill and reduced opacity for a soft, content-first feel.",
+ "aesthetic": "Apple Music-inspired progressive blur UI",
+ "components_breakdown": [
+  "MusicPlayerUI: main component managing artist/song modal active state and song modal transform",
+  "MoreOptionsIcon, AddIcon, EditIcon, MusicIcon: inline SVG icon components",
+  "GradientBlur: 8 stacked divs forming a progressive blur scrim over the modals",
+  "Photo wrapper: main album image plus a blurred (brightness 1.5, saturate 1, blur 48px) duplicate behind",
+  "Song modal: absolutely positioned modal whose top and translateY are computed from songOpenRef position",
+  "Artist modal: full overlay with toggle, photo, info and gradient blur"
+ ],
+ "key_features": [
+  "Song modal opens by translating up by a computed distance so it ends near the viewport bottom",
+  "Artist modal toggles open/closed with a plus-icon rotate affordance",
+  "Blurred backdrop duplicate of the album cover creates a depth-of-field effect",
+  "GradientBlur component stacks 8 divs for progressive blur scrim",
+  "Resize listener recomputes song modal position on viewport changes",
+  "anyModalActive flag gates a content 'active' class for blurring underlying content"
+ ],
+ "interactions": [
+  "Click song row opens the song modal sliding up",
+  "Click add/close icon in song modal closes it via translateY reset",
+  "Click toggle in artist modal opens/closes the artist overlay",
+  "Hover and press states are CSS-driven via external classes"
+ ],
+ "when_to_use": [
+  "Music or media player UIs needing detail modals with progressive blur",
+  "Editorial album or article layouts with song/track breakdowns",
+  "Anywhere an Apple-Music-style depth-of-field reveal fits"
+ ],
+ "when_not_to_use": [
+  "Generic dashboards where the music metaphor is forced",
+  "Apps without a design system for the gradient-blur CSS (the component relies on external classes)",
+  "Strict accessibility contexts (modals lack focus traps and ARIA roles)"
+ ],
+ "accessibility_notes": "Modals are not marked role='dialog' or aria-modal, and there is no focus trap or Escape handling. Click handlers on divs (song rows) are not keyboard accessible. The component would need ARIA wiring and focus management to be production-accessible.",
+ "customization_guide": "Swap the album cover URL, song list, artist info and editorial copy inline. Modal animation distances (e.g. 390px subtracted in handleSongOpen) and the GradientBlur layer count (8) are constants to retune. All visual styling lives in external CSS classes (content, song, modal, gradient-blur, etc.).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 176,
+ "tags": [
+  "modal",
+  "music-player",
+  "apple-music",
+  "progressive-blur",
+  "editorial",
+  "media",
+  "blur",
+  "gradient",
+  "detail-view",
+  "ui-showcase"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

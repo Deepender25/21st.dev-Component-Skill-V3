@@ -1,0 +1,96 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/terminal-control-section-animated",
+ "name": "terminal-control-section-animated",
+ "slug": "terminal-control-section-animated",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__terminal-control-section-animated.tsx",
+ "url": "https://21st.dev/@thanh/components/terminal-control-section-animated",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/terminal-control-section-animated/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/terminal-control-section-animated/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 437,
+ "likes": 0,
+ "bookmarks": 660,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a terminal-control marketing section with 3 bullet tabs (ArrowUp/Down/Home/End keyboard nav) and an animated code-diff panel",
+ "what_it_does": "Renders a two-column marketing section: left has 3 bullet tabs (Review agent edits, Steer in real-time, Set your own rules) with shared-layout active background and ArrowUp/Down/Home/End keyboard navigation; right shows an animated code-diff panel (fileTag, +added/-removed badges, per-line stagger entrance) that cross-fades when the active tab changes. The active tab background uses framer-motion layoutId for a smooth slide between tabs.",
+ "design_language": "Clean dev-tool marketing aesthetic with zinc palette, badge components (white/70 dark:zinc-800/70), emerald-500/10 added lines, rose-500/10 removed lines, and an indigo/fuchsia/cyan blurred decorative blob in the background. Typography uses 3xl/4xl semibold headings and 12px mono code lines. Dark mode supported throughout.",
+ "aesthetic": "Dev-tool marketing section with bullet tabs, animated code-diff panel, and keyboard navigation.",
+ "components_breakdown": [
+  "TerminalControlSectionAnimated (named export) — top-level section with active state, decorative bg blob, bullet tab list, and code-diff panel",
+  "Badge — pill component for +added/-removed counts",
+  "CodeDiff — per-tab diff panel with fileTag header, +N/-N badges, and staggered line entrance",
+  "containerVariants / lineVariants — framer-motion variants for staggered line reveal"
+ ],
+ "key_features": [
+  "3 bullet tabs with role='tab' / role='tablist' / aria-selected semantics",
+  "ArrowUp/ArrowDown/Home/End keyboard navigation on the tablist (onKeyDown handler)",
+  "Shared-layout active background via motion.span layoutId='activeTabBg' with spring (bounce 0.22, duration 0.48)",
+  "Animated code-diff panel with AnimatePresence mode='wait' and key={active} for cross-fade",
+  "Per-line staggered entrance: containerVariants (staggerChildren 0.04, delayChildren 0.06) + lineVariants (opacity 0→1, y 4→0)",
+  "Per-line styling by kind: normal='', added=bg-emerald-500/10, removed=bg-rose-500/10, comment=text-zinc-500 italic, gap=opacity-0 h-3",
+  "Code-diff panel header with fileTag badge and +added/-removed Badge components",
+  "Footer hint bar: 'a to keep · z to undo · ← → to switch files'",
+  "Dark mode supported throughout (dark:bg-zinc-900, dark:border-zinc-800, etc.)",
+  "Decorative background blob: indigo/fuchsia/cyan gradient blur-3xl, aria-hidden, pointer-events-none",
+  "aria-live='polite' on the tabpanel for screen-reader announcements"
+ ],
+ "interactions": [
+  "Click a bullet tab — sets active, slides shared-layout background, cross-fades the diff panel",
+  "ArrowDown — moves to next tab (clamped to last)",
+  "ArrowUp — moves to previous tab (clamped to 0)",
+  "Home — jumps to first tab",
+  "End — jumps to last tab"
+ ],
+ "when_to_use": [
+  "Dev-tool marketing sections showcasing terminal/CLI features",
+  "Product pages that want to alternate between bullet copy and code previews",
+  "Anywhere a tabbed diff/code showcase with keyboard nav fits",
+  "Apps targeting developers who expect keyboard shortcuts"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion installed",
+  "Pages where the dev-tool aesthetic doesn't fit the brand",
+  "Use cases needing more than 3 tabs (the items array is hardcoded)",
+  "Mobile-only contexts — keyboard nav is moot on touch, but the layout still works"
+ ],
+ "accessibility_notes": "Excellent a11y: role='tablist' / role='tab' / role='tabpanel' / aria-selected / aria-live='polite' / aria-label on tabpanel / keyboard nav (ArrowUp/Down/Home/End) / role='group' aria-label on diff body. The decorative bg blob is aria-hidden. The button is a real <button> with onClick. The diff lines have role='group' for screen readers. This is a model implementation.",
+ "customization_guide": "Edit the `items` array (title, desc, diff) for your own bullets and code blocks. Each DiffBlock has fileTag, added, removed, and lines (array of {ln, text, kind}). The kind can be 'normal', 'added', 'removed', 'comment', or 'gap'. Adjust the containerVariants stagger (0.04) and lineVariants duration (0.2) for different reveal speeds. The shared-layout spring (bounce 0.22, duration 0.48) can be tuned.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 281,
+ "tags": [
+  "tabs",
+  "code-diff",
+  "marketing",
+  "dev-tools",
+  "keyboard",
+  "framer-motion",
+  "shared-layout",
+  "tailwind",
+  "dark-mode",
+  "accessibility"
+ ],
+ "similar_components": [
+  "minhxthanh/slide-tabs",
+  "minhxthanh/animated-feature-carousel",
+  "minhxthanh/interactive-scrolling-story-component"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

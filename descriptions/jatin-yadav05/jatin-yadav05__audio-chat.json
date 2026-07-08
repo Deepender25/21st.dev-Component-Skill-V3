@@ -1,0 +1,95 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/audio-chat",
+ "name": "audio-chat",
+ "slug": "audio-chat",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__audio-chat.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/audio-chat",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a Discord-style voice chat widget that starts as a compact 268x60 pill with an audio-wave icon, four overlapping participant avatars, and a '+3' expand chevron. Clicking expands to a 360x420 rounded card with a 'Voice Chat' header, two-row avatar grid (7 participants) with names below each, speaking indicators on active talkers, a 'Join Now' button, and helper text. Participants animate from collapsed positions to expanded grid positions with staggered delays.",
+ "design_language": "Soft-UI chat widget with rounded pill (collapsed) → rounded-24 card (expanded) morph, backdrop shadow-xl, hairline border, and monochrome participant avatars with ring-2.5 ring-background. Speaking indicators use three vertical bars with staggered wave keyframes (0.5s with 0/0.1/0.2s delays).",
+ "aesthetic": "Discord-style voice chat widget with expand morph.",
+ "components_breakdown": [
+  "VoiceChat (named export): main widget with isExpanded state",
+  "AudioWaveIcon: 40x40 foreground circle with three animated wave bars (collapsed only)",
+  "SpeakingIndicator: small badge with three wave bars attached to active talkers (expanded only)",
+  "Participant avatar: ring-bordered circle that morphs from pill position to grid position",
+  "Header (expanded): 'Voice Chat' title + close X button",
+  "+3 counter (collapsed only): ChevronDown + count",
+  "Join button (expanded): full-width foreground CTA",
+  "Helper text (expanded): 'Mic will be muted initially.'",
+  "Global CSS keyframes: wave animation for the audio bars"
+ ],
+ "key_features": [
+  "Pill (268x60) → card (360x420) morph with cubic-bezier(0.32,0.72,0,1) easing",
+  "Avatar position morph from overlapping pill row to 2-row grid via getAvatarPosition",
+  "Staggered transition delays per participant (index * 30ms expand, (6-index) * 20ms collapse)",
+  "Three-bar wave keyframes (0.5s with 0.1s stagger) for audio visualization",
+  "Speaking indicators on participants with isSpeaking flag",
+  "+3 counter for hidden participants when collapsed",
+  "Join Now button and helper text in expanded view",
+  "Hardcoded 7 participants with Vercel blob avatars"
+ ],
+ "interactions": [
+  "Click collapsed pill: expands to card with staggered participant reveal",
+  "Click X (expanded): collapses back to pill",
+  "Hover collapsed: shadow deepens"
+ ],
+ "when_to_use": [
+  "Voice chat join widgets in social or collaboration apps",
+  "Discord/Slack-style voice channel invitations",
+  "Compact-to-expanded widget patterns"
+ ],
+ "when_not_to_use": [
+  "Production voice chat (no real audio integration)",
+  "Apps requiring actual participant management (hardcoded list)",
+  "Mobile contexts where 360x420 expanded card may not fit"
+ ],
+ "accessibility_notes": "Collapsed pill is a div with onClick but no button role. Expanded close X is a real button. Avatars have alt text. No focus management or aria-expanded state. Keyboard users cannot expand the widget.",
+ "customization_guide": "Replace the participants array with your own {id, name, avatar, isSpeaking} entries. Collapsed/expanded dimensions (268/360, 60/420) and avatar sizes (44/56) are constants at the top. The wave keyframes are defined in a styled-jsx global style block. Grid layout (3 cols, 2 rows) is in getAvatarPosition.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 279,
+ "tags": [
+  "voice-chat",
+  "audio",
+  "widget",
+  "expand",
+  "pill",
+  "discord",
+  "participants",
+  "speaking-indicator",
+  "wave-animation",
+  "interactive",
+  "social",
+  "click-animation"
+ ],
+ "similar_components": [
+  "jatin-yadav05/animated-ai-chat",
+  "jatin-yadav05/quick-look-overlay"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

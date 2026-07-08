@@ -1,0 +1,91 @@
+{
+ "uid": "rahil1202/components/rahil1202/text-scrammble",
+ "name": "text-scrammble",
+ "slug": "text-scrammble",
+ "author": "rahil1202",
+ "source_path": "components/rahil1202/rahil1202__text-scrammble.tsx",
+ "url": "https://21st.dev/@rahil1202/components/text-scrammble",
+ "preview_url": "https://cdn.21st.dev/rahil1202/text-scrammble/default/preview.1782988323423.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 14,
+ "created_at": "2026-06-30T06:39:18.835769",
+ "original_prompt": "Pre-built text animation components — TextScramble cycles through phrases with character-scramble transition.",
+ "what_it_does": "A text scramble effect that cycles through an array of phrases, transitioning each by scrambling characters between the old and new text. Each character position has a random start/end frame; before its start it shows the old char, between start and end it shows random dud chars (28% chance to re-roll each frame), and after end it shows the new char. Loops forever by default with a pauseMs gap between phrases.",
+ "design_language": "Classic 'decoder' / 'hacker' text scramble — dud characters from a symbol set (!<>-_\\/[]{}—=+*^?#________) are styled with a separate dudClass (default text-white/40) so they read as 'scrambling'. The text container reserves minHeight:1em to prevent layout shift between phrases of different lengths.",
+ "aesthetic": "Cycling text scramble effect with hacker-style dud characters.",
+ "components_breakdown": [
+  "TextScramble (named + default export) — animates through phrases with character scramble",
+  "setText — internal Promise that builds a queue of {from, to, start, end, char} per position and resolves when complete",
+  "Helpers: randomChar, cancelAnimationFrameSafe, wait, escapeHtml"
+ ],
+ "key_features": [
+  "Cycles through phrases array with scramble transitions",
+  "Per-character random start/end frames for organic feel",
+  "Dud characters re-roll with 28% probability per frame",
+  "Dud character set configurable via chars prop (default !<>-_\\/[]{}—=+*^?#________)",
+  "Dud styling separate via dudClass (default text-white/40)",
+  "pauseMs gap between phrases (default 800ms)",
+  "loop (default true) — set false to play once",
+  "autoStart (default true)",
+  "onPhraseComplete callback fires after each phrase settles",
+  "HTML-escapes dud characters to prevent injection",
+  "minHeight:1em prevents layout shift between phrases"
+ ],
+ "interactions": [
+  "On mount (if autoStart): begins cycling through phrases",
+  "Each phrase: scrambles per-char with random duds, then settles, then waits pauseMs, then advances"
+ ],
+ "when_to_use": [
+  "Hero headlines that rotate through value propositions",
+  "Terminal / hacker themed UIs",
+  "Anywhere a 'decoding' text effect adds personality",
+  "Status messages or rotating taglines"
+ ],
+ "when_not_to_use": [
+  "Static text (overkill — use plain text)",
+  "Apps where rapid character changes would trigger vestibular issues (no reduced-motion guard)",
+  "Long phrases (scramble duration scales with phrase length)"
+ ],
+ "accessibility_notes": "The live text container uses innerHTML with escaped dud chars. Screen readers may announce the dud characters as they change — wrap in aria-live='off' or aria-hidden if purely decorative. No prefers-reduced-motion guard. The text content is in a div (not heading) — wrap in semantic element if it's a heading.",
+ "customization_guide": "phrases (string[]), chars, pauseMs (default 800), autoStart (default true), loop (default true), textClass (default 'text-3xl font-semibold text-white'), dudClass (default 'text-white/40'), onPhraseComplete are props. The dud char set is configurable — pass a custom string for different scramble glyphs. lineHeight is hard-coded at 1.15.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 159,
+ "tags": [
+  "text-animation",
+  "scramble",
+  "decoder",
+  "terminal",
+  "hacker",
+  "tailwind",
+  "creative",
+  "animated",
+  "marketing",
+  "hero",
+  "tagline",
+  "cycling"
+ ],
+ "similar_components": [
+  "rahil1202/scroll-hero-section",
+  "rahil1202/aurora-flux",
+  "rahil1202/retro-dvd-tv"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

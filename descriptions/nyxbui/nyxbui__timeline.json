@@ -1,0 +1,91 @@
+{
+ "uid": "nyxbui/components/nyxbui/timeline",
+ "name": "Timeline",
+ "slug": "timeline",
+ "author": "nyxbui",
+ "source_path": "components/nyxbui/nyxbui__timeline.tsx",
+ "url": "https://21st.dev/@nyxbui/components/timeline",
+ "preview_url": "https://cdn.21st.dev/nyxbui/timeline/default/preview.1760530951773.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-17T17:37:31.057678",
+ "original_prompt": null,
+ "what_it_does": "A composable vertical Timeline component with three positions (left/right/center), dot status variants (default/current/done/error/custom), heading with primary/secondary variants, content with side alignment, and a vertical separator line. Built with cva variants and lucide-react icons (Check, Circle, X).",
+ "design_language": "shadcn-style vertical timeline using CSS grid layout ([&>li]:grid-cols-[0_min-content_1fr] for left position). Dots use rounded-full border with current/done/error/custom status variants controlling icon visibility via descendant selectors.",
+ "aesthetic": "minimalist vertical timeline with status-aware dots",
+ "components_breakdown": [
+  "Timeline: root <ul> with cva position variants (left/right/center) controlling grid-cols",
+  "TimelineItem: <li> with status variant (done/default) controlling text color",
+  "TimelineDot: dot with status variants (default/current/done/error/custom) showing Circle/Check/X/customIcon",
+  "TimelineContent: positioned content with side variants (left/right)",
+  "TimelineHeading: heading with side + variant (primary/secondary) controlling text size/weight",
+  "TimelineLine: vertical separator <hr> with done state controlling bg-primary/bg-muted"
+ ],
+ "key_features": [
+  "Three positions: left (dot in middle column), right (mirrored), center (dual-column with content on both sides)",
+  "Five dot statuses: default (empty), current (filled circle), done (Check icon on primary bg), error (X icon on destructive bg), custom (customIcon prop)",
+  "Status uses CSS descendant selectors: e.g., '[&>.lucide-check]:text-background' shows only the check icon when done",
+  "Heading has primary (text-base font-medium text-primary) and secondary (text-sm font-light text-muted-foreground) variants",
+  "TimelineLine uses role='separator' aria-orientation='vertical'",
+  "TimelineHeading uses role='heading' aria-level={2 or 3} based on variant",
+  "Composable: Timeline + TimelineItem + TimelineDot + TimelineHeading + TimelineContent + TimelineLine"
+ ],
+ "interactions": [
+  "Pure display component — no click handlers",
+  "Status changes drive dot icon visibility via CSS",
+  "Line done prop controls bg-primary (done) vs bg-muted (not done)"
+ ],
+ "when_to_use": [
+  "Order history / shipment tracking timelines",
+  "Activity feeds / audit logs",
+  "Process status displays (e.g., application stages)",
+  "Project milestone vertical displays"
+ ],
+ "when_not_to_use": [
+  "Horizontal timelines (this is vertical-only)",
+  "Apps without class-variance-authority and lucide-react installed",
+  "Interactive timelines needing click navigation (this is display-only)"
+ ],
+ "accessibility_notes": "TimelineHeading has role='heading' with aria-level (2 for primary, 3 for secondary). TimelineLine has role='separator' aria-orientation='vertical'. TimelineDot has role='status'. However, dot icons may not have proper aria-labels for screen readers.",
+ "customization_guide": "Compose as: <Timeline positions='left'><TimelineItem><TimelineHeading>...</TimelineHeading><TimelineDot status='done'/><TimelineLine/><TimelineContent>...</TimelineContent></TimelineItem></Timeline>. Pass customIcon to TimelineDot for custom status. Override cva variants by extending timelineVariants/timelineItemVariants/timelineDotVariants.",
+ "dependencies": {
+  "runtime": [
+   "class-variance-authority",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 209,
+ "tags": [
+  "timeline",
+  "vertical",
+  "shadcn",
+  "cva",
+  "lucide-react",
+  "dark-mode",
+  "tailwind",
+  "composable",
+  "status-variants",
+  "accessible"
+ ],
+ "similar_components": [
+  "nayan_radadiya6/timeline-rail",
+  "ncdai/work-experience"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

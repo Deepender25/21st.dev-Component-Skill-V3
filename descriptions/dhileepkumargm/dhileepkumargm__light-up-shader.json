@@ -1,0 +1,125 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/light-up-shader",
+ "name": "light-up-shader",
+ "slug": "light-up-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__light-up-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/light-up-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Interactive Three.js shader that renders a 20-iteration starfield pattern via per-iteration rotation matrices and a fract-based coord field, with three React state-driven palettes (default, blue for active reminders, green for upcoming reminders) and a center-radial dimming mask. Three demo buttons at the bottom toggle the palette state and dimming.",
+ "design_language": "Generative starfield aesthetic with 20 iterations of rotation matrices (R, R2) applied to a fract-based coord field, producing a kaleidoscopic star pattern. The intensity formula (1e-3 / length * (cos(p.y/0.1 + vec4(0,1,2,3)) + 1)) creates thin bright points. Three state palettes — default white, blue for active reminders, green for upcoming — let the visual mood reflect app state, with a center-radial dimming mask for foreground legibility.",
+ "aesthetic": "Kaleidoscopic starfield shader with state-driven palette swapping.",
+ "components_breakdown": [
+  "InteractiveStarfieldShader — fixed full-viewport Three.js plane with a 20-iteration starfield fragment shader, three palette branches, center dimming, and a demo control panel with three toggle buttons"
+ ],
+ "key_features": [
+  "20-iteration loop with per-iteration rotation matrices R and R2",
+  "Fract-based coord field (fract(coord * R2) - 0.5) for kaleidoscopic tiling",
+  "Star intensity via 1e-3 / length * (cos(p.y/0.1 + vec4(0,1,2,3)) + 1)",
+  "Three palette branches: default white, blue (active reminders), green (upcoming reminders)",
+  "Center-radial dimming mask (smoothstep from radius*0.3 to radius*0.5), toggleable",
+  "Three demo buttons that toggle state and reflect active palette via background color",
+  "WebGL-unsupported fallback message",
+  "Proper Three.js disposal and listener cleanup"
+ ],
+ "interactions": [
+  "Clicking 'Active Reminders' shifts the palette toward blue",
+  "Clicking 'Upcoming Reminders' shifts the palette toward green",
+  "Clicking 'Disable Dimming' toggles the center-radial dimming mask",
+  "Window resize updates renderer size and iResolution uniform"
+ ],
+ "when_to_use": [
+  "Reminder or notification apps that want ambient state visualization",
+  "Calendar or focus apps where color should hint at activity",
+  "Demo / showcase pages for shader-driven reactive backgrounds",
+  "Lock-screen-style backdrops behind glassmorphic UI"
+ ],
+ "when_not_to_use": [
+  "Production pages — the demo control panel is hardcoded inline",
+  "Performance-constrained devices where 20-iteration fragment work is too costly",
+  "Accessibility-critical contexts where unpauseable motion is a concern"
+ ],
+ "accessibility_notes": "The container carries aria-label='Interactive starfield animation' and the demo buttons are keyboard-focusable, but the shader cannot be paused and prefers-reduced-motion is not honored. Button state is conveyed only by background color, so add aria-pressed for screen readers.",
+ "customization_guide": "The three palette branches (default/blue/green) live inline in the fragmentShader string. The dimming radius (0.3-0.5 of min(iResolution)) and iteration count (20) are easy to tune. To remove the demo panel, delete the inline-styled control div and wire the state externally via props.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 238,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "webgl",
+  "starfield",
+  "kaleidoscopic",
+  "reactive",
+  "interactive",
+  "dark-mode",
+  "generative"
+ ],
+ "similar_components": [
+  "dhileepkumargm/flowing-waves-shader",
+  "dhileepkumargm/neno-shader",
+  "dhileepkumargm/liquid-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#007bff",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#28a745",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#dc3545",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(0.2,0.4,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.2,1.0,0.4)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#007bff, #28a745, #dc3545). Find/replace in source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 5
+ }
+}

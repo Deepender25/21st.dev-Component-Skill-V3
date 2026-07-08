@@ -1,0 +1,85 @@
+{
+ "uid": "phucbm/components/phucbm/moving-border",
+ "name": "moving-border",
+ "slug": "moving-border",
+ "author": "phucbm",
+ "source_path": "components/phucbm/phucbm__moving-border.tsx",
+ "url": "https://21st.dev/@phucbm/components/moving-border",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a wrapper that animates a small gradient dot along the perimeter of its content (rounded rectangle or perfect circle) using GSAP MotionPathPlugin, creating a moving glow border. The dot follows a generated path of coordinates and can also cycle through multiple colors via a CSS variable. A ResizeObserver re-creates the path when the wrapper size changes.",
+ "design_language": "Subtle accent border effect using a single radial-gradient dot (default blue #355bd2) traveling the wrapper's perimeter with optional color cycling. The inner content sits on a white background with rounded corners matching the wrapper's effective radius.",
+ "aesthetic": "Animated moving gradient border",
+ "components_breakdown": [
+  "MovingBorder: forwardRef-style component holding scope ref and useGSAP callback",
+  "updateAnimation: builds a path of points (rounded-rect corners or 64-point circle) and runs a gsap motionPath timeline",
+  "setupColorAnimation: sets the --color CSS var and, for multi-color, runs a gsap timeline cycling colors",
+  "ResizeObserver: re-runs updateAnimation when wrapper size changes",
+  "moving-gradient div: 1px-wide aspect-square dot containing a centered radial-gradient circle of gradientWidth (default borderWidth*10)",
+  "inner div: bg-white rounded content layer with z-30"
+ ],
+ "key_features": [
+  "Path generation supports rounded-rectangle (8 corner points) or perfect circle (64-point array) via isCircle prop",
+  "GSAP MotionPathPlugin animates the dot along the path with curviness 1.5 (rect) or 1 (circle), repeat -1",
+  "Multi-color mode cycles through colors array via gsap timeline animating --color CSS var",
+  "gradientWidth defaults to borderWidth * 10 for a soft glow falloff",
+  "ResizeObserver re-creates path on size change; cleanup kills timelines and disconnects observer",
+  "Wrapper padding equals borderWidth so the dot travels exactly on the border"
+ ],
+ "interactions": [
+  "Pure auto-animation; no user input",
+  "External code can change props (colors, duration, radius, isCircle) to re-run animations"
+ ],
+ "when_to_use": [
+  "CTA buttons or cards wanting a subtle animated border accent",
+  "Hero badges or featured tiles that should draw the eye",
+  "Anywhere a moving glow border fits the brand without being loud"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages with many such borders (each runs its own gsap timeline + ResizeObserver)",
+  "Apps without GSAP Club (MotionPathPlugin is a premium plugin)",
+  "Contexts where a static border suffices"
+ ],
+ "accessibility_notes": "The effect is purely decorative; the moving dot is a div with no semantic role. The inner content is rendered as-passed so accessibility depends on the children. No prefers-reduced-motion guard, so motion-sensitive users still see the animation.",
+ "customization_guide": "Props: children, className, outerClassName, borderWidth (1), radius (15), gradientWidth (borderWidth*10), duration (3s), colors (['#355bd2']), isCircle (false). The inner div is bg-white by default — change for dark themes. The path curviness (1.5 vs 1) is hardcoded in updateAnimation; adjust for different motion feel.",
+ "dependencies": {
+  "runtime": [
+   "gsap",
+   "@gsap/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 204,
+ "tags": [
+  "border",
+  "animation",
+  "gsap",
+  "motion-path",
+  "gradient",
+  "accent",
+  "cta",
+  "card",
+  "decorative",
+  "glow"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

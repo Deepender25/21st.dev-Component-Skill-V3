@@ -1,0 +1,91 @@
+{
+ "uid": "koustubhayadiyala36/components/koustubhayadiyala36/otp-input",
+ "name": "otp-input",
+ "slug": "otp-input",
+ "author": "koustubhayadiyala36",
+ "source_path": "components/koustubhayadiyala36/koustubhayadiyala36__otp-input.tsx",
+ "url": "https://21st.dev/@koustubhayadiyala36/otp-input",
+ "preview_url": "https://cdn.21st.dev/koustubhayadiyala36/otp-input/default/preview.1772350212350.png",
+ "video_url": "https://cdn.21st.dev/koustubhayadiyala36/otp-input/default/video.1772350212350.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 3,
+ "created_at": "2026-03-01T07:30:21.441902",
+ "original_prompt": "otp  input right and wrong UI",
+ "what_it_does": "A controlled one-time-passcode input rendered as N separate digit boxes (default 6) with auto-advance on entry, auto-retreat on Backspace, arrow-key navigation, and paste support that fills multiple boxes at once. An error state triggers a horizontal shake animation, and a valid state triggers a brief scale pulse. The value is exposed as a single string to the parent via onChange.",
+ "design_language": "Shadcn tokens (input, ring, red-500, green-500) with large 12x14 digit boxes, 2px borders that turn red or green based on state, and centered bold text. Focus rings use ring-offset for clear keyboard visibility.",
+ "aesthetic": "Auth flow OTP screen for SaaS login or verification steps.",
+ "components_breakdown": [
+  "OTPInput component: controlled input taking value (string) and onChange (val) plus isError, isValid, disabled, length, className",
+  "inputRefs: array ref holding each box's HTMLInputElement for imperative focus management",
+  "controls from useAnimationControls: drives the shake animation on error and scale pulse on valid",
+  "handleChange: validates digits, updates parent value, auto-advances to next box",
+  "handleKeyDown: Backspace auto-retreat or clear, ArrowLeft/Right focus shift",
+  "handlePaste: extracts digits from clipboard, fills boxes, focuses the appropriate next box"
+ ],
+ "key_features": [
+  "Controlled string value with per-box digit inputs",
+  "Auto-advance on entry and auto-retreat on Backspace",
+  "Arrow Left/Right navigation between boxes",
+  "Paste handler that distributes digits across boxes",
+  "Shake animation when isError becomes true",
+  "Scale pulse animation when isValid becomes true",
+  "Numeric inputMode and digit-only regex validation",
+  "Disabled state with reduced opacity and not-allowed cursor"
+ ],
+ "interactions": [
+  "Type a digit: fills the current box, advances focus to the next",
+  "Press Backspace on empty box: moves focus back; on filled box: clears it",
+  "Press Arrow Left/Right: moves focus between boxes",
+  "Paste digits: distributes them across boxes and focuses the next empty slot",
+  "Error state: the entire row shakes horizontally for 0.4s",
+  "Valid state: each box scales 1 -> 1.08 -> 1 over 0.3s"
+ ],
+ "when_to_use": [
+  "Two-factor authentication code entry",
+  "SMS or email verification flows",
+  "PIN or passcode inputs with fixed length"
+ ],
+ "when_not_to_use": [
+  "Variable-length numeric inputs (a single text input is simpler)",
+  "Non-digit OTPs (alpha codes would require changing the regex)",
+  "Forms where shake animation could be unsettling for error feedback"
+ ],
+ "accessibility_notes": "Each box is a real input with inputMode='numeric', maxLength=1, and focus-visible ring, so keyboard and screen reader users can navigate naturally. The shake and scale animations are decorative and don't communicate state to assistive tech - consider aria-invalid and an aria-live error message alongside.",
+ "customization_guide": "Set length for 4/6/8-digit codes, drive isError/isValid from your verification logic, and pass className to adjust sizing or spacing. The box dimensions (w-12 h-14) and border colors (red-500, green-500) are Tailwind classes easy to swap. The regex /^\\d*$/ can be loosened to accept alphanumeric codes.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 122,
+ "tags": [
+  "otp",
+  "input",
+  "form",
+  "auth",
+  "verification",
+  "framer-motion",
+  "shadcn",
+  "keyboard-navigation",
+  "paste",
+  "accessibility",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

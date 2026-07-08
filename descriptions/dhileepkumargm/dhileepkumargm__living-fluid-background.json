@@ -1,0 +1,112 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/living-fluid-background",
+ "name": "living-fluid-background",
+ "slug": "living-fluid-background",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__living-fluid-background.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/living-fluid-background",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/living-fluid-background/default/preview.1758727396904.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/living-fluid-background/default/video.1758727396904.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 59,
+ "created_at": "2025-09-24T15:22:43.589595",
+ "original_prompt": "An interactive fluid simulation hero. Mouse movement bends a glowing, color-rich flow of digital light.",
+ "what_it_does": "Dynamically loads Three.js r128 from a CDN and renders a full-screen GLSL fragment shader simulating a flowing fluid of violet, magenta and iridescent-white colors driven by fractional Brownian motion noise. The mouse position warps the noise field, and a centered hero copy ('Sculpt the Flow') with a 'Dive In' button overlays the canvas.",
+ "design_language": "Cosmic-nebula aesthetic on a black canvas with bloom-like color mixing (dark violet → magenta → iridescent white). The hero text uses drop shadows for legibility and a pill-shaped white-on-black CTA for high contrast against the saturated backdrop.",
+ "aesthetic": "Immersive generative-art hero with a sci-fi/fintech vibe.",
+ "components_breakdown": [
+  "Component (default): mounts the Three.js canvas and renders the hero copy",
+  "Inline script loader: appends three.min.js r128 from cdnjs and initializes the scene on onload",
+  "GLSL fragment shader: implements noise(), fbm() and the mouse-distorted color mixing",
+  "Hero overlay: pointer-events-none centered column with h1, p, and an anchor CTA"
+ ],
+ "key_features": [
+  "CDN-loaded Three.js (no bundled dependency)",
+  "Mouse-distorted fBm noise field for fluid look",
+  "Three-color gradient mixing (violet → magenta → white) via smoothstep",
+  "Responsive resize handler that updates aspect, renderer size and u_resolution",
+  "Proper cleanup of event listeners, renderer DOM and injected script"
+ ],
+ "interactions": [
+  "Mousemove distorts the noise field, bending light toward the cursor",
+  "Window resize rebalances the renderer and resolution uniform",
+  "CTA button scales on hover (via tailwind hover:scale-105)"
+ ],
+ "when_to_use": [
+  "Web3 / AI / creative-tech landing heroes",
+  "Immersive product launches that want a 'living' backdrop",
+  "Demo reels for shader-driven branding"
+ ],
+ "when_not_to_use": [
+  "Offline or air-gapped environments (Three.js is loaded from CDN at runtime)",
+  "Pages where bundle-size and CSP restrictions forbid remote scripts",
+  "Accessibility-first contexts where the moving background may be distracting"
+ ],
+ "accessibility_notes": "Hero uses semantic h1/p and an anchor CTA, but the canvas has no role/aria-label and the overlay text is pointer-events-none except the button. Color contrast against the saturated background is borderline and depends on the underlying noise state.",
+ "customization_guide": "Edit the fragment shader's color1/color2/color3 vec3 values to retheme the palette, or tweak the fbm loop count for performance. Replace the headline/description/CTA strings in the JSX, and adjust u_time multiplier (0.2) to slow/speed the simulation.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 166,
+ "tags": [
+  "hero",
+  "background-effect",
+  "shader",
+  "webgl",
+  "three-js",
+  "generative-art",
+  "interactive",
+  "noise",
+  "fluid",
+  "marketing"
+ ],
+ "similar_components": [
+  "dhileepkumargm/living-fluid-hero",
+  "dhileepkumargm/ethereal-ink",
+  "dhileepkumargm/cosmic-ocean-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.1,0.0,0.2)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.6,0.2,0.8)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.9,0.9,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 3
+ }
+}

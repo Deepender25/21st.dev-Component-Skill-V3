@@ -1,0 +1,85 @@
+{
+ "uid": "tonyzebastian/components/tonyzebastian/image-spotlight",
+ "name": "image-spotlight",
+ "slug": "image-spotlight",
+ "author": "tonyzebastian",
+ "source_path": "components/tonyzebastian/tonyzebastian__image-spotlight.tsx",
+ "url": "https://21st.dev/@tonyzebastian/components/image-spotlight",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-09T23:00:00",
+ "original_prompt": null,
+ "what_it_does": "Renders an image with a mouse-tracking spotlight that reveals the sharp version of the image through a radial mask, while the rest of the image stays blurred. The container also tilts in 3D (±8° rotateX/rotateY) following the cursor for a subtle parallax effect. Supports landscape (16:9) or portrait (3:4) default dimensions, or explicit width/height. Cursor is hidden (`cursor-none`) inside the container for an immersive reveal effect.",
+ "design_language": "Spotlight-reveal image effect — three layers stacked: a blurred base image (filter: blur(5px)), a sharp image masked by a radial gradient following the cursor (mask-image with CSS variables --mouse-x/--mouse-y), and a dark overlay also masked inversely to dim the non-spotlight area. The container applies `perspective(1000px)` and `rotateX/rotateY` for subtle 3D tilt on mouse move.",
+ "aesthetic": "spotlight reveal, 3D tilt image, immersive cursor effect",
+ "components_breakdown": [
+  "ImageSpotlight — main component with mouse-move handler updating CSS variables and 3D rotation state",
+  "SpotlightConfig — internal interface for spotlight size, overlay opacity, and className",
+  "Three-layer rendering — blurred base, sharp masked, dark overlay masked inversely"
+ ],
+ "key_features": [
+  "Mouse-tracking spotlight via CSS variables (--mouse-x/--mouse-y)",
+  "Three-layer stack: blurred base, sharp masked image, dark overlay",
+  "Subtle 3D tilt (±8° rotateX/rotateY) following cursor",
+  "Configurable spotlight size and overlay opacity",
+  "Landscape (16:9) or portrait (3:4) default dimensions, or explicit width/height",
+  "Hidden cursor inside container for immersive feel",
+  "Screen reader instructions via sr-only div with aria-describedby"
+ ],
+ "interactions": [
+  "Mouse move: spotlight follows cursor and container tilts in 3D",
+  "Mouse leave: rotation resets to 0",
+  "Keyboard focus: container is focusable (tabIndex=0) but spotlight doesn't respond to keyboard"
+ ],
+ "when_to_use": [
+  "Interactive image reveals on marketing pages",
+  "Product detail images where users want to inspect details",
+  "Premium showcase sections wanting a cinematic feel",
+  "Hero image sections with a 'discover' interaction"
+ ],
+ "when_not_to_use": [
+  "Touch-only devices (no mouse move events) — spotlight won't activate",
+  "Accessibility-critical images (spotlight hides content from keyboard users)",
+  "Mobile-first pages where the 3D tilt feels jumpy",
+  "Pages where users need to see the whole image at once"
+ ],
+ "accessibility_notes": "Container has `role=\"img\"` with `aria-label` and `aria-describedby` pointing to sr-only instructions. However, the spotlight effect is mouse-only — keyboard users see only the blurred base image. Consider providing a static sharp version for keyboard/Touch users or adding keyboard arrow controls for the spotlight position.",
+ "customization_guide": "Pass `src`, `alt`, optional `orientation` (landscape/portrait), `width`/`height`, and `config` ({spotlightSize, overlayOpacity, className}). The blur amount (5px) and tilt range (±8°) are hardcoded — edit source to change.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 191,
+ "tags": [
+  "image",
+  "spotlight",
+  "mask",
+  "3d-tilt",
+  "mouse-tracking",
+  "interactive",
+  "css-variables",
+  "tailwind",
+  "marketing",
+  "showcase",
+  "perspective",
+  "reveal"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

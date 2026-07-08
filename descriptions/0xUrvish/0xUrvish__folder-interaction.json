@@ -1,0 +1,88 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/folder-interaction",
+ "name": "folder-interaction",
+ "slug": "folder-interaction",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__folder-interaction.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/folder-interaction",
+ "preview_url": "https://cdn.21st.dev/larsen66/folder-interaction/default/preview.1773297116494.png",
+ "video_url": "https://cdn.21st.dev/larsen66/folder-interaction/demos/default/video-smart.1773300391658.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 9,
+ "likes": 0,
+ "bookmarks": 360,
+ "created_at": "2026-03-11T23:51:51.139462",
+ "original_prompt": "An animated folder with interactive open/close mechanics.",
+ "what_it_does": "A dark-themed folder that opens and closes on click. When closed, three document pages sit stacked inside the folder body (slightly rotated and offset). When opened, the folder's front flap rotates back via rotateX (-40deg) while the three pages spring upward and outward in different directions with distinct spring configs per page. The folder itself is an inline SVG with gradients and backdrop-blur filters.",
+ "design_language": "Dark-mode 3D folder aesthetic with a near-black #18151B body, inset shadow, and a glass-effect front flap rendered via SVG gradients and foreignObject backdrop-blur. Pages are light gradient cards (#E8E7F0 → #DCDAE8) with skeleton-line placeholders. Strong 'physical object on digital canvas' feel in the Arc / macOS folder tradition.",
+ "aesthetic": "Dark 3D folder that fans out document pages on click.",
+ "components_breakdown": [
+  "FolderInteraction: default export; manages isOpen state and click handler",
+  "Page: simple skeleton document card with gradient background and placeholder lines",
+  "pageVariants: shared spring transition config",
+  "inline SVG: folder flap with linear gradient fill, backdrop-blur, and clip path"
+ ],
+ "key_features": [
+  "Click toggles folder open/closed",
+  "Front flap rotates via rotateX (0 to -40deg) with spring (bounce 0.2)",
+  "Three pages spring outward with distinct per-page transitions (rotate, x, y)",
+  "Each page has unique stiffness (160-190), damping (21-24), and bounce (0.12-0.17)",
+  "Folder body uses inset box-shadow for depth",
+  "SVG flap with foreignObject backdrop-blur and dual gradient strokes"
+ ],
+ "interactions": [
+  "Click anywhere on the folder: toggles open/close",
+  "Pages animate outward when opening, back inward when closing"
+ ],
+ "when_to_use": [
+  "File manager / documents UIs where a memorable folder interaction fits",
+  "Hero or feature sections themed around files or organization",
+  "Anywhere a tactile 3D folder interaction reinforces the brand",
+  "Showcases for spring-driven multi-element choreography"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical UIs (the folder is a div with onClick, no keyboard)",
+  "Mobile screens where the 320x208px folder is too large",
+  "Apps needing real file-system semantics (this is purely decorative)"
+ ],
+ "accessibility_notes": "The folder is a div with onClick, not a button — no keyboard activation, no aria-expanded, no role. The Page skeleton has no semantic content. No focus styling. Purely decorative interaction; screen readers get nothing useful.",
+ "customization_guide": "Per-page transitions (initial/open/transition) are defined inline in the array of three page objects — adjust rotate, x, y, stiffness, damping, bounce for different choreography. The folder body background (#18151B) and inset shadow are inline-styled. The SVG flap gradients (#2D2535, #2A2A2A) are in the linearGradient defs. Page background gradient (#E8E7F0 → #DCDAE8) is on the Page component.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 158,
+ "tags": [
+  "folder",
+  "3d-object",
+  "open-close",
+  "spring",
+  "framer-motion",
+  "documents",
+  "file-manager",
+  "dark-mode",
+  "svg",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/bucket",
+  "0xUrvish/animated-collection",
+  "0xUrvish/expandable-gallery"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

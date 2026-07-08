@@ -1,0 +1,87 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/api-rate-limiting-card",
+ "name": "api-rate-limiting-card",
+ "slug": "api-rate-limiting-card",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__api-rate-limiting-card.tsx",
+ "url": "https://21st.dev/@erikx/components/api-rate-limiting-card",
+ "preview_url": "https://cdn.21st.dev/aghasisahakyan1/api-rate-limiting-card/default/preview.1757032556595.png",
+ "video_url": "https://cdn.21st.dev/aghasisahakyan1/api-rate-limiting-card/default/video.1757032556595.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 11,
+ "likes": 0,
+ "bookmarks": 62,
+ "created_at": "2025-09-05T00:36:01.780494",
+ "original_prompt": "API Rate Limiting Card",
+ "what_it_does": "Renders a card with an animated API rate limiting diagram. A central server icon (LuServerCog) has a border that turns red when throttling is active. Five emerald request dots continuously animate in random patterns around the server. When events contain a 'Throttled' status, a red shield icon (HiOutlineShieldExclamation) overlays the server and the status text turns red.",
+ "design_language": "Dark security card — neutral-950 bg with neutral-800/50 border. Central server is a rounded-full border-neutral-700 bg-neutral-900 with shadow-lg. Request dots are emerald-500 size-2. Throttling shield is red-500/50 size-32. Status text animates between emerald (#10b981) and red (#ef4444) based on throttle state.",
+ "aesthetic": "Animated API rate limiting card with throttling shield overlay.",
+ "components_breakdown": [
+  "Component — main export, manages controls (useAnimation) + isThrottled derived state",
+  "ApiEvent type — {id, ip, status: 'Allowed'|'Throttled'}",
+  "Server icon, request dots, throttling shield (react-icons hi, lu)"
+ ],
+ "key_features": [
+  "Continuous particle animation via useAnimation controls (async sequence loop)",
+  "Per-particle staggered delay (i * 0.3s) with random y positions",
+  "Server border color animates between emerald and red based on isThrottled",
+  "Red shield overlay appears when throttling is active",
+  "Status text + icon animate color (HiOutlineShieldCheck vs HiOutlineShieldExclamation)",
+  "Configurable: cardTitle, cardDescription, events",
+  "1s pause between animation loops"
+ ],
+ "interactions": [
+  "Auto-animates continuously (no user interaction needed)",
+  "Pass events with 'Throttled' status to trigger shield overlay"
+ ],
+ "when_to_use": [
+  "API/security dashboard cards showing rate limiting status",
+  "DevOps monitoring cards with animated request flow",
+  "Marketing cards for API gateway products"
+ ],
+ "when_not_to_use": [
+  "Apps without react-icons installed (hi, lu)",
+  "Performance-critical pages (continuous animation)",
+  "Apps needing reduced-motion (no guard)"
+ ],
+ "accessibility_notes": "Card lacks role or aria-label. The continuous animation has no reduced-motion guard. Status text changes aren't in aria-live. Consider adding sr-only text describing the throttling state for screen reader users.",
+ "customization_guide": "Props: cardTitle (default 'API Rate Limiting'), cardDescription, events (array of {id, ip, status}). Particle count (5) is in [...Array(5)].map. Animation duration (2s) and loop pause (1000ms) are in the sequence function. Shield size (size-32) and color (red-500/50) are in className.",
+ "dependencies": {
+  "runtime": [
+   "@/lib",
+   "framer-motion",
+   "react-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 120,
+ "tags": [
+  "card",
+  "api",
+  "rate-limiting",
+  "security",
+  "framer-motion",
+  "particle-animation",
+  "react-icons",
+  "tailwind",
+  "client-component",
+  "dark"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/animated-card",
+  "aghasisahakyan1/login-activity"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

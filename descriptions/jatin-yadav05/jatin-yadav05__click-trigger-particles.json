@@ -1,0 +1,95 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/click-trigger-particles",
+ "name": "click-trigger-particles",
+ "slug": "click-trigger-particles",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__click-trigger-particles.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/click-trigger-particles",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a clickable card prompting 'Click for particle burst effect'. On click, 8 particles spawn at the click position and burst outward in 8 directions (45deg spacing) via a CSS variable --particle-angle. Each particle translates 80px along its angle, scales from 1 to 0.3, and fades out over 800ms with 50ms staggered delays. Particles auto-clean after 800ms.",
+ "design_language": "Radial particle burst — 8 dots at 3x3 bg-current with custom keyframes using CSS variable --particle-angle to drive rotate + translateX direction. The keyframes (0/70/100%) interpolate translateX from 0 to 60px to 80px, scale from 1 to 0.8 to 0.3, and opacity from 1 to 0.6 to 0. Card uses border-2 with shadow-lg → shadow-2xl on hover.",
+ "aesthetic": "Radial 8-particle burst on click with directional fade.",
+ "components_breakdown": [
+  "ClickTriggerParticles (default export): main card with particles array state",
+  "Card: border-2 bg-white/black with hover shadow-deepen",
+  "Particle x8: 3x3 bg-current rounded-full with particleBurst animation",
+  "CSS variable: --particle-angle = index * 45deg (8 directions)",
+  "Custom keyframes: particleBurst with 3 stops (0/70/100%) translateX + scale + opacity"
+ ],
+ "key_features": [
+  "8 particles per click bursting in 8 directions (45deg spacing)",
+  "CSS variable --particle-angle drives rotation per particle",
+  "3-stop keyframes: translateX 0 → 60 → 80, scale 1 → 0.8 → 0.3, opacity 1 → 0.6 → 0",
+  "50ms staggered delay per particle",
+  "800ms animation duration",
+  "Particles auto-clean after 800ms via setTimeout",
+  "Dark-mode-aware (bg-black / bg-white)",
+  "Hover shadow-deepen (shadow-lg → shadow-2xl)"
+ ],
+ "interactions": [
+  "Click card: 8 particles burst outward in radial directions from click position",
+  "Hover card: shadow deepens"
+ ],
+ "when_to_use": [
+  "Playful click-feedback UI elements",
+  "Demo of CSS variable-driven radial burst",
+  "Anywhere a delightful particle burst fits"
+ ],
+ "when_not_to_use": [
+  "Apps where the burst animation is distracting",
+  "Apps requiring the card to do something else on click (no callback)",
+  "Mobile contexts (touch position works but is less precise)"
+ ],
+ "accessibility_notes": "Card is a div with onClick but no button role, tabIndex, or keyboard handler. The particle burst is mouse-only. Add role='button' tabIndex={0} and onKeyDown='Enter/Space' for keyboard access. The 'Click for particle burst effect' heading provides context.",
+ "customization_guide": "The particle count (8), angle spacing (45deg), translate distance (60/80px), scale (1/0.8/0.3), and duration (800ms) are inline. The keyframes are in styled-jsx global. The card's border-2 and shadow transition are in className. To trigger an action, add an onClick callback.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 71,
+ "tags": [
+  "card",
+  "click-animation",
+  "particles",
+  "burst",
+  "interactive",
+  "playful",
+  "css-variable",
+  "dark-mode",
+  "feedback",
+  "radial"
+ ],
+ "similar_components": [
+  "jatin-yadav05/click-trigger",
+  "jatin-yadav05/click-trigger-path-wave",
+  "jatin-yadav05/pixel-trail"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "tailwind-classes"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

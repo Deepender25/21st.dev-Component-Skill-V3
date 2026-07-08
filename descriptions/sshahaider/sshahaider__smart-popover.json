@@ -1,0 +1,93 @@
+{
+ "uid": "sshahaider/components/sshahaider/smart-popover",
+ "name": "smart-popover",
+ "slug": "smart-popover",
+ "author": "sshahaider",
+ "source_path": "components/sshahaider/sshahaider__smart-popover.tsx",
+ "url": "https://21st.dev/@efferd/components/smart-popover",
+ "preview_url": "https://cdn.21st.dev/sshahaider/smart-popover/default/preview.1753442006344.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 35,
+ "likes": 0,
+ "bookmarks": 38,
+ "created_at": "2025-07-25T11:13:31.375223",
+ "original_prompt": "This SmartPopover gives you a mobile-first popover/drawer combo that auto-adapts based on screen size. It wraps Radix Popover and Vaul Drawer with a shared context, so you write it once and it just works—perfect for menus, filters, or actions on both mobile and desktop.",
+ "what_it_does": "A responsive popover/drawer primitive that uses a useIsMobile hook to switch between a Radix Popover (desktop) and a Vaul Drawer (mobile) under the hood, exposing a single SmartPopover* API (Root, Trigger, Content, Header, Title, Description, Body, Footer, Close). A shared React context propagates the isMobile flag so each part picks the right underlying primitive automatically.",
+ "design_language": "Adapter-pattern primitive set — same composable header/body/footer API as the regular popover, but each part conditionally renders the desktop Popover* or mobile Drawer* equivalent. The desktop content gets p-0 stripped (passed via className) so the consumer controls padding.",
+ "aesthetic": "Mobile-first responsive popover-or-drawer primitive set.",
+ "components_breakdown": [
+  "SmartPopover — Root that picks Popover or Drawer based on useIsMobile()",
+  "SmartPopoverTrigger — Trigger wrapper (always asChild)",
+  "SmartPopoverContent — Content wrapper (strips p-0 on desktop)",
+  "SmartPopoverHeader / SmartPopoverTitle / SmartPopoverDescription — top section parts",
+  "SmartPopoverBody — middle content area",
+  "SmartPopoverFooter — bottom section",
+  "SmartPopoverClose — Close button passthrough",
+  "SmartPopoverContext + useSmartPopoverContext — context for isMobile propagation"
+ ],
+ "key_features": [
+  "Auto-switches between Radix Popover (desktop) and Vaul Drawer (mobile) via useIsMobile",
+  "Single SmartPopover* API for both breakpoints — write once, works everywhere",
+  "Shared React context propagates isMobile to all parts",
+  "Per-part override props: popoverProps and drawerProps let you pass primitive-specific config",
+  "Controlled open state via open + onOpenChange",
+  "Composable header/body/footer sections matching the regular popover API"
+ ],
+ "interactions": [
+  "Trigger opens either a popover (desktop) or a bottom sheet (mobile)",
+  "Outside click / SmartPopoverClose dismisses both variants",
+  "Drawer is swipeable on mobile via Vaul; Popover repositions via Radix on desktop"
+ ],
+ "when_to_use": [
+  "Menus, filters, or action popovers that must work well on mobile and desktop",
+  "Apps where desktop wants a popover but mobile wants a bottom drawer",
+  "Teams wanting a single API instead of maintaining two components"
+ ],
+ "when_not_to_use": [
+  "Desktop-only apps (use a plain Popover)",
+  "Projects without Vaul or the useIsMobile hook installed",
+  "Cases where you need very different content per breakpoint (the API is shared)"
+ ],
+ "accessibility_notes": "Both Radix Popover and Vaul Drawer provide ARIA roles, focus trap, and restore-focus automatically. The SmartPopoverTitle/Description should be used to label the surface regardless of which primitive renders.",
+ "customization_guide": "Wrap your content in SmartPopover > SmartPopoverTrigger + SmartPopoverContent, and use the Header/Title/Description/Body/Footer parts inside. Pass popoverProps or drawerProps per part to override primitive-specific behavior (e.g. side, snapPoints). The useIsMobile hook determines the breakpoint — adjust its threshold in @/hooks/use-media-query.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-popover (via @/components/ui/popover)",
+   "vaul (via @/components/ui/drawer)",
+   "@/hooks/use-media-query"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 167,
+ "tags": [
+  "popover",
+  "drawer",
+  "responsive",
+  "radix",
+  "vaul",
+  "shadcn",
+  "mobile-first",
+  "primitive",
+  "overlay",
+  "menu",
+  "filter"
+ ],
+ "similar_components": [
+  "sshahaider/popover",
+  "sshahaider/popover/quick-actions"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

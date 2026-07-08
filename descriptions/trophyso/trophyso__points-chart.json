@@ -1,0 +1,90 @@
+{
+ "uid": "trophyso/components/trophyso/points-chart",
+ "name": "points-chart",
+ "slug": "points-chart",
+ "author": "trophyso",
+ "source_path": "components/trophyso/trophyso__points-chart.tsx",
+ "url": "https://21st.dev/@trophyso/components/points-chart",
+ "preview_url": "https://cdn.21st.dev/larsen66/points-chart/default/preview.1779987933400.png",
+ "video_url": "https://cdn.21st.dev/larsen66/points-chart/default/video.1779987933400.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 6,
+ "likes": 0,
+ "bookmarks": 166,
+ "created_at": "2026-05-28T17:05:41.388846",
+ "original_prompt": "",
+ "what_it_does": "Renders a points-over-time line chart using Recharts, with a primary line for cumulative totals, optional dashed reference lines for level thresholds (each marked with a colored star label), a custom tooltip showing total and change values, and a computed Y-axis domain that auto-pads to include all data and level markers.",
+ "design_language": "Card-wrapped chart with var() CSS variable theming for borders, grid lines, axis ticks, primary line, and tooltip surface. Reference lines use dashed strokes with star-shaped SVG labels positioned via Recharts label-content render prop. Cartesian grid uses dashed strokes for a soft, editorial chart aesthetic.",
+ "aesthetic": "Modern SaaS analytics dashboard, fintech portfolio chart.",
+ "components_breakdown": [
+  "PointsChart — main chart component (no forwardRef)",
+  "LevelReferenceStarLabel — custom SVG star label renderer for reference lines",
+  "formatValue — utility to round and locale-format numbers",
+  "yDomain memo — computes padded Y-axis range from data and levels"
+ ],
+ "key_features": [
+  "Recharts-based responsive line chart with CartesianGrid, XAxis, YAxis, Tooltip",
+  "Optional level reference lines with star-shaped SVG labels in level-specific colors",
+  "Custom tooltip showing total points and signed change (with + prefix)",
+  "Auto-padded Y-axis domain computed from data + level values",
+  "Configurable title, height, headerRight slot, yAxisLabel",
+  "CSS-variable-driven theming for shadcn integration"
+ ],
+ "interactions": [
+  "Hover over chart → custom tooltip appears showing date, total, and change",
+  "Active dot enlarges on hover (r:6 vs default r:3)",
+  "Reference lines are non-interactive visual guides"
+ ],
+ "when_to_use": [
+  "Gamification dashboards showing points progression over time",
+  "Profile pages visualizing user growth toward level thresholds",
+  "Marketing showcases of points-earned trends",
+  "Anywhere a Recharts line chart fits with level reference markers"
+ ],
+ "when_not_to_use": [
+  "Real-time streaming charts (no live data hooks)",
+  "Highly custom chart types (bar, area, radar) — this is line-only",
+  "Apps avoiding recharts dependency"
+ ],
+ "accessibility_notes": "Recharts SVG output is not screen-reader-friendly by default; the card provides a title but no data table fallback. Consider adding aria-label or a visually-hidden data summary for accessibility-critical contexts.",
+ "customization_guide": "Title, height, yAxisLabel, headerRight, and levels props cover most use cases. Level colors come from the levels array (value + color per level). To swap the line color or grid styling, edit the var() references. Adding additional series would require extending the JSX with more Line components.",
+ "dependencies": {
+  "runtime": [
+   "recharts",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 207,
+ "tags": [
+  "chart",
+  "line-chart",
+  "recharts",
+  "points",
+  "gamification",
+  "dashboard",
+  "analytics",
+  "level-markers",
+  "tooltip",
+  "trophyso",
+  "svg"
+ ],
+ "similar_components": [
+  "trophyso/points-awards",
+  "trophyso/points-levels-timeline",
+  "trophyso/points-levels-list"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

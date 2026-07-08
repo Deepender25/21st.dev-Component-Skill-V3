@@ -1,0 +1,92 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/combined-featured-section",
+ "name": "combined-featured-section",
+ "slug": "combined-featured-section",
+ "author": "ruixen.ui",
+ "url": "https://21st.dev/@ruixenui/components/combined-featured-section",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/combined-featured-section/default/preview.1761702994161.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 348,
+ "likes": 0,
+ "bookmarks": 1102,
+ "created_at": "2025-10-29T03:32:14.586639",
+ "original_prompt": null,
+ "what_it_does": "A 2×2 bento-style featured section combining four blocks: a dotted-world-map analytics panel with a 'Last connection from US' pill, a featured case-study block with a stacked notifications card animating in, a real-time monitoring AreaChart (desktop vs mobile) and a bottom-right pair of FeatureCards with a corner thumbnail and rotating arrow. The file also embeds a full shadcn-style chart primitive stack (ChartContainer, ChartTooltip, ChartLegend, etc.) and a custom dotted-map SVG renderer.",
+ "design_language": "Editorial dashboard bento with hairline borders, no rounded corners (rounded-none) and muted backgrounds. Charts use blue gradients; the notifications card uses colored gradient avatars per message. Each tile pairs a small icon + label heading with a primary headline and muted secondary span — a consistent typographic pattern.",
+ "aesthetic": "Premium analytics / case-study bento grid blending data viz, social proof and product highlights.",
+ "components_breakdown": [
+  "CombinedFeaturedSection: top-level 2×2 bento",
+  "Map: SVG dotted-world-map renderer using dotted-map",
+  "MonitoringChart: Recharts AreaChart with two gradient-filled areas",
+  "RuixenFeaturedMessageCard: stacked notifications list with staggered scale-in animation",
+  "FeatureCard: small feature tile with corner Card thumbnail and rotating arrow",
+  "ChartContainer/ChartTooltip/ChartTooltipContent/ChartLegend/ChartStyle: embedded shadcn chart primitives",
+  "chartConfig / chartData / messages: data arrays"
+ ],
+ "key_features": [
+  "2×2 bento layout combining map, case study, chart and feature cards",
+  "Dotted-map SVG generated via dotted-map library",
+  "Recharts area chart with gradient fills and custom shadcn-style tooltip",
+  "Staggered scale-up animation on notifications (300ms delay each)",
+  "Rotating -45° arrow on feature card hover",
+  "Embedded chart primitive stack (ChartContainer, ChartTooltip, etc.)"
+ ],
+ "interactions": [
+  "Hover feature cards to rotate the arrow -45°",
+  "Hover the chart to trigger ChartTooltip",
+  "Notifications animate in once on mount"
+ ],
+ "when_to_use": [
+  "Marketing pages showcasing analytics, social proof and product features together",
+  "Landing pages wanting a data-rich bento centerpiece",
+  "Product pages where multiple proof points need equal billing"
+ ],
+ "when_not_to_use": [
+  "Lightweight sites (large embedded chart primitive stack adds weight)",
+  "Pages where the four blocks don't fit your content model",
+  "Strict SSR-required contexts — uses 'use client' and client-only charts"
+ ],
+ "accessibility_notes": "Chart axes are hidden but the tooltip is keyboard-hoverable via Recharts default. Map is decorative SVG with no labels. Notification list is decorative; messages have no semantic list role.",
+ "customization_guide": "Swap featuredCasestudy, chartData, messages and FeatureCard data for your content. Chart colors live in chartConfig (CSS variables per series). The embedded chart primitives are vendored from shadcn/ui and can be extracted to a shared module.",
+ "dependencies": {
+  "runtime": [
+   "next/image",
+   "lucide-react",
+   "dotted-map",
+   "recharts",
+   "@/components/ui/card",
+   "@/lib/utils"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 635,
+ "tags": [
+  "bento",
+  "dashboard",
+  "chart",
+  "recharts",
+  "map",
+  "case-study",
+  "marketing",
+  "feature-section",
+  "analytics",
+  "shadcn",
+  "dark-mode",
+  "notifications"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

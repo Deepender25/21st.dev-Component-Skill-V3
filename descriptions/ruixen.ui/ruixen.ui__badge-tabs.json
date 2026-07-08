@@ -1,0 +1,86 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/badge-tabs",
+ "name": "badge-tabs",
+ "slug": "badge-tabs",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__badge-tabs.tsx",
+ "url": "https://21st.dev/@ruixenui/components/badge-tabs",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/badge-tabs/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/badge-tabs/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 13,
+ "likes": 0,
+ "bookmarks": 57,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "Tabs with per-tab count badges. The active tab's background pill slides between tabs via framer-motion layoutId, and the badge animates in/out (scale 0→1) when count changes. Default tabs are Messages(5), Tasks(12), Alerts(3). Each tab is a motion.button that scales 1.05 on hover.",
+ "what_it_does": "A tab bar where each trigger has an optional count Badge. The active tab's background pill slides between tabs via a shared framer-motion layoutId='active-pill' with spring physics (stiffness 300, damping 25). The badge animates in/out (scale 0→1→0) via AnimatePresence popLayout when the count changes. Each tab is a motion.button that scales 1.05 on hover. Default tabs are Messages (badge 5), Tasks (badge 12) and Alerts (badge 3), each rendering its content in a card below.",
+ "design_language": "Compact pill-tabs on a bg-background/30 bordered rounded-xl container. Active tab uses text-white over a bg-primary/10 sliding pill. Badges are blue-500 with white text in a min-w-[20px] h-5 capsule. Content renders in a bg-card rounded-lg below.",
+ "aesthetic": "Tabs with count badges and sliding active pill (framer-motion layoutId)",
+ "components_breakdown": [
+  "BadgeTabs (default export): stateful Tabs with active state",
+  "TabsList: bg-background/30 bordered container with gap-2",
+  "TabsTrigger (asChild motion.button): scales 1.05 on hover, hosts the sliding pill + label + badge",
+  "Active pill: motion.div with layoutId='active-pill' that slides between tabs",
+  "Badge: motion.span with AnimatePresence scale in/out for count changes",
+  "TabsContent: bg-card rounded-lg with item.content"
+ ],
+ "key_features": [
+  "Sliding active pill via shared layoutId (spring 300/25)",
+  "Per-tab count badge (blue-500 capsule)",
+  "Badge scale-in/scale-out on count change (AnimatePresence popLayout)",
+  "Hover scale 1.05 on tab triggers",
+  "Active tab text-white over primary/10 pill",
+  "Configurable items (value, label, badge?, content?)",
+  "Default 3 tabs (Messages 5, Tasks 12, Alerts 3)"
+ ],
+ "interactions": [
+  "Click tab: switches active, pill springs to that tab",
+  "Hover tab: scales 1.05",
+  "Badge count change: animates out old, in new"
+ ],
+ "when_to_use": [
+  "Inbox/task dashboards where per-tab counts matter",
+  "Notification centers with categorized counts",
+  "Apps wanting a tactile sliding-active-tab pattern"
+ ],
+ "when_not_to_use": [
+  "Cases without per-tab counts — the badge is the point",
+  "Apps needing icon+label tabs (this is label + badge only)",
+  "Performance-sensitive lists — layoutId animations can be costly with many tabs"
+ ],
+ "accessibility_notes": "Built on shadcn Tabs (Radix-based) for ARIA tab roles and keyboard navigation. The badges are decorative spans without aria-label — screen readers will read '5' alongside the label which may be acceptable. The hover scale is decorative.",
+ "customization_guide": "Pass an items array of { value, label, badge?, content? } and an optional defaultValue. The active pill color (bg-primary/10), badge color (bg-blue-500) and spring (stiffness 300, damping 25) are all in the className/transition props. To swap badge color, edit the motion.span className.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 95,
+ "tags": [
+  "tabs",
+  "badges",
+  "shadcn",
+  "framer-motion",
+  "layoutId",
+  "sliding-pill",
+  "spring",
+  "navigation",
+  "counts",
+  "ui"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

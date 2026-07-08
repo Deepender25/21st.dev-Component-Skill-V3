@@ -1,0 +1,93 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/multistep-form",
+ "name": "multistep-form",
+ "slug": "multistep-form",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__multistep-form.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/multistep-form",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a three-step form (Name, Email, Goal) with a step indicator showing completed checks and a connecting progress line, an overall progress bar at the bottom, and per-step label/input with auto-focus. Clicking Continue advances to the next step; on the final step it shows a completion screen with a checkmark and the user's name. Users can navigate back via 'Go back' or click completed step circles to revisit.",
+ "design_language": "Soft-UI form with rounded-full step indicators, hairline progress connectors, blurred backdrop inputs, and a radial-gradient completion card with 'You're all set' centered text. Uses Tailwind animate-in fade-in/zoom-in/slide-in-from-bottom utilities for step and completion transitions.",
+ "aesthetic": "Polished multi-step onboarding form with progress indicators.",
+ "components_breakdown": [
+  "MultiStepForm (named export): main component with currentStep, formData, isComplete state",
+  "Step indicator row: 3 numbered circles with check icon when completed, connected by hairline progress bars",
+  "Overall progress bar: full-width rounded-full track with gradient fill animating to progress%",
+  "Step content: Label + Input + step counter, animated with slide-in-from-bottom",
+  "Continue button: shadcn Button with arrow icon that translates on hover",
+  "Go back button: muted text button shown when currentStep > 0",
+  "Completion screen: radial-gradient card with checkmark and user's name"
+ ],
+ "key_features": [
+  "Three-step flow (Name/Email/Goal) with hardcoded steps array",
+  "Step indicator with completed check icons and connecting progress lines",
+  "Auto-focus on each step's input",
+  "Continue button disabled until current field has non-empty value",
+  "Click completed step circle to revisit",
+  "Final step transitions to completion screen with radial gradient + checkmark",
+  "shadcn Button, Input, Label components used",
+  "Progress bar animates width on step change"
+ ],
+ "interactions": [
+  "Type in input: enables Continue button when non-empty",
+  "Click Continue: advances to next step (or shows completion on last)",
+  "Click Go back: returns to previous step",
+  "Click completed step circle: jumps back to that step"
+ ],
+ "when_to_use": [
+  "Onboarding flows collecting a few key fields step-by-step",
+  "Lead capture forms wanting a guided experience",
+  "Survey forms with progressive disclosure"
+ ],
+ "when_not_to_use": [
+  "Forms with many fields per step (this is one field per step)",
+  "Apps requiring real validation logic (only non-empty trim check)",
+  "Apps needing server submission (no submit handler)"
+ ],
+ "accessibility_notes": "Uses shadcn Label + Input with proper htmlFor association. Step indicator circles are buttons but lack aria-current or step labels. Auto-focus on each step may be disruptive for screen reader users. Completion screen relies on visual checkmark without role=status announcement.",
+ "customization_guide": "Edit the steps array with your own {id, label, field, placeholder} entries. Field type defaults to text except 'email' which uses type=email. The radial gradient and 'You're all set' message on completion are inline. Submit behavior requires wiring handleNext on the last step to a real API call.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 161,
+ "tags": [
+  "form",
+  "multistep",
+  "onboarding",
+  "progress",
+  "shadcn",
+  "wizard",
+  "interactive",
+  "validation",
+  "marketing",
+  "step-indicator"
+ ],
+ "similar_components": [
+  "jatin-yadav05/sign-in-card-2",
+  "jatin-yadav05/email-card",
+  "jatin-yadav05/premium-verification-widget"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

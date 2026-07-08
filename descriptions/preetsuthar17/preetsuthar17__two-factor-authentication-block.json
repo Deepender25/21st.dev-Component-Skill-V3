@@ -1,0 +1,90 @@
+{
+ "uid": "preetsuthar17/components/preetsuthar17/two-factor-authentication-block",
+ "name": "two-factor-authentication-block",
+ "slug": "two-factor-authentication-block",
+ "author": "preetsuthar17",
+ "source_path": "components/preetsuthar17/preetsuthar17__two-factor-authentication-block.tsx",
+ "url": "https://21st.dev/@hextaui/components/two-factor-authentication-block",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A 2FA verification card with a 6-digit OTP input split into two groups of 3 with a separator, auto-submit on complete, simulated verification (only '123456' passes), resend-code with 1s spinner and 5-second success banner, and error/success alert boxes. Shield icon header.",
+ "design_language": "Shadcn auth-card pattern: max-w-md Card with centered Shield icon + title + description, two InputOTPGroups of 3 slots separated by InputOTPSeparator, alert boxes for errors (red-50/red-200/red-600) and resend success (green-50/green-200/green-600), and CardFooter with full-width Verify button + ghost 'Back to Sign In' button.",
+ "aesthetic": "Standard SaaS 2FA verification — calm, focused, OTP-driven.",
+ "components_breakdown": [
+  "TwoFactorAuthBlock — default export managing code, errors, isLoading, isResending, resendSuccess",
+  "validateForm — internal validator ensuring 6-digit numeric code",
+  "handleSubmit — simulated verification that passes only on code === '123456'",
+  "handleResendCode — 1s simulated resend with 5s success banner"
+ ],
+ "key_features": [
+  "6-digit OTP input split 3-3 with separator",
+  "Auto-submit on OTP complete (handleCodeComplete)",
+  "Numeric-only pattern enforcement",
+  "Simulated verification (only '123456' succeeds)",
+  "Resend code with spinner and 5-second success banner",
+  "Destructive OTP variant on error",
+  "Loading state on Verify button",
+  "Verify disabled until 6 digits entered",
+  "Error and success alert boxes (red/green tints)",
+  "Errors clear as user retypes code"
+ ],
+ "interactions": [
+  "Type OTP digits — auto-advances slots",
+  "Complete 6 digits — auto-submits verification",
+  "Click 'Resend Code' — spinner for 1s, success banner for 5s, code clears",
+  "Click 'Verify Code' — validates and simulates 1s verification",
+  "Click 'Back to Sign In' — no handler wired (placeholder button)"
+ ],
+ "when_to_use": [
+  "SMS / TOTP 2FA verification screens",
+  "Post-login 2FA challenge",
+  "Email verification with 6-digit codes",
+  "Transaction confirmation requiring OTP"
+ ],
+ "when_not_to_use": [
+  "Hardware security key flows (WebAuthn) — this is OTP-only",
+  "Apps without the input-otp dependency (uses shadcn InputOTP)",
+  "Push-notification-based 2FA (different UX)"
+ ],
+ "accessibility_notes": "Labels properly associated, errors as visible text and alert boxes, OTP input inherits input-otp a11y. The 'Back to Sign In' button is a placeholder with no handler — wire to your route. Resend success banner uses color (green) plus text for non-colorblind safety. Note: the digits regex has a typo (d instead of \\d).",
+ "customization_guide": "Replace the simulated setTimeout verification with your real 2FA API (and remove the hardcoded '123456' passcode). The 'Back to Sign In' button needs an onClick or wrap in next/link. The 6-digit length is hardcoded in validateForm and maxLength — change together. Success banner timeout (5s) is constant.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 210,
+ "tags": [
+  "auth",
+  "2fa",
+  "otp",
+  "verification",
+  "shadcn",
+  "card",
+  "input-otp",
+  "security",
+  "saas",
+  "form"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,95 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/ai-input",
+ "name": "ai-input",
+ "slug": "ai-input",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__ai-input.tsx",
+ "url": "https://21st.dev/@erikx/components/ai-input",
+ "preview_url": "https://cdn.21st.dev/aghasisahakyan1/ai-input/default/preview.1756605327560.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 341,
+ "likes": 0,
+ "bookmarks": 517,
+ "created_at": "2025-08-31T01:55:32.181617",
+ "original_prompt": "AI Input popover",
+ "what_it_does": "A morphing AI prompt input that starts as a small dock bar (orb + 'Ask AI' ghost button) and expands into a 360×200 textarea panel on click. The panel has ⌘+Enter submit hint, Escape to close, click-outside to dismiss, and a success state that flashes a flag for 1.5s. The orb is a custom CSS conic-gradient with spin animation, blur, contrast, and radial dot overlay.",
+ "design_language": "Refined shadcn-style prompt dock — bg-background card with hairline border, rounded spring-morphed panel (framer-motion spring with stiffness 550, damping 45, mass 0.7). The ColorOrb uses OKLCH palette with conic-gradient swirls, mix-blend overlay dot grid, and prefers-reduced-motion guard.",
+ "aesthetic": "Minimalist AI prompt dock with morphing panel and gradient orb.",
+ "components_breakdown": [
+  "ColorOrb — animated conic-gradient orb with CSS @property angle, dot overlay, blur/contrast",
+  "MorphPanel — main export, manages open/close/success state via FormContext",
+  "DockBar — collapsed state showing orb + 'Ask AI' ghost button",
+  "InputForm — expanded textarea form with ⌘+Enter submit and Escape close",
+  "KeyHint — kbd-style keycap display",
+  "FormContext — React context exposing showForm, successFlag, triggerOpen, triggerClose"
+ ],
+ "key_features": [
+  "Spring-morphed panel that grows from 44px dock to 360×200 form",
+  "ColorOrb with conic-gradient swirls, dot-grid overlay, mix-blend-mode, mask-image",
+  "OKLCH color palette with fallback tones",
+  "⌘+Enter submit, Escape to close, click-outside to dismiss",
+  "Success state flashes a flag for 1.5s after submit",
+  "prefers-reduced-motion guard disables orb spin",
+  "Spring constants tunable via SPEED_FACTOR"
+ ],
+ "interactions": [
+  "Click 'Ask AI' — panel springs open, textarea focuses",
+  "Escape — closes the panel",
+  "⌘+Enter — submits the form (triggers onSuccess)",
+  "Click outside — closes the panel"
+ ],
+ "when_to_use": [
+  "AI assistant widgets that need a compact dock-to-form morph",
+  "Floating prompt inputs on dashboards or docs sites",
+  "Premium product surfaces where the morph animation is a delight"
+ ],
+ "when_not_to_use": [
+  "Apps that need persistent visible textarea (no collapsed state)",
+  "Forms with many fields — the morph only fits a single textarea",
+  "Touch-only contexts (keyboard shortcuts are central to the UX)"
+ ],
+ "accessibility_notes": "Textarea has a placeholder but no visible label. Submit button is type=submit inside the form. Escape handling is wired. The orb animation respects prefers-reduced-motion. No aria-live region for success state — screen readers won't announce it.",
+ "customization_guide": "The FormContext API (triggerOpen/triggerClose/handleSuccess) lets parent components control the panel. ColorOrb's tones prop accepts base/accent1/accent2/accent3 OKLCH strings. FORM_WIDTH and FORM_HEIGHT constants control expanded dimensions. Spring stiffness/damping are in the transition prop and can be retuned.",
+ "dependencies": {
+  "runtime": [
+   "@/components",
+   "@/lib",
+   "class-variance-authority",
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 396,
+ "tags": [
+  "ai-input",
+  "prompt",
+  "morph",
+  "dock",
+  "orb",
+  "framer-motion",
+  "shadcn",
+  "oklch",
+  "spring-animation",
+  "tailwind",
+  "client-component",
+  "ai"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/ai-input-hero",
+  "aghasisahakyan1/multimodal-ai-chat-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

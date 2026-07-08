@@ -1,0 +1,92 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/animated-highlight-text",
+ "name": "animated-highlight-text",
+ "slug": "animated-highlight-text",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__animated-highlight-text.tsx",
+ "url": "https://21st.dev/@ruixenui/components/animated-highlight-text",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": "inline highlights whose SVG icons draw themselves in on hover, with a pointer cursor and an image tooltip per word.",
+ "what_it_does": "Renders a paragraph block (configurable as any element via the `as` prop) that mixes plain copy with <Highlight> spans. Each Highlight carries an SVG icon (Heart, Sparkles, MousePointerClick, Rocket) whose strokes paint themselves in via framer-motion pathLength when the word is hovered or focused, plus an optional image tooltip that tracks the cursor's x position with a spring. A DrawContext coordinates the draw state across strokes within a single highlight.",
+ "design_language": "Editorial inline highlight system — words sit on the paragraph baseline (inline-block icon, vertical-align nudged) and get a tinted background wash on hover. Icons use a 24×24 viewBox with currentColor stroke. The image tooltip is a 11rem-wide rounded-xl popover with a small arrow that tracks the cursor along the word.",
+ "aesthetic": "editorial inline highlights with self-drawing SVG icons and image tooltips",
+ "components_breakdown": [
+  "AnimatedHighlightText — default-export paragraph block (or any `as` element) that hosts Highlight spans",
+  "Highlight — inline span with self-drawing icon, optional color tint and image tooltip",
+  "DrawPath — single SVG stroke that animates pathLength from 0→1 on draw",
+  "IconBase — shared 24×24 SVG wrapper",
+  "HeartIcon / SparklesIcon / MousePointerClickIcon / RocketIcon — animated icon presets"
+ ],
+ "key_features": [
+  "Framer-motion pathLength-driven stroke draw-on for icon paths",
+  "DrawContext coordinates draw state across multiple paths within a Highlight",
+  "Per-path delay and duration for staggered draw sequences",
+  "Spring-tracked tooltip x position following the cursor along the word",
+  "Optional accent color with tinted background wash on hover",
+  "Optional image tooltip with alt text, lazy loading and arrow",
+  "Honors useReducedMotion (skips scale and draw animation)",
+  "Polymorphic `as` prop on the paragraph block",
+  "Icon position before/after the word"
+ ],
+ "interactions": [
+  "Hover a Highlight to redraw its icon strokes and tint the background",
+  "Mouse move along the word slides the tooltip via spring-tracked x",
+  "Focus a Highlight to draw its icon and show the tooltip centered",
+  "Blur/mouse leave resets the draw state",
+  "autoPlay=true draws the icon once on mount without waiting for hover"
+ ],
+ "when_to_use": [
+  "Editorial paragraphs where key terms deserve an interactive icon",
+  "Marketing copy explaining features with hover-revealed visuals",
+  "Documentation where hovering a term reveals a screenshot tooltip"
+ ],
+ "when_not_to_use": [
+  "Touch-first contexts — hover and tooltip-x tracking don't translate",
+  "Accessibility-critical paragraphs where decorative icons could distract",
+  "Apps without framer-motion as a runtime dependency"
+ ],
+ "accessibility_notes": "Highlights are tabIndex=0 with aria-describedby pointing to the tooltip when active, which is excellent. Icons are aria-hidden. useReducedMotion is honored for both the draw and the tooltip scale. The tooltip role='tooltip' is correct. Plain text remains readable without the icon.",
+ "customization_guide": "Mix plain copy with <Highlight icon={<HeartIcon />} image='...'>word</Highlight> nodes inside <AnimatedHighlightText>. Pass color for an accent tint, iconPosition ('before'/'after'), imageAlt and autoPlay. Add new icons by composing DrawPath elements inside an IconBase. The tooltip arrow and width are hard-coded — tweak for different sizes.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 366,
+ "tags": [
+  "text",
+  "inline-highlight",
+  "svg-animation",
+  "framer-motion",
+  "tooltip",
+  "editorial",
+  "marketing",
+  "stroke-draw",
+  "reduced-motion",
+  "typography"
+ ],
+ "similar_components": [
+  "ruixen.ui/animated-link"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

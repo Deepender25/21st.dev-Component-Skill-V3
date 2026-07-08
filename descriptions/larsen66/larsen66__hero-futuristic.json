@@ -1,0 +1,108 @@
+{
+ "uid": "larsen66/components/larsen66/hero-futuristic",
+ "name": "hero-futuristic",
+ "slug": "hero-futuristic",
+ "author": "larsen66",
+ "source_path": "components/larsen66/larsen66__hero-futuristic.tsx",
+ "url": "https://21st.dev/@reapollo/components/hero-futuristic",
+ "preview_url": "https://cdn.21st.dev/larsen66/hero-futuristic/default/preview.1747063193351.png",
+ "video_url": "https://cdn.21st.dev/larsen66/hero-futuristic/default/video.1747063193351.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 877,
+ "likes": 0,
+ "bookmarks": 1881,
+ "created_at": "2025-05-12T15:20:12.0489",
+ "original_prompt": "This component renders an interactive 3D scene with a scanning effect and depth map using React Three Fiber and Three.js (WebGPU). It features:\n",
+ "what_it_does": "Renders a fullscreen hero with a WebGPU canvas that displays a depth-mapped image tile-grid with an animated red scanning line, plus an HTML overlay with sequential word-by-word title fade-ins and a 'Scroll to explore' button. The 3D material uses TSL shaders to combine a color texture with a depth map and pointer-driven parallax, while a bloom post-processing pass adds glow. Title words reveal one at a time with random glitch delays, followed by the subtitle.",
+ "design_language": "Dark futurist scanner aesthetic with monochrome white text over a black canvas, accentuated by a pulsing red scan overlay and bloom glow. Tight uppercase extrabold typography with letter spacing reads like a cinematic HUD boot sequence. The layered tile-grid behind the image evokes thermal imaging or terminal diagnostics.",
+ "aesthetic": "Cyberpunk cinematic hero with depth-map scanning and HUD typography.",
+ "components_breakdown": [
+  "PostProcessing — WebGPU PostProcessing node chain that mixes scene color with a red scan-line overlay and bloom pass",
+  "Scene — R3F mesh using MeshBasicNodeMaterial with TSL nodes for depth-driven parallax and a tiled dot mask",
+  "Html — Overlay component rendering the sequentially-faded title, subtitle, and scroll-to-explore button",
+  "Canvas — R3F Canvas configured with a WebGPURenderer"
+ ],
+ "key_features": [
+  "WebGPU rendering via three/webgpu and a WebGPURenderer",
+  "TSL (three/tsl) shader nodes for depth-map parallax and cell-noise dot mask",
+  "Animated red scan line driven by a sine wave and post-processing bloom",
+  "Sequential word-by-word title reveal with random per-word delays",
+  "Pointer-reactive UV displacement on the texture",
+  "Tailwind classes for HTML overlay plus inline keyframe animations"
+ ],
+ "interactions": [
+  "Pointer movement shifts UV offset on the textured plane for a parallax effect",
+  "Scroll-to-explore button styled but no scroll handler wired in source",
+  "Title words progressively fade in via setTimeout chain"
+ ],
+ "when_to_use": [
+  "Cinematic product launch heroes that need a futuristic 3D scanner vibe",
+  "WebGPU showcase landing pages where depth-map imagery is the centerpiece",
+  "Tech-forward brand intros that prioritize motion drama over content density"
+ ],
+ "when_not_to_use": [
+  "Browsers without WebGPU support (the renderer requires WebGPU init)",
+  "Performance-constrained or mobile-heavy audiences where heavy shader work is costly",
+  "Content-first pages where the scan animation would distract from reading"
+ ],
+ "accessibility_notes": "The HTML overlay is marked pointer-events-none and uses opacity transitions rather than display toggling, but no ARIA labels or live regions announce the timed reveal; the canvas has no alternative text for the 3D scene.",
+ "customization_guide": "Swap TEXTUREMAP and DEPTHMAP URLs at the top of the file to change the source image, and edit titleWords/subtitle in Html to update copy. Adjusting scan width, bloom strength, or animation speed requires editing the PostProcessing uniforms and useFrame clock multiplier inside the TSL node graph.",
+ "dependencies": {
+  "runtime": [
+   "@react-three/fiber",
+   "@react-three/drei",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 258,
+ "tags": [
+  "hero",
+  "3d",
+  "webgpu",
+  "three-js",
+  "scan-effect",
+  "depth-map",
+  "bloom",
+  "futuristic",
+  "hud",
+  "shader",
+  "tsl",
+  "animation",
+  "dark"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(1,0,0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(10,0,0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 2
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "uid": "preetsuthar17/components/preetsuthar17/social-authentication-block",
+ "name": "social-authentication-block",
+ "slug": "social-authentication-block",
+ "author": "preetsuthar17",
+ "source_path": "components/preetsuthar17/preetsuthar17__social-authentication-block.tsx",
+ "url": "https://21st.dev/@hextaui/components/social-authentication-block",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A sign-in or sign-up auth card with four social provider buttons (Google, GitHub, Facebook, Twitter — note: Google uses Mail icon as placeholder), email + password fields, confirm-password and full-name fields in signup mode, show/hide password toggles on each password field, validation, loading states, and demo alerts. Per-provider loading lock prevents concurrent auth attempts.",
+ "design_language": "Shadcn auth-card pattern: max-w-md Card with 2-col grid of outline-variant provider buttons (icon-only), then email/password/confirm/fullName Inputs with Labels and red-500 error borders. Show/hide password buttons absolutely positioned right-3. Forgot-password link in signin mode; sign-in/sign-up toggle link in footer via next/link.",
+ "aesthetic": "Standard SaaS social-auth form — clean, dual-mode.",
+ "components_breakdown": [
+  "AuthWithSocialBlock — default export; manages formData, errors, isLoading, loadingProvider, showPassword/showConfirmPassword",
+  "providers — inline array of 4 social providers (Google, GitHub, Facebook, Twitter)",
+  "validateForm — internal validator with mode-aware required fields and password match"
+ ],
+ "key_features": [
+  "Sign-in or sign-up mode via `mode` prop",
+  "Four social provider buttons (Google/GitHub/Facebook/Twitter)",
+  "Per-provider loading lock (only one social auth at a time)",
+  "Email + password fields with show/hide toggles",
+  "Sign-up adds fullName + confirmPassword fields",
+  "Client-side validation (email regex, password ≥6 chars, match)",
+  "Inline error messages with red-500 borders",
+  "Forgot password link in signin mode",
+  "Sign-in/sign-up toggle link via next/link",
+  "Loading state on both form and provider buttons",
+  "Demo alert() on success (replace with real auth)"
+ ],
+ "interactions": [
+  "Type in fields — errors clear on change",
+  "Click show/hide password — toggles type text/password",
+  "Click social provider button — locks others, simulates 1.5s, alerts demo",
+  "Submit form — validates, simulates 1.5s, alerts demo",
+  "Click 'Sign in' / 'Sign up' link — navigates via next/link"
+ ],
+ "when_to_use": [
+  "SaaS sign-in / sign-up pages",
+  "Apps supporting social login (Google/GitHub/etc.)",
+  "Marketing site auth flows",
+  "Anywhere dual-mode auth is needed"
+ ],
+ "when_not_to_use": [
+  "Apps not using Next.js — Link import couples to next/link",
+  "Production auth without replacing demo alerts with real OAuth",
+  "Apps needing MFA — this is single-factor only"
+ ],
+ "accessibility_notes": "Labels associated via htmlFor/id, errors as visible text. Show/hide password buttons lack aria-label (icon-only). Provider buttons are icon-only without aria-label — add them. Note: Google uses Mail icon as placeholder (likely a bug — should use a Google brand icon). Email regex has a typo (missing backslashes).",
+ "customization_guide": "Mode is a prop ('signin'|'signup'); redirectTo prop is accepted but not used in the demo. Replace simulated setTimeout + alert() with real OAuth redirect or API call. Providers array can be extended with real brand icons. Fix the email regex and Google icon for production. Routes /auth/signin and /auth/signup are hardcoded in the footer link.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 372,
+ "tags": [
+  "auth",
+  "signin",
+  "signup",
+  "social",
+  "oauth",
+  "shadcn",
+  "card",
+  "form",
+  "validation",
+  "nextjs",
+  "saas"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

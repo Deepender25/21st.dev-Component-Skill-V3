@@ -1,0 +1,95 @@
+{
+ "uid": "danielpetho/components/danielpetho/underline-to-background",
+ "name": "UnderlineToBackground",
+ "slug": "underline-to-background",
+ "author": "danielpetho",
+ "source_path": "components/danielpetho/danielpetho__underline-to-background.tsx",
+ "url": "https://21st.dev/@danielpetho/components/underline-to-background",
+ "preview_url": "https://cdn.21st.dev/user_danielpetho/underline-to-background/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-29T14:50:23.925651",
+ "original_prompt": null,
+ "what_it_does": "A hover-driven text component that starts with a thin underline beneath the label and grows it upward to fill the entire text height on hover, while simultaneously switching the text color to a contrasting targetTextColor. The result is a hover state where the underline becomes the background and the text inverts color.",
+ "design_language": "Underline height and padding are computed from the current font-size via getComputedStyle and stored as CSS variables (--underline-height, --underline-padding) for responsive scaling. The underline uses bg-current to inherit the text color, then text color animates to targetTextColor (default #fef) so the contrast flips on hover. Spring physics (damping 30, stiffness 300) drive both the height growth and color shift.",
+ "aesthetic": "Bold nav-link hover where the underline swells into a highlight background.",
+ "components_breakdown": [
+  "UnderlineToBackground — single component with underlineVariants (height growth) and textVariants (color shift)"
+ ],
+ "key_features": [
+  "Underline grows from --underline-height to 100% on whileHover",
+  "Text color animates from currentColor to targetTextColor",
+  "Underline height and padding computed from current font-size",
+  "Configurable transition (spring by default)",
+  "aria-hidden on the underline element"
+ ],
+ "interactions": [
+  "Hover triggers simultaneous height growth and color shift"
+ ],
+ "when_to_use": [
+  "Bold nav-link hover with a highlight background",
+  "CTA buttons that should feel like a marker swipe",
+  "Anywhere a hover state should invert text/background colors"
+ ],
+ "when_not_to_use": [
+  "Touch-first interfaces (no hover)",
+  "Body copy where the inversion would distract from reading",
+  "Server components (declares \"use client\")"
+ ],
+ "accessibility_notes": "The underline is aria-hidden; the label remains readable. The color inversion needs sufficient contrast — verify targetTextColor against the underline color for WCAG compliance.",
+ "customization_guide": "Pass label, targetTextColor, transition, underlineHeightRatio, underlinePaddingRatio, className, and onClick. Choose a targetTextColor that contrasts with the underline color (inherited from currentColor).",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 95,
+ "tags": [
+  "text-animation",
+  "hover-animation",
+  "underline",
+  "background-fill",
+  "framer-motion",
+  "spring-physics",
+  "micro-interaction",
+  "nav",
+  "css-variables",
+  "font-size-aware"
+ ],
+ "similar_components": [
+  "danielpetho/underline-animation",
+  "danielpetho/letter-swap"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#fef",
+    "format": "hex",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#fef). Find/replace in source.",
+  "color_count_detected": 1
+ }
+}

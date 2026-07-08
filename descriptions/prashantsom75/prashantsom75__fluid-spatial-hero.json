@@ -1,0 +1,92 @@
+{
+ "uid": "prashantsom75/components/prashantsom75/fluid-spatial-hero",
+ "name": "fluid-spatial-hero",
+ "slug": "fluid-spatial-hero",
+ "author": "prashantsom75",
+ "source_path": "components/prashantsom75/prashantsom75__fluid-spatial-hero.tsx",
+ "url": "https://21st.dev/@prashantsom75/components/fluid-spatial-hero",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an immersive hero with a 250vw/250vh canvas of 16 Unsplash product images distributed across a 4x4 grid, all translating as a parallax layer based on mouse position. Overlaid is a gradient-blob background animation, a liquid-glass search/prompt box with action buttons (add, app, model picker, send), a NEXUS headline, and a custom trailing cursor aura and dot. Dark-mode aware with full dark: variants.",
+ "design_language": "Spatial-computing hero blending VisionOS-style liquid glass (white/30 backdrop-blur-2xl with multi-layer inset shadows), soft animated gradient blobs (violet, sky, amber, rose) blurred to 100-160px, and floating product photography with organic blob border-radius shapes. Mouse parallax uses normalized motion values mapped to ±350px translate.",
+ "aesthetic": "VisionOS-inspired spatial AI hero",
+ "components_breakdown": [
+  "FluidSpatialHero: default export managing mounted/windowSize state, image grid distribution (4x4 shuffled), mouse springs (smooth, aura, canvas) and parallax transforms",
+  "Gradient background layer: four motion.div blobs with infinite scale/rotate animations and blur",
+  "Image canvas: 250vw/250vh motion.div translating via smooth canvasX/Y, holding 16 motion.div images with organic rounded shapes and float animations",
+  "Center overlay: NEXUS headline (gradient text) + paragraph + liquid glass search box with textarea and bottom controls",
+  "Custom cursor: trailing aura (32x32 blurred) and dot (4x4 indigo) following mouse via springs"
+ ],
+ "key_features": [
+  "16 Unsplash images distributed across a 4x4 grid with shuffled cell assignments and random in-cell padding (no overlap)",
+  "Mouse parallax: normalizedX/Y mapped to ±350px canvas translate and ±20px search box counter-translate for 3D feel",
+  "Three spring profiles: smooth (cursor dot, stiffness 400), aura (stiffness 200), canvas (stiffness 200, mass 0.8)",
+  "Four gradient blobs (violet, sky, amber, rose) animate scale/rotate infinitely with heavy blur and mix-blend-multiply/screen",
+  "Liquid glass search box: bg-white/30 backdrop-blur-2xl with multi-layer inset shadows and glossy highlight overlay",
+  "Image float: each image animates y [0,-40,0], x [0,20,0], rotation +/-5deg over 3-4s with staggered delay",
+  "Dark-mode aware throughout (dark: variants on every layer)",
+  "cursor-none on the container to hide native cursor in favor of the custom trailing dot"
+ ],
+ "interactions": [
+  "Mouse move drives canvas parallax, search box counter-parallax and the trailing cursor",
+  "Hover on search box lifts shadow and intensifies background opacity",
+  "Buttons in search box (add, app, model picker, send) are static — no click handlers wired",
+  "Window resize updates windowSize state for normalized mouse mapping"
+ ],
+ "when_to_use": [
+  "AI product or spatial-computing landing pages",
+  "VisionOS-inspired marketing heroes",
+  "Anywhere a liquid-glass prompt UI with rich parallax fits the brand"
+ ],
+ "when_not_to_use": [
+  "Mobile-only contexts (16 heavy images + 4 blurred blobs + 3 springs is GPU-intensive)",
+  "Accessibility-critical pages (custom cursor + heavy motion excludes some users; no prefers-reduced-motion guard)",
+  "Apps where the search box must actually submit (no onSubmit wired)"
+ ],
+ "accessibility_notes": "The component sets cursor:none and replaces the native cursor with a custom trailing dot — touch and keyboard users see no cursor equivalent. The textarea and buttons are real form elements so they are operable, but no form submission is wired. The image grid is decorative; each image has alt text. No prefers-reduced-motion guard.",
+ "customization_guide": "Replace initialImages with your own {src, className (rounded shape), initialRotate, duration} entries. Tune parallax range (±350px canvas, ±20px box) in useTransform. Gradient blob colors and animations live in the background layer. The NEXUS headline and paragraph are hardcoded; edit inline. The custom cursor sizes (32px aura, 4px dot) and colors (indigo) are Tailwind classes.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 356,
+ "tags": [
+  "hero",
+  "parallax",
+  "liquid-glass",
+  "visionos",
+  "spatial",
+  "framer-motion",
+  "marketing",
+  "ai",
+  "search-box",
+  "cursor",
+  "glassmorphism",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "paceui/liquid-glass",
+  "paceui/liquid-cursor"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

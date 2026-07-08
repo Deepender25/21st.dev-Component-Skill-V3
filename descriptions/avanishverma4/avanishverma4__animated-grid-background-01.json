@@ -1,0 +1,145 @@
+{
+ "uid": "avanishverma4/components/avanishverma4/animated-grid-background-01",
+ "name": "animated-grid-background-01",
+ "slug": "animated-grid-background-01",
+ "author": "avanishverma4",
+ "source_path": "components/avanishverma4/avanishverma4__animated-grid-background-01.tsx",
+ "url": "https://21st.dev/@avanishverma4/components/animated-grid-background-01",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-12-18T13:22:02.464133",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen interactive tile grid (40 cols × 30 rows) that fills each hovered tile with a chosen accent color, then fades it back to transparent over 1.2 seconds. A central headline ('A Fluid Interactive Experience') with two CTA buttons sits above the grid, and a floating pill at the bottom lets users switch the hover color between Blue, Green, Red, and Yellow.",
+ "design_language": "Pure black background with neutral-900/50 hairline borders on each 48px (md) / 36px (sm) tile. The accent color is the only chromatic element — applied to hovered tiles, the headline highlight, button hover bg, and the active-pill outline in the color switcher.",
+ "aesthetic": "Interactive grid hero, modern dev-tool launch page.",
+ "components_breakdown": [
+  "TilesComponent: renders the rows×cols grid of motion.div tiles with whileHover backgroundColor and 1.2s fade-back animate (memoized via React.memo)",
+  "AnimatedGridBackgroundSection: wraps children with the Tiles grid (absolute, full-bleed) and a centered content layer",
+  "App (default export): composes the hero content (headline, paragraph, two CTAs), the grid section, and a fixed bottom color switcher with active-pill layoutId animation"
+ ],
+ "key_features": [
+  "40×30 grid of motion.div tiles (1200 tiles total)",
+  "whileHover fills tile with accent color; animate fades it back over 1.2s with cubic-bezier [0.22, 1, 0.36, 1]",
+  "Four preset colors (Blue/Green/Red/Yellow) switchable via bottom pill",
+  "Active color pill animates between buttons using layoutId='active-pill' (spring bounce 0.2)",
+  "Accent color drives headline highlight, button hover bg + glow, and Documentation button border",
+  "Hover tooltips on each color button",
+  "cn() utility with clsx + tailwind-merge for class composition"
+ ],
+ "interactions": [
+  "Hover the background to light up tiles in the selected color (trail fades over 1.2s)",
+  "Click a color swatch in the bottom pill to switch the accent",
+  "Hover 'Get Started' to fill with the accent color + glow shadow",
+  "Hover 'Documentation' to border with the accent color",
+  "Hover color swatches to reveal name tooltips"
+ ],
+ "when_to_use": [
+  "Hero sections for design-forward or dev-tool products",
+  "Launch pages needing an interactive ambient background",
+  "Demos of framer-motion layoutId animation",
+  "Dark-themed marketing pages with a strong accent color"
+ ],
+ "when_not_to_use": [
+  "Mobile-only contexts (1200 tiles may be heavy)",
+  "Light-mode pages (heavily tuned for black bg)",
+  "Performance-critical pages (each tile is a motion.div)",
+  "Accessibility-strict contexts (no reduced-motion handling)"
+ ],
+ "accessibility_notes": "Color buttons have aria-label. Headline uses semantic h2. CTAs are real <button> elements. The interactive grid has no keyboard alternative — only mouse hover triggers tile fill. No prefers-reduced-motion handling on the 1.2s fade or layoutId spring.",
+ "customization_guide": "Adjust the rows/cols props on Tiles (default 40×30) for denser or sparser grids. Add or remove colors in COLOR_OPTIONS — they drive the headline highlight, button hover, and active-pill. Change the hoverColor fade duration (1.2s) and ease in the tile's animate transition.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 202,
+ "tags": [
+  "grid",
+  "background-effect",
+  "interactive",
+  "hover-animation",
+  "framer-motion",
+  "dark-mode",
+  "marketing",
+  "hero",
+  "color-picker",
+  "minimalist",
+  "ui"
+ ],
+ "similar_components": [
+  "avanishverma4/infinite-grid-integration",
+  "avanishverma4/animated-background",
+  "avanishverma4/particle-effect-for-hero"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#22c55e",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#3b82f6",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#eab308",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#ef4444",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "bg-blue-500",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-green-500",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-red-500",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "bg-yellow-500",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "inline-hex"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses Tailwind color classes (bg-blue-500, bg-green-500, bg-neutral-800, bg-neutral-900/80, bg-red-500). Find/replace these strings in the source. Contains inline hex colors (#22c55e, #3b82f6, #eab308, #ef4444). Find/replace in source.",
+  "color_count_detected": 8
+ }
+}

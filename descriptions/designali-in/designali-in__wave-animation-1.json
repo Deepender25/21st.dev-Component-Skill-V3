@@ -1,0 +1,98 @@
+{
+ "uid": "designali-in/components/designali-in/wave-animation-1",
+ "name": "wave-animation-1",
+ "slug": "wave-animation-1",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__wave-animation-1.tsx",
+ "url": "https://21st.dev/@aliimam/components/wave-animation-1",
+ "preview_url": "https://cdn.21st.dev/designali-in/wave-animation-1/default/preview.1755486352976.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 1980,
+ "likes": 0,
+ "bookmarks": 2300,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "Renders a Three.js Points-based wave grid: a 400×400 (×gridDistance step) grid of point particles deformed by a custom GLSL vertex shader that combines cos(x*intensity + time*speed) and sin(z*intensity + time*speed) to produce rolling wave motion. The shader uses u_time, u_point_size, u_color uniforms; particle count and point size are configurable. Camera is a PerspectiveCamera at z=10 with transparent background.",
+ "design_language": "Generative point-cloud wave — thousands of points deformed by a sine+cosine shader, rendered against a transparent background so it overlays any container. Reads as a digital-ocean or data-visualization aesthetic.",
+ "aesthetic": "Point-cloud wave grid — generative 3D particle wave.",
+ "components_breakdown": [
+  "WaveAnimation: exported client component with canvasRef, rendererRef, animationIdRef.",
+  "WaveAnimationProps: width, height, particles (default 5000), pointSize (default 1.5), waveSpeed (default 2.0), waveIntensity (default 8.0), particleColor (default '#ffffff'), gridDistance (default 5).",
+  "BufferGeometry: positions array filled with grid points (x = -gridWidth/2 + i, y = -30, z = -depth/2 + j).",
+  "ShaderMaterial: u_time, u_point_size, u_color uniforms.",
+  "Vertex shader: p.y += cos(p.x/M_PI*intensity + u_time*speed) + sin(p.z/M_PI*intensity + u_time*speed).",
+  "Fragment shader: gl_FragColor = vec4(u_color, 1.0).",
+  "THREE.Points mesh added to scene.",
+  "Animation loop: rAF advancing u_time from clock.getElapsedTime().",
+  "Resize handler: updates camera aspect + renderer size if width/height not specified."
+ ],
+ "key_features": [
+  "Three.js Points geometry with custom ShaderMaterial",
+  "Grid-based particle distribution (400×400 effective)",
+  "Vertex shader combines cos(x) + sin(z) wave deformation",
+  "Configurable particles, pointSize, waveSpeed, waveIntensity, particleColor, gridDistance",
+  "Transparent background (alpha=true, clearColor 0x000000 0)",
+  "DPR-aware via window.devicePixelRatio",
+  "Window-resize aware camera aspect update"
+ ],
+ "interactions": [
+  "Passive — animation runs continuously"
+ ],
+ "when_to_use": [
+  "Hero section backgrounds needing a generative wave field",
+  "Data-visualization pages wanting an ambient motion graphic",
+  "Showcase of Three.js Points + shader deformation"
+ ],
+ "when_not_to_use": [
+  "Apps targeting low-end devices — 5000 points × per-frame shader is GPU-heavy",
+  "Sections where foreground text needs to remain crisp",
+  "Apps that cannot ship three.js"
+ ],
+ "accessibility_notes": "Pure decorative canvas; no semantics, no aria. Mark aria-hidden='true' and provide a static alternative for screen readers. The animation has no prefers-reduced-motion guard — add one for vestibular safety.",
+ "customization_guide": "Pass waveSpeed (default 2.0) and waveIntensity (default 8.0) for faster/slower, smoother/sharper waves. Pass particleColor (hex) and pointSize (default 1.5) for visual tuning. Pass gridDistance (default 5) for particle density — lower means more particles per unit area. The wave formula (cos + sin with intensity and speed multipliers) is in the vertex shader — edit for different deformation patterns.",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "moderate",
+ "lines_of_code": 159,
+ "tags": [
+  "background-effect",
+  "three-js",
+  "glsl",
+  "wave",
+  "particles",
+  "point-cloud",
+  "shader",
+  "generative-art",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/glsl-hills",
+  "designali-in/shader-animation",
+  "designali-in/gradient-wave"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

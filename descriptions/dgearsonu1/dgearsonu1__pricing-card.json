@@ -1,0 +1,93 @@
+{
+ "uid": "dgearsonu1/components/dgearsonu1/pricing-card",
+ "name": "pricing-card",
+ "slug": "pricing-card",
+ "author": "dgearsonu1",
+ "source_path": "components/dgearsonu1/dgearsonu1__pricing-card.tsx",
+ "url": "https://21st.dev/@authenticui/components/pricing-card",
+ "preview_url": "https://cdn.21st.dev/dgearsonu1/pricing-card/default/preview.1759062383857.png",
+ "video_url": "https://cdn.21st.dev/dgearsonu1/pricing-card/default/video.1759062383857.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 75,
+ "likes": 0,
+ "bookmarks": 90,
+ "created_at": "2025-09-28T12:26:28.650829",
+ "original_prompt": "Pricing card",
+ "what_it_does": "A complete pricing section combining a Monthly/Annually toggle, three pricing cards (with the popular tier scaled up + ring-highlighted), and a detailed feature-comparison table below. Built on shadcn Card/Button/ToggleGroup primitives with controlled billingCycle state and onPlanSelect/onCycleChange callbacks. Validates exactly 3 plans and shows 'Save 20%' badge on the annual toggle option.",
+ "design_language": "Shadcn-style enterprise pricing — bordered cards with shadow-md hover shadow-lg, the popular tier gets ring-2 ring-primary + md:scale-[1.02] hover:scale-[1.04] elevation, plus a 'Most Popular' pill badge. Comparison table uses muted/30 header, alternating row backgrounds, primary-tinted highlight column for the popular plan, and Check/X icons from lucide.",
+ "aesthetic": "Enterprise SaaS pricing block, shadcn-style with comparison table.",
+ "components_breakdown": [
+  "PricingComponent — main exported component (via ExampleComp default export) with plans/billingCycle/onCycleChange/onPlanSelect props",
+  "FeatureItem — internal row component rendering Check/X icon + feature name",
+  "CycleToggle — internal ToggleGroup for monthly/annually with 'Save 20%' badge",
+  "PricingCards — internal 3-column grid of shadcn Cards",
+  "ComparisonTable — internal feature×plan matrix (desktop only)",
+  "examplePlans — hardcoded 3-tier sample data (Starter/Pro/Enterprise)",
+  "ExampleComp — demo wrapper with useState for cycle, default-exported"
+ ],
+ "key_features": [
+  "Controlled billingCycle state via props (monthly | annually)",
+  "Monthly/Annually ToggleGroup with 'Save 20%' badge",
+  "3-tier pricing cards (validates exactly 3 plans, returns null otherwise)",
+  "Popular tier: ring-2 ring-primary, shadow-xl, scale-[1.02] hover:scale-[1.04], 'Most Popular' badge",
+  "Per-card feature list (top 5 shown, '+N more features' overflow)",
+  "Detailed feature comparison table (md+ only) with all-features union across plans",
+  "Check/X icons for included/excluded features",
+  "Annual billing shows original monthly price strikethrough",
+  "Built on shadcn Card/Button/ToggleGroup + lucide-react icons"
+ ],
+ "interactions": [
+  "Click Monthly/Annually toggle to switch billing cycle (fires onCycleChange)",
+  "Click plan CTA button to fire onPlanSelect(planId, cycle)",
+  "Hover cards: shadow-md → shadow-lg, popular card scales up further",
+  "Comparison table rows hover-highlight with accent/20 bg"
+ ],
+ "when_to_use": [
+  "SaaS pricing pages needing cards + detailed comparison",
+  "B2B product pages where feature-by-tier comparison drives decisions",
+  "Subscription signup flows with monthly/annual billing options",
+  "Marketing sites with 3 distinct plan tiers"
+ ],
+ "when_not_to_use": [
+  "Pricing UIs with more or fewer than 3 tiers (component hard-validates 3)",
+  "Single-tier or pay-as-you-go pricing (no comparison table needed)",
+  "Apps not using shadcn Card/Button/ToggleGroup primitives"
+ ],
+ "accessibility_notes": "ToggleGroup has aria-label='Select billing cycle' with per-item aria-labels. Plan CTA buttons have descriptive aria-labels including plan name and price. Comparison table uses proper thead/scope/col headers. Feature icons are aria-hidden='true'.",
+ "customization_guide": "Pass plans (exactly 3 PriceTier objects), billingCycle ('monthly' | 'annually'), onCycleChange, and onPlanSelect as props. The annualDiscountPercent (20%) is hardcoded — edit to change. To add tiers, you'd need to remove the length check and adjust the grid template. Replace examplePlans with your real data.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 363,
+ "tags": [
+  "pricing",
+  "saas",
+  "marketing",
+  "comparison-table",
+  "toggle",
+  "billing",
+  "shadcn",
+  "lucide-icons",
+  "cards",
+  "blocks",
+  "enterprise",
+  "minimalist"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

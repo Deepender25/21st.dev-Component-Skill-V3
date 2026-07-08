@@ -1,0 +1,94 @@
+{
+ "uid": "starc007/components/starc007/be-ui-theme-toggle",
+ "name": "be-ui-theme-toggle",
+ "slug": "be-ui-theme-toggle",
+ "author": "starc007",
+ "source_path": "components/starc007/starc007__be-ui-theme-toggle.tsx",
+ "url": "https://21st.dev/@starc007/components/be-ui-theme-toggle",
+ "preview_url": "https://cdn.21st.dev/larsen66/be-ui-theme-toggle/default/preview.1782312475301.png",
+ "video_url": "https://cdn.21st.dev/larsen66/be-ui-theme-toggle/default/video.1782312475301.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 24,
+ "created_at": "2026-06-24T14:33:40.012592",
+ "original_prompt": "",
+ "what_it_does": "A dark/light theme toggle that uses the browser's View Transitions API to animate the theme switch with rectangle, circle, or circle-blur reveal masks. Falls back to instant theme change when VT is unsupported or reduced-motion is on. Icons (Sun/Moon) swap with a blur+scale motion.",
+ "design_language": "Minimal icon button that morphs its icon via SPRING_SWAP blur+scale. The actual reveal is a CSS clip-path animation layered over the document root via ::view-transition-new(root) pseudo-element. Three variants: rect (inset reveal), circle (radial grow), circle-blur (radial with blur).",
+ "aesthetic": "Cinematic theme toggle with view-transition reveal.",
+ "components_breakdown": [
+  "ThemeToggle — main exported button component",
+  "useThemeToggle — exported hook returning isDark/mounted/toggle",
+  "ActionSwapIcon — internal motion.span for icon swap",
+  "VT_CSS — injected <style> defining view-transition keyframes"
+ ],
+ "key_features": [
+  "Three variants: rectangle, circle, circle-blur",
+  "Six start positions: top-left/right, bottom-left/right, center, bottom-up",
+  "Uses next-themes useTheme internally",
+  "Injects VT keyframes once into document.head",
+  "Falls back to plain setTheme when VT unavailable or reduced-motion",
+  "Mounted guard prevents SSR hydration mismatch",
+  "Icon swap with blur+scale+spring",
+  "aria-label switches based on current theme"
+ ],
+ "interactions": [
+  "Click toggles theme with view-transition reveal",
+  "Icon swaps Sun ↔ Moon with blur settle",
+  "Reduced-motion users get instant toggle",
+  "Origin point of the reveal is configurable"
+ ],
+ "when_to_use": [
+  "SaaS sites using next-themes",
+  "Marketing pages that want a cinematic theme switch",
+  "Anywhere a View Transitions API showcase fits",
+  "Blogs/docs with dark mode"
+ ],
+ "when_not_to_use": [
+  "Sites not using next-themes (would need a wrapper)",
+  "Apps where the VT API causes jank on large DOMs",
+  "Apps targeting browsers without VT support and a 'nice' fallback is required"
+ ],
+ "accessibility_notes": "aria-label switches between 'Switch to light mode' and 'Switch to dark mode'. Button is a real <button type='button'>. The view-transition is decorative and falls back gracefully. Mounted guard avoids SSR flash.",
+ "customization_guide": "Set variant and start via props. Override icon styles via iconClassName. The useThemeToggle hook is exported for custom triggers. The VT keyframes are injected under id 'beui-theme-toggle-vt' — edit VT_CSS to change timing.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "next-themes",
+   "lucide-react",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 248,
+ "tags": [
+  "theme-toggle",
+  "dark-mode",
+  "view-transitions",
+  "next-themes",
+  "framer-motion",
+  "lucide-react",
+  "tailwind",
+  "accessibility",
+  "reduced-motion",
+  "saas",
+  "design-system"
+ ],
+ "similar_components": [
+  "starc007/be-ui-action-swap"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

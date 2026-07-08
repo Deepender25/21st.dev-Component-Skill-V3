@@ -1,0 +1,88 @@
+{
+ "uid": "TomIsLoading/components/TomIsLoading/clip-path-links",
+ "name": "Clip Path Links",
+ "slug": "clip-path-links",
+ "author": "TomIsLoading",
+ "source_path": "components/TomIsLoading/TomIsLoading__clip-path-links.tsx",
+ "url": "https://21st.dev/@TomIsLoading/components/clip-path-links",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a grid of social/icon link boxes arranged in rows of 2, 4, and 3 columns with hairline dividers between them. Each link box has an icon (or custom image) on a background-colored base, with a primary-colored overlay that animates in via a `clip-path` polygon sweep from the nearest edge on mouse-enter and reverses on mouse-leave. The direction of the sweep is computed by comparing the cursor position to each box's bounding rectangle.",
+ "design_language": "Minimal grid of icon link tiles with a hover-driven clip-path reveal that sweeps in from the nearest side. Uses CSS-variable-driven `bg-background`/`bg-primary`/`text-primary-foreground` tokens for theme-agnostic coloring.",
+ "aesthetic": "Crisp portfolio contact grid with directional clip-path hover reveals.",
+ "components_breakdown": [
+  "ClipPathLinks (default export): composes three rows of LinkBox items in 2/4/3 column grids with divide-x and divide-y borders",
+  "LinkBox: anchor wrapper with two stacked icon/image layers; the top layer animates its clip-path on hover via Framer Motion's useAnimate",
+  "ENTRANCE_KEYFRAMES / EXIT_KEYFRAMES: per-side clip-path polygon keyframe pairs",
+  "getNearestSide: helper that returns the closest edge ('left'/'right'/'top'/'bottom') to the cursor"
+ ],
+ "key_features": [
+  "Directional clip-path reveal — sweep direction adapts to which edge the cursor entered from",
+  "Per-side entrance and exit clip-path keyframes",
+  "Supports both react-icons/si, react-icons/fa, and lucide-react icons",
+  "Supports custom image src for branded tiles (21st.dev logo, portfolio logo)",
+  "Responsive tile heights (h-20 → h-28 → h-36 at sm/md)",
+  "Theme-token-driven colors (bg-background, bg-primary, text-primary-foreground)"
+ ],
+ "interactions": [
+  "Mouse enter: top layer clip-path animates from nearest edge to full coverage",
+  "Mouse leave: clip-path animates back to hidden from the nearest exit edge",
+  "Click: opens link in new tab (target=_blank rel=noopener noreferrer)"
+ ],
+ "when_to_use": [
+  "Portfolio contact sections with multiple social links",
+  "Footer link grids that need a tactile hover treatment",
+  "Anywhere a directional hover reveal elevates an icon grid"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages with many tiles (per-tile bounding-rect calc on every hover)",
+  "Mobile-only contexts (no hover affordance)",
+  "Accessibility-strict contexts (no reduced-motion fallback)"
+ ],
+ "accessibility_notes": "Renders real `<a>` tags with target=_blank rel=noopener noreferrer. Icon-only tiles lack aria-labels — the links are not understandable to screen reader users. No reduced-motion guard on the clip-path animations.",
+ "customization_guide": "Swap the LinkBox items (Icon + href) in the three grid rows. The clip-path keyframes are constants at the top — adjust the polygon points to change the sweep style. Image-based tiles pass `imgSrc` and an optional `className` for sizing.",
+ "dependencies": {
+  "runtime": [
+   "react-icons",
+   "lucide-react",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 152,
+ "tags": [
+  "links",
+  "social",
+  "hover-animation",
+  "clip-path",
+  "framer-motion",
+  "grid",
+  "portfolio",
+  "contact",
+  "ui",
+  "interactive",
+  "directional"
+ ],
+ "similar_components": [
+  "TomIsLoading/reveal-links"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

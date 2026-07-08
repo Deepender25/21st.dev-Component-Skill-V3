@@ -1,0 +1,90 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/cybernetic-team-showcase",
+ "name": "cybernetic-team-showcase",
+ "slug": "cybernetic-team-showcase",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__cybernetic-team-showcase.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/cybernetic-team-showcase",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/cybernetic-team-showcase/default/preview.1758729381886.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/cybernetic-team-showcase/default/video.1758729381886.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 78,
+ "created_at": "2025-09-24T15:33:01.285326",
+ "original_prompt": "A modern team showcase with 3D tilt cards on a glassmorphic grid.",
+ "what_it_does": "Renders a full-screen team showcase section with a heading and tagline, then maps a teamMembers prop into 3D-tilt cards. Each card uses framer-motion's useMotionValue + useSpring to compute rotateX/rotateY from the cursor position, elevates the inner content with translateZ(50px), and reveals social icons (github, linkedin, twitter) on hover. A faint aurora background sits behind the responsive grid.",
+ "design_language": "Glassmorphic team showcase: cards have a backdrop-blur-md inner panel with border-border, an aspect-[3/4] outer card, and an aurora-bg decorative layer at 20% opacity. Headline uses tracking-tighter bold sans and the tagline is muted-foreground.",
+ "aesthetic": "Modern SaaS / agency team page with 3D parallax cards.",
+ "components_breakdown": [
+  "ModernTeamShowcase (default): full-screen section with heading + tagline and a responsive grid of TeamMemberCards",
+  "TeamMemberCard (memoized): per-member card with mouse-driven 3D tilt, avatar, name, title and hover-revealed social links",
+  "iconMap: maps 'github' | 'linkedin' | 'twitter' keys to lucide-react icons",
+  "cardVariants: offscreen/onscreen spring variants with staggered delay"
+ ],
+ "key_features": [
+  "Mouse-driven 3D tilt via useMotionValue + useSpring (rotateX/rotateY ±12deg)",
+  "translateZ(50px) inner panel for parallax depth",
+  "Hover-revealed social icons with staggered transitionDelay",
+  "Lazy-loaded avatar images with on-error fallback to placehold.co",
+  "Spring-based scroll-into-view reveal (whileInView, once)",
+  "Responsive grid (CSS class responsive-grid expected)"
+ ],
+ "interactions": [
+  "Hover/mousemove over a card tilts it in 3D and elevates the inner content",
+  "Mouse leave resets tilt to neutral",
+  "Hover reveals social icons with staggered fade-in",
+  "Cards animate in (y+opacity) as they enter the viewport"
+ ],
+ "when_to_use": [
+  "Agency / SaaS About pages showcasing team members",
+  "Portfolio sites where 3D tilt cards reinforce the brand",
+  "Recruitment pages with hover-revealed social links"
+ ],
+ "when_not_to_use": [
+  "Strict accessibility pages (3D tilt + reveal-on-hover may be disorienting)",
+  "Mobile-only contexts where mouse tilt is moot and tilt may feel laggy",
+  "Projects without the matching CSS (responsive-grid, aurora-bg, bg-card etc.)"
+ ],
+ "accessibility_notes": "Social links have aria-label like \"{name}'s {key}\" and focus-visible focus:ring-2; the avatar img has alt text. The 3D tilt does not block keyboard focus, but motion-sensitive users may want reduced-motion handling.",
+ "customization_guide": "Pass teamMembers[] (each with name, title, avatar, socials{github,linkedin,twitter}) and an optional tagline prop. Adjust tilt strength by editing the useTransform ranges ([-0.5,0.5] -> [12deg,-12deg]). Replace iconMap with different lucide icons for other social platforms.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 152,
+ "tags": [
+  "team",
+  "showcase",
+  "card",
+  "3d-tilt",
+  "parallax",
+  "glassmorphism",
+  "framer-motion",
+  "shadcn",
+  "hover-animation",
+  "about"
+ ],
+ "similar_components": [
+  "dhileepkumargm/generative-art-gallery",
+  "dhileepkumargm/testimonial-card",
+  "dhileepkumargm/core-features"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

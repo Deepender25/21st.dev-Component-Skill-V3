@@ -1,0 +1,112 @@
+{
+ "uid": "vaib215/components/vaib215/3d-orb",
+ "name": "3d-orb",
+ "slug": "3d-orb",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__3d-orb.tsx",
+ "url": "https://21st.dev/@vaib215/components/3d-orb",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A full-bleed WebGL globe scene rendered with raw three.js (no R3F). Renders a 10000-star starfield, a wireframe sphere (initially visible), a solid sphere (initially invisible), and a custom ShaderMaterial atmosphere with additive blending. The globe's color lerps through 5 colors (blue, purple, pink, orange, yellow) over time. OrbitControls allow drag-to-rotate with damping. After 3 seconds, a hint ('Drag to explore') disappears. High-res earth textures (texture, bump, specular) are loaded async and crossfade with the wireframe.",
+ "design_language": "Cosmic 3D globe — wireframe sphere with shader atmosphere glow (custom GLSL vertex+fragment shaders using dot(vNormal, vec3(0,0,1)) for fresnel-style intensity). Starfield uses PointsMaterial white at 0.7 size with size attenuation. Color palette lerps through blue→purple→pink→orange→yellow on a 0.005/frame lerp.",
+ "aesthetic": "Cosmic 3D globe with shader atmosphere and color-shifting wireframe — immersive and futuristic.",
+ "components_breakdown": [
+  "Globe (default export): full-bleed fixed-position div with mountRef and isHighResLoaded/showHint state",
+  "Starfield: 10000-point BufferGeometry with random positions in ±1000 cube, PointsMaterial white",
+  "Atmosphere: custom ShaderMaterial on a SphereGeometry(5.2) with BackSide + AdditiveBlending, glowColor uniform",
+  "Wireframe globe: SphereGeometry(5) MeshBasicMaterial wireframe opacity 0.5",
+  "Solid globe: SphereGeometry(4.9) MeshPhongMaterial initially opacity 0",
+  "Color lerp: cycles through 5 colors (blue/purple/pink/orange/yellow) at 0.005/frame",
+  "High-res transition: loads earth texture/bump/specular async, crossfades with wireframe over 1s",
+  "OrbitControls: drag-to-rotate with damping 0.05, rotateSpeed 0.5, no zoom"
+ ],
+ "key_features": [
+  "10000-star starfield using BufferGeometry + PointsMaterial",
+  "Custom GLSL ShaderMaterial atmosphere with additive blending and fresnel-style intensity",
+  "Wireframe-to-textured globe crossfade transition (1s)",
+  "Color lerp through 5 palette colors (blue/purple/pink/orange/yellow) at 0.005/frame",
+  "OrbitControls with damping (0.05) and rotateSpeed 0.5 (no zoom)",
+  "Async texture loading (earth-texture-compressed.jpg + bump + specular) with crossfade",
+  "Auto-hiding 'Drag to explore' hint after 3 seconds",
+  "Responsive resize handler"
+ ],
+ "interactions": [
+  "Drag: rotates globe via OrbitControls (damped)",
+  "Continuous: starfield, atmosphere, globes rotate at different speeds (0.0001-0.001/frame)",
+  "Continuous: color lerps through 5-color palette",
+  "After load: wireframe crossfades to high-res textured globe",
+  "After 3s: hint disappears"
+ ],
+ "when_to_use": [
+  "Hero sections for global/cosmic-themed products",
+  "Landing pages wanting a 3D globe centerpiece",
+  "Showcases of three.js + custom shader capability"
+ ],
+ "when_not_to_use": [
+  "On low-power devices — three.js + custom shader + 10000 stars is GPU-heavy",
+  "Without the earth texture assets (/earth-texture-compressed.jpg etc.) — the textured globe won't load",
+  "For accessible content (the WebGL canvas is opaque to screen readers)"
+ ],
+ "accessibility_notes": "The canvas has no aria-label. The hint is real text. No prefers-reduced-motion check — the continuous rotation and color lerp run regardless. Drag-to-rotate is mouse/touch only; keyboard users can't interact.",
+ "customization_guide": "Replace the 5-color palette array (blue/purple/pink/orange/yellow THREE.Color values). Adjust ROTATION_SPEED values for slower/faster spin. Change the atmosphere glowColor uniform or shader intensity formula. Provide your own earth texture/bump/specular image paths. Tune OrbitControls damping/rotateSpeed.",
+ "dependencies": {
+  "runtime": [
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 239,
+ "tags": [
+  "3d-globe",
+  "three-js",
+  "webgl",
+  "shader",
+  "starfield",
+  "atmosphere",
+  "color-shift",
+  "orbit-controls",
+  "cosmic",
+  "immersive",
+  "advanced",
+  "background-effect"
+ ],
+ "similar_components": [
+  "vaib215/cosmos-3d-orbit-gallery",
+  "vaib215/3d-gallery-photography"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.0,0.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

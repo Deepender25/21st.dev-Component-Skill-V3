@@ -1,0 +1,87 @@
+{
+ "uid": "arihantcodes_1f7b8c4d/components/arihantcodes_1f7b8c4d/feedback-card",
+ "name": "Component",
+ "slug": "feedback-card",
+ "author": "arihantcodes_1f7b8c4d",
+ "source_path": "components/arihantcodes_1f7b8c4d/arihantcodes_1f7b8c4d__feedback-card.tsx",
+ "url": "https://21st.dev/@arihantcodes_1f7b8c4d/components/feedback-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2024-12-30T16:13:09.972281",
+ "original_prompt": null,
+ "what_it_does": "Renders an animated feedback widget: a compact pill with 'Like our service?' and 4 emoji buttons (Laugh, Smile, Frown, Angry). Clicking an emoji expands the card (changing border-radius from 2rem to 0.5rem) to reveal a textarea and Submit button. On submit, a useSubmitFeedback hook simulates a 1-second async request and shows a staggered 'Your feedback has been received!' success state with a blue check-mark icon, then auto-resets after 2 seconds.",
+ "design_language": "Compact floating feedback pill with framer-motion layout animations. The card morphs from a rounded-2rem pill to a 0.5rem rect as it expands. Emoji colors cascade from green (Laugh) through yellow (Frown) to red (Angry), giving an intuitive happiness gradient. Success state uses a sky-blue check circle with staggered motion variants.",
+ "aesthetic": "Compact emoji feedback widget with morphing expand animation.",
+ "components_breakdown": [
+  "Component — main exported component managing happiness state, submission state, and reset timers",
+  "feedback array — 4 emoji configs with happiness level, Lucide icon, and Tailwind color class",
+  "useSubmitFeedback — internal hook simulating a 1s async submission with isLoading/isSent/error state",
+  "container/item — framer-motion variants for staggered success-state children"
+ ],
+ "key_features": [
+  "4-level emoji feedback (Laugh/Smile/Frown/Angry) with color-coded selection",
+  "framer-motion layout animation: border-radius morph + height/width expand on emoji select",
+  "Async submit simulation with loading spinner (Loader2 animate-spin)",
+  "Staggered success-state animation with sky-blue check circle",
+  "Auto-reset after 2 seconds with cleanup timers",
+  "Textarea resets when happiness is cleared"
+ ],
+ "interactions": [
+  "Click emoji to select happiness level (click again to deselect)",
+  "Selected emoji turns its color (green/red/etc); others stay neutral",
+  "Card expands smoothly with morphing border-radius and growing dimensions",
+  "Submit button shows spinner for 1 second during simulated request",
+  "Success state shows staggered check + thank-you messages",
+  "After 2s, success state clears and card collapses back to emoji pill"
+ ],
+ "when_to_use": [
+  "In-app feedback prompts after feature usage or support chat",
+  "Micro-surveys measuring user sentiment with one-tap selection",
+  "Product Hunt-style 'how do you feel?' widgets on landing pages"
+ ],
+ "when_not_to_use": [
+  "Long-form surveys needing multiple questions — this is single-question only",
+  "Apps without framer-motion dependency",
+  "Cases requiring real backend integration — useSubmitFeedback is a mock with setTimeout"
+ ],
+ "accessibility_notes": "Emoji buttons are real <button> elements but lack aria-label or aria-pressed state. The expandable content uses aria-hidden when collapsed. Textarea has placeholder but no associated label. Success state has no role=status announcement.",
+ "customization_guide": "Replace the useSubmitFeedback mock with your real API call. Add more or fewer emoji in the feedback array. Adjust the success auto-reset timing (currently 2000ms) and the staggered children variants. The card colors and border-radius morph can be themed via the animate prop.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 187,
+ "tags": [
+  "feedback",
+  "emoji",
+  "survey",
+  "framer-motion",
+  "lucide-react",
+  "tailwind",
+  "animation",
+  "form",
+  "async",
+  "user-sentiment"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

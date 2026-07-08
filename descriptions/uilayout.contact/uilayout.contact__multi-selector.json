@@ -1,0 +1,93 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/multi-selector",
+ "name": "multi-selector",
+ "slug": "multi-selector",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__multi-selector.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/multi-selector",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A shadcn-style multi-select combobox built on Popover + Command (cmdk). The trigger Button shows selected options as removable chips (with optional icons), collapses extras into a '+N more' chip with a clear-extras button, and exposes a global clear (X) and chevron. The Popover hosts a searchable Command list with a (Select All) row, per-option icons, disabled-option styling, and a footer with Clear and Close actions.",
+ "design_language": "Clean shadcn/ui primitives: outline Button trigger with chip pills, Popover-hosted Command palette for filtering, CheckIcon indicators, XCircle chip removal icons, and a footer separator with Clear/Close CommandItems. Restrained and modern.",
+ "aesthetic": "shadcn-style multi-select combobox",
+ "components_breakdown": [
+  "MultiSelect (default, forwarded ref): owns selectedValues and isPopoverOpen state; renders the Button trigger with chips, the Popover-wrapped Command list, and the footer actions",
+  "Option type: { label, value, icon?, disable? }",
+  "Handlers: toggleOption, handleClear, handleTogglePopover, clearExtraOptions, toggleAll, handleInputKeyDown (Enter opens, Backspace removes last)"
+ ],
+ "key_features": [
+  "Selected options rendered as removable chips with optional icons",
+  "Collapses extras beyond maxCount (default 3) into a '+N more' chip with clear-extras button",
+  "Searchable Command list with (Select All) row that toggles all enabled options",
+  "Per-option icons and disabled-option styling (opacity + cursor-not-allowed)",
+  "Footer with Clear and Close CommandItems",
+  "Keyboard support: Enter opens popover, Backspace on empty search removes last selection",
+  "Configurable animation, maxCount, modalPopover, asChild and showall props"
+ ],
+ "interactions": [
+  "Click the trigger to open the Popover",
+  "Type in the Command input to filter options",
+  "Click an option to toggle its selection",
+  "Click (Select All) to select all enabled options or clear all",
+  "Click the XCircle on a chip to remove that option",
+  "Click the X to clear all selections",
+  "Click the '+N more' chip's XCircle to clear extras beyond maxCount",
+  "Click Clear or Close in the footer",
+  "Press Enter in the search input to open the popover, Backspace on empty to remove last"
+ ],
+ "when_to_use": [
+  "Forms needing multi-select with search, chips and a clear-all (tags, categories, recipients)",
+  "Filter UIs where users select multiple options from a large list",
+  "Apps already using shadcn/ui Popover, Command and Button primitives"
+ ],
+ "when_not_to_use": [
+  "Single-select dropdowns (use a regular Combobox instead)",
+  "Apps without shadcn/ui Popover/Command primitives wired up",
+  "Cases needing virtualization for very large option lists (Command lists all options)"
+ ],
+ "accessibility_notes": "Trigger is a real <button> via shadcn Button. Popover and Command provide cmdk's built-in keyboard navigation (arrow keys, Enter). Chip removal uses XCircle with onClick but no keyboard handler — chips are not focusable. Disabled options are styled but still appear in the list. aria-labels are not set on the chip removal icons.",
+ "customization_guide": "Pass an `options` array of { label, value, icon?, disable? }. Handle changes via onValueChange (receives string[]). Set defaultValue for initial selection, placeholder for empty state, maxCount to control chip collapse, animation for the '+N more' duration, modalPopover for modal mode, and showall to disable chip collapse. Style the trigger via className and the popover via popoverClass.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 295,
+ "tags": [
+  "multi-select",
+  "combobox",
+  "command",
+  "popover",
+  "shadcn",
+  "chips",
+  "search",
+  "form",
+  "filter",
+  "select-all",
+  "lucide"
+ ],
+ "similar_components": [
+  "uilayout.contact/phone-input",
+  "uilayout.contact/multi-accordion"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

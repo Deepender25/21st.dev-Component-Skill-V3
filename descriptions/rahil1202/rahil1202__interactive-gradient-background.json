@@ -1,0 +1,96 @@
+{
+ "uid": "rahil1202/components/rahil1202/interactive-gradient-background",
+ "name": "interactive-gradient-background",
+ "slug": "interactive-gradient-background",
+ "author": "rahil1202",
+ "source_path": "components/rahil1202/rahil1202__interactive-gradient-background.tsx",
+ "url": "https://21st.dev/@rahil1202/components/interactive-gradient-background",
+ "preview_url": "https://cdn.21st.dev/rahil1202/interactive-gradient-background/default/preview.1782988323088.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 14,
+ "created_at": "2026-06-30T06:39:18.760057",
+ "original_prompt": "Pre-built interactive gradient backgrounds — pointer-driven multi-radial gradient with dark mode variant.",
+ "what_it_does": "A full-bleed pointer-reactive gradient background that updates CSS vars --posX/--posY based on cursor position (rAF-throttled) to drive 5 layered radial-gradient backgrounds with difference/overlay blend modes. Includes both a light and dark variant that crossfade via opacity transitions; pass dark={true} to swap. Honors prefers-reduced-motion by reducing intensity to 0.1.",
+ "design_language": "Multi-layer radial-gradient mesh with overlay/difference blend modes — green/magenta/orange/blue/yellow palette in light mode, desaturated greens/purples in dark mode. The pointer offset (px,py) is multiplied by an intensity factor and applied to all 5 radial positions simultaneously, creating a parallax swirl effect.",
+ "aesthetic": "Pointer-reactive mesh gradient background with light/dark variants.",
+ "components_breakdown": [
+  "InteractiveGradientBackground (default + named export) — wrapper div with light + dark gradient layers",
+  "Internal schedule() — rAF-throttled pointer handler that updates --posX/--posY",
+  "Two stacked gradient layers (light/dark) crossfade via opacity when dark prop toggles"
+ ],
+ "key_features": [
+  "5 layered radial-gradients with difference/overlay/normal blend modes",
+  "Pointer position (pointermove + touchmove) drives --posX/--posY CSS vars via rAF throttle",
+  "Light and dark variants crossfade via opacity (0.5s ease)",
+  "Honors prefers-reduced-motion: intensity reduced to 0.1",
+  "pointerleave / touchend / touchcancel reset position to 0,0",
+  "Configurable: intensity (0–1.5), interactive (bool), initialOffset, dark (bool), className, children",
+  "Children render above the gradient in a relative z-1 container"
+ ],
+ "interactions": [
+  "Move pointer over the background: 5 radial gradients shift in opposite directions",
+  "Touch drag on mobile: same effect",
+  "Pointer leaves: position resets to center",
+  "Toggle dark prop: crossfades to dark palette"
+ ],
+ "when_to_use": [
+  "Hero / section backgrounds wanting a subtle interactive light show",
+  "Landing pages where the bg reacts to cursor without being distracting",
+  "Apps needing both light and dark mode gradient variants"
+ ],
+ "when_not_to_use": [
+  "Pages with many simultaneous instances (each runs its own rAF + listener)",
+  "Apps where the difference-blend mode clashes with imagery",
+  "Touch-only UIs where the parallax may feel jittery"
+ ],
+ "accessibility_notes": "Wrapper has role='img' and aria-label='Interactive gradient background'. The two gradient layers are aria-hidden. Honors prefers-reduced-motion by reducing intensity. Children render in a z-1 container so they remain interactive.",
+ "customization_guide": "className, children, intensity (default 1), interactive (default true), initialOffset ({x,y}), and dark (default false) are props. The 5 radial-gradient strings (and their dark variants) are hard-coded inline styles — edit the colors there. The blend-mode stack (overlay, overlay, difference, difference, difference, normal) can be tuned in the backgroundBlendMode property.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 159,
+ "tags": [
+  "background-effect",
+  "gradient",
+  "mesh",
+  "interactive",
+  "pointer",
+  "dark-mode",
+  "accessibility",
+  "hero",
+  "marketing",
+  "creative",
+  "radial",
+  "parallax"
+ ],
+ "similar_components": [
+  "rahil1202/aurora-flux",
+  "rahil1202/aether-hero",
+  "rahil1202/light-speed"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

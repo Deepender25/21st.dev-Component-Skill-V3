@@ -1,0 +1,86 @@
+{
+ "uid": "user_xn1cklas/components/user_xn1cklas/news-search",
+ "name": "news-search",
+ "slug": "news-search",
+ "author": "user_xn1cklas",
+ "source_path": "components/user_xn1cklas/user_xn1cklas__news-search.tsx",
+ "url": "https://21st.dev/@user_xn1cklas/components/news-search",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A news list display card built on shadcn/ui Card primitives. Accepts a `NewsSearchResult` ({ topic, items: NewsItem[] }) and renders a vertical list of headlines inside bg-muted rounded-md tiles. Each item shows the title (as a link if url is provided) and a localized timestamp. Handles loading (5-row skeleton), error, empty, and no-results states.",
+ "design_language": "Shadcn/ui design system — Card with CardHeader showing the topic, CardContent with space-y-2 list. Each item is a bg-muted px-3 py-2 rounded-md tile with font-medium title and muted-foreground timestamp. Skeletons use animate-pulse.",
+ "aesthetic": "Functional news/results list card — clean, scannable, link-forward.",
+ "components_breakdown": [
+  "NewsList: main component accepting data, isLoading, error",
+  "Loading skeleton: 5 bg-muted rows with pulse-animated title + timestamp bars",
+  "Error state: red destructive text",
+  "Empty state: muted-foreground hint to pass a NewsSearchResult",
+  "Data state: ul of items with optional anchor link and timestamp"
+ ],
+ "key_features": [
+  "Renders topic, list of news items, and per-item timestamps",
+  "Items render as anchor links when url is provided (target=_blank, rel=noreferrer)",
+  "Loading skeleton with 5 placeholder rows",
+  "Error, empty, and no-results states handled",
+  "Timestamps localized via toLocaleString()",
+  "Max width lg"
+ ],
+ "interactions": [
+  "Click on a titled link: opens in new tab (target=_blank rel=noreferrer)",
+  "Hover on link: underline appears"
+ ],
+ "when_to_use": [
+  "AI tool result display for news search results",
+  "Dashboard widgets showing recent headlines on a topic",
+  "Search-result lists where each item links out to its source"
+ ],
+ "when_not_to_use": [
+  "For paginated or infinite-scroll lists (this is a fixed-size card)",
+  "Without a shadcn/ui Tailwind setup",
+  "Where you need images or thumbnails per item"
+ ],
+ "accessibility_notes": "Links use semantic <a> with target=_blank rel=noreferrer. Consider adding aria-label or visually-hidden text like 'opens in new tab' since target=_blank isn't announced by default. Error state uses text-destructive but no role/aria-live.",
+ "customization_guide": "Pass `data: NewsSearchResult` ({ topic: string, items: { id, title, url?, publishedAt? }[] }) and optionally isLoading and error. Override card width via className. To change the number of skeleton rows, edit the `Array.from({ length: 5 })` call.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 108,
+ "tags": [
+  "news",
+  "list",
+  "card",
+  "shadcn",
+  "tailwind",
+  "ai-tool-result",
+  "search-results",
+  "links",
+  "loading-state",
+  "saas",
+  "design-system",
+  "dashboard"
+ ],
+ "similar_components": [
+  "user_xn1cklas/weather-card",
+  "user_xn1cklas/qr-code-generator"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

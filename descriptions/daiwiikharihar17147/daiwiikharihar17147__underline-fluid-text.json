@@ -1,0 +1,90 @@
+{
+ "uid": "daiwiikharihar17147/components/daiwiikharihar17147/underline-fluid-text",
+ "name": "underline-fluid-text",
+ "slug": "underline-fluid-text",
+ "author": "daiwiikharihar17147",
+ "source_path": "components/daiwiikharihar17147/daiwiikharihar17147__underline-fluid-text.tsx",
+ "url": "https://21st.dev/@daiwiikharihar17147/components/underline-fluid-text",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A mouse-reactive fluid text display where each character of the input word gets its own spring with progressively lower stiffness and higher damping by index, creating a snake-like trailing follow. Characters shift x/y, change font weight (400↔900), opacity, rotation, and skew based on mouse position and velocity. A reactive dot-grid background, an indigo spotlight that follows the mouse, and a morphing underline bar complete the effect.",
+ "design_language": "Kinetic typography on a near-white (#fafafa) / near-black (#050505) background with a dot-grid texture (40px, masked radial). Text is 12vw font-bold tracking-tighter, with each character springing independently. The indigo spotlight (#6366f120 at 50% opacity) trails the smoothed mouse position. A 48-wide underline bar morphs scaleX (1.5↔0.8↔1.5) and shifts x ±50px based on mouse, plus velocity-driven skewX (±30deg).",
+ "aesthetic": "kinetic fluid typography, mouse-reactive character trailing, indigo spotlight.",
+ "components_breakdown": [
+  "FluidText (default export) — top-level container with mouse tracking, grid, spotlight, and underline",
+  "Character — individual character with index-based spring stiffness/damping for trailing effect"
+ ],
+ "key_features": [
+  "Per-character spring with progressive stiffness (60 - index*2) and damping (15 + index)",
+  "Snake-like trailing follow effect",
+  "Mouse-driven x/y translation (±100, ±60)",
+  "Font weight morph (400↔900 based on x)",
+  "Opacity morph (0.4↔1 based on y)",
+  "Rotation (±10deg) and velocity-driven skewX (±30deg)",
+  "Reactive dot-grid background (40px, radial masked)",
+  "Indigo spotlight following smoothed mouse",
+  "Morphing underline bar (scaleX 1.5↔0.8, x ±50, skewX)",
+  "Dark-mode aware (zinc-900 ↔ zinc-100 text)",
+  "700ms color transition on theme switch"
+ ],
+ "interactions": [
+  "Mouse move drives character springs with trailing effect",
+  "Mouse move shifts spotlight and morphs underline",
+  "Mouse velocity skews all characters and underline",
+  "Mouse leave resets all to center"
+ ],
+ "when_to_use": [
+  "Hero headlines needing a kinetic, mouse-reactive feel",
+  "Showcase pieces demonstrating spring physics",
+  "Anywhere a fluid, trailing typography effect fits"
+ ],
+ "when_not_to_use": [
+  "On touch devices where mouse tracking is unavailable",
+  "In accessibility-critical contexts (motion may be problematic)",
+  "For body copy or long text (per-character springs are expensive)"
+ ],
+ "accessibility_notes": "The text is plain spans (no semantic heading). The mouse-driven animation has no prefers-reduced-motion guard. The 12vw font size is responsive. Color contrast (zinc-900 on #fafafa) passes WCAG AA. No keyboard interaction.",
+ "customization_guide": "Pass text (default 'KINETIC') and className. The per-character spring stiffness (60 - index*2), damping (15 + index), translation ranges (±100/±60), and weight range (400-900) are in the Character component — tune for different feels. The spotlight color (#6366f120) and grid size (40px) are inline.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 139,
+ "tags": [
+  "text-animation",
+  "kinetic",
+  "fluid",
+  "mouse-tracking",
+  "spring",
+  "framer-motion",
+  "trailing",
+  "spotlight",
+  "dark-mode",
+  "interactive"
+ ],
+ "similar_components": [
+  "daiwiikharihar17147/hero-shutter-text",
+  "daiwiikharihar17147/hyper-text-with-decryption"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

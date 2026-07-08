@@ -1,0 +1,80 @@
+{
+ "uid": "muhammad-binsalman/components/muhammad-binsalman/vertical-volume-slider-with-mute-toggle",
+ "name": "vertical-volume-slider-with-mute-toggle",
+ "slug": "vertical-volume-slider-with-mute-toggle",
+ "author": "muhammad-binsalman",
+ "source_path": "components/muhammad-binsalman/muhammad-binsalman__vertical-volume-slider-with-mute-toggle.tsx",
+ "url": "https://21st.dev/@muhammad-binsalman/components/vertical-volume-slider-with-mute-toggle",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders a vertical volume slider (a native <input type=range> rotated 270deg) with a mute toggle button (inline SVG that swaps between speaker-with-X and speaker-with-waves icons). Volume state is preserved across mute cycles via previousVolume ref. The slider track is custom-styled via ::-webkit-slider-thumb with a large box-shadow to draw the fill. A percentage label sits to the right.",
+ "design_language": "Compact media-player volume control — gray-600 hover gray-800 icon button, vertical 100×50px slider with rgb(82,82,82) bg and 9px radius, white fill drawn via -200px box-shadow trick on the thumb, and a gray-700 percentage label. The SVG icons are detailed multi-path speaker illustrations.",
+ "aesthetic": "Media-player volume slider with mute toggle.",
+ "components_breakdown": [
+  "Component — root owning volume, isMuted, previousVolume state",
+  "Volume icon — inline SVG with conditional muted/unmuted path rendering, onClick mute toggle",
+  "Range slider — native <input type=range> rotated 270deg with custom thumb styles",
+  "Custom thumb styles — ::-webkit-slider-thumb and ::-moz-range-thumb with -200px box-shadow fill trick",
+  "Volume label — gray-700 text showing {volume}%"
+ ],
+ "key_features": [
+  "Native <input type=range> rotated 270deg for vertical orientation",
+  "Custom thumb fill via -200px box-shadow trick (cross-browser: webkit + moz)",
+  "Mute toggle with previousVolume preservation (restore on unmute)",
+  "Inline SVG icon swaps between muted (speaker+X) and unmuted (speaker+waves) paths",
+  "Setting volume to 0 auto-mutes; setting > 0 while muted auto-unmutes",
+  "Live percentage label"
+ ],
+ "interactions": [
+  "Drag slider: updates volume, auto-mutes/unmutes at 0",
+  "Click mute icon: saves volume, sets to 0, icon swaps to muted; click again restores"
+ ],
+ "when_to_use": [
+  "Media player volume controls",
+  "Compact settings panels needing vertical orientation",
+  "Audio editor or video player UIs"
+ ],
+ "when_not_to_use": [
+  "Horizontal volume sliders (this is vertical-only)",
+  "Highly-custom slider designs (the box-shadow trick is hacky)"
+ ],
+ "accessibility_notes": "Native <input type=range> provides keyboard arrow support and screen-reader semantics out of the box, but it lacks an aria-label. The mute toggle is an SVG with onClick but no role='button' or aria-label. Add aria-label='Mute' and aria-pressed to the mute icon.",
+ "customization_guide": "Adjust the rotation (270deg), width/height, and rgb(82,82,82) bg in the inline style. The thumb box-shadow (-200px 0 0 200px #fff) controls fill color. Replace the SVG paths to customize the icons.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 112,
+ "tags": [
+  "slider",
+  "volume",
+  "vertical",
+  "mute",
+  "media-player",
+  "form-control",
+  "input",
+  "toggle"
+ ],
+ "similar_components": [
+  "moumensoliman/volume-component-shadcnui"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

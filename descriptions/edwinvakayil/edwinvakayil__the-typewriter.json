@@ -1,0 +1,85 @@
+{
+ "uid": "edwinvakayil/components/edwinvakayil/the-typewriter",
+ "name": "the-typewriter",
+ "slug": "the-typewriter",
+ "author": "edwinvakayil",
+ "source_path": "components/edwinvakayil/edwinvakayil__the-typewriter.tsx",
+ "url": "https://21st.dev/@edwinvakayil/components/the-typewriter",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-06-05T19:47:40.894812",
+ "original_prompt": "",
+ "what_it_does": "A typewriter effect that types out a string character-by-character with occasional glitch substitutions (random wrong characters that briefly appear before correcting), then waits and restarts the loop with a blinking cursor. Honors prefers-reduced-motion by rendering the full text statically.",
+ "design_language": "Terminal / hacker-aesthetic typewriter with deliberate glitch substitutions and a blinking pipe cursor. Rendered via motion spans with a global MotionConfig that respects reduced-motion preferences.",
+ "aesthetic": "Cyberpunk terminal typing animation; glitchy developer-portfolio vibe.",
+ "components_breakdown": [
+  "TextTypewriter — default export; runs the typing/glitch/blink cycle and renders text + cursor",
+  "ReducedMotionConfig — MotionConfig wrapper that resolves reduced motion overrides",
+  "useResolvedReducedMotion — hook merging prop, context, and system prefers-reduced-motion"
+ ],
+ "key_features": [
+  "Character-by-character typing with random glitch substitutions",
+  "Blinking pipe cursor that hides during active typing and reappears between loops",
+  "Reduced-motion support: renders full text with no cursor",
+  "Loop with 1-second pause between cycles",
+  "Speed controlled by duration prop (default 3s per cycle third)"
+ ],
+ "interactions": [
+  "Automatic loop — no user interaction",
+  "Random chance per character to glitch with wrong characters before settling",
+  "Cursor fades via opacity keyframes"
+ ],
+ "when_to_use": [
+  "Hero headlines on developer or hacker-themed portfolios",
+  "Terminal-style landing pages",
+  "Anywhere a dynamic, attention-grabbing typed headline is desired"
+ ],
+ "when_not_to_use": [
+  "Long-form text — typing is too slow to read comfortably",
+  "Accessibility-critical headings without an sr-only static fallback",
+  "Performance-sensitive pages with many instances (multiple timers per instance)"
+ ],
+ "accessibility_notes": "Uses aria-live=\"polite\" on the text container so screen readers announce updates, and aria-hidden on the blinking cursor. Reduced-motion users get the full text immediately, though aria-live may still spam announcements as the text types.",
+ "customization_guide": "Pass the target string as children and tune duration (cycle speed). The wrong-char set lives in the WRONG_CHARS constant; speed multipliers and per-step delays are derived from duration. Wrap in your own MotionConfig provider to globally enable reduced motion.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 175,
+ "tags": [
+  "typewriter",
+  "text-effect",
+  "glitch",
+  "terminal",
+  "cyberpunk",
+  "framer-motion",
+  "animation",
+  "hero",
+  "portfolio",
+  "developer",
+  "reduced-motion"
+ ],
+ "similar_components": [
+  "edwinvakayil/dia-text",
+  "edwinvakayil/shimmer-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

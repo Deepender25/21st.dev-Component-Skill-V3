@@ -1,0 +1,94 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/draggable-modal-component",
+ "name": "draggable-modal-component",
+ "slug": "draggable-modal-component",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__draggable-modal-component.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/draggable-modal-component",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/draggable-modal-component/default/preview.1755223528908.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 311,
+ "likes": 0,
+ "bookmarks": 174,
+ "created_at": "2025-08-14T13:25:28.940047",
+ "original_prompt": null,
+ "what_it_does": "A bottom-anchored drawer (75vh tall) that opens with a slide-up animation and closes when you drag the handle down past 100px or click the backdrop. The drawer uses framer-motion's useDragControls + useMotionValue for y, useMeasure for height, and useAnimate for the close sequence (fade backdrop + slide drawer down). A grabbable 14x2 handle sits at the top.",
+ "design_language": "Dark neutral-950/70 backdrop with a dark neutral-900 drawer panel rounded-t-3xl. The handle is a small neutral-700 pill that turns cursor-grab (active: cursor-grabbing). The example content is light-on-dark neutral-400 text with a bold neutral-200 headline.",
+ "aesthetic": "Drag-to-close bottom drawer with grab handle and backdrop.",
+ "components_breakdown": [
+  "DragCloseDrawerExample — exported wrapper with an 'Open drawer' button and the drawer",
+  "DragCloseDrawer — the drawer component, owns scope/drawerRef/y/controls and the handleClose sequence",
+  "handleClose — fades the backdrop opacity 1 -> 0, then slides the drawer y from current to full height, then setOpen(false)",
+  "Backdrop — motion.div with onClick=handleClose, fixed inset-0, neutral-950/70",
+  "Drawer — motion.div with drag='y', dragControls, dragListener=false, dragConstraints top/bottom 0, dragElastic bottom 0.5",
+  "Handle bar — 14x2 neutral-700 pill with onPointerDown starting the drag controls",
+  "Content area — scrollable inner div with pt-12 to clear the handle"
+ ],
+ "key_features": [
+  "Bottom-anchored 75vh drawer with rounded-t-3xl panel",
+  "Drag handle (14x2 pill) that uses useDragControls to start the drag on pointer down",
+  "Closes when dragged down past 100px (onDragEnd check on y motion value)",
+  "Close sequence: fade backdrop + slide drawer down via useAnimate",
+  "Backdrop click also closes the drawer",
+  "dragElastic top 0 / bottom 0.5 for a resistant-but-yielding feel",
+  "useMeasure from react-use-measure for accurate drawer height",
+  "Scrollable content area with pt-12 to clear the fixed handle"
+ ],
+ "interactions": [
+  "Clicking 'Open drawer' opens the drawer (slide-up from y:100%)",
+  "Clicking the backdrop closes the drawer (fade + slide-down)",
+  "Dragging the handle down moves the drawer; releasing past 100px closes it",
+  "Dragging up is constrained (top: 0, elastic 0)",
+  "Clicking inside the drawer stops propagation so it doesn't close"
+ ],
+ "when_to_use": [
+  "Mobile-style bottom sheets and drawers that need drag-to-close",
+  "Long-form content panels (terms, privacy, article) that benefit from a bottom-anchored layout",
+  "Sections already using framer-motion + react-use-measure",
+  "Apps where backdrop click + drag handle are expected UX"
+ ],
+ "when_not_to_use": [
+  "Desktop modals where drag-to-close feels odd",
+  "Pages without framer-motion or react-use-measure installed",
+  "Sections where the drawer must remain open until explicit action"
+ ],
+ "accessibility_notes": "The drawer has no role=dialog, aria-modal, or focus trap. The handle is a real button-like element but lacks keyboard support for closing (only drag and click). Screen-reader users get no announcement when the drawer opens.",
+ "customization_guide": "Pass open and setOpen as props plus children for the drawer content. The drawer height (75vh), close threshold (100px), and dragElastic values are inline. The handleClose sequence (fade then slide) is in the useAnimate call.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "react-use-measure"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 184,
+ "tags": [
+  "modal",
+  "drawer",
+  "drag-and-drop",
+  "framer-motion",
+  "bottom-sheet",
+  "use-animate",
+  "use-drag-controls",
+  "backdrop"
+ ],
+ "similar_components": [
+  "uniquesonu/advanced-file-upload",
+  "uniquesonu/auto-resizing-ai-input",
+  "uniquesonu/animated-staggered-dropdown"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

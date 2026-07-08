@@ -1,0 +1,85 @@
+{
+ "uid": "victorwelander/components/victorwelander/expandable-tabs",
+ "name": "ExpandableTabs",
+ "slug": "expandable-tabs",
+ "author": "victorwelander",
+ "source_path": "components/victorwelander/victorwelander__expandable-tabs.tsx",
+ "url": "https://21st.dev/@victorwelander/components/expandable-tabs",
+ "preview_url": "https://cdn.21st.dev/03b9d35c-3a91-4b67-939a-4eb1b4e7d97c/default/preview/1733784606689.png",
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 2834,
+ "likes": 60,
+ "bookmarks": 134,
+ "created_at": "2024-12-09T21:31:46.713197",
+ "original_prompt": "Expandable tabs",
+ "what_it_does": "A pill-style tab bar where each tab is icon-only by default and expands on selection to reveal its label via a width/opacity spring. Supports `separator` items rendered as thin vertical dividers. Clicking outside the container (via useOnClickOutside) deselects the active tab.",
+ "design_language": "Soft pill navigation — rounded-2xl border container with p-1, shadow-sm, bg-background. Selected tab gets bg-muted + activeColor text; unselected are muted-foreground. Framer Motion spring (no bounce, 0.6s) drives the gap/padding animation.",
+ "aesthetic": "macOS-style pill tab bar, spring-animated expansion",
+ "components_breakdown": [
+  "ExpandableTabs — main container, manages `selected` state and outside-click dismissal",
+  "Tab item (inline) — motion.button with icon + AnimatePresence label span",
+  "Separator (inline) — 1.2px wide vertical divider"
+ ],
+ "key_features": [
+  "Spring animation with zero bounce for smooth expand/collapse",
+  "Type-discriminated TabItem union (Tab vs Separator) keeps TypeScript happy",
+  "Outside-click to deselect via usehooks-ts `useOnClickOutside`",
+  "Configurable `activeColor` (default text-primary)",
+  "Icons passed as LucideIcon components"
+ ],
+ "interactions": [
+  "Click tab — expands its label inline with spring",
+  "Click outside — collapses all tabs",
+  "Hover non-active — subtle bg-muted hover state"
+ ],
+ "when_to_use": [
+  "Compact toolbars where icon-only default + label-on-select saves space",
+  "Editor/side-panel navigation with many tabs",
+  "Anywhere a macOS Numbers-style expanding tab fits"
+ ],
+ "when_not_to_use": [
+  "When all labels must always be visible",
+  "Mobile — the expanding interaction conflicts with thumb accuracy"
+ ],
+ "accessibility_notes": "Uses native `<button>` elements but lacks `aria-selected` / `role='tab'` semantics; pair with proper tablist ARIA for SR users. No keyboard arrow navigation between tabs.",
+ "customization_guide": "Pass `tabs` array with `title` + Lucide `icon`. Override the active color via `activeColor`. The container can be themed via className; the spring stiffness is fixed but easy to tweak in the `transition` constant.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "usehooks-ts",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 124,
+ "tags": [
+  "tabs",
+  "navigation",
+  "framer-motion",
+  "pill",
+  "expandable",
+  "lucide",
+  "spring",
+  "toolbar",
+  "minimalist",
+  "animation"
+ ],
+ "similar_components": [
+  "voxlet-ui/tube-light-navbar",
+  "waleedkibhen/spotlight-button"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

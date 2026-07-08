@@ -1,0 +1,98 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/pixel-art-image-component",
+ "name": "pixel-art-image-component",
+ "slug": "pixel-art-image-component",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__pixel-art-image-component.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/pixel-art-image-component",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/pixel-art-image-component/default/preview.1755223596097.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 311,
+ "likes": 0,
+ "bookmarks": 174,
+ "created_at": "2025-08-14T13:26:36.171645",
+ "original_prompt": null,
+ "what_it_does": "A highly configurable canvas component that loads an image, samples it on a grid, and redraws it as a field of pixels (circle or square) with optional grayscale, tint, contrast-based dropout, and interactive pointer distortion (repel/attract/swirl) plus jitter. The canvas runs a RAF loop capped at maxFps and supports object-fit cover/contain/fill/none, responsive resize, and fade-on-leave.",
+ "design_language": "Generative pixel-art aesthetic — configurable cell size (default 3px), dot scale (0.9), circle or square dots, black background, optional tint mix, and contrast-based dropout (low-contrast cells get probabilistically dropped). The interactive distortion modes (repel, attract, swirl) plus jitter give the dots a liquid, magnetic feel under the cursor.",
+ "aesthetic": "Generative pixel-art canvas with interactive pointer distortion.",
+ "components_breakdown": [
+  "PixelatedCanvas — exported React.FC with ~25 typed props",
+  "useEffect compute — loads the image, draws it to an offscreen canvas, samples pixels per cell, applies grayscale/tint, computes contrast-based dropout",
+  "samplesRef — array of {x, y, r, g, b, a, drop, seed} per cell",
+  "Pointer event handlers — pointermove/enter/leave updating targetMouseRef and activityTargetRef",
+  "animate RAF loop — smooths mouse position via followSpeed, smooths activity via fadeSpeed, applies distortion (repel/attract/swirl) + jitter, redraws dots",
+  "Distortion modes — repel (push away), attract (pull toward), swirl (rotate around pointer)",
+  "hash2D — deterministic per-cell hash for dropout and jitter seed",
+  "luminanceAt — computes luminance at any pixel for gradient/dropout calculation",
+  "Tint parser — supports #hex (3 or 6 digit) and rgb() strings"
+ ],
+ "key_features": [
+  "~25 typed props covering cell size, dot scale, shape, background, grayscale, tint, dropout, distortion mode/strength/radius, jitter, follow speed, fade-on-leave, max FPS, object-fit, and responsive",
+  "Per-cell luminance gradient drives probabilistic dropout in low-contrast regions",
+  "Three distortion modes: repel, attract, swirl (with rotation matrix)",
+  "Optional jitter (sin/cos based on per-cell seed + time)",
+  "Smooth pointer follow via lerp (followSpeed) and activity fade (fadeSpeed)",
+  "Optional sample averaging (3x3 grid) for smoother color sampling",
+  "Optional tint with configurable mix amount",
+  "Object-fit cover/contain/fill/none for the source image",
+  "Device-pixel-ratio aware canvas sizing",
+  "RAF loop capped at maxFps (default 60) for performance",
+  "Canvas has aria-label + role=img"
+ ],
+ "interactions": [
+  "Moving the pointer over the canvas distorts nearby dots (mode-dependent)",
+  "Pointer enter/leave smoothly fades the distortion in/out (configurable fadeSpeed)",
+  "No pointer interaction when interactive=false (static render)",
+  "Window resize recomputes the samples when responsive=true"
+ ],
+ "when_to_use": [
+  "Hero backgrounds that want a generative pixel-art rendition of an image",
+  "Creative portfolios showcasing canvas/image-processing skills",
+  "Sections where interactive distortion adds personality",
+  "Demos of canvas effects with extensive configurability"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages — the RAF loop redraws every cell every frame",
+  "Sites where the source image must remain clearly visible",
+  "Mobile pages where pointer interaction is limited",
+  "Sections that need to be accessible as images (the canvas is decorative)"
+ ],
+ "accessibility_notes": "The canvas has aria-label='Pixelated rendering of source image' and role=img, so screen readers get a single summary. The interactive distortion is mouse-only — keyboard users get the static render. The constant RAF motion may be problematic for motion-sensitive users.",
+ "customization_guide": "Pass src and any of the ~25 props to customize. The defaults (cellSize 3, dotScale 0.9, shape square, dropoutStrength 0.4, distortionMode swirl, tintStrength 0.2, maxFps 60) produce a balanced look — tweak incrementally. The distortion modes (repel/attract/swirl) are the most visually impactful knobs.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 562,
+ "tags": [
+  "canvas",
+  "pixel-art",
+  "image-processing",
+  "interactive",
+  "distortion",
+  "swirl",
+  "repel",
+  "attract",
+  "generative",
+  "creative-coding"
+ ],
+ "similar_components": [
+  "uniquesonu/animated-hero-section",
+  "uniquesonu/smokey-cursor-effect",
+  "uniquesonu/radial-animated-doodle"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

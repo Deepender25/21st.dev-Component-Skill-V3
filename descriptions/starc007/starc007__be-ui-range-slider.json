@@ -1,0 +1,92 @@
+{
+ "uid": "starc007/components/starc007/be-ui-range-slider",
+ "name": "be-ui-range-slider",
+ "slug": "be-ui-range-slider",
+ "author": "starc007",
+ "source_path": "components/starc007/starc007__be-ui-range-slider.tsx",
+ "url": "https://21st.dev/@starc007/components/be-ui-range-prediction-market",
+ "preview_url": "https://cdn.21st.dev/larsen66/be-ui-range-slider/default/preview.1782312342615.png",
+ "video_url": "https://cdn.21st.dev/larsen66/be-ui-range-slider/default/video.1782312342615.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 16,
+ "created_at": "2026-06-24T14:33:39.131412",
+ "original_prompt": "",
+ "what_it_does": "A single-thumb range slider with pointer capture, snap-to-step, optional tick marks, and a spring-smoothed thumb position. The thumb scales vertically (1.35×) while dragged for a tactile press feel; arrow/Home/End keyboard navigation snaps to step.",
+ "design_language": "Minimal slider on a bg-muted track: filled portion uses bg-foreground/15, ticks are bg-foreground/25 dots, thumb is a 5×1.5px rounded-sm bar that springs vertically on grab. SPRING_GLIDE (700/50) smooths pointer movement; SPRING_BOUNCY (500/14) gives the thumb its squish.",
+ "aesthetic": "Tactile range slider with spring glide.",
+ "components_breakdown": [
+  "RangeSlider — main exported component with track, fill, ticks, thumb",
+  "Pointer handling — setPointerCapture, drag updates value via clientX",
+  "Keyboard handling — Arrow/Home/End snap to step",
+  "useSpring smoothing — thumb position spring-glides to target percent"
+ ],
+ "key_features": [
+  "Controlled or uncontrolled value via value/onValueChange",
+  "min/max/step with snap-to-step on commit",
+  "Optional tick marks (auto-disabled above 50 steps)",
+  "Pointer capture for drag anywhere on the track",
+  "Spring-smoothed thumb position with useMotionValue + useSpring",
+  "Thumb scales 1.35× vertically while active",
+  "role=slider with aria-valuemin/max/now, aria-disabled, aria-label",
+  "Reduced-motion disables the spring smoothing"
+ ],
+ "interactions": [
+  "Pointer-down anywhere on track jumps thumb and starts drag",
+  "Drag moves thumb with spring smoothing",
+  "Arrow Up/Right increments by step; Down/Left decrements",
+  "Home jumps to min; End jumps to max",
+  "Thumb grows vertically while pressed"
+ ],
+ "when_to_use": [
+  "Volume / opacity / size controls in SaaS",
+  "Filter panels with continuous ranges",
+  "Audio/video scrubbers",
+  "Anywhere a tactile slider with spring feedback is desired"
+ ],
+ "when_not_to_use": [
+  "Range sliders with two thumbs (not implemented)",
+  "Vertical orientations (horizontal only)"
+ ],
+ "accessibility_notes": "Thumb is role=slider with full aria-valuemin/max/now and aria-label. Keyboard support includes Arrow/Home/End. Disabled state sets aria-disabled and pointer-events-none. Focus ring is ring-foreground/30.",
+ "customization_guide": "Set value/defaultValue, min/max/step, onValueChange. Toggle showTicks. Pass aria-label. Override styles via className. The thumb fill (bg-foreground) and track (bg-muted) use Tailwind tokens — swap them in your theme.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 212,
+ "tags": [
+  "slider",
+  "range",
+  "input",
+  "pointer",
+  "spring",
+  "framer-motion",
+  "tailwind",
+  "accessibility",
+  "reduced-motion",
+  "saas",
+  "design-system"
+ ],
+ "similar_components": [
+  "starc007/be-ui-otp-input"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

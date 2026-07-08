@@ -1,0 +1,189 @@
+{
+ "uid": "intentui/components/intentui/radar-chart",
+ "name": "radar-chart",
+ "slug": "radar-chart",
+ "author": "intentui",
+ "source_path": "components/intentui/intentui__bar-chart.tsx",
+ "url": "https://21st.dev/@intentui/components/radar-chart",
+ "preview_url": "https://cdn.21st.dev/larsen66/radar-chart/default/preview.1750537532242.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 37,
+ "likes": 0,
+ "bookmarks": 63,
+ "created_at": "2025-06-21T20:25:36.011087",
+ "original_prompt": "Here is Radar Chart comopnent",
+ "what_it_does": "Ships the IntentUI Chart wrapper infrastructure that any recharts visualization (radar, area, bar, pie, etc.) builds on. It defines a Chart container with a ChartContext for sharing a ChartConfig, injects per-instance CSS custom properties for theming via ChartStyle, and provides ChartTooltip/ChartTooltipContent plus ChartLegend/ChartLegendContent primitives that read the config to render indicator dots, lines, or dashed markers with labels and values.",
+ "design_language": "shadcn-derived chart wrapper using tailwind-merge and CSS custom properties (e.g. --color-<key>) for token-driven series theming in both light and dark modes. A single aspect-video container with recharts-targeted arbitrary CSS selectors neutralizes default recharts styling so the chart inherits the surrounding design system.",
+ "aesthetic": "Design-system chart wrapper / shadcn-style chart toolkit",
+ "components_breakdown": [
+  "Chart: container that scopes a ChartContext, generates a unique chartId, injects ChartStyle, and wraps ResponsiveContainer",
+  "ChartStyle: emits a <style> tag with --color-<key> CSS variables per theme (light/dark) from the config",
+  "ChartTooltip: re-export of recharts Tooltip",
+  "ChartTooltipContent: custom tooltip body with dot/line/dashed indicators, label formatting, and per-item values",
+  "ChartLegend: re-export of recharts Legend",
+  "ChartLegendContent: horizontal legend row with optional icons or color swatches",
+  "getPayloadConfigFromPayload: helper that resolves the correct config entry from a recharts payload",
+  "ChartConfig / useChart: shared type and context hook"
+ ],
+ "key_features": [
+  "Token-driven theming via injected CSS custom properties per series key",
+  "Light/dark theme support through THEMES map",
+  "Unified tooltip body with three indicator shapes (dot/line/dashed) and nestable label",
+  "Unified legend body with icon-or-swatch rows",
+  "Scoped recharts CSS overrides to neutralize default grid/cursor/sector styling"
+ ],
+ "interactions": [
+  "Renders inside ResponsiveContainer so it scales with parent width",
+  "Tooltip and Legend bodies consume the shared ChartContext config"
+ ],
+ "when_to_use": [
+  "As the foundation layer when building radar/area/bar/pie/scatter chart components in an IntentUI app",
+  "Any shadcn-style chart toolkit that needs token-driven theming for recharts",
+  "When you want consistent tooltip and legend presentation across multiple chart types"
+ ],
+ "when_not_to_use": [
+  "Standalone use without composing an actual recharts series (this file alone renders no chart)",
+  "Apps that don't use recharts or tailwind-merge",
+  "One-off static SVG visualizations that don't need theming infrastructure"
+ ],
+ "accessibility_notes": "The wrapper does not add aria roles itself; accessibility depends on the composed recharts primitives and the developer-supplied chart title/description. The tooltip body uses semantic divs but no explicit role.",
+ "customization_guide": "Pass a ChartConfig mapping series keys to {label, color} or {label, theme: {light, dark}} to theme each series. Compose <Chart config={...}><ResponsiveContainer>...recharts children...</ResponsiveContainer></Chart> and use ChartTooltipContent/ChartLegendContent as the content props of recharts Tooltip/Legend.",
+ "dependencies": {
+  "runtime": [
+   "recharts",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 318,
+ "tags": [
+  "chart-wrapper",
+  "recharts",
+  "shadcn",
+  "intentui",
+  "design-system",
+  "theming",
+  "css-variables",
+  "tooltip",
+  "legend",
+  "context",
+  "data-visualization",
+  "tailwind-merge"
+ ],
+ "similar_components": [],
+ "variants": [
+  {
+   "uid": "intentui/intentui__tooltip-chart",
+   "author": "intentui",
+   "name": "tooltip-chart",
+   "slug": "tooltip-chart",
+   "url": "https://21st.dev/@intentui/components/tooltip-chart",
+   "downloads": 12,
+   "likes": 0,
+   "bookmarks": 36
+  },
+  {
+   "uid": "intentui/intentui__scatter-chart",
+   "author": "intentui",
+   "name": "scatter-chart",
+   "slug": "scatter-chart",
+   "url": "https://21st.dev/@intentui/components/scatter-chart",
+   "downloads": 12,
+   "likes": 0,
+   "bookmarks": 30
+  },
+  {
+   "uid": "intentui/intentui__radial-chart",
+   "author": "intentui",
+   "name": "radial-chart",
+   "slug": "radial-chart",
+   "url": "https://21st.dev/@intentui/components/radial-chart",
+   "downloads": 36,
+   "likes": 0,
+   "bookmarks": 25
+  },
+  {
+   "uid": "intentui/intentui__area-chart",
+   "author": "intentui",
+   "name": "area-chart",
+   "slug": "area-chart",
+   "url": "https://21st.dev/@intentui/components/area-chart",
+   "downloads": 26,
+   "likes": 0,
+   "bookmarks": 26
+  },
+  {
+   "uid": "intentui/intentui__bar-chart",
+   "author": "intentui",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@intentui/components/bar-chart",
+   "downloads": 22,
+   "likes": 0,
+   "bookmarks": 11
+  },
+  {
+   "uid": "intentui/intentui__bar-chart__inset-label",
+   "author": "intentui",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@intentui/components/bar-chart/inset-label",
+   "downloads": 22,
+   "likes": 0,
+   "bookmarks": 11
+  },
+  {
+   "uid": "intentui/intentui__pie-chart",
+   "author": "intentui",
+   "name": "pie-chart",
+   "slug": "pie-chart",
+   "url": "https://21st.dev/@intentui/components/pie-chart",
+   "downloads": 9,
+   "likes": 0,
+   "bookmarks": 11
+  },
+  {
+   "uid": "intentui/intentui__bar-chart__horizontal",
+   "author": "intentui",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@intentui/components/bar-chart/horizontal",
+   "downloads": 22,
+   "likes": 0,
+   "bookmarks": 3
+  },
+  {
+   "uid": "intentui/intentui__bar-chart__custom-label",
+   "author": "intentui",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@intentui/components/bar-chart/custom-label",
+   "downloads": 22,
+   "likes": 0,
+   "bookmarks": 3
+  },
+  {
+   "uid": "intentui/intentui__bar-chart__label",
+   "author": "intentui",
+   "name": "bar-chart",
+   "slug": "bar-chart",
+   "url": "https://21st.dev/@intentui/components/bar-chart/label",
+   "downloads": 22,
+   "likes": 0,
+   "bookmarks": 2
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 11
+}

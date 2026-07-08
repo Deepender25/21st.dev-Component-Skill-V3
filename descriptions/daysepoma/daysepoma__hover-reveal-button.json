@@ -1,0 +1,80 @@
+{
+ "uid": "daysepoma/components/daysepoma/hover-reveal-button",
+ "name": "hover-reveal-button",
+ "slug": "hover-reveal-button",
+ "author": "daysepoma",
+ "source_path": "components/daysepoma/daysepoma__hover-reveal-button.tsx",
+ "url": "https://21st.dev/@daysepoma/components/hover-reveal-button",
+ "preview_url": "https://cdn.21st.dev/user_daysepoma/hover-reveal-button/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-29T14:50:23.925651",
+ "original_prompt": null,
+ "what_it_does": "A button component that reveals a white circle from the cursor's entry point on mouse enter, grows the circle to cover the entire button (computed as twice the max distance to any corner) as the cursor moves, and inverts the button text and border color once the circle is large enough. On mouse leave, the circle shrinks and fades out from the exit point.",
+ "design_language": "Pill-shaped black button (rounded-full, bg-black text-white) with a transitioning border that becomes black when filled. The reveal circle uses cubic-bezier(0.22, 1, 0.36, 1) for the enter grow and a faster cubic-bezier(0.4, 0, 1, 1) for the leave shrink, producing a snappy grow and a quick fade-out.",
+ "aesthetic": "Sleek CTA button with a circular cursor-follow reveal that inverts the button colors.",
+ "components_breakdown": [
+  "HoverRevealButton — single component managing phase (idle/entering/leaving), circlePos, and circleSize state"
+ ],
+ "key_features": [
+  "Cursor-tracked reveal circle that grows to cover the button",
+  "Color inversion (text and border) once circle is large enough (>120px)",
+  "Three-phase state machine (idle, entering, leaving) with distinct transitions",
+  "Custom cubic-bezier easing for enter (grow) and leave (shrink+fade)",
+  "Accepts children and onClick"
+ ],
+ "interactions": [
+  "Mouse enter spawns the circle at the cursor and grows it",
+  "Mouse move updates circle position and size based on distance to corners",
+  "Mouse leave shrinks and fades the circle from the exit point",
+  "Click triggers onClick"
+ ],
+ "when_to_use": [
+  "Primary CTAs that want a tactile cursor-follow reveal",
+  "Hero section buttons that should feel premium",
+  "Anywhere a sleek color-inverting hover adds polish"
+ ],
+ "when_not_to_use": [
+  "Touch-first interfaces (no hover)",
+  "Buttons with custom background patterns that the circle would obscure",
+  "Accessibility-critical buttons where the color inversion could fail contrast checks"
+ ],
+ "accessibility_notes": "Uses a real <button> element with aria-label-implicit content (children), so it's keyboard-accessible. The color inversion needs to maintain WCAG contrast — verify the filled state text color (#000 on white) meets your contrast requirements.",
+ "customization_guide": "Pass children (button label), onClick, and className to override sizing/padding. The button's colors (bg-black, text-white, border-black) are hardcoded; fork the source to change the palette.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 108,
+ "tags": [
+  "button",
+  "hover-animation",
+  "cursor-follow",
+  "color-inversion",
+  "tailwind",
+  "cta",
+  "micro-interaction",
+  "circular-reveal",
+  "react-component"
+ ],
+ "similar_components": [
+  "danielpetho/underline-to-background",
+  "danielpetho/letter-swap"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

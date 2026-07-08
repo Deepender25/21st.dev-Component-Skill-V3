@@ -1,0 +1,86 @@
+{
+ "uid": "jatin-yadav05/components/jatin-yadav05/emoji-rating",
+ "name": "emoji-rating",
+ "slug": "emoji-rating",
+ "author": "jatin-yadav05",
+ "source_path": "components/jatin-yadav05/jatin-yadav05__emoji-rating.tsx",
+ "url": "https://21st.dev/@jatin-yadav05/components/emoji-rating",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a 5-emoji rating selector (Terrible/Poor/Okay/Good/Amazing) where hovering or selecting an emoji activates all emojis up to that value with color, scale-110, and grayscale removal. Below the emojis, a label area cross-fades between 'Rate us' default text and the active rating's label (e.g. 'Amazing') using blur+scale transitions.",
+ "design_language": "Friendly emoji rating with rounded-2xl 14x14 emoji tiles, gradient color tags per rating (red/orange/yellow/lime/emerald), grayscale-to-color emoji transitions, and blur+scale label cross-fade. The label color stays foreground regardless of rating color — color is used only as metadata.",
+ "aesthetic": "Friendly 5-emoji satisfaction rating with label cross-fade.",
+ "components_breakdown": [
+  "RatingInteraction (named export): main component accepting onChange and className props",
+  "Emoji button row: 5 buttons each containing a 14x14 rounded-2xl tile with the emoji",
+  "Active state logic: value <= displayRating triggers scale-110 + grayscale-0 + drop-shadow",
+  "Inactive state: grayscale + opacity-40, hover: opacity-70 + grayscale-0.3",
+  "Label area: absolute-positioned stacked divs that cross-fade with blur+scale on rating change"
+ ],
+ "key_features": [
+  "5 emoji ratings (Terrible/Poor/Okay/Good/Amazing) with gradient color metadata",
+  "Hover preview (hoverRating) that overrides committed rating visually",
+  "Active emojis scale-110 with drop-shadow; inactive grayscale with hover partial-restore",
+  "Label cross-fade with blur-md + scale-95/105 transition",
+  "'Rate us' default text fades out when a rating is active",
+  "onChange callback fired on click",
+  "aria-label per button ('Rate N: Label')"
+ ],
+ "interactions": [
+  "Hover emoji: previews rating up to that value (scales, colorizes, shows label)",
+  "Click emoji: commits the rating and fires onChange",
+  "Mouse leave: returns to committed rating (or unrated)"
+ ],
+ "when_to_use": [
+  "Feedback forms asking for satisfaction rating",
+  "Product review widgets with quick emoji selection",
+  "Survey forms wanting a friendly alternative to star ratings"
+ ],
+ "when_not_to_use": [
+  "Apps requiring numeric or star rating specifically",
+  "Accessibility-critical contexts (emoji meaning may not translate to SR users without text)",
+  "Apps where the rating must persist visually without hover preview"
+ ],
+ "accessibility_notes": "Each emoji button has aria-label like 'Rate 5: Amazing'. The label area is decorative duplicate. The hover preview does not announce to screen readers — only the committed click fires onChange. Keyboard focus doesn't trigger the hover preview state.",
+ "customization_guide": "Edit the ratingData array with your own {emoji, label, color, shadowColor} entries. The onChange callback receives the selected value (1-5). Sizes (h-14 w-14 tiles, text-3xl emoji) and transition timings (300ms) are inline classes.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 99,
+ "tags": [
+  "rating",
+  "emoji",
+  "feedback",
+  "interactive",
+  "hover-animation",
+  "click-animation",
+  "cross-fade",
+  "survey",
+  "form",
+  "satisfaction"
+ ],
+ "similar_components": [
+  "jatin-yadav05/reaction-chip",
+  "jatin-yadav05/bouncy-toggle"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

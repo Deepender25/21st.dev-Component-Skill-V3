@@ -1,0 +1,91 @@
+{
+ "uid": "starc007/components/starc007/be-ui-expanable-action-bar",
+ "name": "be-ui-expanable-action-bar",
+ "slug": "be-ui-expanable-action-bar",
+ "author": "starc007",
+ "source_path": "components/starc007/starc007__be-ui-expanable-action-bar.tsx",
+ "url": "https://21st.dev/@starc007/components/be-ui-expanable-action-bar",
+ "preview_url": "https://cdn.21st.dev/larsen66/be-ui-expanable-action-bar/default/preview.1782311897405.png",
+ "video_url": "https://cdn.21st.dev/larsen66/be-ui-expanable-action-bar/default/video.1782311897405.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 19,
+ "created_at": "2026-06-24T14:33:37.103962",
+ "original_prompt": "",
+ "what_it_does": "A pill-shaped action bar that stays collapsed (icons only) and expands on hover/focus to reveal labels, shortcuts, and badges. A shared highlight pill glides between hovered/active items via layoutId. Labels slide in with blur and width animation; badges reposition when collapsed.",
+ "design_language": "Glassmorphic floating toolbar: bg-card/90 + backdrop-blur-xl, rounded-full, shadow-2xl, hairline border. The morph between collapsed and expanded is driven by spring layout animations, with blur/opacity on labels for a soft focus-pull feel.",
+ "aesthetic": "Notion/Linear floating action bar with hover-expand.",
+ "components_breakdown": [
+  "ExpandableActionBar — main component with controlled/uncontrolled expanded state",
+  "Item rendering — icon + label + shortcut + badge with collapse-aware positioning",
+  "useControllableExpanded — controlled/uncontrolled hook for expanded state",
+  "useExpandableActionBar — companion hook returning expanded/activeId/activeItem",
+  "renderItem prop — escape hatch for fully custom item rendering"
+ ],
+ "key_features": [
+  "expandOnHover / expandOnFocus / collapseDelay (default 90ms) tuning",
+  "LayoutGroup-based highlight pill that morphs between items",
+  "Per-item active, disabled, badge, shortcut, label, icon slots",
+  "Sm and md sizes",
+  "Reduced-motion path uses width:'auto' jump without blur",
+  "Optional custom renderItem for full override"
+ ],
+ "interactions": [
+  "Hover/focus expands the bar to show labels",
+  "Hovering an item moves the highlight pill to it",
+  "Click an item fires onClick and onAction callbacks",
+  "Clicking blurs the button so the bar can collapse"
+ ],
+ "when_to_use": [
+  "Floating toolbars above editors/canvases",
+  "Page-level action bars with many secondary actions",
+  "Mobile/responsive sites where space is at a premium",
+  "Anywhere you want icons-by-default + labels-on-demand"
+ ],
+ "when_not_to_use": [
+  "Primary navigation (use beui-tabs)",
+  "Where labels must always be visible for clarity"
+ ],
+ "accessibility_notes": "Items are real <button> elements with title attribute when label is a string. Disabled items get pointer-events-none and opacity-40. Hidden labels are aria-hidden when collapsed. Focus ring is provided by isolate + focus-visible text color.",
+ "customization_guide": "Pass items=[{id,label,icon,onClick,active,disabled,badge,shortcut}]. Set size='sm'|'md'. Toggle expandOnHover/expandOnFocus. Use the useExpandableActionBar hook for managed active state. Override via classNames prop (root/track/item/activeItem/icon/label/badge/shortcut) or renderItem.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 364,
+ "tags": [
+  "action-bar",
+  "toolbar",
+  "expandable",
+  "hover-expand",
+  "framer-motion",
+  "tailwind",
+  "saas",
+  "shared-layout",
+  "notion-like",
+  "design-system",
+  "reduced-motion"
+ ],
+ "similar_components": [
+  "starc007/beui-dock",
+  "starc007/be-ui-expandable-tabs"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

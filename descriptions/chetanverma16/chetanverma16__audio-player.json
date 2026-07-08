@@ -1,0 +1,92 @@
+{
+ "uid": "chetanverma16/components/chetanverma16/audio-player",
+ "name": "audio-player",
+ "slug": "audio-player",
+ "author": "chetanverma16",
+ "source_path": "components/chetanverma16/chetanverma16__audio-player.tsx",
+ "url": "https://21st.dev/@chetanverma16/components/audio-player",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A compact glassmorphic audio player with cover art, title, a spring-animated progress scrubber with formatted time readouts, and a five-button control row (shuffle, skip-back, play/pause, skip-forward, repeat). Shuffle and repeat toggle their active state with a background highlight, and the whole player blurs in on mount.",
+ "design_language": "Glassmorphic music widget — translucent #11111198 panel with backdrop-blur-sm, rounded-3xl corners, and 20px shadows. The control row is nested in a darker rounded-16px pill, and all buttons are circular ghost variants with white icons.",
+ "aesthetic": "Compact glassmorphic audio player with cover and controls",
+ "components_breakdown": [
+  "AudioPlayer (default export): top-level player managing isPlaying, progress, currentTime, duration, isShuffle, isRepeat state and the underlying <audio> element",
+  "CustomSlider (internal): spring-animated progress bar with click-to-seek",
+  "formatTime (internal): converts seconds to m:ss display",
+  "Control row: five motion.div-wrapped shadcn Buttons (Shuffle, SkipBack, Play/Pause, SkipForward, Repeat)"
+ ],
+ "key_features": [
+  "Spring-animated progress slider (stiffness 300, damping 30) with click-to-seek",
+  "Five-button control row with active-state highlights for shuffle and repeat",
+  "Optional cover image (rounded 16px) and title display",
+  "Formatted time readouts (m:ss) for current and duration",
+  "Blur-in mount animation via AnimatePresence + motion.div",
+  "Hidden native <audio> element driven by refs and event handlers",
+  "Returns null if no src provided"
+ ],
+ "interactions": [
+  "Click play/pause: toggles audio playback",
+  "Click shuffle: toggles isShuffle (visual highlight only)",
+  "Click repeat: toggles isRepeat (visual highlight only)",
+  "Click skip-back / skip-forward: no-op (stopPropagation only, consumer must wire)",
+  "Click/drag progress slider: seeks audio",
+  "Hover/tap buttons: scale 1.1 / 0.9 micro-interactions"
+ ],
+ "when_to_use": [
+  "Podcast or audiobook players needing a branded UI",
+  "Music streaming widgets on landing pages",
+  "Voice-message players in messaging apps"
+ ],
+ "when_not_to_use": [
+  "Apps requiring playlists, queue, or next-track logic (skip buttons are no-ops)",
+  "Pages without framer-motion installed",
+  "Mobile contexts where the 280px width may be too narrow"
+ ],
+ "accessibility_notes": "Controls use shadcn Button primitives with proper roles, but the slider is a custom motion.div without role='slider' or keyboard support. Screen readers won't announce progress changes, and the skip buttons do nothing — they should either be wired up or removed for clarity.",
+ "customization_guide": "Pass src (required), cover (optional), and title (optional). The glassmorphic color (#11111198) is hard-coded — edit the className strings to retheme. To wire skip-back/skip-forward, replace the stopPropagation-only onClick with your track-change logic. The 280px width and 180px cover height are hard-coded.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 275,
+ "tags": [
+  "audio-player",
+  "media",
+  "glassmorphism",
+  "framer-motion",
+  "spring",
+  "controls",
+  "shadcn",
+  "backdrop-blur",
+  "interactive",
+  "tailwind",
+  "music"
+ ],
+ "similar_components": [
+  "chetanverma16/video-player",
+  "shadcn/audio"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

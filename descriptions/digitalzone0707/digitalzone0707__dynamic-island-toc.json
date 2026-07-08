@@ -1,0 +1,91 @@
+{
+ "uid": "digitalzone0707/components/digitalzone0707/dynamic-island-toc",
+ "name": "dynamic-island-toc",
+ "slug": "dynamic-island-toc",
+ "author": "digitalzone0707",
+ "source_path": "components/digitalzone0707/digitalzone0707__dynamic-island-toc.tsx",
+ "url": "https://21st.dev/@digitalzone0707/components/dynamic-island-toc",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A floating table-of-contents that lives in a bottom-centered pill styled after the iOS Dynamic Island. It scans the DOM for headings (article/prose/[data-toc]), auto-generates ids, runs a scroll-spy to highlight the active section, displays the active heading text inside the closed pill, and morphs into a 340×400 panel listing all headings with nesting-aware indentation when clicked. A circular SVG progress ring tracks scroll position.",
+ "design_language": "Apple Dynamic Island aesthetic — flat black/white surface using CSS variables (`--background`, `--foreground`, `--muted`), thin `border-foreground/10` hairline, large `shadow-2xl`, and rounded-rectangle silhouette that physically morphs between 280×52 and 340×400. Heading rows use indentation-by-depth and weight contrast for hierarchy.",
+ "aesthetic": "ios-dynamic-island dark-mode-first",
+ "components_breakdown": [
+  "DynamicIslandTOC — main exported component that handles DOM scan, scroll-spy, expansion state, and rendering",
+  "CircleProgress — 24px SVG ring that animates strokeDashoffset from scroll progress percentage"
+ ],
+ "key_features": [
+  "Auto-discovers headings via configurable CSS selector (article/prose/[data-toc])",
+  "Auto-generates ids and supports `data-toc-ignore`, `data-toc-title`, `data-toc-depth` overrides",
+  "Scroll-spy with 120px offset and smooth-scroll on heading click with -80px fixed-header offset",
+  "Spring-loaded island morph between closed pill and expanded panel via motion layout animation",
+  "Circular scroll progress indicator",
+  "Nesting-aware indentation computed from min heading level in the document",
+  "Backdrop blur overlay when expanded",
+  "Lenis-friendly (`data-lenis-prevent`) inner scroll area"
+ ],
+ "interactions": [
+  "Click closed pill — expands into TOC panel",
+  "Click X or backdrop — collapses back to pill",
+  "Hover heading row — subtle background + 1px right translate",
+  "Click heading row — smooth-scrolls to it and collapses the island",
+  "Scroll page — active heading text crossfades inside pill, progress ring fills"
+ ],
+ "when_to_use": [
+  "Long-form blog posts and docs with multiple H2/H3 sections",
+  "Reader-style apps on desktop where a floating TOC saves sidebar space",
+  "Marketing landing pages with sectioned storytelling",
+  "Any content site that wants an iOS-flavored nav element"
+ ],
+ "when_not_to_use": [
+  "Mobile-only layouts — a fixed bottom pill can conflict with system gestures",
+  "Short single-section pages — TOC has nothing meaningful to track",
+  "Pages where the bottom-center hotspot is needed for cookies/CTAs"
+ ],
+ "accessibility_notes": "Headings become real `<button>`s with text content (keyboard accessible), and the close affordance is a button with `X` icon (no aria-label). The pill itself is click-only without a keyboard role; expanded state isn't exposed via ARIA, and focus management on open/close isn't handled.",
+ "customization_guide": "Tweak the heading selector via the `selector` prop. Colors come from CSS variables (`--background`, `--foreground`, `--muted`) so theme switching is automatic. Island dimensions (280/340/52/400) and the easing `islandTransition` are constants — adjust for a different morph feel. The scroll offset (-80px) and active trigger offset (120px) are inline and easy to retune for sticky header heights.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 310,
+ "tags": [
+  "toc",
+  "dynamic-island",
+  "scroll-spy",
+  "ios",
+  "framer-motion",
+  "morph",
+  "navigation",
+  "blog",
+  "docs",
+  "hover-animation",
+  "scroll-animation"
+ ],
+ "similar_components": [
+  "dhmnpunit/mac-os-menu-bar",
+  "dillionverma/animated-list"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

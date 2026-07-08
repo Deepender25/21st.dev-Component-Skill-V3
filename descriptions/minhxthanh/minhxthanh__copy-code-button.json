@@ -1,0 +1,83 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/copy-code-button",
+ "name": "copy-code-button",
+ "slug": "copy-code-button",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__copy-code-button.tsx",
+ "url": "https://21st.dev/@thanh/components/copy-code-button",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/copy-code-button/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/copy-code-button/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 689,
+ "likes": 0,
+ "bookmarks": 1019,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a copy-code pill button with blur-out / blur-in transitions, progress bar, and animated checkmark confirmation",
+ "what_it_does": "Renders a pill button showing a hardcoded code ('21DEV-LEO') and a Copy button. On click, the code+button blur out (12px blur + scale 0.92), a progress bar fills over 4 seconds (16ms tick), then a 'Code Copied!' confirmation with an animated checkmark (stroke-dashoffset draw) blurs in. After 4s the confirmation fades and the original code+button return. Uses navigator.clipboard.writeText with a textarea fallback for restricted environments.",
+ "design_language": "Clean Apple-style pill button with rounded-full, gray-100 dark:bg-[#1f1f1e] container, gray-200 dark:bg-[#2a2a29] progress bar, white dark:bg-[#2a2a29] Copy button with shadow-sm. The blur transitions (12px ↔ 0px) and scale changes (0.92 ↔ 1.0 ↔ 1.08) create a premium iOS-style morph. The checkmark uses stroke-dashoffset draw with 0.3s delay.",
+ "aesthetic": "Premium iOS-style copy-code pill with blur transitions and progress bar confirmation.",
+ "components_breakdown": [
+  "CopyCode (named export) — pill button with code + Copy button, blur-out on copy, 4-second progress bar, animated checkmark confirmation, and clipboard fallback"
+ ],
+ "key_features": [
+  "navigator.clipboard.writeText with textarea + document.execCommand('copy') fallback",
+  "4-second progress bar (16ms tick, Math.min((elapsed/duration)*100, 100))",
+  "Blur transitions: code+button blur 12px + scale 0.92 on copy; confirmation blurs from 12px + scale 1.08 to 0px + scale 1",
+  "Animated SVG checkmark via stroke-dasharray:24 + stroke-dashoffset:24→0 over 0.6s with 0.3s delay",
+  "400ms delay between copy click and confirmation show (allows blur-out to complete)",
+  "Pointer-events:none on hidden layers (zIndex 0 ↔ 20 toggle)",
+  "Dark mode supported throughout (dark:bg-[#141413], dark:bg-[#1f1f1e], dark:bg-[#2a2a29])",
+  "select-all on the code span for manual copy fallback",
+  "active:scale-95 press feedback on the Copy button"
+ ],
+ "interactions": [
+  "Click Copy — copies code, blurs out code+button, shows progress bar, then blurs in 'Code Copied!' with checkmark",
+  "After 4 seconds — confirmation fades, original code+button return",
+  "Click Copy button (active state) — scales to 0.95",
+  "Hover Copy button — bg lightens, shadow grows"
+ ],
+ "when_to_use": [
+  "Promo code or referral code copy buttons on marketing pages",
+  "Discount code reveals on ecommerce checkout",
+  "Anywhere a premium copy interaction with progress feedback fits",
+  "Dark-mode-supported apps that want an iOS-style morph"
+ ],
+ "when_not_to_use": [
+  "Apps where the 4-second confirmation duration is too long/short (it's hardcoded)",
+  "Production without testing the textarea fallback (deprecated execCommand)",
+  "Use cases needing to copy dynamic code (the code '21DEV-LEO' is hardcoded)"
+ ],
+ "accessibility_notes": "The Copy button is a real <button> with onClick. The code is in a <span> with select-all. There's no aria-live region to announce 'Code Copied!' to screen readers — adding aria-live='polite' on the confirmation would help. The checkmark SVG has no role. The button has no aria-label (the visible 'Copy' text serves as the label).",
+ "customization_guide": "Replace the `code` constant ('21DEV-LEO') for your own promo code (or accept it as a prop). Adjust `duration` (4000ms) for different confirmation timing. The blur values (12px) and scale values (0.92, 1.08) can be tuned in the inline styles. The checkmark stroke-dasharray (24) must match the path length. Dark mode colors (#1f1f1e, #2a2a29, #141413) can be retuned.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 136,
+ "tags": [
+  "button",
+  "copy",
+  "clipboard",
+  "progress",
+  "blur",
+  "checkmark",
+  "marketing",
+  "tailwind",
+  "dark-mode",
+  "interactive"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

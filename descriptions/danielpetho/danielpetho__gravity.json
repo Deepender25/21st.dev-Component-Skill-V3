@@ -1,0 +1,87 @@
+{
+ "uid": "danielpetho/components/danielpetho/gravity",
+ "name": "Gravity",
+ "slug": "gravity",
+ "author": "danielpetho",
+ "source_path": "components/danielpetho/danielpetho__gravity.tsx",
+ "url": "https://21st.dev/@danielpetho/components/gravity",
+ "preview_url": "https://cdn.21st.dev/user_danielpetho/gravity/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-29T14:50:23.925651",
+ "original_prompt": null,
+ "what_it_does": "A Matter.js-powered physics playground: the Gravity container creates an engine, renderer, and runner with configurable gravity and walls, and MatterBody children register themselves as rectangle, circle, or SVG-shaped bodies that can be dragged with the mouse. A requestAnimationFrame loop syncs each body's position and rotation back to its React element via translate/rotate transforms.",
+ "design_language": "No chrome of its own — the canvas is transparent and bodies inherit their children's appearance. Optional debug mode renders Matter.js wireframes, body outlines, walls, and mouse constraint for tuning. grab/grabbing cursors are applied automatically when the mouse is over a draggable body.",
+ "aesthetic": "Playful physics-driven landing page with draggable cards, badges, or stickers that respond to gravity and mouse dragging.",
+ "components_breakdown": [
+  "Gravity (forwardRef) — physics container that owns the Matter.js engine, renderer, runner, walls, and mouse constraint",
+  "MatterBody — child that registers an HTML element as a rectangle/circle/SVG body in the physics world",
+  "GravityRef — imperative handle exposing start/stop/reset"
+ ],
+ "key_features": [
+  "Rectangle, circle, and SVG-path bodies (SVG paths parsed into vertices via svg-path-commander)",
+  "Configurable gravity vector, wall placement (optional top wall), and resetOnResize (debounced)",
+  "Mouse constraint for dragging bodies with grab/grabbing cursor feedback",
+  "Imperative start/stop/reset via ref",
+  "Debug mode renders wireframes and constraints for tuning"
+ ],
+ "interactions": [
+  "Mouse drag to grab and throw bodies",
+  "Bodies respond to gravity, friction, and restitution",
+  "Resize triggers a debounced re-initialization when resetOnResize is true"
+ ],
+ "when_to_use": [
+  "Hero sections where users can drag stickers or cards around",
+  "Playful product pages that emphasize tactility",
+  "Interactive demos that show physics-based behavior"
+ ],
+ "when_not_to_use": [
+  "Mobile-first pages where Matter.js's bundle size and CPU cost are unjustified",
+  "Accessibility-critical interfaces that must work without a mouse",
+  "Server components (the file declares no directive but requires browser APIs)"
+ ],
+ "accessibility_notes": "The component is heavily mouse-driven and provides no keyboard alternative for dragging bodies. Bodies inherit their children's semantics, but the canvas itself has no role or label — add an aria-label if the physics area is meaningful.",
+ "customization_guide": "Wrap children in <Gravity gravity debug resetOnResize addTopWall grabCursor autoStart> and add <MatterBody bodyType matterBodyOptions isDraggable x y angle> for each child. Position via x/y (number or percentage), angle in degrees, and tune friction/restitution/density via matterBodyOptions.",
+ "dependencies": {
+  "runtime": [
+   "matter-js",
+   "lodash",
+   "svg-path-commander",
+   "poly-decomp"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 558,
+ "tags": [
+  "physics",
+  "matter-js",
+  "drag-and-drop",
+  "interactive",
+  "playful",
+  "hero",
+  "canvas",
+  "svg-paths",
+  "imperative-ref",
+  "web-phys"
+ ],
+ "similar_components": [
+  "danielpetho/parallax-floating",
+  "danielpetho/image-trail"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,86 @@
+{
+ "uid": "armandsalle/components/armandsalle/autocomplete",
+ "name": "AutoComplete",
+ "slug": "AutoComplete",
+ "author": "armandsalle",
+ "source_path": "components/armandsalle/armandsalle__autocomplete.tsx",
+ "url": "https://21st.dev/@armandsalle/components/AutoComplete",
+ "preview_url": "https://cdn.21st.dev/larsen66/AutoComplete/default/preview.1783012679824.png",
+ "video_url": "https://cdn.21st.dev/larsen66/AutoComplete/default/video.1783012679824.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-07-02T16:36:30.629588",
+ "original_prompt": null,
+ "what_it_does": "Renders AutoComplete — a combobox-style autocomplete input built on top of cmdk (CommandPrimitive) and shadcn/ui Command primitives. It manages open/selected/inputValue state internally, supports loading and disabled states, shows a Check icon next to the selected option, and renders a Skeleton placeholder while isLoading. Keyboard handling: Enter selects the matching option by label, Escape blurs the input.",
+ "design_language": "shadcn/ui clean — white dropdown with rounded-xl corners and a slate-200 ring, animate-in fade-in-0 zoom-in-95 entrance, Check icon from lucide-react for the selected row. Skeleton loader while loading. Light-mode focused but easily themeable via Tailwind tokens.",
+ "aesthetic": "SaaS form combobox, clean shadcn-style autocomplete, minimalist dropdown",
+ "components_breakdown": [
+  "AutoComplete — the main component wrapping CommandPrimitive with input + dropdown list",
+  "handleSelectOption — selects an option, updates input, blurs on next tick",
+  "handleKeyDown — Enter selects by label match, Escape blurs",
+  "handleBlur — closes the dropdown and restores the selected label"
+ ],
+ "key_features": [
+  "Built on cmdk + shadcn/ui Command primitives",
+  "Loading state with Skeleton placeholder",
+  "Disabled state and empty-message fallback",
+  "Controlled via value/onValueChange (selected option)",
+  "Check icon next to the selected option",
+  "Animate-in dropdown entrance (fade + zoom)"
+ ],
+ "interactions": [
+  "Focus opens the dropdown",
+  "Enter selects the option whose label matches the input value",
+  "Escape blurs and closes",
+  "Click an option to select it (mouseDown preventDefault keeps input focused)"
+ ],
+ "when_to_use": [
+  "Form fields where users pick from a known option list with type-ahead",
+  "SaaS settings or admin panels needing a clean combobox",
+  "Anywhere a native select feels too limited but a full typeahead is overkill"
+ ],
+ "when_not_to_use": [
+  "Apps not already using shadcn/ui and cmdk (dependency cost)",
+  "Single-select-from-five cases where a native select is simpler"
+ ],
+ "accessibility_notes": "Built on cmdk which provides arrow-key navigation, focus management, and ARIA roles for the listbox. The Check icon marks the selected option visually; ensure the underlying Command primitive reflects aria-selected for screen readers.",
+ "customization_guide": "Pass `options` (array of { value, label, ... }), `value`/`onValueChange` for controlled selection, `isLoading` for the Skeleton state, and `emptyMessage` for no-match feedback. Tailwind classes on the dropdown can be overridden via the cn() utility; deeper structural changes require editing the CommandPrimitive tree.",
+ "dependencies": {
+  "runtime": [
+   "cmdk",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 156,
+ "tags": [
+  "autocomplete",
+  "combobox",
+  "form",
+  "cmdk",
+  "shadcn",
+  "command",
+  "typeahead",
+  "saas",
+  "dropdown",
+  "tailwind"
+ ],
+ "similar_components": [
+  "arunachalam0606/expandable-search-bar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,88 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/ticket-confirmation-card",
+ "name": "ticket-confirmation-card",
+ "slug": "ticket-confirmation-card",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__ticket-confirmation-card.tsx",
+ "url": "https://21st.dev/@ravikatiyar/components/ticket-confirmation-card",
+ "preview_url": "https://cdn.21st.dev/ravikatiyar162/ticket-confirmation-card/default/preview.1756477522559.png",
+ "video_url": "https://cdn.21st.dev/ravikatiyar162/ticket-confirmation-card/default/video.1756477522559.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 107,
+ "likes": 0,
+ "bookmarks": 499,
+ "created_at": "2025-08-29T14:25:29.014683",
+ "original_prompt": "Ticket Confirmation Card\nDigital receipt-style confirmation with success status, ticket ID, payment details, and barcode. Designed for event booking, travel tickets, or payment confirmations. Clean and modern UI.",
+ "what_it_does": "Renders a digital ticket confirmation card with a success header (CheckCircle icon, 'Thank you!' title and subtitle), two cut-out circles on the sides creating a perforated ticket effect, a dashed divider, ticket ID and formatted amount, formatted date/time, a Mastercard-icon payment row with cardholder and last-4 digits, another dashed divider, and a procedurally-generated barcode (60 bars with hashed widths from the barcodeValue). A full-screen confetti explosion (100 colored divs falling via CSS keyframes) fires 100ms after mount and unmounts after 6 seconds.",
+ "design_language": "Receipt-style ticket card with perforated cut-outs (rounded-full background divs on left/right), dashed dividers, monospace ticket ID, and a procedurally generated barcode SVG. The card uses tailwindcss-animate entrance classes (fade-in-0, zoom-in-95) and the confetti uses a fall keyframe with random rotation and timing per piece.",
+ "aesthetic": "digital ticket receipt with confetti celebration and procedural barcode",
+ "components_breakdown": [
+  "AnimatedTicket: forwardRef card composing success header, ticket details, payment row and barcode",
+  "Barcode: SVG generator hashing the value into 60 bars with varied widths",
+  "ConfettiExplosion: 100 absolutely-positioned colored divs animated via CSS @keyframes fall",
+  "DashedLine: simple border-t-2 border-dashed divider",
+  "CheckCircleIcon/MastercardIcon: inline SVG brand/status icons"
+ ],
+ "key_features": [
+  "Perforated ticket effect via two rounded-full background divs on the sides",
+  "Procedurally-generated barcode SVG (60 bars, hashed widths from value)",
+  "Confetti explosion (100 pieces) timed to fire 100ms after mount, unmount after 6s",
+  "Formatted amount (Intl.NumberFormat USD) and date/time (en-GB)",
+  "Mastercard brand icon and last-4 card digits row",
+  "tailwindcss-animate entrance (fade-in-0, zoom-in-95)"
+ ],
+ "interactions": [
+  "Confetti auto-fires on mount and disappears after 6 seconds",
+  "No user-facing interactions are wired"
+ ],
+ "when_to_use": [
+  "Event booking confirmation pages",
+  "Travel ticket or boarding pass confirmations",
+  "Payment success screens needing a celebratory moment",
+  "Receipt-style confirmation flows with barcode scanning"
+ ],
+ "when_not_to_use": [
+  "Accessibility-sensitive contexts where confetti animation is distracting",
+  "Pages where the fixed-position confetti overlay would block content",
+  "Contexts without tailwindcss-animate installed (entrance classes would no-op)"
+ ],
+ "accessibility_notes": "The barcode SVG has aria-label including the value, the confetti container is aria-hidden='true', and the success header uses semantic <h1>. The confetti is purely decorative but the animation has no reduced-motion guard.",
+ "customization_guide": "Pass ticketId, amount (number), date (Date), cardHolder, last4Digits, barcodeValue and optional icon via TicketProps. The confetti duration (2.5-5s), piece count (100) and colors are hardcoded. The barcode generates 60 bars; changing this requires editing the Array.from length.",
+ "dependencies": {
+  "runtime": [
+   "@/lib/utils"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 253,
+ "tags": [
+  "ticket",
+  "confirmation",
+  "receipt",
+  "barcode",
+  "confetti",
+  "celebration",
+  "booking",
+  "payment",
+  "success",
+  "tailwindcss-animate"
+ ],
+ "similar_components": [
+  "ravikatiyar162/glass-calendar",
+  "ravikatiyar162/multi-step-form",
+  "ravikatiyar162/pricing"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

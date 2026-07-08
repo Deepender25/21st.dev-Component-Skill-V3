@@ -1,0 +1,85 @@
+{
+ "uid": "easemize/components/easemize/pixel-cursor",
+ "name": "pixel-cursor",
+ "slug": "pixel-cursor",
+ "author": "easemize",
+ "source_path": "components/easemize/easemize__pixel-cursor.tsx",
+ "url": "https://21st.dev/@easemize/components/pixel-cursor",
+ "preview_url": "https://cdn.21st.dev/easemize/pixel-cursor/default/preview.1751683642871.png",
+ "video_url": "https://cdn.21st.dev/easemize/pixel-cursor/default/video.1751683642871.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 8,
+ "likes": 0,
+ "bookmarks": 34,
+ "created_at": "2025-07-05T02:47:17.201074",
+ "original_prompt": "A cursor trailing component that has a pixelated effect",
+ "what_it_does": "A pixelated cursor trail rendered to a tiny 32×32 canvas that follows the mouse with lerp smoothing (0.12). The canvas is CSS-scaled up to fill the viewport, producing a chunky pixelated look. A small circle is drawn at the lerped cursor position with a theme-aware color (white on dark, black on light), and a translucent overlay each frame creates a fading trail effect.",
+ "design_language": "Retro pixel-art cursor aesthetic — 32×32 internal canvas scaled to full viewport for visible pixels. Trail fade is achieved via rgba overlay each frame (0.2 black on dark mode, 0.1 white on light mode). Theme awareness via MutationObserver on <html> class.",
+ "aesthetic": "Blocky pixelated cursor with a fading trail — retro CRT vibe.",
+ "components_breakdown": [
+  "PixelatedCanvas — exported component owning the 32×32 canvas and rAF loop",
+  "lerp / map — utility helpers for smoothed follow and coordinate mapping",
+  "render() — per-frame loop drawing trail overlay + cursor circle",
+  "MutationObserver — watches <html> class for theme changes",
+  "handleMouseMove — maps window coords to 32×32 canvas coords"
+ ],
+ "key_features": [
+  "32×32 internal canvas scaled to full viewport for pixelated look",
+  "Lerp-smoothed cursor follow (0.12 factor)",
+  "Trail fade via rgba overlay each frame",
+  "Theme-aware cursor color (white on dark, black on light)",
+  "MutationObserver watches <html> class for theme changes",
+  "CSS custom property --canvas-bg for theme background"
+ ],
+ "interactions": [
+  "Move the mouse to drive the pixelated cursor with lerp follow",
+  "Trail fades behind the cursor as it moves",
+  "Theme changes auto-swap cursor color and trail overlay"
+ ],
+ "when_to_use": [
+  "Retro or pixel-art themed sites wanting a bespoke cursor",
+  "Creative portfolios with a CRT/8-bit aesthetic",
+  "Desktop-first experiences where cursor play adds character"
+ ],
+ "when_not_to_use": [
+  "Mobile or touch-only apps (no cursor to track)",
+  "Accessibility-critical surfaces (custom cursors hide interactive affordances)",
+  "Apps where the chunky pixel aesthetic clashes with brand"
+ ],
+ "accessibility_notes": "The canvas is purely decorative and pointer-events-none. Custom cursors can reduce usability for users expecting the system cursor — consider a setting to disable. Theme switching is handled via MutationObserver.",
+ "customization_guide": "The canvas resolution (32×32) and lerp factor (0.12) are constants — tune for different pixel sizes or follow speeds. The trail overlay opacity (0.2 dark, 0.1 light) controls trail length. The cursor circle radius (100/W) scales inversely with canvas width.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 142,
+ "tags": [
+  "cursor",
+  "pixelated",
+  "retro",
+  "canvas",
+  "theme-aware",
+  "pointer-tracking",
+  "trail",
+  "crt",
+  "8-bit",
+  "desktop"
+ ],
+ "similar_components": [
+  "easemize/magnetic-cursor",
+  "educlopez/cursor-follow"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,92 @@
+{
+ "uid": "aceternity/aceternity/sidebar",
+ "name": "useSidebar",
+ "slug": "sidebar",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__sidebar.tsx",
+ "url": "https://21st.dev/@aceternity/components/sidebar",
+ "preview_url": "https://cdn.21st.dev/user_aceternity/sidebar.png",
+ "video_url": "https://cdn.21st.dev/user_aceternity/sidebar.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 4689,
+ "likes": 193,
+ "bookmarks": 2107,
+ "created_at": "2024-12-03T14:01:07.662122",
+ "original_prompt": "Expandable sidebar that expands on hover, mobile responsive and dark mode support",
+ "what_it_does": "Provides a context-driven sidebar system that collapses to 60px on desktop when the mouse leaves and expands to 300px on hover, while on mobile (below md) renders a top bar with a hamburger that opens a full-screen drawer animated by framer-motion. SidebarLink animates label opacity/display based on the open state so icons remain visible when collapsed.",
+ "design_language": "Minimal dashboard chrome in the Aceternity / shadcn-adjacent neutral palette (neutral-100/neutral-800 surfaces, neutral-200/700 text), with spring-framed AnimatePresence slide-in for the mobile drawer. The desktop variant favors functional width animation over decoration; the mobile variant is a clean full-bleed overlay.",
+ "aesthetic": "SaaS dashboard sidebar, responsive minimal.",
+ "components_breakdown": [
+  "useSidebar — hook reading SidebarContext (open, setOpen, animate)",
+  "SidebarProvider — context provider with controlled or internal open state",
+  "Sidebar — convenience wrapper that mounts a SidebarProvider",
+  "SidebarBody — renders DesktopSidebar + MobileSidebar together",
+  "DesktopSidebar — hover-expand motion.div fixed to 300px / 60px widths",
+  "MobileSidebar — top-bar hamburger + AnimatePresence full-screen drawer",
+  "SidebarLink — Link with animated label that hides when collapsed"
+ ],
+ "key_features": [
+  "Context-based open/animate state shared across Sidebar subcomponents",
+  "Hover-to-expand on desktop (300px ↔ 60px) with framer-motion width animation",
+  "Full-screen mobile drawer with slide-in/slide-out via AnimatePresence",
+  "Controlled or uncontrolled open state via open/setOpen props",
+  "Link labels fade and switch display so the collapsed rail shows icons only"
+ ],
+ "interactions": [
+  "Mouse enter/leave on DesktopSidebar toggles open state",
+  "Hamburger (Menu) click on mobile opens the drawer",
+  "X icon click closes the mobile drawer",
+  "Hover on SidebarLink slides the label right via group-hover/sidebar:translate-x-1"
+ ],
+ "when_to_use": [
+  "App dashboards needing a collapsible icon rail that expands on hover",
+  "Responsive layouts where desktop uses a persistent sidebar and mobile uses a drawer",
+  "Navigation that should stay out of the way until the user reaches for it"
+ ],
+ "when_not_to_use": [
+  "Marketing sites that need a top navbar instead of a left rail",
+  "Apps where the sidebar must always be expanded to show labels",
+  "Accessibility-critical nav — the mobile drawer has no focus trap or Escape handler"
+ ],
+ "accessibility_notes": "The mobile drawer relies on click-to-close only — there is no Escape handler, no focus trap, and no aria-expanded on the hamburger. SidebarLink uses next/link semantics but the collapsed label uses display:none, which is acceptable for screen readers but the icon alone may be unlabeled.",
+ "customization_guide": "Change the 300px / 60px widths in DesktopSidebar animate prop to adjust collapsed/expanded sizes. Swap neutral-100/neutral-800 for your theme. Pass controlled open/setOpen to drive state from outside (e.g., for a settings toggle). Add aria-expanded and an Escape listener on MobileSidebar for proper a11y.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 188,
+ "tags": [
+  "sidebar",
+  "navbar",
+  "dashboard",
+  "responsive",
+  "drawer",
+  "hover-expand",
+  "context",
+  "framer-motion",
+  "next",
+  "aceternity"
+ ],
+ "similar_components": [
+  "aceternity/navbar-menu",
+  "aceternity/floating-navbar",
+  "aceternity/resizable-navbar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

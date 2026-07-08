@@ -1,0 +1,84 @@
+{
+ "uid": "youcefbnm/components/youcefbnm/animated-toggle-layout-container",
+ "name": "ContainerToggle",
+ "slug": "animated-toggle-layout-container",
+ "author": "youcefbnm",
+ "source_path": "components/youcefbnm/youcefbnm__animated-toggle-layout-container.tsx",
+ "url": "https://21st.dev/@YoucefBnm/components/animated-toggle-layout-container",
+ "preview_url": "https://cdn.21st.dev/user_2sdAd21yCZlZRkVtZyf4K8ogkBh/animated-toggle-layout-container/animated-toggle-layout-container/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 10,
+ "likes": 0,
+ "bookmarks": 121,
+ "created_at": "2025-05-14T15:52:34.879186",
+ "original_prompt": "- Container toggling and animating between multiple layouts.",
+ "what_it_does": "Renders a layout-toggle container that animates between list, 2-column and 4-column layouts: ContainerToggle owns modeIndex state and a row of three LayoutButton toggles with a motion.div layoutId highlight that springs between the active button. The motion.div container applies per-mode staggerChildren (0.02 for list, 0.1 for 2col, 0.15 for 4col) and the active layout class. CellToggle wraps each child with hidden→visible→hover variants and a spring (stiffness 200, damping 25).",
+ "design_language": "Modern e-commerce layout toggle with three modes (list / 2-col / 4-col), a spring-animated layoutId highlight on the active toggle and per-mode stagger. The aesthetic is closest to a Shopify / DTC product grid with a view-mode switcher.",
+ "aesthetic": "ecommerce layout toggle with stagger",
+ "components_breakdown": [
+  "ContainerToggle — main component owning modeIndex state, renders the LayoutButton row and a motion.div container with per-mode staggerChildren",
+  "LayoutButton — internal button with a motion.div layoutId highlight that springs to the active toggle",
+  "CellToggle — motion.div wrapper for each child with hidden/visible/hover variants and a spring transition",
+  "LAYOUT_CONFIGS — array of three modes with className and label",
+  "ANIMATION_VARIANTS — container stagger and card hidden/visible/hover variants"
+ ],
+ "key_features": [
+  "Three layout modes (list, 2-col, 4-col) toggleable via buttons",
+  "Spring-animated layoutId highlight follows the active toggle",
+  "Per-mode staggerChildren (0.02 list, 0.1 2col, 0.15 4col)",
+  "CellToggle with hidden→visible reveal and hover scale 1.05 + shadow",
+  "4-column mode is disabled on mobile (cursor-not-allowed) and enabled on md+",
+  "Uses shadcn Button for the toggle buttons"
+ ],
+ "interactions": [
+  "Click a layout button to switch modes and animate the highlight + stagger",
+  "Hover a cell to scale it up with a soft shadow"
+ ],
+ "when_to_use": [
+  "E-commerce product grid with list / grid view toggle",
+  "Large list UIs that benefit from a view-mode switcher",
+  "Portfolio / case-study grids with multiple densities",
+  "Anywhere a layout-toggle with stagger animation fits"
+ ],
+ "when_not_to_use": [
+  "Apps without shadcn Button installed",
+  "Sections where the toggle would clutter the chrome",
+  "Mobile-only contexts — the 4-col mode is disabled on small screens"
+ ],
+ "accessibility_notes": "Layout buttons use the shadcn Button component so they're keyboard-accessible by default. The 4-col button uses cursor-not-allowed on mobile but does not set aria-disabled — adding aria-disabled would improve AT support.",
+ "customization_guide": "Add or edit entries in LAYOUT_CONFIGS to introduce new layouts. Tune the per-mode staggerChildren in ANIMATION_VARIANTS.container and the card hover (scale 1.05 + shadow) in ANIMATION_VARIANTS.card. The spring (stiffness 200, damping 25) on CellToggle is configurable via the transition prop.",
+ "dependencies": {
+  "runtime": [
+   "motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 124,
+ "tags": [
+  "layout",
+  "toggle",
+  "stagger",
+  "motion",
+  "ecommerce",
+  "block",
+  "shadcn",
+  "interactive",
+  "spring",
+  "ui"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

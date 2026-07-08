@@ -1,0 +1,117 @@
+{
+ "uid": "larsen66/components/larsen66/carousel",
+ "name": "carousel",
+ "slug": "carousel",
+ "author": "larsen66",
+ "source_path": "components/larsen66/larsen66__carousel.tsx",
+ "url": "https://21st.dev/@reapollo/components/carousel",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-14T14:45:47.750704",
+ "original_prompt": null,
+ "what_it_does": "Implements the standard shadcn/ui Carousel primitive backed by embla-carousel-react, exposing Carousel, CarouselContent, CarouselItem, CarouselPrevious, and CarouselNext subcomponents through a React context. It supports horizontal and vertical orientations, arrow-key navigation, and exposes the underlying embla API via a setApi callback. Previous/Next buttons disable when reaching the bounds of the slide track.",
+ "design_language": "Minimal shadcn/ui primitive styling — relative positioning, rounded-full 8-unit icon buttons with outline variant, and standard Tailwind slot-based class names. Slides use basis-full with negative-margin spacing to allow configurable per-item gaps. The component is intentionally unstyled so consumers control visual treatment.",
+ "aesthetic": "Utility-first shadcn carousel primitive, unstyled foundation.",
+ "components_breakdown": [
+  "Carousel — Context provider that initializes embla with orientation axis and exposes api/scroll state",
+  "useCarousel — Hook returning the carousel context (throws if used outside provider)",
+  "CarouselContent — Overflow-hidden viewport wrapper with flex row/column track",
+  "CarouselItem — Single slide with role=group and aria-roledescription=slide",
+  "CarouselPrevious / CarouselNext — Outline-variant icon buttons positioned at the track edges",
+  "CarouselContext — React context carrying ref, api, scroll handlers, and can-scroll flags"
+ ],
+ "key_features": [
+  "Built on embla-carousel-react with optional opts and plugins passthrough",
+  "Horizontal (default) and vertical orientation support via axis flip",
+  "ArrowLeft / ArrowRight keyboard navigation via onKeyDownCapture",
+  "Previous/Next buttons disable at scroll bounds",
+  "setApi callback exposes the raw embla API for external control",
+  "aria-roledescription=carousel on root and aria-roledescription=slide on items"
+ ],
+ "interactions": [
+  "Click Previous/Next to scroll one slide",
+  "ArrowLeft/ArrowRight keyboard arrows scroll prev/next (horizontal)",
+  "reInit and select events re-evaluate canScrollPrev / canScrollNext"
+ ],
+ "when_to_use": [
+  "Image or card carousels in marketing and product pages",
+  "Testimonial sliders where snap-scroll behavior is desired",
+  "Any shadcn/ui-based app needing the canonical carousel primitive"
+ ],
+ "when_not_to_use": [
+  "Marquee-style continuous scrolling (use a dedicated marquee component)",
+  "Single-image hero showcases (no need for the carousel overhead)",
+  "Apps not using shadcn/ui Button and cn utilities"
+ ],
+ "accessibility_notes": "Carousel root has role=region and aria-roledescription=carousel, items have role=group with aria-roledescription=slide, and Previous/Next buttons include sr-only labels 'Previous slide' and 'Next slide'. Keyboard arrow navigation is supported. Focus management for tabbing into slides is left to the consumer.",
+ "customization_guide": "Pass opts/plugins/orientation/setApi as props to Carousel, and use the standard subcomponents. Spacing is controlled via Tailwind's negative margin pattern (pl-4 / -ml-4) — override on CarouselContent and CarouselItem to change gaps. The Prev/Next buttons can be repositioned via className overrides.",
+ "dependencies": {
+  "runtime": [
+   "embla-carousel-react",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 242,
+ "tags": [
+  "carousel",
+  "shadcn",
+  "embla",
+  "slider",
+  "primitive",
+  "horizontal",
+  "vertical",
+  "keyboard",
+  "marketing",
+  "accessibility"
+ ],
+ "similar_components": [],
+ "variants": [
+  {
+   "uid": "larsen66/larsen66__carousel__carousel-with-spacing",
+   "author": "larsen66",
+   "name": "carousel",
+   "slug": "carousel",
+   "url": "https://21st.dev/@reapollo/components/carousel/carousel-with-spacing",
+   "downloads": 137,
+   "likes": 0,
+   "bookmarks": 30
+  },
+  {
+   "uid": "larsen66/larsen66__carousel__carousel-vertical",
+   "author": "larsen66",
+   "name": "carousel",
+   "slug": "carousel",
+   "url": "https://21st.dev/@reapollo/components/carousel/carousel-vertical",
+   "downloads": 137,
+   "likes": 0,
+   "bookmarks": 29
+  },
+  {
+   "uid": "larsen66/larsen66__carousel__carousel-with-sizes",
+   "author": "larsen66",
+   "name": "carousel",
+   "slug": "carousel",
+   "url": "https://21st.dev/@reapollo/components/carousel/carousel-with-sizes",
+   "downloads": 137,
+   "likes": 0,
+   "bookmarks": 20
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 4
+}

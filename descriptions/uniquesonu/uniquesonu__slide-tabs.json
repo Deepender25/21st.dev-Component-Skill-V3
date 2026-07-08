@@ -1,0 +1,85 @@
+{
+ "uid": "uniquesonu/components/uniquesonu/slide-tabs",
+ "name": "slide-tabs",
+ "slug": "slide-tabs",
+ "author": "uniquesonu",
+ "source_path": "components/uniquesonu/uniquesonu__slide-tabs.tsx",
+ "url": "https://21st.dev/@uniquesonu/components/slide-tabs",
+ "preview_url": "https://cdn.21st.dev/user_2uOpchRdPn3LCzVSbgJCGyLpamB/slide-tabs/default/preview.1755223590043.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 311,
+ "likes": 0,
+ "bookmarks": 174,
+ "created_at": "2025-08-14T13:26:30.047813",
+ "original_prompt": null,
+ "what_it_does": "A horizontal pill tab bar with a sliding black cursor that follows your hover. Each tab measures its own offsetLeft and width on mouseenter and feeds it to a motion.li cursor that animates left/width/opacity. The tabs use mix-blend-difference so their white text inverts against the black cursor — same effect both before and after the cursor moves over them.",
+ "design_language": "Minimalist monochrome pill nav — white rounded-full pill with a 2px black border, white uppercase tab text on black cursor with mix-blend-difference. The cursor has zero opacity until you hover the first tab, then snaps in and slides.",
+ "aesthetic": "Minimal pill tab bar with sliding mix-blend-difference cursor.",
+ "components_breakdown": [
+  "SlideTabsExample — wrapper that mounts SlideTabs on a neutral-100 background",
+  "SlideTabs — rounded-full white pill with border, owns position state, handles mouseLeave to fade cursor out",
+  "Tab — single li that measures its rect on mouseenter and pushes {left, width, opacity:1} up to setPosition",
+  "Cursor — motion.li absolutely positioned black pill that animates left/width/opacity based on the position prop"
+ ],
+ "key_features": [
+  "Per-tab getBoundingClientRect + offsetLeft measurement on mouseenter",
+  "Sliding black cursor driven by framer-motion animate (no layout animation, just left/width)",
+  "mix-blend-difference so tab text inverts over the cursor",
+  "Cursor fades to opacity 0 on mouseLeave of the whole pill",
+  "Responsive padding (px-3 md:px-5) and font sizes (text-xs md:text-base)"
+ ],
+ "interactions": [
+  "Hovering a tab slides the black cursor under it and resizes the cursor to match the tab's width",
+  "Leaving the pill fades the cursor out",
+  "Tab text appears white over the black cursor and over the white pill via mix-blend-difference"
+ ],
+ "when_to_use": [
+  "Compact in-page tab navigation with a tactile slide animation",
+  "Marketing pages where a small set of nav items should feel playful",
+  "Sections already using framer-motion",
+  "Header nav bars that need a modern cursor-follow effect"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts — hover doesn't apply (no fallback to click-to-select)",
+  "Sections needing keyboard-accessible tabs (no role=tab, no active state)",
+  "Apps where tabs should reflect a route rather than hover"
+ ],
+ "accessibility_notes": "The tabs are <li> elements without role=tab, tabindex, or keyboard handlers, so they're not keyboard-navigable. There's no active state — hover is the only feedback, which excludes touch users entirely.",
+ "customization_guide": "Add or remove Tab children inside the SlideTabs ul — the cursor auto-measures each. The cursor color is bg-black; recolor requires editing the Cursor className. The mix-blend-difference means tab text should be white to invert properly.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 73,
+ "tags": [
+  "tabs",
+  "navbar",
+  "hover-animation",
+  "mix-blend-difference",
+  "framer-motion",
+  "pill",
+  "minimal",
+  "navigation"
+ ],
+ "similar_components": [
+  "uniquesonu/glow-menu",
+  "uniquesonu/animated-shifting-tab-component",
+  "uniquesonu/animated-chip-tab-component"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

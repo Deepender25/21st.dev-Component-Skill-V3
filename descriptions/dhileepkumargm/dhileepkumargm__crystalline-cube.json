@@ -1,0 +1,114 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/crystalline-cube",
+ "name": "crystalline-cube",
+ "slug": "crystalline-cube",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__crystalline-cube.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/crystalline-cube",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/crystalline-cube/default/preview.1758728916120.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/celestial-sphere-shader/default/video.1758728793380.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 70,
+ "created_at": "2025-09-24T15:28:24.418833",
+ "original_prompt": "A 3D crystalline cube rendered via raymarching, with mouse-controlled lighting.",
+ "what_it_does": "Renders a full-screen raw-WebGL raymarched scene of a single crystalline cube whose surface is carved by sine-wave displacement and rotates over time. The fragment shader implements signed-distance-field ray marching with diffuse + specular lighting driven by the mouse position, recoloring the crystal via an Inigo-Quilez palette. Props expose complexity, colorShift, lightIntensity and mouseInfluence.",
+ "design_language": "Generative 3D crystal aesthetic with a procedural cosine-palette gradient (a/b/c/d cosines) and a soft palette background behind the cube. The crystal surface catches directional light from the mouse position, producing moving specular highlights.",
+ "aesthetic": "Sci-fi / digital-mineral hero backdrop.",
+ "components_breakdown": [
+  "InteractiveShader (default): full-viewport canvas owning the WebGL program",
+  "Inline GLSL: vertex shader is a passthrough; fragment shader implements rotate(), getDist() SDF (rotating box carved by sin waves), getNormal(), rayMarch() and an Inigo-Quilez palette() function"
+ ],
+ "key_features": [
+  "Raw WebGL (no three.js) for minimal footprint",
+  "Raymarched SDF of a sine-displaced box (MAX_STEPS 64)",
+  "Mouse position drives the light direction (specular + diffuse)",
+  "Inigo-Quilez cosine palette for color cycling",
+  "Props (complexity, colorShift, lightIntensity, mouseInfluence) pipe into uniforms",
+  "DPR-aware canvas resize and full cleanup on unmount"
+ ],
+ "interactions": [
+  "Mouse move updates the light position uniform, sliding highlights across the crystal",
+  "Window resize rebalances canvas width/height and iResolution uniform",
+  "Crystal continuously rotates over time"
+ ],
+ "when_to_use": [
+  "Showcase pieces highlighting raymarching / SDF techniques",
+  "Hero backgrounds for crypto, gaming or generative-art products",
+  "Educational demos of raw-WebGL shader pipelines"
+ ],
+ "when_not_to_use": [
+  "Mobile contexts where 64-step raymarching per pixel is costly",
+  "Pages requiring accessibility for the visual content (canvas is decorative)",
+  "Sections where the constant rotation would distract from text"
+ ],
+ "accessibility_notes": "The canvas has no role, aria-label or aria-hidden; integrate it as decorative. Motion is continuous and may be problematic for users with vestibular sensitivities.",
+ "customization_guide": "Tweak complexity (sine frequency on each axis) for finer/coarser carving, colorShift for palette cycling speed, lightIntensity for overall brightness, and mouseInfluence for how strongly the cursor pulls the light. Edit the palette() a/b/c/d vectors for a completely different color scheme.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 263,
+ "tags": [
+  "background-effect",
+  "shader",
+  "webgl",
+  "raymarching",
+  "sdf",
+  "crystal",
+  "3d",
+  "interactive",
+  "mouse-tracking",
+  "generative-art"
+ ],
+ "similar_components": [
+  "dhileepkumargm/liquid-metal-vortex",
+  "dhileepkumargm/sdf-dreamscape",
+  "dhileepkumargm/neon-crystal-city"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.5,0.5,0.5)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.8,0.9,0.3)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,1.0,0.5)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,1.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 4
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "uid": "shugar/components/shugar/feedback",
+ "name": "feedback",
+ "slug": "feedback",
+ "author": "shugar",
+ "source_path": "components/shugar/shugar__feedback.tsx",
+ "url": "https://21st.dev/@shugar/components/feedback",
+ "preview_url": "https://cdn.21st.dev/shugar/feedback/default/preview.1751968744644.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 56,
+ "likes": 0,
+ "bookmarks": 2,
+ "created_at": "2025-07-08T09:59:24.582725",
+ "original_prompt": "A feedback widget for collecting user sentiment and free-form comments.",
+ "what_it_does": "Renders a feedback widget with two modes: 'default' (a Button that opens a 340px-wide Material menu popover with a Textarea, four emoji buttons (Love it / It's okay / Not great / Hate it), and a Send button) and 'inline' (a pill-shaped bar that expands inline when an emoji is clicked, revealing the same Textarea + Send form). Click-outside dismissal is handled via shugar's useClickOutside hook. The default mode repositions the popover on scroll/resize to stay in the viewport.",
+ "design_language": "Vercel/Geist feedback widget — flat Material popover (shadow-menu) with hairline accents-2 separator between the form body and the footer. Emoji buttons are svgOnly rounded Buttons with blue-300 hover; selected emoji fills blue-900. The inline variant uses a pill (rounded-[30px] collapsed → rounded-xl expanded) with smooth max-h + opacity transitions.",
+ "aesthetic": "SaaS feedback widget with emoji sentiment picker, Vercel Geist style.",
+ "components_breakdown": [
+  "Feedback — exported component (renders Default or Inline based on `type`)",
+  "Default — internal Button + Material popover mode",
+  "Inline — internal pill that expands inline when an emoji is clicked",
+  "MSupportedIcon / LoveItIcon / ItsOkayIcon / NotGreaterIcon / HateIcon — inline 16x16 SVG emoji icons"
+ ],
+ "key_features": [
+  "Two modes: 'default' (popover) and 'inline' (expanding pill)",
+  "Four sentiment emojis: Love it, It's okay, Not great, Hate it",
+  "Textarea for free-form feedback (with MSupported badge)",
+  "Send button to submit",
+  "Default mode: popover repositions on scroll/resize to stay in viewport",
+  "Inline mode: expands smoothly with max-h + opacity transitions",
+  "Click-outside dismissal via useClickOutside",
+  "Selected emoji state highlights with blue-300 background + blue-900 fill"
+ ],
+ "interactions": [
+  "Default: click Button to open popover",
+  "Inline: click an emoji to expand the form",
+  "Click an emoji to toggle sentiment selection (click again to deselect)",
+  "Click Send (no handler wired — form submission is consumer responsibility)",
+  "Click outside to close (default mode) or collapse (inline mode)"
+ ],
+ "when_to_use": [
+  "In-app feedback widgets on docs / help pages",
+  "Feature-specific sentiment collection (e.g., 'Was this helpful?')",
+  "Net Promoter-style micro-surveys",
+  "Beta feature feedback prompts"
+ ],
+ "when_not_to_use": [
+  "Long-form surveys — this widget is intentionally lightweight",
+  "Anonymous-only feedback — the widget has no auth integration",
+  "Apps without the Button / Material / Textarea sibling components"
+ ],
+ "accessibility_notes": "The popover (default mode) and expanded form (inline mode) lack role=\"dialog\" or aria-expanded attributes. Emoji buttons have no aria-label — screen readers will announce only 'button'. The Textarea has a placeholder but no visible label. Add aria-labels and roles at the call site for production a11y.",
+ "customization_guide": "Pass `label` (Button text) and `type` ('default' or 'inline'). The Send button has no onClick wired — wrap with your own handler or fork the component. The four emoji SVGs are defined inline; replace with your own icons or text labels.",
+ "dependencies": {
+  "runtime": [
+   "clsx"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 365,
+ "tags": [
+  "feedback",
+  "widget",
+  "sentiment",
+  "emoji",
+  "popover",
+  "inline-form",
+  "vercel-geist",
+  "tailwind",
+  "saas",
+  "design-system",
+  "form",
+  "shugar"
+ ],
+ "similar_components": [
+  "shugar/toast",
+  "shugar/error",
+  "shugar/material-1"
+ ],
+ "variants": [
+  {
+   "uid": "shugar/shugar__feedback__inline",
+   "author": "shugar",
+   "name": "feedback",
+   "slug": "feedback",
+   "url": "https://21st.dev/@shugar/components/feedback/inline",
+   "downloads": 122,
+   "likes": 0,
+   "bookmarks": 40
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

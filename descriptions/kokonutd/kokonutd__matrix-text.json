@@ -1,0 +1,83 @@
+{
+ "uid": "kokonutd/components/kokonutd/matrix-text",
+ "name": "MatrixText",
+ "slug": "matrix-text",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__matrix-text.tsx",
+ "url": "https://21st.dev/@kokonutd/components/matrix-text",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/matrix-text/default/preview.png?v=1",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 129,
+ "likes": 1,
+ "bookmarks": 221,
+ "created_at": "2025-02-28T14:27:11.354165",
+ "original_prompt": "Matrix Text Animation",
+ "what_it_does": "Renders the given text (default 'HelloWorld!') as a Matrix-style scramble animation: after an initialDelay (default 200ms), each letter is sequentially swapped to a random 0/1 (with green color + green text-shadow), held for letterAnimationDuration (default 500ms), then reverted to the original character — left to right, one letter at a time, with letterInterval (default 100ms) between letters. Uses Motion (Framer Motion) variants for the matrix-state color/shadow swap.",
+ "design_language": "Matrix-rain inspired text reveal — monospace font (font-mono), 4xl/6xl size, tabular-nums for stable digit widths, green #00ff00 with green text-shadow during the scramble phase, then back to black/white. Centered min-h-screen layout.",
+ "aesthetic": "Matrix-style text scramble with green-glow binary digits resolving to the final text.",
+ "components_breakdown": [
+  "MatrixText (named export) — splits text into LetterState[] (char/isMatrix/isSpace), runs a setTimeout-driven sequential animation, renders each letter as a motion.div with matrix/normal variants"
+ ],
+ "key_features": [
+  "Sequential per-letter Matrix scramble (random 0/1 for letterAnimationDuration then revert)",
+  "Motion (Framer Motion) variants for matrix state: green #00ff00 color + 0 2px 4px green text-shadow",
+  "Configurable initialDelay (200ms), letterAnimationDuration (500ms), letterInterval (100ms)",
+  "Space characters preserved as \\u00A0 (non-breaking space) and excluded from the scramble",
+  "Tabular-nums + 1ch width per letter for stable layout",
+  "Full light + dark mode (black/white base, green matrix state in both)"
+ ],
+ "interactions": [
+  "On mount — after initialDelay, animates each letter left-to-right with the scramble/reveal cycle",
+  "Re-renders on prop change (text, delays) — but the useEffect runs only on mount"
+ ],
+ "when_to_use": [
+  "Hero / showpiece text reveals with a Matrix/hacker aesthetic",
+  "Loading states for tech/cyber products",
+  "Editorial tech-product launches wanting a memorable title animation"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical text (the scramble is decorative and the original text is briefly invisible)",
+  "Apps without Motion (motion/react) + cn utility",
+  "Pages where the animation might re-trigger on every render (it only fires on mount)"
+ ],
+ "accessibility_notes": "Wrapper div has aria-label='Matrix text animation'. The actual text is split into individual motion.div letters — screen readers may read each character separately. No aria-live. The matrix state briefly replaces letters with 0/1, which screen readers will read as 'zero'/'one' — could be confusing. Consider prefers-reduced-motion (not currently handled).",
+ "customization_guide": "Pass text (default 'HelloWorld!'), initialDelay (default 200ms), letterAnimationDuration (default 500ms), letterInterval (default 100ms), and className. The matrix color (#00ff00) and text-shadow (rgba(0,255,0,0.5)) are in the motionVariants useMemo — swap to recolor. The random char is hardcoded to 0/1 (getRandomChar) — extend the alphabet for a richer scramble. Animation only fires on mount; to re-trigger, change the key prop.",
+ "dependencies": {
+  "runtime": [
+   "motion/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 144,
+ "tags": [
+  "text-animation",
+  "matrix",
+  "scramble",
+  "framer-motion",
+  "green",
+  "monospace",
+  "hero",
+  "showpiece",
+  "tailwind",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "kokonutd/wave-text",
+  "kokonutd/text-rewind",
+  "kokonutd/hand-writing-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

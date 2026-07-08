@@ -1,0 +1,80 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/reward-card",
+ "name": "reward-card",
+ "slug": "reward-card",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__reward-card.tsx",
+ "url": "https://21st.dev/@ravikatiyar162/reward-card",
+ "preview_url": "https://cdn.21st.dev/ravikatiyar162/reward-card/default/preview.1758194320787.png",
+ "video_url": "https://cdn.21st.dev/ravikatiyar162/reward-card/default/video.1758194320787.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 28,
+ "likes": 0,
+ "bookmarks": 130,
+ "created_at": "2025-09-19T15:32:02.787",
+ "original_prompt": null,
+ "what_it_does": "A SlideToUnlock reward card that wraps arbitrary children (the reward preview) and renders a draggable handle inside a pill track. The handle uses Framer Motion drag constrained to the track width, with a shimmering hint text that fades as you drag. When the handle is dragged past 80% of the track the card swaps the slider for an `unlockedContent` node with an exit/enter animation.",
+ "design_language": "Playful reward-unboxing card with a pill-shaped secondary track, a circular foreground handle, and an animated shimmering hint text using a 110deg linear-gradient clip-text effect. Smooth exit/enter transitions via AnimatePresence.",
+ "aesthetic": "Gamified reward / scratch-card reveal.",
+ "components_breakdown": [
+  "SlideToUnlock: exported component holding unlocked state, drag constraint measurement, drag handlers and AnimatePresence swapping slider for unlockedContent",
+  "ChevronRightIcon: small inline SVG arrow inside the handle"
+ ],
+ "key_features": [
+  "Drag-to-unlock gesture with Framer Motion dragConstraints",
+  "Drag constraint dynamically measured from slider and handle widths on mount",
+  "Shimmering hint text using gradient clip-text with bg-length animation",
+  "Hint text opacity fades as the handle moves (useTransform)",
+  "AnimatePresence cross-fade between slider and unlocked content",
+  "onUnlock callback when the gesture passes 80% threshold"
+ ],
+ "interactions": [
+  "Drag handle: text fades as it moves; release under 80% snaps back to 0",
+  "Drag past 80% then release: unlocks, fires onUnlock, swaps to unlockedContent"
+ ],
+ "when_to_use": [
+  "Loyalty reward reveals",
+  "Coupon or gift card unlock moments",
+  "Gamified onboarding surprises",
+  "Promotional 'scratch to reveal' tiles"
+ ],
+ "when_not_to_use": [
+  "Desktop-only contexts where drag is awkward (no keyboard alternative is wired)",
+  "Critical actions that should be a single click"
+ ],
+ "accessibility_notes": "The drag handle is a motion.div without a role, tabindex or keyboard handler, so the unlock gesture is mouse/touch-only and not operable via keyboard or screen reader. Consider adding a button fallback for a11y.",
+ "customization_guide": "Pass `children` (the reward preview), `unlockedContent` (what to show after unlock), an `onUnlock` callback, and an optional `sliderText` and `shimmer` flag. The shimmer gradient colors and track/handle sizes are hardcoded in Tailwind classes and can be adjusted.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 107,
+ "tags": [
+  "card",
+  "reward",
+  "drag-and-drop",
+  "slide-to-unlock",
+  "framer-motion",
+  "gamification",
+  "loyalty",
+  "shimmer",
+  "interactive",
+  "reveal"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

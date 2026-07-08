@@ -1,0 +1,86 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/ruixen-prompt-box",
+ "name": "ruixen-prompt-box",
+ "slug": "ruixen-prompt-box",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__ruixen-prompt-box.tsx",
+ "url": "https://21st.dev/@ruixenui/components/ruixen-prompt-box",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/ruixen-prompt-box/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/ruixen-prompt-box/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 14,
+ "likes": 0,
+ "bookmarks": 62,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "An AI prompt input box with auto-resizing textarea, a send button, and three transform option chips (Summarize, Correct Grammar, Compress). Selecting a chip shows a colored badge above the textarea. Enter sends, Shift+Enter for newline. Send button is disabled until there's input or a selected option.",
+ "what_it_does": "An AI-style prompt input composed of a shadcn Textarea that auto-resizes (60–200px) via a useAutoResizeTextarea hook, a circular Send button that activates only when there's input or a selected transform, and three transform-option chips (Summarize / Correct Grammar / Compress) with colored lucide icons. Selecting a chip lifts a colored badge above the textarea showing the active transform. Enter sends (console.log), Shift+Enter inserts a newline; on send the input and selection clear and the textarea height resets.",
+ "design_language": "ChatGPT-style input with a muted/10 bordered card, absolute-positioned send button at bottom-right, and pill chips below. Each transform option has its own color identity (yellow for Summarize, green for Correct Grammar, indigo for Compress) that propagates to the floating badge. The active chip uses primary/10 background with primary text and border.",
+ "aesthetic": "AI prompt input with transform chips and floating active badge",
+ "components_breakdown": [
+  "RuixenPromptBox (default export): stateful prompt input with input and selectedOption state",
+  "Prompt card: relative rounded-xl bordered container with floating active-option badge",
+  "Auto-resizing Textarea: shadcn Textarea with useAutoResizeTextarea hook (60–200px)",
+  "Send button: circular SendHorizontal button, disabled when no input/option",
+  "Transform option chips: pill buttons with colored icons, toggle selection"
+ ],
+ "key_features": [
+  "Auto-resizing textarea (min 60px, max 200px)",
+  "Three preset transforms (Summarize, Correct Grammar, Compress)",
+  "Floating colored badge above textarea when an option is active",
+  "Enter to send, Shift+Enter for newline",
+  "Send disabled until input or option exists",
+  "Active chip styled with primary tint"
+ ],
+ "interactions": [
+  "Type: input updates and textarea auto-resizes",
+  "Click transform chip: toggles selectedOption, badge appears/disappears",
+  "Press Enter: sends (console.log), clears input and selection",
+  "Press Shift+Enter: inserts newline",
+  "Click send button: same as Enter"
+ ],
+ "when_to_use": [
+  "AI chat / prompt UIs where users pick a transform before sending",
+  "Writing assistant widgets (summarize, grammar, compress)",
+  "Floating prompt inputs at the bottom of chat layouts"
+ ],
+ "when_not_to_use": [
+  "Forms needing structured fields — this is a free-text + chip pattern",
+  "Apps without the useAutoResizeTextarea hook available at @/hooks/",
+  "Cases needing actual AI integration (handleSend just console.logs)"
+ ],
+ "accessibility_notes": "The send button has no aria-label and relies on the SendHorizontal icon. The transform chips have visible text labels and are real buttons. The textarea has a placeholder but no associated label — consider adding an aria-label.",
+ "customization_guide": "Edit the TRANSFORM_OPTIONS array to add/remove transforms (label, icon, color, bg). The send behavior in handleSend just console.logs — wire it to your AI API. The auto-resize hook comes from @/hooks/use-auto-resize-textarea so that path must exist in your project.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 131,
+ "tags": [
+  "prompt-input",
+  "ai",
+  "textarea",
+  "auto-resize",
+  "shadcn",
+  "chips",
+  "send-button",
+  "transform",
+  "chat",
+  "ux"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

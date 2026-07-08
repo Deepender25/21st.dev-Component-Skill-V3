@@ -1,0 +1,134 @@
+{
+ "uid": "aghasisahakyan1/components/aghasisahakyan1/ai-input-hero",
+ "name": "ai-input-hero",
+ "slug": "ai-input-hero",
+ "author": "aghasisahakyan1",
+ "source_path": "components/aghasisahakyan1/aghasisahakyan1__ai-input-hero.tsx",
+ "url": "https://21st.dev/@erikx/components/ai-input-hero",
+ "preview_url": "https://cdn.21st.dev/aghasisahakyan1/ai-input-hero/default/preview.1759262464978.png",
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 173,
+ "likes": 0,
+ "bookmarks": 360,
+ "created_at": "2025-09-30T20:01:16.092215",
+ "original_prompt": "AI Input hero section with animated shader background",
+ "what_it_does": "Full-screen hero with a Three.js WebGL2 shader background (effect-composited bloom + custom GLSL wave shader), an animated typing placeholder that cycles through 'Make me a fitness app', 'recipe generator', etc., and a prompt input with Generate button. The shader uses EffectComposer with RenderPass + UnrealBloomPass + ShaderPass for the wave effect.",
+ "design_language": "Dark cinematic AI hero — Three.js shader-driven wave backdrop with bloom post-processing, glassmorphic input panel, and large white display headline. The input has a subtle ring and the Generate button uses a primary accent color.",
+ "aesthetic": "Cinematic AI hero with WebGL shader background and typing-animated prompt input.",
+ "components_breakdown": [
+  "HeroWave — main export, manages prompt state, typing placeholder animation, and Three.js setup",
+  "Three.js scene with custom ShaderPass (wave fragment shader)",
+  "EffectComposer with RenderPass + UnrealBloomPass + ShaderPass",
+  "Typing animation engine (typingStateRef, schedule/step functions)",
+  "Mini-navbar (imported from @/components/ui/mini-navbar)"
+ ],
+ "key_features": [
+  "WebGL2 renderer with EffectComposer post-processing pipeline",
+  "Custom GLSL fragment shader for wave effect",
+  "UnrealBloomPass for glow effect",
+  "Typing-placeholder animation cycling through 7 prompt suggestions",
+  "Configurable title, subtitle, placeholder, buttonText, onPromptSubmit",
+  "Three.js scene cleanup on unmount"
+ ],
+ "interactions": [
+  "Type in the input — placeholder stops animating, user text shows",
+  "Click Generate — calls onPromptSubmit callback with the prompt value",
+  "Resize window — shader re-renders to new dimensions"
+ ],
+ "when_to_use": [
+  "AI product hero sections that need a cinematic WebGL backdrop",
+  "Marketing pages for AI tools (chatbots, generators, copilots)",
+  "Premium product launches with a 'wow' first impression"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices — full-screen shader + bloom is expensive",
+  "Pages that need SSR — Three.js is client-only",
+  "Accessibility-critical contexts — shader has no reduced-motion fallback"
+ ],
+ "accessibility_notes": "The shader canvas has no role or label. The input has a placeholder but no visible label. The typing animation may be distracting for screen magnifier users. No reduced-motion guard on the shader or typing animation.",
+ "customization_guide": "Props: title, subtitle, placeholder, buttonText, onPromptSubmit. The shader uniforms and GLSL can be edited for different visual effects. The suggestions array controls typing content. extendLeftPx controls how far the wave extends past the left edge.",
+ "dependencies": {
+  "runtime": [
+   "@/components",
+   "gsap",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 875,
+ "tags": [
+  "hero",
+  "ai",
+  "three-js",
+  "shader",
+  "glsl",
+  "webgl",
+  "bloom",
+  "post-processing",
+  "typing-animation",
+  "gsap",
+  "tailwind",
+  "client-component",
+  "marketing"
+ ],
+ "similar_components": [
+  "aghasisahakyan1/ai-input",
+  "aghasisahakyan1/hero-section-nexus"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#1f3dbc",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "#f0f2ff",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(15,15,20,0.55)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "rgba(31,61,188,0.25)",
+    "format": "rgb",
+    "role": "accent"
+   },
+   {
+    "value": "hsl(220,100%,50%)",
+    "format": "hsl",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(.1031,.1030,.0973)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes",
+   "inline-hex",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#1f3dbc, #f0f2ff). Find/replace in source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 6
+ }
+}

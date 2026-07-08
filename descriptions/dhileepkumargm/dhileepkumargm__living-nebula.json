@@ -1,0 +1,110 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/living-nebula",
+ "name": "living-nebula",
+ "slug": "living-nebula",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__living-nebula.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/living-nebula",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Fixed full-viewport Three.js background with a fragment shader that renders a two-layer FBM nebula (pink and blue gas clouds over deep space) that rotates slowly and warps around the cursor. A 20px cursor-aura div also follows the mouse in screen space for a layered glow effect.",
+ "design_language": "Cosmic nebula aesthetic with 6-octave FBM noise sampled at two scales (2x and 4x) and rotated over time. The palette transitions from deep-space vec3(0,0,0.05) to pink gas vec3(0.8,0.2,0.5) and blue gas vec3(0.2,0.3,0.9) via smoothstep thresholds. The cursor warps the UV field with a normalize/(md*50) push within a 0.3 radius.",
+ "aesthetic": "Rotating two-layer FBM nebula shader with cursor warp and a cursor aura.",
+ "components_breakdown": [
+  "LivingNebulaShader — full-viewport Three.js plane with a fragment shader rendering two-layer FBM nebula, cursor-warp, slow rotation, and a 20px cursor-aura div; full cleanup on unmount"
+ ],
+ "key_features": [
+  "6-octave FBM noise sampled at two scales (2x + t, 4x - t) for layered cloud patterns",
+  "Slow flow rotation via mat2(cos/sin) * uv at angle t*0.3",
+  "Cursor warp via normalize(uv - mouse) / (md * 50) within smoothstep(0.3, 0.0, md)",
+  "Three-color palette: deep space -> pink gas -> blue gas via smoothstep thresholds",
+  "Layered 20px cursor-aura div in screen space (white/30)",
+  "Proper Three.js disposal (renderer, material, geometry, animation loop)"
+ ],
+ "interactions": [
+  "Mousemove updates the iMouse uniform (warp center) and the cursor-aura div position",
+  "Window resize updates renderer size and iResolution uniform"
+ ],
+ "when_to_use": [
+  "Cosmic or space-themed landing backdrops",
+  "Meditation or wellness apps wanting a calm, drifting nebula",
+  "Sci-fi product heroes with a deep-space motif",
+  "Portfolio pieces showcasing FBM + cursor-warp shader craft"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices where 6-octave FBM is too costly",
+  "Light or editorial sites that clash with the deep-space palette",
+  "Accessibility-critical contexts (no pause control)"
+ ],
+ "accessibility_notes": "The container carries aria-label='Living Nebula animated background' and pointerEvents:none, and the cursor-aura is also pointerEvents:none. The animation cannot be paused and prefers-reduced-motion is not honored.",
+ "customization_guide": "Nebula colors (deep space, pink gas, blue gas), FBM octave count (6), warp radius (0.3) and rotation speed (0.3) are inline constants in the fragmentShader string. The cursor-aura size (20px) and opacity (0.3) live in the inline style. The container is fixed full-viewport with zIndex:-1.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 184,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "webgl",
+  "nebula",
+  "fbm-noise",
+  "interactive",
+  "dark-mode",
+  "generative",
+  "cursor"
+ ],
+ "similar_components": [
+  "dhileepkumargm/celestial-sphere",
+  "dhileepkumargm/aurora-borealis-shader",
+  "dhileepkumargm/aether-flow"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.0,0.0,0.05)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.2,0.3,0.9)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.8,0.2,0.5)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 3
+ }
+}

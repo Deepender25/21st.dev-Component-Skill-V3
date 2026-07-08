@@ -1,0 +1,119 @@
+{
+ "uid": "21stdev/21stdev/todo-tool",
+ "name": "TodoTool",
+ "slug": "todo-tool",
+ "author": "21stdev",
+ "source_path": "components/21stdev/21stdev__todo-tool.tsx",
+ "url": "https://21st.dev/@21st.dev/components/todo-tool",
+ "preview_url": "https://cdn.21st.dev/21st.dev/todo-tool/default/preview.1777402509690.png",
+ "video_url": "https://cdn.21st.dev/21st.dev/todo-tool/default/video.1777402509690.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 16,
+ "created_at": "2026-04-28T18:55:08.576431",
+ "original_prompt": "Render task list with status icons (pending / in_progress / completed) and an optional shimmer 'Updating to-dos...' streaming state. Self-contained port from 21st.dev Agent Elements with inline SVG icons + shimmer keyframes.",
+ "what_it_does": "Renders a task list with status icons for each todo (pending = empty circle, in_progress = circle with arrow-right, completed = circle with check; completed items get line-through). Two states: idle (renders the list) and streaming (renders a shimmering label: \"Creating to-do list...\" or \"Updating to-dos...\"). An isPending flag renders in-progress items in a muted style. Streaming state also auto-triggers when todos is empty.",
+ "design_language": "Compact task list in the agent-trace idiom: neutral-700/300 body text at 14px, 14px circular status icons with neutral-300/700 borders, line-through on completed items. The streaming shimmer state reuses the standard 21st.dev gradient-mask text effect.",
+ "aesthetic": "Minimal AI-agent task list with shimmer streaming state.",
+ "components_breakdown": [
+  "TodoTool: stateful task list (idle/streaming) with status icons",
+  "TodoListItem: per-row icon + content with completed line-through",
+  "TodoStatusIcon: 14px circular icon (pending/in_progress/completed)",
+  "CheckIcon / ArrowRightIcon: inline SVG status icons",
+  "ensureShimmerStyles: idempotent shimmer keyframe injector"
+ ],
+ "key_features": [
+  "Two states: idle (list) and streaming (shimmer label)",
+  "Three todo statuses: pending, in_progress, completed",
+  "isPending flag mutes in_progress items",
+  "Streaming label switches between \"Creating to-do list...\" and \"Updating to-dos...\"",
+  "Auto-streams when todos is empty",
+  "Line-through on completed items",
+  "Idempotent shimmer style injection",
+  "Dark-mode aware"
+ ],
+ "interactions": [
+  "None — purely presentational (no toggle, no click handlers)"
+ ],
+ "when_to_use": [
+  "Rendering agent-generated task lists in a chat transcript",
+  "Visualizing the lifecycle of a todo list (creating → updating → done)",
+  "Anywhere you need a compact status-icon task list"
+ ],
+ "when_not_to_use": [
+  "Interactive task lists where users check off items (no click handlers)",
+  "Apps that need rich task metadata (assignees, dates, etc.)",
+  "Apps not using Tailwind"
+ ],
+ "accessibility_notes": "Pure divs with no role=\"list\"/\"listitem\". Status icons have aria-hidden but no text equivalent (e.g., \"completed\") for screen readers. The shimmer text is transparent-colored but readable.",
+ "customization_guide": "Pass state (\"idle\"/\"streaming\"), todos (array of { content, status }), isCreation (boolean for the streaming label), and isPending (boolean to mute in-progress items). To rebrand, edit the utility classes or the SHIMMER_STYLES gradient stops.",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 201,
+ "tags": [
+  "tool-card",
+  "todo-list",
+  "task-list",
+  "shimmer",
+  "ai-agent",
+  "status-icons",
+  "tailwind",
+  "dark-mode",
+  "minimalist"
+ ],
+ "similar_components": [
+  "21stdev/plan-tool",
+  "21stdev/tool-group",
+  "21stdev/generic-tool"
+ ],
+ "variants": [
+  {
+   "uid": "21stdev/21stdev__todo-tool__multiple-updates",
+   "author": "21stdev",
+   "name": "TodoTool",
+   "slug": "todo-tool",
+   "url": "https://21st.dev/@21st.dev/components/todo-tool/multiple-updates",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 5
+  },
+  {
+   "uid": "21stdev/21stdev__todo-tool__single-update",
+   "author": "21stdev",
+   "name": "TodoTool",
+   "slug": "todo-tool",
+   "url": "https://21st.dev/@21st.dev/components/todo-tool/single-update",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 3
+  },
+  {
+   "uid": "21stdev/21stdev__todo-tool__pending-update",
+   "author": "21stdev",
+   "name": "TodoTool",
+   "slug": "todo-tool",
+   "url": "https://21st.dev/@21st.dev/components/todo-tool/pending-update",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 2
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 4
+}

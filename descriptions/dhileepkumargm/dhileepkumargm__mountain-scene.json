@@ -1,0 +1,105 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/mountain-scene",
+ "name": "mountain-scene",
+ "slug": "mountain-scene",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__mountain-scene.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/mountain-scene",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-screen Three.js plane mesh that simulates an undulating mountain landscape using a two-layer simplex-noise displacement shader. A point light follows the cursor across the scene, dynamically lighting the ridges, while the camera looks slightly downward at the textured plane to evoke a low-altitude flyover.",
+ "design_language": "Generative terrain aesthetic with a sky-blue (#7dd3fc) shader color, solid (non-wireframe) shading, and Fresnel rim lighting. The vertex shader layers two octaves of noise for base shape plus finer detail, and the fragment shader combines diffuse lighting with a Fresnel glow for a stylized, almost illustrated quality.",
+ "aesthetic": "Stylized generative terrain backdrop with cursor-driven lighting.",
+ "components_breakdown": [
+  "GenerativeMountainScene — Three.js plane with a simplex-noise vertex shader, cursor-tracked point light, and resize/cleanup handlers"
+ ],
+ "key_features": [
+  "Two-octave simplex-noise vertex displacement animated by a time uniform",
+  "Solid (wireframe: false) shading with diffuse + Fresnel rim lighting",
+  "Cursor position maps to a moving point light in world space",
+  "DoubleSide material so the plane reads correctly from any angle",
+  "Proper geometry/material disposal and listener cleanup on unmount"
+ ],
+ "interactions": [
+  "Mousemove repositions the point light, shifting highlights across the ridges",
+  "Window resize updates camera aspect and renderer dimensions"
+ ],
+ "when_to_use": [
+  "Outdoor, travel, or environmental brand heroes that want a generative landscape",
+  "Game or simulation landing pages with a terrain motif",
+  "Meditation/focus app backgrounds needing slow, ambient motion",
+  "Portfolio pieces demonstrating shader craft"
+ ],
+ "when_not_to_use": [
+  "Sections that need recognizable photographic mountains rather than abstract terrain",
+  "Mobile pages where continuous WebGL is too expensive",
+  "Accessibility contexts requiring static, pausable backgrounds"
+ ],
+ "accessibility_notes": "The canvas is purely decorative with no role or label; motion cannot be paused and prefers-reduced-motion is not honored. Authors must ensure any overlay text meets contrast against the bright sky-blue ridges.",
+ "customization_guide": "Terrain color (#7dd3fc), noise frequency (0.8), amplitude (0.6) and time multiplier (0.0003) are inline constants in the shader strings. Camera tilt (rotation.x = -0.3) and position (0, 1.5, 3) control the flyover framing and can be adjusted for a different vantage point.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 192,
+ "tags": [
+  "background-effect",
+  "three-js",
+  "shader",
+  "noise",
+  "terrain",
+  "generative",
+  "interactive",
+  "fresnel",
+  "fullscreen",
+  "webgl"
+ ],
+ "similar_components": [
+  "dhileepkumargm/mountain-vista-bg",
+  "dhileepkumargm/anomalous-matter-hero",
+  "dhileepkumargm/celestial-sphere"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "#7dd3fc",
+    "format": "hex",
+    "role": "accent"
+   },
+   {
+    "value": "vec3(0.0,0.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "inline-hex",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Contains inline hex colors (#7dd3fc). Find/replace in source. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 2
+ }
+}

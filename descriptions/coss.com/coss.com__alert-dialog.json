@@ -1,0 +1,108 @@
+{
+ "uid": "coss.com/components/coss.com/alert-dialog",
+ "name": "AlertDialog",
+ "slug": "alert-dialog",
+ "author": "coss.com",
+ "source_path": "components/coss.com/coss.com__alert-dialog.tsx",
+ "url": "https://21st.dev/@coss.com/components/alert-dialog",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-24T12:48:25.431066",
+ "original_prompt": null,
+ "what_it_does": "A full alert-dialog system wrapping @base-ui/react AlertDialog with eleven subcomponents covering Root, Portal, Trigger, Backdrop, Viewport, Popup, Header, Footer (default or bare), Title, Description, and Close. The popup auto-mounts a backdrop and viewport, supports a `bottomStickOnMobile` prop that docks the dialog to the bottom sheet style on small screens, and handles nested dialogs via an opacity/scale cascade driven by `--nested-dialogs`.",
+ "design_language": "Modern shadcn dialog aesthetic: backdrop-blur with bg-black/32 overlay, rounded-2xl popup with shadow-lg and 1px inset highlight shadows, transition-opacity-and-scale enter/exit animations. Footer has two variants — a default muted-bg with top border, or `bare` with just padding-bottom. Mobile sticks to the bottom as a sheet with no border-radius.",
+ "aesthetic": "Polished SaaS modal with bottom-sheet mobile pattern.",
+ "components_breakdown": [
+  "AlertDialog: re-exported Root primitive",
+  "AlertDialogPortal: re-exported Portal primitive",
+  "AlertDialogTrigger: trigger element stamped data-slot=alert-dialog-trigger",
+  "AlertDialogBackdrop: fixed inset-0 z-50 backdrop-blur with fade transition",
+  "AlertDialogViewport: 3-row grid layout container for the popup",
+  "AlertDialogPopup: rounded-2xl bordered popup with scale/opacity enter-exit and bottomStickOnMobile option",
+  "AlertDialogHeader: flex column header with p-6 padding",
+  "AlertDialogFooter: flex column-reverse footer with default (muted bg + top border) or bare variants",
+  "AlertDialogTitle: font-heading semibold text-xl title",
+  "AlertDialogDescription: muted-foreground text-sm description",
+  "AlertDialogClose: close element stamped data-slot=alert-dialog-close",
+  "AlertDialogCreateHandle: re-exported imperative handle factory",
+  "AlertDialogPrimitive: re-exported base primitive"
+ ],
+ "key_features": [
+  "Bottom-sheet pattern on mobile via bottomStickOnMobile prop (default true)",
+  "Nested-dialog cascade via --nested-dialogs CSS var dims and scales stacked popups",
+  "Two footer variants: default (bordered muted bg) and bare (padding-only)",
+  "Backdrop-blur fade and popup scale/opacity transitions",
+  "Aliases AlertDialogBackdrop→AlertDialogOverlay and AlertDialogPopup→AlertDialogContent for shadcn-compatible naming"
+ ],
+ "interactions": [
+  "Click backdrop or Close to dismiss (managed by base-ui primitive)",
+  "Escape key closes the dialog",
+  "Focus trap and restore handled by the base primitive",
+  "Enter animation: opacity 0→1 and scale 98%→100%; exit reverses",
+  "Mobile: popup docks to bottom with translate-y enter/exit"
+ ],
+ "when_to_use": [
+  "Destructive action confirmations (delete, discard, sign out)",
+  "Critical decisions that need explicit user acknowledgement",
+  "Modal forms that block underlying app interaction",
+  "Any flow where dismissal must be intentional (not a casual click-away)"
+ ],
+ "when_not_to_use": [
+  "Non-blocking informational popovers — use a Popover or HoverCard instead",
+  "Long forms that benefit from scrolling the page — use a Sheet or page",
+  "Image lightboxes or media previews"
+ ],
+ "accessibility_notes": "The underlying @base-ui/react AlertDialog primitive provides proper role=alertdialog semantics, focus trapping, escape dismissal, and aria-labelledby/describedby wiring. Consumers must still supply a Title and Description for the ARIA relationships to resolve.",
+ "customization_guide": "Pick footer variant via the `variant` prop (\"default\" or \"bare\"). Toggle bottom-sheet mobile behavior via `bottomStickOnMobile` on AlertDialogPopup. Colors and radii inherit from CSS custom properties (--radius-2xl, --color-popover, --color-muted) so theme changes happen at the token level.",
+ "dependencies": {
+  "runtime": [
+   "@base-ui/react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 166,
+ "tags": [
+  "alert-dialog",
+  "modal",
+  "base-ui",
+  "tailwind",
+  "design-system",
+  "primitive",
+  "ui-kit",
+  "bottom-sheet",
+  "mobile-first",
+  "destructive-action"
+ ],
+ "similar_components": [
+  "@coss.com/frame",
+  "@coss.com/collapsible"
+ ],
+ "variants": [
+  {
+   "uid": "coss.com/coss.com__alert-dialog__with-bare-footer",
+   "author": "coss.com",
+   "name": "AlertDialog",
+   "slug": "alert-dialog",
+   "url": "https://21st.dev/@coss.com/components/alert-dialog/with-bare-footer",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 0
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

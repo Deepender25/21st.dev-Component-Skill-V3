@@ -1,0 +1,119 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/spiral-shader",
+ "name": "spiral-shader",
+ "slug": "spiral-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__spiral-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/spiral-shader",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Three.js shader component that fills its container with a 5-iteration polar-coordinate spiral pattern, colored with a 7-color neon rainbow palette (red -> orange -> yellow -> green -> blue -> indigo -> magenta) via smoothstep mixing. The spiral's intensity drives both the color gradient and the line glow.",
+ "design_language": "Generative neon-rainbow aesthetic with a polar-coordinate spiral pattern (radius * 2.0 + angle * 0.5) iterated 5 times, each iteration contributing lineWidth * i^2 / abs(fract(t + i*0.02)*5 - spiral_pattern + mod(uv.x+uv.y, 0.2)) to the total intensity. The 7-color neon palette is mixed via 6 smoothstep bands, and the final color is multiplied by total_intensity for a glow effect.",
+ "aesthetic": "Neon-rainbow spiral shader with 7-color smoothstep palette.",
+ "components_breakdown": [
+  "ShaderAnimation — Three.js orthographic plane with a fragment shader rendering a 5-iteration polar spiral, 7-color neon palette, and glow; sceneRef pattern for safe cleanup"
+ ],
+ "key_features": [
+  "5-iteration polar spiral pattern (radius * 2.0 + angle * 0.5)",
+  "7-color neon palette (red, orange, yellow, green, blue, indigo, magenta) via 6 smoothstep bands",
+  "Per-iteration intensity accumulation via lineWidth * i^2 / abs(...)",
+  "Final color multiplied by total_intensity for glow",
+  "Time-driven fract(t + i*0.02)*5.0 for animated spiral drift",
+  "sceneRef pattern for safe cleanup of camera/renderer/geometry/material",
+  "powerPreference: 'high-performance' and capped pixel ratio (min 2)"
+ ],
+ "interactions": [
+  "Window resize updates renderer size and resolution uniform"
+ ],
+ "when_to_use": [
+  "Hero backdrops wanting a neon-rainbow spiral centerpiece",
+  "Audio-visualizer or synthwave brand sections",
+  "Portfolio pieces showcasing polar-coordinate + palette shader craft",
+  "Meditation/focus app backgrounds with vibrant motion"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices where 5-iteration fragment work is too costly",
+  "Light or editorial sites that clash with the saturated neon palette",
+  "Pages requiring static, screenshot-friendly backgrounds"
+ ],
+ "accessibility_notes": "The container has no role or aria-label; consumers should add aria-hidden for purely decorative use. The animation cannot be paused and prefers-reduced-motion is not honored. The high-saturation flashing may be uncomfortable for photosensitive users.",
+ "customization_guide": "Spiral iteration count (5), line width (0.003), spiral tightness (angle * 0.5) and the 7-color palette are inline constants in the fragmentShader string. The container defaults to absolute top-0 left-0 w-full h-full with a black background; pass a className to reposition. Time multiplier (0.05) controls drift speed.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 155,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "webgl",
+  "spiral",
+  "neon",
+  "rainbow",
+  "polar",
+  "generative",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "dhileepkumargm/neno-shader",
+  "dhileepkumargm/warp-drive-shader",
+  "dhileepkumargm/celestial-bloom-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.1,1.0,0.1)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.2,0.5,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.7,0.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,0.0,0.7)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,0.05,0.25)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 5
+ }
+}

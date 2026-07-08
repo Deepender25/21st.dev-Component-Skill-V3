@@ -1,0 +1,108 @@
+{
+ "uid": "uplusion23/components/uplusion23/color-picker",
+ "name": "ColorPicker",
+ "slug": "color-picker",
+ "author": "uplusion23",
+ "source_path": "components/uplusion23/uplusion23__color-picker.tsx",
+ "url": "https://21st.dev/@uplusion23/components/color-picker",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "A full-featured color picker popover built on top of shadcn/ui primitives (Popover, DropdownMenu, Input, Badge, Separator, Button) and the @uiw/react-color-* family. Opens via a trigger child, shows a saturation pad, a hue slider, a color-type dropdown (HEX/HSL/RGB) with three numeric inputs, default + custom swatches sorted by hue, and a live WCAG contrast-ratio readout with AA/AAA validation badges against both light and dark backgrounds. Calls `onValueChange` with `{ hex, hsl, rgb }` whenever the color changes.",
+ "design_language": "Shadcn/ui design system — neutral border tokens, rounded-md corners, muted-foreground secondary text, emerald-500/20 success tint for valid contrast. The picker panel is 350px wide with `space-y-2 p-4` vertical rhythm. Contrast readout uses a 10×10 colored square with an 'A' sample, paired with AA/AAA pill badges that turn emerald when passing thresholds.",
+ "aesthetic": "Enterprise SaaS color picker with built-in accessibility validation — functional and dense.",
+ "components_breakdown": [
+  "ColorPicker: main popover wrapper that holds saturation/hue/inputs/swatches/contrast",
+  "ContrastRatio: computes sRGB luminance, displays AA/AAA badges for light + dark mode",
+  "ValidationBadge: nested badge that swaps to emerald-500/20 when ratio passes the limit",
+  "ObjectColorInput: three-input row for HSL (h/s/l) or RGB (r/g/b) with focus-z stacking",
+  "getColorAsHsva: helper normalizing hex/Hsva/Hsla/Rgba inputs into HsvaColor",
+  "colorType dropdown: switch between HEX/HSL/RGB input modes via DropdownMenuCheckboxItem"
+ ],
+ "key_features": [
+  "Accepts color in HEX, HSVA, HSLA, or RGBA form; normalizes to HSVA internally",
+  "HEX/HSL/RGB input modes switchable via dropdown",
+  "Default 6-color swatch palette plus custom swatches prop, sorted by hue",
+  "Live WCAG contrast-ratio computation with AA (4.5) and AAA (7) badges for both light and dark mode",
+  "Optional flags: hideContrastRatio, hideDefaultSwatches",
+  "Exposes `--selected-color` CSS var on the popover content for downstream styling"
+ ],
+ "interactions": [
+  "Saturation pad: click/drag to pick saturation/value",
+  "Hue slider: drag to change hue",
+  "Color-type dropdown: switch between HEX/HSL/RGB",
+  "Swatch buttons: click to set color; keyboard Enter also sets color",
+  "Numeric inputs: type to override color values"
+ ],
+ "when_to_use": [
+  "Theme builder or design-token editors where contrast validation matters",
+  "Branding tools where users pick primary/secondary brand colors",
+  "Anywhere you need a rich color picker with HEX+HSL+RGB and accessibility feedback"
+ ],
+ "when_not_to_use": [
+  "When a simple HTML5 `<input type=color>` is sufficient",
+  "On mobile where the popover + numeric inputs are too dense",
+  "Without a shadcn/ui Tailwind setup (tokens like bg-background, border-border won't resolve)"
+ ],
+ "accessibility_notes": "Popover, DropdownMenu, and trigger are based on Radix UI primitives so they get correct focus, escape, and ARIA behavior. Swatches have aria-labels like 'Set color to #FFF'. Contrast badges visually communicate AA/AAA pass/fail but aren't announced to screen readers.",
+ "customization_guide": "Pass `value`, `type` (default mode), `swatches`, `hideContrastRatio`, `hideDefaultSwatches`, `onValueChange`, and `className`. Override swatch colors by passing an array of HEX strings. To restyle the panel, pass a `className` that overrides the `w-[350px] p-0` defaults.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-popover",
+   "@uiw/color-convert",
+   "@uiw/react-color-hue",
+   "@uiw/react-color-saturation",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 366,
+ "tags": [
+  "color-picker",
+  "popover",
+  "shadcn",
+  "radix-ui",
+  "tailwind",
+  "wcag",
+  "contrast-ratio",
+  "accessibility",
+  "hsva",
+  "design-system",
+  "saas",
+  "form-input",
+  "swatches",
+  "lucide"
+ ],
+ "similar_components": [
+  "uplusion23/color-picker__color-picker-with-swatches-and-onchange"
+ ],
+ "variants": [
+  {
+   "uid": "uplusion23/uplusion23__color-picker__color-picker-with-swatches-and-onchange",
+   "author": "uplusion23",
+   "name": "ColorPicker",
+   "slug": "color-picker",
+   "url": "https://21st.dev/@uplusion23/components/color-picker/color-picker-with-swatches-and-onchange",
+   "downloads": 259,
+   "likes": 3,
+   "bookmarks": 30
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

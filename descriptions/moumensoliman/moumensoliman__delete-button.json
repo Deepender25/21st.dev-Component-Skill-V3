@@ -1,0 +1,90 @@
+{
+ "uid": "moumensoliman/components/moumensoliman/delete-button",
+ "name": "delete-button",
+ "slug": "delete-button",
+ "author": "moumensoliman",
+ "source_path": "components/moumensoliman/moumensoliman__delete-button.tsx",
+ "url": "https://21st.dev/@moumensoliman/components/delete-button",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2026-03-12T04:32:45.941613",
+ "original_prompt": null,
+ "what_it_does": "Renders a destructive Delete button that, on first click, expands inline into a two-button Confirm + Cancel cluster. The icon swaps from Trash2 to Check and the label from 'Delete' to 'Confirm' with a fade-and-shift animation. Clicking the X cancel button collapses the cluster back to a single Delete button. The whole interaction runs under a MotionConfig smooth spring preset.",
+ "design_language": "Compact inline confirmation pattern using shadcn destructive + outline buttons. Layout animations smoothly grow the cluster to accommodate the cancel button. Sizes (sm/md/lg) drive button heights, icon sizes, and the cancel icon button diameter.",
+ "aesthetic": "Inline-action microinteraction for destructive confirmations.",
+ "components_breakdown": [
+  "NativeDelete — root component owning the isExpanded state and the MotionConfig wrapper",
+  "Main button — destructive Button that toggles between Delete and Confirm, animating icon and label swap",
+  "Cancel button — outline icon Button that AnimatePresence-mounts when expanded",
+  "sizeVariants/iconSizeVariants/cancelButtonSizes — size-driven class maps",
+  "smoothSpring — MotionConfig transition preset for the whole interaction"
+ ],
+ "key_features": [
+  "Two-step inline confirmation without a modal",
+  "Layout animations grow the cluster as the cancel button mounts",
+  "Icon and label swap with crossfade + y-shift via AnimatePresence mode=wait",
+  "Size variants (sm/md/lg) for button, icon, and cancel button",
+  "Optional icon visibility via showIcon prop",
+  "Disabled state with opacity and cursor not-allowed",
+  "Separate onConfirm (first click) and onDelete (second click) callbacks"
+ ],
+ "interactions": [
+  "Click Delete: expands to Confirm + Cancel cluster and fires onConfirm",
+  "Click Confirm: fires onDelete and collapses back to single Delete",
+  "Click Cancel (X): collapses back to single Delete without firing onDelete",
+  "Hover/tap scale feedback on both buttons"
+ ],
+ "when_to_use": [
+  "Row-level delete actions in tables and lists",
+  "Settings panels where a modal would feel heavy",
+  "Inline destructive actions needing a quick confirm step",
+  "Card footers with delete + cancel clusters"
+ ],
+ "when_not_to_use": [
+  "High-stakes deletions where a modal with item name confirmation is required",
+  "Bulk delete operations needing undo rather than confirm"
+ ],
+ "accessibility_notes": "aria-label updates based on expanded state ('Delete' vs 'Confirm') and the cancel button has aria-label='Cancel delete'; the button is keyboard operable as a native Button. Disabled state is conveyed via aria-disabled through the underlying button.",
+ "customization_guide": "Override buttonText, confirmText, size, showIcon, and disabled via props. The destructive and outline variants are hardcoded — swap by editing the variant= props. Add custom className to the container via the className prop.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 183,
+ "tags": [
+  "button",
+  "delete",
+  "confirmation",
+  "inline-action",
+  "framer-motion",
+  "shadcn",
+  "destructive",
+  "microinteraction",
+  "spring-animation"
+ ],
+ "similar_components": [
+  "moumensoliman/native-button",
+  "moumensoliman/native-button/loading",
+  "moumensoliman/heart-favorite-shadcnui"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,85 @@
+{
+ "uid": "lavikatiyar/components/lavikatiyar/activity-stats-card",
+ "name": "activity-stats-card",
+ "slug": "activity-stats-card",
+ "author": "lavikatiyar",
+ "source_path": "components/lavikatiyar/lavikatiyar__activity-stats-card.tsx",
+ "url": "https://21st.dev/@lavikatiyar/components/activity-stats-card",
+ "preview_url": "https://cdn.21st.dev/lavikatiyar/activity-stats-card/default/preview.1760843881383.png",
+ "video_url": "https://cdn.21st.dev/lavikatiyar/activity-stats-card/default/video.1760843881384.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-10-19T01:31:21.383313",
+ "original_prompt": "",
+ "what_it_does": "A neutral stats card with icon + title header, a large count-up metric (animated from 0 to target over 1.5s using framer-motion's animate() and direct textContent updates), optional metric unit suffix, and a subtext line. The metric animates whenever the metric prop changes.",
+ "design_language": "Quiet shadcn stats card — bg-card, rounded-xl border, shadow-sm, primary-filled icon bubble. Large text-5xl/6xl bold tracking-tighter metric. animate()-driven count-up writes directly to the heading's textContent with toFixed(2) formatting.",
+ "aesthetic": "SaaS dashboard stats card with count-up metric",
+ "components_breakdown": [
+  "StatsCard: forwardRef div composing icon/title header, animated metric heading, and subtext",
+  "formatCurrency via animate(): internal effect animating metricRef.textContent from 0 to metric"
+ ],
+ "key_features": [
+  "Count-up animation via framer-motion animate() (1.5s easeOut)",
+  "Re-animates on metric prop change",
+  "toFixed(2) formatting (2 decimal places)",
+  "Optional metricUnit suffix (e.g., 'K', '%')",
+  "Customizable icon container className",
+  "aria-live='polite' + aria-atomic='true' on the animated heading",
+  "Cleanup of animation on unmount"
+ ],
+ "interactions": [
+  "Mount or metric change: number counts up from 0 to target over 1.5s"
+ ],
+ "when_to_use": [
+  "Dashboard KPI cards with single numeric metrics",
+  "Anywhere a count-up reveal is wanted",
+  "Analytics summary cards",
+  "Marketing surfaces highlighting numbers"
+ ],
+ "when_not_to_use": [
+  "Cases needing in-view triggering (animates on mount/prop-change only)",
+  "Apps avoiding Framer Motion",
+  "Metrics where 2-decimal precision is wrong (e.g., integer counts)"
+ ],
+ "accessibility_notes": "Animated heading has aria-live='polite' and aria-atomic='true' so the final value is announced. The toFixed(2) format may be awkward for integer metrics — caller should ensure the metric type fits.",
+ "customization_guide": "icon, title, metric, metricUnit, subtext, iconContainerClassName, className are props. The 1.5s duration and toFixed(2) are fixed in the effect. To change precision, edit the onUpdate formatter.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 105,
+ "tags": [
+  "card",
+  "stats",
+  "count-up",
+  "animation",
+  "framer-motion",
+  "tailwind",
+  "shadcn",
+  "dashboard",
+  "metric",
+  "accessibility"
+ ],
+ "similar_components": [
+  "lavikatiyar/card-4",
+  "lavikatiyar/card-2",
+  "lavikatiyar/conversion-stats-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

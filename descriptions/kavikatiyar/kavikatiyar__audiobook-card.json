@@ -1,0 +1,85 @@
+{
+ "uid": "kavikatiyar/components/kavikatiyar/audiobook-card",
+ "name": "audiobook-card",
+ "slug": "audiobook-card",
+ "author": "kavikatiyar",
+ "source_path": "components/kavikatiyar/kavikatiyar__audiobook-card.tsx",
+ "url": "https://21st.dev/@kavikatiyar/components/audiobook-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an audiobook card with a glassmorphic gradient background (muted to card), icon top-left, book cover image top-right, title, author/category/year metadata, and a segmented reading-progress bar with a percentage fill and 'N left' caption. The progress bar animates width from 0 to the calculated percentage with a 1.5s expo ease-out.",
+ "design_language": "Glassmorphic audiobook card using shadcn theme tokens with a from-muted/40 to-card/80 backdrop-blur gradient background and white/10 border. The h-4 progress bar has a repeating-linear-gradient segmented background pattern (hsl(var(--muted-foreground)/0.3)) for a 'tick mark' feel, and the bg-primary fill animates with expo ease-out.",
+ "aesthetic": "glassmorphic audiobook card with segmented reading progress",
+ "components_breakdown": [
+  "AudiobookCard — forwardRef card with icon, image, metadata, and progress bar",
+  "Segmented progress bar — repeating-linear-gradient background + animated motion.div fill",
+  "Progress calculation — pagesRead / totalPages * 100, capped to avoid division by zero"
+ ],
+ "key_features": [
+  "Glassmorphic gradient background (from-muted/40 to-card/80 backdrop-blur-sm)",
+  "Segmented progress bar via repeating-linear-gradient tick pattern",
+  "Expo ease-out fill animation (1.5s, [0.22, 1, 0.36, 1] cubic-bezier)",
+  "Book cover image (h-24 w-24 rounded-lg shadow-2xl)",
+  "Metadata: author, category, year (bullet-separated)",
+  "role='progressbar' with aria-valuenow/min/max and aria-label"
+ ],
+ "interactions": [
+  "Progress bar fills from 0 to percentage on mount",
+  "No hover or click behavior"
+ ],
+ "when_to_use": [
+  "Audiobook/ebook reading progress cards",
+  "Book library apps showing reading status",
+  "Anywhere a glassmorphic book card with progress is needed",
+  "Personal reading tracker dashboards"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion or shadcn theme tokens",
+  "Cards needing audio playback controls (this is progress-only)",
+  "Light-themed contexts where the glassmorphic effect fails"
+ ],
+ "accessibility_notes": "Strong a11y: role='progressbar' with aria-valuenow/min/max and aria-label reporting the title and 'reading progress'. Alt text on book cover image. The segmented background is decorative; the percentage text could be added for additional clarity.",
+ "customization_guide": "Pass imageUrl, title, author, category, year, totalPages, pagesRead, and icon (ReactNode). The progress bar segmented pattern (1px tick every 11.5%) is in the style prop — adjust for different tick spacing. The fill animation duration (1.5s) and ease (expo) are in the motion.div transition.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 116,
+ "tags": [
+  "card",
+  "audiobook",
+  "book",
+  "progress",
+  "glassmorphism",
+  "framer-motion",
+  "shadcn",
+  "tailwind",
+  "reading",
+  "gradient"
+ ],
+ "similar_components": [
+  "kavikatiyar/progress",
+  "kavikatiyar/circular-progress-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

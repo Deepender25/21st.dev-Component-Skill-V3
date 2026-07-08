@@ -1,0 +1,92 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/black-hole-vortex-animation",
+ "name": "black-hole-vortex-animation",
+ "slug": "black-hole-vortex-animation",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__black-hole-vortex-animation.tsx",
+ "url": "https://21st.dev/@thanh/components/black-hole-vortex-animation",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/black-hole-vortex-animation/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/black-hole-vortex-animation/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 697,
+ "likes": 0,
+ "bookmarks": 1067,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a black hole vortex with 150 SVG paths spiraling into the center, plus a per-letter spring-revealed title",
+ "what_it_does": "Renders a full-screen black hero with a BlackHoleEffect (150 SVG motion.paths spiraling into a central circle, each with randomized start angle/radius, spiral control points, stroke width, opacity, duration, and delay). Paths animate pathLength 0→1 with opacity [0,1,0] fade over 6-14s, infinite repeat. A centered title (default 'Into the Void') reveals per-letter with spring (stiffness 150, damping 15) and a white gradient text clip.",
+ "design_language": "Cinematic black-hole hero with a radial-gradient central circle (rgba(0,0,0,1) → rgba(15,23,42,0)), 150 white motion.paths with per-path randomized width (0.25-0.75), opacity (0.1-0.5), duration (6-14s), and delay (0-10s). The title uses bg-gradient-to-r from-white via-neutral-200 to-neutral-400 with bg-clip-text text-transparent and a text-shadow glow (15px + 25px white).",
+ "aesthetic": "Cinematic black hole vortex hero with 150 spiraling SVG paths and per-letter title reveal.",
+ "components_breakdown": [
+  "BlackHoleEffect (internal) — generates 150 SVG paths via React.useMemo with random start angle/radius, spiral control points, and per-path animation props; renders the central black hole circles and the animated motion.paths",
+  "BlackHoleScene (named export) — top-level component accepting a title prop, renders BlackHoleEffect + centered headline with per-letter spring reveal"
+ ],
+ "key_features": [
+  "150 SVG motion.paths via Array.from with per-path randomization",
+  "Per-path: startAngle (random × 2π), startRadius (250-500), twist (π/2 ± π/4)",
+  "Elliptical spiral control points (× 0.5, × 0.6, × 0.8 Y scaling for depth)",
+  "Per-path stroke width (0.25-0.75), opacity (0.1-0.5), duration (6-14s), delay (0-10s)",
+  "Path animation: pathLength 0→1 + opacity [0, 1, 0] fade, infinite repeat, linear ease",
+  "Central black hole: radialGradient (rgba(0,0,0,1) → rgba(15,23,42,0)) + small black circle",
+  "Title splits into words, then letters, with per-letter spring (stiffness 150, damping 15)",
+  "Per-letter delay: 0.5 + wordIndex × 0.1 + letterIndex × 0.03",
+  "Title text: bg-gradient-to-r from-white via-neutral-200 to-neutral-400, bg-clip-text text-transparent",
+  "Title text-shadow: 0 0 15px rgba(255,255,255,0.4), 0 0 25px rgba(255,255,255,0.2)",
+  "Container: motion.div with initial opacity 0 y 20, animate to opacity 1 y 0 over 1.5s easeOut"
+ ],
+ "interactions": [
+  "On mount — 150 paths begin spiraling into the black hole on infinite loops",
+  "On mount — title letters reveal one-by-one with spring",
+  "No direct user interaction — purely time-based animation"
+ ],
+ "when_to_use": [
+  "Cinematic hero sections for sci-fi, space, or deep-tech products",
+  "Brand intros with a 'pulled into the void' metaphor",
+  "Marketing pages where the black hole reinforces the message (e.g., 'into the unknown')",
+  "Anywhere a striking SVG-based vortex animation fits"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion installed",
+  "Performance-critical mobile pages — 150 SVG motion.paths animating simultaneously is heavy",
+  "Reduced-motion contexts — the vortex loops infinitely with no pause",
+  "Pages where the dark cinematic aesthetic clashes with brand"
+ ],
+ "accessibility_notes": "The SVG has a <title>Beautiful Black Hole Effect</title> for screen readers (good). The headline uses semantic h1 with per-letter motion.spans. The title text is announced as plain text 'Into the Void' to screen readers. The 150 paths are decorative but not marked aria-hidden. The motion.div container has no reduced-motion fallback. Title prop is configurable.",
+ "customization_guide": "Pass a `title` prop (default 'Into the Void') for your own headline. Tune the path count (150) in Array.from for performance vs density. Adjust the startRadius (250-500), twist (π/2 ± π/4), and per-path duration (6-14s) for different vortex speed. The title spring (stiffness 150, damping 15) and per-letter delay formula can be tuned. The text-shadow and gradient colors can be retuned inline.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 144,
+ "tags": [
+  "hero",
+  "background-effect",
+  "black-hole",
+  "vortex",
+  "svg",
+  "framer-motion",
+  "cinematic",
+  "marketing",
+  "dark-ui",
+  "animation"
+ ],
+ "similar_components": [
+  "minhxthanh/interactive-neural-vortex-background",
+  "minhxthanh/animated-infinity-background",
+  "minhxthanh/lightning-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

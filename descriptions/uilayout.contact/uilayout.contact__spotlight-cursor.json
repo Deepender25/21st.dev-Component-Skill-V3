@@ -1,0 +1,80 @@
+{
+ "uid": "uilayout.contact/components/uilayout.contact/spotlight-cursor",
+ "name": "spotlight-cursor",
+ "slug": "spotlight-cursor",
+ "author": "uilayout.contact",
+ "source_path": "components/uilayout.contact/uilayout.contact__spotlight-cursor.tsx",
+ "url": "https://21st.dev/@ui-layouts/components/spotlight-cursor",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A full-screen fixed canvas that draws a radial spotlight gradient at the mouse position. As the mouse moves, a soft glow (default white, 200px radius, 0.15 brightness) follows it; when the mouse leaves the window, the spotlight hides. The radius, brightness, color and smoothing are configurable via a `config` prop.",
+ "design_language": "Minimal ambient spotlight: a single radial gradient drawn on a pointer-events-none fixed canvas at z-9999. The default is a subtle white glow that lifts whatever is beneath the cursor without obscuring it.",
+ "aesthetic": "ambient cursor spotlight overlay",
+ "components_breakdown": [
+  "useSpotlightEffect: hook that owns a canvas ref, attaches mousemove/leave + resize listeners, runs a rAF loop drawing a radial gradient at the mouse position",
+  "Component (named export): renders the fixed canvas with merged config defaults and forwards className/rest to the canvas element"
+ ],
+ "key_features": [
+  "Radial gradient spotlight that follows the mouse",
+  "Configurable radius, brightness, color and smoothing via `config` prop",
+  "Hides the spotlight when the mouse leaves the window",
+  "Window-resize aware (canvas matches innerWidth/innerHeight)",
+  "Pointer-events-none and z-9999 so it overlays without blocking clicks"
+ ],
+ "interactions": [
+  "Move the mouse to drive the spotlight position",
+  "Leave the window to hide the spotlight"
+ ],
+ "when_to_use": [
+  "Dark hero or landing page that wants an ambient cursor glow",
+  "Marketing sites where a subtle spotlight adds depth without distraction",
+  "Pages where the spotlight should overlay everything beneath"
+ ],
+ "when_not_to_use": [
+  "Light-themed pages where a white glow would be invisible",
+  "Performance-critical pages — a full-window rAF canvas is GPU-expensive",
+  "Accessibility-critical contexts — no reduced-motion fallback"
+ ],
+ "accessibility_notes": "The canvas is purely decorative and uses pointer-events-none, so it never blocks interaction. However it has no aria-hidden attribute and no reduced-motion fallback — the rAF loop runs regardless of prefers-reduced-motion. The spotlight is mouse-only; touch users get no equivalent.",
+ "customization_guide": "Pass a `config` prop with radius, brightness, color (hex) and/or smoothing to retune the spotlight. Adjust the fixed z-index (default z-[9999]) and pointer-events-none via className overrides. To use a different blend mode, add `mix-blend-mode` via the className prop.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 110,
+ "tags": [
+  "cursor",
+  "spotlight",
+  "background-effect",
+  "canvas",
+  "mouse-interaction",
+  "ambient",
+  "overlay",
+  "marketing",
+  "client-side"
+ ],
+ "similar_components": [
+  "uilayout.contact/cursor-follower",
+  "uilayout.contact/arrow-cursor",
+  "uilayout.contact/cursor-gradient"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

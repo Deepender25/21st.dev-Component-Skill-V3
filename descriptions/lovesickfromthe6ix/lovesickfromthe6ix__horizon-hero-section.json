@@ -1,0 +1,110 @@
+{
+ "uid": "lovesickfromthe6ix/components/lovesickfromthe6ix/horizon-hero-section",
+ "name": "horizon-hero-section",
+ "slug": "horizon-hero-section",
+ "author": "lovesickfromthe6ix",
+ "source_path": "components/lovesickfromthe6ix/lovesickfromthe6ix__horizon-hero-section.tsx",
+ "url": "https://21st.dev/@Scottclayton3d/components/horizon-hero-section",
+ "preview_url": "https://cdn.21st.dev/user_2y0orG0S3NPUGUs5U6oQCBMLMkR/horizon-hero-section/default/preview.1750811163361.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "blocks",
+ "downloads": 1124,
+ "likes": 0,
+ "bookmarks": 2715,
+ "created_at": "2025-06-07T12:02:41.798376",
+ "original_prompt": "3d hero section component with interactive animations, 3d elements, parallax, post processing, scroll animation, and animated sidebar menu",
+ "what_it_does": "Renders a cinematic 3D space hero with a Three.js starfield, animated nebula shader, layered mountain silhouettes, and atmospheric glow, all tied to scroll progress. As the user scrolls, the camera eases through three named sections (HORIZON, COSMOS, INFINITY) while GSAP animates the menu, title characters, and a scroll-progress indicator.",
+ "design_language": "Deep-space cinematic aesthetic with ACES filmic tone mapping, UnrealBloomPass post-processing, and additive-blended shader nebulae. Dark navy-to-black gradient palette with hot pink and electric blue nebula colors, evoking sci-fi concept-art posters.",
+ "aesthetic": "Cinematic space exploration hero with parallax mountains and bloom-heavy starfield.",
+ "components_breakdown": [
+  "Component: main hero shell that bootstraps Three.js scene, GSAP timeline, and scroll handler",
+  "createStarField: builds three additive-blended point clouds with custom vertex/fragment shaders for twinkling stars",
+  "createNebula: shader plane with sine-wave displacement mixing two color uniforms over time",
+  "createMountains: four parallax ShapeGeometry layers with decreasing opacity for depth",
+  "createAtmosphere: back-side sphere shader with rim-light pulse for planet glow",
+  "animate: requestAnimationFrame loop easing camera toward scroll-driven target positions"
+ ],
+ "key_features": [
+  "Three.js WebGL scene with custom GLSL shaders for stars, nebula, and atmosphere",
+  "UnrealBloomPass + ACESFilmicToneMapping for cinematic glow",
+  "GSAP ScrollTrigger-free scroll handler that interpolates camera across three section positions",
+  "Smooth camera easing with floating motion overlay",
+  "Mountain parallax that fades layers out at deep scroll progress",
+  "Side menu, title, subtitle, and progress UI animated via GSAP timeline on mount"
+ ],
+ "interactions": [
+  "Scroll vertically to fly the camera through HORIZON → COSMOS → INFINITY sections",
+  "Scroll progress bar updates with percentage and section counter",
+  "Title characters and subtitle lines animate in with staggered GSAP from offsets",
+  "Side menu slides in from the left on mount"
+ ],
+ "when_to_use": [
+  "Launch pages for space, astronomy, or sci-fi products",
+  "Premium agency portfolio intros needing a 'wow' first impression",
+  "Immersive storytelling sections with chaptered scroll",
+  "Marketing heroes where atmosphere matters more than content density"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages (heavy GPU usage, 5000+ star points)",
+  "Mobile-first contexts without device-tier fallbacks",
+  "Information-dense landing pages that need fast LCP"
+ ],
+ "accessibility_notes": "No ARIA roles or reduced-motion fallback; starfield and bloom may be disorienting for vestibular sensitivities. Title and subtitle text are present in DOM but scroll-driven camera changes provide no keyboard equivalent.",
+ "customization_guide": "Tweak the colorPalette uniforms in createNebula (color1/color2), mountain layer colors and opacities, and the cameraPositions array to redefine section waypoints. Section titles and subtitle copy live inline in JSX and are easy to swap; deeper changes to star count or post-processing require editing the Three.js init block.",
+ "dependencies": {
+  "runtime": [
+   "three",
+   "gsap"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "advanced",
+ "lines_of_code": 650,
+ "tags": [
+  "hero",
+  "three-js",
+  "scroll-animation",
+  "bloom",
+  "starfield",
+  "nebula",
+  "space",
+  "cinematic",
+  "parallax",
+  "shader",
+  "gsap",
+  "marketing"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.0,0.0,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.3,0.6,1.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 2
+ }
+}

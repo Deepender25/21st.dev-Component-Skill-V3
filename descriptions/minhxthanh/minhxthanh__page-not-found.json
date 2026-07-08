@@ -1,0 +1,83 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/page-not-found",
+ "name": "page-not-found",
+ "slug": "page-not-found",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__page-not-found.tsx",
+ "url": "https://21st.dev/@thanh/components/page-not-found",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/page-not-found/default/preview.1749003393329.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/page-not-found/default/video.1749003393329.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 1017,
+ "likes": 0,
+ "bookmarks": 1174,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "an animated 404 page with stick figure characters crossing the screen and a particle canvas",
+ "what_it_does": "Renders a full-screen 404 page with three layered visual effects: a centered 'Page Not Found / 404' message that fades in after 1.2s with Go Back and Go Home buttons, six stick-figure SVG characters that drift horizontally and rotate across the screen at varying speeds via the Web Animations API, and a Canvas of 300 white dots that travel leftward while growing, simulating a starfield exit. The buttons reference a router that has been commented out, so they are visual only.",
+ "design_language": "Cinematic 404 with a black backdrop, white stick figures (sourced from a GitHub raw URL) flying across with rotation, and a 'flying through space' particle effect that gradually slows. The message typography uses bold 80px black numerals and 35px semibold text, with bordered Go Back and solid Go Home buttons that scale on hover. The vibe is playful-anxious, like the user is lost in space.",
+ "aesthetic": "Playful animated 404 with stick-figure characters and a particle starfield.",
+ "components_breakdown": [
+  "NotFoundPage (default export) — top-level full-screen wrapper that stacks MessageDisplay, CharactersAnimation, and CircleAnimation",
+  "MessageDisplay — centered headline + subcopy + Go Back / Go Home buttons with delayed fade-in",
+  "CharactersAnimation — spawns six stick-figure <img> elements via direct DOM manipulation and animates them with element.animate()",
+  "CircleAnimation — canvas-based starfield of 300 white dots that decelerate over a 500-tick lifecycle"
+ ],
+ "key_features": [
+  "Six stick figures with per-figure speedX and speedRotation, animated via Web Animations API",
+  "Canvas with 300 circles, two-phase deceleration (fast for first 65 ticks, slow until tick 500)",
+  "Message fade-in after a 1.2s setTimeout",
+  "Buttons with hover scale-105 and SVG arrow/home icons",
+  "Window resize re-initializes the canvas and clears/recreates the stick figures",
+  "Cleanup function clears canvas animation frame and innerHTML"
+ ],
+ "interactions": [
+  "Buttons respond to hover (scale-105, color change) but their onClick handlers are commented out",
+  "Stick figures animate automatically across the screen",
+  "Canvas particles auto-animate on mount with no user input"
+ ],
+ "when_to_use": [
+  "Creative tech-savvy product 404 pages where motion tells the story",
+  "Portfolio or agency sites that want a memorable error experience",
+  "Apps where the existing router is yet to be wired (the buttons are placeholder)"
+ ],
+ "when_not_to_use": [
+  "Production without restoring router navigation — buttons do nothing",
+  "Mobile contexts where 300 canvas particles hurt performance",
+  "Pages needing strict reduced-motion support"
+ ],
+ "accessibility_notes": "Buttons are real <button> elements but have no onClick handlers and no aria-label. The 404 message is in plain text (good), but the stick figures and canvas particles are purely decorative with no alt or aria-hidden. No reduced-motion fallback exists for the animations.",
+ "customization_guide": "Uncomment and restore the useNavigate import + onClick handlers to make the buttons functional. Replace the GitHub-hosted stick-figure SVG URLs with your own assets. Tune the canvas particle count (300), deceleration thresholds (65 and 500 ticks), and stick-figure speed values to retune the animation.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 350,
+ "tags": [
+  "404",
+  "error-page",
+  "not-found",
+  "canvas",
+  "particle",
+  "animation",
+  "marketing",
+  "tailwind",
+  "playful",
+  "stick-figure"
+ ],
+ "similar_components": [
+  "minhxthanh/404-page-not-found__page-not-found"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

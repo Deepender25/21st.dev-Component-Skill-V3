@@ -1,0 +1,84 @@
+{
+ "uid": "kokonutd/components/kokonutd/particle-button",
+ "name": "ParticleButton",
+ "slug": "particle-button",
+ "author": "kokonutd",
+ "source_path": "components/kokonutd/kokonutd__particle-button.tsx",
+ "url": "https://21st.dev/@kokonutd/components/particle-button",
+ "preview_url": "https://cdn.21st.dev/user_2rQ1QHrJyxpmWMHhqhANzWMc64n/particle-button/default/preview.1738000939635.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 303,
+ "likes": 4,
+ "bookmarks": 302,
+ "created_at": "2025-01-18T09:27:49.18349",
+ "original_prompt": "A little particle animation on submit",
+ "what_it_does": "Wraps a shadcn Button with a click-triggered particle burst. On click, 6 tiny black/white dots spawn at the button's center and animate outward (random x ±20–70px, y up -20–70px) with a scale 0→1→0 lifecycle and per-particle staggered delay. The button itself scales to 95% during the burst and a MousePointerClick icon sits beside the children. Particles auto-clear after successDuration (default 1000ms).",
+ "design_language": "Minimal particle-burst button — shadcn Button base (default variant) with a MousePointerClick icon, scale-95 pressed state, and 6 fixed-position 1×1px black/white particle dots that burst outward and fade. The particles are position:fixed at the button's center via getBoundingClientRect.",
+ "aesthetic": "Confetti-burst submit button with a brief particle explosion.",
+ "components_breakdown": [
+  "SuccessParticles (internal) — renders 6 motion.div particles at the button's center via getBoundingClientRect, each animating scale 0→1→0 and x/y outward with staggered delay",
+  "ParticleButton (named export) — wraps shadcn Button, manages showParticles state + buttonRef, scales to 95% during burst, fires onSuccess callback"
+ ],
+ "key_features": [
+  "6-particle click burst via Framer Motion AnimatePresence",
+  "Particles spawn at button center (getBoundingClientRect) and animate outward (random x ±20-70, y up -20-70)",
+  "Per-particle staggered delay (i * 0.1s), 0.6s easeOut duration",
+  "Button scales to 95% during burst (transition-transform duration-100)",
+  "Configurable successDuration (default 1000ms) before particles clear",
+  "onSuccess callback fires on click",
+  "MousePointerClick icon (lucide) beside children"
+ ],
+ "interactions": [
+  "Click button — triggers particle burst + scales button to 95% + fires onSuccess (after successDuration, particles clear and button restores)"
+ ],
+ "when_to_use": [
+  "Submit / confirm buttons that should reward the click with a tiny celebration",
+  "Form success states",
+  "Playful micro-interactions on CTAs"
+ ],
+ "when_not_to_use": [
+  "Enterprise / serious contexts where confetti feels out of place",
+  "Apps without Framer Motion + shadcn Button + cn utility"
+ ],
+ "accessibility_notes": "Built on a real shadcn <button>. Particles are decorative (no role). MousePointerClick icon is decorative (no aria-label). The scale-95 transform is brief and motion-respectful. onSuccess callback isn't awaited — it fires synchronously.",
+ "customization_guide": "Pass any ButtonProps (children, onClick, variant, size, etc.) plus onSuccess callback and successDuration (default 1000ms). The particle count (6), colors (black/dark:white), and travel distance (random 20-70px) are hard-coded in SuccessParticles — edit there. The scale-95 pressed state and transition-transform are Tailwind utilities on the Button.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 95,
+ "tags": [
+  "button",
+  "particles",
+  "confetti",
+  "burst",
+  "framer-motion",
+  "shadcn",
+  "tailwind",
+  "click-animation",
+  "micro-interaction",
+  "submit"
+ ],
+ "similar_components": [
+  "kokonutd/magnetize-button",
+  "kokonutd/button-colorful",
+  "kokonutd/button-shiny"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

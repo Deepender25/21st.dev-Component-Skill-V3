@@ -1,0 +1,92 @@
+{
+ "uid": "patrick-xin/components/patrick-xin/vercel-notification-popover",
+ "name": "vercel-notification-popover",
+ "slug": "vercel-notification-popover",
+ "author": "patrick-xin",
+ "source_path": "components/patrick-xin/patrick-xin__vercel-notification-popover.tsx",
+ "url": "https://21st.dev/@patrick-xin/components/vercel-notification-popover",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a Vercel-style notification bell button with a pinging green unread dot that opens a popover (desktop) or bottom sheet (mobile) containing All/Unread/Archived tabs. The All and Unread panels list notifications with hover-revealed archive actions; the Archived panel has a search input and a Filter dropdown (Author/Date/Type) plus an empty state.",
+ "design_language": "Vercel dashboard aesthetic using Radix Popover with rounded-lg, border, bg-background tokens, animated open/close (fade/zoom) and a bottom-sheet variant for mobile with slide-in-from-bottom. Tabs use an underline indicator; the bell trigger has a pulsing green unread dot via animate-ping.",
+ "aesthetic": "Vercel-style notification inbox",
+ "components_breakdown": [
+  "VercelNotificationPopover: context provider managing open state",
+  "NotificationContent: mobile/desktop switcher using useIsMobile",
+  "NotificationPopover: Radix Popover with TriggerButton and UnderLineTabs content",
+  "NotificationSheet: mobile bottom sheet with backdrop and slide-in animation",
+  "TriggerButton: bell icon button with pinging unread dot",
+  "UnderLineTabs: All/Unread/Archived tab bar with settings icon",
+  "AllNotifications, UnreadNotifications: list of notification links with hover archive action",
+  "ArchivedPanel: search input, filter dropdown, empty state"
+ ],
+ "key_features": [
+  "Responsive: Radix Popover on desktop, custom bottom sheet on mobile (under 768px)",
+  "Three tabs (all/unread/archived) with underline indicator",
+  "Bell trigger has animate-ping green unread dot",
+  "AllNotifications generates 25 sample entries with hover-revealed archive icon",
+  "ArchivedPanel has Filter dropdown with Author/Date/Type options and an empty-state",
+  "Context-based state sharing via NotificationContext",
+  "Animated open/close via Tailwind data-state classes"
+ ],
+ "interactions": [
+  "Click bell opens popover/sheet",
+  "Click tab switches panel",
+  "Click notification closes the popover (via onClose)",
+  "Hover notification reveals archive action",
+  "Click Filter toggles the filter dropdown",
+  "Click outside (mobile) closes the sheet"
+ ],
+ "when_to_use": [
+  "App headers needing a notification inbox",
+  "Dashboards with categorized notifications (all/unread/archived)",
+  "Anywhere a Vercel-style notification UX fits the product"
+ ],
+ "when_not_to_use": [
+  "Apps that already have a richer notification center",
+  "Lightweight pages where the bell + context + radix dependency is overkill",
+  "Real-time notification systems (this is a static demo with sample data)"
+ ],
+ "accessibility_notes": "Uses Radix Popover which provides keyboard focus and ARIA wiring on desktop. The mobile sheet backdrop closes on click but lacks Escape handling. The trigger has aria-label='Notifications'. Filter dropdown buttons lack aria-expanded/haspopup. Tabs are not wired as a tablist/tab/tabpanel pattern.",
+ "customization_guide": "Replace the sample notification arrays in AllNotifications/UnreadNotifications with real data. The TriggerButton can be swapped for any trigger via the TriggerButton forwardRef. Tabs are defined inline as ['all','unread','archived'] and can be extended. Mobile breakpoint (768px) lives in useIsMobile.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "@radix-ui/react-popover"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 290,
+ "tags": [
+  "popover",
+  "notification",
+  "vercel",
+  "radix",
+  "tabs",
+  "bell",
+  "saas",
+  "dashboard",
+  "mobile-sheet",
+  "inbox"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

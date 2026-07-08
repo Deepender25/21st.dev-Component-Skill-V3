@@ -1,0 +1,79 @@
+{
+ "uid": "danielpetho/components/danielpetho/variable-font-and-cursor",
+ "name": "VariableFontAndCursor",
+ "slug": "variable-font-and-cursor",
+ "author": "danielpetho",
+ "source_path": "components/danielpetho/danielpetho__variable-font-and-cursor.tsx",
+ "url": "https://21st.dev/@danielpetho/components/variable-font-and-cursor",
+ "preview_url": "https://cdn.21st.dev/user_danielpetho/variable-font-and-cursor/default/preview.png?v=1",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-01-29T14:50:23.925651",
+ "original_prompt": null,
+ "what_it_does": "A cursor-driven variable-font text component that interpolates font-variation-settings on the entire label based on the cursor's position within a container. Each frame, the cursor's x and y are normalized to the container dimensions and mapped to two font-variation axes (e.g. weight and slant) via a configurable mapping.",
+ "design_language": "Single motion.span whose fontVariationSettings is written directly each frame via useAnimationFrame — no React re-renders. The mapping prop specifies which font axis each axis (x, y) controls and its min/max range, so the effect is fully data-driven.",
+ "aesthetic": "Interactive hero headline where the variable font morphs continuously as the cursor moves across the container.",
+ "components_breakdown": [
+  "VariableFontAndCursor — single component that reads cursor position via useMousePosition and writes interpolated fontVariationSettings to its span each frame"
+ ],
+ "key_features": [
+  "Per-frame interpolation of font-variation-settings (no React re-renders)",
+  "Configurable mapping of x/y to any two font axes (e.g. 'wght', 'slnt') with min/max ranges",
+  "Works with any variable font that exposes the mapped axes",
+  "Optional onClick handler"
+ ],
+ "interactions": [
+  "Cursor movement within the container morphs the variable font in real time"
+ ],
+ "when_to_use": [
+  "Variable-font hero headlines that respond to the cursor",
+  "Interactive section titles where weight/slant should track the cursor",
+  "Editorial pieces that emphasize typographic tactility"
+ ],
+ "when_not_to_use": [
+  "Non-variable fonts (no visible effect)",
+  "Mobile-first pages (no cursor)",
+  "Accessibility-critical content where constant motion would distract"
+ ],
+ "accessibility_notes": "The component has no built-in reduced-motion guard and no sr-only fallback; pair with prefers-reduced-motion to disable on sensitive pages.",
+ "customization_guide": "Pass label, fontVariationMapping ({x: {name, min, max}, y: {name, min, max}}), containerRef, className, and onClick. Ensure a variable font with the mapped axes is loaded.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 82,
+ "tags": [
+  "text-animation",
+  "mouse-tracking",
+  "variable-font",
+  "framer-motion",
+  "useAnimationFrame",
+  "interactive",
+  "hero-headline",
+  "editorial",
+  "font-variation-settings"
+ ],
+ "similar_components": [
+  "danielpetho/text-cursor-proximity",
+  "danielpetho/variable-font-hover-by-letter",
+  "danielpetho/breathing-text"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

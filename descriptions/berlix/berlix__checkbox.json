@@ -1,0 +1,84 @@
+{
+ "uid": "berlix/components/berlix/checkbox",
+ "name": "checkbox",
+ "slug": "checkbox",
+ "author": "berlix",
+ "source_path": "components/berlix/berlix__checkbox.tsx",
+ "url": "https://21st.dev/@berlix/components/checkbox",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an SVG-based checkbox that animates a single checkmark stroke path between two dasharray states when toggled. Clicking anywhere on the wrapping div toggles the controlled checked prop via the onClick callback. Size, color, and animation duration are configurable.",
+ "design_language": "Outline-only iconographic control with a vibrant emerald (#00e599 default) stroke and rounded line caps. The aesthetic is flat, geometric, and high-contrast — closer to a lucide-react icon than a native checkbox chrome.",
+ "aesthetic": "Minimal flat animated icon control",
+ "components_breakdown": [
+  "CheckBox — clickable svg wrapper that drives the checkmark motion.path",
+  "motion.path — single SVG path animated via strokeDasharray/strokeDashoffset when checked changes"
+ ],
+ "key_features": [
+  "Single-path SVG checkmark that morphs between unchecked and checked dash states",
+  "Configurable size, stroke color, and animation duration props",
+  "Controlled component pattern (caller manages checked state)",
+  "Pure Framer Motion animation, no native checkbox styling"
+ ],
+ "interactions": [
+  "Click toggles the parent's onClick callback (caller flips checked)",
+  "When checked becomes true the path animates its dasharray to 150 / dashoffset to -134 (revealing the checkmark)",
+  "When checked becomes false it animates back to dasharray 132 / dashoffset 0 (hiding the checkmark)"
+ ],
+ "when_to_use": [
+  "Form scenarios where a native checkbox feels too utilitarian",
+  "Premium settings or onboarding flows that reward a custom check animation",
+  "Design systems with an established icon-stroke aesthetic",
+  "Lightweight dark-mode forms needing a vivid accent color"
+ ],
+ "when_not_to_use": [
+  "Strictly accessible forms (no role=\"checkbox\", aria-checked, or keyboard handler)",
+  "Lists with hundreds of toggles (each instance runs its own motion path)",
+  "Multi-state tri-checkbox needs (only binary checked/unchecked is supported)"
+ ],
+ "accessibility_notes": "The component is a div with an onClick handler and no role, tabIndex, or aria-checked, so it is invisible to assistive tech and not keyboard operable. Wrapping it in a real <button> or adding role=\"checkbox\" with keyboard handlers is required for accessibility.",
+ "customization_guide": "Tweak size (px), color (any CSS color), and duration (seconds) through props. Changing the checkmark shape requires editing the SVG path data, and exposing indeterminate state would need additional dash states.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 40,
+ "tags": [
+  "checkbox",
+  "form",
+  "toggle",
+  "svg",
+  "animation",
+  "framer-motion",
+  "stroke-animation",
+  "minimal",
+  "icon",
+  "controlled-component"
+ ],
+ "similar_components": [
+  "shadcn-ui/checkbox",
+  "radix-ui/checkbox",
+  "magicui/animated-checkbox"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

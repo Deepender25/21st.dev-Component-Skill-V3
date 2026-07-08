@@ -1,0 +1,85 @@
+{
+ "uid": "aceternity/components/aceternity/squiggly-underline",
+ "name": "Squiggly Underline",
+ "slug": "squiggly-underline",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__squiggly-underline.tsx",
+ "url": "https://21st.dev/@aceternity/components/squiggly-underline",
+ "preview_url": "https://cdn.21st.dev/aceternity/squiggly-underline/demos/default/preview.1773393734249.png",
+ "video_url": "https://cdn.21st.dev/aceternity/squiggly-underline/demos/default/video.1773393734249.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 9,
+ "likes": 0,
+ "bookmarks": 57,
+ "created_at": "2026-03-13T09:22:03.790692",
+ "original_prompt": "Navigation links with animated squiggly SVG underline on the active item. Built with Framer Motion.",
+ "what_it_does": "Renders a horizontal nav (flex gap-16) of items with a shared-layout squiggly SVG underline that flies between items on click via layoutId='squiggly'. The active item is white font-semibold; inactive items are gray-500 hover:gray-300. The squiggly path itself is drawn via strokeDasharray/strokeDashoffset (84.2 → 0) over 0.6s, so it appears to draw itself when it lands on a new item.",
+ "design_language": "Minimal nav with a hand-drawn squiggly accent: 37×8 SVG path with a winding stroke in #7043EC (violet), strokeWidth 2, round caps. The path uses layoutId so framer-motion animates the underline flying between items. Inactive text is gray-500/gray-300; active is white font-semibold.",
+ "aesthetic": "playful navigation with animated squiggly active indicator",
+ "components_breakdown": [
+  "SquigglyUnderline — main export; accepts items or defaults to [Home, About, Services]",
+  "NavItem type — {name, href?}",
+  "selectedLink state — tracks the active item name",
+  "motion.div with layoutId='squiggly' — shared-layout underline that flies between items",
+  "motion.path — the squiggly SVG path with strokeDasharray/offset draw animation"
+ ],
+ "key_features": [
+  "Shared-layout animation: underline flies between items via layoutId",
+  "Self-drawing squiggly path: strokeDasharray 84.2 → 0 over 0.6s",
+  "Active/inactive text styles (white font-semibold vs gray-500 hover:gray-300)",
+  "Custom items prop or default [Home, About, Services]",
+  "Pure framer-motion (no CSS keyframes)"
+ ],
+ "interactions": [
+  "Click an item: preventDefault, setSelectedLink(item.name)",
+  "Squiggly flies to the new active item and draws itself in"
+ ],
+ "when_to_use": [
+  "Top-nav bars that want a playful active indicator",
+  "Marketing sites where the squiggly accent fits the brand",
+  "Tab strips that benefit from a shared-layout transition"
+ ],
+ "when_not_to_use": [
+  "Enterprise/SaaS navs that need a more conservative indicator",
+  "Tabs with many items (the squiggly path is fixed-width 37px)"
+ ],
+ "accessibility_notes": "Items are real <a> tags with href (defaults to #), and the active state is conveyed via styling only — there is no aria-current=page. Click preventDefault means the links don't navigate, which may confuse users.",
+ "customization_guide": "Pass an items array of {name, href}. The squiggly path stroke (#7043EC) and the 0.6s draw duration live in the motion.path. The layoutId='squiggly' is what enables the shared-layout fly; rename it if you have multiple instances on one page.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 67,
+ "tags": [
+  "navbar",
+  "navigation",
+  "squiggly",
+  "underline",
+  "framer-motion",
+  "layout-animation",
+  "marketing",
+  "tabs",
+  "active-indicator",
+  "playful"
+ ],
+ "similar_components": [
+  "aceternity/pointer-highlight",
+  "aceternity/badge",
+  "aceternity/container-text-flip"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

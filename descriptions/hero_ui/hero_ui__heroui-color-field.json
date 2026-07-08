@@ -1,0 +1,177 @@
+{
+ "uid": "hero_ui/components/hero_ui/heroui-color-field",
+ "name": "ColorField",
+ "slug": "heroui-color-field",
+ "author": "hero_ui",
+ "source_path": "components/hero_ui/hero_ui__heroui-color-field.tsx",
+ "url": "https://21st.dev/@hero_ui/components/heroui-color-field",
+ "preview_url": "https://cdn.21st.dev/reapollo/heroui-color-field/default/preview.1780271409351.png",
+ "video_url": "https://cdn.21st.dev/reapollo/heroui-color-field/default/video.1780271409351.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 1,
+ "likes": 0,
+ "bookmarks": 6,
+ "created_at": "2026-05-31T23:51:28.11175",
+ "original_prompt": "Color input field with labels, descriptions, validation, and HSL channel editing.",
+ "what_it_does": "Renders a composable color-field form control built around a hex <input> with a color swatch preview, optional channel editing (hue / saturation / lightness), label / description / field-error slots, and a primary or secondary surface variant. Internally converts hex <-> HSL, supports controlled and uncontrolled modes, and exposes a ColorField compound component (Root, Group, Input, Prefix, Suffix) plus Label, Description, FieldError, ColorSwatch, Surface and Button helpers.",
+ "design_language": "Dark-mode-first HeroUI / React Aria color-field aesthetic with rounded 12px input groups, HSL CSS-variable theming (--foreground, --muted-foreground, --surface-input, --surface-secondary), a violet-700 focus ring, and a rose-500 invalid ring. Inline <style> block scoped via [data-slot] selectors with .light / .dark class overrides that swap the full color palette.",
+ "aesthetic": "Polished SaaS design-system color input with HSL channel editing and swatch preview.",
+ "components_breakdown": [
+  "ColorField (ColorFieldRoot) — context provider with value/defaultValue/onChange, channel, colorSpace, fullWidth, isDisabled, isReadOnly, isInvalid, isRequired, name, render props",
+  "ColorField.Group — input group wrapper with variant (primary/secondary) and fullWidth",
+  "ColorField.Input — text input that parses hex (#RRGGBB) or channel values (e.g. 180°, 50%)",
+  "ColorField.Prefix / ColorField.Suffix — slots for swatch, units, or action buttons",
+  "Label / Description / FieldError — semantic helpers tied to the field via context",
+  "ColorSwatch — circle/square color preview driven by the current ColorValue",
+  "Surface / Button — auxiliary themed container and button for composition demos",
+  "parseColor / createColor / hslToRgb / rgbToHsl — exported color-math utilities"
+ ],
+ "key_features": [
+  "Compound-component API: <ColorField><ColorField.Group>...</ColorField.Group></ColorField>",
+  "Hex (#RRGGBB) parsing and HSL channel editing (hue 0-360°, saturation/lightness 0-100%)",
+  "Controlled (value/onChange) and uncontrolled (defaultValue) modes",
+  "ArrowUp / ArrowDown nudges channel values by 1 when in channel mode",
+  "Per-state data attributes (data-disabled, data-invalid, data-readonly, data-required, data-full-width)",
+  "Render-prop fallbacks on Root, Group and Input let callers fully replace the DOM",
+  "Full dark / light theme switch via .light / .dark class on a parent — no JS color-scheme handling required",
+  "Violet-700 focus ring and rose-500 invalid ring for clear state communication"
+ ],
+ "interactions": [
+  "Type a hex string (#RRGGBB) into the input to update the color value",
+  "Type a channel value (e.g. 180° or 50%) when channel mode is set, with auto-formatting on blur",
+  "ArrowUp / ArrowDown in channel mode nudges the value by 1",
+  "Focus the input to show a 2px violet focus ring on the group",
+  "Invalid state shows a 1px rose ring on the group",
+  "Disabled state sets cursor: not-allowed and 50% opacity"
+ ],
+ "when_to_use": [
+  "Brand / theme customization UIs that capture a single hex color",
+  "Design-tool palettes that benefit from HSL channel editing",
+  "Form sections that need label, description and error slots inline with the color input",
+  "Apps that want a registry-friendly, self-contained color field without pulling in a full color-picker library"
+ ],
+ "when_not_to_use": [
+  "You need a 2D saturation/value picker — pair this with the ColorArea component instead",
+  "Apps strictly on @heroui/react's official ColorField — this reimplementation duplicates that API",
+  "Forms that only need native <input type=\"color\"> — this is overkill for a simple swatch picker"
+ ],
+ "accessibility_notes": "Label/Description/FieldError helpers are tied to the input via htmlFor and context ID; the input sets aria-invalid and aria-readonly from context state. ColorSwatch uses role=\"img\" with aria-roledescription \"color swatch\" and an aria-label of the current CSS color value.",
+ "customization_guide": "All theming is driven by CSS variables in the inline <style> block — override --foreground, --muted-foreground, --surface-input, --surface-secondary at the .light or .dark scope. The variant (primary/secondary), fullWidth, channel, colorSpace, isDisabled, isReadOnly, isInvalid and isRequired props cover the main behavioural API. Render-prop fallbacks on Root, Group and Input allow full DOM replacement for advanced composition.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 595,
+ "tags": [
+  "color-field",
+  "color-picker",
+  "form-control",
+  "compound-component",
+  "heroui",
+  "dark-mode",
+  "accessibility",
+  "hsl",
+  "hex",
+  "design-system",
+  "saas",
+  "input",
+  "channel-editing"
+ ],
+ "similar_components": [
+  "hero_ui/heroui-color-field"
+ ],
+ "variants": [
+  {
+   "uid": "hero_ui/hero_ui__heroui-color-field__disabled-state",
+   "author": "hero_ui",
+   "name": "ColorField",
+   "slug": "heroui-color-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-color-field/disabled-state",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-color-field__variants",
+   "author": "hero_ui",
+   "name": "ColorField",
+   "slug": "heroui-color-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-color-field/variants",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-color-field__on-surface",
+   "author": "hero_ui",
+   "name": "ColorField",
+   "slug": "heroui-color-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-color-field/on-surface",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-color-field__full-width",
+   "author": "hero_ui",
+   "name": "ColorField",
+   "slug": "heroui-color-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-color-field/full-width",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-color-field__validation",
+   "author": "hero_ui",
+   "name": "ColorField",
+   "slug": "heroui-color-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-color-field/validation",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-color-field__required-field",
+   "author": "hero_ui",
+   "name": "ColorField",
+   "slug": "heroui-color-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-color-field/required-field",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-color-field__channel-editing",
+   "author": "hero_ui",
+   "name": "ColorField",
+   "slug": "heroui-color-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-color-field/channel-editing",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-color-field__with-description",
+   "author": "hero_ui",
+   "name": "ColorField",
+   "slug": "heroui-color-field",
+   "url": "https://21st.dev/@hero_ui/components/heroui-color-field/with-description",
+   "downloads": 1,
+   "likes": 0,
+   "bookmarks": 0
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 9
+}

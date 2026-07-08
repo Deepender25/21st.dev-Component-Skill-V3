@@ -1,0 +1,91 @@
+{
+ "uid": "ElevenLabs/components/ElevenLabs/bar-visualizer",
+ "name": "bar-visualizer",
+ "slug": "bar-visualizer",
+ "author": "ElevenLabs",
+ "source_path": "components/ElevenLabs/ElevenLabs__bar-visualizer.tsx",
+ "url": "https://21st.dev/@ElevenLabs/components/bar-visualizer",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "Renders a row of vertical bars that visualize voice-agent state and audio input: when given a MediaStream it reads multiband frequency volume in real time; in `demo` mode it generates fake sine-wave volume data. The bar count, alignment, and animation timing adapt to the agent state — connecting sweeps inward, listening pulses the center bar, and thinking animates sequential highlighted bars.",
+ "design_language": "Restrained shadcn-style bar visualizer — rounded-pill bars in `bg-border` with highlighted bars switching to `bg-primary`. Bars sit inside a `bg-muted` rounded container. The visual treatment reads as a calm status indicator rather than a flashy equalizer.",
+ "aesthetic": "Voice-agent status visualizer in the ElevenLabs / shadcn design system.",
+ "components_breakdown": [
+  "BarVisualizer — forwardRef component that wires up multiband volume analysis, demo fake data, and bar animation",
+  "Bar — memoized internal bar component with state-aware coloring and pulse animation",
+  "useAudioVolume — exported hook for tracking single-band RMS volume of a MediaStream",
+  "useMultibandVolume — exported hook for tracking per-frequency-band volume (configurable bands, loPass, hiPass)",
+  "useBarAnimator — exported hook that cycles through state-specific bar index sequences (connecting sweep, listening center pulse, etc.)",
+  "createAudioAnalyser — internal helper that builds an AudioContext + AnalyserNode from a MediaStream"
+ ],
+ "key_features": [
+  "Multiband frequency analysis via Web Audio API (configurable fftSize, smoothing, loPass, hiPass, bands count)",
+  "State-aware animation: connecting, initializing, listening, speaking, thinking — each with its own bar sequence and timing",
+  "Demo mode generates sine-wave + noise fake volume data so the visualizer can be previewed without a microphone",
+  "Center-aligned or bottom-aligned bars via `centerAlign` prop",
+  "Configurable bar count, min/max height, and CSS class/style pass-through",
+  "Memoized Bar component with custom prop-comparison BarVisualizer wrapper to minimize re-renders",
+  "Proper cleanup of AudioContext and animation frames on unmount"
+ ],
+ "interactions": [
+  "Bars rise and fall based on real microphone input (when mediaStream provided)",
+  "In thinking state, bars pulse with a sequential highlight animation",
+  "In listening state, the center bar pulses",
+  "In connecting state, bars light up sequentially from the outside in",
+  "In speaking state, all bars use the primary color"
+ ],
+ "when_to_use": [
+  "Voice-agent / conversational-AI status indicators (ElevenLabs Conversational AI, custom voice apps)",
+  "Anywhere you need a calmer alternative to a full waveform while still showing audio presence",
+  "Status panels that show 'connecting', 'listening', 'thinking', 'speaking' states with one component",
+  "Demo / marketing pages where you want the visualizer without real microphone access"
+ ],
+ "when_not_to_use": [
+  "Apps that need true waveform shape (use Waveform / LiveWaveform instead)",
+  "Strict low-motion accessibility contexts without disabling the thinking-pulse animation",
+  "Pages served over HTTP (real-audio mode requires secure context for getUserMedia)"
+ ],
+ "accessibility_notes": "The component exposes `data-state` and `data-highlighted` attributes but no role or aria-label. Authors should wrap it with `aria-hidden=\"true\"` when used purely decoratively and convey the underlying agent state textually for screen-reader users.",
+ "customization_guide": "Tune `barCount`, `minHeight`, `maxHeight`, and `centerAlign` for layout. The container's `bg-muted` and bars' `bg-border` / `bg-primary` classes inherit from your shadcn theme tokens — restyle by overriding those classes. Animation timing per state is hardcoded in `useBarAnimator`'s interval calculation; edit there to change pacing.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 541,
+ "tags": [
+  "audio-visualizer",
+  "bar-visualizer",
+  "voice-ui",
+  "shadcn",
+  "web-audio-api",
+  "status-indicator",
+  "elevenlabs",
+  "media",
+  "microphone",
+  "demo-mode"
+ ],
+ "similar_components": [
+  "ElevenLabs/waveform",
+  "ElevenLabs/live-waveform",
+  "ElevenLabs/orb"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,114 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/molten-core-shader",
+ "name": "molten-core-shader",
+ "slug": "molten-core-shader",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__molten-core-shader.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/molten-core-shader",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/molten-core-shader/default/preview.1756394466929.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/molten-core-shader/default/video.1756394466929.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 48,
+ "created_at": "2025-08-28T15:20:33.560254",
+ "original_prompt": null,
+ "what_it_does": "Mounts a fixed full-viewport Three.js plane with a fragment shader that paints a flowing molten lava field using layered fractional Brownian motion noise. Colors ramp from dark red through orange to yellow with a radial vignette, and a theme uniform blends the lava toward white in light mode or black in dark mode based on prefers-color-scheme.",
+ "design_language": "Volcanic / magma aesthetic with hot-orange gradient stops and a radial vignette for depth. The shader mixes the lava over a theme-aware base color (white for light, black for dark) so it can sit behind either palette.",
+ "aesthetic": "Infernal shader background for high-impact product reveals.",
+ "components_breakdown": [
+  "MoltenCoreShader (default): fixed full-viewport div that hosts the renderer",
+  "Inline GLSL vertex + fragment shaders: implement random(), noise(), fbm() and color-mapped molten output",
+  "Three.js setup: OrthographicCamera + PlaneGeometry(2,2) + ShaderMaterial + resize-aware renderer"
+ ],
+ "key_features": [
+  "fBm-driven molten color ramp (dark-red → orange → yellow)",
+  "Radial vignette for depth",
+  "prefers-color-scheme aware theme uniform",
+  "Fixed-position background with pointer-events none and zIndex -1",
+  "Proper disposal of renderer, geometry and material on unmount"
+ ],
+ "interactions": [
+  "Background animates continuously; no direct user interaction",
+  "Window resize updates renderer size and iResolution uniform"
+ ],
+ "when_to_use": [
+  "Gaming / crypto / energy-themed product heroes",
+  "Halloween or fire-themed marketing campaigns",
+  "Background plate for high-intensity call-to-action pages"
+ ],
+ "when_not_to_use": [
+  "Calm or corporate sites where lava motion is tonally wrong",
+  "Reading-focused pages (motion may distract)",
+  "Mobile pages where fragment-shader noise is expensive"
+ ],
+ "accessibility_notes": "The container has aria-label='Molten Core animated background' and pointer-events:none, but the animated motion may be a concern for users sensitive to movement; honor prefers-reduced-motion at the integration layer.",
+ "customization_guide": "Recolor the lava by editing color1..color4 vec3 stops in the fragment shader. Adjust motion speed via the t = iTime * 0.2 multiplier, and tune vignette strength by changing the 0.8 factor in the vignette calc.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 145,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "webgl",
+  "fire",
+  "lava",
+  "noise",
+  "dark-mode",
+  "generative-art",
+  "marketing"
+ ],
+ "similar_components": [
+  "dhileepkumargm/fire-nightmare-shader",
+  "dhileepkumargm/cosmic-ocean-shader",
+  "dhileepkumargm/aurora-flow-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.1,0.0,0.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.8,0.2,0.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,0.5,0.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,0.9,0.3)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 4
+ }
+}

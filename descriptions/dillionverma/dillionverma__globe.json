@@ -1,0 +1,86 @@
+{
+ "uid": "dillionverma/components/dillionverma/globe",
+ "name": "Globe",
+ "slug": "globe",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__globe.tsx",
+ "url": "https://21st.dev/@dillionverma/components/globe",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders an interactive WebGL-style Earth globe on a `<canvas>` powered by `cobe`, auto-rotating around its phi axis and draggable via pointer/touch to spin manually. The default config places 10 city markers (Manila, Mumbai, Dhaka, Cairo, Beijing, São Paulo, Mexico City, NYC, Osaka, Istanbul) sized as orange dots on a white globe. The canvas fades in once initialized and resizes responsively to fill its parent up to 600px max width.",
+ "design_language": "Minimalist data-vis globe — white base color, soft white glow, warm orange (#fb6415) markers, 1.2× map brightness, 0.4 diffuse lighting. Sits on a transparent canvas with subtle fade-in opacity transition. MagicUI/hero aesthetic.",
+ "aesthetic": "magicui webgl globe hero",
+ "components_breakdown": [
+  "Globe — canvas component that initializes cobe with rotation, pointer drag, and resize handling",
+  "GLOBE_CONFIG — default COBEOptions with 10 city markers and white/orange color scheme"
+ ],
+ "key_features": [
+  "Auto-rotation via incrementing phi on each render when not dragging",
+  "Pointer and touch drag to manually rotate (cursor switches to grab/grabbing)",
+  "10 preset city markers with per-marker size",
+  "Fully configurable via `config` prop (COBEOptions)",
+  "DPR 2 for crisp rendering, responsive resize via window listener",
+  "Fade-in opacity transition once initialized"
+ ],
+ "interactions": [
+  "Pointer down — starts drag, cursor becomes grabbing",
+  "Pointer/touch move — rotates globe by delta/200 radians",
+  "Pointer up / out — releases drag and resumes auto-rotation",
+  "Window resize — recomputes canvas width"
+ ],
+ "when_to_use": [
+  "Marketing hero sections for global/remote-first products",
+  "Network presence dashboards showing office or user locations",
+  "Travel or logistics landing pages",
+  "About pages illustrating a company's global footprint"
+ ],
+ "when_not_to_use": [
+  "Mobile-first contexts where the canvas cost is unjustified",
+  "Pages that must respect prefers-reduced-motion (auto-rotate has no fallback)",
+  "Light backgrounds — the default white globe disappears without contrast"
+ ],
+ "accessibility_notes": "Canvas has no semantic role, label, or keyboard interaction — drag is pointer/touch only. Markers are decorative and not exposed to assistive tech. Consider wrapping in an aria-label for screen readers.",
+ "customization_guide": "Pass a custom `config: COBEOptions` to override markers, colors (baseColor, markerColor, glowColor), lighting (diffuse, mapBrightness), and dimensions. The wrapper div uses `max-w-[600px]` — override via `className`. Marker locations are `[lat, lng]` pairs with a `size` between 0 and 1.",
+ "dependencies": {
+  "runtime": [
+   "cobe"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 122,
+ "tags": [
+  "globe",
+  "cobe",
+  "webgl",
+  "canvas",
+  "magicui",
+  "hero",
+  "interactive",
+  "drag",
+  "marketing",
+  "data-viz"
+ ],
+ "similar_components": [
+  "dillionverma/orbiting-circles",
+  "dillionverma/particles"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

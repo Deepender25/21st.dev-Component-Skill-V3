@@ -1,0 +1,88 @@
+{
+ "uid": "patrick-xin/components/patrick-xin/onboarding-dialog",
+ "name": "onboarding-dialog",
+ "slug": "onboarding-dialog",
+ "author": "patrick-xin",
+ "source_path": "components/patrick-xin/patrick-xin__onboarding-dialog.tsx",
+ "url": "https://21st.dev/@patrick-xin/components/onboarding-dialog",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a modal onboarding dialog with a four-slide Embla carousel of placeholder SVG preview images, animated pagination dots that grow when active, a stacked grid-fade title and description that crossfade between slides, and Back/Skip/Next footer buttons. The last slide's Next button reads 'Get Started' and closes the dialog; when closed, a Restart Onboarding button reopens it.",
+ "design_language": "Clean SaaS onboarding dialog using a black/60 backdrop, rounded-xl card with border and shadow, fade-in zoom-in entry animation, animated dots (16/24px widths, 0.5/1 opacity), and grid-fade text transitions. Each slide's placeholder image is a generated SVG with title text and accent rectangles.",
+ "aesthetic": "Modern SaaS onboarding walkthrough",
+ "components_breakdown": [
+  "OnboardingDialog: dialog managing open state, Embla carousel, activeIndex tracking and restart affordance",
+  "createPlaceholderImage: helper generating a data-URI SVG preview image per slide",
+  "slides array: four onboarding steps (welcome, automations, collaboration, insights) with title, description, image and alt",
+  "Carousel viewport: flex row of flex-[0_0_100%] slides with images",
+  "Pagination dots: motion.divs animating width/opacity with active state",
+  "Title/description grid stack: motion.divs crossfading via opacity in a grid stacking context",
+  "Footer: Back, Skip, Next buttons with primary/muted variants"
+ ],
+ "key_features": [
+  "Embla-carousel with non-looping slides and active index subscription",
+  "Animated pagination dots grow from 16px to 24px width on active",
+  "Grid-fade text stacking: all slides rendered in same grid cell, opacity-crossfade on active change",
+  "Slide-aware footer: Back hidden on first slide, Next becomes 'Get Started' on last",
+  "Restart Onboarding button replaces dialog when closed",
+  "Inline SVG placeholder images with custom accent colors per slide"
+ ],
+ "interactions": [
+  "Click Next/Back to scroll carousel via emblaApi",
+  "Click a pagination dot to scroll to that slide",
+  "Click Skip or Get Started to close the dialog",
+  "Click Restart Onboarding to reopen and reset to slide 0"
+ ],
+ "when_to_use": [
+  "First-run product onboarding walkthroughs",
+  "Feature announcement modals with multiple slides",
+  "Anywhere a polished SaaS onboarding dialog fits"
+ ],
+ "when_not_to_use": [
+  "Mobile-only contexts where modal-on-modal could trap users",
+  "Apps that already use a more complex tour library (this is a self-contained dialog)",
+  "Accessibility-strict contexts (the dialog lacks role/aria-modal and focus trap)"
+ ],
+ "accessibility_notes": "The dialog is a fixed inset-0 div without role='dialog' or aria-modal, no focus trap, and no Escape handler. Pagination dots have aria-labels referencing the slide title. Back/Next/Skip are real buttons. Production use would need ARIA wiring and focus management.",
+ "customization_guide": "Edit the slides array to change titles, descriptions, alt text and placeholder colors. Pass defaultOpen={false} to start collapsed. The dialog max-width (max-w-lg), backdrop opacity and animation classes are Tailwind and easy to retune. The placeholder image generator can be swapped for real images by replacing slide.image.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "embla-carousel-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 201,
+ "tags": [
+  "modal",
+  "onboarding",
+  "carousel",
+  "embla",
+  "framer-motion",
+  "saas",
+  "walkthrough",
+  "dots",
+  "marketing",
+  "dialog"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

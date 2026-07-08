@@ -1,0 +1,89 @@
+{
+ "uid": "dubinc/components/dubinc/banner",
+ "name": "Banner",
+ "slug": "banner",
+ "author": "dubinc",
+ "source_path": "components/dubinc/dubinc__banner.tsx",
+ "url": "https://21st.dev/@dubinc/components/banner",
+ "preview_url": "https://cdn.21st.dev/user_dubinc/banner.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 195,
+ "likes": 14,
+ "bookmarks": 151,
+ "created_at": "2024-12-24T10:16:18.163945",
+ "original_prompt": "A versatile notification banner component with gradient background and grid pattern overlay. Originally designed for Dub.co's domain claim notifications.\n\nFeatures\n- Dismissible banner with close button\n- Optional icon with circular background\n- Customizable action button\n- \"Learn more\" link support\n- Responsive layout (mobile/desktop)\n- Built-in grid pattern background",
+ "what_it_does": "Renders a dismissible notification banner with a lime-to-emerald gradient background, a subtle SVG grid pattern overlay (masked to fade out on the right), an optional circular icon, a title with optional 'Learn more' link, a custom action button, and an X close button. Returns null when show is false. The layout switches from stacked (mobile) to row-aligned (desktop) at the sm breakpoint.",
+ "design_language": "Soft success-themed banner with a lime-100 to emerald-100 gradient and green-600/15 border. The grid pattern is a 13px-cell SVG pattern with mix-blend-overlay and a horizontal mask that fades to transparent on the right (extending the fade to 60% on md+). The icon sits in a circular white container with a green border and inset shadow. Close X is a small green-700 text link in the top-right corner.",
+ "aesthetic": "domain-claim notification banner, soft success gradient, dub.co marketing chrome",
+ "components_breakdown": [
+  "Banner (named export): main banner container with gradient, grid, content, action, and close button",
+  "Grid (internal): SVG pattern component rendering a configurable grid with mask support",
+  "Action button: green-bordered white button with hover background",
+  "Close button: X-icon (lucide-react) positioned absolute in the top-right"
+ ],
+ "key_features": [
+  "Dismissible via X close button (calls onHide)",
+  "Conditional render (returns null when !show)",
+  "Optional icon in a circular white container with green border and inset shadow",
+  "Optional 'Learn more' link with hover color transition",
+  "Custom action button with configurable label and onClick",
+  "SVG grid pattern background with mix-blend-overlay and horizontal fade mask",
+  "Responsive: stacked on mobile, row-aligned on desktop (sm: breakpoint)",
+  "Lime-to-emerald gradient background with green-600/15 border"
+ ],
+ "interactions": [
+  "Click X close: calls onHide prop",
+  "Click action button: calls action.onClick prop",
+  "Click 'Learn more' link: opens learnMoreUrl in new tab",
+  "Hover action button: bg transitions to green-500/10",
+  "Hover 'Learn more' link: color shifts from gray-700 to black"
+ ],
+ "when_to_use": [
+  "Notification banners announcing new features or domain claims",
+  "Success-state alerts with an action and a dismiss control",
+  "Marketing chrome above main content that should be dismissible",
+  "Anywhere a soft green success-themed banner fits"
+ ],
+ "when_not_to_use": [
+  "Error or warning banners — the green palette is success-themed",
+  "Critical alerts that shouldn't be dismissible",
+  "Apps not using Tailwind or lucide-react (would need porting)"
+ ],
+ "accessibility_notes": "The close button is a real button with the X icon (no aria-label, which is a gap — screen readers would only announce 'X'). The action button is a real button with the action.label as text. The 'Learn more' link is a real anchor with target=_blank. Color contrast for the green-700 close button text against lime background should be checked.",
+ "customization_guide": "Pass show, onHide, title, action ({label, onClick}), and optionally icon (ReactNode), learnMoreUrl, and any className overrides. The grid pattern (cellSize, strokeWidth, patternOffset) is configurable on the internal Grid component but not exposed as Banner props — edit the JSX to change. The gradient colors are Tailwind utilities that can be swapped to retheme (e.g., to amber/orange for warnings).",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 123,
+ "tags": [
+  "banner",
+  "notification",
+  "dismissible",
+  "gradient",
+  "grid-pattern",
+  "responsive",
+  "success",
+  "tailwind",
+  "lucide-react",
+  "saas",
+  "marketing"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

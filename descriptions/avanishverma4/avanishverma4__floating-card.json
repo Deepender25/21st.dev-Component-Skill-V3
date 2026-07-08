@@ -1,0 +1,93 @@
+{
+ "uid": "avanishverma4/components/avanishverma4/floating-card",
+ "name": "floating-card",
+ "slug": "floating-card",
+ "author": "avanishverma4",
+ "source_path": "components/avanishverma4/avanishverma4__floating-card.tsx",
+ "url": "https://21st.dev/@avanishverma4/components/floating-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-12-18T13:22:02.464133",
+ "original_prompt": null,
+ "what_it_does": "Renders a glassmorphic floating card that gently bobs up and down via a CSS float keyframe, tilts in 3D following the cursor (rotateX/rotateY up to 20deg), emits ambient particles that drift upward, and spawns ripple effects on click. Contains a heading, paragraph, image, and two CTA buttons. A dark/light theme toggle controls the whole scene.",
+ "design_language": "Glassmorphism: backdrop-blur-3xl on a white/10 card with white/20 border in dark mode, or solid white with black/20 border in light. Gradient-clipped headline (white-to-gray-300 or black-to-gray-700). 1000px perspective container with preserve-3d transform. Particles are tiny 0.5px dots; ripples scale from 0 to 4x.",
+ "aesthetic": "Interactive hero card demo, glassy and tactile.",
+ "components_breakdown": [
+  "useTheme: custom hook for dark/light state",
+  "useCardTransform: hook computing rotateX/rotateY/translateY/scale from cursor position relative to card center",
+  "useParticles: hook that spawns particles every 300ms with random left/duration/opacity and cleans them up after their lifetime",
+  "useRipple: hook that creates click-positioned ripples and removes them after 600ms",
+  "FloatingCard (default export): composes all hooks, renders theme toggle, particle/ripple layers, card content, and CSS keyframes"
+ ],
+ "key_features": [
+  "3D tilt on cursor move (rotateX/rotateY up to 20deg, scale 1.02, translateY -20)",
+  "Ambient floating animation (CSS @keyframes float 6s ease-in-out infinite)",
+  "Particle generator spawning dots every 300ms with custom particleFloat keyframe",
+  "Click-to-ripple effect with 600ms lifetime and scale 0 to 4x",
+  "Image parallax via translateZ(20px) when card is scaled",
+  "Dark/light theme with glassmorphic styling in dark mode",
+  "Responsive breakpoints for sm/lg/xs widths via @media queries",
+  "All hooks are reusable and self-contained"
+ ],
+ "interactions": [
+  "Hover card to tilt in 3D following cursor and lift up",
+  "Click card to spawn a ripple at click position",
+  "Hover 'Try now' button to translate right",
+  "Hover 'Sign up' button to scale up",
+  "Toggle theme from top-right pill"
+ ],
+ "when_to_use": [
+  "Hero card sections for SaaS or product launches",
+  "Interactive demos showcasing 3D tilt and particle effects",
+  "Landing pages where the CTA card is the focal element",
+  "Glassmorphism-style UI showcases"
+ ],
+ "when_not_to_use": [
+  "Performance-critical pages (particle setInterval runs forever)",
+  "Mobile-only contexts (tilt needs a cursor; particles are wasteful on mobile)",
+  "Accessibility-strict pages (no reduced-motion guard)"
+ ],
+ "accessibility_notes": "Buttons are real <button> elements. Card is a div with onClick but no role/tabIndex. No prefers-reduced-motion handling for the float or particle animations. Theme toggle has no aria-label (relies on emoji text). Image has alt text.",
+ "customization_guide": "Swap the heading, paragraph, image src, and button labels in the card content. Adjust the tilt sensitivity by changing the *20 multipliers in useCardTransform. Tweak particle spawn rate (300ms) and lifetime in useParticles. Replace the float keyframe duration (6s) to change bob speed.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 346,
+ "tags": [
+  "card",
+  "glassmorphism",
+  "3d-tilt",
+  "particles",
+  "ripple",
+  "dark-mode",
+  "interactive",
+  "hover-animation",
+  "click-animation",
+  "hero",
+  "marketing",
+  "css-animation"
+ ],
+ "similar_components": [
+  "avanishverma4/3d-tilt-card",
+  "avanishverma4/card",
+  "avanishverma4/simple-flip-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

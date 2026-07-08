@@ -1,0 +1,98 @@
+{
+ "uid": "moazamtrade/components/moazamtrade/crypto-swap-card",
+ "name": "crypto-swap-card",
+ "slug": "crypto-swap-card",
+ "author": "moazamtrade",
+ "source_path": "components/moazamtrade/moazamtrade__crypto-swap-card.tsx",
+ "url": "https://21st.dev/@moazamtrade/components/crypto-swap-card",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a real-time crypto swap card that fetches top-50 market data from CoinGecko (auto-refreshing every 15s via SWR), lets users pick a 'from' and 'to' token via searchable listbox popovers with full keyboard navigation, enter a from-amount, and see the computed to-amount. Includes a swap-sides button, 24h change indicator, simulated Swap Now CTA and a 'Powered by CoinGecko' footer.",
+ "design_language": "Polished shadcn-style DeFi swap card with rounded-lg border, bg-card token colors, focus-visible rings and spring hover/tap animations. Token selector is a listbox popover with search input, price + 24h change per row, and full arrow-key/Enter/Escape keyboard navigation. Restrained, professional, accessibility-conscious.",
+ "aesthetic": "DeFi / Web3 swap widget with shadcn styling",
+ "components_breakdown": [
+  "SwapCard (default export) — main card with SWR fetch, from/to state, amount input and computed toAmount",
+  "TokenSelector (internal) — searchable listbox popover with keyboard nav, filtered list, click-outside handler",
+  "Price (internal) — small motion.span that animates y/opacity when price changes (AnimatePresence popLayout)",
+  "ClickOutside (internal) — fixed inset-0 z-40 backdrop that closes the popover + Escape key handler"
+ ],
+ "key_features": [
+  "SWR fetch of top-50 CoinGecko markets with 15s refreshInterval and revalidateOnFocus",
+  "Live price animation via AnimatePresence popLayout (y±8 fade)",
+  "Searchable token selector with name/symbol/rank filtering",
+  "Full keyboard navigation: ArrowUp/Down, Enter, Escape",
+  "Smart swap-side logic (avoids from===to collisions)",
+  "Intl.NumberFormat for fiat and token amounts (adaptive fractions)",
+  "Swap-sides button with whileTap scale 0.96 + rotate 180",
+  "Refresh button with sr-only label and ⟳ glyph",
+  "Loading skeleton (animate-pulse h-28) and error alert (role='alert')",
+  "24h change indicator colored emerald/red"
+ ],
+ "interactions": [
+  "Click token selector -> popover opens with search input focused",
+  "Type in search -> list filters by name/symbol/rank",
+  "ArrowUp/Down -> moves active option (scrollIntoView)",
+  "Enter -> selects active option, closes popover, returns focus to button",
+  "Escape -> closes popover, returns focus",
+  "Click outside -> closes popover",
+  "Click ⇅ Swap -> swaps from/to sides",
+  "Click Refresh -> calls mutate() to refetch",
+  "Click Swap Now -> alert() with simulated swap details",
+  "Type in amount -> sanitized to numeric regex"
+ ],
+ "when_to_use": [
+  "DeFi / Web3 swap interfaces needing real-time pricing",
+  "Crypto portfolio dashboards with token conversion",
+  "Educational crypto demos with simulated swaps",
+  "Anywhere users browse CoinGecko's top markets"
+ ],
+ "when_not_to_use": [
+  "Production swaps requiring on-chain integration (this is a UI demo)",
+  "Offline apps (depends on live CoinGecko API + SWR caching)",
+  "Pages without framer-motion (animations are integral)"
+ ],
+ "accessibility_notes": "Strong a11y: token selector uses role='listbox'/'option' with aria-selected, aria-expanded, aria-controls, aria-haspopup, aria-label; input has aria-label; refresh button has sr-only text; loading skeleton is aria-busy with aria-live; error is role='alert'; to-amount output is aria-live='polite'. Focus rings via focus-visible:ring-2. Keyboard navigation is complete.",
+ "customization_guide": "Pass defaultFromId/defaultToId and className props. The SWR config (refreshInterval, dedupingInterval) and COINGECKO_URL can be tuned at the top. The simulated Swap Now click handler alerts; replace with your on-chain call. The CoinGecko API URL is hardcoded.",
+ "dependencies": {
+  "runtime": [
+   "swr",
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 585,
+ "tags": [
+  "swap",
+  "crypto",
+  "defi",
+  "web3",
+  "swr",
+  "framer-motion",
+  "shadcn",
+  "accessibility",
+  "keyboard-nav",
+  "listbox",
+  "dashboard",
+  "real-time"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

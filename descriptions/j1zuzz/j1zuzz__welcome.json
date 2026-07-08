@@ -1,0 +1,84 @@
+{
+ "uid": "j1zuzz/components/j1zuzz/welcome",
+ "name": "welcome",
+ "slug": "welcome",
+ "author": "j1zuzz",
+ "source_path": "components/j1zuzz/j1zuzz__welcome.tsx",
+ "url": "https://21st.dev/@j1zuz/components/welcome",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 12,
+ "likes": 0,
+ "bookmarks": 57,
+ "created_at": "2025-08-05T06:00:40.342229",
+ "original_prompt": "A confirmation screen component with confetti animation, typically used after account creation.",
+ "what_it_does": "A full-screen welcome/confirmation page that fires a confetti burst on mount using canvas-confetti inside a worker-backed canvas overlay, then automatically hides the canvas after 4 seconds. The card shows a green check icon, an account-created heading, a welcome message, and a Continue to Dashboard button that reloads the page on click. It is a client component using Tailwind plus semantic background/foreground tokens.",
+ "design_language": "Soft celebratory minimalism — a green-tinted circular check icon paired with bold tracking-tight typography and a primary-colored full-width CTA. Layout uses centered max-w-md content over a relative full-screen background, with the confetti canvas layered as a pointer-events-none overlay.",
+ "aesthetic": "Onboarding success screen, SaaS signup confirmation vibe.",
+ "components_breakdown": [
+  "Welcome — default export, full-screen centered confirmation card with confetti",
+  "canvasRef callback — sets up canvas-confetti instance with resize and worker support",
+  "Continue button — primary CTA that triggers window.location.reload"
+ ],
+ "key_features": [
+  "One-shot confetti burst (100 particles, 70 spread) on mount via canvas-confetti",
+  "Auto-hides the confetti canvas after 4 seconds via setTimeout",
+  "Worker-backed confetti renderer for smoother animation",
+  "Semantic Tailwind tokens (bg-background, text-foreground, text-muted-foreground)",
+  "Hover scale on the Home icon inside the CTA"
+ ],
+ "interactions": [
+  "Confetti fires automatically once the component mounts",
+  "Click Continue to Dashboard reloads the page",
+  "Home icon scales 110% on button hover"
+ ],
+ "when_to_use": [
+  "Post-signup confirmation screens",
+  "After successful account creation or email verification",
+  "Trial-onboarding success pages",
+  "Wizard completion celebrations"
+ ],
+ "when_not_to_use": [
+  "Frequent or repeatable success events (confetti fires only once on mount)",
+  "Confirmation flows where a redirect is preferable to a page reload",
+  "Mobile-only flows where worker-backed confetti may be overkill"
+ ],
+ "accessibility_notes": "The button has aria-label='Welcome' and the icon is marked aria-hidden. The confetti canvas is decorative with pointer-events-none, so it does not trap focus or intercept clicks. No live region announces the success to screen readers.",
+ "customization_guide": "Particle count, spread, and origin are tuned in the myConfetti call inside the canvasRef callback — adjust there for denser or tighter bursts. Copy lives directly in the JSX, and the green check tile can be swapped for a different icon from lucide-react. The 4-second hide timer can be lengthened or removed to let confetti run indefinitely.",
+ "dependencies": {
+  "runtime": [
+   "canvas-confetti",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 80,
+ "tags": [
+  "welcome",
+  "confirmation",
+  "confetti",
+  "onboarding",
+  "success-screen",
+  "canvas-confetti",
+  "lucide-react",
+  "auth",
+  "celebration",
+  "tailwind",
+  "client-component"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

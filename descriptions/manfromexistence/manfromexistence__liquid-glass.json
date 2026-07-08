@@ -1,0 +1,104 @@
+{
+ "uid": "manfromexistence/components/manfromexistence/liquid-glass",
+ "name": "liquid-glass",
+ "slug": "liquid-glass",
+ "author": "manfromexistence",
+ "source_path": "components/manfromexistence/manfromexistence__liquid-glass.tsx",
+ "url": "https://21st.dev/@manfromexistence/components/liquid-glass",
+ "preview_url": "https://cdn.21st.dev/manfromexistence/liquid-glass/default/preview.1755259500000.png",
+ "video_url": "https://cdn.21st.dev/manfromexistence/liquid-glass/default/video.1755259500000.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 412,
+ "likes": 0,
+ "bookmarks": 678,
+ "created_at": "2025-08-15T11:05:00.000000",
+ "original_prompt": null,
+ "what_it_does": "Renders a draggable, customizable liquid-glass distortion circle that floats over the page using an SVG feDisplacementMap filter driven by a canvas-computed displacement texture based on a rounded-rect SDF. A collapsible Customize panel exposes five sliders to tune the distortion shape, plus a code-export modal with shadcn install command, full component source, and a browser-console snippet.",
+ "design_language": "Apple-inspired liquid glass: a translucent rounded circular pane with inner shadow and outer drop shadow, blurred via backdrop-filter and warped by a per-pixel displacement map. The Customize panel uses shadcn Collapsible, Slider, Label, Tabs and sonner toast for a polished control surface.",
+ "aesthetic": "advanced liquid-glass distortion panel with live customization and code export",
+ "components_breakdown": [
+  "LiquidGlass (default export) — fixed-position draggable circle with SVG filter, canvas displacement texture, and Customize panel",
+  "Customize panel — Collapsible with five Label+Slider pairs and a Reset button, persists to localStorage",
+  "Code export modal — Tabs with shadcn install command, full source snippet, and browser console snippet, each with copy-to-clipboard",
+  "smoothStep, length, roundedRectSDF — math helpers computing the displacement UVs",
+  "generateCodeSnippet / generateBrowserConsoleCodeSnippet — builders returning the exportable source strings"
+ ],
+ "key_features": [
+  "SVG feImage + feDisplacementMap filter with canvas-generated displacement texture",
+  "Rounded-rect SDF + smoothStep edge for the glass distortion shape",
+  "Drag-to-move with viewport constraint (constrainPosition)",
+  "Five sliders tune distortWidth, distortHeight, distortRadius, smoothStepEdge, distanceOffset",
+  "Settings persisted to localStorage and resettable via Reset button",
+  "Code export modal with three tabs (install command, shadcn source, console snippet)",
+  "Copy-to-clipboard with per-button state via sonner toast",
+  "Mouse-move triggers shader re-render for live distortion"
+ ],
+ "interactions": [
+  "Drag the glass circle to reposition it within the viewport",
+  "Open the Customize panel to adjust five distortion sliders live",
+  "Click Reset to restore defaults and clear localStorage",
+  "Click the copy icon to open the code export modal",
+  "Switch tabs in the modal to view shadcn source or browser console snippet",
+  "Click copy buttons to copy each snippet to the clipboard"
+ ],
+ "when_to_use": [
+  "Showcasing an advanced liquid-glass / SVG filter technique",
+  "Marketing pages emphasizing Apple-style glassmorphism",
+  "Component-library demos with live controls and code export",
+  "Interactive design playgrounds for displacement filters"
+ ],
+ "when_not_to_use": [
+  "Production apps where a fixed-position floating circle is intrusive",
+  "Pages that can't afford the GPU/CPU cost of per-pixel displacement on mouse move",
+  "Browsers without backdrop-filter or SVG filter support"
+ ],
+ "accessibility_notes": "Sliders use shadcn Label with htmlFor association. The draggable circle has no keyboard handler and the customize panel uses Collapsible without aria-expanded wiring. Copy buttons rely on icon-only state (Copy/Check) without aria-label.",
+ "customization_guide": "Tweak the five initialSettings defaults (distortWidth, distortHeight, distortRadius, smoothStepEdge, distanceOffset) to ship a different default look. The container size (h-64 w-64) and rounded-full shape are hardcoded. To remove the Customize panel and code-export modal, trim everything after the canvas element in the JSX.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react",
+   "sonner"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 891,
+ "tags": [
+  "glassmorphism",
+  "liquid-glass",
+  "svg-filter",
+  "displacement-map",
+  "canvas",
+  "shader",
+  "interactive",
+  "shadcn",
+  "customizable",
+  "dark-mode",
+  "apple",
+  "playground"
+ ],
+ "similar_components": [
+  "m.umairwaheedansari/siri-orb",
+  "m.umairwaheedansari/particles-bg"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

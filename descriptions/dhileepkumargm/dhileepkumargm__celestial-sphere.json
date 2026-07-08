@@ -1,0 +1,100 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/celestial-sphere",
+ "name": "celestial-sphere",
+ "slug": "celestial-sphere",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__celestial-sphere.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/celestial-sphere",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Three.js shader component that fills its container with a nebula-like FBM-noise cloud plus a sparse starfield, both driven by a fragment shader on an orthographic plane. Props control hue, speed, zoom and particle size, and the mouse position warps the UV coordinates to shift the nebula's center.",
+ "design_language": "Generative cosmic backdrop with HSL-driven nebula colors (default hue 200 — blue-cyan) and a twinkling starfield overlay. The shader layers FBM noise across time and warps space based on cursor position, giving a 'celestial sphere' that drifts and follows the mouse subtly. The aesthetic is calm, expansive and deep-space.",
+ "aesthetic": "Cosmic nebula shader backdrop with a cursor-shifted center.",
+ "components_breakdown": [
+  "CelestialSphere — Three.js orthographic plane with a fragment shader rendering FBM nebula + starfield, mouse-warp uniforms and configurable hue/speed/zoom/particleSize"
+ ],
+ "key_features": [
+  "Fragment shader with 6-octave FBM noise layered through time",
+  "HSL-to-RGB palette driven by a hue prop (default 200)",
+  "Starfield with brightness threshold (random > 0.998) and size uniform",
+  "Mouse position warps UVs so the nebula subtly follows the cursor",
+  "Configurable speed, zoom and particleSize props",
+  "Proper Three.js cleanup (renderer dispose, listener removal, rAF cancel)"
+ ],
+ "interactions": [
+  "Mousemove updates u_mouse uniform, shifting the nebula center",
+  "Window resize updates renderer size and u_resolution uniform"
+ ],
+ "when_to_use": [
+  "Cosmic or space-themed landing backdrops",
+  "Meditation or wellness apps wanting a calm, drifting nebula",
+  "Sci-fi product heroes with a deep-space motif",
+  "Portfolio pieces showcasing shader craft"
+ ],
+ "when_not_to_use": [
+  "Performance-constrained devices where 6-octave FBM is too costly",
+  "Light or editorial sites that clash with the deep-space palette",
+  "Pages requiring static, screenshot-friendly backgrounds"
+ ],
+ "accessibility_notes": "The canvas is purely decorative without role or label; consumers should add aria-hidden. The animation cannot be paused and prefers-reduced-motion is not honored.",
+ "customization_guide": "Hue (200), speed (0.3), zoom (1.5) and particleSize (3.0) are props and trivially tunable. The noise octave count (6) and star threshold (0.998) live in the fragmentShader string and can be edited for performance or density. The container defaults to w-full h-full but accepts a className prop.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "three"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": true,
+ "complexity": "complex",
+ "lines_of_code": 197,
+ "tags": [
+  "background-effect",
+  "shader",
+  "three-js",
+  "webgl",
+  "nebula",
+  "fbm-noise",
+  "starfield",
+  "cosmic",
+  "interactive",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "dhileepkumargm/living-nebula",
+  "dhileepkumargm/anomalous-matter-hero",
+  "dhileepkumargm/liquid-shader"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.0,4.0,2.0)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 1
+ }
+}

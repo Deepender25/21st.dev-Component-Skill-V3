@@ -1,0 +1,89 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/file-tree-1",
+ "name": "file-tree-1",
+ "slug": "file-tree-1",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__file-tree-1.tsx",
+ "url": "https://21st.dev/@ruixenui/components/file-tree-1",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/file-tree-1/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/file-tree-1/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 13,
+ "likes": 0,
+ "bookmarks": 58,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "An accessible file-tree component with role='tree' and role='treeitem'. Folders show chevron + Folder icon, files show File icon. Clicking or pressing Enter/Space toggles folders with a height+opacity framer-motion animation. Selected node gets a primary left border + accent background. Indent via paddingLeft based on level.",
+ "what_it_does": "An accessible file-tree with role='tree' on the container and role='treeitem' on each node. Folders render a ChevronRight/ChevronDown + Folder icon; files render a File icon. Clicking a folder toggles its expanded state; pressing Enter or Space does the same. Selected nodes get bg-accent text-accent-foreground + a border-l-2 border-primary indicator. Children animate in/out via framer-motion AnimatePresence (height 0→auto + opacity). Indent is driven by paddingLeft = level × 14 + 8. Default expanded state comes from a defaultExpanded record keyed by node id.",
+ "design_language": "Compact IDE-style tree with muted left-border indent guides (border-l border-muted pl-3), 14px chevrons, 16px folder icons, 14px file icons. Selected row uses an accent background plus a primary left border for a clear focus signal. Truncate on names prevents overflow.",
+ "aesthetic": "Accessible file-tree with chevron toggle and animated children",
+ "components_breakdown": [
+  "FileTree (default export): stateful tree with expanded + selected state",
+  "renderNodes: recursive renderer producing role='treeitem' divs",
+  "Folder row: ChevronRight/ChevronDown + Folder icon + name",
+  "File row: File icon + name",
+  "Children container: AnimatePresence motion.div animating height + opacity, with border-l indent guide"
+ ],
+ "key_features": [
+  "role='tree' / role='treeitem' / role='group' for ARIA semantics",
+  "aria-expanded on folder treeitems",
+  "tabIndex=0 on treeitems for keyboard focus",
+  "Enter/Space toggles folder expansion",
+  "Selected state: bg-accent + border-l-2 border-primary",
+  "AnimatePresence height+opacity expand/collapse",
+  "Level-based indent via paddingLeft",
+  "defaultExpanded record for initial state",
+  "onSelect callback with the full FileNode"
+ ],
+ "interactions": [
+  "Click folder: toggles expanded state and selects the node",
+  "Click file: selects the node",
+  "Enter/Space on folder: toggles expanded state",
+  "Tab: moves focus between treeitems"
+ ],
+ "when_to_use": [
+  "File explorers and IDE-style sidebar trees",
+  "Documentation navigations with nested pages",
+  "Any tree UI needing ARIA tree semantics"
+ ],
+ "when_not_to_use": [
+  "Trees with drag-and-drop reordering — not implemented",
+  "Performance-sensitive huge trees (no virtualization)",
+  "Cases needing checkbox selection per node"
+ ],
+ "accessibility_notes": "Proper ARIA tree roles (tree/treeitem/group), aria-expanded on folders, tabIndex=0 for keyboard focus, and Enter/Space handlers. However, full WAI-ARIA tree pattern requires arrow-up/down/left/right navigation which is not implemented — only Tab moves between items. Consider adding complete arrow-key support for full compliance.",
+ "customization_guide": "Pass data (FileNode[] with id, name, type, children?), defaultExpanded (Record<id, boolean>) and onSelect. The indent step (14px), animation duration (0.25s) and selected styling are in the code. To add per-node icons or actions, extend FileNode and edit renderNodes.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 93,
+ "tags": [
+  "file-tree",
+  "tree",
+  "accessibility",
+  "aria",
+  "framer-motion",
+  "lucide",
+  "sidebar",
+  "ide",
+  "navigation",
+  "expand-collapse"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

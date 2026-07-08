@@ -1,0 +1,89 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/fluid-expanding-grid",
+ "name": "fluid-expanding-grid",
+ "slug": "fluid-expanding-grid",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__fluid-expanding-grid.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/fluid-expanding-grid",
+ "preview_url": "https://cdn.21st.dev/larsen66/fluid-expanding-grid/default/preview.1773296942274.png",
+ "video_url": "https://cdn.21st.dev/larsen66/fluid-expanding-grid/demos/default/video-smart.1773300374364.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 25,
+ "likes": 0,
+ "bookmarks": 228,
+ "created_at": "2026-03-11T23:51:01.825093",
+ "original_prompt": "A fluid grid that expands items with smooth motion animations.",
+ "what_it_does": "A 2x2 image grid where clicking any tile expands it to span both columns of its row, pushing its neighbor down to the other row. Each tile is a rounded image with title, subtitle, and gradient overlay; the layout animates via framer-motion's layout and layoutId on the image mask, border, and overlay. Clicking an already-expanded tile is a no-op; clicking any other redistributes the items.",
+ "design_language": "Editorial gallery grid with full-bleed images, white-on-image typography, rounded-[32px] corners, and hairline white/10 borders. The expand/collapse motion uses slow spring physics (stiffness 100, damping 25) for a fluid, weighty feel. Object-position shifts subtly when expanded (center 35% vs 50%) for a parallax-like detail.",
+ "aesthetic": "Editorial image grid with fluid row-spanning expansion.",
+ "components_breakdown": [
+  "FluidExpandingGrid: exported component; accepts items, className, id props",
+  "ITEMS: default static data array of three gallery items (id, title, subtitle, image, color)",
+  "handleExpand: handler that swaps items between row1 and row2 arrays",
+  "GalleryItem: TypeScript interface for item shape"
+ ],
+ "key_features": [
+  "Layout-driven expansion: clicked tile spans full row, neighbor moves to other row",
+  "Shared layoutId on image mask, overlay, and border for cohesive transition",
+  "Slow spring (stiffness 100, damping 25) for fluid motion",
+  "Object-position parallax shift when expanded",
+  "Black/20 overlay on inactive tiles, transparent on expanded",
+  "Configurable items, className, and id props for reuse"
+ ],
+ "interactions": [
+  "Click a tile: expands to span its row, pushes neighbor to other row",
+  "Click an already-expanded tile: no-op",
+  "Hover a tile: subtle border white/20 transition"
+ ],
+ "when_to_use": [
+  "Portfolio or photography galleries with editorial restraint",
+  "Travel/destination showcases where one image should dominate",
+  "Product feature grids where focus shifts between items",
+  "Anywhere a slow, fluid grid expansion fits the brand"
+ ],
+ "when_not_to_use": [
+  "Mobile screens (the 2x2 grid is small and the row-span mechanic doesn't translate well)",
+  "Lists with more than 4 items (only row1 has 2 items by default; row2 holds the rest)",
+  "Cases requiring URL state for which tile is expanded"
+ ],
+ "accessibility_notes": "Tiles are clickable motion.div elements without role='button' or keyboard activation — a significant a11y gap. No aria-pressed or focus styling. Images have alt text from item.title. Keyboard users cannot trigger the expansion.",
+ "customization_guide": "Pass items via props (defaults to ITEMS array of three); each item needs id, title, subtitle, image, and color. The grid uses grid-cols-2 grid-rows-2 with a fixed h-[340px]/sm:h-[540px] height. Tune the spring via the layout transition (stiffness 100, damping 25). The borderRadius: 32 is inline-styled; change for different corner radii.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 209,
+ "tags": [
+  "grid",
+  "image-gallery",
+  "expandable",
+  "layout-animation",
+  "framer-motion",
+  "spring",
+  "editorial",
+  "portfolio",
+  "shared-element",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/expandable-gallery",
+  "0xUrvish/animated-collection",
+  "0xUrvish/magnified-bento"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

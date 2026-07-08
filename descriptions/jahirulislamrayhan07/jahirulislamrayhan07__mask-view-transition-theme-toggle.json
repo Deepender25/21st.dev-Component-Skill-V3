@@ -1,0 +1,84 @@
+{
+ "uid": "jahirulislamrayhan07/components/jahirulislamrayhan07/mask-view-transition-theme-toggle",
+ "name": "mask-view-transition-theme-toggle",
+ "slug": "mask-view-transition-theme-toggle",
+ "author": "jahirulislamrayhan07",
+ "source_path": "components/jahirulislamrayhan07/jahirulislamrayhan07__mask-view-transition-theme-toggle.tsx",
+ "url": "https://21st.dev/@jahirul07/components/mask-view-transition-theme-toggle",
+ "preview_url": "https://cdn.21st.dev/jahirulislamrayhan07/mask-view-transition-theme-toggle/default/preview.1782127685180.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 74,
+ "created_at": "2026-06-22T11:28:13.774914",
+ "original_prompt": "A smooth, premium theme switch animation using the View Transitions API and a custom GIF mask to transition between light and dark modes.",
+ "what_it_does": "A full landing page that demonstrates a custom View Transitions API theme switcher. Toggling the theme button (a dropdown with Light/Dark options) triggers document.startViewTransition with a flushSync theme class swap, while a CSS mask sourced from a GIF scales from 0 to 2000vmax to reveal the new theme. A useThemeSystem hook observes the documentElement class via MutationObserver to keep the icon in sync, and the page also ships a header, nav, hero, and CTA to demo the effect in context.",
+ "design_language": "Modern SaaS landing aesthetic — pill-shaped glassy header (bg-white/75 backdrop-blur), indigo accent brand mark, neutral-50/950 background swap between light/dark, and tight tracking-tight hero typography. The transition itself uses an expo-in easing curve authored as a CSS linear() function, giving the mask reveal a premium deceleration feel.",
+ "aesthetic": "Premium SaaS marketing page with cinematic theme transition.",
+ "components_breakdown": [
+  "Component — default page with header, hero, footer and the theme toggle",
+  "useThemeSystem — internal hook tracking documentElement.classList for dark mode and exposing a toggleTheme action",
+  "Theme toggle dropdown — button + Light/Dark menu with outside-click handling",
+  "View Transition <style> block — CSS keyframes that scale a GIF mask over ::view-transition-new(root)"
+ ],
+ "key_features": [
+  "Uses the browser View Transitions API to animate the theme swap",
+  "CSS mask sourced from a configurable GIF URL (defaults to a Shigure UI dance GIF)",
+  "Configurable transition duration via the duration prop (default 3s)",
+  "MutationObserver keeps the toggle icon in sync with external theme changes",
+  "Graceful fallback to instant theme swap if startViewTransition is unavailable"
+ ],
+ "interactions": [
+  "Click the toggle button to open the Light/Dark dropdown",
+  "Click outside the dropdown to close it (mousedown listener)",
+  "Selecting Light or Dark triggers the masked view transition",
+  "Hover scale 105 on the logo, color transitions on nav links"
+ ],
+ "when_to_use": [
+  "Marketing sites that want a signature theme-switch moment",
+  "Personal portfolios showcasing cutting-edge CSS techniques",
+  "Anywhere the View Transitions API is supported and a memorable reveal is desired"
+ ],
+ "when_not_to_use": [
+  "Apps that must support Safari or older browsers without startViewTransition (graceful fallback but no animation)",
+  "Performance-sensitive contexts where masking a 2000vmax area could be costly",
+  "When a simple class swap or color-mix transition would suffice"
+ ],
+ "accessibility_notes": "The toggle button has aria-label='Toggle theme' and the dropdown closes on outside click. The component does not trap focus inside the dropdown or announce the new theme to assistive tech, so keyboard users may need additional handling. The hero copy is real text and remains readable in both themes.",
+ "customization_guide": "Swap the maskGifUrl prop to use a different masking GIF — the URL is interpolated directly into the CSS mask property. Adjust the duration prop (a CSS time string like '3s') to slow or speed the reveal. The expo-in easing curve is defined inside the inline <style> as a linear() function and can be replaced with any timing-function. Header, nav, and hero copy live in the JSX and are easily edited.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 265,
+ "tags": [
+  "theme-toggle",
+  "view-transitions-api",
+  "dark-mode",
+  "css-mask",
+  "animation",
+  "landing-page",
+  "navbar",
+  "hero",
+  "saas",
+  "marketing",
+  "premium",
+  "client-component",
+  "tailwind"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,93 @@
+{
+ "uid": "xordev/components/xordev/hive",
+ "name": "hive",
+ "slug": "hive",
+ "author": "xordev",
+ "source_path": "components/xordev/xordev__hive.tsx",
+ "url": "https://21st.dev/@xordev/components/hive",
+ "preview_url": null,
+ "video_url": null,
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 7,
+ "likes": 0,
+ "bookmarks": 44,
+ "created_at": "2025-09-03T07:37:40.663585",
+ "original_prompt": "Here is Hive component",
+ "what_it_does": "A compact WebGL2 fragment shader ('Hive') — a 20-iteration loop projects a ray direction, offsets X by `-t` (scrolling), scales XY by 0.4, then steps by `max(p.z + 6, dot(cos(p.xy), sin(p.yx/0.4)))`. Color accumulates `(cos(20*p.y/z + vec4(6,1,2,0)) + 1) * d / z / 4`, then tanh-compressed with `o*o` (squared). Rendered to a full-viewport canvas with a `<pre>` overlay for compile errors.",
+ "design_language": "Black fullscreen canvas, neon-green-on-black error overlay. The output is a scrolling hexagonal/cellular hive structure with cosine-palette color modulation along the Y axis.",
+ "aesthetic": "demoscene-style hive shader, compact one-liner",
+ "components_breakdown": [
+  "ShaderDemo (default) — React component with useEffect-driven WebGL2 setup",
+  "vertSrc — minimal passthrough vertex shader",
+  "fragSrc — GLSL ES 3.00 fragment shader with 20-iteration loop",
+  "compile/link helpers — throw-based error reporting to <pre> overlay",
+  "fsQuad helper — fullscreen quad (2 triangles, 6 vertices)"
+ ],
+ "key_features": [
+  "20-iteration raymarcher (lightest of the xordev family)",
+  "X-scroll via `p.x -= t`",
+  "XY scaling: `p.xy *= 0.4`",
+  "Step: `max(p.z + 6, dot(cos(p.xy), sin(p.yx/0.4)))`",
+  "Tanh tonemap with squared input: `tanh(o * o)`",
+  "DPR-aware resize (1–2 clamp)"
+ ],
+ "interactions": [
+  "Auto-animates via u_time",
+  "Window resize updates u_res",
+  "No user input wired"
+ ],
+ "when_to_use": [
+  "Lightweight shader background (only 20 iterations)",
+  "Hive/cellular-themed backgrounds",
+  "Reference for compact raymarching with squared tanh tonemap"
+ ],
+ "when_not_to_use": [
+  "Production needing broad GPU support — WebGL2 only",
+  "Where content needs to be readable on top"
+ ],
+ "accessibility_notes": "Canvas is decorative without `aria-hidden='true'`. No reduced-motion respect.",
+ "customization_guide": "Edit `fragSrc`. The 0.4 XY scale controls hive cell density. The `20*p.y/z` frequency in the cosine palette controls color band frequency. Reduce iterations (2e1 = 20) for more performance.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 105,
+ "tags": [
+  "shader",
+  "webgl2",
+  "glsl",
+  "raymarching",
+  "hive",
+  "demoscene",
+  "shadertoy",
+  "fullscreen",
+  "animation",
+  "background"
+ ],
+ "similar_components": [
+  "xordev/atc-shader",
+  "xordev/shield-shader",
+  "waleedkibhen/retro-grid"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [],
+  "customizable_via": [
+   "unknown"
+  ],
+  "customization_notes": "Colors are baked into the component. To recolor, read the source and modify color literals.",
+  "color_count_detected": 0
+ }
+}

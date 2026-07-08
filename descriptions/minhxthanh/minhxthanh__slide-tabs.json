@@ -1,0 +1,82 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/slide-tabs",
+ "name": "slide-tabs",
+ "slug": "slide-tabs",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__slide-tabs.tsx",
+ "url": "https://21st.dev/@thanh/components/slide-tabs",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/slide-tabs/default/preview.1749003393329.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/slide-tabs/default/video.1749003393329.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 1022,
+ "likes": 0,
+ "bookmarks": 1346,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "a pill tab bar where the cursor slides between tabs on hover",
+ "what_it_does": "Renders a horizontal pill tab bar (Home, Pricing, Features, Docs, Blog) with a black cursor pill that smoothly slides to whichever tab the mouse is currently hovering. On mouse leave, the cursor snaps back to the currently selected tab. Clicking a tab updates the selected state. Text uses mix-blend-difference so labels invert against the cursor background.",
+ "design_language": "Minimalist pill nav with a rounded-full white background, black border, and a black animated cursor pill. The mix-blend-difference on labels makes them readable against either background — a classic touch. Dark mode flips the palette (border-white, bg-neutral-800, cursor bg-white).",
+ "aesthetic": "Playful sliding-cursor tab bar with mix-blend-difference label inversion.",
+ "components_breakdown": [
+  "SlideTabs (named export) — top-level tab bar holding selected state and tabsRef array",
+  "Tab (forwardRef) — single list item that updates cursor position on mouse enter",
+  "Cursor — motion.li that animates left/width/opacity to follow the hovered or selected tab"
+ ],
+ "key_features": [
+  "Cursor pill smoothly animates left/width/opacity via framer-motion",
+  "Mouse enter a tab — cursor slides under it; mouse leave — cursor returns to selected tab",
+  "mix-blend-difference on tab labels ensures legibility against cursor background",
+  "Tabs use refs to read offsetLeft and getBoundingClientRect for cursor positioning",
+  "Dark mode support (dark:border-white, dark:bg-neutral-800, dark:bg-white cursor)",
+  "Responsive padding/font sizes (px-3 py-1.5 on mobile, px-5 py-3 on md+)"
+ ],
+ "interactions": [
+  "Hover a tab — cursor slides to it and resizes to match its width",
+  "Click a tab — selected state updates",
+  "Mouse leaves the tab bar — cursor returns to the selected tab"
+ ],
+ "when_to_use": [
+  "Marketing site primary navigation with a small number of tabs",
+  "Product or docs site navs that want a tactile sliding cursor",
+  "Portfolio sites where the mix-blend-difference aesthetic fits the brand"
+ ],
+ "when_not_to_use": [
+  "Touch-only devices — there's no hover, so the cursor stays on the selected tab",
+  "Apps without framer-motion installed",
+  "Use cases that need many tabs — the row would overflow"
+ ],
+ "accessibility_notes": "Tabs are <li> elements without role='tab' or role='tablist', no aria-selected, and no keyboard arrow-key handling. Clicking works but keyboard users cannot switch tabs. Adding proper tab semantics and arrow-key support would make this accessible.",
+ "customization_guide": "Edit the tab labels array (['Home', 'Pricing', 'Features', 'Docs', 'Blog']) to your own. The cursor animation duration is controlled by framer-motion's default spring. To make it accessible, wrap in role='tablist', give each tab role='tab', aria-selected={selected === i}, and add onKeyDown for arrow keys.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 96,
+ "tags": [
+  "tabs",
+  "navigation",
+  "navbar",
+  "hover-animation",
+  "cursor",
+  "mix-blend",
+  "framer-motion",
+  "tailwind",
+  "dark-mode",
+  "playful"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

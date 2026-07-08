@@ -1,0 +1,114 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/ethereal-ink",
+ "name": "ethereal-ink",
+ "slug": "ethereal-ink",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__ethereal-ink.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/ethereal-ink",
+ "preview_url": "https://cdn.21st.dev/dhileepkumargm/ethereal-ink/default/preview.1756396114214.png",
+ "video_url": "https://cdn.21st.dev/dhileepkumargm/ethereal-ink/default/video.1756396114214.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 21,
+ "likes": 0,
+ "bookmarks": 41,
+ "created_at": "2025-08-28T15:48:34.214262",
+ "original_prompt": null,
+ "what_it_does": "A raw-WebGL shader playground with four live-tunable sliders (Hue, Speed, Turbulence, Viscosity). The fragment shader uses an Inigo-Quilez palette, 2D value noise and self-advected fBm to simulate turbulent ink flow, with a mouse-displacement field that pushes the ink away from the cursor. A large 'Ethereal Ink' headline sits over the canvas with mix-blend-overlay, and a glass control panel anchors at the bottom center.",
+ "design_language": "Generative-ink lab aesthetic on a bg-gray-900 background: a glass control panel (bg-black/50, backdrop-blur-md, white/10 border) with cyan-accent sliders anchors the bottom, while a white/80 mix-blend-overlay headline sits over the swirling ink canvas.",
+ "aesthetic": "WebGL ink-simulation playground / generative-art tool.",
+ "components_breakdown": [
+  "ShaderComponent (default): owns the four slider state values (hue, speed, intensity, complexity) and renders ShaderCanvas + headline + control panel",
+  "useShaderAnimation (hook): compiles fragment+vertex shaders, manages WebGL state, throttled mousemove, animation loop and isWebGLSupported flag",
+  "ShaderCanvas (memoized): canvas component with inline WebGL-unsupported fallback message",
+  "ControlSlider (memoized): labeled range input with useId()-linked label",
+  "Inline GLSL: palette() (Inigo-Quilez), random(), noise(), fbm() with rotation matrix, self-advected flow field + mouse displacement"
+ ],
+ "key_features": [
+  "WebGL2 (with WebGL1 fallback) raw shader pipeline",
+  "Throttled mousemove (16ms) for performance",
+  "Self-advected fBm flow field for turbulent ink",
+  "Mouse-displacement field pushes ink away from cursor",
+  "Inigo-Quilez palette with hue shift (d.x += u_hue/360)",
+  "Inline WebGL-unsupported fallback message",
+  "useId()-linked slider labels for accessibility"
+ ],
+ "interactions": [
+  "Drag sliders to retune Hue, Speed, Turbulence, Viscosity in real time",
+  "Mouse move pushes the ink away from the cursor",
+  "Window resize updates canvas size and u_resolution"
+ ],
+ "when_to_use": [
+  "Creative-tech / generative-art playgrounds",
+  "Educational demos of fluid-simulation-style shader techniques",
+  "Backgrounds for portfolio or agency sites that want a 'live tool' feel"
+ ],
+ "when_not_to_use": [
+  "Production pages needing accessibility (canvas is decorative, sliders lack labelled units)",
+  "Mobile-first contexts where per-pixel self-advected fBm is costly",
+  "Pages where the mix-blend-overlay headline may be unreadable over certain shader states"
+ ],
+ "accessibility_notes": "Sliders use proper label htmlFor/id pairing via useId() and the panel is keyboard-operable. The canvas has no role or aria-label; the headline uses mix-blend-overlay which may reduce contrast over certain shader states.",
+ "customization_guide": "Swap the fragmentShader string for a different generative pattern while keeping the uniform names (u_hue, u_speed, u_intensity, u_complexity, u_time, u_mouse, u_resolution). Add or remove ControlSlider entries to match your uniform set.",
+ "dependencies": {
+  "runtime": [
+   "react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 334,
+ "tags": [
+  "background-effect",
+  "shader",
+  "webgl",
+  "interactive",
+  "control-panel",
+  "ink",
+  "fluid",
+  "generative-art",
+  "noise",
+  "dark-mode"
+ ],
+ "similar_components": [
+  "dhileepkumargm/interactive-shader",
+  "dhileepkumargm/liquid-crystal",
+  "dhileepkumargm/aura-core"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "vec3(0.5,0.5,0.5)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(0.8,0.9,0.3)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   },
+   {
+    "value": "vec3(1.0,1.0,0.5)",
+    "format": "glsl-vec3",
+    "role": "shader-color"
+   }
+  ],
+  "customizable_via": [
+   "tailwind-classes",
+   "shader-uniforms"
+  ],
+  "customization_notes": "Uses GLSL vec3 colors in shader code. Modify the vec3() values in the fragment/vertex shader source.",
+  "color_count_detected": 3
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "uid": "maxim.bort.devel/components/maxim.bort.devel/truncating-navbar",
+ "name": "truncating-navbar",
+ "slug": "truncating-navbar",
+ "author": "maxim.bort.devel",
+ "source_path": "components/maxim.bort.devel/maxim.bort.devel__truncating-navbar.tsx",
+ "url": "https://21st.dev/@maxim.bort.devel/components/truncating-navbar",
+ "preview_url": "https://cdn.21st.dev/maxim.bort.devel/truncating-navbar/default/preview.1755260100000.png",
+ "video_url": "https://cdn.21st.dev/maxim.bort.devel/truncating-navbar/default/video.1755260100000.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 178,
+ "likes": 0,
+ "bookmarks": 289,
+ "created_at": "2025-08-15T11:45:00.000000",
+ "original_prompt": null,
+ "what_it_does": "Renders a responsive navbar that truncates its desktop route list when the viewport shrinks below desktopThreshold (default 910px), collapsing into a hamburger menu on mobile. Includes a search button with a configurable keyboard shortcut (default Cmd/Ctrl+K), a scroll-aware background, and a hover-truncated logo+appName combo.",
+ "design_language": "Modern dark navbar: dark background (#151419 scrolled, transparent at top), muted gray text (#aaa default), white hover text, hover background (#23232c), and a search button with rounded outline (#403d4d border). Mobile menu uses #111014 background.",
+ "aesthetic": "truncating navbar with search shortcut and mobile hamburger",
+ "components_breakdown": [
+  "TruncatingNavbar (named export) — main navbar with logo, truncating route list, search button, and mobile menu",
+  "Mobile menu — hamburger-triggered dropdown with route links",
+  "Search button — calls onOpenSearch and supports Cmd/Ctrl+shortcutKey keyboard trigger",
+  "Logo — icon + appName, hover truncates appName for an animated reveal"
+ ],
+ "key_features": [
+  "Truncates desktop routes below desktopThreshold (910px) — collapses into mobile menu",
+  "Scroll-aware background change via scroll listener",
+  "Cmd/Ctrl+shortcutKey (default K) triggers onShortcut or onOpenSearch",
+  "Mobile hamburger menu with body scroll lock when open",
+  "Hover-truncated logo+appName combo (appName width animates)",
+  "Customizable colors for text, hover, search button, mobile menu, logo",
+  "External link support via external flag on RouteItem"
+ ],
+ "interactions": [
+  "Click a route to navigate (or external link to open in new tab)",
+  "Click the search button to fire onOpenSearch",
+  "Press Cmd/Ctrl+K (or shortcutKey) to fire onShortcut",
+  "Scroll the page to toggle the navbar background",
+  "Resize the window to switch between desktop and mobile layouts",
+  "Click the hamburger to open/close the mobile menu",
+  "Hover the logo to truncate the appName"
+ ],
+ "when_to_use": [
+  "Apps with many routes that need graceful truncation",
+  "Sites with a global Cmd+K search shortcut",
+  "Marketing or docs sites with a dark navbar aesthetic",
+  "Responsive apps needing a hamburger fallback"
+ ],
+ "when_not_to_use": [
+  "Simple sites with 3–4 routes that always fit",
+  "Apps with a light-themed navbar (defaults are dark)",
+  "Pages where a hamburger menu is unnecessary"
+ ],
+ "accessibility_notes": "Routes are <a> elements with proper hrefs. The hamburger button should have aria-expanded and aria-controls for screen readers (verify in implementation). The keyboard shortcut listens on window keydown — consider also exposing a visible button.",
+ "customization_guide": "Pass icon, appName, routes (array of { name, link, external? }). Set homeRoute, scrolledBg, outlineColor, mobileBg, shortcutKey, fontSize, desktopThreshold, and the many color props. Wire onShortcut and onOpenSearch for search behavior.",
+ "dependencies": {
+  "runtime": [
+   "react-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 504,
+ "tags": [
+  "navbar",
+  "responsive",
+  "truncating",
+  "mobile-menu",
+  "search-shortcut",
+  "dark-mode",
+  "themeable",
+  "react-icons",
+  "scroll-aware"
+ ],
+ "similar_components": [
+  "mdafsarx/future-navbar",
+  "mdafsarx/hover-footer"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

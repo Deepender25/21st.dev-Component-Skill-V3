@@ -1,0 +1,100 @@
+{
+ "uid": "21stdev/21stdev/user-message",
+ "name": "UserMessage",
+ "slug": "user-message",
+ "author": "21stdev",
+ "source_path": "components/21stdev/21stdev__user-message.tsx",
+ "url": "https://21st.dev/@21st.dev/components/user-message",
+ "preview_url": "https://cdn.21st.dev/21st.dev/user-message/default/preview.1777388656872.png",
+ "video_url": "https://cdn.21st.dev/21st.dev/user-message/default/video.1777388656872.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 9,
+ "created_at": "2026-04-28T15:04:15.734262",
+ "original_prompt": "Right-aligned user chat bubble. Renders text, image previews, and non-image file attachments from a UIMessage payload. Self-contained port from 21st.dev Agent Elements.",
+ "what_it_does": "Renders a right-aligned user chat bubble from a UIMessage payload. Parses message.parts for text, image (url/image fields), data-image (data.url), and file parts (image or non-image), plus experimental_attachments. Renders image previews (max 184×120, optional click-to-lightbox), non-image file attachments via FileAttachment (with icon + size), and a neutral-900/white text bubble (inverted in dark mode). Returns null if there's no text, images, or files.",
+ "design_language": "Right-aligned chat bubble in the iMessage/WhatsApp idiom: neutral-900 text on neutral-50 background (inverted in dark mode), 2xl corner radius, max-w calc(95%-40px) with a 70px left margin. Image previews have a 1.5px neutral-100/800 padding wrapper. File attachments delegate to FileAttachment for the chip aesthetic.",
+ "aesthetic": "Right-aligned user chat bubble with image and file previews.",
+ "components_breakdown": [
+  "UserMessage: top-level user bubble rendering text, images, and files from a UIMessage",
+  "isTextPart: type guard for text parts",
+  "getImageUrlFromPart: extracts image URL from image/data-image/file parts",
+  "getFileFromPart: extracts non-image filename + size from file parts",
+  "FileAttachment (imported): renders non-image file chips"
+ ],
+ "key_features": [
+  "Parses UIMessage.parts for text, image, data-image, and file parts",
+  "Handles experimental_attachments (image content type)",
+  "Image previews capped at 184×120 with object-cover",
+  "Optional click-to-lightbox via enableImagePreview + onImageClick",
+  "Non-image files rendered via FileAttachment (icon + size)",
+  "Inverted dark-mode bubble (neutral-100 text on neutral-900 bg)",
+  "Returns null when message has no text/images/files"
+ ],
+ "interactions": [
+  "Click an image preview to fire onImageClick (when enableImagePreview is true)",
+  "Hover FileAttachment chips to reveal their remove button (delegated)"
+ ],
+ "when_to_use": [
+  "Rendering user messages in a Vercel AI SDK / UIMessage-based chat",
+  "Apps that need to display image + file + text in one user bubble",
+  "Anywhere you want a right-aligned inverted user bubble"
+ ],
+ "when_not_to_use": [
+  "Non-UIMessage data shapes (the parser is tightly coupled to UIMessage parts)",
+  "Apps that don't want image previews (pass enableImagePreview=false)",
+  "Apps not using the @/components/ui/file-attachment path"
+ ],
+ "accessibility_notes": "Image alt text is \"attachment\" (not very descriptive). Text bubble is wrapped in a <p> with whitespace-pre-wrap. FileAttachment remove buttons are hover-only (delegated limitation). No role for the bubble container.",
+ "customization_guide": "Pass a UIMessage (with parts and optional experimental_attachments), enableImagePreview boolean, and onImageClick callback. The text bubble max-w and 70px left margin are hardcoded. To restyle, edit the utility classes; to support more part types, extend getImageUrlFromPart and getFileFromPart.",
+ "dependencies": {
+  "runtime": [
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 168,
+ "tags": [
+  "chat-bubble",
+  "user-message",
+  "ai-agent",
+  "image-preview",
+  "file-attachment",
+  "uimessage",
+  "tailwind",
+  "dark-mode",
+  "shadcn",
+  "minimalist"
+ ],
+ "similar_components": [
+  "21stdev/agent-chat",
+  "21stdev/file-attachment",
+  "21stdev/markdown"
+ ],
+ "variants": [
+  {
+   "uid": "21stdev/21stdev__user-message__with-image",
+   "author": "21stdev",
+   "name": "UserMessage",
+   "slug": "user-message",
+   "url": "https://21st.dev/@21st.dev/components/user-message/with-image",
+   "downloads": 0,
+   "likes": 0,
+   "bookmarks": 8
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 2
+}

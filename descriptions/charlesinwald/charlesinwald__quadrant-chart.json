@@ -1,0 +1,87 @@
+{
+ "uid": "charlesinwald/components/charlesinwald/quadrant-chart",
+ "name": "quadrant-chart",
+ "slug": "quadrant-chart",
+ "author": "charlesinwald",
+ "source_path": "components/charlesinwald/charlesinwald__quadrant-chart.tsx",
+ "url": "https://21st.dev/@charlesinwald/components/quadrant-chart",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a 2×2 quadrant chart (Priority vs Effort) where each item is plotted as a black circle. Axes are drawn as crosshair lines with arrowheads at all four ends, and hovering a circle shows a tooltip with the item's label and description. The chart is responsive via a ResizeObserver and includes a legend on the right side.",
+ "design_language": "Editorial scatter-quadrant — pure black strokes and fills on white, bold axis labels (Priority / Effort), and a clean legend with circular swatches. The hover tooltip uses a bordered white card with dark mode support (dark:border-gray-700 dark:bg-black).",
+ "aesthetic": "Minimalist black-and-white priority/effort quadrant chart",
+ "components_breakdown": [
+  "Component (named export, default export): top-level chart that renders the SVG axes, items, tooltip, and legend",
+  "QuadrantItem interface: id, x (effort 0-1), y (priority 0-1), label, optional description",
+  "mapX / mapY: convert 0-1 normalized coordinates to SVG pixel coordinates with MARGIN padding",
+  "ResizeObserver effect: keeps the chart sized to its container with configurable aspectRatio and minHeight",
+  "Hover state: hovered item + tooltipPos drive a positioned tooltip div"
+ ],
+ "key_features": [
+  "Responsive sizing via ResizeObserver with configurable aspectRatio (default 2) and minHeight",
+  "Crosshair axes with arrowheads at all four ends",
+  "Bold axis labels (Priority on Y, Effort on X)",
+  "Per-item hover tooltip with label and description",
+  "Legend on the right side with circular swatches",
+  "Dark mode support on the tooltip (dark:border-gray-700 dark:bg-black)",
+  "Hover scale (1.1) and drop shadow on circles"
+ ],
+ "interactions": [
+  "Hover circle: shows tooltip with label and description, circle scales to 1.1",
+  "Mouse leave circle: hides tooltip",
+  "Resize window: chart re-measures and re-renders"
+ ],
+ "when_to_use": [
+  "Product roadmap planning (impact vs effort matrix)",
+  "Task prioritization dashboards (priority vs complexity)",
+  "Strategy decks visualizing 2D tradeoffs"
+ ],
+ "when_not_to_use": [
+  "Charts with more than 2 dimensions (this is strictly 2-axis)",
+  "Apps that need drag-to-reposition items (no drag handler)",
+  "Dense datasets with hundreds of items (no collision avoidance)"
+ ],
+ "accessibility_notes": "The chart is purely visual — items are SVG circles with no role, aria-label, or keyboard focus. Screen readers get nothing useful. Add aria-labels per circle and a tabular data fallback for accessibility.",
+ "customization_guide": "Pass an items array of {id, x, y, label, description}, plus optional aspectRatio and minHeight. The MARGIN (100) and CIRCLE_RADIUS (24) are hard-coded constants — edit them to change padding or dot size. The legend width estimate (220) may need adjustment if labels are long.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 200,
+ "tags": [
+  "chart",
+  "quadrant",
+  "scatter",
+  "svg",
+  "priority",
+  "effort",
+  "matrix",
+  "visualization",
+  "dashboard",
+  "tailwind",
+  "responsive"
+ ],
+ "similar_components": [
+  "recharts/scatter-chart",
+  "nivo/scatterplot"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

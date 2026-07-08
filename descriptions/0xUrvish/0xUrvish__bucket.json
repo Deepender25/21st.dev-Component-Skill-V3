@@ -1,0 +1,94 @@
+{
+ "uid": "0xUrvish/components/0xUrvish/bucket",
+ "name": "bucket",
+ "slug": "bucket",
+ "author": "0xUrvish",
+ "source_path": "components/0xUrvish/0xUrvish__bucket.tsx",
+ "url": "https://21st.dev/@0xUrvish/components/bucket",
+ "preview_url": "https://cdn.21st.dev/larsen66/bucket/default/preview.1773296154509.png",
+ "video_url": "https://cdn.21st.dev/larsen66/bucket/demos/default/video-smart.1773300278668.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 60,
+ "likes": 0,
+ "bookmarks": 516,
+ "created_at": "2026-03-11T23:43:53.013599",
+ "original_prompt": "An animated file bucket component with drag interactions.",
+ "what_it_does": "Renders a 3D-looking file bucket drawn as a complex inline SVG with figma-exported filters, shadows, and an angled rim. Four feature chips (Production Ready, Fluid Motion, Accessible, Modern Design) cycle automatically every 2 seconds; each chip animates from above the bucket down into its opening with a spring drop, scale, and fade, then exits below. Uses a useIsMobile hook to adjust the drop distance.",
+ "design_language": "Hyperrealist 3D object aesthetic — the bucket is a hand-tuned SVG with linear gradients, inner shadows, and backdrop-blur filters exported from Figma. Chips are flat modern SaaS pills that contrast against the rendered 3D shape. The overall effect is the 'physical object on a digital canvas' look popularized by Arc and Apple marketing pages.",
+ "aesthetic": "Playful 3D-rendered file bucket with falling SaaS chips.",
+ "components_breakdown": [
+  "Bucket: default export; renders the SVG bucket and cycles chips via setInterval",
+  "INITIAL_CHIPS: static data array of four chips (id, title, description, icon)",
+  "useIsMobile: external hook controlling drop distance",
+  "inline SVG: ~700 lines of Figma-exported paths, filters, gradients, clip paths"
+ ],
+ "key_features": [
+  "Auto-rotating chip queue every 2 seconds (no user interaction needed)",
+  "Spring-animated chip drop with scale (0.8 to 1.25) and y-axis translation",
+  "Responsive drop distance via useIsMobile (-100 desktop, -70 mobile)",
+  "Layered SVG with foreignObject backdrop-blur for glassy inner surfaces",
+  "AnimatePresence popLayout for clean enter/exit of chips",
+  "Chips rendered above the SVG with the SVG front layer appearing on top"
+ ],
+ "interactions": [
+  "Auto-advance: chips cycle every 2 seconds (no manual control)",
+  "No drag interaction despite the original_prompt mentioning it"
+ ],
+ "when_to_use": [
+  "Hero or feature highlight sections that need a memorable 3D object",
+  "Marketing pages themed around drops, buckets, or collections",
+  "Loading or onboarding states where rotating value props keep attention",
+  "Showcases where the visual itself is the brand statement"
+ ],
+ "when_not_to_use": [
+  "Performance-sensitive pages (the inline SVG is ~700 lines and runs backdrop-filter)",
+  "Sections where the chip content needs to be interactive or selectable",
+  "Anywhere the auto-advance would distract from surrounding content",
+  "Apps needing drag-and-drop file uploads (this is purely decorative)"
+ ],
+ "accessibility_notes": "Chips are decorative motion.div elements with no semantic role, no aria-live, and the SVG bucket has no label. The component is essentially an animated decoration with no keyboard interaction. Screen readers will get little useful content.",
+ "customization_guide": "Edit INITIAL_CHIPS to change the four rotating chips (title, description, icon). Adjust the 2000ms setInterval for pacing. The SVG bucket geometry is hard-coded and not parametric — recoloring requires editing fill/fillOpacity attributes inside the many filter and path defs. Mobile/desktop drop distances are tuned via the isMobile ternary.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react",
+   "@hugeicons/react",
+   "@hugeicons/core-free-icons"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 948,
+ "tags": [
+  "bucket",
+  "3d-object",
+  "svg",
+  "auto-play",
+  "marketing",
+  "framer-motion",
+  "spring",
+  "drop-animation",
+  "hugeicons",
+  "lucide",
+  "figma-export",
+  "react",
+  "tailwind"
+ ],
+ "similar_components": [
+  "0xUrvish/folder-interaction",
+  "0xUrvish/list-item",
+  "0xUrvish/animated-collection"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

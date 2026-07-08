@@ -1,0 +1,92 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/reorderable-table",
+ "name": "reorderable-table",
+ "slug": "reorderable-table",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__reorderable-table.tsx",
+ "url": "https://21st.dev/@ruixenui/components/reorderable-table",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/reorderable-table/default/preview.1757275090196.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-07T19:58:14.871885",
+ "original_prompt": null,
+ "what_it_does": "A data table with drag-and-drop column reordering, a Columns popover to show/hide individual columns, an accessible 'move left/right' button pair per header, full-text search across rows, a sticky header/footer, and localStorage persistence for column order and visibility. The footer aggregates the total balance of the filtered rows.",
+ "design_language": "Dense admin data table — sticky header with backdrop-blur, draggable column headers with chevron-left/right buttons, Columns popover with checkbox toggles, semantic status pills (green Active / slate Inactive / red Suspended), and a sticky footer showing 'Total (N rows)' and the summed balance.",
+ "aesthetic": "Admin dashboard data table, configurable columns, financial/contact list.",
+ "components_breakdown": [
+  "Toolbar — search Input + Clear button + Columns popover + reset",
+  "Sticky Header — draggable TableHead cells with left/right move buttons",
+  "Body — filtered rows with status pills and formatted balance ($)",
+  "Sticky Footer — total label + sum of visible balance column",
+  "Columns Popover — checkbox list with Reset and 'Bring visible front' actions"
+ ],
+ "key_features": [
+  "HTML5 drag-and-drop column reordering (with text/plain dataTransfer fallback)",
+  "Accessible move-left/move-right buttons per column header",
+  "Column show/hide via Columns popover (checkboxes)",
+  "Full-text search across name/email/role/location/status",
+  "Sticky header (bg-background/90 backdrop-blur) and sticky footer",
+  "localStorage persistence for column order and visibility (LS_ORDER / LS_VISIBLE)",
+  "Status pill renderer with semantic colours per status",
+  "Reset layout button clears both localStorage keys",
+  "Footer dynamically sums balance when visible"
+ ],
+ "interactions": [
+  "Drag a column header to reorder",
+  "Click chevron-left/right to move a column accessibly",
+  "Open the Columns popover and toggle checkboxes to show/hide columns",
+  "Type in the search box to filter rows (Clear to reset)",
+  "Click Reset in the popover to restore default layout"
+ ],
+ "when_to_use": [
+  "Admin / CRM tables where users customize their column layout",
+  "Financial / contact lists needing per-user column preferences",
+  "Data-heavy dashboards where column reordering and search are essential"
+ ],
+ "when_not_to_use": [
+  "Mobile UIs (drag-and-drop and sticky header/footer are awkward on touch)",
+  "Apps where SSR is critical — the component reads localStorage in useState initialiser"
+ ],
+ "accessibility_notes": "Move buttons have aria-labels ('Move X left/right'), checkboxes are wrapped in <label>, and the table uses semantic shadcn Table primitives. Drag-and-drop is mouse-only — the move buttons provide a keyboard alternative. The localStorage read in useState will throw on SSR if window is undefined — guard for SSR.",
+ "customization_guide": "Replace defaultRows and defaultColumns with your data; the columnKeys derivation is automatic. The localStorage keys are constants (LS_ORDER, LS_VISIBLE) — namespace them per-table if you use multiple instances. Add more column renderers by extending the per-key switch in the body map.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 310,
+ "tags": [
+  "table",
+  "reorderable",
+  "drag-and-drop",
+  "columns",
+  "search",
+  "shadcn",
+  "tailwind",
+  "lucide-react",
+  "dashboard",
+  "localStorage"
+ ],
+ "similar_components": [
+  "ruixen.ui/comparison-table",
+  "ruixen.ui/contributors-overview-table",
+  "ruixen.ui/fixed-header-footer-table"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,83 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/confetti-button",
+ "name": "confetti-button",
+ "slug": "confetti-button",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__confetti-button.tsx",
+ "url": "https://21st.dev/@ruixenui/components/confetti-button",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/confetti-button/default/preview.1759045447240.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/confetti-button/default/video.1759045447240.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 19,
+ "likes": 0,
+ "bookmarks": 85,
+ "created_at": "2025-09-28T07:44:12.433651",
+ "original_prompt": "A button that fires a confetti burst on click. 20 particles in 5 colors (yellow, green, blue, pink, orange) shoot upward and outward from the bottom-center of the button, scaling down and fading over 0.8s. Particles are random rotations and positions. Uses framer-motion AnimatePresence and cleans up after 800ms.",
+ "what_it_does": "A shadcn Button that fires a 20-particle confetti burst on click. Particles spawn at the bottom-center of the button (left = buttonWidth/2) in five colors (yellow, green, blue, pink, orange), each with a random initial rotation. On click, fireConfetti generates 20 particles, calls the onClick prop, and clears them after 800ms. Each particle animates via framer-motion to a random x/y offset (±50px horizontal, -100px vertical), scale 0 and opacity 0 over 0.8s ease-out.",
+ "design_language": "Tiny 2×2 rounded-full particles in a saturated 5-color palette (#facc15, #22c55e, #3b82f6, #f472b6, #f97316). The button is a standard shadcn Button with overflow-hidden. Particles render in an AnimatePresence sibling layer positioned absolutely.",
+ "aesthetic": "Confetti burst button with 20 random particles",
+ "components_breakdown": [
+  "ConfettiButton (default export): relative inline-block wrapper with Button + AnimatePresence",
+  "Button: shadcn Button with ref to measure width, onClick fires confetti",
+  "Particle layer: AnimatePresence rendering motion.div particles",
+  "fireConfetti: generates 20 particles with random rotate + color, clears after 800ms"
+ ],
+ "key_features": [
+  "20 particles per burst",
+  "5-color palette (yellow, green, blue, pink, orange)",
+  "Random horizontal spread (±50px) and upward vertical (-100px)",
+  "Scale 1→0 and opacity 1→0 over 0.8s ease-out",
+  "Button width measured via ref + useEffect for centered spawn",
+  "Particles cleared after 800ms via setTimeout",
+  "Calls optional onClick prop alongside the burst"
+ ],
+ "interactions": [
+  "Click button: fires 20-particle confetti burst and invokes onClick",
+  "Particles animate out and are removed after 800ms"
+ ],
+ "when_to_use": [
+  "Submit / success buttons that deserve a celebratory micro-interaction",
+  "Form completion or achievement unlock moments",
+  "Playful CTA buttons in marketing contexts"
+ ],
+ "when_not_to_use": [
+  "Frequently-clicked buttons — the 800ms cleanup could stack bursts",
+  "Enterprise/serious UIs where confetti would feel out of place",
+  "Accessibility-strict contexts — particles are decorative and add motion"
+ ],
+ "accessibility_notes": "The button is a real shadcn Button with text label, so it's keyboard accessible. The confetti particles are decorative motion divs without aria-hidden. The animation has no prefers-reduced-motion guard, so users with that preference will still see bursts.",
+ "customization_guide": "Pass label, onClick and className props. The particle count (20), colors array, spread ranges (±50 horizontal, -100 vertical) and duration (0.8s) are all hardcoded in fireConfetti and the motion.div animate props — edit there to tune. The button uses overflow-hidden so particles only show within the button bounds — change to overflow-visible for a full burst.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 79,
+ "tags": [
+  "button",
+  "confetti",
+  "framer-motion",
+  "shadcn",
+  "celebration",
+  "particles",
+  "micro-interaction",
+  "playful",
+  "cta",
+  "success"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

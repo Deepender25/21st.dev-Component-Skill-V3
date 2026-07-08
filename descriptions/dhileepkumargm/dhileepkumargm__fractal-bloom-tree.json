@@ -1,0 +1,88 @@
+{
+ "uid": "dhileepkumargm/components/dhileepkumargm/fractal-bloom-tree",
+ "name": "fractal-bloom-tree",
+ "slug": "fractal-bloom-tree",
+ "author": "dhileepkumargm",
+ "source_path": "components/dhileepkumargm/dhileepkumargm__fractal-bloom-tree.tsx",
+ "url": "https://21st.dev/@dhiluxui/components/fractal-bloom-tree",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "blocks",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-25T09:56:46.417525",
+ "original_prompt": null,
+ "what_it_does": "Hero section with a 2D canvas that recursively draws a fractal tree growing from the bottom center, with the visible depth animating from 0 to 9 over time. Each branch's angle is offset by cursor proximity within half the screen height, making the tree lean away from the cursor. Overlay content (badge, headline, paragraph, button) fades up in a staggered sequence with a 1.5s delay to let the tree grow first.",
+ "design_language": "Generative botanical aesthetic on a #020617 backdrop with white tree branches whose opacity and line width taper by depth. The fractal recursion uses ±π/10 branching angles plus a cursor-influenced offset (π/8 * mouseEffect), and the trail decay (rgba(2,6,23,0.2) fill) gives the growth a phosphorescent quality. Overlay uses a slate-tinted glassmorphic badge and clip-text gradient headline.",
+ "aesthetic": "Generative fractal-tree hero with cursor-biased branching and growth animation.",
+ "components_breakdown": [
+  "FractalBloomCanvas — full-bleed 2D canvas that recursively draws a fractal tree, animates depth 0->9, applies cursor angle offset, and uses trail decay",
+  "FractalBloomHero — top-level section composing the canvas, a bottom gradient scrim, and staggered overlay content"
+ ],
+ "key_features": [
+  "Recursive fractal tree with max depth 9, branch length * 0.8 per level",
+  "Animated growth via currentDepth += 0.03 per frame up to maxDepth 9",
+  "Cursor-proximity angle offset: (π/8) * (1 - distToMouse / (canvas.height/2))",
+  "Per-depth tapering opacity (1 - depth/maxDepth) * 0.8 and line width",
+  "Trail decay via rgba(2,6,23,0.2) fill each frame for phosphorescent growth",
+  "Staggered framer-motion fade-up with 1.5s base delay to let the tree grow first"
+ ],
+ "interactions": [
+  "Mousemove biases the branching angle, leaning the tree away from the cursor",
+  "Window resize updates canvas dimensions",
+  "Button hover transitions background from white to gray-200"
+ ],
+ "when_to_use": [
+  "Developer-tool or generative-art product heroes wanting a botanical motif",
+  "Conference or community site heroes with a 'growth' theme",
+  "AI/ML platform landing pages emphasizing organic evolution",
+  "Dark-mode marketing pages with a generative centerpiece"
+ ],
+ "when_not_to_use": [
+  "Mobile or low-end devices — recursive fractal drawing per frame is expensive",
+  "Brands whose palette clashes with the white-on-dark-blue tree",
+  "Pages where the headline must dominate without visual competition"
+ ],
+ "accessibility_notes": "The canvas is decorative without role or label; overlay uses semantic h1/p/button markup. The animation cannot be paused and prefers-reduced-motion is not honored.",
+ "customization_guide": "Max depth (9), branch angle (π/10), length decay (0.8), growth rate (0.03) and trail alpha (0.2) are inline constants in FractalBloomCanvas. Overlay badge/headline/description/button copy are inline JSX. To respect reduced motion, gate the rAF loop on a matchMedia check.",
+ "dependencies": {
+  "runtime": [
+   "react",
+   "framer-motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 155,
+ "tags": [
+  "hero",
+  "fractal",
+  "tree",
+  "canvas",
+  "generative",
+  "interactive",
+  "framer-motion",
+  "dark-mode",
+  "marketing",
+  "botanical"
+ ],
+ "similar_components": [
+  "dhileepkumargm/hyperdrive-hero",
+  "dhileepkumargm/aether-flow-hero",
+  "dhileepkumargm/particle-text-canvas"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,91 @@
+{
+ "uid": "KarrixLee/components/KarrixLee/unsave-popup",
+ "name": "unsave-popup",
+ "slug": "unsave-popup",
+ "author": "KarrixLee",
+ "source_path": "components/KarrixLee/KarrixLee__unsave-popup.tsx",
+ "url": "https://21st.dev/@KarrixLee/components/unsave-popup",
+ "preview_url": null,
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": null,
+ "original_prompt": null,
+ "what_it_does": "Renders a fixed-bottom-center popup that warns the user about unsaved changes and offers Save / Reset actions. The popup slides up via spring animation when `show` is true, displays a loading spinner while saving, and shakes violently (with a blur filter) when a `shouldBlockFn` returns true — e.g. when the user tries to leave with unsaved changes. Supports both a default button layout and a compound-component API for full customization.",
+ "design_language": "Calm shadcn-style notification bar (white card, gray border, soft shadow) that erupts into a violent multi-keyframe shake + blur animation when triggered. The shake uses 11 keyframes across both x and y plus a blur filter ramping from 0px to 3px and back.",
+ "aesthetic": "Unsaved-changes warning popup with a dramatic shake-and-blur alert animation.",
+ "components_breakdown": [
+  "UnsavePopup — memoized main component that owns show state, loading state, and the shake animation",
+  "UnsavePopupDescription — memoized compound component for the popup's text/description area",
+  "UnsavePopupAction — memoized compound Save button with built-in loading spinner (Loader2)",
+  "UnsavePopupDismiss — memoized compound ghost Dismiss button",
+  "Default buttons — fallback Reset + Save (with Save icon) when no compound children are passed"
+ ],
+ "key_features": [
+  "Spring-based slide-up entrance and exit via AnimatePresence",
+  "11-keyframe x/y shake with simultaneous blur filter ramp (0px → 3px → 0px) for an aggressive alert",
+  "Async Save handler with loading state and Loader2 spinner overlay",
+  "Two composition modes: default (Reset + Save buttons) or custom (UnsavePopupDescription + Action + Dismiss compound components)",
+  "Validation: throws if compound children are used incompletely (must use all three)",
+  "shouldBlockFn callback triggers the shake animation when it returns true",
+  "Fixed position bottom-center with z-50"
+ ],
+ "interactions": [
+  "Show prop toggles the popup's visibility with slide-up animation",
+  "Click Save to fire the async onSave handler with loading state",
+  "Click Reset to fire onReset",
+  "shouldBlockFn returning true triggers the shake-and-blur alert animation",
+  "Compound components let you swap in your own description, action, and dismiss UI"
+ ],
+ "when_to_use": [
+  "Forms with unsaved changes that need a sticky warning bar at the bottom",
+  "Onboarding flows where leaving the page would lose progress",
+  "Settings panels with autosave or manual save confirmation",
+  "Apps that want to draw urgent attention to unsaved state via a shake animation"
+ ],
+ "when_not_to_use": [
+  "Apps without motion / framer-motion installed",
+  "Use cases needing server-side validation (only client-side shouldBlockFn is supported)",
+  "Accessibility-critical alert contexts where motion alone conveys urgency — pair with aria-live"
+ ],
+ "accessibility_notes": "The popup uses motion.div for entrance/exit but the shake animation has no `prefers-reduced-motion` opt-out. The default buttons use shadcn Button semantics. The shake conveys urgency visually only — authors should add an aria-live region announcing 'You have unsaved changes' for screen-reader users.",
+ "customization_guide": "Pass `show`, `onSave`, `onReset`, `shouldBlockFn`, and `className` props for the default mode. For full custom layout, pass `UnsavePopupDescription`, `UnsavePopupAction`, and `UnsavePopupDismiss` as children (all three are required together). Edit the shakeAnimation keyframes inside the component to tune the alert intensity.",
+ "dependencies": {
+  "runtime": [
+   "motion",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 238,
+ "tags": [
+  "popup",
+  "notification",
+  "unsaved-changes",
+  "shake",
+  "alert",
+  "shadcn",
+  "motion",
+  "form",
+  "warning",
+  "compound-components"
+ ],
+ "similar_components": [
+  "KarrixLee/info-card/simple"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

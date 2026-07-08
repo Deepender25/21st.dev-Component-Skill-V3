@@ -1,0 +1,93 @@
+{
+ "uid": "dev.shejanmahamud/components/dev.shejanmahamud/feedback-widget",
+ "name": "feedback-widget",
+ "slug": "feedback-widget",
+ "author": "dev.shejanmahamud",
+ "source_path": "components/dev.shejanmahamud/dev.shejanmahamud__feedback-widget.tsx",
+ "url": "https://21st.dev/@jolyui/components/feedback-widget",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 15,
+ "likes": 0,
+ "bookmarks": 123,
+ "created_at": "2026-01-02T18:45:31.415869",
+ "original_prompt": "A feedback widget with emoji ratings and a text area inspired from Vercel.",
+ "what_it_does": "A Vercel-style feedback pill that starts collapsed as a single row with a label and four emoji-based rating buttons. Selecting a rating expands the pill into a rounded card with a Markdown-capable textarea (with a live Preview/Edit toggle) and a Send button. Submission is async with a spinner state and the widget collapses back to the pill once sent.",
+ "design_language": "Minimalist Swiss white card aesthetic with a dark-mode counterpart using zinc tones and subtle backdrop shadows. Pill-to-card morphing is choreographed with framer-motion layout animations, spring physics, and blur/opacity/height tweens for a tactile Vercel-grade feel.",
+ "aesthetic": "Vercel-inspired product UI, calm monochrome with a single blue accent.",
+ "components_breakdown": [
+  "FeedbackWidget — main exported component managing rating, feedback text, preview/submit state",
+  "EMOJIS — constant array of four inline SVG rating icons (terrible/bad/okay/amazing) with labels",
+  "ToggleGroup.Root (Radix) — accessible single-select rating control",
+  "motion.textarea / motion.div — animated editor ↔ preview swap with AnimatePresence",
+  "ReactMarkdown renderer — Markdown preview of the feedback text"
+ ],
+ "key_features": [
+  "Four-emoji inline rating selector with shared layoutId highlight that animates between options",
+  "Expands from pill to card via framer-motion layout + spring transition",
+  "Markdown editing with live Preview/Edit toggle and animated swap",
+  "Async submission with disabled button + rotating spinner",
+  "Dark mode via Tailwind dark: variants",
+  "Auto-focuses textarea on expansion"
+ ],
+ "interactions": [
+  "Click an emoji to select rating — pill morphs into card with height/blur/scale animation",
+  "Click Preview/Edit to toggle between rendered Markdown and raw textarea",
+  "Click Send Feedback to submit (disabled when textarea is empty)",
+  "Click the same emoji again to deselect and collapse back to pill",
+  "Hover states on emoji buttons, textarea focus ring, button active scale"
+ ],
+ "when_to_use": [
+  "Docs sites or product surfaces asking 'Was this helpful?' inline",
+  "In-app feedback prompts where a full modal feels too heavy",
+  "SaaS marketing pages wanting a lightweight rating + free-text combo",
+  "Devtool or dashboard footers collecting qualitative feedback"
+ ],
+ "when_not_to_use": [
+  "Long-form surveys needing many questions or structured fields",
+  "Public-facing review systems where anonymity or moderation matters",
+  "Embeds where Markdown support is overkill or confusing to users"
+ ],
+ "accessibility_notes": "Uses Radix ToggleGroup for keyboard-arrowable, roled rating selection and focus-visible rings on buttons. Emoji buttons expose title attributes for tooltips but lack explicit aria-label/aria-pressed; the textarea relies on placeholder text without a visible label association.",
+ "customization_guide": "Tweak the EMOJIS constant to swap rating icons and labels, and pass label/placeholder props for the prompt and textarea. The onSubmit callback receives {rating, feedback}; restructure the card container if you need multi-question forms or different field types.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-toggle-group",
+   "motion",
+   "react-markdown"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 356,
+ "tags": [
+  "feedback",
+  "rating",
+  "emoji",
+  "markdown",
+  "toggle-group",
+  "framer-motion",
+  "radix-ui",
+  "pill",
+  "card",
+  "dark-mode",
+  "saas",
+  "vercel-style",
+  "minimalist",
+  "form"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

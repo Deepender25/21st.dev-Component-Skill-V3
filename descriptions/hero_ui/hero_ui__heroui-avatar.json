@@ -1,0 +1,151 @@
+{
+ "uid": "hero_ui/hero_ui/heroui-avatar",
+ "name": "Avatar",
+ "slug": "heroui-avatar",
+ "author": "hero_ui",
+ "source_path": "components/hero_ui/hero_ui__heroui-avatar.tsx",
+ "url": "https://21st.dev/@hero_ui/components/heroui-avatar",
+ "preview_url": "https://cdn.21st.dev/reapollo/heroui-avatar/default/preview.1780252844076.png",
+ "video_url": "https://cdn.21st.dev/reapollo/heroui-avatar/default/video.1780252844076.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 3,
+ "likes": 0,
+ "bookmarks": 12,
+ "created_at": "2026-05-31T18:41:20.446888",
+ "original_prompt": "Display user profile images with customizable fallback content.",
+ "what_it_does": "Self-contained Avatar component built on @radix-ui/react-avatar primitives. Renders a rounded image with a fallback (initials or icon) shown while the image loads or fails. Exposes color (default/accent/success/warning/danger), size (sm/md/lg) and variant (default/soft) props through React context, with dark-mode Tailwind classes for both the image and the fallback. Variant filenames in this catalog (colors, sizes, variants, fallback, custom-styles, avatar-group) point at the same source — the consuming demo app passes different props to drive each variant.",
+ "design_language": "Tailwind utility classes, rounded rectangles (rounded-2xl / rounded-3xl) rather than perfect circles, zinc neutral palette with violet/emerald/amber/rose semantic colors for accent/success/warning/danger. Soft variant uses tinted backgrounds (e.g. bg-violet-100) while default variant uses transparent backgrounds with colored text. Full dark-mode class coverage via dark: prefixes.",
+ "aesthetic": "Modern SaaS avatar, rectangular and tinted — closer to Linear/Vercel than circular gravatar style.",
+ "components_breakdown": [
+  "AvatarRoot — wraps Radix AvatarPrimitive.Root, sets size/variant/color via context and Tailwind classes",
+  "Avatar.Image — absolute-positioned image filling the root with opacity fade-in transition",
+  "AvatarFallback — fallback content (initials/icon) with color-aware Tailwind classes pulled from context",
+  "AvatarContext — internal React context exposing color/size/variant to children",
+  "colorClassMap / softColorClassMap — Tailwind class lookup tables per color × variant"
+ ],
+ "key_features": [
+  "Built on accessible @radix-ui/react-avatar primitives",
+  "Five colors: default, accent, success, warning, danger",
+  "Three sizes: sm (32px), md (40px), lg (48px)",
+  "Two variants: default (transparent) and soft (tinted background)",
+  "Image fade-in transition (200ms, disabled by motion-reduce)",
+  "Full dark-mode support via Tailwind dark: variants",
+  "Compound component API: Avatar.Image, Avatar.Fallback",
+  "Context-driven so children inherit color/size/variant automatically"
+ ],
+ "interactions": [
+  "Fallback shows when image is loading or fails to load (Radix behavior)",
+  "Image fades in (opacity 0→1 over 200ms) once loaded",
+  "Respects prefers-reduced-motion"
+ ],
+ "when_to_use": [
+  "User profile chips in headers, comments and lists",
+  "Avatar groups (overlapping avatar stacks)",
+  "Status-colored avatars (e.g. online/away/busy) using the color prop",
+  "Branded product logos with the soft variant"
+ ],
+ "when_not_to_use": [
+  "Perfectly circular avatars — this component uses rounded-2xl/3xl (squircle)",
+  "Custom shapes or non-Tailwind design systems — fork the component"
+ ],
+ "accessibility_notes": "Delegates image loading detection, fallback rendering and aria-label support to @radix-ui/react-avatar. Consumers should pass an alt on Avatar.Image and readable fallback content (initials).",
+ "customization_guide": "Add a new size by extending AvatarSize and adding a size-*/rounded-* Tailwind class in AvatarRoot. Add a new color by extending AvatarColor and adding entries to both colorClassMap and softColorClassMap. Switching to circular shapes means changing rounded-2xl/3xl to rounded-full.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-avatar"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "simple",
+ "lines_of_code": 123,
+ "tags": [
+  "avatar",
+  "image",
+  "fallback",
+  "radix",
+  "heroui",
+  "design-system",
+  "saas",
+  "tailwind",
+  "dark-mode",
+  "compound-component",
+  "accessible"
+ ],
+ "similar_components": [
+  "shadcn/avatar",
+  "hero_ui/heroui-card"
+ ],
+ "variants": [
+  {
+   "uid": "hero_ui/hero_ui__heroui-avatar__custom-styles",
+   "author": "hero_ui",
+   "name": "Avatar",
+   "slug": "heroui-avatar",
+   "url": "https://21st.dev/@hero_ui/components/heroui-avatar/custom-styles",
+   "downloads": 3,
+   "likes": 0,
+   "bookmarks": 6
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-avatar__sizes",
+   "author": "hero_ui",
+   "name": "Avatar",
+   "slug": "heroui-avatar",
+   "url": "https://21st.dev/@hero_ui/components/heroui-avatar/sizes",
+   "downloads": 3,
+   "likes": 0,
+   "bookmarks": 5
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-avatar__avatar-group",
+   "author": "hero_ui",
+   "name": "Avatar",
+   "slug": "heroui-avatar",
+   "url": "https://21st.dev/@hero_ui/components/heroui-avatar/avatar-group",
+   "downloads": 3,
+   "likes": 0,
+   "bookmarks": 4
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-avatar__fallback",
+   "author": "hero_ui",
+   "name": "Avatar",
+   "slug": "heroui-avatar",
+   "url": "https://21st.dev/@hero_ui/components/heroui-avatar/fallback",
+   "downloads": 3,
+   "likes": 0,
+   "bookmarks": 1
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-avatar__colors",
+   "author": "hero_ui",
+   "name": "Avatar",
+   "slug": "heroui-avatar",
+   "url": "https://21st.dev/@hero_ui/components/heroui-avatar/colors",
+   "downloads": 3,
+   "likes": 0,
+   "bookmarks": 0
+  },
+  {
+   "uid": "hero_ui/hero_ui__heroui-avatar__variants",
+   "author": "hero_ui",
+   "name": "Avatar",
+   "slug": "heroui-avatar",
+   "url": "https://21st.dev/@hero_ui/components/heroui-avatar/variants",
+   "downloads": 3,
+   "likes": 0,
+   "bookmarks": 0
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 7
+}

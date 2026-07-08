@@ -1,0 +1,91 @@
+{
+ "uid": "airbnb/components/airbnb/pie-chart",
+ "name": "pie-chart",
+ "slug": "pie-chart",
+ "author": "airbnb",
+ "source_path": "components/airbnb/airbnb__pie-chart.tsx",
+ "url": "https://21st.dev/@airbnb/components/pie-chart",
+ "preview_url": "https://cdn.21st.dev/larsen66/pie-chart/default/preview.1747943406268.png",
+ "video_url": "https://cdn.21st.dev/larsen66/pie-chart/default/video.1747943406268.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 57,
+ "likes": 0,
+ "bookmarks": 55,
+ "created_at": "2025-05-22T19:50:11.927109",
+ "original_prompt": "here is interactive pie chart animation",
+ "what_it_does": "Renders an animated dual-ring donut chart using visx Pie primitives and react-spring transitions. Clicking an outer arc isolates that browser segment while a second inner pie cycles through letter-frequency data. Arcs animate in/out via interpolated start/end angles and labels appear when segments are wide enough.",
+ "design_language": "Glassy dark-card aesthetic with a saturated pink-to-blue gradient backdrop and translucent white fills decreasing in opacity per series. Typography is small, light-weight, and neutral — the gradient does the visual heavy lifting.",
+ "aesthetic": "modern-data-viz dashboard with playful spring animation.",
+ "components_breakdown": [
+  "PieChart (root svg with two nested Pies)",
+  "AnimatedPie (animated wrapper using react-spring useTransition)",
+  "GradientPinkBlue (visx gradient defs)"
+ ],
+ "key_features": [
+  "react-spring enter/leave transitions on arc angles",
+  "click-to-filter browser segment",
+  "secondary inner pie for letter-frequency data",
+  "centroid labels with size-aware visibility",
+  "responsive: returns null below 10px width"
+ ],
+ "interactions": [
+  "click arc to toggle isolated segment",
+  "touch start also triggers selection",
+  "hover shows pointer cursor implicitly"
+ ],
+ "when_to_use": [
+  "market-share dashboards",
+  "browser/OS distribution widgets",
+  "animated hero data visualizations",
+  "categorical breakdowns with up to 7 segments"
+ ],
+ "when_not_to_use": [
+  "precise value comparison (use bar chart)",
+  "more than ~7 categories",
+  "accessible print exports"
+ ],
+ "accessibility_notes": "SVG text labels exist but arc <path> elements lack role, tabindex, or aria-label; keyboard users cannot trigger the click-to-filter behavior. No live region announces the selection.",
+ "customization_guide": "Swap browserUsage/letterFrequency mock-data arrays for your domain data and adjust the getBrowserColor scale range. The donutThickness, cornerRadius, and padAngle are constants you can tune; the gradient is the GradientPinkBlue import which can be swapped for any visx gradient.",
+ "dependencies": {
+  "runtime": [
+   "@visx/shape",
+   "@visx/scale",
+   "@visx/group",
+   "@visx/gradient",
+   "@visx/mock-data",
+   "@react-spring/web"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 214,
+ "tags": [
+  "chart",
+  "pie-chart",
+  "donut-chart",
+  "data-visualization",
+  "visx",
+  "spring-animation",
+  "interactive",
+  "dashboard",
+  "svg",
+  "categorical-data"
+ ],
+ "similar_components": [
+  "airbnb/radar-chart",
+  "airbnb/radial-bar",
+  "airbnb/bar-stack"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

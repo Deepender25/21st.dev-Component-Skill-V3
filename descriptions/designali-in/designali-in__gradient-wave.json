@@ -1,0 +1,85 @@
+{
+ "uid": "designali-in/components/designali-in/gradient-wave",
+ "name": "gradient-wave",
+ "slug": "gradient-wave",
+ "author": "designali-in",
+ "source_path": "components/designali-in/designali-in__gradient-wave.tsx",
+ "url": "https://21st.dev/@aliimam/components/gradient-wave",
+ "preview_url": "https://cdn.21st.dev/designali-in/gradient-wave/default/preview.1755486352959.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 2890,
+ "likes": 0,
+ "bookmarks": 3260,
+ "created_at": "2025-08-18T03:06:02.3659",
+ "original_prompt": null,
+ "what_it_does": "Renders a full-viewport animated gradient wave background using a custom hand-rolled MiniGl WebGL wrapper (no Three.js dependency). The Gradient class compiles a simplex-noise vertex shader that deforms a plane via multi-octave noise + incline + tilt, blended with N wave-layer colors in the vertex shader. Fragment shader applies optional top darkening. Exposes 10+ props for colors, noise speed/frequency, deformation, and animation toggle.",
+ "design_language": "MagicUI GradientAnimation-style background — full-bleed animated mesh gradient with simplex noise deformation. The hand-written MiniGl class (Uniform, Attribute, Material, PlaneGeometry, Mesh) is a minimalist WebGL abstraction that compiles shaders, manages buffers, and renders meshes without external 3D dependencies.",
+ "aesthetic": "Animated gradient wave — MagicUI-style mesh gradient background.",
+ "components_breakdown": [
+  "GradientWave: exported React component accepting colors, isPlaying, shadowPower, darkenTop, noiseSpeed, noiseFrequency, deform props.",
+  "MiniGl class: hand-written WebGL wrapper with Uniform/Attribute/Material/PlaneGeometry/Mesh nested classes, commonUniforms (projectionMatrix, modelViewMatrix, resolution, aspectRatio).",
+  "Gradient class: builds the shader program, manages uniforms (u_time, u_shadow_power, u_darken_top, u_active_colors, u_global, u_vertDeform, u_baseColor, u_waveLayers), resize handler, and rAF animation loop.",
+  "Vertex shader: classic Perlin simplex noise (snoise) deforming plane position, multi-layer wave color blending.",
+  "Fragment shader: optional top darkening via u_darken_top + u_shadow_power.",
+  "normalizeColor helper: hex → [r,g,b] in 0-1 range."
+ ],
+ "key_features": [
+  "Hand-rolled MiniGl WebGL wrapper (no Three.js needed)",
+  "Classic Perlin simplex noise (snoise) in vertex shader",
+  "Multi-layer wave color blending (one base color + N wave layers)",
+  "10+ configurable props: colors, isPlaying, shadowPower, darkenTop, noiseSpeed, noiseFrequency, deform (incline/offsetTop/offsetBottom/noiseFreq/noiseAmp/noiseSpeed/noiseFlow/noiseSeed)",
+  "Window-resize aware with xSegCount/ySegCount topology update",
+  "Proper cleanup: stops animation, removes canvas, cancels rAF"
+ ],
+ "interactions": [
+  "Passive — animation runs continuously when isPlaying=true"
+ ],
+ "when_to_use": [
+  "Hero section backgrounds needing an animated mesh gradient",
+  "Marketing pages wanting MagicUI GradientAnimation aesthetic without Three.js",
+  "Dark-themed landing pages with subtle motion"
+ ],
+ "when_not_to_use": [
+  "Apps targeting WebGL-unsupported browsers (no fallback)",
+  "Performance-constrained devices — full-viewport simplex noise is GPU-heavy",
+  "Sections where foreground text competes with the animated gradient"
+ ],
+ "accessibility_notes": "Pure decorative canvas; no semantics, no aria. Mark aria-hidden='true' and provide a static alternative for screen readers. No prefers-reduced-motion guard — add one for vestibular safety.",
+ "customization_guide": "Pass colors as a string array (default alternates #38bdf8/#ffffff). Tune noiseSpeed (default 0.00001), noiseFrequency (default [0.0001, 0.0009]), and deform (incline, noiseAmp, noiseFlow). Set darkenTop=true for a subtle top shadow. Set isPlaying=false to freeze the animation. The shader source is fully editable for custom deformation math.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": false,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 759,
+ "tags": [
+  "background-effect",
+  "webgl",
+  "glsl",
+  "gradient",
+  "mesh-gradient",
+  "simplex-noise",
+  "magicui",
+  "animation",
+  "ambient",
+  "designali-in"
+ ],
+ "similar_components": [
+  "designali-in/hero-shader",
+  "designali-in/shader-animation",
+  "designali-in/background-gradient-animation"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

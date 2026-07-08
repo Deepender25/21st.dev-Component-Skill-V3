@@ -1,0 +1,113 @@
+{
+ "uid": "21stdev/21stdev/mcp-tool",
+ "name": "McpTool",
+ "slug": "mcp-tool",
+ "author": "21stdev",
+ "source_path": "components/21stdev/21stdev__mcp-tool.tsx",
+ "url": "https://21st.dev/@21st.dev/components/mcp-tool",
+ "preview_url": "https://cdn.21st.dev/21st.dev/mcp-tool/default/preview.1777407800826.png",
+ "video_url": "https://cdn.21st.dev/21st.dev/mcp-tool/default/video.1777407800826.mp4",
+ "license": "MIT",
+ "registry": "ui",
+ "downloads": 2,
+ "likes": 0,
+ "bookmarks": 28,
+ "created_at": "2026-04-28T20:23:19.7095",
+ "original_prompt": "Render an MCP tool call with verb-conjugated label, sorted argument subtitle, and an optional collapsible JSON output panel. State-driven (completed / pending / interrupted). Self-contained port from 21st.dev Agent Elements.",
+ "what_it_does": "Renders an MCP (Model Context Protocol) tool-call row with three states: completed (verb-conjugated title like \"Listed Resources\" plus a sorted argument subtitle and collapsible JSON output panel), pending (shimmering \"Preparing X\" label, no body), and interrupted (a muted \"X interrupted\" span). Arguments are sorted by a priority list (query, question, email, name, id, ...) and truncated; JSON output is pretty-printed and capped at 3000 chars. The collapsible panel is controlled or uncontrolled.",
+ "design_language": "Compact, monospace-aware tool log line in the agent-trace idiom: muted neutral-500 text, a hairline chevron that rotates 90° when expanded, and a bordered white-on-neutral-950 <pre> panel for output. Shimmer states use the same neutral-gray gradient-mask text effect seen across the 21st.dev Agent Elements set.",
+ "aesthetic": "Subtle agent-trace tool log with shimmer states.",
+ "components_breakdown": [
+  "McpTool: state-driven MCP tool-call row (completed/pending/interrupted)",
+  "ensureShimmerStyles: idempotent shimmer keyframe injector",
+  "getCompletedTitle: verb-conjugates the tool display name to past tense",
+  "formatMcpArgs: priority-sorts and truncates tool args to a 2-pair subtitle",
+  "formatOutput: pretty-prints JSON output and caps at 3000 chars"
+ ],
+ "key_features": [
+  "Three states: completed (with output), pending (shimmer), interrupted (muted)",
+  "Automatic verb conjugation (List→Listed, Get→Got, Create→Created, etc.)",
+  "Priority-sorted argument subtitle limited to 2 pairs",
+  "Pretty-printed JSON output panel, plain text passthrough, 3000-char cap",
+  "Controlled or uncontrolled expand with aria-expanded",
+  "Idempotent shimmer style injection"
+ ],
+ "interactions": [
+  "Click the title row to expand/collapse the JSON output panel",
+  "Chevron rotates 90° on expand for visual affordance",
+  "Disabled (no expand) when there's no output"
+ ],
+ "when_to_use": [
+  "Rendering MCP tool-call traces in an agent transcript",
+  "Anywhere you need a compact collapsible log line with structured output",
+  "Visualizing the lifecycle (pending→completed/interrupted) of an MCP tool"
+ ],
+ "when_not_to_use": [
+  "Displaying nested tool groups (use ToolGroup instead)",
+  "Rendering shell commands (use BashTool)",
+  "Apps not using Tailwind or Tabler icons"
+ ],
+ "accessibility_notes": "Toggle is a real <button> with aria-expanded, but the shimmer text uses color: transparent with a background-clip:text gradient — still readable to screen readers (text is in the DOM) but invisible to users with images/CSS off. No focus ring styling is set.",
+ "customization_guide": "Pass state and displayName to control the label; pass args (object) and output (string) for the subtitle/panel. Use defaultOpen or pair expanded/onToggleExpand for controlled usage. To extend the verb table or priority args, edit COMPLETED_VERBS and PRIORITY_ARGS constants.",
+ "dependencies": {
+  "runtime": [
+   "@tabler/icons-react",
+   "clsx",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 243,
+ "tags": [
+  "tool-card",
+  "collapsible",
+  "shimmer",
+  "ai-agent",
+  "mcp",
+  "json-output",
+  "verb-conjugation",
+  "streaming",
+  "tailwind",
+  "dark-mode",
+  "minimalist"
+ ],
+ "similar_components": [
+  "21stdev/search-tool",
+  "21stdev/bash-tool",
+  "21stdev/generic-tool",
+  "21stdev/tool-group"
+ ],
+ "variants": [
+  {
+   "uid": "21stdev/21stdev__mcp-tool__pending",
+   "author": "21stdev",
+   "name": "McpTool",
+   "slug": "mcp-tool",
+   "url": "https://21st.dev/@21st.dev/components/mcp-tool/pending",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 6
+  },
+  {
+   "uid": "21stdev/21stdev__mcp-tool__interrupted",
+   "author": "21stdev",
+   "name": "McpTool",
+   "slug": "mcp-tool",
+   "url": "https://21st.dev/@21st.dev/components/mcp-tool/interrupted",
+   "downloads": 2,
+   "likes": 0,
+   "bookmarks": 1
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

@@ -1,0 +1,94 @@
+{
+ "uid": "ruixen.ui/components/ruixen.ui/stacked-bar-calendar",
+ "name": "stacked-bar-calendar",
+ "slug": "stacked-bar-calendar",
+ "author": "ruixen.ui",
+ "source_path": "components/ruixen.ui/ruixen.ui__stacked-bar-calendar.tsx",
+ "url": "https://21st.dev/@ruixenui/components/stacked-bar-calendar",
+ "preview_url": "https://cdn.21st.dev/ruixen.ui/stacked-bar-calendar/default/preview.1758446482275.png",
+ "video_url": "https://cdn.21st.dev/ruixen.ui/stacked-bar-calendar/default/video.1758446482275.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-09-21T09:21:26.235752",
+ "original_prompt": null,
+ "what_it_does": "Renders a single-month Calendar whose day cells are customised to show stacked colored bars for events (low=blue, medium=green, high=red). Clicking any day opens a popover listing that day's events with delete buttons; a filter Select scopes the calendar by category. Below the calendar is a per-day event list and an add-event form with title and category.",
+ "design_language": "Calendar grid where each day is a 20px-tall bordered cell with stacked color bars sized inversely to event count. The selected-date list and add-event form use Cards and Selects in classic shadcn style.",
+ "aesthetic": "Heatmap-style calendar with severity bars per day.",
+ "components_breakdown": [
+  "StackedBarCalendar — main exported component owning selectedDate, form fields and filter state",
+  "CalendarEvent (type) — id/title/date/category (low/medium/high)",
+  "renderDay customizer — Popover-wrapped day cell with stacked color bars",
+  "Filter Select — all/low/medium/high scope",
+  "Selected-date events list — per-event Card with delete button",
+  "Add-event form — title Input, category Select, Add Event button"
+ ],
+ "key_features": [
+  "Custom day cells via Calendar renderDay prop",
+  "Per-event stacked color bars (blue/green/red by category)",
+  "Bar height inversely scales with event count (18 / count)",
+  "Day-cell Popover listing events with delete buttons",
+  "Category filter Select (all/low/medium/high)",
+  "Selected-date event list below the calendar",
+  "Add-event form with title and category",
+  "Dark-mode color variants per category"
+ ],
+ "interactions": [
+  "Click a calendar day to open its event popover",
+  "Change filter Select to scope events by category",
+  "Click Trash2 in the popover or list to remove an event",
+  "Type a title, pick a category, then Add Event"
+ ],
+ "when_to_use": [
+  "Heatmap-style severity calendars (incidents, alerts)",
+  "Priority or workload planners with per-day stacks",
+  "Activity trackers showing density by day",
+  "Dashboards visualising event distribution over a month"
+ ],
+ "when_not_to_use": [
+  "Time-of-day scheduling needing hour grids",
+  "Mobile screens where 20px day cells with stacked bars may feel cramped"
+ ],
+ "accessibility_notes": "Built on shadcn Calendar, Popover, Select, Input and Button with baseline ARIA. The day cells are divs with cursor-pointer wrapped in PopoverTrigger asChild, so keyboard users may have trouble reaching individual day popovers without extra wiring.",
+ "customization_guide": "Adjust getColor to map categories to your palette. The bar height formula (18 / count) can be tweaked for thicker/thinner bars. Add new categories by extending the category union and getColor switch.",
+ "dependencies": {
+  "runtime": [
+   "date-fns",
+   "uuid",
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 196,
+ "tags": [
+  "calendar",
+  "stacked-bars",
+  "heatmap",
+  "events",
+  "shadcn",
+  "tailwind",
+  "date-fns",
+  "scheduling",
+  "filter",
+  "visualization"
+ ],
+ "similar_components": [
+  "ruixen.ui/event-calendar",
+  "ruixen.ui/priority-pyramid-calendar",
+  "ruixen.ui/event-path-calendar"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

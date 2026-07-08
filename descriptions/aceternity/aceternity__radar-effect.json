@@ -1,0 +1,83 @@
+{
+ "uid": "aceternity/components/aceternity/radar-effect",
+ "name": "Radar Effect",
+ "slug": "radar-effect",
+ "author": "aceternity",
+ "source_path": "components/aceternity/aceternity__radar-effect.tsx",
+ "url": "https://21st.dev/@aceternity/components/radar-effect",
+ "preview_url": "https://cdn.21st.dev/aceternity/radar-effect/demos/default/preview.1773405167421.png",
+ "video_url": "https://cdn.21st.dev/aceternity/radar-effect/demos/default/video.1773405167421.webm",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 152,
+ "likes": 0,
+ "bookmarks": 928,
+ "created_at": "2026-03-13T09:24:58.563069",
+ "original_prompt": "A rotating radar animation with concentric circles and floating icons. Great for tech or security themed sections.",
+ "what_it_does": "Renders an animated radar with a slowly rotating sweep line and eight concentric circles whose opacity fades outward. Exposes three building blocks: Circle (a single fading ring), Radar (the spinning sweep + rings assembly), and IconContainer (a slate-700/800 rounded tile with an optional icon and label). The sweep is a CSS keyframe animation rather than JS-driven, keeping it cheap.",
+ "design_language": "Console-style dark UI with a sky-600 gradient sweep line over slate-700 rings on a near-black canvas. Hairline borders, inner shadows, and a low-saturation palette evoke a sonar or network-monitor aesthetic. Inset shadows on the icon tiles add a tactile bezel feel.",
+ "aesthetic": "cyberpunk security dashboard, radar scope",
+ "components_breakdown": [
+  "Circle — a single motion.div ring that fades in with an index-based delay",
+  "Radar — assembles 8 concentric Circle rings plus the rotating sky-600 sweep line via injected @keyframes",
+  "IconContainer — a slate-800 rounded tile with an inner shadow holding an icon and a label"
+ ],
+ "key_features": [
+  "CSS @keyframes radar-spin animation drives the 10s sweep at linear infinite timing",
+  "Framer Motion initial/animate for staggered circle fade-in",
+  "Ring opacity decreases with index for a depth-of-field look",
+  "Custom icons via the icon prop, falls back to a default SVG file glyph",
+  "Pure CSS+JSX, no canvas or WebGL"
+ ],
+ "interactions": [
+  "Sweep line rotates continuously without user input",
+  "IconContainer can be positioned around the radar by consumers via className"
+ ],
+ "when_to_use": [
+  "Tech, security, or monitoring landing-page hero sections",
+  "Showcasing a network of capabilities around a central concept",
+  "Loading states that benefit from a calm, cyclical animation"
+ ],
+ "when_not_to_use": [
+  "Accessibility-critical UIs where motion must be reduced (no prefers-reduced-motion guard)",
+  "Dense data dashboards where the spinning sweep competes with real content"
+ ],
+ "accessibility_notes": "The rotating sweep is purely decorative motion with no prefers-reduced-motion opt-out and no ARIA roles, so it should be hidden or frozen for users who request reduced motion.",
+ "customization_guide": "Tweak the sky-600 sweep color and slate ring colors directly in the JSX className strings. Adjust the number of rings by changing the Array(8) length, or change the spin speed via the 10s value in the injected <style> block. IconContainer accepts any ReactNode as its icon.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "tailwind-merge"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 93,
+ "tags": [
+  "radar",
+  "background-effect",
+  "hover-animation",
+  "tech",
+  "security",
+  "framer-motion",
+  "dark-mode",
+  "css-animation",
+  "loading",
+  "marketing"
+ ],
+ "similar_components": [
+  "aceternity/glowing-stars",
+  "aceternity/glowing-background-stars-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

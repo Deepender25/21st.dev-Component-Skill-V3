@@ -1,0 +1,84 @@
+{
+ "uid": "moazamtrade/components/moazamtrade/animate-card-animation",
+ "name": "animate-card-animation",
+ "slug": "animate-card-animation",
+ "author": "moazamtrade",
+ "source_path": "components/moazamtrade/moazamtrade__animate-card-animation.tsx",
+ "url": "https://21st.dev/@moazamtrade/components/animate-card-animation",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Renders a stacked card deck of 3 product cards (SHADWAY, Rizz Ai, 21st.dev) where clicking 'Animate' cycles the front card off the bottom (y:340 exit animation) and pushes a new card to the back. Each card has incremental scale (1, 0.95, 0.9) and y offset (12, -16, -44) for a stacked perspective; the back card enters from above with y:-16 scale:0.9.",
+ "design_language": "Tinder-style stacked card deck with three cards visible at once, each scaled and offset for depth. Cards have rounded-t-xl top corners, border-x border-t, shadow-lg and a small thumbnail + title + description + 'Read' pill CTA. Built on framer-motion with AnimatePresence for the exit animation.",
+ "aesthetic": "Stacked card deck with cycle animation",
+ "components_breakdown": [
+  "AnimatedCardStack (default export) — top-level state holder (cards array, nextId, isAnimating), renders 3 visible cards + Animate button",
+  "AnimatedCard — motion.div positioned absolutely at bottom center with per-index scale/y",
+  "CardContent — card body with image, title, description and 'Read' pill button"
+ ],
+ "key_features": [
+  "3-card visible stack with incremental scale (1, 0.95, 0.9) and y offset (12, -16, -44)",
+  "Click 'Animate' -> front card exits with y:340 animation, new card pushed to back",
+  "New back card enters with y:-16 scale:0.9 initial animation",
+  "Spring transition (duration 1, bounce 0)",
+  "Three hardcoded demo products (SHADWAY, Rizz Ai, 21st.dev) with og-image URLs",
+  "Read pill button with arrow SVG",
+  "Responsive: w-[324px] sm:w-[512px] cards"
+ ],
+ "interactions": [
+  "Click 'Animate' -> cycles the deck (front card exits bottom, new card pushes to back)",
+  "Hover 'Animate' button -> bg-secondary/80",
+  "Tap 'Animate' -> active:scale-[0.98]"
+ ],
+ "when_to_use": [
+  "Product showcase carousels with a stacked-card aesthetic",
+  "Onboarding flows revealing one card at a time",
+  "Marketing decks needing a tactile cycle interaction",
+  "Anywhere a Tinder-style card stack fits"
+ ],
+ "when_not_to_use": [
+  "Apps without framer-motion (AnimatePresence is integral)",
+  "Galleries needing direct navigation to any card",
+  "Reduced-motion contexts (no fallback for the exit animation)"
+ ],
+ "accessibility_notes": "Cards are decorative motion.divs without role or aria-label; the 'Animate' button is a real <button> but the Read pill inside cards is a <button> without handler. Keyboard users can only operate the Animate button. Consider adding aria-live='polite' to announce card changes.",
+ "customization_guide": "Replace the `cardData` map and `initialCards` array with your own content. Tune the `positionStyles` (scale, y) and `exitAnimation` (y:340) for different stack depths. The spring transition (duration 1, bounce 0) is in AnimatedCard.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 163,
+ "tags": [
+  "card",
+  "card-stack",
+  "carousel",
+  "framer-motion",
+  "animation",
+  "marketing",
+  "showcase",
+  "interactive",
+  "spring-animation",
+  "tinder-style"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

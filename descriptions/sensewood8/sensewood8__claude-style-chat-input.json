@@ -1,0 +1,94 @@
+{
+ "uid": "sensewood8/components/sensewood8/claude-style-chat-input",
+ "name": "claude-style-chat-input",
+ "slug": "claude-style-chat-input",
+ "author": "sensewood8",
+ "url": "https://21st.dev/@saifyxpro/components/claude-style-chat-input",
+ "preview_url": "https://cdn.21st.dev/sensewood8/claude-style-chat-input/default/preview.1766469408921.png",
+ "video_url": "https://cdn.21st.dev/sensewood8/claude-style-chat-input/default/video.1766469408921.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 339,
+ "likes": 0,
+ "bookmarks": 578,
+ "created_at": "2025-12-23T05:56:53.512261",
+ "original_prompt": null,
+ "what_it_does": "A pixel-style clone of the Claude.ai composer: a rounded textarea with auto-resize, a model selector dropdown (Opus/Sonnet/Haiku with descriptions and badges), an attach button that opens a hidden file input, an extended-thinking toggle, and a circular send button that activates only when content exists. Files (images and documents) appear as removable preview cards above the input, large pasted text becomes its own 'PASTED' card, and a full drag-and-drop overlay appears when files are dragged over the surface. Uploads simulate completion with a delay; Enter sends and Shift+Enter inserts a newline.",
+ "design_language": "Soft minimalist neutral palette (bg-200/bg-300/text-100… tokens) with subtle elevation, faint shadows and rounded-2xl corners echoing Claude.ai's composer. Hover states are restrained and the action bar uses 8x8 pill buttons with active:scale micro-feedback. Dark mode is fully tokenized.",
+ "aesthetic": "AI chat composer, Claude.ai clone, premium SaaS dark/light.",
+ "components_breakdown": [
+  "ClaudeChatInput — main exported component managing message, files, pasted content, model and thinking state",
+  "FilePreviewCard — image or file-type card with remove button and simulated upload spinner",
+  "PastedContentCard — monospace preview card for large pasted text snippets labelled PASTED",
+  "ModelSelector — dropdown with model name, description, optional badge, and selected checkmark",
+  "Icons — bundled SVG + lucide-react icon map (Logo, Thinking, Clock, plus re-exports)"
+ ],
+ "key_features": [
+  "Auto-resizing textarea capped at max-h-96",
+  "Drag-and-drop file upload with dashed overlay and bounce animation",
+  "Paste handling: files via clipboard items, large text (>300 chars) becomes a snippet card",
+  "Simulated upload progress with per-file completion timeout",
+  "Model selector with badge support (e.g. 'Upgrade') and 'More models' footer",
+  "Extended-thinking toggle button with planned keyboard shortcut tooltip",
+  "Enter to send / Shift+Enter for newline",
+  "Dynamic placeholder messages ('Analyzed image...', 'Analyzed N files...')",
+  "Fully dark-mode tokenized styling"
+ ],
+ "interactions": [
+  "Click plus icon to open file picker",
+  "Drag files over composer to show drop overlay",
+  "Paste files or long text to auto-attach as cards",
+  "Click remove (X) on a preview card to detach it",
+  "Toggle extended-thinking button on/off",
+  "Open model dropdown, select a model with checkmark feedback",
+  "Type and press Enter to submit (Shift+Enter for newline)",
+  "Send button disabled until there is text, file, or pasted content"
+ ],
+ "when_to_use": [
+  "AI chat app frontends that want a Claude-style composer UX",
+  "Conversational products with file/image attachment and model switching",
+  "Internal assistants where paste-and-analyze flows are common",
+  "Designing demos that mimic premium AI tooling polish"
+ ],
+ "when_not_to_use": [
+  "Lightweight contact forms with no file uploads",
+  "Mobile-first apps where 8x8 action targets and dropdowns are too cramped without rework",
+  "Apps that cannot ship the lucide-react dependency"
+ ],
+ "accessibility_notes": "Buttons carry aria-labels (toggle menu, extended thinking, send) and the thinking toggle uses aria-pressed; the textarea is autoFocus and the model selector closes on outside click. However, the model dropdown items are buttons without ARIA listbox semantics and keyboard arrow navigation is not implemented.",
+ "customization_guide": "Swap the models array and selectedModel default to wire up your own backend; pass a custom onSendMessage callback to receive {message, files, pastedContent, model, isThinkingEnabled}. The bg-/text-/accent- token classes assume a Tailwind theme extension — replace them with concrete colors to drop the theme dependency. Replace simulated upload timeouts with real upload logic in handleFiles.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 528,
+ "tags": [
+  "chat-input",
+  "ai-chat",
+  "claude-clone",
+  "composer",
+  "file-upload",
+  "drag-and-drop",
+  "paste",
+  "model-selector",
+  "dark-mode",
+  "form",
+  "lucide-react",
+  "accessibility"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

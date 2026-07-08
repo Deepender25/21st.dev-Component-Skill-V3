@@ -1,0 +1,105 @@
+{
+ "uid": "deltacomponents/components/deltacomponents/scramble-text/cascading-scramble-effect",
+ "name": "scramble-text",
+ "slug": "scramble-text",
+ "author": "deltacomponents",
+ "source_path": "components/deltacomponents/deltacomponents__scramble-text.tsx",
+ "url": "https://21st.dev/@deltacomponents/components/scramble-text/cascading-scramble-effect",
+ "preview_url": "https://cdn.21st.dev/larsen66/scramble-text/default/preview.1756874184389.png",
+ "video_url": null,
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 12,
+ "likes": 0,
+ "bookmarks": 20,
+ "created_at": "2025-01-29T14:50:23.925651",
+ "original_prompt": "Here is Scramble text component",
+ "what_it_does": "Cascading-scramble-effect variant of the scramble-text component. The source file is a byte-identical copy of the base scramble-text.tsx — the same forwardRef text component wrapping use-scramble's useScramble hook. Consumers achieve a cascading effect by rendering multiple ScrambleText instances in sequence (e.g. with staggered autoStart delays or by triggering start() on each via the ref).",
+ "design_language": "Same pure-typography component as the base variant — no chrome, ASCII scramble range [65, 125], sr-only original text, aria-hidden scrambled copy.",
+ "aesthetic": "Cascading hacker-style scramble where multiple lines resolve in sequence.",
+ "components_breakdown": [
+  "ScrambleText (forwardRef) — main component with IntersectionObserver and hover support",
+  "ScrambleTextHandle — imperative handle exposing start and reset"
+ ],
+ "key_features": [
+  "Imperative start/reset via ref for staggered cascading triggers",
+  "Optional IntersectionObserver-based triggering",
+  "retriggerOnIntersection to replay on every entry",
+  "scrambleOnHover mode",
+  "onComplete callback for chaining the next scramble",
+  "sr-only span preserves the original text for screen readers"
+ ],
+ "interactions": [
+  "Parent triggers start() on each ScrambleText in sequence for the cascade",
+  "onComplete of one can trigger start() of the next",
+  "Hover triggers a replay (with scrambleOnHover)"
+ ],
+ "when_to_use": [
+  "Multi-line hero headlines where each line scrambles in sequence",
+  "Terminal-style intro sections with cascading reveals",
+  "Anywhere a staggered scramble adds rhythm"
+ ],
+ "when_not_to_use": [
+  "Single-line scrambles (use the base variant)",
+  "Projects without the use-scramble library installed",
+  "Accessibility-critical content where the motion would confuse"
+ ],
+ "accessibility_notes": "Includes an sr-only span with the original text and marks the scrambled copy aria-hidden. The scramble motion has no reduced-motion guard.",
+ "customization_guide": "Render multiple ScrambleText instances with refs; in the first one's onComplete callback, call start() on the next. Pass useIntersectionObserver to trigger the first one when the section enters view.",
+ "dependencies": {
+  "runtime": [
+   "use-scramble"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 148,
+ "tags": [
+  "text-animation",
+  "scramble",
+  "cascading",
+  "hacker",
+  "terminal",
+  "use-scramble",
+  "intersection-observer",
+  "imperative-ref",
+  "staggered",
+  "developer-tools"
+ ],
+ "similar_components": [
+  "deltacomponents/scramble-text",
+  "danielpetho/scramble-hover"
+ ],
+ "variants": [
+  {
+   "uid": "deltacomponents/deltascramble-text",
+   "author": "deltacomponents",
+   "name": "scramble-text",
+   "slug": "scramble-text",
+   "url": "https://21st.dev/@deltacomponents/components/scramble-text",
+   "downloads": 12,
+   "likes": 0,
+   "bookmarks": 10
+  },
+  {
+   "uid": "deltacomponents/deltascramble-text__intersection-observer-component",
+   "author": "deltacomponents",
+   "name": "scramble-text",
+   "slug": "scramble-text",
+   "url": "https://21st.dev/@deltacomponents/components/scramble-text/intersection-observer-component",
+   "downloads": 12,
+   "likes": 0,
+   "bookmarks": 8
+  }
+ ],
+ "is_canonical": true,
+ "canonical_for_count": 3
+}

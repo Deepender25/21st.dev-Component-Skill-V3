@@ -1,0 +1,92 @@
+{
+ "uid": "minhxthanh/components/minhxthanh/interactive-particle-typography-1",
+ "name": "interactive-particle-typography-1",
+ "slug": "interactive-particle-typography-1",
+ "author": "minhxthanh",
+ "source_path": "components/minhxthanh/minhxthanh__interactive-particle-typography-1.tsx",
+ "url": "https://21st.dev/@thanh/components/interactive-particle-typography-1",
+ "preview_url": "https://cdn.21st.dev/minhxthanh/interactive-particle-typography-1/default/preview.1749003393396.png",
+ "video_url": "https://cdn.21st.dev/minhxthanh/interactive-particle-typography-1/default/video.1749003393396.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 650,
+ "likes": 0,
+ "bookmarks": 963,
+ "created_at": "2025-05-28T09:13:19.497999",
+ "original_prompt": "an interactive particle typography canvas that forms the text '21ST.DEV' from thousands of physics-driven particles",
+ "what_it_does": "Renders a full-screen canvas that forms the text '21ST.DEV' from ~4000 physics-driven particles. On mount, the text is rendered to an offscreen canvas, sampled at 4px density to derive target points, and each particle is attracted to its target with friction (0.95), noise jitter, and mouse-dispersion within a 90px radius. Particles use a thermal palette of 11 colors (blues, reds, pinks, purples). Window resize recalculates points and font size (10-350px) to fit 70% of canvas.",
+ "design_language": "Generative particle typography on pure black with a thermal multi-color palette (Google-blue, pink, red, purple variants). Particles have soft shadow-blur glow up to 5px. The trail alpha (0.22) creates motion-blur trails. The aesthetic is reminiscent of three.js particle experiments and award-winning agency intros.",
+ "aesthetic": "Generative particle typography canvas forming '21ST.DEV' from 4000 physics particles.",
+ "components_breakdown": [
+  "Particle (class) — encapsulates x/y/vx/vy, targetX/targetY, physicsParams ref, color, baseSize, attractionOffset, noiseOffset, and update(mouse)/draw(ctx) methods",
+  "ParticleTypography (default export) — top-level component with canvasRef, particlesArrayRef, wordTargetPointsRef, mouseRef, physicsParamsRef, and a getWordPoints function that samples an offscreen canvas"
+ ],
+ "key_features": [
+  "Dynamic font-size selection: loops from 350px down to 10px in 2px steps to fit 70% of canvas with 25px padding",
+  "Offscreen canvas text rendering + getImageData sampling at 4px density",
+  "Per-particle physics: attraction force (0.10 + per-particle offset), friction (0.95), noise (0.4 + offset)",
+  "Settle threshold (4px distance) reduces attraction to 15% and noise to 70% for stability",
+  "Mouse interaction: 90px radius dispersion with 1.2 strength and 0.1× attraction dampening",
+  "11-color thermal palette (Google blue, pinks, purples) per-particle randomized",
+  "Trail alpha 0.22 for motion-blur trails",
+  "Dynamic PARTICLE_COUNT_TARGET: ratio of 1.0 × point count, clamped to 500-10000 in steps of 100",
+  "Font loading via FontFace API (Inter + Roboto Mono from Google Fonts)",
+  "Body style overrides (font-family, overscrollBehavior, overflow, margin, padding, classes) with cleanup",
+  "Mouse + touch event listeners with passive:false for touchmove",
+  "250ms debounce on window resize"
+ ],
+ "interactions": [
+  "Move mouse over canvas — particles within 90px disperse away from cursor",
+  "Touch and drag on mobile — same dispersion effect",
+  "Mouse leave / touch end — particles return to their target positions",
+  "Window resize — recalculate font size, word points, and re-init particles (250ms debounce)"
+ ],
+ "when_to_use": [
+  "Brand hero sections where the logo forms from particles",
+  "Award-winning agency intros showcasing particle physics",
+  "Tech product launches that want a distinctive 'wow' moment",
+  "Anywhere a mouse-reactive particle typography fits the brand mood"
+ ],
+ "when_not_to_use": [
+  "Performance-critical mobile pages — 4000 particles with per-frame physics is heavy",
+  "Apps without reliable internet (Inter and Roboto Mono load from Google Fonts)",
+  "Reduced-motion contexts — the particles animate continuously with no pause",
+  "Pages where the body-style overrides would conflict with global CSS"
+ ],
+ "accessibility_notes": "The canvas is purely decorative with no semantic content or aria-hidden. The text '21ST.DEV' is rendered visually but screen-reader users have no access to it. The body style overrides (overflow:hidden, margin:0, padding:0) affect the entire document, which could conflict with the rest of the app. No reduced-motion fallback exists.",
+ "customization_guide": "Change DEFAULT_TEXT ('21ST.DEV') for your own word. Adjust physicsParams (PARTICLE_COUNT_TARGET, ATTRACTION_FORCE_BASE, NOISE_STRENGTH_BASE, FRICTION, MOUSE_INTERACTION_RADIUS, MOUSE_DISPERSE_STRENGTH, TRAIL_ALPHA) for different physics feel. Swap the thermalPalettes.neutral array for different colors. The TARGET_CANVAS_FILL_PERCENTAGE (0.70) controls how much of the canvas the text fills. The FontFace URLs can be swapped for self-hosted fonts.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "advanced",
+ "lines_of_code": 402,
+ "tags": [
+  "particle",
+  "typography",
+  "canvas",
+  "physics",
+  "interactive",
+  "mouse-tracking",
+  "generative-art",
+  "marketing",
+  "hero",
+  "animation"
+ ],
+ "similar_components": [
+  "minhxthanh/black-hole-vortex-animation",
+  "minhxthanh/matrix-code__matrix-code",
+  "minhxthanh/dynamic-wave-canvas-background"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

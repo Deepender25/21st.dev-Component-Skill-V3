@@ -1,0 +1,109 @@
+{
+ "uid": "vaib215/components/vaib215/logo-particles",
+ "name": "logo-particles",
+ "slug": "logo-particles",
+ "author": "vaib215",
+ "source_path": "components/vaib215/vaib215__logo-particles.tsx",
+ "url": "https://21st.dev/@vaib215/components/logo-particles",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "2025-08-15T14:37:00.792635",
+ "original_prompt": null,
+ "what_it_does": "An interactive canvas particle effect that forms the 21st.dev logo from ~5000 particles. Particles are sampled from a rendered text-image of the logo (white circle + black logo paths) and rendered as small rectangles. On mousemove (or touchmove), nearby particles are pushed away from the cursor in a 40px radius, then spring back to their base positions. Particles have a finite life and respawn when expired. Below the canvas is a small text link to 21st.dev.",
+ "design_language": "Full-bleed black canvas with white-and-black particles forming the 21st.dev logo. Particles use the original pixel color (black for logo parts, white for circle background) when at rest, and switch to white when scattered. Particle count scales with viewport size: 5000 base * sqrt((w*h)/(1920*1080)).",
+ "aesthetic": "Interactive particle-logo effect — premium, tactile, brand-forward.",
+ "components_breakdown": [
+  "Component (default export): full-bleed canvas + 21st.dev link text",
+  "createTextImage: renders the 21st.dev logo (white circle + black Path2D paths) to canvas, then extracts ImageData",
+  "createParticle: samples a random non-transparent pixel from textImageData, returns particle with color (black or white based on pixel)",
+  "createInitialParticles: populates particles array scaled by viewport area",
+  "animate: per-frame loop — clears canvas, iterates particles, applies mouse repulsion, draws rects, handles particle lifecycle",
+  "LOGO_21ST_PATHS: two SVG path strings defining the 21st.dev logo"
+ ],
+ "key_features": [
+  "~5000 particles forming the 21st.dev logo via text-image sampling",
+  "Mouse/touch repulsion: particles within 40px of cursor are pushed away",
+  "Particles spring back to base positions when cursor leaves (0.08 lerp)",
+  "Particle lifecycle: each has random life, respawns when expired",
+  "Mobile detection (isMobile state) scales logo size (220 vs 300)",
+  "Particle count scales with viewport area (sqrt formula)",
+  "Touch support: touchstart/touchmove/touchend with isTouchingRef gate"
+ ],
+ "interactions": [
+  "Mousemove: pushes nearby particles away from cursor",
+  "Touchmove: same effect, gated on isTouchingRef (touchstart triggers)",
+  "Touchend/mouseleave: resets mouse position to (0,0) — particles spring back",
+  "Continuous: particle lifecycle (life decrement + respawn)"
+ ],
+ "when_to_use": [
+  "Hero sections for 21st.dev or brand-forward landing pages",
+  "Interactive 'easter egg' moments on marketing sites",
+  "Showcases of canvas particle effects"
+ ],
+ "when_not_to_use": [
+  "On low-power devices — 5000 particles + per-frame canvas operations is CPU-heavy",
+  "Without brand alignment (the logo is hardcoded to 21st.dev)",
+  "For accessible content (the canvas is decorative — screen readers see only the link)"
+ ],
+ "accessibility_notes": "Canvas has `aria-label='Interactive particle effect with 21st.dev logo'`. The 21st.dev link is real and keyboard accessible. No prefers-reduced-motion check — the animation runs continuously regardless.",
+ "customization_guide": "Replace LOGO_21ST_PATHS with your own SVG path data and LOGO_21ST_VIEWBOX dimensions to form a different logo. Adjust PARTICLE_COUNT base (5000), maxDistance (40), repulsion force (25), and spring-back lerp (0.08) for different feel. Change colors in createParticle (currently 'black' for logo, '#ffffff' for circle).",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 267,
+ "tags": [
+  "particles",
+  "canvas",
+  "logo",
+  "interactive",
+  "mouse-tracking",
+  "tailwind",
+  "brand",
+  "21st-dev",
+  "hero",
+  "background-effect",
+  "advanced"
+ ],
+ "similar_components": [
+  "vaib215/spinning-logos",
+  "vaib215/shaders-hero-section"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1,
+ "color_customization": {
+  "palette": [
+   {
+    "value": "text-blue-300",
+    "format": "tailwind",
+    "role": "accent"
+   },
+   {
+    "value": "text-blue-400",
+    "format": "tailwind",
+    "role": "accent"
+   }
+  ],
+  "customizable_via": [
+   "props",
+   "tailwind-classes"
+  ],
+  "customization_notes": "Accepts color props. Pass `color`, `bgColor`, or similar to customize. Uses Tailwind color classes (text-blue-300, text-blue-400). Find/replace these strings in the source.",
+  "color_count_detected": 2
+ }
+}

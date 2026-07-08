@@ -1,0 +1,89 @@
+{
+ "uid": "abbasplusplus/components/abbasplusplus/goodreads-currently-reading",
+ "name": "goodreads-currently-reading",
+ "slug": "goodreads-currently-reading",
+ "author": "abbasplusplus",
+ "source_path": "components/abbasplusplus/abbasplusplus__goodreads-currently-reading.tsx",
+ "url": "https://21st.dev/@abbasplusplus/components/goodreads-currently-reading",
+ "preview_url": "https://cdn.21st.dev/abbasplusplus/goodreads-currently-reading/default/preview.1756120229087.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 14,
+ "likes": 0,
+ "bookmarks": 26,
+ "created_at": "2025-08-25T11:10:32.803652",
+ "original_prompt": "Show off the book that you're currently reading on Goodreads using your RSS feed.",
+ "what_it_does": "Fetches the most recent entry from a Goodreads user's currently-reading RSS shelf via an allorigins CORS proxy, parses the XML with DOMParser, and renders the book's cover image (large/medium/small fallback), title, author, average rating, and publication year. It shows a monospace 'CURRENTLY READING' header, a skeleton pulse loader while fetching, and silently returns null on error. The cover and title link out to the book's Goodreads page in a new tab.",
+ "design_language": "Editorial library card with a heavy display hierarchy — a 64-px tall cover anchored left, a 5xl black title beside it, and a sparse metadata row (yellow star + rating, year). Generous whitespace, rounded-2xl cover with a 4-px gray border, monospace tracking-widest section label, and a single BookOpen fallback tile when no image exists. The loading state mirrors the final layout with bg-muted blocks and animate-pulse.",
+ "aesthetic": "Reading-list sidebar meets minimalist portfolio widget — quiet, content-first, font-mono caption.",
+ "components_breakdown": [
+  "Component (default export): main container that owns fetch state (book / loading / error), the RSS URL builder, parseRSSItem helper, and the rendering branches",
+  "parseRSSItem(item): extracts title, author, average_rating, book_published, book_id, and the best-available image URL from a Goodreads RSS <item>",
+  "Loading branch: full skeleton layout mirroring the loaded card with bg-muted placeholders",
+  "Error / no-book branch: returns null silently",
+  "Loaded branch: cover (link or bare img with onError fallback) + title (link or h4) + author + rating star + publication year"
+ ],
+ "key_features": [
+  "Live RSS fetch from Goodreads currently-reading shelf, configurable via goodreadsUserId prop",
+  "CORS-bypassed via api.allorigins.win proxy",
+  "DOMParser-based XML extraction with explicit parsererror guard",
+  "Image size fallback chain: large → medium → small",
+  "Skeleton loader that matches the final layout",
+  "Silent failure on network/parse error (renders nothing instead of a broken card)",
+  "Hover scale + shadow transition on the cover",
+  " onError handler that hides the broken image and reveals the BookOpen placeholder"
+ ],
+ "interactions": [
+  "Hover the cover image to scale-105 + deepen shadow (500ms)",
+  "Click the cover or title to open the Goodreads book page in a new tab",
+  "Image onError swaps to the BookOpen placeholder"
+ ],
+ "when_to_use": [
+  "Personal portfolio or blog sidebar where you want to display what you're currently reading",
+  "Reading-themed landing pages that pull live book data",
+  "Author / book-review sites that showcase the curator's current shelf",
+  "Demo widgets that need a real, fetch-driven data source rather than hard-coded content"
+ ],
+ "when_not_to_use": [
+  "Production apps that can't depend on a third-party CORS proxy (api.allorigins.win) for availability",
+  "Pages where SSR is required — the component uses DOMParser and only works client-side",
+  "Sites that need to show multiple books or a paginated shelf (this renders only the first item)"
+ ],
+ "accessibility_notes": "Cover images have descriptive alt text ('Cover of <title>') and clickable variants use proper anchor tags with rel='noopener noreferrer'; however the loading skeleton and error-returns-null behavior provide no status text to screen readers, and the monospace caption carries no semantic heading role.",
+ "customization_guide": "Pass a different goodreadsUserId prop to point at any Goodreads shelf. The text scale (text-5xl title, text-3xl author, text-2xl rating) and the 64×96 cover dimensions are easy to tune via the className strings. To show more than one book or add pagination you'd need to map over all items from parseRSSItem instead of just items[0], and to drop the allorigins dependency you'd need to wire up your own CORS proxy or backend.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 211,
+ "tags": [
+  "book",
+  "goodreads",
+  "rss-feed",
+  "card",
+  "fetch",
+  "domparser",
+  "external-api",
+  "skeleton-loader",
+  "portfolio",
+  "editorial",
+  "minimalist",
+  "client-component"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

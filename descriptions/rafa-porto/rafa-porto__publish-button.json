@@ -1,0 +1,90 @@
+{
+ "uid": "rafa-porto/components/rafa-porto/publish-button",
+ "name": "publish-button",
+ "slug": "publish-button",
+ "author": "rafa-porto",
+ "source_path": "components/rafa-porto/rafa-porto__publish-button.tsx",
+ "url": "https://21st.dev/@rafa-porto/components/publish-button",
+ "preview_url": "https://cdn.21st.dev/rafa-porto/publish-button/default/preview.1782988322808.png",
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 14,
+ "created_at": "2026-06-30T06:39:18.696969",
+ "original_prompt": "Pre-built publish / hold-to-confirm button — like Twitter publish flow with progress ring and published confirmation.",
+ "what_it_does": "A shadcn Button that requires a 2-second hold (mousedown/touchstart) to publish. While holding, a circular SVG progress ring fills from 0–100% and the label reads 'Sure?'. On full hold, fires onPublish, transitions through 'Publishing...' (600ms), then 'Published' with a check icon (3s), then returns to idle. Releasing early cancels. Calls navigator.vibrate(60) on publish for haptic feedback.",
+ "design_language": "Twitter-style hold-to-confirm button — shadcn Button with destructive stroke for the progress ring (var(--destructive)), success background (hsl var(--success)) on published state. Animate-in fade-in + slide-in-from-bottom-1 staggered label swaps. Pop-in check icon on completion.",
+ "aesthetic": "Hold-to-publish button with circular progress ring and confirmation state.",
+ "components_breakdown": [
+  "PublishButton (named export) — shadcn Button with hold-to-confirm state machine",
+  "States: 'idle' | 'holding' | 'publishing' | 'published'"
+ ],
+ "key_features": [
+  "Hold-to-confirm: mousedown/touchstart starts a 2s timer (configurable via holdDuration)",
+  "Circular SVG progress ring with destructive stroke; dasharray updates every 30ms",
+  "State machine: idle → holding → publishing (600ms) → published (3000ms) → idle",
+  "Releasing mouse or leaving button cancels holding and resets progress",
+  "navigator.vibrate(60) on publish (where supported)",
+  "Shadcn Button variant flips to 'secondary' on published state",
+  "Success background uses hsl var(--success) token"
+ ],
+ "interactions": [
+  "Press and hold (mouse or touch) → progress ring fills over 2s, label becomes 'Sure?'",
+  "Release before 2s → cancels, returns to idle",
+  "Hold full 2s → fires onPublish, label becomes 'Publishing...', then 'Published' with check",
+  "After 3s in published state → returns to idle"
+ ],
+ "when_to_use": [
+  "Destructive or irreversible actions (publish, delete, deploy) that need confirmation",
+  "Anywhere a hold-to-confirm pattern reduces accidental clicks",
+  "Twitter-style publish flows",
+  "Mobile UIs where haptic vibrate feedback is valuable"
+ ],
+ "when_not_to_use": [
+  "Frequent actions (2s hold is slow for repeated use)",
+  "Apps not using shadcn Button + hsl var(--success)/--success-foreground tokens",
+  "Keyboard-only flows (no keyboard hold equivalent — only mouse/touch)"
+ ],
+ "accessibility_notes": "Uses shadcn Button so it inherits focus-visible ring. Hold-to-confirm is mouse/touch only — keyboard users (Space/Enter) will fire onClick immediately, bypassing the hold. No aria-live to announce state changes. Disabled during publishing. Consider adding a keyboard-accessible alternative for irreversible actions.",
+ "customization_guide": "onPublish, holdDuration (default 2000ms), and className are props. The destructive/success colors come from CSS vars (--destructive, --success, --success-foreground) — define those in your Tailwind config. The 600ms publishing and 3000ms published timeouts are hard-coded in confirmPublish(). For keyboard accessibility, you'd need to add a separate confirm-on-Enter handler.",
+ "dependencies": {
+  "runtime": [
+   "lucide-react"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 162,
+ "tags": [
+  "button",
+  "hold-to-confirm",
+  "publish",
+  "confirmation",
+  "progress-ring",
+  "shadcn",
+  "tailwind",
+  "saas",
+  "destructive",
+  "haptic",
+  "accessibility",
+  "state-machine"
+ ],
+ "similar_components": [
+  "quantvansh/button",
+  "rafa-porto/to-do-card",
+  "radiumcoders/click-powerup"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

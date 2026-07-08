@@ -1,0 +1,85 @@
+{
+ "uid": "ravikatiyar162/components/ravikatiyar162/hero-section-5",
+ "name": "hero-section-5",
+ "slug": "hero-section-5",
+ "author": "ravikatiyar162",
+ "source_path": "components/ravikatiyar162/ravikatiyar162__hero-section-5.tsx",
+ "url": "https://21st.dev/@ravikatiyar/components/hero-section-5",
+ "preview_url": "https://cdn.21st.dev/ravikatiyar162/hero-section-5/default/preview.1758820655829.png",
+ "video_url": "https://cdn.21st.dev/ravikatiyar162/hero-section-5/default/video.1758820655829.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 93,
+ "likes": 0,
+ "bookmarks": 535,
+ "created_at": "2025-09-25T17:17:46.489523",
+ "original_prompt": "Animated Roadmap\nThis component visualizes a series of milestones on a path, with animations that trigger on scroll. It's designed to be highly reusable—you can pass any number of milestones with different positions.",
+ "what_it_does": "Renders an animated roadmap section: a background map image fades up on view, an SVG dashed path (M 50 350 Q 200 50 400 200 T 750 100) is drawn progressively as the user scrolls (pathLength 0 to 1 mapped to scrollYProgress 0.15-0.7), and milestone markers (complete=green, in-progress=blue pulse, pending=muted) pop in at consumer-defined absolute positions with staggered delays. Each marker has a colored dot, a primary/10 ring, and a labeled card.",
+ "design_language": "Spatial roadmap with a background map image, a dashed primary-colored SVG path animated via strokeDasharray/pathLength, and milestone markers that combine a colored status dot with a rounded label card. The aesthetic is product-strategy or project-roadmap with status colors (green/blue/muted).",
+ "aesthetic": "scroll-animated SVG roadmap with status-colored milestone markers",
+ "components_breakdown": [
+  "AnimatedRoadmap: forwardRef component using useScroll/useTransform to map scroll to pathLength",
+  "MilestoneMarker: per-milestone motion.div with statusClasses (complete/in-progress/pending) and staggered entrance",
+  "Milestone type: id, name, status, position (top/left/right/bottom)"
+ ],
+ "key_features": [
+  "SVG path drawn progressively via motion.path pathLength bound to scrollYProgress",
+  "Three milestone status variants (complete=green, in-progress=blue pulse, pending=muted)",
+  "Per-milestone absolute positioning via position prop (top/left/right/bottom)",
+  "Staggered milestone entrance (0.3s delay per id) on view",
+  "Background map image fades up on view"
+ ],
+ "interactions": [
+  "Scrolling the section draws the SVG path from 0 to 1 (15%-70% of scroll progress)",
+  "Milestones pop in with scale 0.5 to 1 when scrolled into view"
+ ],
+ "when_to_use": [
+  "Product roadmap pages with milestone timelines",
+  "Project strategy sections with status indicators",
+  "Onboarding or journey pages with a path metaphor",
+  "Marketing pages that benefit from scroll-driven path drawing"
+ ],
+ "when_not_to_use": [
+  "Mobile layouts where absolute milestone positioning would overlap",
+  "Contexts where the background map image is unavailable",
+  "Strict accessibility contexts without reduced-motion fallback for scroll animation"
+ ],
+ "accessibility_notes": "The SVG path is decorative (no aria-label) and the milestones rely on absolute positioning which can be fragile on small screens. The scroll-driven animation has no reduced-motion guard. Milestone cards use plain text without semantic heading levels.",
+ "customization_guide": "Pass milestones (Milestone[] with id, name, status, position) and mapImageSrc via AnimatedRoadmapProps. The SVG path d-attribute and viewBox (0 0 800 400) are hardcoded; changing the path requires editing both. The scroll-to-pathLength mapping (0.15-0.7) is also hardcoded.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "@/lib/utils"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 125,
+ "tags": [
+  "hero",
+  "roadmap",
+  "scroll-animation",
+  "svg-path",
+  "milestones",
+  "framer-motion",
+  "marketing",
+  "strategy",
+  "status-indicator"
+ ],
+ "similar_components": [
+  "ravikatiyar162/how-it-works",
+  "ravikatiyar162/how-we-do-it-process-overview",
+  "ravikatiyar162/registration-stepper"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

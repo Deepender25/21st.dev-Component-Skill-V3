@@ -1,0 +1,88 @@
+{
+ "uid": "dqnamo/components/dqnamo/scramble-text",
+ "name": "scramble-text",
+ "slug": "scramble-text",
+ "author": "dqnamo",
+ "source_path": "components/dqnamo/dqnamo__scramble-text.tsx",
+ "url": "https://21st.dev/@dqnamo/components/scramble-text",
+ "preview_url": "https://cdn.21st.dev/larsen66/scramble-text/default/preview.1782930162844.png",
+ "video_url": "https://cdn.21st.dev/larsen66/scramble-text/default/video.1782930162844.mp4",
+ "license": "mit",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 17,
+ "created_at": "2026-07-01T18:20:28.191945",
+ "original_prompt": "A small text component that masks its content with encrypted characters, then reveals the real value one character at a time. On mount (or whenever the text changes) it runs a decrypt-style animation from scrambled symbols to the final string, with a configurable interval, grapheme-aware segmentation via Intl.Segmenter, and respect for reduced-motion preferences.",
+ "what_it_does": "Renders an inline span that initially displays the target text masked by encrypted symbols (a curated set of punctuation), then reveals the real characters left-to-right in batches at a configurable interval until the full string is shown. Segmentation is grapheme-aware via Intl.Segmenter (with Array.from fallback), whitespace is preserved, and a screen-reader-only copy of the final text is exposed via aria-live polite. The animation restarts whenever the children string changes.",
+ "design_language": "Minimal text-effect primitive — single inline-block span with a visually-scrambled aria-hidden layer plus an sr-only accessible layer. Stable mode (used for the initial frame) deterministically hashes each segment so the first paint doesn't flicker with random characters; random mode drives the reveal. No CSS animation — pure setInterval state updates.",
+ "aesthetic": "decrypt-style text reveal, terminal/sci-fi micro-interaction",
+ "components_breakdown": [
+  "ScrambleText (named + default export): inline span with scrambled visual layer and sr-only final-text layer",
+  "getTextSegments: grapheme segmentation via Intl.Segmenter with Array.from fallback",
+  "scrambleText / scrambleSegments: produces the masked string, preserving whitespace and already-revealed segments",
+  "getStableEncryptedTextChar: deterministic hash-based char picker for first-frame stable output",
+  "getRandomEncryptedTextChar: Math.random-based picker for the reveal phase",
+  "shouldReduceMotion: prefers-reduced-motion check that short-circuits the animation"
+ ],
+ "key_features": [
+  "Left-to-right character reveal in batches (segmentCount / MAX_REVEAL_STEPS, capped at 48 steps)",
+  "Grapheme-aware segmentation (handles emoji, combining marks) via Intl.Segmenter with fallback",
+  "Whitespace preserved during scramble (only non-space segments get masked)",
+  "Stable first-frame output via deterministic hash so SSR/first paint isn't a flash of random noise",
+  "Configurable interval (intervalMs, default 32ms)",
+  "Respects prefers-reduced-motion by skipping animation entirely",
+  "Restarts animation when children change",
+  "Accessible: aria-hidden visual layer + sr-only aria-live polite final-text layer"
+ ],
+ "interactions": [
+  "On mount: displays stable-scrambled text, then begins revealing in batches",
+  "On children change: resets revealedCount and restarts the scramble",
+  "Reduced-motion: skips animation, displays final text immediately",
+  "No user interaction; passive reveal"
+ ],
+ "when_to_use": [
+  "Headlines and CTAs wanting a decrypt/decode flourish on mount",
+  "Loading state copy that animates in while data is fetched",
+  "Sci-fi, terminal, or cyberpunk-styled UIs",
+  "Anywhere a small text effect should feel alive without being distracting"
+ ],
+ "when_not_to_use": [
+  "Body copy where reading speed matters — the scramble delays legibility",
+  "Critical status messages where the user must read the text instantly",
+  "Lists where many scramble-text instances would animate simultaneously (intervals compound)"
+ ],
+ "accessibility_notes": "The visual layer is aria-hidden and the final text is exposed via an sr-only span with aria-live=polite and aria-atomic=true, so screen readers announce the complete text rather than the scramble. Reduced-motion users get the final text with no animation.",
+ "customization_guide": "Pass any string as children; intervalMs controls reveal speed (default 32ms). The character pool ENCRYPTED_TEXT_CHARS can be swapped to digits, letters, or kana for different aesthetics. MAX_REVEAL_STEPS caps the batch count; lower it for chunkier reveals. The component is dependency-free aside from the cn helper.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 124,
+ "tags": [
+  "text-effect",
+  "scramble",
+  "decrypt",
+  "reveal-animation",
+  "grapheme-aware",
+  "reduced-motion",
+  "accessible",
+  "micro-interaction",
+  "tailwind",
+  "terminal",
+  "sci-fi"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

@@ -1,0 +1,91 @@
+{
+ "uid": "reuno-ui/components/reuno-ui/stacked-dialog",
+ "name": "stacked-dialog",
+ "slug": "stacked-dialog",
+ "author": "reuno-ui",
+ "source_path": "components/reuno-ui/reuno-ui__stacked-dialog.tsx",
+ "url": "https://21st.dev/@reuno-ui/components/stacked-dialog",
+ "preview_url": "https://cdn.21st.dev/muhammadnadeemmn9485134/stacked-dialog/default/preview.1755946499770.png",
+ "video_url": "https://cdn.21st.dev/muhammadnadeemmn9485134/stacked-dialog/default/video.1755946499779.mp4",
+ "license": "",
+ "registry": "blocks",
+ "downloads": 678,
+ "likes": 0,
+ "bookmarks": 1438,
+ "created_at": "2025-08-23T10:03:11.718849",
+ "original_prompt": "Stacked dialog component with multiple dialog cards and next/previous navigation",
+ "what_it_does": "A context-driven DialogStack primitive that renders multiple DialogStackContent cards stacked vertically (with offset translate-Y and width shrink per distance from active index). It exposes DialogStack, DialogStackTrigger, DialogStackOverlay, DialogStackBody, DialogStackContent, DialogStackHeader, DialogStackFooter, DialogStackNext and DialogStackPrevious components — building a wizard-like multi-step dialog with Next/Previous navigation and optional click-to-go-back via the clickable prop.",
+ "design_language": "shadcn-inspired dialog system with rounded-[22px] outer + rounded-[14px] inner borders, hairline black/5 (light) or white/20 (dark) borders, neutral-800/10 translucent inner backgrounds, and shadow-lg. The stacked offset gives a tactile 'deck of cards' feel similar to Linear/Raycast settings flows.",
+ "aesthetic": "Multi-step stacked dialog wizard (Linear/Raycast-style).",
+ "components_breakdown": [
+  "DialogStack: context provider with activeIndex, isOpen, clickable state.",
+  "DialogStackTrigger: opens the stack (supports asChild).",
+  "DialogStackOverlay: fixed inset-0 backdrop that closes on click.",
+  "DialogStackBody: Portal.Root containing all stacked DialogStackContent children.",
+  "DialogStackContent: individual card with offset translate-Y/width based on distance from activeIndex.",
+  "DialogStackHeader / DialogStackFooter: layout helpers.",
+  "DialogStackNext / DialogStackPrevious: navigation buttons (supports asChild)."
+ ],
+ "key_features": [
+  "Context-based compound component API",
+  "Multi-card stack with translate-Y offset and width shrink per distance from active",
+  "Next/Previous navigation with disabled state at bounds",
+  "Optional clickable prop allows going back to earlier cards by clicking them",
+  "Portal-based rendering via @radix-ui/react-portal",
+  "Smooth 300ms transitions between cards"
+ ],
+ "interactions": [
+  "Click trigger: opens the stack at activeIndex 0",
+  "Click overlay: closes the stack",
+  "Click Next/Previous: advances/retreats activeIndex",
+  "Click earlier card (if clickable): jumps back to that index"
+ ],
+ "when_to_use": [
+  "Multi-step form wizards (checkout, onboarding)",
+  "Settings dialogs with sequenced steps",
+  "Surveys or questionnaires in modal form",
+  "Anywhere a single dialog feels too cramped for sequential content"
+ ],
+ "when_not_to_use": [
+  "Single-step dialogs (overkill — use shadcn Dialog directly)",
+  "Apps without @radix-ui/react-portal",
+  "Flows where the user needs to see all steps at once (use a stepper instead)"
+ ],
+ "accessibility_notes": "Buttons use focus-visible ring styles and disabled states, but the dialog stack lacks aria-modal, role='dialog', focus-trap and Escape-to-close. The overlay is clickable but not keyboard-accessible for closing. Significant a11y work would be needed for production use.",
+ "customization_guide": "Compose the compound components in JSX (DialogStack > Trigger + Overlay + Body > Content[] + Header/Footer + Next/Previous). Tune the per-card offset prop (default 10px) and the border-radius/shadow classes on DialogStackContent.",
+ "dependencies": {
+  "runtime": [
+   "@radix-ui/react-portal"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": true,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 386,
+ "tags": [
+  "modal",
+  "dialog",
+  "wizard",
+  "stacked",
+  "compound-component",
+  "radix",
+  "shadcn",
+  "saas",
+  "multi-step",
+  "ui"
+ ],
+ "similar_components": [
+  "reuno-ui/joblisting-component",
+  "reuno-ui/special-card"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

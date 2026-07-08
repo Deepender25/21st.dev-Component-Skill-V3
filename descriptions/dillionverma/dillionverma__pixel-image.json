@@ -1,0 +1,84 @@
+{
+ "uid": "dillionverma/components/dillionverma/pixel-image",
+ "name": "pixel-image",
+ "slug": "pixel-image",
+ "author": "dillionverma",
+ "source_path": "components/dillionverma/dillionverma__pixel-image.tsx",
+ "url": "https://21st.dev/@dillionverma/components/pixel-image",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "Splits an image into a grid of pieces (default 6×4, with predefined options for 8×8, 8×3, 4×6, 3×8, or custom grids up to 16×16), each clipped via CSS `clip-path: polygon(...)` to its grid cell and rendered as a full-size image. Pieces fade in with randomized delays (up to 1200ms), and after a configurable colorRevealDelay (default 1300ms), grayscale-to-color transition kicks in. Result is a 'pixelating reveal' effect.",
+ "design_language": "MagicUI pixel image reveal — grid of clipped image slices that fade in randomly then desaturate→saturate. Default 288px (md:384px) square container with 2.5rem rounded corners on each slice.",
+ "aesthetic": "magicui pixel-reveal image",
+ "components_breakdown": [
+  "PixelImage — container that splits an image into grid pieces via clip-path, with staggered fade-in and grayscale-to-color reveal"
+ ],
+ "key_features": [
+  "Image split into grid via CSS clip-path: polygon() per cell",
+  "5 predefined grid options (6x4, 8x8, 8x3, 4x6, 3x8) plus customGrid up to 16×16",
+  "Per-piece randomized fade-in delay (up to maxAnimationDelay, default 1200ms)",
+  "Optional grayscale-to-color transition (grayscaleAnimation, default true)",
+  "Configurable pixelFadeInDuration (default 1000ms) and colorRevealDelay (default 1300ms)",
+  "Each slice is a full-size img, so high-resolution source images work cleanly",
+  "draggable=false to prevent image drag"
+ ],
+ "interactions": [
+  "Mount — pieces fade in randomly across the configured maxAnimationDelay",
+  "After colorRevealDelay — grayscale-to-color transition completes the reveal",
+  "No direct user interaction"
+ ],
+ "when_to_use": [
+  "Hero image reveals on landing pages",
+  "Portfolio piece unveils that should feel deliberate",
+  "Product image reveals with a tech/digital aesthetic",
+  "Anywhere a pixelating entrance animation adds character"
+ ],
+ "when_not_to_use": [
+  "Static images that don't need animation — overhead isn't worth it",
+  "Apps requiring prefers-reduced-motion support (no fallback)",
+  "Performance-sensitive pages with many large images (each piece is a full-size img)"
+ ],
+ "accessibility_notes": "Each piece is an `<img>` with alt text like 'Pixel image piece N' — screen readers will announce N images, which is noisy. Consider aria-hidden on all but one, or wrap in a figure with a single accessible label. The animation has no reduced-motion fallback.",
+ "customization_guide": "Pass `src` (image URL, required), `grid` (predefined key, default '6x4') or `customGrid` ({rows, cols}, 1-16 each), `grayscaleAnimation` (default true), `pixelFadeInDuration` (default 1000ms), `maxAnimationDelay` (default 1200ms), `colorRevealDelay` (default 1300ms). Container size is 288px (md:384px) — override via className on a wrapper.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "moderate",
+ "lines_of_code": 125,
+ "tags": [
+  "image",
+  "pixel",
+  "reveal",
+  "magicui",
+  "animation",
+  "clip-path",
+  "grid",
+  "hero",
+  "marketing",
+  "stagger"
+ ],
+ "similar_components": [
+  "dillionverma/blur-fade",
+  "dillionverma/scratch-to-reveal",
+  "dillionverma/hero-video-dialog"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

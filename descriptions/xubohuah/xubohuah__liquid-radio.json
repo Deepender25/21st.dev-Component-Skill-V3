@@ -1,0 +1,75 @@
+{
+ "uid": "xubohuah/components/xubohuah/liquid-radio",
+ "name": "liquid-radio",
+ "slug": "liquid-radio",
+ "author": "xubohuah",
+ "source_path": "components/xubohuah/xubohuah__liquid-radio.tsx",
+ "url": "https://21st.dev/@Kain0127/components/liquid-radio",
+ "preview_url": "https://cdn.21st.dev/xubohuah/liquid-radio/default/preview.1750822156438.png",
+ "video_url": "https://cdn.21st.dev/xubohuah/liquid-radio/default/video.1750822156438.mp4",
+ "license": "",
+ "registry": "ui",
+ "downloads": 129,
+ "likes": 0,
+ "bookmarks": 442,
+ "created_at": "2025-06-24T12:07:12.165788",
+ "original_prompt": "A liquid glass radio is a sleek, modern radio component with a fluid, glass-like interface.",
+ "what_it_does": "Renders a hidden SVG containing a reusable filter definition (id=\"radio-glass\") built from feTurbulence, feGaussianBlur and feDisplacementMap primitives. The filter generates fractal noise, blurs it, then uses it to displace the source graphic by 30 units, producing a molten / liquid-glass distortion that can be applied to other elements via filter:url(#radio-glass).",
+ "design_language": "Pure SVG filter primitive — invisible at runtime, intended as the visual kernel for a liquid-glass / glassmorphism effect elsewhere in the app. The aesthetic is the frosted, displaced-glass look popularized by iOS and Apple Vision Pro.",
+ "aesthetic": "liquid-glass svg filter primitive",
+ "components_breakdown": [
+  "GlassFilter — hidden SVG that defines the radio-glass filter (feTurbulence → feGaussianBlur → feDisplacementMap → feGaussianBlur → feComposite)"
+ ],
+ "key_features": [
+  "Fractal noise turbulence (baseFrequency 0.05, 1 octave)",
+  "Gaussian blur smoothing on the noise before displacement",
+  "30-unit displacement using R/B channels for x/y mapping",
+  "Secondary blur on the displaced result for a softer finish",
+  "Hidden SVG (className=\"hidden\") so the filter is only referenced by id"
+ ],
+ "interactions": [
+  "No interaction — pure filter definition"
+ ],
+ "when_to_use": [
+  "As a shared filter primitive for a custom radio/select component",
+  "Glassmorphism-style UIs that need a true displacement-based liquid look",
+  "Building blocks for an Apple-Vision-Pro aesthetic"
+ ],
+ "when_not_to_use": [
+  "Standalone — this filter alone renders nothing visible",
+  "Performance-critical components — SVG displacement filters are GPU-expensive",
+  "Browsers without SVG filter support (rare today but worth checking for older WebView)"
+ ],
+ "accessibility_notes": "Hidden SVG with no semantic role; safe for screen readers. The actual liquid-radio UI that consumes this filter is not in this file.",
+ "customization_guide": "Tune baseFrequency for finer/coarser noise, numOctaves for richer texture, and the scale attribute on feDisplacementMap for stronger/weaker distortion. The filter id \"radio-glass\" is the contract — keep it stable if other components reference it.",
+ "dependencies": {
+  "runtime": [],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": false,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": false,
+ "uses_three_js": false,
+ "complexity": "trivial",
+ "lines_of_code": 35,
+ "tags": [
+  "svg-filter",
+  "liquid-glass",
+  "glassmorphism",
+  "radio",
+  "filter-primitive",
+  "feturbulence",
+  "fedisplacementmap",
+  "utility",
+  "minimalist",
+  "ios-style"
+ ],
+ "similar_components": [],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}

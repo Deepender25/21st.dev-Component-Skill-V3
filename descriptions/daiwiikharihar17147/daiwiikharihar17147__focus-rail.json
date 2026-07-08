@@ -1,0 +1,98 @@
+{
+ "uid": "daiwiikharihar17147/components/daiwiikharihar17147/focus-rail",
+ "name": "focus-rail",
+ "slug": "focus-rail",
+ "author": "daiwiikharihar17147",
+ "source_path": "components/daiwiikharihar17147/daiwiikharihar17147__focus-rail.tsx",
+ "url": "https://21st.dev/@daiwiikharihar17147/components/focus-rail",
+ "preview_url": null,
+ "video_url": null,
+ "license": "",
+ "registry": "ui",
+ "downloads": 0,
+ "likes": 0,
+ "bookmarks": 0,
+ "created_at": "",
+ "original_prompt": null,
+ "what_it_does": "A 3D perspective coverflow carousel showing 5 cards at once (2 left, center, 2 right) with the center card scaled to 1.0 and side cards at 0.85 scale, rotated ±20deg on Y, blurred by distance, and pushed back in Z. Navigation supports drag, mouse wheel (400ms debounce), keyboard arrows, autoplay (pauses on hover), and clicking side cards to bring them to center. A blurred background image of the active item provides ambient lighting.",
+ "design_language": "Cinematic dark-mode coverflow: neutral-950 background with blurred+saturated ambient backdrop image, 3D perspective (1200px), preserve-3d transforms, white/20 top borders on cards, and emerald-400 meta accents. Center card gets shadow-white/10 and full opacity; side cards fade to 0.1 opacity with distance-based blur. Two springs drive motion: BASE_SPRING (300/30) for spatial movement and TAP_SPRING (450/18) for the bouncy scale feedback.",
+ "aesthetic": "Apple-TV-style coverflow carousel, cinematic dark showcase.",
+ "components_breakdown": [
+  "FocusRail — top-level carousel with drag, wheel, keyboard, autoplay, and click-side-to-center",
+  "FocusRailItem — interface for items (id, title, description, imageSrc, href, meta)",
+  "wrap — index wrapping helper for loop mode",
+  "BASE_SPRING / TAP_SPRING — spring configs for spatial vs tap animations"
+ ],
+ "key_features": [
+  "5-card 3D coverflow with perspective-1200px",
+  "Center card scale 1.0, side cards 0.85 with rotateY ±20deg",
+  "Distance-based blur and brightness dimming",
+  "Drag-to-navigate with swipe power threshold (10000)",
+  "Mouse wheel navigation with 400ms debounce",
+  "Keyboard arrow navigation",
+  "Autoplay with hover pause (interval configurable)",
+  "Loop mode with index wrapping",
+  "Click side card to bring to center",
+  "Ambient blurred background of active item",
+  "Emerald-400 meta accent text",
+  "Active item info with AnimatePresence blur transitions",
+  "Optional Explore link (next/link) with ArrowUpRight hover"
+ ],
+ "interactions": [
+  "Drag horizontally to navigate (swipe power threshold)",
+  "Mouse wheel scrolls horizontally (or shift+vertical) to navigate",
+  "ArrowLeft/ArrowRight to navigate (keyboard)",
+  "Click a side card to bring it to center",
+  "Hover pauses autoplay",
+  "Prev/Next chevron buttons navigate",
+  "Click Explore to follow activeItem.href"
+ ],
+ "when_to_use": [
+  "Hero showcases for products, movies, or portfolios",
+  "Anywhere a cinematic coverflow beats a flat carousel",
+  "Marketing pages with rich imagery and metadata"
+ ],
+ "when_not_to_use": [
+  "On mobile where 3D perspective and drag may feel cramped",
+  "When you need all items visible simultaneously",
+  "In accessibility-critical contexts (keyboard works but drag/wheel don't)"
+ ],
+ "accessibility_notes": "Container has tabIndex=0 and keyboard arrow navigation. Prev/Next buttons have aria-label. However, side cards are clickable divs without role/tabindex, and the wheel/drag interactions have no keyboard equivalent beyond arrows. Active item images have alt text.",
+ "customization_guide": "Pass items[] (FocusRailItem), initialIndex, loop, autoPlay, interval. The 5 visible cards (offsets -2 to 2), 320px x-spacing, 180px z-offset, 0.85 side scale, and ±20deg rotateY are constants — adjust for different layouts. Spring configs (BASE_SPRING, TAP_SPRING) are tunable.",
+ "dependencies": {
+  "runtime": [
+   "framer-motion",
+   "lucide-react",
+   "next"
+  ],
+  "peer": [
+   "react",
+   "react-dom"
+  ]
+ },
+ "uses_client_directive": true,
+ "uses_tailwind": true,
+ "uses_shadcn_ui": false,
+ "uses_framer_motion": true,
+ "uses_three_js": false,
+ "complexity": "complex",
+ "lines_of_code": 308,
+ "tags": [
+  "carousel",
+  "coverflow",
+  "3d",
+  "perspective",
+  "framer-motion",
+  "drag",
+  "wheel",
+  "autoplay",
+  "dark-mode",
+  "cinematic"
+ ],
+ "similar_components": [
+  "cult-ui/3d-carousel"
+ ],
+ "variants": [],
+ "is_canonical": true,
+ "canonical_for_count": 1
+}
